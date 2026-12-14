@@ -1,123 +1,25 @@
+// This file has been completely decompiled.
 package level;
 
-class MobsGen {
-    public static var LAST_LOG: Array<Dynamic>;
-    public static var LAST_MIN: Int;
-    public static var LAST_TOTAL: Int;
-    public static var LAST_ELITES: Int;
-    public static var MIN_PLATFORM_WIDTH: Int;
-    public var user: User;
-    public var lInfos: Dynamic;
-    public var maps: Array<Dynamic>;
-    public var rooms: Array<Dynamic>;
-    public var rseed: libs.Rand;
-    public var minMobs: Float;
-    public var totalMobCount: Float;
-    public var bonusTotalMobCount: Int;
-    public var platforms: Array<Dynamic>;
-    public var pfPerMob: Dynamic;
-    public var roomMaxMobs: haxe.ds.ObjectMap<Dynamic, Dynamic>;
-    public var pfMaxMobs: haxe.ds.IntMap<Dynamic>;
-    public var inStone: Bool;
-    public var ltick: Dynamic;
+import level.LevelMap;
+import level.Platform;
+import level.Room;
 
-    public function new(arg0: User, arg1: libs.Rand, arg2: Array<Dynamic>, arg3: Ref, arg4: Dynamic, arg5: Ref) {
-    }
+import level.LevelTypes.Marker;
+import level.LevelTypes.Mob;
+import level.LevelTypes.SpotFlags;
+import level.MobsGen.MobGenInfos as Pkg_level_MobsGen_MobGenInfos;
+import level.MobsGen.MobPlatform as Pkg_level_MobsGen_MobPlatform;
+import libs.Rand;
+import libs.misc.Lib;
+class MobPlatform extends Platform {
+    public var room: Room;
+    public var mobs: Array<MobGenInfos>;
 
-    public static function parsePlatforms(arg0: level.LevelMap, arg1: level.Room): Array<Dynamic> {
-        throw "stub: parsePlatforms not decompiled";
-    }
-
-    public function init(): Void {
-    }
-
-    public function filterAvailableMobs(arg0: Dynamic): Bool {
-        throw "stub: filterAvailableMobs not decompiled";
-    }
-
-    public function getAvailableMobs(arg0: Array<Dynamic>): Array<Dynamic> {
-        throw "stub: getAvailableMobs not decompiled";
-    }
-
-    public function placeSingleRoomMobs(arg0: level.MobGenInfos, arg1: haxe.ds.IntMap<Dynamic>): Bool {
-        throw "stub: placeSingleRoomMobs not decompiled";
-    }
-
-    public function placeClassicMobs(arg0: level.MobGenInfos, arg1: Float): Bool {
-        throw "stub: placeClassicMobs not decompiled";
-    }
-
-    public function placeMobsOnPlatforms(arg0: Array<Dynamic>): Void {
-    }
-
-    public function getLevelMaxDist(): Int {
-        throw "stub: getLevelMaxDist not decompiled";
-    }
-
-    public function fillPlacementData(arg0: Array<Dynamic>, arg1: Int): Int {
-        throw "stub: fillPlacementData not decompiled";
-    }
-
-    public function addBosses(arg0: Array<Dynamic>, arg1: Int): Int {
-        throw "stub: addBosses not decompiled";
-    }
-
-    public function eliteTransform(arg0: Array<Dynamic>, arg1: Bool): Void {
-    }
-
-    public function addElites(arg0: Array<Dynamic>): Void {
-    }
-
-    public function processRoomMarkers(arg0: Int): Void {
-    }
-
-    public function generate(arg0: Array<Dynamic>): Void {
-    }
-
-    public function hasRequiredDepth(levelDepth: Int, depthList: Array<Dynamic>): Bool {
-        var var3: Int = 0;
-        while (var3 < depthList.length) {
-            var depth: Dynamic = depthList[var3];
-            var3++;
-            if (depth == levelDepth) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-
-    public function getDmgTier(arg0: level.LevelMap, arg1: level.Room, arg2: Int): Int {
-        throw "stub: getDmgTier not decompiled";
-    }
-
-    public function getLifeTier(arg0: level.LevelMap, arg1: level.Room, arg2: Int): Int {
-        throw "stub: getLifeTier not decompiled";
-    }
-
-    public function pickBestPlatform(arg0: level.MobGenInfos, arg1: level.Room): level.MobPlatform {
-        throw "stub: pickBestPlatform not decompiled";
-    }
-
-    public function testMobConstraint(arg0: level.MobPlatform, arg1: level.MobGenInfos): Bool {
-        throw "stub: testMobConstraint not decompiled";
-    }
-
-    public function countTotal(arg0: level.Room, arg1: level.MobPlatform): Float {
-        throw "stub: countTotal not decompiled";
-    }
-
-    public function countKind(arg0: String, arg1: level.Room, arg2: level.MobPlatform): Int {
-        throw "stub: countKind not decompiled";
-    }
-}
-
-class MobPlatform extends level.Platform {
-    public var room: level.Room;
-    public var mobs: Array<Dynamic>;
-
-    public function new(arg0: level.LevelMap, arg1: level.Room, arg2: Int, arg3: Int, arg4: Int) {
-        super();
+    public function new(lMap: LevelMap, room: Room, left: Int, y: Int, wid: Int) {
+        super(lMap, left, y, wid);
+        this.room = room;
+        this.mobs = ([] : Array<MobGenInfos>);
     }
 }
 
@@ -131,28 +33,1982 @@ class MobGenInfos {
     public var maxDiff: Int;
     public var requiredLevel: String;
     public var requiredDepth: Array<Dynamic>;
-    public var maxSpawn: Dynamic;
-    public var cdbProps: Dynamic;
+    public var maxSpawn: Null<Int>;
+    public var cdbProps: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; };
     public var minPackSize: Int;
     public var maxPackSize: Int;
-    public var spawnWith: Array<Dynamic>;
+    public var spawnWith: Array<{ var number: Dynamic; var type: String; }>;
 
-    public function new(arg0: String = null, arg1: Ref = null) {
+    public function new(id: String, qty: Float = 1.0) {
+        this.maxPackSize = -1;
+        this.minPackSize = -1;
+        this.maxSpawn = null;
+        this.requiredDepth = null;
+        this.requiredLevel = null;
+        this.maxDiff = -1;
+        this.minDiff = 0;
+        this.maxCombatsBefore = -1;
+        this.minCombatsBefore = 0;
+        this.singleRoomRatio = -1.0;
+        this.mobId = id;
+        this.quantityFactor = qty;
+        this.singleRoomRatio = -1.0;
+        this.minCombatsBefore = 0;
+        this.maxCombatsBefore = -1;
     }
 
-    public static function fromCdb(arg0: Dynamic): level.MobGenInfos {
-        throw "stub: fromCdb not decompiled";
+    public static function fromCdb(data: { @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }): MobGenInfos {
+        var var6: Float;
+        var var22: Int;
+        var var26: Int;
+        var var51: Array<{ var number: Dynamic; var type: String; }>;
+        var mg: MobGenInfos = new MobGenInfos(data.mob, data.quantityFactor);
+        if (data.singleRoomRatio == null) {
+            var6 = -1.0;
+        } else {
+            var6 = cast(data.singleRoomRatio, Float);
+        }
+        mg.singleRoomRatio = var6;
+        mg.minCombatsBefore = data.minCombatRoomsBefore;
+        if (data.maxCombatRoomsBefore == null) {
+            var22 = -1;
+        } else {
+            var22 = cast(data.maxCombatRoomsBefore, Int);
+        }
+        mg.maxCombatsBefore = var22;
+        mg.minDiff = data.minDifficulty;
+        if (data.maxDifficulty == null) {
+            var26 = -1;
+        } else {
+            var26 = cast(data.maxDifficulty, Int);
+        }
+        mg.maxDiff = var26;
+        mg.requiredLevel = data.requiredLevel;
+        mg.requiredDepth = data.requiredDepth;
+        mg.maxSpawn = data.maxSpawn;
+        if (data.packSize != null) {
+            var typeof2: Type.ValueType = Type.typeof(data.packSize);
+            switch (typeof2) {
+                case TInt, TFloat:
+                    mg.minPackSize = mg.maxPackSize = cast(data.packSize, Int);
+                case TClass(enumParam54):
+                    if (enumParam54 == hl.types.ArrayBase) {
+                        mg.minPackSize = Std.int(cast(data.packSize[0], Float));
+                        if (cast((data.packSize : Dynamic).length, Float) > 1.0) {
+                            mg.maxPackSize = Std.int(cast(data.packSize[1], Float));
+                        } else {
+                            mg.maxPackSize = mg.minPackSize;
+                        }
+                    }
+                default:
+            }
+        }
+        mg.cdbProps = data.props;
+        if (data.spawnWith != null) {
+            var51 = cast data.spawnWith.copy();
+        } else {
+            var51 = ([] : Array<{ var number: Dynamic; var type: String; }>);
+        }
+        mg.spawnWith = var51;
+        return mg;
     }
 
-    public function setPack(arg0: Int, arg1: Dynamic): Void {
+    public function setPack(min: Int, max: Null<Int>): Void {
+        var var3: Int;
+        this.minPackSize = min;
+        if (max == null) {
+            var3 = min;
+        } else {
+            var3 = cast(max, Int);
+        }
+        this.maxPackSize = var3;
     }
 
-    public function getPackCount(arg0: Dynamic): Int {
-        throw "stub: getPackCount not decompiled";
+    public function getPackCount(rndFunc: ((Int) -> Int)): Int {
+        if (this.minPackSize < 0) {
+            return 1;
+        }
+        if (this.maxPackSize < 0) {
+            return this.minPackSize;
+        }
+        return this.minPackSize + rndFunc(this.maxPackSize - this.minPackSize);
     }
 
     public function setMaxSpawn(count: Int): Void {
         this.maxSpawn = count;
     }
+}
 
+class MobsGen {
+    public static var LAST_LOG: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = [];
+    public static var LAST_MIN: Int = 0;
+    public static var LAST_TOTAL: Int = 0;
+    public static var LAST_ELITES: Int = 0;
+    public static var MIN_PLATFORM_WIDTH: Int = 4;
+
+    public var user: User;
+    public var lInfos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
+    public var maps: Array<LevelMap>;
+    public var rooms: Array<Room>;
+    public var rseed: Rand;
+    public var minMobs: Float;
+    public var totalMobCount: Float;
+    public var bonusTotalMobCount: Int;
+    public var platforms: Array<Pkg_level_MobsGen_MobPlatform>;
+    public var pfPerMob: haxe.Constraints.IMap<Dynamic, Dynamic>;
+    public var roomMaxMobs: haxe.ds.ObjectMap<Dynamic,Int>;
+    public var pfMaxMobs: haxe.ds.IntMap<Float>;
+    public var inStone: Bool;
+    public var ltick: (Void -> Void);
+
+    public function new(u: User, rseed: Rand, maps: Array<LevelMap>, inStone: Bool = false, loadingTick: (Void -> Void), bonusTotalMobCount: Int = 0) {
+        this.user = u;
+        this.ltick = (loadingTick == null ? __anon_32566 : loadingTick);
+        this.rseed = rseed;
+        this.inStone = inStone;
+        this.bonusTotalMobCount = bonusTotalMobCount;
+        this.totalMobCount = 0.0;
+        this.maps = maps;
+        this.rooms = ([] : Array<Room>);
+        this.lInfos = maps[0].infos;
+        for (map in maps) {
+            for (r in map.rooms) {
+                this.rooms.push(r);
+            }
+        }
+        this.init();
+    }
+
+    public static function parsePlatforms(map: LevelMap, room: Room): Array<Pkg_level_MobsGen_MobPlatform> {
+        var var41: Int;
+        var var14: Bool;
+        var var70: Bool;
+        var var74: Int;
+        var var23: Bool;
+        var var24: SpotFlags;
+        var var80: Int;
+        var leftRoom: Room;
+        var var107: Int;
+        var var124: Bool;
+        var var130: Int;
+        var var29: Bool;
+        var var135: SpotFlags;
+        var var139: Int;
+        var wid: Int;
+        var var166: Bool;
+        var var167: Int;
+        var var34: Bool;
+        var var189: Int;
+        var var36: Bool;
+        var var194: SpotFlags;
+        var var198: Int;
+        var var203: Bool;
+        var rightRoom: Room;
+        var platforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
+        var var40: Int = room.x + room.wid;
+        for (cx in room.x...var40) {
+            var41 = room.y + room.hei;
+            for (cy in room.y...var41) {
+                if (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) {
+                    var14 = map.collisions[cx + cy * map.wid] & 1 != 0;
+                } else {
+                    var14 = true;
+                }
+                if (!var14) {
+                    var70 = !(cx < 0 || cx >= map.wid || cy + 1 < 0 || cy + 1 >= map.hei || map.collisions[cx + (cy + 1) * map.wid] & 1 != 0);
+                } else {
+                    var70 = true;
+                }
+                if (!var70) {
+                    var74 = cx + cy * map.wid;
+                    if (var74 >= map.fastSpots.length) {
+                        var23 = false;
+                    } else {
+                        var24 = map.fastSpots[var74];
+                        if (var24 != null) {
+                            if (31 < 17) {
+                                var80 = var24.high;
+                            } else {
+                                var80 = var24.low;
+                            }
+                            var23 = var80 & 1 << 17 != 0;
+                        } else {
+                            var23 = false;
+                        }
+                    }
+                } else {
+                    var23 = true;
+                }
+                if (var23) {
+                    continue;
+                }
+                leftRoom = map.getRoomAt(cx - 1, cy);
+                if (!(cx - 1 < 0 || cx - 1 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx - 1 + cy * map.wid] & 1 != 0)) {
+                    var107 = cx - 1;
+                    var124 = !(var107 < 0 || var107 >= map.wid || cy + 1 < 0 || cy + 1 >= map.hei || map.collisions[var107 + (cy + 1) * map.wid] & 1 != 0);
+                } else {
+                    var124 = true;
+                }
+                if (!var124) {
+                    var130 = cx - 1 + cy * map.wid;
+                    if (var130 >= map.fastSpots.length) {
+                        var29 = false;
+                    } else {
+                        var135 = map.fastSpots[var130];
+                        if (var135 != null) {
+                            if (31 < 3) {
+                                var139 = var135.high;
+                            } else {
+                                var139 = var135.low;
+                            }
+                            var29 = var139 & 1 << 3 != 0;
+                        } else {
+                            var29 = false;
+                        }
+                    }
+                } else {
+                    var29 = true;
+                }
+                if (!var29 && leftRoom != null && (leftRoom.id == room.id || leftRoom.rType == "Combat")) {
+                    continue;
+                }
+                wid = 1;
+                while (true) {
+                    if (room.map.wid >= cx + wid) {
+                        var166 = !(cx + wid < 0 || cx + wid >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + wid + cy * map.wid] & 1 != 0);
+                    } else {
+                        var166 = false;
+                    }
+                    if (var166) {
+                        var167 = cx + wid;
+                        var34 = var167 < 0 || var167 >= map.wid || cy + 1 < 0 || cy + 1 >= map.hei || map.collisions[var167 + (cy + 1) * map.wid] & 1 != 0;
+                    } else {
+                        var34 = false;
+                    }
+                    if (var34) {
+                        var189 = cx + wid + cy * map.wid;
+                        if (var189 >= map.fastSpots.length) {
+                            var36 = false;
+                        } else {
+                            var194 = map.fastSpots[var189];
+                            if (var194 != null) {
+                                if (31 < 3) {
+                                    var198 = var194.high;
+                                } else {
+                                    var198 = var194.low;
+                                }
+                                var36 = var198 & 1 << 3 != 0;
+                            } else {
+                                var36 = false;
+                            }
+                        }
+                        var203 = !var36;
+                    } else {
+                        var203 = false;
+                    }
+                    if (!var203) {
+                        break;
+                    }
+                    rightRoom = map.getRoomAt(cx + wid, cy);
+                    if (rightRoom == null || rightRoom.rType != "Combat") {
+                        break;
+                    }
+                    wid++;
+                }
+                platforms.push(new Pkg_level_MobsGen_MobPlatform(map, room, cx, cy, wid));
+            }
+        }
+        return platforms;
+    }
+
+    public function init(): Void {
+        var var11: Float;
+        var roomPfSize: Int;
+        var roomPlatforms: Int;
+        var var35: Null<Int>;
+        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var var99: Bool;
+        var var128: Int;
+        var var41: Bool;
+        var var42: SpotFlags;
+        var var135: Int;
+        var var145: Int;
+        var var44: Bool;
+        var var150: SpotFlags;
+        var var154: Int;
+        var pfMaxMobs2: haxe.Constraints.IMap<Dynamic, Dynamic>;
+        var var165: Int;
+        var var172: Float;
+        var var179: Float;
+        var maxMobs: Float;
+        var var200: Float;
+        var var208: String;
+        var var210: Null<Int>;
+        var var214: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
+        var string2: String;
+        var var246: Bool;
+        var var271: Bool;
+        var var289: Float;
+        var var360: Float;
+        this.platforms = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
+        this.roomMaxMobs = new haxe.ds.ObjectMap<Dynamic,Int>();
+        this.pfMaxMobs = new haxe.ds.IntMap<Float>();
+        var totalSize: Int = 0;
+        var nRooms: Int = 0;
+        var lInfosMobDensity: Float = this.lInfos.mobDensity;
+        if (this.lInfos.group != 4) {
+            var11 = this.user.br_getExtraMobDensity();
+        } else {
+            var11 = 0.0;
+        }
+        var density: Float = lInfosMobDensity + var11;
+        var var15: Null<Int> = 13885163;
+        if (var15 == null) {
+            var15 = 16777215;
+        }
+        level.MobsGen.LAST_LOG.push(cast { str: "Max mobs per rooms:", icon: null, c: cast(var15, Int) });
+        for (map in this.maps) {
+            for (r in (cast map.rooms : Array<Room>)) {
+                if (this.lInfos.id == "AncientTemple" && !this.inStone && r.hasParents("ATInterRoom", false) || r == null) {
+                    continue;
+                }
+                if (r.rType == "Combat") {
+                    if (!this.inStone) {
+                        r.mobs = ([] : Array<Mob>);
+                    }
+                    nRooms++;
+                    roomPfSize = 0;
+                    roomPlatforms = 0;
+                    for (p in level.MobsGen.parsePlatforms(map, r)) {
+                        if (p.wid < level.MobsGen.MIN_PLATFORM_WIDTH) {
+                            continue;
+                        }
+                        var35 = 0;
+                        infosFlagsProps = map.infos.flagsProps;
+                        if (null != null) {
+                            var99 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                        } else {
+                            if (null != null) {
+                                var99 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            } else {
+                                if (var35 != null) {
+                                    var99 = infosFlagsProps.gameplayFlags & 1 << cast(var35, Int) != 0;
+                                } else {
+                                    if (null != null) {
+                                        var99 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    } else {
+                                        var99 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    }
+                                }
+                            }
+                        }
+                        if (var99) {
+                            var128 = p.left + p.walkY * (map.wid : Int);
+                            if (var128 >= map.fastSpots.length) {
+                                var41 = false;
+                            } else {
+                                var42 = map.fastSpots[var128];
+                                if (var42 != null) {
+                                    if (31 < 5) {
+                                        var135 = var42.high;
+                                    } else {
+                                        var135 = var42.low;
+                                    }
+                                    var41 = var135 & 1 << 5 != 0;
+                                } else {
+                                    var41 = false;
+                                }
+                            }
+                        } else {
+                            var41 = false;
+                        }
+                        if (var41) {
+                            continue;
+                        }
+                        var145 = p.left + p.walkY * (map.wid : Int);
+                        if (var145 >= map.fastSpots.length) {
+                            var44 = false;
+                        } else {
+                            var150 = map.fastSpots[var145];
+                            if (var150 != null) {
+                                if (31 < 26) {
+                                    var154 = var150.high;
+                                } else {
+                                    var154 = var150.low;
+                                }
+                                var44 = var154 & 1 << 26 != 0;
+                            } else {
+                                var44 = false;
+                            }
+                        }
+                        if (var44) {
+                            continue;
+                        }
+                        this.platforms.push(p);
+                        pfMaxMobs2 = this.pfMaxMobs;
+                        var165 = p.left + p.collY * 10000;
+                        var172 = p.wid / 6.0 * (0.6 + 0.4 * density);
+                        var179 = Std.int((var172 > 0.0 ? var172 + 0.5 : (var172 < 0.0 ? var172 - 0.5 : 0.0)));
+                        (cast pfMaxMobs2 : haxe.ds.IntMap<Dynamic>).set(var165, (var179 < 1.0 ? 1.0 : var179));
+                        totalSize += p.wid;
+                        roomPfSize += p.wid;
+                        roomPlatforms++;
+                    }
+                    maxMobs = 2.0 + roomPlatforms * 0.55 + roomPfSize / 30.0;
+                    maxMobs *= density;
+                    this.totalMobCount += maxMobs;
+                    var200 = (maxMobs > 0.0 ? maxMobs + 0.5 : (maxMobs < 0.0 ? maxMobs - 0.5 : 0.0));
+                    var208 = Std.int(var200) + " max mobs in: " + Std.string(r);
+                    var210 = 8035266;
+                    if (var210 == null) {
+                        var210 = 16777215;
+                    }
+                    var214 = cast level.MobsGen.LAST_LOG;
+                    string2 = Std.string(var208);
+                    var214.push({ str: string2, icon: null, c: cast(var210, Int) });
+                    this.roomMaxMobs.set(r, Std.int((maxMobs > 0.0 ? maxMobs + 0.5 : (maxMobs < 0.0 ? maxMobs - 0.5 : 0.0))));
+                }
+                this.ltick();
+            }
+        }
+        this.minMobs = 0.0;
+        if (this.lInfos.group != 1) {
+            var var236: Null<Int> = 0;
+            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+            if (null != null) {
+                var246 = lInfosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            } else {
+                if (null != null) {
+                    var246 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                } else {
+                    if (null != null) {
+                        var246 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    } else {
+                        if (var236 != null) {
+                            var246 = lInfosFlagsProps.metaFlags & 1 << cast(var236, Int) != 0;
+                        } else {
+                            var246 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        }
+                    }
+                }
+            }
+            var271 = !var246;
+        } else {
+            var271 = false;
+        }
+        if (var271) {
+            this.minMobs = Std.int(cast 60);
+            if (this.lInfos.props.minPerfectKillsMobCount != null) {
+                this.minMobs *= cast(this.lInfos.props.minPerfectKillsMobCount, Float);
+            }
+            this.minMobs += 2.0;
+            var totalMobCount2: Float = this.totalMobCount;
+            var minMobs2: Float = this.minMobs;
+            if (minMobs2 < totalMobCount2) {
+                var289 = totalMobCount2;
+            } else {
+                var289 = minMobs2;
+            }
+            this.totalMobCount = var289;
+        }
+        level.MobsGen.LAST_MIN = Std.int(this.minMobs);
+        if (this.bonusTotalMobCount > 0) {
+            this.totalMobCount += this.bonusTotalMobCount;
+            var bonusTotalMobCount2: Float = this.bonusTotalMobCount;
+            var var310: String = Std.int((bonusTotalMobCount2 > 0.0 ? bonusTotalMobCount2 + 0.5 : (bonusTotalMobCount2 < 0.0 ? bonusTotalMobCount2 - 0.5 : 0.0))) + " max mobs bonus added to total";
+            var var312: Null<Int> = 6327748;
+            if (var312 == null) {
+                var312 = 16777215;
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: Std.string(var310), icon: null, c: cast(var312, Int) });
+        }
+        level.MobsGen.LAST_LOG.push(cast { icon: null, str: "------------------------------------------------------", c: 4935796 });
+        var totalMobCount3: Float = this.totalMobCount;
+        var var350: String = 'Platforms=${this.platforms.length} totalMobs=${Std.int((totalMobCount3 > 0.0 ? totalMobCount3 + 0.5 : (totalMobCount3 < 0.0 ? totalMobCount3 - 0.5 : 0.0)))} density=';
+        var var352: Float = density * 100.0;
+        if (0 >= 2) {
+            var360 = Std.int((var352 > 0.0 ? var352 + 0.5 : (var352 < 0.0 ? var352 - 0.5 : 0.0)));
+        } else {
+            var var363: Float = Math.pow(10.0, cast 2);
+            var var364: Float = var352 * var363;
+            var360 = Std.int((var352 * var363 > 0.0 ? var364 + 0.5 : (var364 < 0.0 ? var364 - 0.5 : 0.0))) / var363;
+        }
+        var var372: Null<Int> = 1943288;
+        if (var372 == null) {
+            var372 = 16777215;
+        }
+        level.MobsGen.LAST_LOG.push(cast { str: Std.string(var350 + var360 + "%"), icon: null, c: cast(var372, Int) });
+        if (this.user.br_hasInfection()) {
+            var var389: Null<Int> = 16742462;
+            if (var389 == null) {
+                var389 = 16777215;
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: "Mobs are infected in this level", icon: null, c: cast(var389, Int) });
+        }
+        level.MobsGen.LAST_LOG.push(cast { icon: null, str: "------------------------------------------------------", c: 4935796 });
+        var var407: Null<Int> = 14527197;
+        if (var407 == null) {
+            var407 = 16777215;
+        }
+        level.MobsGen.LAST_LOG.push(cast { str: "Level path :", icon: null, c: cast(var407, Int) });
+    }
+
+    public function filterAvailableMobs(m: { @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }): Bool {
+        var br_getDifficulty2: Int;
+        var var58: Array<{ var id: String; var t: Float; }>;
+        var var18: Bool;
+        var var67: Array<{ var id: String; var t: Float; }>;
+        var var87: Bool;
+        var var97: Array<{ var id: String; var t: Float; }>;
+        var var110: Bool;
+        var hasCompletedLevel: Bool;
+        if (tool.DLC.mobIsPressHidden(m.mob)) {
+            return false;
+        }
+        if (this.user.br_getDifficulty() >= m.minDifficulty) {
+            if (m.maxDifficulty != null) {
+                br_getDifficulty2 = this.user.br_getDifficulty();
+                if (cast(m.maxDifficulty, Int) >= br_getDifficulty2) {
+                    if (m.requiredDepth != null) {
+                        if (pr.Game.ME != null && (pr.Game.ME.data.bankEntranceLevel == null || this.hasRequiredDepth((cast Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).worldDepth + 1, m.requiredDepth))) {
+                            if (pr.Game.ME.data.gameTimePerLevel != null) {
+                                var58 = cast pr.Game.ME.data.gameTimePerLevel;
+                                var18 = var58[var58.length - 1] != null;
+                            } else {
+                                var18 = false;
+                            }
+                            if (var18) {
+                                var67 = cast pr.Game.ME.data.gameTimePerLevel;
+                                var87 = !this.hasRequiredDepth((cast Data.level.byId.get(var67[var67.length - 1].id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).worldDepth + 1, m.requiredDepth);
+                            } else {
+                                var87 = false;
+                            }
+                        } else {
+                            var87 = true;
+                        }
+                    } else {
+                        var87 = false;
+                    }
+                    if (var87) {
+                        return false;
+                    }
+                    if ((m : Data.Level_mobs).requiredLevel != null) {
+                        if (pr.Game.ME != null) {
+                            var97 = ([] : Array<{ var id: String; var t: Float; }>);
+                            for (var103 in pr.Game.ME.data.gameTimePerLevel) {
+                                if (var103.id == m.requiredLevel) {
+                                    var97.push(var103);
+                                }
+                            }
+                            var110 = var97.length == 0;
+                        } else {
+                            var110 = true;
+                        }
+                    } else {
+                        var110 = false;
+                    }
+                    if (var110) {
+                        return false;
+                    }
+                    if (this.lInfos.dlc == "Purple" && (m : Data.Level_mobs).mob.dlc != "Purple") {
+                        hasCompletedLevel = false;
+                        for (nl in this.lInfos.nextLevels) {
+                            if (this.user.userStats.hasSeenLevel(nl.level)) {
+                                hasCompletedLevel = true;
+                                break;
+                            }
+                        }
+                        if (!hasCompletedLevel) {
+                            return false;
+                        }
+                    }
+                    if (this.inStone) {
+                        return cast(m.props.inStone, Bool);
+                    }
+                    if (m.props.inStone != null) {
+                        return !cast(m.props.inStone, Bool);
+                    }
+                    return true;
+                }
+            } else {
+                if (m.requiredDepth != null) {
+                    if (pr.Game.ME != null && (pr.Game.ME.data.bankEntranceLevel == null || this.hasRequiredDepth((cast Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).worldDepth + 1, m.requiredDepth))) {
+                        if (pr.Game.ME.data.gameTimePerLevel != null) {
+                            var58 = cast pr.Game.ME.data.gameTimePerLevel;
+                            var18 = var58[var58.length - 1] != null;
+                        } else {
+                            var18 = false;
+                        }
+                        if (var18) {
+                            var67 = cast pr.Game.ME.data.gameTimePerLevel;
+                            var87 = !this.hasRequiredDepth((cast Data.level.byId.get(var67[var67.length - 1].id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).worldDepth + 1, m.requiredDepth);
+                        } else {
+                            var87 = false;
+                        }
+                    } else {
+                        var87 = true;
+                    }
+                } else {
+                    var87 = false;
+                }
+                if (var87) {
+                    return false;
+                }
+                if ((m : Data.Level_mobs).requiredLevel != null) {
+                    if (pr.Game.ME != null) {
+                        var97 = ([] : Array<{ var id: String; var t: Float; }>);
+                        for (var103 in pr.Game.ME.data.gameTimePerLevel) {
+                            if (var103.id == m.requiredLevel) {
+                                var97.push(var103);
+                            }
+                        }
+                        var110 = var97.length == 0;
+                    } else {
+                        var110 = true;
+                    }
+                } else {
+                    var110 = false;
+                }
+                if (var110) {
+                    return false;
+                }
+                if (this.lInfos.dlc == "Purple" && (m : Data.Level_mobs).mob.dlc != "Purple") {
+                    hasCompletedLevel = false;
+                    for (nl in this.lInfos.nextLevels) {
+                        if (this.user.userStats.hasSeenLevel(nl.level)) {
+                            hasCompletedLevel = true;
+                            break;
+                        }
+                    }
+                    if (!hasCompletedLevel) {
+                        return false;
+                    }
+                }
+                if (this.inStone) {
+                    return cast(m.props.inStone, Bool);
+                }
+                if (m.props.inStone != null) {
+                    return !cast(m.props.inStone, Bool);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public function getAvailableMobs(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Array<Dynamic> {
+        var var3: Array<{ @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }> = ([] : Array<{ @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }>);
+        for (var12 in this.lInfos.mobs) {
+            if (this.filterAvailableMobs(var12)) {
+                var3.push(var12);
+            }
+        }
+        var var23: Array<Pkg_level_MobsGen_MobGenInfos> = ([] : Array<Pkg_level_MobsGen_MobGenInfos>);
+        for (var27 in var3) {
+            var23.push(Pkg_level_MobsGen_MobGenInfos.fromCdb(var27));
+        }
+        var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = var23;
+        if (extraMobs != null) {
+            avMobs = cast extraMobs.concat(var23);
+        }
+        return avMobs;
+    }
+
+    public function placeSingleRoomMobs(m: Pkg_level_MobsGen_MobGenInfos, singleRoomsUsed: haxe.ds.IntMap<Dynamic>): Bool {
+        var item2: Room;
+        var countParents2: Int;
+        var var19: Bool;
+        var var127: tool.DecisionHelper.DecisionElement;
+        var var152: tool.DecisionHelper.DecisionElement;
+        var rseed2: Rand;
+        var var166: Float;
+        var var213: Float;
+        var var268: Null<Int>;
+        var var282: String;
+        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.rooms : Array<Dynamic>));
+        var dhElementsCount: Int = dh.elementsCount;
+        for (var10 in 0...dhElementsCount) {
+            if (!dh.all[var10].out && singleRoomsUsed.exists((dh.all[var10].item : Room).id)) {
+                dh.all[var10].out = true;
+            }
+        }
+        var dhElementsCount2: Int = dh.elementsCount;
+        for (var66 in 0...dhElementsCount2) {
+            if (!dh.all[var66].out) {
+                item2 = dh.all[var66].item;
+                if (item2.countParents("Combat") < m.minCombatsBefore) {
+                    if (m.maxCombatsBefore >= 0) {
+                        countParents2 = item2.countParents("Combat");
+                        var19 = m.maxCombatsBefore < countParents2;
+                    } else {
+                        var19 = true;
+                    }
+                } else {
+                    var19 = false;
+                }
+            } else {
+                var19 = false;
+            }
+            if (var19) {
+                dh.all[var66].out = true;
+            }
+        }
+        var dhElementsCount3: Int = dh.elementsCount;
+        for (var95 in 0...dhElementsCount3) {
+            if (!dh.all[var95].out) {
+                if ((dh.all[var95].item : Room).rType != "Combat") {
+                    dh.all[var95].out = true;
+                }
+            }
+        }
+        var dhElementsCount4: Int = dh.elementsCount;
+        for (var118 in 0...dhElementsCount4) {
+            if (!dh.all[var118].out) {
+                var127 = dh.all[var118];
+                var127.score += Std.int(cast(this.roomMaxMobs.get(dh.all[var118].item), Int) * 0.5);
+            }
+        }
+        var dhElementsCount5: Int = dh.elementsCount;
+        for (var143 in 0...dhElementsCount5) {
+            if (!dh.all[var143].out) {
+                var152 = dh.all[var143];
+                dh.all[var143].item;
+                rseed2 = this.rseed;
+                var166 = (rseed2.seed * 16807.0) % 2147483647.0;
+                rseed2.seed = var166;
+                var152.score += ((Std.int(var166) & 1073741823) : Int) % 4;
+            }
+        }
+        var r: Room = dh.getBest();
+        if (r == null) {
+            var var177: Null<Int> = 16711680;
+            if (var177 == null) {
+                var177 = 16777215;
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: Std.string("ERROR: couldn't place single room mob " + m.mobId), icon: null, c: cast(var177, Int) });
+            return false;
+        }
+        singleRoomsUsed.set(r.id, true);
+        var var192: String = " Selected room: " + Std.string(r);
+        var var194: Null<Int> = 65535;
+        if (var194 == null) {
+            var194 = 16777215;
+        }
+        level.MobsGen.LAST_LOG.push(cast { str: Std.string(var192), icon: null, c: cast(var194, Int) });
+        var var210: Float = cast(this.roomMaxMobs.get(r), Int) * 0.66;
+        if (m.singleRoomRatio < 0.0) {
+            var213 = 1.0;
+        } else {
+            var213 = m.singleRoomRatio;
+        }
+        var var214: Float = var210 * var213;
+        var n: Int = Std.int((var214 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0)));
+        if (m.cdbProps != null && m.maxSpawn != null && cast(m.maxSpawn, Int) < n) {
+            n = cast(m.maxSpawn, Int);
+        }
+        var placed: Int = 0;
+        var i: Int = 0;
+        while (i < n) {
+            i++;
+            var pf: Pkg_level_MobsGen_MobPlatform = this.pickBestPlatform(m, r);
+            if (pf == null) {
+                return false;
+            }
+            var pfMobs: Array<Pkg_level_MobsGen_MobGenInfos> = cast pf.mobs;
+            pf.mobs.push(m);
+            var pfMaxMobs2: haxe.ds.IntMap<Float> = this.pfMaxMobs;
+            var pfCollY: Int = pf.collY;
+            var var230: Int = pf.left + pf.collY * 10000;
+            var pfCollY2: Int = pf.collY;
+            var get2: Dynamic = this.pfMaxMobs.get(pf.left + pf.collY * 10000);
+            var var236: Float = cast(get2, Float);
+            var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
+            var byId2: haxe.ds.StringMap<Dynamic> = dataMob.byId;
+            var get3: Dynamic = dataMob.byId.get(m.mobId);
+            var var45: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = get3;
+            var pfCost2: Float = var45.pfCost;
+            pfMaxMobs2.set(var230, var236 - var45.pfCost);
+            placed++;
+        }
+        this.totalMobCount -= placed;
+        var ratio: Float = placed / n;
+        var var263: String = m.mobId + " => " + placed + "/" + n + " IN " + Std.string(r);
+        var mob2: h2d.Tile = Assets.getMob(m.mobId);
+        if (ratio <= 0.25) {
+            var268 = 16711680;
+        } else {
+            if (ratio < 1.0) {
+                var268 = 16767232;
+            } else {
+                var268 = 65280;
+            }
+        }
+        if (var268 == null) {
+            var268 = 16777215;
+        }
+        var var275: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.MobsGen.LAST_LOG;
+        if (placed < n) {
+            var282 = " (WARNING: " + (n - placed) + " missing)";
+        } else {
+            var282 = "";
+        }
+        var275.push({ str: Std.string(var263 + var282), icon: mob2, c: cast(var268, Int) });
+        return true;
+    }
+
+    public function placeClassicMobs(m: Pkg_level_MobsGen_MobGenInfos, quantitySum: Float): Bool {
+        var var23: Bool;
+        var n2: Null<Int>;
+        var typeof2: Type.ValueType;
+        var rseed4: Rand;
+        var dyn: Int;
+        var dyn2: Int;
+        var var148: Float;
+        var i1: Int;
+        var m2: Pkg_level_MobsGen_MobGenInfos;
+        var pfMaxMobs3: haxe.ds.IntMap<Float>;
+        var var169: Int;
+        var get4: Float;
+        var mobById: haxe.ds.StringMap<Dynamic>;
+        var m2MobId: String;
+        var get5: Dynamic;
+        var var184: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
+        var pfCost3: Float;
+        var var226: String;
+        var var231: Null<Int>;
+        var rseed2: Rand = this.rseed;
+        var var62: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+        rseed2.seed = var62;
+        var var74: Float = this.totalMobCount * (0.95 + ((Std.int(var62) & 1073741823) : Int) % 10007 / 10007.0 * 0.10000000000000009) * m.quantityFactor / quantitySum;
+        var n: Int = Std.int((var74 > 0.0 ? var74 + 0.5 : (var74 < 0.0 ? var74 - 0.5 : 0.0)));
+        if (m.quantityFactor > 0.0 && n == 0) {
+            n = 1;
+        }
+        if (m.maxSpawn != null && cast(m.maxSpawn, Int) < n) {
+            n = cast(m.maxSpawn, Int);
+        }
+        if (n <= 0) {
+            return false;
+        }
+        var placed: Int = 0;
+        var i: Int = 0;
+        while (i < n) {
+            i++;
+            if (m.cdbProps != null && m.cdbProps.spawnChance != null) {
+                var rseed3: Rand = this.rseed;
+                var var93: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = var93;
+                var23 = ((Std.int(var93) & 1073741823) : Int) % 10007 / 10007.0 > cast(m.cdbProps.spawnChance, Float);
+            } else {
+                var23 = false;
+            }
+            if (var23) {
+                continue;
+            }
+            var pf: Pkg_level_MobsGen_MobPlatform = this.pickBestPlatform(m, null);
+            if (pf == null) {
+                break;
+            }
+            placed++;
+            pf.mobs.push(m);
+            var pfMaxMobs2: haxe.ds.IntMap<Float> = this.pfMaxMobs;
+            var var107: Int = pf.left + pf.collY * 10000;
+            var get2: Float = cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float);
+            var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
+            var byId2: haxe.ds.StringMap<Dynamic> = dataMob.byId;
+            var get3: Dynamic = dataMob.byId.get(m.mobId);
+            var var36: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = get3;
+            var pfCost2: Float = var36.pfCost;
+            pfMaxMobs2.set(var107, get2 - var36.pfCost);
+            if (m.spawnWith != null) {
+                for (companion in m.spawnWith) {
+                    if (companion.number == null) {
+                        n2 = 1;
+                    } else {
+                        typeof2 = Type.typeof(companion.number);
+                        switch (typeof2) {
+                            case TInt, TFloat:
+                                n2 = companion.number;
+                            case TClass(enumParam251):
+                                if (enumParam251 == hl.types.ArrayBase) {
+                                    if (cast((companion.number : Dynamic).length, Float) > 1.0) {
+                                        rseed4 = this.rseed;
+                                        dyn = cast(companion.number[0], Int);
+                                        dyn2 = cast(companion.number[1], Int);
+                                        var148 = (rseed4.seed * 16807.0) % 2147483647.0;
+                                        rseed4.seed = var148;
+                                        n2 = dyn + ((Std.int(var148) & 1073741823) : Int) % ((dyn2 - dyn + 1) : Int);
+                                    } else {
+                                        n2 = cast(companion.number[0], Int);
+                                    }
+                                } else {
+                                    n2 = 1;
+                                }
+                            default:
+                                n2 = 1;
+                        }
+                    }
+                    i1 = 0;
+                    while (i1 < cast(n2, Int)) {
+                        i1++;
+                        m2 = new Pkg_level_MobsGen_MobGenInfos(companion.type, 1.0);
+                        pf.mobs.push(m2);
+                        pfMaxMobs3 = this.pfMaxMobs;
+                        var169 = pf.left + pf.collY * 10000;
+                        get4 = cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float);
+                        mobById = Data.mob.byId;
+                        m2MobId = m2.mobId;
+                        get5 = mobById.get(m2.mobId);
+                        var184 = get5;
+                        pfCost3 = var184.pfCost;
+                        pfMaxMobs3.set(var169, get4 - var184.pfCost);
+                    }
+                }
+            }
+        }
+        var ratio: Float = placed / n;
+        var logText: String = "" + m.mobId;
+        if (m.spawnWith != null) {
+            var var194: Array<String> = ([] : Array<String>);
+            for (var38 in m.spawnWith) {
+                var194.push(var38.type);
+            }
+            var companionList: String = var194.join(", ");
+            if (m.spawnWith.length > 0) {
+                logText = logText + " (with " + companionList + ")";
+            }
+        }
+        var var218: String = ' => $placed/$n';
+        if (placed < n) {
+            var226 = " (WARNING: " + (n - placed) + " missing)";
+        } else {
+            var226 = "";
+        }
+        logText = logText + var218 + var226;
+        var mob2: h2d.Tile = Assets.getMob(m.mobId);
+        if (ratio <= 0.25) {
+            var231 = 16711680;
+        } else {
+            if (ratio < 1.0) {
+                var231 = 16767232;
+            } else {
+                var231 = 65280;
+            }
+        }
+        if (var231 == null) {
+            var231 = 16777215;
+        }
+        level.MobsGen.LAST_LOG.push(cast { str: Std.string(logText), icon: mob2, c: cast(var231, Int) });
+        return true;
+    }
+
+    public function placeMobsOnPlatforms(avMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Void {
+        var p: Array<Pkg_level_MobsGen_MobPlatform>;
+        var quantitySum: Float = 0.0;
+        var m: Pkg_level_MobsGen_MobGenInfos = null;
+        for (m_it in avMobs) {
+            m = m_it;
+            if (!(m.singleRoomRatio >= 0.0)) {
+                quantitySum += m.quantityFactor;
+            }
+        }
+        this.pfPerMob = new haxe.ds.StringMap<Dynamic>();
+        var singleRoomsUsed: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
+        for (m in avMobs) {
+            p = cast this.platforms.copy();
+            Lib.shuffleArray((cast p : Array<Dynamic>), this.rseed.random);
+            this.pfPerMob.set(m.mobId, p);
+            if (m.singleRoomRatio >= 0.0) {
+                this.placeSingleRoomMobs(m, singleRoomsUsed);
+            } else {
+                this.placeClassicMobs(m, quantitySum);
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: "", icon: null, c: 16777215 });
+        }
+    }
+
+    public function getLevelMaxDist(): Int {
+        var rSpawnDistance: Int;
+        var var12: Int;
+        var levelMaxDist: Int = 0;
+        for (r in this.rooms) {
+            if (r.rType == "Combat") {
+                rSpawnDistance = r.spawnDistance;
+                if (rSpawnDistance < levelMaxDist) {
+                    var12 = levelMaxDist;
+                } else {
+                    var12 = rSpawnDistance;
+                }
+                levelMaxDist = var12;
+            }
+        }
+        return levelMaxDist;
+    }
+
+    public function fillPlacementData(placedMobs: Array<{ var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, levelMaxDist: Int): Int {
+        var idx: Int;
+        var gap: Float;
+        var var100: Float;
+        var cx: Int;
+        var rseed2: Rand;
+        var var112: Float;
+        var cy: Int;
+        var dataMob: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var byId2: haxe.ds.StringMap<Dynamic>;
+        var get2: Dynamic;
+        var var38: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
+        var genTags2: Int;
+        var n: Int;
+        var dmgTier: Int;
+        var lifeTier: Int;
+        var extraDmg: Null<Int>;
+        var extraLife: Null<Int>;
+        var var143: Float;
+        var var152: Float;
+        var switchRoom: Room;
+        var maxDist: Int;
+        var calcDistanceCond2: Int;
+        var var200: Int;
+        var var211: Float;
+        var var228: Float;
+        var var173: Float;
+        var var186: Float;
+        var i: Int;
+        var mob: Mob;
+        var var66: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var mobById: haxe.ds.StringMap<Dynamic>;
+        var mobKind: String;
+        var get3: Dynamic;
+        var realPlacedCount: Int = 0;
+        level.MobsGen.LAST_LOG.push(cast { str: Std.string(this.platforms.length + " platforms"), icon: null, c: 16777215 });
+        for (pf in this.platforms) {
+            Lib.shuffleArray((cast pf.mobs : Array<Dynamic>), this.rseed.random);
+            idx = 0;
+            gap = ((pf.wid : Int) - 2) / pf.mobs.length;
+            for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+                var100 = Std.int(pf.left + pf.wid * 0.5) - ((pf.mobs.length : Int) - 1) * gap * 0.5 + idx * gap;
+                cx = Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0)));
+                if (gap > 2.0) {
+                    rseed2 = this.rseed;
+                    var112 = (rseed2.seed * 16807.0) % 2147483647.0;
+                    rseed2.seed = var112;
+                    cx += -1 + ((Std.int(var112) & 1073741823) : Int) % 3;
+                }
+                cy = pf.walkY;
+                dataMob = Data.mob;
+                byId2 = dataMob.byId;
+                get2 = dataMob.byId.get(m.mobId);
+                var38 = get2;
+                genTags2 = var38.genTags;
+                if (var38.genTags & 1 << 4 != 0) {
+                    cy = pf.lMap.getCeilY(cx, cy, false, false);
+                }
+                n = m.getPackCount(this.rseed.random);
+                dmgTier = pf.lMap.mobDmgTier;
+                lifeTier = pf.lMap.mobLifeTier;
+                if (this.lInfos.id == "AncientTemple") {
+                    extraDmg = Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty());
+                    extraLife = Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty(), true);
+                    var143 = cast(extraDmg, Int) * 0.5;
+                    extraDmg = Std.int((var143 > 0.0 ? var143 + 0.5 : (var143 < 0.0 ? var143 - 0.5 : 0.0)));
+                    var152 = cast(extraLife, Int) * 0.5;
+                    extraLife = Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0)));
+                    switchRoom = null;
+                    var r: Room = null;
+                    for (r_it in (cast pf.room.map.rooms : Array<Room>)) {
+                        r = r_it;
+                        if (r.rType == "AncientTempleSwitch") {
+                            switchRoom = r;
+                            break;
+                        }
+                    }
+                    if (this.inStone && switchRoom != null) {
+                        maxDist = 0;
+                        for (r in this.rooms) {
+                            calcDistanceCond2 = r.calcDistanceCond((var1) -> var1 == switchRoom);
+                            if (calcDistanceCond2 < maxDist) {
+                                var200 = maxDist;
+                            } else {
+                                var200 = calcDistanceCond2;
+                            }
+                            maxDist = var200;
+                        }
+                        var211 = cast(extraDmg, Int) + cast(extraDmg, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
+                        dmgTier += Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0)));
+                        var228 = cast(extraLife, Int) + cast(extraLife, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
+                        lifeTier += Std.int((var228 > 0.0 ? var228 + 0.5 : (var228 < 0.0 ? var228 - 0.5 : 0.0)));
+                    } else {
+                        var173 = cast(extraDmg, Int) * (pf.room.spawnDistance / levelMaxDist);
+                        dmgTier += Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0)));
+                        var186 = cast(extraLife, Int) * (pf.room.spawnDistance / levelMaxDist);
+                        lifeTier += Std.int((var186 > 0.0 ? var186 + 0.5 : (var186 < 0.0 ? var186 - 0.5 : 0.0)));
+                    }
+                } else {
+                    dmgTier = this.getDmgTier(pf.lMap, pf.room, levelMaxDist);
+                    lifeTier = this.getLifeTier(pf.lMap, pf.room, levelMaxDist);
+                }
+                i = 0;
+                while (i < n) {
+                    i++;
+                    mob = new Mob(m.mobId, cx, cy, dmgTier, lifeTier, null);
+                    mob.inStone = m.cdbProps != null && cast(m.cdbProps.inStone, Bool);
+                    mob.inEgg = m.cdbProps != null && cast(m.cdbProps.inEgg, Bool);
+                    mob.outOfStoneInstantly = m.cdbProps != null && cast(m.cdbProps.outOfStoneInstantly, Bool);
+                    pf.room.mobs.push(mob);
+                    var66 = cast {};
+                    var66.pf = pf;
+                    var66.m = mob;
+                    mobById = Data.mob.byId;
+                    mobKind = mob.kind;
+                    get3 = mobById.get(mob.kind);
+                    var66.inf = get3;
+                    placedMobs.push(var66);
+                }
+                realPlacedCount++;
+                idx++;
+            }
+        }
+        return realPlacedCount;
+    }
+
+    public function addBosses(placedMobs: Array<{ var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, realPlacedCount: Int): Int {
+        var m: Marker;
+        var k: String;
+        var dmgTier: Int;
+        var lifeTier: Int;
+        var mCx: Int;
+        var var58: Int;
+        var mCy: Int;
+        var var60: Int;
+        var mob: Mob;
+        var var29: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var mobById: haxe.ds.StringMap<Dynamic>;
+        var mobKind: String;
+        var get2: Dynamic;
+        if (!this.inStone) {
+            for (map in this.maps) {
+                for (r in (cast map.rooms : Array<Room>)) {
+                    m = r.getMarker("BossSpot", null, false);
+                    if (m == null) {
+                        continue;
+                    }
+                    k = m.mobId;
+                    dmgTier = map.mobDmgTier;
+                    lifeTier = map.mobLifeTier;
+                    if (this.lInfos.group == 4) {
+                        dmgTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty()), Int);
+                        lifeTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty(), true), Int);
+                    }
+                    mCx = m.cx;
+                    var58 = r.x + m.cx;
+                    mCy = m.cy;
+                    var60 = r.y + m.cy;
+                    mob = new Mob(k, var58, var60, dmgTier, lifeTier, null);
+                    var29 = cast {};
+                    var29.pf = null;
+                    var29.m = mob;
+                    mobById = Data.mob.byId;
+                    mobKind = mob.kind;
+                    get2 = mobById.get(mob.kind);
+                    var29.inf = get2;
+                    placedMobs.push(var29);
+                    realPlacedCount++;
+                    this.totalMobCount += 1.0;
+                    mob.boss = true;
+                    r.mobs.push(mob);
+                }
+            }
+        }
+        return realPlacedCount;
+    }
+
+    public function eliteTransform(placedMobs: Array<{ var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, isChallenge: Bool): Void {
+        var item3: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var var129: Bool;
+        var item4: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var var160: Bool;
+        var var178: tool.DecisionHelper.DecisionElement;
+        var score2: Float;
+        var item5: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var rseed3: Rand;
+        var var191: Float;
+        var var198: Float;
+        var mCx3: Null<Float>;
+        var mCy: Null<Float>;
+        var cx3: Float;
+        var cy2: Float;
+        var cx2: Float;
+        var cy3: Float;
+        var var219: Float;
+        var cx4: Float;
+        var cy4: Float;
+        var var224: Float;
+        var var225: Float;
+        var mCx: Null<Float>;
+        var mCy2: Null<Float>;
+        var cx5: Float;
+        var cy5: Float;
+        var cx6: Float;
+        var cy6: Float;
+        var var256: Float;
+        var cx7: Float;
+        var cy7: Float;
+        var var261: Float;
+        var var262: Float;
+        var mCx2: Null<Float>;
+        var mCy3: Null<Float>;
+        var cx8: Float;
+        var cy8: Float;
+        var cx9: Float;
+        var cy9: Float;
+        var var293: Float;
+        var cx10: Float;
+        var cy10: Float;
+        var var298: Float;
+        var var299: Float;
+        var m: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var rseed2: Rand = this.rseed;
+        var var76: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+        rseed2.seed = var76;
+        var n: Int = (((Std.int(var76) & 1073741823) : Int) % 10007 / 10007.0 < this.lInfos.eliteWanderChance ? 1 : 0);
+        if (this.user.br_getDifficulty() > 0 && !isChallenge && this.lInfos.group != 4 && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
+            n += this.user.br_getExtraElites();
+        }
+        if (this.user.game != null && this.user.game.data.inventory.hasItem("P_CorruptedHealing") && !isChallenge && this.lInfos.group != 4 && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
+            n += Std.int(cast((cast Data.item.byId.get("P_CorruptedHealing") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.bonus, Float));
+        }
+        var var29: Null<Int> = 14196448;
+        if (var29 == null) {
+            var29 = 16777215;
+        }
+        level.MobsGen.LAST_LOG.push(cast { str: Std.string("Required elites: " + n), icon: null, c: cast(var29, Int) });
+        var eliteSpots: Array<tool.CPoint> = new Array();
+        level.MobsGen.LAST_ELITES = 0;
+        while (n > 0) {
+            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast placedMobs : Array<Dynamic>));
+            var dhElementsCount: Int = dh.elementsCount;
+            for (var41 in 0...dhElementsCount) {
+                if (!dh.all[var41].out) {
+                    item3 = dh.all[var41].item;
+                    var129 = !(item3.inf.canBeElite && !item3.m.elite);
+                } else {
+                    var129 = false;
+                }
+                if (var129) {
+                    dh.all[var41].out = true;
+                }
+            }
+            var dhElementsCount2: Int = dh.elementsCount;
+            for (var138 in 0...dhElementsCount2) {
+                if (!dh.all[var138].out) {
+                    item4 = dh.all[var138].item;
+                    var160 = item4.pf.room.spawnDistance < (item4.pf.lMap.id != "PrisonDepths" && item4.pf.lMap.id != "PrisonCorrupt" ? 3 : 6);
+                } else {
+                    var160 = false;
+                }
+                if (var160) {
+                    dh.all[var138].out = true;
+                }
+            }
+            var dhElementsCount3: Int = dh.elementsCount;
+            for (var169 in 0...dhElementsCount3) {
+                if (!dh.all[var169].out) {
+                    var178 = dh.all[var169];
+                    score2 = var178.score;
+                    item5 = dh.all[var169].item;
+                    rseed3 = this.rseed;
+                    var191 = (rseed3.seed * 16807.0) % 2147483647.0;
+                    rseed3.seed = var191;
+                    var198 = ((Std.int(var191) & 1073741823) : Int) % 10007 / 10007.0;
+                    for (var57 in eliteSpots) {
+                        mCx3 = (item5.m.cx : Float);
+                        mCy = (item5.m.cy : Float);
+                        if (null != null) {
+                            cx3 = var57.cx;
+                            cy2 = var57.cy;
+                            cx2 = null.cx;
+                            cy3 = null.cy;
+                            var219 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
+                        } else {
+                            cx4 = var57.cx;
+                            cy4 = var57.cy;
+                            var224 = cast(mCx3, Float);
+                            var225 = cast(mCy, Float);
+                            var219 = Math.sqrt((cx4 - var224) * (cx4 - var224) + (cy4 - var225) * (cy4 - var225));
+                        }
+                        if (var219 <= 10.0) {
+                            var198 += -100.0;
+                        } else {
+                            mCx = (item5.m.cx : Float);
+                            mCy2 = (item5.m.cy : Float);
+                            if (null != null) {
+                                cx5 = var57.cx;
+                                cy5 = var57.cy;
+                                cx6 = null.cx;
+                                cy6 = null.cy;
+                                var256 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
+                            } else {
+                                cx7 = var57.cx;
+                                cy7 = var57.cy;
+                                var261 = cast(mCx, Float);
+                                var262 = cast(mCy2, Float);
+                                var256 = Math.sqrt((cx7 - var261) * (cx7 - var261) + (cy7 - var262) * (cy7 - var262));
+                            }
+                            if (var256 <= 20.0) {
+                                var198 += -20.0;
+                            } else {
+                                mCx2 = (item5.m.cx : Float);
+                                mCy3 = (item5.m.cy : Float);
+                                if (null != null) {
+                                    cx8 = var57.cx;
+                                    cy8 = var57.cy;
+                                    cx9 = null.cx;
+                                    cy9 = null.cy;
+                                    var293 = Math.sqrt((cx8 - cx9) * (cx8 - cx9) + (cy8 - cy9) * (cy8 - cy9));
+                                } else {
+                                    cx10 = var57.cx;
+                                    cy10 = var57.cy;
+                                    var298 = cast(mCx2, Float);
+                                    var299 = cast(mCy3, Float);
+                                    var293 = Math.sqrt((cx10 - var298) * (cx10 - var298) + (cy10 - var299) * (cy10 - var299));
+                                }
+                                if (var293 <= 40.0) {
+                                    var198 += -5.0;
+                                }
+                            }
+                        }
+                    }
+                    var178.score = score2 + var198;
+                }
+            }
+            var best: Dynamic = dh.getBest();
+            m = best;
+            if (m != null) {
+                var var321: String = 'Elite: ${m.m.kind} room=${Std.string(m.pf.room)}';
+                var var323: Null<Int> = 12542413;
+                if (var323 == null) {
+                    var323 = 16777215;
+                }
+                level.MobsGen.LAST_LOG.push(cast { str: Std.string(var321), icon: null, c: cast(var323, Int) });
+                m.m.elite = true;
+                eliteSpots.push(new tool.CPoint(m.m.cx, m.m.cy));
+                level.MobsGen.LAST_ELITES++;
+            }
+            n--;
+        }
+    }
+
+    public function addElites(placedMobs: Array<{ var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>): Void {
+        var var11: Bool;
+        var m: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var r: Room;
+        var roomMobs1: Array<Dynamic>;
+        var dh: tool.DecisionHelper;
+        var dhElementsCount: Int;
+        var item2: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+        var var100: Bool;
+        var var114: String;
+        var var12: Null<Int>;
+        var var3: Null<Int> = 11;
+        var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+        if (var3 != null) {
+            var11 = lInfosFlagsProps.genFlags & 1 << cast(var3, Int) != 0;
+        } else {
+            if (null != null) {
+                var11 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+            } else {
+                if (null != null) {
+                    var11 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                } else {
+                    if (null != null) {
+                        var11 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                    } else {
+                        var11 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                    }
+                }
+            }
+        }
+        if (var11) {
+            var mobsPerRooms: haxe.ds.IntMap<Array<Dynamic>> = new haxe.ds.IntMap<Array<Dynamic>>();
+            var m: { var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; } = null;
+            for (m_it in placedMobs) {
+                m = m_it;
+                r = m.pf.lMap.getRoomAt(m.m.cx, m.m.cy);
+                if (r != null) {
+                    if (mobsPerRooms.get(r.id) == null) {
+                        mobsPerRooms.set(r.id, ([] : Array<{ var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>));
+                    }
+                    (mobsPerRooms.get(r.id) : Array<Dynamic>).push(m);
+                }
+            }
+            var roomMobs: { function hasNext(): Bool; function next(): Array<Dynamic>; } = mobsPerRooms.iterator();
+            while (roomMobs.hasNext()) {
+                roomMobs1 = roomMobs.next();
+                dh = new tool.DecisionHelper((cast roomMobs1 : Array<Dynamic>));
+                dhElementsCount = dh.elementsCount;
+                for (var87 in 0...dhElementsCount) {
+                    if (!dh.all[var87].out) {
+                        item2 = dh.all[var87].item;
+                        var100 = !(item2.inf.canBeElite && !item2.m.elite);
+                    } else {
+                        var100 = false;
+                    }
+                    if (var100) {
+                        dh.all[var87].out = true;
+                    }
+                }
+                m = dh.getBest();
+                if (m != null) {
+                    var114 = 'Elite: ${m.m.kind} room=${Std.string(m.pf.room)}';
+                    var12 = 12542413;
+                    if (var12 == null) {
+                        var12 = 16777215;
+                    }
+                    level.MobsGen.LAST_LOG.push(cast { str: Std.string(var114), icon: null, c: cast(var12, Int) });
+                    m.m.elite = true;
+                    level.MobsGen.LAST_ELITES++;
+                }
+            }
+        }
+    }
+
+    public function processRoomMarkers(levelMaxDist: Int): Void {
+        var dmgTier: Int;
+        var lifeTier: Int;
+        var mKind: String;
+        var id: String;
+        var ar: Array<String>;
+        var var19: Array<{ @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }>;
+        var var92: Int;
+        var lInfosMobs: Array<{ @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }>;
+        var var33: { @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; };
+        var br_getDifficulty2: Int;
+        var avMobs: Array<{ @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }>;
+        var mobMap: haxe.Constraints.IMap<Dynamic, Dynamic>;
+        var var104: Int;
+        var m1: { @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; };
+        var all: Array<{ var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>;
+        var var115: Int;
+        var mobAll: Array<{ var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>;
+        var var41: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
+        var cx: Int;
+        var cy: Int;
+        var mob: Mob;
+        var var160: Null<Int>;
+        var mob2: Mob;
+        var var219: Null<Int>;
+        if (!this.inStone) {
+            for (map in this.maps) {
+                for (r in (cast map.rooms : Array<Room>)) {
+                    dmgTier = this.getDmgTier(map, r, levelMaxDist);
+                    lifeTier = this.getLifeTier(map, r, levelMaxDist);
+                    for (m in (cast r.markers : Array<Marker>)) {
+                        mKind = m.kind;
+                        switch (mKind) {
+                            case "EliteShrine":
+                                id = m.mobId;
+                                if (this.lInfos.group == 4 && r.rType == "Boss") {
+                                    ar = ["Hammer", "Archer", "Grenader", "Hooker", "AxeThrower", "PirateChief", "Mage360"];
+                                    id = this.rseed.arrayPick((cast ar : Array<Dynamic>));
+                                }
+                                if (id == null) {
+                                    var19 = ([] : Array<{ @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }>);
+                                    var92 = 0;
+                                    lInfosMobs = cast this.lInfos.mobs;
+                                    while (true) {
+                                        if (var92 >= lInfosMobs.length) {
+                                            break;
+                                        }
+                                        var33 = lInfosMobs[var92];
+                                        var92++;
+                                        if (this.user.br_getDifficulty() >= var33.minDifficulty) {
+                                            if (var33.maxDifficulty != null) {
+                                                br_getDifficulty2 = this.user.br_getDifficulty();
+                                                if (cast(var33.maxDifficulty, Int) < br_getDifficulty2) {
+                                                    continue;
+                                                }
+                                            }
+                                            var19.push(var33);
+                                        }
+                                    }
+                                    avMobs = var19;
+                                    mobMap = new haxe.ds.StringMap<Dynamic>();
+                                    var104 = 0;
+                                    while (true) {
+                                        if (var104 >= avMobs.length) {
+                                            break;
+                                        }
+                                        m1 = avMobs[var104];
+                                        var104++;
+                                        mobMap.set(m1.mob, true);
+                                    }
+                                    all = ([] : Array<{ var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>);
+                                    var115 = 0;
+                                    mobAll = (cast (Data.mob.all));
+                                    while (true) {
+                                        if (var115 >= mobAll.length) {
+                                            break;
+                                        }
+                                        var41 = mobAll[var115];
+                                        var115++;
+                                        if (mobMap.exists(var41.id) && var41.canBeElite && var41.active) {
+                                            all.push(var41);
+                                        }
+                                    }
+                                    if (all.length == 0) {
+                                        return;
+                                    }
+                                    id = (cast this.rseed.arrayPick((cast all : Array<Dynamic>)) : { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).id;
+                                }
+                                cx = r.x + m.cx + (m.width >> 1);
+                                cy = r.y + m.cy + m.height - 1;
+                                mob = new Mob(id, cx, cy, dmgTier, lifeTier, true);
+                                mob.disableEliteSkill = m.customId == "noSkill";
+                                mob.inShrine = true;
+                                if (m.itemId != null) {
+                                    mob.loots.push(LootType.InvItem(tool.InventItem.fromItem(m.itemId, null)));
+                                }
+                                r.mobs.push(mob);
+                                level.MobsGen.LAST_ELITES++;
+                                var160 = 12935935;
+                                if (var160 == null) {
+                                    var160 = 16777215;
+                                }
+                                level.MobsGen.LAST_LOG.push(cast { str: Std.string('Elite Jail $id at $cx,$cy'), icon: null, c: cast(var160, Int) });
+                            case "ForcedMob":
+                                id = m.mobId;
+                                if (id == null) {
+                                    throw "missing mob id in ForcedMob in " + Std.string(r);
+                                }
+                                cx = r.x + m.cx + (m.width >> 1);
+                                cy = r.y + m.cy + m.height - 1;
+                                mob2 = new Mob(id, cx, cy, dmgTier, lifeTier, m.customId == "elite");
+                                if (mob2.elite) {
+                                    mob2.disableEliteSkill = true;
+                                }
+                                if (m.itemId != null) {
+                                    mob2.loots.push(LootType.InvItem(tool.InventItem.fromItem(m.itemId, null)));
+                                }
+                                r.mobs.push(mob2);
+                                if (mob2.elite) {
+                                    level.MobsGen.LAST_ELITES++;
+                                }
+                                if (m.dir != 0) {
+                                    mob2.dir = m.dir;
+                                }
+                                var219 = 12935935;
+                                if (var219 == null) {
+                                    var219 = 16777215;
+                                }
+                                level.MobsGen.LAST_LOG.push(cast { str: Std.string('Forced mob $id at $cx,$cy'), icon: null, c: cast(var219, Int) });
+                            default:
+                                continue;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public function generate(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Void {
+        var var98: Null<Int>;
+        var var153: Null<Int>;
+        var isChallenge: Bool = this.lInfos.group == 3;
+        if (isChallenge) {
+            var var8: Null<Int> = 65484;
+            if (var8 == null) {
+                var8 = 16777215;
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: "CHALLENGE MODE", icon: null, c: cast(var8, Int) });
+        }
+        if (this.lInfos.group == 4) {
+            var var40: Null<Int> = 65484;
+            if (var40 == null) {
+                var40 = 16777215;
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: "SCORING MODE", icon: null, c: cast(var40, Int) });
+        }
+        level.MobsGen.LAST_LOG.push(cast { icon: null, str: "------------------------------------------------------", c: 4935796 });
+        var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = cast this.getAvailableMobs(extraMobs);
+        this.placeMobsOnPlatforms(avMobs);
+        var levelMaxDist: Int = this.getLevelMaxDist();
+        var placedMobs: Array<{ var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }> = ([] : Array<{ var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>);
+        var realPlacedCount: Int = this.fillPlacementData(placedMobs, levelMaxDist);
+        realPlacedCount = this.addBosses(placedMobs, realPlacedCount);
+        var totalMobCount2: Float = this.totalMobCount;
+        var r: Float = realPlacedCount / Std.int((totalMobCount2 > 0.0 ? totalMobCount2 + 0.5 : (totalMobCount2 < 0.0 ? totalMobCount2 - 0.5 : 0.0)));
+        if (this.inStone) {
+            var totalMobCount3: Float = this.totalMobCount;
+            var var79: String = 'Placed IN STONE =$realPlacedCount/${Std.int((totalMobCount3 > 0.0 ? totalMobCount3 + 0.5 : (totalMobCount3 < 0.0 ? totalMobCount3 - 0.5 : 0.0)))} (';
+            var var83: Float = Math.pow(10.0, 1.0);
+            var var84: Float = r * 100.0 * var83;
+            var var95: String = var79 + (Std.int((r * 100.0 * var83 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0))) / var83) + "%)";
+            if (r == 1.0) {
+                var98 = 65280;
+            } else {
+                if (r > 0.8) {
+                    var98 = 16762368;
+                } else {
+                    var98 = 16711680;
+                }
+            }
+            if (var98 == null) {
+                var98 = 16777215;
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: Std.string(var95), icon: null, c: cast(var98, Int) });
+        } else {
+            var totalMobCount4: Float = this.totalMobCount;
+            var var130: String = 'Placed=$realPlacedCount/${Std.int((totalMobCount4 > 0.0 ? totalMobCount4 + 0.5 : (totalMobCount4 < 0.0 ? totalMobCount4 - 0.5 : 0.0)))} (';
+            var var135: Float = Math.pow(10.0, 1.0);
+            var var136: Float = r * 100.0 * var135;
+            var var150: String = var130 + (Std.int((r * 100.0 * var135 > 0.0 ? var136 + 0.5 : (var136 < 0.0 ? var136 - 0.5 : 0.0))) / var135) + "%)";
+            if (r == 1.0) {
+                var153 = 65280;
+            } else {
+                if (r > 0.8) {
+                    var153 = 16762368;
+                } else {
+                    var153 = 16711680;
+                }
+            }
+            if (var153 == null) {
+                var153 = 16777215;
+            }
+            level.MobsGen.LAST_LOG.push(cast { str: Std.string(var150), icon: null, c: cast(var153, Int) });
+        }
+        level.MobsGen.LAST_LOG.push(cast { icon: null, str: "------------------------------------------------------", c: 4935796 });
+        level.MobsGen.LAST_TOTAL = realPlacedCount;
+        this.eliteTransform(placedMobs, isChallenge);
+        this.addElites(placedMobs);
+        this.processRoomMarkers(levelMaxDist);
+    }
+
+    public function hasRequiredDepth(levelDepth: Int, depthList: Array<Dynamic>): Bool {
+        for (depth in depthList) {
+            if (cast(depth, Float) == levelDepth) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public function getDmgTier(map: LevelMap, room: Room, levelMaxDist: Int): Int {
+        var var19: String;
+        var dmgTier: Int = map.mobDmgTier;
+        var dmgExtra: Int = 0;
+        if (this.lInfos.id == "Bank") {
+            var19 = this.user.game.data.bankReplacedLevel;
+        } else {
+            var19 = this.lInfos.id;
+        }
+        dmgExtra = cast(Cdb.getExtraMobTierValue(var19, this.user.br_getDifficulty()), Int);
+        dmgExtra *= room.spawnDistance;
+        var var22: Float = dmgExtra / levelMaxDist;
+        return dmgTier + Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0)));
+    }
+
+    public function getLifeTier(map: LevelMap, room: Room, levelMaxDist: Int): Int {
+        var var20: String;
+        var lifeTier: Int = map.mobLifeTier;
+        var lifeExtra: Int = 0;
+        if (this.lInfos.id == "Bank") {
+            var20 = this.user.game.data.bankReplacedLevel;
+        } else {
+            var20 = this.lInfos.id;
+        }
+        lifeExtra = cast(Cdb.getExtraMobTierValue(var20, this.user.br_getDifficulty(), true), Int);
+        lifeExtra *= room.spawnDistance;
+        var var23: Float = lifeExtra / levelMaxDist;
+        return lifeTier + Std.int((var23 > 0.0 ? var23 + 0.5 : (var23 < 0.0 ? var23 - 0.5 : 0.0)));
+    }
+
+    public function pickBestPlatform(lmob: Pkg_level_MobsGen_MobGenInfos, r: Room): Pkg_level_MobsGen_MobPlatform {
+        var var75: tool.DecisionHelper.DecisionElement;
+        var var97: tool.DecisionHelper.DecisionElement;
+        var dhElementsCount5: Int;
+        var item2: Pkg_level_MobsGen_MobPlatform;
+        var var166: tool.DecisionHelper.DecisionElement;
+        var dhElementsCount6: Int;
+        var var187: tool.DecisionHelper.DecisionElement;
+        var var213: tool.DecisionHelper.DecisionElement;
+        var rseed2: Rand;
+        var var227: Float;
+        var mob: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(lmob.mobId);
+        var mPlatforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
+        for (var20 in (cast this.pfPerMob.get(mob.id) : Array<Pkg_level_MobsGen_MobPlatform>)) {
+            if (this.testMobConstraint(var20, lmob)) {
+                mPlatforms.push(var20);
+            }
+        }
+        this.pfPerMob.set(mob.id, mPlatforms);
+        if (mPlatforms.length == 0) {
+            return null;
+        }
+        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast mPlatforms : Array<Dynamic>));
+        if (r != null) {
+            var dhElementsCount: Int = dh.elementsCount;
+            for (var47 in 0...dhElementsCount) {
+                if (!dh.all[var47].out) {
+                    if ((dh.all[var47].item : Pkg_level_MobsGen_MobPlatform).room != r) {
+                        dh.all[var47].out = true;
+                    }
+                }
+            }
+        }
+        var dhElementsCount2: Int = dh.elementsCount;
+        for (var66 in 0...dhElementsCount2) {
+            if (!dh.all[var66].out) {
+                var75 = dh.all[var66];
+                var75.score += (dh.all[var66].item : Pkg_level_MobsGen_MobPlatform).wid * 0.6;
+            }
+        }
+        var dhElementsCount3: Int = dh.elementsCount;
+        for (var88 in 0...dhElementsCount3) {
+            if (!dh.all[var88].out) {
+                var97 = dh.all[var88];
+                var97.score += this.countTotal(null, dh.all[var88].item) * -10.0;
+            }
+        }
+        if (mob.genTags & 1 << 8 != 0) {
+            var dhElementsCount4: Int = dh.elementsCount;
+            for (var121 in 0...dhElementsCount4) {
+                if (!dh.all[var121].out && __anon_32570(dh.all[var121].item)) {
+                    dh.all[var121].out = true;
+                }
+            }
+        } else {
+            if (mob.genTags & 1 << 0 != 0) {
+                dhElementsCount5 = dh.elementsCount;
+                for (var150 in 0...dhElementsCount5) {
+                    if (!dh.all[var150].out) {
+                        item2 = dh.all[var150].item;
+                        var166 = dh.all[var150];
+                        var166.score += (item2.wid < 7 ? 10.0 : (item2.wid > 10 ? -5.0 : 0.0));
+                    }
+                }
+            } else {
+                dhElementsCount6 = dh.elementsCount;
+                for (var178 in 0...dhElementsCount6) {
+                    if (!dh.all[var178].out) {
+                        var187 = dh.all[var178];
+                        var187.score += ((dh.all[var178].item : Pkg_level_MobsGen_MobPlatform).wid < 7 ? -15.0 : 0.0);
+                    }
+                }
+            }
+        }
+        var dhElementsCount7: Int = dh.elementsCount;
+        for (var204 in 0...dhElementsCount7) {
+            if (!dh.all[var204].out) {
+                var213 = dh.all[var204];
+                dh.all[var204].item;
+                rseed2 = this.rseed;
+                var227 = (rseed2.seed * 16807.0) % 2147483647.0;
+                rseed2.seed = var227;
+                var213.score += ((Std.int(var227) & 1073741823) : Int) % 10;
+            }
+        }
+        return dh.getBest();
+    }
+
+    public function testMobConstraint(pf: Pkg_level_MobsGen_MobPlatform, lm: Pkg_level_MobsGen_MobGenInfos): Bool {
+        var var107: Int;
+        var pfLMap: LevelMap;
+        var pfWalkY: Int;
+        var var113: Int;
+        var pfLMap2: LevelMap;
+        var ceilY: Int;
+        var var126: Int;
+        var pfLMap3: LevelMap;
+        var var140: Int;
+        var var43: Bool;
+        var var44: SpotFlags;
+        var var146: Int;
+        var id: String;
+        var var182: Float;
+        var pftWalkY: Float;
+        var var190: Float;
+        var pfWalkY2: Float;
+        var var204: Bool;
+        var cx: Int;
+        var roomMap: LevelMap;
+        var var227: Int;
+        var var230: Bool;
+        var var233: SpotFlags;
+        var var237: Int;
+        var m: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(lm.mobId);
+        if (pf.wid < m.minPfSize) {
+            return false;
+        }
+        var n1: Int = pf.room.countParents("Combat");
+        if (n1 < lm.minCombatsBefore) {
+            return false;
+        }
+        if (lm.maxCombatsBefore >= 0 && lm.maxCombatsBefore < n1) {
+            return false;
+        }
+        var n: Float = this.countTotal(pf.room, null);
+        if (n >= cast(this.roomMaxMobs.get(pf.room), Int)) {
+            return false;
+        }
+        n1 = this.countKind(lm.mobId, pf.room, null);
+        if (!(lm.singleRoomRatio >= 0.0) && m.maxPerRoom > 0 && n1 >= m.maxPerRoom) {
+            return false;
+        }
+        n1 = this.countKind(lm.mobId, null, pf);
+        if (!(lm.singleRoomRatio >= 0.0) && m.maxPerPlatform > 0 && n1 >= m.maxPerPlatform) {
+            return false;
+        }
+        if (cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) < (cast Data.mob.byId.get(lm.mobId) : { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).pfCost) {
+            return false;
+        }
+        if (m.genTags & 1 << 4 != 0) {
+            var107 = pf.left + pf.wid - 1 + 1;
+            for (x in pf.left...var107) {
+                pfLMap = pf.lMap;
+                pfWalkY = pf.walkY;
+                if (x >= 0 && x < pfLMap.wid && pfWalkY >= 0 && pfWalkY < pfLMap.hei) {
+                    var113 = pfLMap.cellToRoom[x + pfWalkY * pfLMap.wid];
+                } else {
+                    var113 = -1;
+                }
+                pfLMap2 = pf.lMap;
+                ceilY = pf.lMap.getCeilY(x, pf.walkY, false, false);
+                if (x >= 0 && x < pfLMap2.wid && ceilY >= 0 && ceilY < pfLMap2.hei) {
+                    var126 = pfLMap2.cellToRoom[x + ceilY * pfLMap2.wid];
+                } else {
+                    var126 = -1;
+                }
+                if (var113 == var126) {
+                    pfLMap3 = pf.lMap;
+                    var140 = x + pf.lMap.getCeilY(x, pf.walkY, false, false) * pfLMap3.wid;
+                    if (var140 >= pfLMap3.fastSpots.length) {
+                        var43 = false;
+                    } else {
+                        var44 = pfLMap3.fastSpots[var140];
+                        if (var44 != null) {
+                            if (31 < 17) {
+                                var146 = var44.high;
+                            } else {
+                                var146 = var44.low;
+                            }
+                            var43 = var146 & 1 << 17 != 0;
+                        } else {
+                            var43 = false;
+                        }
+                    }
+                } else {
+                    var43 = true;
+                }
+                if (!var43 && !pf.lMap.hasMarker("DisableMobGen", x, pf.lMap.getCeilY(x, pf.walkY, false, false))) {
+                    continue;
+                }
+                return false;
+            }
+        }
+        if (lm.cdbProps != null && lm.cdbProps.minDistBetweenThem != null) {
+            id = lm.mobId;
+            for (pft in this.platforms) {
+                if (pft == pf) {
+                    continue;
+                }
+                for (m1 in (cast pft.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+                    if (m1.mobId == id) {
+                        var182 = Std.int(pft.left + pft.wid * 0.5);
+                        pftWalkY = pft.walkY;
+                        var190 = Std.int(pf.left + pf.wid * 0.5);
+                        pfWalkY2 = pf.walkY;
+                        var204 = (var182 - var190) * (var182 - var190) + (pftWalkY - pfWalkY2) * (pftWalkY - pfWalkY2) < cast(lm.cdbProps.minDistBetweenThem, Float) * cast(lm.cdbProps.minDistBetweenThem, Float);
+                    } else {
+                        var204 = false;
+                    }
+                    if (var204) {
+                        return false;
+                    }
+                }
+            }
+        }
+        if (m.minPfHeight > 0 && pf.minHeight < m.minPfHeight) {
+            return false;
+        }
+        if (lm.cdbProps != null && lm.cdbProps.inDoor != null) {
+            cx = Std.int(pf.left + pf.wid / 2.0);
+            roomMap = pf.room.map;
+            var227 = cx + pf.walkY * roomMap.wid;
+            if (var227 >= roomMap.fastSpots.length) {
+                var230 = false;
+            } else {
+                var233 = roomMap.fastSpots[var227];
+                if (var233 != null) {
+                    if (31 < 29) {
+                        var237 = var233.high;
+                    } else {
+                        var237 = var233.low;
+                    }
+                    var230 = var237 & 1 << 29 != 0;
+                } else {
+                    var230 = false;
+                }
+            }
+            if (lm.cdbProps.inDoor != var230) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function countTotal(room: Room, pf: Pkg_level_MobsGen_MobPlatform): Float {
+        var dataMob: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var byId2: haxe.ds.StringMap<Dynamic>;
+        if (pf != null) {
+            return pf.mobs.length;
+        }
+        var n: Float = 0.0;
+        for (pf2 in this.platforms) {
+            if (room != null && pf2.room != room) {
+                continue;
+            }
+            for (m in (cast pf2.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+                dataMob = Data.mob;
+                byId2 = dataMob.byId;
+                n += (cast dataMob.byId.get(m.mobId) : { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).pfCost;
+            }
+        }
+        return n;
+    }
+
+    public function countKind(k: String, room: Room, pf: Pkg_level_MobsGen_MobPlatform): Int {
+        var n: Int = 0;
+        if (pf != null) {
+            for (m in pf.mobs) {
+                if (m.mobId == k) {
+                    n++;
+                }
+            }
+        } else {
+            for (pf2 in this.platforms) {
+                if (pf2.room != room) {
+                    continue;
+                }
+                for (m in (cast pf2.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+                    if (m.mobId == k) {
+                        n++;
+                    }
+                }
+            }
+        }
+        return n;
+    }
+
+    public static function __anon_32566(): Void {
+    }
+
+    public static function __anon_32570(pf: Pkg_level_MobsGen_MobPlatform): Bool {
+        var var10: Int = pf.left + pf.wid - 1;
+        for (cx in pf.left...var10) {
+            if (pf.room.hasMarkerAt("Water", cx, pf.walkY)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

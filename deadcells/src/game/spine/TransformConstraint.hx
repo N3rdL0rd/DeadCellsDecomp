@@ -1,8 +1,9 @@
+// This file has been completely decompiled.
 package spine;
 
-class TransformConstraint {
+class TransformConstraint implements spine.Constraint {
     public var data: spine.TransformConstraintData;
-    public var bones: Array<Dynamic>;
+    public var bones: Array<spine.Bone>;
     public var target: spine.Bone;
     public var rotateMix: Float;
     public var translateMix: Float;
@@ -10,9 +11,955 @@ class TransformConstraint {
     public var shearMix: Float;
     public var temp: spine.support.math.Vector2;
 
-    public function new(arg0: spine.TransformConstraintData, arg1: spine.Skeleton) {
+    public function new(data: spine.TransformConstraintData, skeleton: spine.Skeleton) {
+        this.temp = new spine.support.math.Vector2();
+        this.shearMix = 0.0;
+        this.scaleMix = 0.0;
+        this.translateMix = 0.0;
+        this.rotateMix = 0.0;
+        if (data == null) {
+            throw new spine.support.error.IllegalArgumentException("data cannot be null.");
+        }
+        if (skeleton == null) {
+            throw new spine.support.error.IllegalArgumentException("skeleton cannot be null.");
+        }
+        this.data = data;
+        this.rotateMix = data.rotateMix;
+        this.translateMix = data.translateMix;
+        this.scaleMix = data.scaleMix;
+        this.shearMix = data.shearMix;
+        var bonesLength: Int = data.bones.length;
+        this.bones = ([] : Array<spine.Bone>);
+        for (boneData in data.bones) {
+            this.bones.push(skeleton.findBone(boneData.name));
+        }
+        var targetName: String = data.target.name;
+        this.target = skeleton.findBone(targetName);
     }
 
     public function update(): Void {
+        var rotateMix2: Float;
+        var translateMix2: Float;
+        var scaleMix2: Float;
+        var shearMix2: Float;
+        var target2: spine.Bone;
+        var parent2: spine.Bone;
+        var a2: Float;
+        var b2: Float;
+        var c2: Float;
+        var d2: Float;
+        var var86: Float;
+        var var89: Float;
+        var var91: Float;
+        var var101: Float;
+        var var102: Float;
+        var var21: Float;
+        var var22: Float;
+        var var104: Float;
+        var var108: Float;
+        var var112: Float;
+        var var116: Float;
+        var var126: Float;
+        var bones2: Array<spine.Bone>;
+        var var31: Int;
+        var length2: Int;
+        var var151: spine.Bone;
+        var parent3: spine.Bone;
+        var worldX2: Float;
+        var worldY2: Float;
+        var a3: Float;
+        var a4: Float;
+        var var164: Float;
+        var c3: Float;
+        var b3: Float;
+        var var172: Float;
+        var d3: Float;
+        var b4: Float;
+        var var181: Float;
+        var d4: Float;
+        var var185: Float;
+        var d5: Float;
+        var var188: Float;
+        var c4: Float;
+        var a5: Float;
+        var b5: Float;
+        var c5: Float;
+        var d6: Float;
+        var var205: Float;
+        var worldX3: Float;
+        var var208: Float;
+        var worldY3: Float;
+        var var211: Float;
+        var var222: Float;
+        var var223: Float;
+        var var224: Float;
+        var var225: Float;
+        var a6: Float;
+        var var227: Float;
+        var c6: Float;
+        var var230: Float;
+        var b6: Float;
+        var var232: Float;
+        var d7: Float;
+        var var235: Float;
+        var c7: Float;
+        var var237: Float;
+        var a7: Float;
+        var var240: Float;
+        var d8: Float;
+        var var242: Float;
+        var b7: Float;
+        var var245: Float;
+        var var255: Float;
+        var ascaleX2: Float;
+        var var281: Float;
+        var data2: spine.TransformConstraintData;
+        var var289: Float;
+        var var290: Float;
+        var data3: spine.TransformConstraintData;
+        var data4: spine.TransformConstraintData;
+        var var304: Float;
+        var var305: Float;
+        var ascaleX3: Float;
+        var var309: Float;
+        var data5: spine.TransformConstraintData;
+        var ascaleY2: Float;
+        var var319: Float;
+        var data6: spine.TransformConstraintData;
+        var var327: Float;
+        var data7: spine.TransformConstraintData;
+        var ashearX2: Float;
+        var rotateMix3: Float;
+        var translateMix3: Float;
+        var scaleMix3: Float;
+        var shearMix3: Float;
+        var target3: spine.Bone;
+        var parent4: spine.Bone;
+        var a8: Float;
+        var b8: Float;
+        var c8: Float;
+        var d9: Float;
+        var var395: Float;
+        var var398: Float;
+        var var401: Float;
+        var var412: Float;
+        var var413: Float;
+        var var414: Float;
+        var var415: Float;
+        var var420: Float;
+        var var425: Float;
+        var var430: Float;
+        var var435: Float;
+        var var445: Float;
+        var bones3: Array<spine.Bone>;
+        var var472: Int;
+        var length3: Int;
+        var var475: spine.Bone;
+        var parent5: spine.Bone;
+        var worldX4: Float;
+        var worldY4: Float;
+        var a9: Float;
+        var a10: Float;
+        var var491: Float;
+        var c9: Float;
+        var b9: Float;
+        var var499: Float;
+        var d10: Float;
+        var b10: Float;
+        var var508: Float;
+        var d11: Float;
+        var var512: Float;
+        var d12: Float;
+        var var515: Float;
+        var c10: Float;
+        var a11: Float;
+        var b11: Float;
+        var c11: Float;
+        var d13: Float;
+        var var532: Float;
+        var worldX5: Float;
+        var var535: Float;
+        var worldY5: Float;
+        var var538: Float;
+        var var549: Float;
+        var var550: Float;
+        var var551: Float;
+        var var552: Float;
+        var a12: Float;
+        var var554: Float;
+        var c12: Float;
+        var var557: Float;
+        var b12: Float;
+        var var559: Float;
+        var d14: Float;
+        var var562: Float;
+        var c13: Float;
+        var var564: Float;
+        var a13: Float;
+        var var567: Float;
+        var d15: Float;
+        var var569: Float;
+        var b13: Float;
+        var var572: Float;
+        var var582: Float;
+        var ascaleX4: Float;
+        var var608: Float;
+        var arotation2: Float;
+        var var611: Float;
+        var data8: spine.TransformConstraintData;
+        var var614: Float;
+        var var628: Float;
+        var var629: Float;
+        var ax2: Float;
+        var var632: Float;
+        var data9: spine.TransformConstraintData;
+        var ay2: Float;
+        var var639: Float;
+        var data10: spine.TransformConstraintData;
+        var var645: Float;
+        var var646: Float;
+        var ascaleX5: Float;
+        var var650: Float;
+        var data11: spine.TransformConstraintData;
+        var ascaleY3: Float;
+        var var659: Float;
+        var data12: spine.TransformConstraintData;
+        var ashearY2: Float;
+        var ashearY3: Float;
+        var var669: Float;
+        var data13: spine.TransformConstraintData;
+        var var672: Float;
+        var var682: Float;
+        var shearY2: Float;
+        var ashearX3: Float;
+        var rotateMix4: Float;
+        var translateMix4: Float;
+        var scaleMix4: Float;
+        var shearMix4: Float;
+        var target4: spine.Bone;
+        var a14: Float;
+        var b14: Float;
+        var c14: Float;
+        var d16: Float;
+        var var705: Float;
+        var var710: Float;
+        var var713: Float;
+        var bones4: Array<spine.Bone>;
+        var var715: Int;
+        var length4: Int;
+        var var718: spine.Bone;
+        var var721: Bool;
+        var a15: Float;
+        var b15: Float;
+        var c15: Float;
+        var d17: Float;
+        var var727: Float;
+        var var728: Float;
+        var var737: Float;
+        var var738: Float;
+        var temp2: spine.support.math.Vector2;
+        var data14: spine.TransformConstraintData;
+        var data15: spine.TransformConstraintData;
+        var x2: Float;
+        var y2: Float;
+        var a16: Float;
+        var var759: Float;
+        var b16: Float;
+        var var762: Float;
+        var worldX6: Float;
+        var c16: Float;
+        var var766: Float;
+        var d18: Float;
+        var var769: Float;
+        var worldY6: Float;
+        var worldX7: Float;
+        var x3: Float;
+        var worldY7: Float;
+        var y3: Float;
+        var var787: Float;
+        var data16: spine.TransformConstraintData;
+        var var793: Float;
+        var a17: Float;
+        var c17: Float;
+        var var803: Float;
+        var data17: spine.TransformConstraintData;
+        var var810: Float;
+        var b17: Float;
+        var d19: Float;
+        var var817: Float;
+        var var818: Float;
+        var var819: Float;
+        var b18: Float;
+        var d20: Float;
+        var var834: Float;
+        var var838: Float;
+        var rotateMix5: Float;
+        var translateMix5: Float;
+        var scaleMix5: Float;
+        var shearMix5: Float;
+        var target5: spine.Bone;
+        var a18: Float;
+        var b19: Float;
+        var c18: Float;
+        var d21: Float;
+        var var859: Float;
+        var var864: Float;
+        var var867: Float;
+        var bones5: Array<spine.Bone>;
+        var var869: Int;
+        var length5: Int;
+        var var872: spine.Bone;
+        var var875: Bool;
+        var a19: Float;
+        var b20: Float;
+        var c19: Float;
+        var d22: Float;
+        var var881: Float;
+        var var882: Float;
+        var var884: Float;
+        var var893: Float;
+        var var894: Float;
+        var temp3: spine.support.math.Vector2;
+        var data18: spine.TransformConstraintData;
+        var data19: spine.TransformConstraintData;
+        var x4: Float;
+        var y4: Float;
+        var a20: Float;
+        var var917: Float;
+        var b21: Float;
+        var var920: Float;
+        var worldX8: Float;
+        var c20: Float;
+        var var924: Float;
+        var d23: Float;
+        var var927: Float;
+        var worldY8: Float;
+        var worldX9: Float;
+        var worldX10: Float;
+        var var934: Float;
+        var worldY9: Float;
+        var worldY10: Float;
+        var var940: Float;
+        var a21: Float;
+        var var946: Float;
+        var c21: Float;
+        var var951: Float;
+        var var957: Float;
+        var data20: spine.TransformConstraintData;
+        var a22: Float;
+        var c22: Float;
+        var b22: Float;
+        var var970: Float;
+        var d24: Float;
+        var var975: Float;
+        var var976: Float;
+        var var981: Float;
+        var data21: spine.TransformConstraintData;
+        var b23: Float;
+        var d25: Float;
+        var b24: Float;
+        var d26: Float;
+        var var997: Float;
+        var var1000: Float;
+        var a23: Float;
+        var var1003: Float;
+        var var1005: Float;
+        var var1015: Float;
+        var var1019: Float;
+        if (this.data.local) {
+            if (this.data.relative) {
+                rotateMix2 = this.rotateMix;
+                translateMix2 = this.translateMix;
+                scaleMix2 = this.scaleMix;
+                shearMix2 = this.shearMix;
+                target2 = this.target;
+                if (!target2.appliedValid) {
+                    target2.appliedValid = true;
+                    parent2 = target2.parent;
+                    if (parent2 == null) {
+                        target2.ax = target2.worldX;
+                        target2.ay = target2.worldY;
+                        target2.arotation = Math.atan2(target2.c, target2.a) * spine.utils.SpineUtils.radDeg;
+                        target2.ascaleX = Math.sqrt(target2.a * target2.a + target2.c * target2.c);
+                        target2.ascaleY = Math.sqrt(target2.b * target2.b + target2.d * target2.d);
+                        target2.ashearX = 0.0;
+                        target2.ashearY = Math.atan2(target2.a * target2.b + target2.c * target2.d, target2.a * target2.d - target2.b * target2.c) * spine.utils.SpineUtils.radDeg;
+                    } else {
+                        a2 = parent2.a;
+                        b2 = parent2.b;
+                        c2 = parent2.c;
+                        d2 = parent2.d;
+                        var86 = 1.0 / (a2 * d2 - b2 * c2);
+                        var89 = target2.worldX - parent2.worldX;
+                        var91 = target2.worldY - parent2.worldY;
+                        target2.ax = var89 * d2 * var86 - var91 * b2 * var86;
+                        target2.ay = var91 * a2 * var86 - var89 * c2 * var86;
+                        var101 = var86 * d2;
+                        var102 = var86 * a2;
+                        var21 = var86 * b2;
+                        var22 = var86 * c2;
+                        var104 = var101 * target2.a - var21 * target2.c;
+                        var108 = var101 * target2.b - var21 * target2.d;
+                        var112 = var102 * target2.c - var22 * target2.a;
+                        var116 = var102 * target2.d - var22 * target2.b;
+                        target2.ashearX = 0.0;
+                        target2.ascaleX = Math.sqrt(var104 * var104 + var112 * var112);
+                        if (target2.ascaleX > 0.0001) {
+                            var126 = var104 * var116 - var108 * var112;
+                            target2.ascaleY = (var104 * var116 - var108 * var112) / target2.ascaleX;
+                            target2.ashearY = Math.atan2(var104 * var108 + var112 * var116, var126) * spine.utils.SpineUtils.radDeg;
+                            target2.arotation = Math.atan2(var112, var104) * spine.utils.SpineUtils.radDeg;
+                        } else {
+                            target2.ascaleX = 0.0;
+                            target2.ascaleY = Math.sqrt(var108 * var108 + var116 * var116);
+                            target2.ashearY = 0.0;
+                            target2.arotation = 90.0 - Math.atan2(var116, var108) * spine.utils.SpineUtils.radDeg;
+                        }
+                    }
+                }
+                bones2 = cast this.bones;
+                var31 = 0;
+                length2 = bones2.length;
+                while (var31 < length2) {
+                    var151 = bones2[var31];
+                    if (!var151.appliedValid) {
+                        var151.appliedValid = true;
+                        parent3 = var151.parent;
+                        if (parent3 == null) {
+                            worldX2 = var151.worldX;
+                            var151.ax = var151.worldX;
+                            worldY2 = var151.worldY;
+                            var151.ay = var151.worldY;
+                            a3 = var151.a;
+                            var151.arotation = Math.atan2(var151.c, var151.a) * spine.utils.SpineUtils.radDeg;
+                            a4 = var151.a;
+                            var164 = var151.a * var151.a;
+                            c3 = var151.c;
+                            var151.ascaleX = Math.sqrt(var164 + var151.c * var151.c);
+                            b3 = var151.b;
+                            var172 = var151.b * var151.b;
+                            d3 = var151.d;
+                            var151.ascaleY = Math.sqrt(var172 + var151.d * var151.d);
+                            var151.ashearX = 0.0;
+                            b4 = var151.b;
+                            var181 = var151.a * var151.b;
+                            d4 = var151.d;
+                            var185 = var181 + var151.c * var151.d;
+                            d5 = var151.d;
+                            var188 = var151.a * var151.d;
+                            c4 = var151.c;
+                            var151.ashearY = Math.atan2(var185, var188 - var151.b * var151.c) * spine.utils.SpineUtils.radDeg;
+                        } else {
+                            a5 = parent3.a;
+                            b5 = parent3.b;
+                            c5 = parent3.c;
+                            d6 = parent3.d;
+                            var205 = 1.0 / (a5 * d6 - b5 * c5);
+                            worldX3 = parent3.worldX;
+                            var208 = var151.worldX - parent3.worldX;
+                            worldY3 = parent3.worldY;
+                            var211 = var151.worldY - parent3.worldY;
+                            var151.ax = var208 * d6 * var205 - var211 * b5 * var205;
+                            var151.ay = var211 * a5 * var205 - var208 * c5 * var205;
+                            var222 = var205 * d6;
+                            var223 = var205 * a5;
+                            var224 = var205 * b5;
+                            var225 = var205 * c5;
+                            a6 = var151.a;
+                            var227 = var222 * var151.a;
+                            c6 = var151.c;
+                            var230 = var227 - var224 * var151.c;
+                            b6 = var151.b;
+                            var232 = var222 * var151.b;
+                            d7 = var151.d;
+                            var235 = var232 - var224 * var151.d;
+                            c7 = var151.c;
+                            var237 = var223 * var151.c;
+                            a7 = var151.a;
+                            var240 = var237 - var225 * var151.a;
+                            d8 = var151.d;
+                            var242 = var223 * var151.d;
+                            b7 = var151.b;
+                            var245 = var242 - var225 * var151.b;
+                            var151.ashearX = 0.0;
+                            var151.ascaleX = Math.sqrt(var230 * var230 + var240 * var240);
+                            if (var151.ascaleX > 0.0001) {
+                                var255 = var230 * var245 - var235 * var240;
+                                ascaleX2 = var151.ascaleX;
+                                var151.ascaleY = var255 / var151.ascaleX;
+                                var151.ashearY = Math.atan2(var230 * var235 + var240 * var245, var255) * spine.utils.SpineUtils.radDeg;
+                                var151.arotation = Math.atan2(var240, var230) * spine.utils.SpineUtils.radDeg;
+                            } else {
+                                var151.ascaleX = 0.0;
+                                var151.ascaleY = Math.sqrt(var235 * var235 + var245 * var245);
+                                var151.ashearY = 0.0;
+                                var151.arotation = 90.0 - Math.atan2(var245, var235) * spine.utils.SpineUtils.radDeg;
+                            }
+                        }
+                    }
+                    var281 = var151.arotation;
+                    if (rotateMix2 != 0.0) {
+                        data2 = this.data;
+                        var281 += (target2.arotation + this.data.offsetRotation) * rotateMix2;
+                    }
+                    var289 = var151.ax;
+                    var290 = var151.ay;
+                    if (translateMix2 != 0.0) {
+                        data3 = this.data;
+                        var289 += (target2.ax + this.data.offsetX) * translateMix2;
+                        data4 = this.data;
+                        var290 += (target2.ay + this.data.offsetY) * translateMix2;
+                    }
+                    var304 = var151.ascaleX;
+                    var305 = var151.ascaleY;
+                    if (scaleMix2 > 0.0) {
+                        ascaleX3 = target2.ascaleX;
+                        var309 = target2.ascaleX - 1.0;
+                        data5 = this.data;
+                        var304 *= (var309 + this.data.offsetScaleX) * scaleMix2 + 1.0;
+                        ascaleY2 = target2.ascaleY;
+                        var319 = target2.ascaleY - 1.0;
+                        data6 = this.data;
+                        var305 *= (var319 + this.data.offsetScaleY) * scaleMix2 + 1.0;
+                    }
+                    var327 = var151.ashearY;
+                    if (shearMix2 > 0.0) {
+                        data7 = this.data;
+                        var327 += (target2.ashearY + this.data.offsetShearY) * shearMix2;
+                    }
+                    ashearX2 = var151.ashearX;
+                    var151.updateWorldTransformWithData(var289, var290, var281, var304, var305, var151.ashearX, var327);
+                    var31++;
+                }
+            } else {
+                rotateMix3 = this.rotateMix;
+                translateMix3 = this.translateMix;
+                scaleMix3 = this.scaleMix;
+                shearMix3 = this.shearMix;
+                target3 = this.target;
+                if (!target3.appliedValid) {
+                    target3.appliedValid = true;
+                    parent4 = target3.parent;
+                    if (parent4 == null) {
+                        target3.ax = target3.worldX;
+                        target3.ay = target3.worldY;
+                        target3.arotation = Math.atan2(target3.c, target3.a) * spine.utils.SpineUtils.radDeg;
+                        target3.ascaleX = Math.sqrt(target3.a * target3.a + target3.c * target3.c);
+                        target3.ascaleY = Math.sqrt(target3.b * target3.b + target3.d * target3.d);
+                        target3.ashearX = 0.0;
+                        target3.ashearY = Math.atan2(target3.a * target3.b + target3.c * target3.d, target3.a * target3.d - target3.b * target3.c) * spine.utils.SpineUtils.radDeg;
+                    } else {
+                        a8 = parent4.a;
+                        b8 = parent4.b;
+                        c8 = parent4.c;
+                        d9 = parent4.d;
+                        var395 = 1.0 / (a8 * d9 - b8 * c8);
+                        var398 = target3.worldX - parent4.worldX;
+                        var401 = target3.worldY - parent4.worldY;
+                        target3.ax = var398 * d9 * var395 - var401 * b8 * var395;
+                        target3.ay = var401 * a8 * var395 - var398 * c8 * var395;
+                        var412 = var395 * d9;
+                        var413 = var395 * a8;
+                        var414 = var395 * b8;
+                        var415 = var395 * c8;
+                        var420 = var412 * target3.a - var414 * target3.c;
+                        var425 = var412 * target3.b - var414 * target3.d;
+                        var430 = var413 * target3.c - var415 * target3.a;
+                        var435 = var413 * target3.d - var415 * target3.b;
+                        target3.ashearX = 0.0;
+                        target3.ascaleX = Math.sqrt(var420 * var420 + var430 * var430);
+                        if (target3.ascaleX > 0.0001) {
+                            var445 = var420 * var435 - var425 * var430;
+                            target3.ascaleY = (var420 * var435 - var425 * var430) / target3.ascaleX;
+                            target3.ashearY = Math.atan2(var420 * var425 + var430 * var435, var445) * spine.utils.SpineUtils.radDeg;
+                            target3.arotation = Math.atan2(var430, var420) * spine.utils.SpineUtils.radDeg;
+                        } else {
+                            target3.ascaleX = 0.0;
+                            target3.ascaleY = Math.sqrt(var425 * var425 + var435 * var435);
+                            target3.ashearY = 0.0;
+                            target3.arotation = 90.0 - Math.atan2(var435, var425) * spine.utils.SpineUtils.radDeg;
+                        }
+                    }
+                }
+                bones3 = cast this.bones;
+                var472 = 0;
+                length3 = bones3.length;
+                while (var472 < length3) {
+                    var475 = bones3[var472];
+                    if (!var475.appliedValid) {
+                        var475.appliedValid = true;
+                        parent5 = var475.parent;
+                        if (parent5 == null) {
+                            worldX4 = var475.worldX;
+                            var475.ax = var475.worldX;
+                            worldY4 = var475.worldY;
+                            var475.ay = var475.worldY;
+                            a9 = var475.a;
+                            var475.arotation = Math.atan2(var475.c, var475.a) * spine.utils.SpineUtils.radDeg;
+                            a10 = var475.a;
+                            var491 = var475.a * var475.a;
+                            c9 = var475.c;
+                            var475.ascaleX = Math.sqrt(var491 + var475.c * var475.c);
+                            b9 = var475.b;
+                            var499 = var475.b * var475.b;
+                            d10 = var475.d;
+                            var475.ascaleY = Math.sqrt(var499 + var475.d * var475.d);
+                            var475.ashearX = 0.0;
+                            b10 = var475.b;
+                            var508 = var475.a * var475.b;
+                            d11 = var475.d;
+                            var512 = var508 + var475.c * var475.d;
+                            d12 = var475.d;
+                            var515 = var475.a * var475.d;
+                            c10 = var475.c;
+                            var475.ashearY = Math.atan2(var512, var515 - var475.b * var475.c) * spine.utils.SpineUtils.radDeg;
+                        } else {
+                            a11 = parent5.a;
+                            b11 = parent5.b;
+                            c11 = parent5.c;
+                            d13 = parent5.d;
+                            var532 = 1.0 / (a11 * d13 - b11 * c11);
+                            worldX5 = parent5.worldX;
+                            var535 = var475.worldX - parent5.worldX;
+                            worldY5 = parent5.worldY;
+                            var538 = var475.worldY - parent5.worldY;
+                            var475.ax = var535 * d13 * var532 - var538 * b11 * var532;
+                            var475.ay = var538 * a11 * var532 - var535 * c11 * var532;
+                            var549 = var532 * d13;
+                            var550 = var532 * a11;
+                            var551 = var532 * b11;
+                            var552 = var532 * c11;
+                            a12 = var475.a;
+                            var554 = var549 * var475.a;
+                            c12 = var475.c;
+                            var557 = var554 - var551 * var475.c;
+                            b12 = var475.b;
+                            var559 = var549 * var475.b;
+                            d14 = var475.d;
+                            var562 = var559 - var551 * var475.d;
+                            c13 = var475.c;
+                            var564 = var550 * var475.c;
+                            a13 = var475.a;
+                            var567 = var564 - var552 * var475.a;
+                            d15 = var475.d;
+                            var569 = var550 * var475.d;
+                            b13 = var475.b;
+                            var572 = var569 - var552 * var475.b;
+                            var475.ashearX = 0.0;
+                            var475.ascaleX = Math.sqrt(var557 * var557 + var567 * var567);
+                            if (var475.ascaleX > 0.0001) {
+                                var582 = var557 * var572 - var562 * var567;
+                                ascaleX4 = var475.ascaleX;
+                                var475.ascaleY = var582 / var475.ascaleX;
+                                var475.ashearY = Math.atan2(var557 * var562 + var567 * var572, var582) * spine.utils.SpineUtils.radDeg;
+                                var475.arotation = Math.atan2(var567, var557) * spine.utils.SpineUtils.radDeg;
+                            } else {
+                                var475.ascaleX = 0.0;
+                                var475.ascaleY = Math.sqrt(var562 * var562 + var572 * var572);
+                                var475.ashearY = 0.0;
+                                var475.arotation = 90.0 - Math.atan2(var572, var562) * spine.utils.SpineUtils.radDeg;
+                            }
+                        }
+                    }
+                    var608 = var475.arotation;
+                    if (rotateMix3 != 0.0) {
+                        arotation2 = target3.arotation;
+                        var611 = target3.arotation - var608;
+                        data8 = this.data;
+                        var614 = var611 + this.data.offsetRotation;
+                        var608 += (var614 - (16384 - Std.int(16384.499999999996 - var614 / 360.0)) * 360) * rotateMix3;
+                    }
+                    var628 = var475.ax;
+                    var629 = var475.ay;
+                    if (translateMix3 != 0.0) {
+                        ax2 = target3.ax;
+                        var632 = target3.ax - var628;
+                        data9 = this.data;
+                        var628 += (var632 + this.data.offsetX) * translateMix3;
+                        ay2 = target3.ay;
+                        var639 = target3.ay - var629;
+                        data10 = this.data;
+                        var629 += (var639 + this.data.offsetY) * translateMix3;
+                    }
+                    var645 = var475.ascaleX;
+                    var646 = var475.ascaleY;
+                    if (scaleMix3 > 0.0) {
+                        if (var645 != 0.0) {
+                            ascaleX5 = target3.ascaleX;
+                            var650 = target3.ascaleX - var645;
+                            data11 = this.data;
+                            var645 = (var645 + (var650 + this.data.offsetScaleX) * scaleMix3) / var645;
+                        }
+                        if (var646 != 0.0) {
+                            ascaleY3 = target3.ascaleY;
+                            var659 = target3.ascaleY - var646;
+                            data12 = this.data;
+                            var646 = (var646 + (var659 + this.data.offsetScaleY) * scaleMix3) / var646;
+                        }
+                    }
+                    ashearY2 = var475.ashearY;
+                    if (shearMix3 > 0.0) {
+                        ashearY3 = target3.ashearY;
+                        var669 = target3.ashearY - ashearY2;
+                        data13 = this.data;
+                        var672 = var669 + this.data.offsetShearY;
+                        var682 = (16384 - Std.int(16384.499999999996 - var672 / 360.0)) * 360;
+                        shearY2 = var475.shearY;
+                        var475.shearY += (var672 - var682) * shearMix3;
+                    }
+                    ashearX3 = var475.ashearX;
+                    var475.updateWorldTransformWithData(var628, var629, var608, var645, var646, var475.ashearX, ashearY2);
+                    var472++;
+                }
+            }
+        } else {
+            if (this.data.relative) {
+                rotateMix4 = this.rotateMix;
+                translateMix4 = this.translateMix;
+                scaleMix4 = this.scaleMix;
+                shearMix4 = this.shearMix;
+                target4 = this.target;
+                a14 = target4.a;
+                b14 = target4.b;
+                c14 = target4.c;
+                d16 = target4.d;
+                if (a14 * d16 - b14 * c14 > 0.0) {
+                    var705 = spine.utils.SpineUtils.degRad;
+                } else {
+                    var705 = -spine.utils.SpineUtils.degRad;
+                }
+                var710 = this.data.offsetRotation * var705;
+                var713 = this.data.offsetShearY * var705;
+                bones4 = cast this.bones;
+                var715 = 0;
+                length4 = bones4.length;
+                while (var715 < length4) {
+                    var718 = bones4[var715];
+                    var721 = false;
+                    if (rotateMix4 != 0.0) {
+                        a15 = var718.a;
+                        b15 = var718.b;
+                        c15 = var718.c;
+                        d17 = var718.d;
+                        var727 = Math.atan2(c14, a14);
+                        var728 = var727 + var710;
+                        if (var727 + var710 > 3.1415927) {
+                            var728 -= 6.2831854;
+                        } else {
+                            if (var728 < -3.1415927) {
+                                var728 += 6.2831854;
+                            }
+                        }
+                        var737 = Math.cos(var728 * rotateMix4);
+                        var738 = Math.sin(var728 * rotateMix4);
+                        var718.a = var737 * a15 - var738 * c15;
+                        var718.b = var737 * b15 - var738 * d17;
+                        var718.c = var738 * a15 + var737 * c15;
+                        var718.d = var738 * b15 + var737 * d17;
+                        var721 = true;
+                    }
+                    if (translateMix4 != 0.0) {
+                        temp2 = this.temp;
+                        data14 = this.data;
+                        temp2.x = this.data.offsetX;
+                        data15 = this.data;
+                        temp2.y = this.data.offsetY;
+                        x2 = temp2.x;
+                        y2 = temp2.y;
+                        a16 = target4.a;
+                        var759 = x2 * target4.a;
+                        b16 = target4.b;
+                        var762 = var759 + y2 * target4.b;
+                        worldX6 = target4.worldX;
+                        temp2.x = var762 + target4.worldX;
+                        c16 = target4.c;
+                        var766 = x2 * target4.c;
+                        d18 = target4.d;
+                        var769 = var766 + y2 * target4.d;
+                        worldY6 = target4.worldY;
+                        temp2.y = var769 + target4.worldY;
+                        worldX7 = var718.worldX;
+                        x3 = temp2.x;
+                        var718.worldX = worldX7 + temp2.x * translateMix4;
+                        worldY7 = var718.worldY;
+                        y3 = temp2.y;
+                        var718.worldY = worldY7 + temp2.y * translateMix4;
+                        var721 = true;
+                    }
+                    if (scaleMix4 > 0.0) {
+                        var787 = Math.sqrt(a14 * a14 + c14 * c14) - 1.0;
+                        data16 = this.data;
+                        var793 = (var787 + this.data.offsetScaleX) * scaleMix4 + 1.0;
+                        a17 = var718.a;
+                        var718.a *= var793;
+                        c17 = var718.c;
+                        var718.c *= var793;
+                        var803 = Math.sqrt(b14 * b14 + d16 * d16) - 1.0;
+                        data17 = this.data;
+                        var810 = (var803 + this.data.offsetScaleY) * scaleMix4 + 1.0;
+                        b17 = var718.b;
+                        var718.b *= var810;
+                        d19 = var718.d;
+                        var718.d *= var810;
+                        var721 = true;
+                    }
+                    if (shearMix4 > 0.0) {
+                        var817 = Math.atan2(d16, b14);
+                        var818 = Math.atan2(c14, a14);
+                        var819 = var817 - var818;
+                        if (var817 - var818 > 3.1415927) {
+                            var819 -= 6.2831854;
+                        } else {
+                            if (var819 < -3.1415927) {
+                                var819 += 6.2831854;
+                            }
+                        }
+                        b18 = var718.b;
+                        d20 = var718.d;
+                        var834 = Math.atan2(d20, b18) + (var819 - 1.57079635 + var713) * shearMix4;
+                        var838 = Math.sqrt(b18 * b18 + d20 * d20);
+                        var718.b = Math.cos(var834) * var838;
+                        var718.d = Math.sin(var834) * var838;
+                        var721 = true;
+                    }
+                    if (var721) {
+                        var718.appliedValid = false;
+                    }
+                    var715++;
+                }
+            } else {
+                rotateMix5 = this.rotateMix;
+                translateMix5 = this.translateMix;
+                scaleMix5 = this.scaleMix;
+                shearMix5 = this.shearMix;
+                target5 = this.target;
+                a18 = target5.a;
+                b19 = target5.b;
+                c18 = target5.c;
+                d21 = target5.d;
+                if (a18 * d21 - b19 * c18 > 0.0) {
+                    var859 = spine.utils.SpineUtils.degRad;
+                } else {
+                    var859 = -spine.utils.SpineUtils.degRad;
+                }
+                var864 = this.data.offsetRotation * var859;
+                var867 = this.data.offsetShearY * var859;
+                bones5 = cast this.bones;
+                var869 = 0;
+                length5 = bones5.length;
+                while (var869 < length5) {
+                    var872 = bones5[var869];
+                    var875 = false;
+                    if (rotateMix5 != 0.0) {
+                        a19 = var872.a;
+                        b20 = var872.b;
+                        c19 = var872.c;
+                        d22 = var872.d;
+                        var881 = Math.atan2(c18, a18);
+                        var882 = Math.atan2(c19, a19);
+                        var884 = var881 - var882 + var864;
+                        if (var881 - var882 + var864 > 3.1415927) {
+                            var884 -= 6.2831854;
+                        } else {
+                            if (var884 < -3.1415927) {
+                                var884 += 6.2831854;
+                            }
+                        }
+                        var893 = Math.cos(var884 * rotateMix5);
+                        var894 = Math.sin(var884 * rotateMix5);
+                        var872.a = var893 * a19 - var894 * c19;
+                        var872.b = var893 * b20 - var894 * d22;
+                        var872.c = var894 * a19 + var893 * c19;
+                        var872.d = var894 * b20 + var893 * d22;
+                        var875 = true;
+                    }
+                    if (translateMix5 != 0.0) {
+                        temp3 = this.temp;
+                        data18 = this.data;
+                        temp3.x = this.data.offsetX;
+                        data19 = this.data;
+                        temp3.y = this.data.offsetY;
+                        x4 = temp3.x;
+                        y4 = temp3.y;
+                        a20 = target5.a;
+                        var917 = x4 * target5.a;
+                        b21 = target5.b;
+                        var920 = var917 + y4 * target5.b;
+                        worldX8 = target5.worldX;
+                        temp3.x = var920 + target5.worldX;
+                        c20 = target5.c;
+                        var924 = x4 * target5.c;
+                        d23 = target5.d;
+                        var927 = var924 + y4 * target5.d;
+                        worldY8 = target5.worldY;
+                        temp3.y = var927 + target5.worldY;
+                        worldX9 = var872.worldX;
+                        worldX10 = var872.worldX;
+                        var934 = (temp3.x - var872.worldX) * translateMix5;
+                        var872.worldX = worldX9 + var934;
+                        worldY9 = var872.worldY;
+                        worldY10 = var872.worldY;
+                        var940 = (temp3.y - var872.worldY) * translateMix5;
+                        var872.worldY = worldY9 + var940;
+                        var875 = true;
+                    }
+                    if (scaleMix5 > 0.0) {
+                        a21 = var872.a;
+                        var946 = var872.a * var872.a;
+                        c21 = var872.c;
+                        var951 = Math.sqrt(var946 + var872.c * var872.c);
+                        if (var951 != 0.0) {
+                            var957 = Math.sqrt(a18 * a18 + c18 * c18) - var951;
+                            data20 = this.data;
+                            var951 = (var951 + (var957 + this.data.offsetScaleX) * scaleMix5) / var951;
+                        }
+                        a22 = var872.a;
+                        var872.a *= var951;
+                        c22 = var872.c;
+                        var872.c *= var951;
+                        b22 = var872.b;
+                        var970 = var872.b * var872.b;
+                        d24 = var872.d;
+                        var975 = Math.sqrt(var970 + var872.d * var872.d);
+                        var976 = var975;
+                        if (var975 != 0.0) {
+                            var981 = Math.sqrt(b19 * b19 + d21 * d21);
+                            data21 = this.data;
+                            var976 = (var975 + (var981 - var975 + this.data.offsetScaleY) * scaleMix5) / var976;
+                        }
+                        b23 = var872.b;
+                        var872.b *= var976;
+                        d25 = var872.d;
+                        var872.d *= var976;
+                        var875 = true;
+                    }
+                    if (shearMix5 > 0.0) {
+                        b24 = var872.b;
+                        d26 = var872.d;
+                        var997 = Math.atan2(d26, b24);
+                        var1000 = Math.atan2(d21, b19) - Math.atan2(c18, a18);
+                        a23 = var872.a;
+                        var1003 = Math.atan2(var872.c, var872.a);
+                        var1005 = var1000 - (var997 - var1003);
+                        if (var1000 - (var997 - var1003) > 3.1415927) {
+                            var1005 -= 6.2831854;
+                        } else {
+                            if (var1005 < -3.1415927) {
+                                var1005 += 6.2831854;
+                            }
+                        }
+                        var1015 = var997 + (var1005 + var867) * shearMix5;
+                        var1019 = Math.sqrt(b24 * b24 + d26 * d26);
+                        var872.b = Math.cos(var1015) * var1019;
+                        var872.d = Math.sin(var1015) * var1019;
+                        var875 = true;
+                    }
+                    if (var875) {
+                        var872.appliedValid = false;
+                    }
+                    var869++;
+                }
+            }
+        }
     }
 }

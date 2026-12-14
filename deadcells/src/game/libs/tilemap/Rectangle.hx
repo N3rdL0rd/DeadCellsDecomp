@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package libs.tilemap;
 
 class Rectangle {
@@ -6,6 +7,10 @@ class Rectangle {
     public var wid: Int;
     public var hei: Int;
 
-    public function new(arg0: Ref = null, arg1: Ref = null, arg2: Ref = null, arg3: Ref = null) {
+    public function new(x: Int = 0, y: Int = 0, wid: Int = 0, hei: Int = 0) {
+        this.x = x;
+        this.y = y;
+        this.wid = wid;
+        this.hei = hei;
     }
 }

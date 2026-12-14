@@ -1,8 +1,8 @@
+// This file has been completely decompiled.
 package en.mob;
 
-// enum recovered from hlboot.dat via crashlink.
 enum VacuumState {
-	Small;
-	Medium;
-	OofSize;
+    Small;
+    Medium;
+    OofSize;
 }

@@ -1,22 +1,78 @@
+// This file has been completely decompiled.
 package level.lore;
 
-class ResearchDiary7 extends level.LoreManager {
-    public static var __clid: Int;
+import level.LoreManager;
+import level.Room;
+class ResearchDiary7 extends LoreManager {
+    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.ResearchDiary7);
+
     public var _pt: tool.CPoint;
 
-    public function new(l: pr.Level, r: level.Room) {
+    public function new(l: pr.Level, r: Room) {
         super(l, r);
     }
 
-
     public function get_pt(): tool.CPoint {
-        throw "stub: get_pt not decompiled";
+        if (this._pt == null) {
+            var markerPoint: tool.CPoint = super.getMarkerPoint("pile");
+            this._pt = markerPoint;
+            return markerPoint;
+        }
+        return this._pt;
     }
 
-    public override function postUpdate(arg0: Float): Void {
+    public override function postUpdate(dt: Float): Void {
+        var var10: Bool;
+        var cdInst: tool.Cooldown.CdInst;
+        var var43: tool.CPoint;
+        var var52: tool.CPoint;
+        super.postUpdate(dt);
+        var cd2: tool.Cooldown = this.cd;
+        var var24: Float = 0.03 * this.cd.baseFps;
+        if (cd2.fastCheck.exists(849346560)) {
+            var10 = true;
+        } else {
+            var var27: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(849346560);
+            if (get2 == null || var27 >= get2.frames || !false) {
+                if (var27 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        cd2.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        cd2.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var27;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(849346560, var27);
+                        cd2.fastCheck.set(849346560, cdInst);
+                        cd2.cdList.push(cdInst);
+                    }
+                }
+            }
+            var10 = false;
+        }
+        if (!var10) {
+            var fx: Fx = this.get_fx();
+            if (this._pt == null) {
+                var43 = super.getMarkerPoint("pile");
+                this._pt = var43;
+            } else {
+                var43 = this._pt;
+            }
+            var var49: Float = (var43.cx + 0.5) * 24.0;
+            if (this._pt == null) {
+                var52 = super.getMarkerPoint("pile");
+                this._pt = var52;
+            } else {
+                var52 = this._pt;
+            }
+            fx.flies(var49, (var52.cy + 1) * 24 - 72.0, cast 72, 60.0);
+        }
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return ResearchDiary7.__clid;
     }
 }

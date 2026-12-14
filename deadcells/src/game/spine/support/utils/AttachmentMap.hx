@@ -1,21 +1,63 @@
+// This file has been completely decompiled.
 package spine.support.utils;
 
-class AttachmentMap_Impl_ {
-    public static function entries(arg0: haxe.ds.IntMap<Dynamic>): Array<Dynamic> {
-        throw "stub: entries not decompiled";
+abstract AttachmentMap(haxe.ds.IntMap<std.Array<Dynamic>>) from haxe.ds.IntMap<std.Array<Dynamic>> to haxe.ds.IntMap<std.Array<Dynamic>> {
+    public function entries(): std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> {
+        var entries: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = ([] : std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>);
+        var entryList: { function hasNext(): Bool; function next(): std.Array<Dynamic>; } = this.iterator();
+        while (entryList.hasNext()) {
+            var entryList1: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast entryList.next();
+            for (entry in entryList1) {
+                entries.push(entry);
+            }
+        }
+        return entries;
     }
 
-    public static function put(arg0: haxe.ds.IntMap<Dynamic>, arg1: spine.Key, arg2: spine.attachments.Attachment): Void {
+    public function put(key: spine.Skin.Key, value: spine.attachments.Attachment): Void {
+        var entryKey: spine.Skin.Key;
+        var var20: Bool;
+        var var18: spine.Skin.Key;
+        var hashCode: Int = key.hashCode;
+        var entries: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast this.get(hashCode);
+        if (entries == null) {
+            entries = ([] : std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>);
+            this.set(hashCode, entries);
+        }
+        var i: Int = 0;
+        var didSet: Bool = false;
+        for (entry in entries) {
+            entryKey = entry.key;
+            if (key == null) {
+                var20 = false;
+            } else {
+                var18 = key;
+                if (entryKey.slotIndex != var18.slotIndex) {
+                    var20 = false;
+                } else {
+                    var20 = entryKey.name == var18.name;
+                }
+            }
+            if (var20) {
+                entries[i].key = key;
+                entries[i].value = value;
+                didSet = true;
+                break;
+            }
+            i++;
+        }
+        if (!didSet) {
+            entries.push(new spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>(key, value));
+        }
     }
 }
 
-class Entry {
-    public var key: Dynamic;
-    public var value: Dynamic;
+class Entry<T, T1> {
+    public var key: T;
+    public var value: T1;
 
     public function new(key: Dynamic, value: Dynamic) {
         this.key = key;
         this.value = value;
     }
-
 }

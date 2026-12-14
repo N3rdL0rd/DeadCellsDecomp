@@ -1,4 +1,618 @@
+// This file has been completely decompiled.
 package tool;
+
+import libs.heaps.GamePad;
+
+class Controller {
+    public static var ENABLE_PAD: Int = 1;
+    public static var ENABLE_KEY: Int = 2;
+    public static var UNIQ_ID: Int = 0;
+    public static var LONG_PRESS: Float = 0.7;
+    public static var SHORT_PRESS: Float = 0.25;
+    public static var ALL: Array<tool.Controller> = [];
+
+    public var mode: Int;
+    public var mainMode: tool.MainMode;
+    public var exclusiveId: String;
+    public var allGamepads: Array<GamePad>;
+    public var activeGamepads: Array<GamePad>;
+    public var gc: GamePad;
+    public var suspendTimer: Float;
+    public var isLocked: Bool;
+    public var useCustomBindings: Bool;
+    public var normalBindings: tool.Controller.BindingProfiles;
+    public var customBindings: tool.Controller.BindingProfiles;
+    public var exclusiveList: Array<tool.Controller.ControllerAccess>;
+    public var controllerAccessList: Array<tool.Controller.ControllerAccess>;
+    public var triggerDeadzone: Null<Float>;
+    public var pressTimers: Array<Float>;
+    public var framePresses: Array<Int>;
+    public var needRelease: Array<Dynamic>;
+    public var longPressLock: haxe.ds.IntMap<Dynamic>;
+    public var hasAnyPress: Bool;
+
+    public function new(s2d: h2d.Scene) {
+        var var24: tool.MainMode;
+        var normalBindingsThird: Array<Int>;
+        var normalBindingsSecondary: Array<Int>;
+        var normalBindingsPrimary: Array<Int>;
+        var normalBindingsPadC: Array<Int>;
+        var normalBindingsPadB: Array<Int>;
+        var normalBindingsPadA: Array<Int>;
+        var customBindingsThird: Array<Int>;
+        var customBindingsSecondary: Array<Int>;
+        var customBindingsPrimary: Array<Int>;
+        var normalBindingsPadC2: Array<Int>;
+        var customBindingsPadB: Array<Int>;
+        var customBindingsPadA: Array<Int>;
+        this.hasAnyPress = false;
+        this.longPressLock = new haxe.ds.IntMap<Dynamic>();
+        var var7: Array<Dynamic> = [];
+        var7[37] = cast(null, Bool);
+        this.needRelease = var7;
+        var var14: Array<Int> = ([] : Array<Int>);
+        var14[37] = cast(null, Int);
+        this.framePresses = var14;
+        var var18: Array<Float> = ([] : Array<Float>);
+        var18[37] = cast(null, Float);
+        this.pressTimers = var18;
+        this.customBindings = new tool.Controller.BindingProfiles();
+        this.normalBindings = new tool.Controller.BindingProfiles();
+        this.useCustomBindings = false;
+        this.isLocked = false;
+        this.suspendTimer = 0.0;
+        this.activeGamepads = ([] : Array<GamePad>);
+        this.allGamepads = ([] : Array<GamePad>);
+        this.exclusiveId = null;
+        this.mode = tool.Controller.ENABLE_PAD | tool.Controller.ENABLE_KEY;
+        if (this.mode & tool.Controller.ENABLE_KEY != 0) {
+            var24 = tool.MainMode.MM_Keyboard;
+        } else {
+            var24 = tool.MainMode.MM_Gamepad;
+        }
+        this.mainMode = var24;
+        tool.Controller.ALL.push(this);
+        this.exclusiveList = ([] : Array<tool.Controller.ControllerAccess>);
+        this.controllerAccessList = ([] : Array<tool.Controller.ControllerAccess>);
+        var gp: GamePad = new GamePad(0.4, this.onAnyPadEnabled);
+        gp.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp);
+        var gp1: GamePad = new GamePad(0.4, this.onAnyPadEnabled);
+        gp1.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp1);
+        var gp11: GamePad = new GamePad(0.4, this.onAnyPadEnabled);
+        gp11.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp11);
+        gp = new GamePad(0.4, this.onAnyPadEnabled);
+        gp.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp);
+        gp1 = new GamePad(0.4, this.onAnyPadEnabled);
+        gp1.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp1);
+        gp11 = new GamePad(0.4, this.onAnyPadEnabled);
+        gp11.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp11);
+        gp = new GamePad(0.4, this.onAnyPadEnabled);
+        gp.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp);
+        gp1 = new GamePad(0.4, this.onAnyPadEnabled);
+        gp1.onDisable = this.onAnyPadDisabled;
+        this.allGamepads.push(gp1);
+        var pressTimersLength: Int = this.pressTimers.length;
+        for (idx in 0...pressTimersLength) {
+            this.pressTimers[idx] = -1.0;
+        }
+        var framePressesLength: Int = this.framePresses.length;
+        for (idx in 0...framePressesLength) {
+            this.framePresses[idx] = -1;
+        }
+        var needReleaseLength: Int = this.needRelease.length;
+        for (idx in 0...needReleaseLength) {
+            this.needRelease[idx] = false;
+        }
+        for (idx in 0...38) {
+            normalBindingsThird = this.normalBindings.third;
+            normalBindingsThird[idx] = -1;
+            normalBindingsSecondary = this.normalBindings.secondary;
+            normalBindingsSecondary[idx] = -1;
+            normalBindingsPrimary = this.normalBindings.primary;
+            normalBindingsPrimary[idx] = -1;
+            normalBindingsPadC = this.normalBindings.padC;
+            normalBindingsPadC[idx] = -1;
+            normalBindingsPadB = this.normalBindings.padB;
+            normalBindingsPadB[idx] = -1;
+            normalBindingsPadA = this.normalBindings.padA;
+            normalBindingsPadA[idx] = -1;
+            customBindingsThird = this.customBindings.third;
+            customBindingsThird[idx] = -1;
+            customBindingsSecondary = this.customBindings.secondary;
+            customBindingsSecondary[idx] = -1;
+            customBindingsPrimary = this.customBindings.primary;
+            customBindingsPrimary[idx] = -1;
+            normalBindingsPadC2 = this.normalBindings.padC;
+            normalBindingsPadC2[idx] = -1;
+            customBindingsPadB = this.customBindings.padB;
+            customBindingsPadB[idx] = -1;
+            customBindingsPadA = this.customBindings.padA;
+            customBindingsPadA[idx] = -1;
+        }
+    }
+
+    public static function beforeUpdate(): Void {
+        var keyA: Int;
+        var keyB: Int;
+        var keyC: Int;
+        var framePressesLength: Int;
+        GamePad.update();
+        for (c in tool.Controller.ALL) {
+            if (c.gc == null) {
+                keyA = c.get_bindings().padA[14];
+                keyB = c.get_bindings().padB[14];
+                keyC = c.get_bindings().padC[14];
+                for (gp in c.activeGamepads) {
+                    if (!gp.isPressed(keyA) && !gp.isPressed(keyB) && !gp.isPressed(keyC)) {
+                        continue;
+                    }
+                    c.gc = gp;
+                    break;
+                }
+            }
+            if (c.hasAnyPress) {
+                c.hasAnyPress = false;
+                framePressesLength = c.framePresses.length;
+                for (idx in 0...framePressesLength) {
+                    c.framePresses[idx] = -1;
+                }
+            }
+            c.updateLongPress(0);
+            c.updateLongPress(1);
+            c.updateLongPress(2);
+            c.updateLongPress(3);
+            c.updateLongPress(6);
+            c.updateLongPress(8);
+            c.updateLongPress(9);
+            c.updateLongPress(7);
+            c.updateMainMode();
+        }
+    }
+
+    public function get_bindings(): tool.Controller.BindingProfiles {
+        if (this.useCustomBindings) {
+            return this.customBindings;
+        }
+        return this.normalBindings;
+    }
+
+    public function onAnyPadEnabled(pad: GamePad): Void {
+        this.activeGamepads.push(pad);
+        if (this.activeGamepads.length == 1) {
+            this.mainMode = tool.MainMode.MM_Gamepad;
+            this.onPadEnabled();
+            this.onChange();
+        }
+        this.syncTriggerDeadzone();
+    }
+
+    public function onAnyPadDisabled(pad: GamePad): Void {
+        this.activeGamepads.remove(pad);
+        if (this.gc != null && this.gc == pad) {
+            if (this.mainMode == tool.MainMode.MM_Gamepad) {
+                this.onPadDisabled();
+            }
+            this.gc = null;
+        }
+    }
+
+    public function bind(k: Int, padKeyA: Null<Int>, padKeyB: Null<Int>, padKeyC: Null<Int>, keyboardKey: Null<Int>, alternate1: Null<Int>, alternate2: Null<Int>, forceBindings_normal: Null<Bool>): Void {
+        var b: tool.Controller.BindingProfiles;
+        var var13: Int;
+        var var19: Int;
+        var var25: Int;
+        var var31: Int;
+        var var37: Int;
+        var var43: Int;
+        if (forceBindings_normal == null) {
+            b = this.get_bindings();
+        } else {
+            if (cast(forceBindings_normal, Bool)) {
+                b = this.normalBindings;
+            } else {
+                b = this.customBindings;
+            }
+        }
+        var bPadA: Array<Int> = b.padA;
+        if (padKeyA == null) {
+            var13 = -1;
+        } else {
+            var13 = cast(padKeyA, Int);
+        }
+        bPadA[k] = var13;
+        var bPadB: Array<Int> = b.padB;
+        if (padKeyB == null) {
+            var19 = -1;
+        } else {
+            var19 = cast(padKeyB, Int);
+        }
+        bPadB[k] = var19;
+        var bPadC: Array<Int> = b.padC;
+        if (padKeyC == null) {
+            var25 = -1;
+        } else {
+            var25 = cast(padKeyC, Int);
+        }
+        bPadC[k] = var25;
+        var bPrimary: Array<Int> = b.primary;
+        if (keyboardKey == null) {
+            var31 = -1;
+        } else {
+            var31 = cast(keyboardKey, Int);
+        }
+        bPrimary[k] = var31;
+        var bSecondary: Array<Int> = b.secondary;
+        if (alternate1 == null) {
+            var37 = -1;
+        } else {
+            var37 = cast(alternate1, Int);
+        }
+        bSecondary[k] = var37;
+        var bThird: Array<Int> = b.third;
+        if (alternate2 == null) {
+            var43 = -1;
+        } else {
+            var43 = cast(alternate2, Int);
+        }
+        bThird[k] = var43;
+    }
+
+    public function lock(): Void {
+        this.isLocked = true;
+    }
+
+    public function unlock(): Void {
+        if (this.isLocked) {
+            this.isLocked = false;
+            this.suspendTimer = Sys.time() + 0.07;
+        }
+    }
+
+    public function createAccess(id: String, exclusive: Null<Bool> = false): tool.Controller.ControllerAccess {
+        var ca: tool.Controller.ControllerAccess = new tool.Controller.ControllerAccess(this, id, exclusive);
+        this.controllerAccessList.push(ca);
+        return ca;
+    }
+
+    public function padIsDown(key: Int): Bool {
+        var gc2: GamePad;
+        var var10: Int;
+        if (this.mode & tool.Controller.ENABLE_PAD != 0 && key >= 0) {
+            var padKeyA: Int = key;
+            if (this.gc != null) {
+                gc2 = this.gc;
+                if (gc2.device != null) {
+                    var10 = gc2.toggles[key];
+                } else {
+                    return false;
+                }
+                return var10 > 0;
+            }
+            for (gp in this.activeGamepads) {
+                if (gp.device != null && gp.device != null) {
+                    if (gp.toggles[key] > 0) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public function padIsPressed(key: Int): Bool {
+        if (this.mode & tool.Controller.ENABLE_PAD != 0 && key >= 0) {
+            var padKeyA: Int = key;
+            if (this.gc != null) {
+                return this.gc.isPressed(key);
+            }
+            for (gp in this.activeGamepads) {
+                if (gp.device != null && gp.isPressed(padKeyA)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public function defaultInputsForDir(act: Int): Array<Int> {
+        switch (act) {
+            case 10:
+                return [12, 21];
+            case 11:
+                return [14, 17];
+            case 12:
+                return [13, 20];
+            case 13:
+                return [15, 18];
+            default:
+                return ([] : Array<Int>);
+        }
+    }
+
+    public function updateMainMode(): Void {
+        var idx: Int;
+        var var44: Int;
+        var padIsPressed2: Bool;
+        var var52: Int;
+        var var71: Int;
+        var var80: Bool;
+        var var84: Int;
+        var var17: Bool;
+        var var96: Int;
+        var var19: Bool;
+        var act: Int;
+        var var115: Int;
+        var padIsPressed3: Bool;
+        var var123: Int;
+        var padIsPressed4: Bool;
+        var var131: Int;
+        var var139: Int;
+        var var144: Int;
+        var var154: Bool;
+        var var158: Int;
+        var var168: Bool;
+        var var172: Int;
+        var var182: Bool;
+        if (this.mode & tool.Controller.ENABLE_KEY != 0 && (this.mode & tool.Controller.ENABLE_PAD == 0 || this.activeGamepads.length <= 0) && this.mainMode != tool.MainMode.MM_Keyboard) {
+            this.mainMode = tool.MainMode.MM_Keyboard;
+            this.onChange();
+            return;
+        }
+        if (this.mainMode == tool.MainMode.MM_Keyboard && this.mode & tool.Controller.ENABLE_PAD != 0) {
+            for (idx in 0...38) {
+                if (!this.padIsPressed(this.get_bindings().padA[idx])) {
+                    var44 = this.get_bindings().padB[idx];
+                } else {
+                    this.mainMode = tool.MainMode.MM_Gamepad;
+                    this.onChange();
+                    return;
+                }
+                padIsPressed2 = this.padIsPressed(var44);
+                if (!padIsPressed2) {
+                    var52 = this.get_bindings().padC[idx];
+                } else {
+                    this.mainMode = tool.MainMode.MM_Gamepad;
+                    this.onChange();
+                    return;
+                }
+                if (this.padIsPressed(var52)) {
+                    this.mainMode = tool.MainMode.MM_Gamepad;
+                    this.onChange();
+                    return;
+                }
+            }
+        } else {
+            if (this.mainMode == tool.MainMode.MM_Gamepad && this.mode & tool.Controller.ENABLE_KEY != 0) {
+                for (idx in 0...38) {
+                    var71 = this.get_bindings().primary[idx];
+                    if (this.mode & tool.Controller.ENABLE_KEY != 0 && var71 >= 0) {
+                        var80 = hxd.Key.isPressed(var71);
+                    } else {
+                        var80 = false;
+                    }
+                    if (!var80) {
+                        var84 = this.get_bindings().secondary[idx];
+                        if (this.mode & tool.Controller.ENABLE_KEY != 0 && var84 >= 0) {
+                            var17 = hxd.Key.isPressed(var84);
+                        } else {
+                            var17 = false;
+                        }
+                    } else {
+                        var17 = true;
+                    }
+                    if (!var17) {
+                        var96 = this.get_bindings().third[idx];
+                        if (this.mode & tool.Controller.ENABLE_KEY != 0 && var96 >= 0) {
+                            var19 = hxd.Key.isPressed(var96);
+                        } else {
+                            var19 = false;
+                        }
+                    } else {
+                        var19 = true;
+                    }
+                    if (var19) {
+                        this.mainMode = tool.MainMode.MM_Keyboard;
+                        this.onChange();
+                        return;
+                    }
+                }
+            }
+        }
+        if (this.mainMode == tool.MainMode.MM_Gamepad) {
+            var var110: Int = 0;
+            while (var110 < 38) {
+                idx = var110;
+                act = idx;
+                act = idx;
+                var110++;
+                var115 = this.get_bindings().padA[idx];
+                padIsPressed3 = this.padIsPressed(var115);
+                if (!padIsPressed3) {
+                    var123 = this.get_bindings().padB[idx];
+                } else {
+                    this.onActPressed(idx, false);
+                    return;
+                }
+                padIsPressed4 = this.padIsPressed(var123);
+                if (!padIsPressed4) {
+                    var131 = this.get_bindings().padC[idx];
+                } else {
+                    this.onActPressed(idx, false);
+                    return;
+                }
+                if (this.padIsPressed(var131)) {
+                    this.onActPressed(idx, false);
+                    return;
+                }
+            }
+        } else {
+            if (this.mainMode == tool.MainMode.MM_Keyboard) {
+                var139 = 0;
+                while (var139 < 38) {
+                    idx = var139;
+                    act = idx;
+                    act = idx;
+                    var139++;
+                    var144 = this.get_bindings().primary[idx];
+                    if (this.mode & tool.Controller.ENABLE_KEY != 0 && var144 >= 0) {
+                        var154 = hxd.Key.isPressed(var144);
+                    } else {
+                        var154 = false;
+                    }
+                    if (!var154) {
+                        var158 = this.get_bindings().secondary[idx];
+                        if (this.mode & tool.Controller.ENABLE_KEY != 0 && var158 >= 0) {
+                            var168 = hxd.Key.isPressed(var158);
+                        } else {
+                            var168 = false;
+                        }
+                    } else {
+                        var168 = true;
+                    }
+                    if (!var168) {
+                        var172 = this.get_bindings().third[idx];
+                        if (this.mode & tool.Controller.ENABLE_KEY != 0 && var172 >= 0) {
+                            var182 = hxd.Key.isPressed(var172);
+                        } else {
+                            var182 = false;
+                        }
+                    } else {
+                        var182 = true;
+                    }
+                    if (var182) {
+                        this.onActPressed(idx, true);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    public function updateLongPress(act: Int): Void {
+        var var68: Bool;
+        var var72: Int;
+        var var17: Bool;
+        var var84: Int;
+        var var19: Bool;
+        var var94: Bool;
+        var var166: Float;
+        if (Sys.time() < this.suspendTimer) {
+            if (!this.needRelease[act]) {
+                this.needRelease[act] = true;
+                this.pressTimers[act] = -1.0;
+                this.framePresses[act] = -1;
+                return;
+            }
+        }
+        if (!this.padIsDown(this.get_bindings().padA[act]) && !this.padIsDown(this.get_bindings().padB[act]) && !this.padIsDown(this.get_bindings().padC[act])) {
+            var var59: Int = this.get_bindings().primary[act];
+            if (this.mode & tool.Controller.ENABLE_KEY != 0 && var59 >= 0) {
+                var68 = hxd.Key.isDown(var59);
+            } else {
+                var68 = false;
+            }
+            if (!var68) {
+                var72 = this.get_bindings().secondary[act];
+                if (this.mode & tool.Controller.ENABLE_KEY != 0 && var72 >= 0) {
+                    var17 = hxd.Key.isDown(var72);
+                } else {
+                    var17 = false;
+                }
+            } else {
+                var17 = true;
+            }
+            if (!var17) {
+                var84 = this.get_bindings().third[act];
+                if (this.mode & tool.Controller.ENABLE_KEY != 0 && var84 >= 0) {
+                    var19 = hxd.Key.isDown(var84);
+                } else {
+                    var19 = false;
+                }
+                var94 = var19;
+            } else {
+                var94 = true;
+            }
+        } else {
+            var94 = true;
+        }
+        if (var94) {
+            if (!this.needRelease[act]) {
+                if (this.pressTimers[act] == -1.0) {
+                    this.pressTimers[act] = Sys.time();
+                }
+                if (Sys.time() - this.pressTimers[act] >= tool.Controller.LONG_PRESS && !this.longPressLock.exists(act)) {
+                    this.framePresses[act] = 2;
+                    this.hasAnyPress = true;
+                    this.longPressLock.set(act, true);
+                }
+            }
+        } else {
+            if (Sys.time() >= this.suspendTimer) {
+                if (this.needRelease[act]) {
+                    this.needRelease[act] = false;
+                } else {
+                    if (this.longPressLock.exists(act)) {
+                        this.longPressLock.remove(act);
+                    }
+                    if (this.pressTimers[act] != -1.0) {
+                        if (this.framePresses[act] < 0) {
+                            var166 = Sys.time();
+                            if (tool.Controller.SHORT_PRESS >= var166 - this.pressTimers[act]) {
+                                this.hasAnyPress = true;
+                                this.framePresses[act] = 1;
+                            }
+                        }
+                        this.pressTimers[act] = -1.0;
+                    }
+                }
+            } else {
+                if (this.longPressLock.exists(act)) {
+                    this.longPressLock.remove(act);
+                }
+                if (this.pressTimers[act] != -1.0) {
+                    if (this.framePresses[act] < 0) {
+                        var166 = Sys.time();
+                        if (tool.Controller.SHORT_PRESS >= var166 - this.pressTimers[act]) {
+                            this.hasAnyPress = true;
+                            this.framePresses[act] = 1;
+                        }
+                    }
+                    this.pressTimers[act] = -1.0;
+                }
+            }
+        }
+    }
+
+    public function syncTriggerDeadzone(): Void {
+        for (gamepad in this.activeGamepads) {
+            gamepad.triggerDeadzone = cast(this.triggerDeadzone, Float);
+        }
+    }
+
+    public dynamic function onActPressed(act: Int, isKey: Bool): Void {
+        for (ca in this.controllerAccessList) {
+            ca.onActPressed(act, isKey);
+        }
+    }
+
+    public dynamic function onChange(): Void {
+    }
+
+    public dynamic function onPadDisabled(): Void {
+    }
+
+    public dynamic function onPadEnabled(): Void {
+    }
+}
 
 class BindingProfiles {
     public var padA: Array<Int>;
@@ -9,101 +623,157 @@ class BindingProfiles {
     public var third: Array<Int>;
 
     public function new() {
+        var var1: Array<Int> = ([] : Array<Int>);
+        var1[37] = cast(null, Int);
+        this.third = var1;
+        var var5: Array<Int> = ([] : Array<Int>);
+        var5[37] = cast(null, Int);
+        this.secondary = var5;
+        var var9: Array<Int> = ([] : Array<Int>);
+        var9[37] = cast(null, Int);
+        this.primary = var9;
+        var var10: Array<Int> = ([] : Array<Int>);
+        var10[37] = cast(null, Int);
+        this.padC = var10;
+        var var11: Array<Int> = ([] : Array<Int>);
+        var11[37] = cast(null, Int);
+        this.padB = var11;
+        var var12: Array<Int> = ([] : Array<Int>);
+        var12[37] = cast(null, Int);
+        this.padA = var12;
     }
 }
 
-class Controller {
-    public static var ENABLE_PAD: Int;
-    public static var ENABLE_KEY: Int;
-    public static var UNIQ_ID: Int;
-    public static var LONG_PRESS: Float;
-    public static var SHORT_PRESS: Float;
-    public static var ALL: Array<Dynamic>;
-    public var mode: Int;
-    public var mainMode: tool.MainMode;
-    public var exclusiveId: String;
-    public var allGamepads: Array<Dynamic>;
-    public var activeGamepads: Array<Dynamic>;
-    public var gc: libs.heaps.GamePad;
-    public var suspendTimer: Float;
-    public var isLocked: Bool;
-    public var useCustomBindings: Bool;
-    public var normalBindings: tool.BindingProfiles;
-    public var customBindings: tool.BindingProfiles;
-    public var exclusiveList: Array<Dynamic>;
-    public var controllerAccessList: Array<Dynamic>;
-    public var triggerDeadzone: Dynamic;
-    public var pressTimers: Array<Float>;
-    public var framePresses: Array<Int>;
-    public var needRelease: Array<Dynamic>;
-    public var longPressLock: haxe.ds.IntMap<Dynamic>;
-    public var hasAnyPress: Bool;
+class ControllerAccess {
+    public var parent: tool.Controller;
+    public var id: String;
+    public var manualLock: Bool;
+    public var leftDeadZone: Null<Float>;
+    public var rightDeadZone: Null<Float>;
 
-    public function new(arg0: h2d.Scene) {
-    }
-
-    public static function beforeUpdate(): Void {
-    }
-
-    public function get_bindings(): tool.BindingProfiles {
-        if (this.useCustomBindings) {
-            return this.customBindings;
+    public function new(parent: tool.Controller, id: String, exclusive: Null<Bool> = false) {
+        this.manualLock = false;
+        this.parent = parent;
+        var var9: Int = tool.Controller.UNIQ_ID;
+        tool.Controller.UNIQ_ID = var9 + 1;
+        this.id = id + var9;
+        var var15: Null<Float> = 0.1;
+        if (var15 == null) {
+            var15 = 0.07;
         }
-        return this.normalBindings;
+        parent.suspendTimer = Sys.time() + cast(var15, Float);
+        if (cast(exclusive, Bool)) {
+            this.parent.exclusiveList.remove(this);
+            this.parent.exclusiveList.push(this);
+            this.parent.exclusiveId = this.id;
+        }
+        if (Main.ME != null && Main.ME.options != null) {
+            this.leftDeadZone = Main.ME.options.leftStickDeadzone;
+            this.rightDeadZone = Main.ME.options.rightStickDeadzone;
+            this.setAnalogButtonThreshold(Main.ME.options.triggerDeadzone);
+        }
     }
 
-
-    public function onAnyPadEnabled(arg0: libs.heaps.GamePad): Void {
+    public function setUseCustomBindings(v: Bool): Void {
+        this.parent.useCustomBindings = v;
     }
 
-    public function onAnyPadDisabled(arg0: libs.heaps.GamePad): Void {
+    public function isAnyActionDown(): Bool {
+        var parent2: tool.Controller;
+        var bindings: tool.Controller.BindingProfiles;
+        var padA2: Array<Int>;
+        var var49: Int;
+        var var57: Bool;
+        var var61: Int;
+        var var17: Bool;
+        var var73: Int;
+        var var19: Bool;
+        var var83: Bool;
+        if (this.manualLock || this.parent.isLocked || this.parent.exclusiveId != null && this.parent.exclusiveId != this.id || Sys.time() < this.parent.suspendTimer) {
+            return false;
+        }
+        var var7: Int = 0;
+        for (act in 0...38) {
+            parent2 = this.parent;
+            bindings = parent2.get_bindings();
+            padA2 = bindings.padA;
+            if (!parent2.padIsDown(bindings.padA[act]) && !parent2.padIsDown(parent2.get_bindings().padB[act]) && !parent2.padIsDown(parent2.get_bindings().padC[act])) {
+                var49 = parent2.get_bindings().primary[act];
+                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var49 >= 0) {
+                    var57 = hxd.Key.isDown(var49);
+                } else {
+                    var57 = false;
+                }
+                if (!var57) {
+                    var61 = parent2.get_bindings().secondary[act];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var61 >= 0) {
+                        var17 = hxd.Key.isDown(var61);
+                    } else {
+                        var17 = false;
+                    }
+                } else {
+                    var17 = true;
+                }
+                if (!var17) {
+                    var73 = parent2.get_bindings().third[act];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var73 >= 0) {
+                        var19 = hxd.Key.isDown(var73);
+                    } else {
+                        var19 = false;
+                    }
+                    var83 = var19;
+                } else {
+                    var83 = true;
+                }
+            } else {
+                var83 = true;
+            }
+            if (var83) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public function bind(arg0: Int, arg1: Dynamic, arg2: Dynamic, arg3: Dynamic, arg4: Dynamic, arg5: Dynamic, arg6: Dynamic, arg7: Dynamic): Void {
+    public function getMovementSticks(y: Null<Bool>): Array<Int> {
+        var sticks: Array<Int> = ([] : Array<Int>);
+        if (Main.ME.options.lstickFunction == 0) {
+            sticks.push((cast(y, Bool) ? 21 : 18));
+        }
+        if (Main.ME.options.rstickFunction == 0) {
+            sticks.push((cast(y, Bool) ? 27 : 24));
+        }
+        return sticks;
     }
 
-    public function lock(): Void {
-        this.isLocked = true;
+    public function getCameraSticks(y: Null<Bool>): Array<Int> {
+        var sticks: Array<Int> = ([] : Array<Int>);
+        if (Main.ME.options.lstickFunction == 1) {
+            sticks.push((cast(y, Bool) ? 21 : 18));
+        }
+        if (Main.ME.options.rstickFunction == 1) {
+            sticks.push((cast(y, Bool) ? 27 : 24));
+        }
+        return sticks;
     }
 
-
-    public function unlock(): Void {
+    public function dispose(disableSuspendTemp: Bool = false): Void {
+        this.parent.exclusiveList.remove(this);
+        if (this.parent.exclusiveList.length > 0) {
+            this.parent.exclusiveId = this.parent.exclusiveList[this.parent.exclusiveList.length - 1].id;
+        } else {
+            this.parent.exclusiveId = null;
+        }
+        if (!disableSuspendTemp) {
+            this.parent.suspendTimer = Sys.time() + 0.07;
+        }
     }
 
-    public function createAccess(arg0: String, arg1: Dynamic): tool.ControllerAccess {
-        throw "stub: createAccess not decompiled";
+    public function setAnalogButtonThreshold(threshold: Float): Void {
+        this.parent.triggerDeadzone = threshold;
+        this.parent.syncTriggerDeadzone();
     }
 
-    public function padIsDown(arg0: Int): Bool {
-        throw "stub: padIsDown not decompiled";
-    }
-
-    public function padIsPressed(arg0: Int): Bool {
-        throw "stub: padIsPressed not decompiled";
-    }
-
-    public function defaultInputsForDir(arg0: Int): Array<Int> {
-        throw "stub: defaultInputsForDir not decompiled";
-    }
-
-    public function updateMainMode(): Void {
-    }
-
-    public function updateLongPress(arg0: Int): Void {
-    }
-
-    public function syncTriggerDeadzone(): Void {
-    }
-
-    public function onActPressed(arg0: Int, arg1: Bool): Void {
-    }
-
-    public dynamic function onChange(): Void {
-    }
-
-    public dynamic function onPadDisabled(): Void {
-    }
-
-    public function onPadEnabled(): Void {
+    public dynamic function onActPressed(act: Int, isKey: Bool): Void {
     }
 }

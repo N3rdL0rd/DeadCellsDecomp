@@ -1,39 +1,1820 @@
+// This file has been completely decompiled.
 package ui.hud.map.painter;
+
+import level.LevelMap;
+import level.LevelTypes.Marker;
+import level.LevelTypes.SpotFlags;
+import level.Room;
 
 class MapPainter {
     public var level: pr.Level;
     public var hasReflectFlag: Bool;
     public var hasHorizonFlag: Bool;
-    public var waterMarkers: Array<Dynamic>;
+    public var waterMarkers: Array<{ var cy: Int; var left: Int; var right: Int; }>;
     public var horizonY: Int;
-    public var currentColorGrid: Array<Dynamic>;
+    public var currentColorGrid: Array<Array<Int>>;
     public var currentAltColorGrid: Array<Dynamic>;
 
-    public function new(arg0: pr.Level) {
+    public function new(level_: pr.Level) {
+        var var27: Bool;
+        var var62: Bool;
+        this.hasHorizonFlag = false;
+        this.hasReflectFlag = false;
+        this.level = level_;
+        var var10: Null<Int> = 0;
+        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
+        if (null != null) {
+            var27 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+        } else {
+            if (null != null) {
+                var27 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+            } else {
+                if (null != null) {
+                    var27 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                } else {
+                    if (null != null) {
+                        var27 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                    } else {
+                        var27 = var10 == null || infosFlagsProps.visualFlags & 1 << cast(var10, Int) != 0;
+                    }
+                }
+            }
+        }
+        this.hasReflectFlag = var27;
+        var var21: Null<Int> = 2;
+        var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
+        if (null != null) {
+            var62 = infosFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
+        } else {
+            if (null != null) {
+                var62 = infosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+            } else {
+                if (null != null) {
+                    var62 = infosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                } else {
+                    if (null != null) {
+                        var62 = infosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                    } else {
+                        var62 = var21 == null || infosFlagsProps2.visualFlags & 1 << cast(var21, Int) != 0;
+                    }
+                }
+            }
+        }
+        this.hasHorizonFlag = var62;
+        this.initColorGrids();
     }
 
     public function initWaterMarkers(): Void {
+        var var20: ((Dynamic, Dynamic) -> Int);
+        var cur: { var cy: Int; var left: Int; var right: Int; };
+        var prev: { var cy: Int; var left: Int; var right: Int; };
+        var var73: { var cy: Int; var left: Int; var right: Int; };
+        var var80: { var cy: Int; var left: Int; var right: Int; };
+        var var106: Int;
+        var var131: Int;
+        var var1: Array<{ var cy: Int; var left: Int; var right: Int; }> = ([] : Array<{ var cy: Int; var left: Int; var right: Int; }>);
+        for (r in this.level.map.rooms) {
+            for (m in (cast r.markers : Array<Marker>)) {
+                if (m.kind == "ReflectWater") {
+                    var1.push({ left: r.x + m.cx, right: r.x + m.cx + m.width, cy: r.y + m.cy });
+                }
+            }
+        }
+        this.waterMarkers = var1;
+        var waterMarkers2: Array<{ var cy: Int; var left: Int; var right: Int; }> = cast this.waterMarkers;
+        if (((m1, m2) -> m1.right - m2.right) == null) {
+            var20 = null;
+        } else {
+            var20 = (m1, m2) -> m1.right - m2.right;
+        }
+        waterMarkers2.sort(var20);
+        var i: Int = 1;
+        while (i < this.waterMarkers.length) {
+            cur = this.waterMarkers[i];
+            prev = this.waterMarkers[i - 1];
+            if (cur.cy == prev.cy && cur.left == prev.right - 1) {
+                cur.left = prev.left;
+                this.waterMarkers.remove(prev);
+            } else {
+                i++;
+            }
+        }
+        if (this.level.map.id == "Swamp") {
+            var waterMarkersLength: Int = this.waterMarkers.length;
+            for (i in 0...waterMarkersLength) {
+                if (i > 0) {
+                    var73 = this.waterMarkers[i];
+                    var73.left += 27;
+                }
+                var80 = this.waterMarkers[i];
+                var80.right -= 32;
+            }
+        }
+        if (this.waterMarkers.length > 0) {
+            var var92: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[0];
+            if (this.level.map.id == "Swamp") {
+                var106 = this.waterMarkers[0].left + 51;
+            } else {
+                var106 = 0;
+            }
+            var92.left = var106;
+            var var113: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[this.waterMarkers.length - 1];
+            if (this.level.map.id == "Swamp") {
+                var131 = this.waterMarkers[this.waterMarkers.length - 1].right - 9;
+            } else {
+                var131 = this.level.map.wid + 1;
+            }
+            var113.right = var131;
+        }
     }
 
     public function computeHorizon(): Void {
+        var var13: Bool;
+        var entranceRooms: Array<Room>;
+        var var78: Int;
+        var mapRooms: Array<Room>;
+        var var22: Room;
+        var entranceRoom: Room;
+        var entrance: Marker;
+        this.horizonY = this.level.map.hei + 1;
+        var var10: Null<Int> = 2;
+        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
+        if (null != null) {
+            var13 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+        } else {
+            if (null != null) {
+                var13 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+            } else {
+                if (null != null) {
+                    var13 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                } else {
+                    if (null != null) {
+                        var13 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                    } else {
+                        var13 = var10 == null || infosFlagsProps.visualFlags & 1 << cast(var10, Int) != 0;
+                    }
+                }
+            }
+        }
+        if (var13) {
+            var mapId: String = this.level.map.id;
+            switch (mapId) {
+                case "Greenhouse":
+                    entranceRooms = ([] : Array<Room>);
+                    var78 = 0;
+                    mapRooms = cast this.level.map.rooms;
+                    while (true) {
+                        if (var78 >= mapRooms.length) {
+                            break;
+                        }
+                        var22 = mapRooms[var78];
+                        var78++;
+                        if (var22.name == "start") {
+                            entranceRooms.push(var22);
+                        }
+                    }
+                    if (entranceRooms.length > 0) {
+                        entranceRoom = entranceRooms[0];
+                        entrance = entranceRoom.getMarker("SpecialEquipment", null);
+                        this.horizonY = this.level.map.getGroundY(entranceRoom.x + entrance.cx, entranceRoom.y + entrance.cy) + 1;
+                    } else {
+                        this.horizonY = 0;
+                    }
+                case "Shipwreck":
+                    this.horizonY = Math.floor(this.level.map.hei * cast(this.level.map.infos.props.horizon, Float));
+                default:
+                    this.horizonY = 0;
+            }
+        }
     }
 
     public function initColorGrids(): Void {
+        var mapHei: Int;
+        var var34: Array<Int>;
+        var mapHei2: Int;
+        var var19: Array<{ var alpha: Float; var color: Int; }>;
+        var mapWid: Int = this.level.map.wid;
+        var var5: Array<Array<Int>> = ([] : Array<Array<Int>>);
+        if (mapWid > 0) {
+            var5[mapWid - 1] = cast null;
+        }
+        this.currentColorGrid = var5;
+        var mapWid2: Int = this.level.map.wid;
+        for (x in 0...mapWid2) {
+            mapHei = this.level.map.hei;
+            var34 = ([] : Array<Int>);
+            if (mapHei > 0) {
+                var34[mapHei - 1] = cast(null, Int);
+            }
+            this.currentColorGrid[x] = var34;
+        }
+        var mapWid3: Int = this.level.map.wid;
+        var var50: Array<Array<Dynamic>> = [];
+        if (mapWid3 > 0) {
+            var50[mapWid3 - 1] = cast null;
+        }
+        this.currentAltColorGrid = var50;
+        var mapWid4: Int = this.level.map.wid;
+        for (x in 0...mapWid4) {
+            mapHei2 = this.level.map.hei;
+            var19 = ([] : Array<{ var alpha: Float; var color: Int; }>);
+            if (mapHei2 > 0) {
+                var19[mapHei2 - 1] = null;
+            }
+            this.currentAltColorGrid[x] = var19;
+        }
     }
 
-    public function getColorGrid(arg0: Ref): Array<Dynamic> {
-        throw "stub: getColorGrid not decompiled";
+    public function getColorGrid(refreshLocaly: Bool = false): Array<Array<Int>> {
+        var var10: Int;
+        var var13: Int;
+        var levelGame: pr.Game;
+        var hero2: en.Hero;
+        var var43: Int;
+        var mapHei: Int;
+        var var17: Int;
+        var levelGame2: pr.Game;
+        var hero3: en.Hero;
+        var var51: Int;
+        var mapHei2: Int;
+        var var20: Int;
+        var var24: Array<Int>;
+        var mapHei3: Int;
+        var var68: Array<Int>;
+        this.initWaterMarkers();
+        this.computeHorizon();
+        if (refreshLocaly) {
+            var var29: Int = this.level.game.hero.cx - 20;
+            var mapWid: Int = this.level.map.wid;
+            if (var29 < 0) {
+                var10 = 0;
+            } else {
+                if (mapWid < var29) {
+                    var10 = mapWid;
+                } else {
+                    var10 = var29;
+                }
+            }
+            var var36: Int = this.level.game.hero.cx + 20;
+            var mapWid2: Int = this.level.map.wid;
+            if (var36 < 0) {
+                var13 = 0;
+            } else {
+                if (mapWid2 < var36) {
+                    var13 = mapWid2;
+                } else {
+                    var13 = var36;
+                }
+            }
+            for (x in var10...var13) {
+                levelGame = this.level.game;
+                hero2 = levelGame.hero;
+                var43 = levelGame.hero.cy - 20;
+                mapHei = this.level.map.hei;
+                if (var43 < 0) {
+                    var17 = 0;
+                } else {
+                    if (mapHei < var43) {
+                        var17 = mapHei;
+                    } else {
+                        var17 = var43;
+                    }
+                }
+                levelGame2 = this.level.game;
+                hero3 = levelGame2.hero;
+                var51 = levelGame2.hero.cy + 20;
+                mapHei2 = this.level.map.hei;
+                if (var51 < 0) {
+                    var20 = 0;
+                } else {
+                    if (mapHei2 < var51) {
+                        var20 = mapHei2;
+                    } else {
+                        var20 = var51;
+                    }
+                }
+                for (y in var17...var20) {
+                    var24 = this.currentColorGrid[x];
+                    var24[y] = this.getColorFor(x, y);
+                }
+            }
+        } else {
+            var mapWid3: Int = this.level.map.wid;
+            for (x in 0...mapWid3) {
+                mapHei3 = this.level.map.hei;
+                for (y in 0...mapHei3) {
+                    var68 = this.currentColorGrid[x];
+                    var68[y] = this.getColorFor(x, y);
+                }
+            }
+        }
+        return this.currentColorGrid;
     }
 
-    public function getAltColorGrid(arg0: Ref): Array<Dynamic> {
-        throw "stub: getAltColorGrid not decompiled";
+    public function getAltColorGrid(refreshLocaly: Bool = false): Array<Dynamic> {
+        var var10: Int;
+        var var13: Int;
+        var levelGame: pr.Game;
+        var hero2: en.Hero;
+        var var41: Int;
+        var mapHei: Int;
+        var var17: Int;
+        var levelGame2: pr.Game;
+        var hero3: en.Hero;
+        var var49: Int;
+        var mapHei2: Int;
+        var var20: Int;
+        var var53: Array<Dynamic>;
+        var altColorFor: { var alpha: Float; var color: Int; };
+        var mapHei3: Int;
+        var var66: Array<Dynamic>;
+        var altColorFor2: { var alpha: Float; var color: Int; };
+        this.initWaterMarkers();
+        this.computeHorizon();
+        if (refreshLocaly) {
+            var var27: Int = this.level.game.hero.cx - 20;
+            var mapWid: Int = this.level.map.wid;
+            if (var27 < 0) {
+                var10 = 0;
+            } else {
+                if (mapWid < var27) {
+                    var10 = mapWid;
+                } else {
+                    var10 = var27;
+                }
+            }
+            var var34: Int = this.level.game.hero.cx + 20;
+            var mapWid2: Int = this.level.map.wid;
+            if (var34 < 0) {
+                var13 = 0;
+            } else {
+                if (mapWid2 < var34) {
+                    var13 = mapWid2;
+                } else {
+                    var13 = var34;
+                }
+            }
+            for (x in var10...var13) {
+                levelGame = this.level.game;
+                hero2 = levelGame.hero;
+                var41 = levelGame.hero.cy - 20;
+                mapHei = this.level.map.hei;
+                if (var41 < 0) {
+                    var17 = 0;
+                } else {
+                    if (mapHei < var41) {
+                        var17 = mapHei;
+                    } else {
+                        var17 = var41;
+                    }
+                }
+                levelGame2 = this.level.game;
+                hero3 = levelGame2.hero;
+                var49 = levelGame2.hero.cy + 20;
+                mapHei2 = this.level.map.hei;
+                if (var49 < 0) {
+                    var20 = 0;
+                } else {
+                    if (mapHei2 < var49) {
+                        var20 = mapHei2;
+                    } else {
+                        var20 = var49;
+                    }
+                }
+                for (y in var17...var20) {
+                    var53 = this.currentAltColorGrid[x];
+                    altColorFor = this.getAltColorFor(x, y);
+                    var53[y] = altColorFor;
+                }
+            }
+        } else {
+            var mapWid3: Int = this.level.map.wid;
+            for (x in 0...mapWid3) {
+                mapHei3 = this.level.map.hei;
+                for (y in 0...mapHei3) {
+                    var66 = this.currentAltColorGrid[x];
+                    altColorFor2 = this.getAltColorFor(x, y);
+                    var66[y] = altColorFor2;
+                }
+            }
+        }
+        return this.currentAltColorGrid;
     }
 
-    public function getColorFor(arg0: Int, arg1: Int): Int {
-        throw "stub: getColorFor not decompiled";
+    public function getColorFor(x: Int, y: Int): Int {
+        var var12: Bool;
+        var var13: SpotFlags;
+        var var66: Int;
+        var var71: Bool;
+        var var94: Bool;
+        var levelMap3: LevelMap;
+        var var116: Int;
+        var var119: Bool;
+        var var122: SpotFlags;
+        var var126: Int;
+        var var131: Bool;
+        var c: Int;
+        var room: Room;
+        var var147: Int;
+        var roomRType: String;
+        var var27: Null<Int>;
+        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var var219: Bool;
+        var var254: Null<Int>;
+        var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var var269: Bool;
+        var i: Int;
+        var waterMarkers2: Array<{ var cy: Int; var left: Int; var right: Int; }>;
+        var m: { var cy: Int; var left: Int; var right: Int; };
+        var var397: Bool;
+        var var416: Bool;
+        var var37: Bool;
+        var var427: SpotFlags;
+        var var431: Int;
+        var var436: Bool;
+        var var451: Bool;
+        var var454: SpotFlags;
+        var var458: Int;
+        var var39: Bool;
+        var var480: SpotFlags;
+        var var484: Int;
+        var var489: Bool;
+        var var515: Bool;
+        var var525: Int;
+        var var528: Bool;
+        var var531: SpotFlags;
+        var var535: Int;
+        var var540: Bool;
+        var var566: Bool;
+        var var568: Bool;
+        var var581: Int;
+        var var584: Bool;
+        var var587: SpotFlags;
+        var var591: Int;
+        var var596: Bool;
+        var var622: Bool;
+        var var624: Bool;
+        var var637: Int;
+        var var640: Bool;
+        var var643: SpotFlags;
+        var var647: Int;
+        var var652: Bool;
+        var var678: Bool;
+        var var680: Bool;
+        var var694: Int;
+        var var697: Bool;
+        var var700: SpotFlags;
+        var var704: Int;
+        var var709: Bool;
+        var var735: Bool;
+        var var737: Bool;
+        var var752: Int;
+        var var755: Bool;
+        var var758: SpotFlags;
+        var var762: Int;
+        var var767: Bool;
+        var var793: Bool;
+        var var795: Bool;
+        var var810: Int;
+        var var813: Bool;
+        var var816: SpotFlags;
+        var var820: Int;
+        var var825: Bool;
+        var var851: Bool;
+        var var853: Bool;
+        var var868: Int;
+        var var871: Bool;
+        var var874: SpotFlags;
+        var var878: Int;
+        var var883: Bool;
+        var var909: Bool;
+        var var911: Bool;
+        var waterMarkers3: Array<{ var cy: Int; var left: Int; var right: Int; }>;
+        var levelMap17: LevelMap;
+        var levelMap5: LevelMap;
+        var var959: Int;
+        var var965: Int;
+        var var968: Bool;
+        var var971: SpotFlags;
+        var var975: Int;
+        var var980: Bool;
+        var var1006: Bool;
+        var var1007: Bool;
+        var levelMap18: LevelMap;
+        var var1012: Int;
+        var var1014: Int;
+        var var1021: Int;
+        var var1024: Bool;
+        var var1027: SpotFlags;
+        var var1031: Int;
+        var var1036: Bool;
+        var var1062: Bool;
+        var var1063: Bool;
+        var levelMap19: LevelMap;
+        var var1068: Int;
+        var var1070: Int;
+        var var1078: Int;
+        var var1081: Bool;
+        var var1084: SpotFlags;
+        var var1088: Int;
+        var var1093: Bool;
+        var var1119: Bool;
+        var var1120: Bool;
+        var firstZone: { var cy: Int; var left: Int; var right: Int; };
+        var lastZone: { var cy: Int; var left: Int; var right: Int; };
+        var levelMap: LevelMap = this.level.map;
+        if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei) {
+            var var61: Int = x + y * levelMap.wid;
+            if (var61 >= levelMap.fastSpots.length) {
+                var12 = false;
+            } else {
+                var13 = levelMap.fastSpots[var61];
+                if (var13 != null) {
+                    if (31 < 24) {
+                        var66 = var13.high;
+                    } else {
+                        var66 = var13.low;
+                    }
+                    var12 = var66 & 1 << 24 != 0;
+                } else {
+                    var12 = false;
+                }
+            }
+            var71 = !var12;
+        } else {
+            var71 = false;
+        }
+        if (var71) {
+            if (levelMap.collisions[x + y * levelMap.wid] & 289 != 1) {
+                var94 = levelMap.collisions[x + y * levelMap.wid] & 512 != 0;
+            } else {
+                var94 = true;
+            }
+        } else {
+            var94 = true;
+        }
+        if (var94) {
+            var levelMap2: LevelMap = this.level.map;
+            if (x >= 0 && x < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
+                if (levelMap2.collisions[x + y * levelMap2.wid] & 512 != 0) {
+                    levelMap3 = this.level.map;
+                    var116 = x + y * levelMap3.wid;
+                    if (var116 >= levelMap3.fastSpots.length) {
+                        var119 = false;
+                    } else {
+                        var122 = levelMap3.fastSpots[var116];
+                        if (var122 != null) {
+                            if (31 < 24) {
+                                var126 = var122.high;
+                            } else {
+                                var126 = var122.low;
+                            }
+                            var119 = var126 & 1 << 24 != 0;
+                        } else {
+                            var119 = false;
+                        }
+                    }
+                    var131 = !var119;
+                } else {
+                    var131 = false;
+                }
+            } else {
+                var131 = false;
+            }
+        } else {
+            var131 = true;
+        }
+        if (var131) {
+            c = 5271796;
+            room = this.level.map.getRoomAt(x, y);
+            var levelMap6: LevelMap = this.level.map;
+            if (x >= 0 && x < levelMap6.wid && y >= 0 && y < levelMap6.hei) {
+                var147 = levelMap6.decoGrid[x + y * levelMap6.wid];
+            } else {
+                var147 = 0;
+            }
+            if (var147 & 8 != 0) {
+                c = 2769573;
+                if (room != null) {
+                    roomRType = room.rType;
+                    switch (roomRType) {
+                        case "Boss":
+                            c = 9043968;
+                        case "Collector":
+                            c = 6949817;
+                        case "BankEntrance", "CursedTreasure", "MultiTreasure", "Treasure":
+                            var27 = 0;
+                            infosFlagsProps = this.level.map.infos.flagsProps;
+                            if (var27 != null) {
+                                var219 = infosFlagsProps.genFlags & 1 << cast(var27, Int) != 0;
+                            } else {
+                                if (null != null) {
+                                    var219 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                                } else {
+                                    if (null != null) {
+                                        var219 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                    } else {
+                                        if (null != null) {
+                                            var219 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                        } else {
+                                            var219 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                            if (!var219 || room.x != x && room.x + room.wid != x && room.y != y && room.y + room.hei != y) {
+                                c = 12747777;
+                            }
+                        case "Lore":
+                            var254 = 0;
+                            infosFlagsProps2 = this.level.map.infos.flagsProps;
+                            if (var254 != null) {
+                                var269 = infosFlagsProps2.genFlags & 1 << cast(var254, Int) != 0;
+                            } else {
+                                if (null != null) {
+                                    var269 = infosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                                } else {
+                                    if (null != null) {
+                                        var269 = infosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                    } else {
+                                        if (null != null) {
+                                            var269 = infosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                        } else {
+                                            var269 = null == null || infosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                            if (!var269 || room.x != x && room.x + room.wid != x && room.y != y && room.y + room.hei != y) {
+                                c = 6983133;
+                            }
+                        case "Shop", "ShopMimic":
+                            c = 10168423;
+                    }
+                }
+                if (this.level.map.hasMarker("EliteShrine", x, y)) {
+                    c = 12924470;
+                }
+            } else {
+                if (this.hasReflectFlag && this.waterMarkers.length > 0) {
+                    i = 0;
+                    while (true) {
+                        waterMarkers2 = cast this.waterMarkers;
+                        if (i >= this.waterMarkers.length) {
+                            break;
+                        }
+                        if (this.waterMarkers[i].right >= x) {
+                            break;
+                        }
+                        i++;
+                    }
+                    if (i < this.waterMarkers.length) {
+                        if (x >= this.waterMarkers[i].left) {
+                            m = this.waterMarkers[i];
+                        } else {
+                            return -1;
+                        }
+                        if (y >= m.cy) {
+                            c = 876918;
+                        } else {
+                            if (y == m.cy - 1 || (this.level.map.id == "Bridge" || this.level.map.id == "StiltVillage") && y == m.cy - 2) {
+                                c = 16769505;
+                            }
+                        }
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    if (this.hasHorizonFlag) {
+                        if (y == this.horizonY) {
+                            c = 16769505;
+                        } else {
+                            if (this.horizonY < y && this.level.map.getRoomAt(x, y) == null) {
+                                return -1;
+                            }
+                        }
+                    }
+                }
+            }
+            if (c == 5271796 && room != null && (room.rType == "Shop" || room.rType == "ShopMimic")) {
+                c = 10168423;
+            }
+            return c;
+        }
+        var levelMap7: LevelMap = this.level.map;
+        if (x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei) {
+            if (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0) {
+                if (x >= 0 && x < levelMap7.wid && y + 1 >= 0 && y + 1 < levelMap7.hei) {
+                    var397 = levelMap7.collisions[x + (y + 1) * levelMap7.wid] & 1 != 0;
+                } else {
+                    var397 = true;
+                }
+                if (var397) {
+                    var416 = x >= 0 && x < levelMap7.wid && y - 1 >= 0 && y - 1 < levelMap7.hei && levelMap7.collisions[x + (y - 1) * levelMap7.wid] & 512 != 0;
+                } else {
+                    var416 = true;
+                }
+            } else {
+                var416 = false;
+            }
+        } else {
+            var416 = false;
+        }
+        if (var416) {
+            var levelMap8: LevelMap = this.level.map;
+            var var422: Int = x + y * levelMap8.wid;
+            if (var422 >= levelMap8.fastSpots.length) {
+                var37 = false;
+            } else {
+                var427 = levelMap8.fastSpots[var422];
+                if (var427 != null) {
+                    if (31 < 24) {
+                        var431 = var427.high;
+                    } else {
+                        var431 = var427.low;
+                    }
+                    var37 = var431 & 1 << 24 != 0;
+                } else {
+                    var37 = false;
+                }
+            }
+            var436 = !var37;
+        } else {
+            var436 = false;
+        }
+        if (var436) {
+            return 9279725;
+        }
+        if (this.level.map.id == "Tumulus") {
+            var levelMap9: LevelMap = this.level.map;
+            var var448: Int = x + y * levelMap9.wid;
+            if (var448 >= levelMap9.fastSpots.length) {
+                var451 = false;
+            } else {
+                var454 = levelMap9.fastSpots[var448];
+                if (var454 != null) {
+                    if (31 < 24) {
+                        var458 = var454.high;
+                    } else {
+                        var458 = var454.low;
+                    }
+                    var451 = var458 & 1 << 24 != 0;
+                } else {
+                    var451 = false;
+                }
+            }
+        } else {
+            var451 = false;
+        }
+        if (var451) {
+            return 5271796;
+        }
+        var levelMap10: LevelMap = this.level.map;
+        var var467: Int = x + 1;
+        if (x + 1 >= 0 && x + 1 < levelMap10.wid && y >= 0 && y < levelMap10.hei) {
+            var var475: Int = var467 + y * levelMap10.wid;
+            if (var475 >= levelMap10.fastSpots.length) {
+                var39 = false;
+            } else {
+                var480 = levelMap10.fastSpots[var475];
+                if (var480 != null) {
+                    if (31 < 24) {
+                        var484 = var480.high;
+                    } else {
+                        var484 = var480.low;
+                    }
+                    var39 = var484 & 1 << 24 != 0;
+                } else {
+                    var39 = false;
+                }
+            }
+            var489 = !var39;
+        } else {
+            var489 = false;
+        }
+        if (var489) {
+            if (levelMap10.collisions[var467 + y * levelMap10.wid] & 289 != 1) {
+                var515 = levelMap10.collisions[var467 + y * levelMap10.wid] & 512 != 0;
+            } else {
+                var515 = true;
+            }
+        } else {
+            var515 = true;
+        }
+        if (var515) {
+            var levelMap4: LevelMap = this.level.map;
+            var var518: Int = y + 1;
+            if (x >= 0 && x < levelMap4.wid && y + 1 >= 0 && y + 1 < levelMap4.hei) {
+                var525 = x + var518 * levelMap4.wid;
+                if (var525 >= levelMap4.fastSpots.length) {
+                    var528 = false;
+                } else {
+                    var531 = levelMap4.fastSpots[var525];
+                    if (var531 != null) {
+                        if (31 < 24) {
+                            var535 = var531.high;
+                        } else {
+                            var535 = var531.low;
+                        }
+                        var528 = var535 & 1 << 24 != 0;
+                    } else {
+                        var528 = false;
+                    }
+                }
+                var540 = !var528;
+            } else {
+                var540 = false;
+            }
+            if (var540) {
+                var566 = levelMap4.collisions[x + var518 * levelMap4.wid] & 289 == 1 || levelMap4.collisions[x + var518 * levelMap4.wid] & 512 != 0;
+            } else {
+                var566 = true;
+            }
+            var568 = !var566;
+        } else {
+            var568 = true;
+        }
+        if (!var568) {
+            var levelMap11: LevelMap = this.level.map;
+            var var573: Int = x - 1;
+            if (x - 1 >= 0 && x - 1 < levelMap11.wid && y >= 0 && y < levelMap11.hei) {
+                var581 = var573 + y * levelMap11.wid;
+                if (var581 >= levelMap11.fastSpots.length) {
+                    var584 = false;
+                } else {
+                    var587 = levelMap11.fastSpots[var581];
+                    if (var587 != null) {
+                        if (31 < 24) {
+                            var591 = var587.high;
+                        } else {
+                            var591 = var587.low;
+                        }
+                        var584 = var591 & 1 << 24 != 0;
+                    } else {
+                        var584 = false;
+                    }
+                }
+                var596 = !var584;
+            } else {
+                var596 = false;
+            }
+            if (var596) {
+                var622 = levelMap11.collisions[var573 + y * levelMap11.wid] & 289 == 1 || levelMap11.collisions[var573 + y * levelMap11.wid] & 512 != 0;
+            } else {
+                var622 = true;
+            }
+            var624 = !var622;
+        } else {
+            var624 = true;
+        }
+        if (!var624) {
+            var levelMap12: LevelMap = this.level.map;
+            var var629: Int = y - 1;
+            if (x >= 0 && x < levelMap12.wid && y - 1 >= 0 && y - 1 < levelMap12.hei) {
+                var637 = x + var629 * levelMap12.wid;
+                if (var637 >= levelMap12.fastSpots.length) {
+                    var640 = false;
+                } else {
+                    var643 = levelMap12.fastSpots[var637];
+                    if (var643 != null) {
+                        if (31 < 24) {
+                            var647 = var643.high;
+                        } else {
+                            var647 = var643.low;
+                        }
+                        var640 = var647 & 1 << 24 != 0;
+                    } else {
+                        var640 = false;
+                    }
+                }
+                var652 = !var640;
+            } else {
+                var652 = false;
+            }
+            if (var652) {
+                var678 = levelMap12.collisions[x + var629 * levelMap12.wid] & 289 == 1 || levelMap12.collisions[x + var629 * levelMap12.wid] & 512 != 0;
+            } else {
+                var678 = true;
+            }
+            var680 = !var678;
+        } else {
+            var680 = true;
+        }
+        if (!var680) {
+            var levelMap13: LevelMap = this.level.map;
+            var var685: Int = x + 1;
+            var var687: Int = y + 1;
+            if (var685 >= 0 && var685 < levelMap13.wid && y + 1 >= 0 && y + 1 < levelMap13.hei) {
+                var694 = var685 + var687 * levelMap13.wid;
+                if (var694 >= levelMap13.fastSpots.length) {
+                    var697 = false;
+                } else {
+                    var700 = levelMap13.fastSpots[var694];
+                    if (var700 != null) {
+                        if (31 < 24) {
+                            var704 = var700.high;
+                        } else {
+                            var704 = var700.low;
+                        }
+                        var697 = var704 & 1 << 24 != 0;
+                    } else {
+                        var697 = false;
+                    }
+                }
+                var709 = !var697;
+            } else {
+                var709 = false;
+            }
+            if (var709) {
+                var735 = levelMap13.collisions[var685 + var687 * levelMap13.wid] & 289 == 1 || levelMap13.collisions[var685 + var687 * levelMap13.wid] & 512 != 0;
+            } else {
+                var735 = true;
+            }
+            var737 = !var735;
+        } else {
+            var737 = true;
+        }
+        if (!var737) {
+            var levelMap14: LevelMap = this.level.map;
+            var var742: Int = x - 1;
+            var var744: Int = y - 1;
+            if (var742 >= 0 && var742 < levelMap14.wid && y - 1 >= 0 && y - 1 < levelMap14.hei) {
+                var752 = var742 + var744 * levelMap14.wid;
+                if (var752 >= levelMap14.fastSpots.length) {
+                    var755 = false;
+                } else {
+                    var758 = levelMap14.fastSpots[var752];
+                    if (var758 != null) {
+                        if (31 < 24) {
+                            var762 = var758.high;
+                        } else {
+                            var762 = var758.low;
+                        }
+                        var755 = var762 & 1 << 24 != 0;
+                    } else {
+                        var755 = false;
+                    }
+                }
+                var767 = !var755;
+            } else {
+                var767 = false;
+            }
+            if (var767) {
+                var793 = levelMap14.collisions[var742 + var744 * levelMap14.wid] & 289 == 1 || levelMap14.collisions[var742 + var744 * levelMap14.wid] & 512 != 0;
+            } else {
+                var793 = true;
+            }
+            var795 = !var793;
+        } else {
+            var795 = true;
+        }
+        if (!var795) {
+            var levelMap15: LevelMap = this.level.map;
+            var var800: Int = x + 1;
+            var var802: Int = y - 1;
+            if (var800 >= 0 && var800 < levelMap15.wid && y - 1 >= 0 && y - 1 < levelMap15.hei) {
+                var810 = var800 + var802 * levelMap15.wid;
+                if (var810 >= levelMap15.fastSpots.length) {
+                    var813 = false;
+                } else {
+                    var816 = levelMap15.fastSpots[var810];
+                    if (var816 != null) {
+                        if (31 < 24) {
+                            var820 = var816.high;
+                        } else {
+                            var820 = var816.low;
+                        }
+                        var813 = var820 & 1 << 24 != 0;
+                    } else {
+                        var813 = false;
+                    }
+                }
+                var825 = !var813;
+            } else {
+                var825 = false;
+            }
+            if (var825) {
+                var851 = levelMap15.collisions[var800 + var802 * levelMap15.wid] & 289 == 1 || levelMap15.collisions[var800 + var802 * levelMap15.wid] & 512 != 0;
+            } else {
+                var851 = true;
+            }
+            var853 = !var851;
+        } else {
+            var853 = true;
+        }
+        if (!var853) {
+            var levelMap16: LevelMap = this.level.map;
+            var var858: Int = x - 1;
+            var var860: Int = y + 1;
+            if (var858 >= 0 && var858 < levelMap16.wid && y + 1 >= 0 && y + 1 < levelMap16.hei) {
+                var868 = var858 + var860 * levelMap16.wid;
+                if (var868 >= levelMap16.fastSpots.length) {
+                    var871 = false;
+                } else {
+                    var874 = levelMap16.fastSpots[var868];
+                    if (var874 != null) {
+                        if (31 < 24) {
+                            var878 = var874.high;
+                        } else {
+                            var878 = var874.low;
+                        }
+                        var871 = var878 & 1 << 24 != 0;
+                    } else {
+                        var871 = false;
+                    }
+                }
+                var883 = !var871;
+            } else {
+                var883 = false;
+            }
+            if (var883) {
+                var909 = levelMap16.collisions[var858 + var860 * levelMap16.wid] & 289 == 1 || levelMap16.collisions[var858 + var860 * levelMap16.wid] & 512 != 0;
+            } else {
+                var909 = true;
+            }
+            var911 = !var909;
+        } else {
+            var911 = true;
+        }
+        if (var911) {
+            c = 16769505;
+            if (this.waterMarkers.length > 1) {
+                i = 0;
+                while (true) {
+                    waterMarkers3 = cast this.waterMarkers;
+                    if (i >= this.waterMarkers.length) {
+                        break;
+                    }
+                    if (this.waterMarkers[i].right >= x) {
+                        break;
+                    }
+                    i++;
+                }
+                if (i < this.waterMarkers.length) {
+                    if (y >= this.waterMarkers[i].cy - 1) {
+                        if (this.level.map.getRoomAt(x, y) == null) {
+                            return -1;
+                        }
+                        levelMap17 = this.level.map;
+                        if (x >= 0 && x < levelMap17.wid && y + 1 >= 0 && y + 1 < levelMap17.hei && levelMap17.collisions[x + (y + 1) * levelMap17.wid] & 32 != 0) {
+                            levelMap5 = this.level.map;
+                            var959 = y - 1;
+                            if (x >= 0 && x < levelMap5.wid && y - 1 >= 0 && y - 1 < levelMap5.hei) {
+                                var965 = x + var959 * levelMap5.wid;
+                                if (var965 >= levelMap5.fastSpots.length) {
+                                    var968 = false;
+                                } else {
+                                    var971 = levelMap5.fastSpots[var965];
+                                    if (var971 != null) {
+                                        if (31 < 24) {
+                                            var975 = var971.high;
+                                        } else {
+                                            var975 = var971.low;
+                                        }
+                                        var968 = var975 & 1 << 24 != 0;
+                                    } else {
+                                        var968 = false;
+                                    }
+                                }
+                                var980 = !var968;
+                            } else {
+                                var980 = false;
+                            }
+                            if (var980) {
+                                var1006 = levelMap5.collisions[x + var959 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[x + var959 * levelMap5.wid] & 512 != 0;
+                            } else {
+                                var1006 = true;
+                            }
+                            var1007 = var1006;
+                        } else {
+                            var1007 = false;
+                        }
+                        if (var1007) {
+                            levelMap18 = this.level.map;
+                            var1012 = x - 1;
+                            var1014 = y - 1;
+                            if (var1012 >= 0 && var1012 < levelMap18.wid && y - 1 >= 0 && y - 1 < levelMap18.hei) {
+                                var1021 = var1012 + var1014 * levelMap18.wid;
+                                if (var1021 >= levelMap18.fastSpots.length) {
+                                    var1024 = false;
+                                } else {
+                                    var1027 = levelMap18.fastSpots[var1021];
+                                    if (var1027 != null) {
+                                        if (31 < 24) {
+                                            var1031 = var1027.high;
+                                        } else {
+                                            var1031 = var1027.low;
+                                        }
+                                        var1024 = var1031 & 1 << 24 != 0;
+                                    } else {
+                                        var1024 = false;
+                                    }
+                                }
+                                var1036 = !var1024;
+                            } else {
+                                var1036 = false;
+                            }
+                            if (var1036) {
+                                var1062 = levelMap18.collisions[var1012 + var1014 * levelMap18.wid] & 289 == 1 || levelMap18.collisions[var1012 + var1014 * levelMap18.wid] & 512 != 0;
+                            } else {
+                                var1062 = true;
+                            }
+                            var1063 = var1062;
+                        } else {
+                            var1063 = false;
+                        }
+                        if (var1063) {
+                            levelMap19 = this.level.map;
+                            var1068 = x + 1;
+                            var1070 = y - 1;
+                            if (var1068 >= 0 && var1068 < levelMap19.wid && y - 1 >= 0 && y - 1 < levelMap19.hei) {
+                                var1078 = var1068 + var1070 * levelMap19.wid;
+                                if (var1078 >= levelMap19.fastSpots.length) {
+                                    var1081 = false;
+                                } else {
+                                    var1084 = levelMap19.fastSpots[var1078];
+                                    if (var1084 != null) {
+                                        if (31 < 24) {
+                                            var1088 = var1084.high;
+                                        } else {
+                                            var1088 = var1084.low;
+                                        }
+                                        var1081 = var1088 & 1 << 24 != 0;
+                                    } else {
+                                        var1081 = false;
+                                    }
+                                }
+                                var1093 = !var1081;
+                            } else {
+                                var1093 = false;
+                            }
+                            if (var1093) {
+                                var1119 = levelMap19.collisions[var1068 + var1070 * levelMap19.wid] & 289 == 1 || levelMap19.collisions[var1068 + var1070 * levelMap19.wid] & 512 != 0;
+                            } else {
+                                var1119 = true;
+                            }
+                            var1120 = var1119;
+                        } else {
+                            var1120 = false;
+                        }
+                        if (var1120) {
+                            return -1;
+                        }
+                    }
+                }
+            }
+            if (this.level.map.id == "Swamp" && this.waterMarkers.length > 0) {
+                firstZone = this.waterMarkers[0];
+                lastZone = this.waterMarkers[this.waterMarkers.length - 1];
+                room = this.level.map.getRoomAt(x, y);
+                if (lastZone.right + 8 < x && y >= lastZone.cy - 1 || room != null && room.rTemplate == "SwToUpCorridor0" && x < firstZone.left - 10 && y >= firstZone.cy - 1) {
+                    return -1;
+                }
+            }
+            return c;
+        }
+        return -1;
     }
 
-    public function getAltColorFor(arg0: Int, arg1: Int): Dynamic {
-        throw "stub: getAltColorFor not decompiled";
+    public function getAltColorFor(x: Int, y: Int): { var alpha: Float; var color: Int; } {
+        var var12: Bool;
+        var var13: SpotFlags;
+        var var60: Int;
+        var var65: Bool;
+        var var88: Bool;
+        var var99: Int;
+        var room: Room;
+        var var28: Null<Int>;
+        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var var118: Bool;
+        var i: Int;
+        var waterMarkers2: Array<{ var cy: Int; var left: Int; var right: Int; }>;
+        var levelMap4: LevelMap;
+        var levelMap3: LevelMap;
+        var var188: Int;
+        var var194: Int;
+        var var197: Bool;
+        var var200: SpotFlags;
+        var var204: Int;
+        var var209: Bool;
+        var var235: Bool;
+        var var236: Bool;
+        var levelMap5: LevelMap;
+        var var241: Int;
+        var var243: Int;
+        var var250: Int;
+        var var253: Bool;
+        var var256: SpotFlags;
+        var var260: Int;
+        var var265: Bool;
+        var var291: Bool;
+        var var292: Bool;
+        var levelMap6: LevelMap;
+        var var297: Int;
+        var var299: Int;
+        var var307: Int;
+        var var310: Bool;
+        var var313: SpotFlags;
+        var var317: Int;
+        var var322: Bool;
+        var var348: Bool;
+        var var349: Bool;
+        var firstZone: { var cy: Int; var left: Int; var right: Int; };
+        var lastZone: { var cy: Int; var left: Int; var right: Int; };
+        var var441: Bool;
+        var var450: Bool;
+        var var453: SpotFlags;
+        var var457: Int;
+        var var463: Bool;
+        var var480: Bool;
+        var var483: SpotFlags;
+        var var487: Int;
+        var var509: Bool;
+        var var512: SpotFlags;
+        var var516: Int;
+        var var521: Bool;
+        var var547: Bool;
+        var var559: Int;
+        var var562: Bool;
+        var var565: SpotFlags;
+        var var569: Int;
+        var var574: Bool;
+        var var600: Bool;
+        var var602: Bool;
+        var var615: Int;
+        var var618: Bool;
+        var var621: SpotFlags;
+        var var625: Int;
+        var var630: Bool;
+        var var656: Bool;
+        var var658: Bool;
+        var var671: Int;
+        var var674: Bool;
+        var var677: SpotFlags;
+        var var681: Int;
+        var var686: Bool;
+        var var712: Bool;
+        var var714: Bool;
+        var var729: Int;
+        var var732: Bool;
+        var var735: SpotFlags;
+        var var739: Int;
+        var var744: Bool;
+        var var770: Bool;
+        var var772: Bool;
+        var var787: Int;
+        var var790: Bool;
+        var var793: SpotFlags;
+        var var797: Int;
+        var var802: Bool;
+        var var828: Bool;
+        var var830: Bool;
+        var var845: Int;
+        var var848: Bool;
+        var var851: SpotFlags;
+        var var855: Int;
+        var var860: Bool;
+        var var886: Bool;
+        var var888: Bool;
+        var var903: Int;
+        var var906: Bool;
+        var var909: SpotFlags;
+        var var913: Int;
+        var var918: Bool;
+        var var944: Bool;
+        var var946: Bool;
+        var levelMap: LevelMap = this.level.map;
+        if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei) {
+            var var55: Int = x + y * levelMap.wid;
+            if (var55 >= levelMap.fastSpots.length) {
+                var12 = false;
+            } else {
+                var13 = levelMap.fastSpots[var55];
+                if (var13 != null) {
+                    if (31 < 24) {
+                        var60 = var13.high;
+                    } else {
+                        var60 = var13.low;
+                    }
+                    var12 = var60 & 1 << 24 != 0;
+                } else {
+                    var12 = false;
+                }
+            }
+            var65 = !var12;
+        } else {
+            var65 = false;
+        }
+        if (var65) {
+            if (levelMap.collisions[x + y * levelMap.wid] & 289 != 1) {
+                var88 = levelMap.collisions[x + y * levelMap.wid] & 512 != 0;
+            } else {
+                var88 = true;
+            }
+        } else {
+            var88 = true;
+        }
+        if (!var88) {
+            var c: Int = 5271796;
+            var levelMap2: LevelMap = this.level.map;
+            if (x >= 0 && x < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
+                var99 = levelMap2.decoGrid[x + y * levelMap2.wid];
+            } else {
+                var99 = 0;
+            }
+            if (var99 & 8 != 0) {
+                c = 2769573;
+                room = this.level.map.getRoomAt(x, y);
+                if (room != null && room.rType == "Boss") {
+                    c = 9043968;
+                }
+            } else {
+                var28 = 0;
+                infosFlagsProps = this.level.map.infos.flagsProps;
+                if (null != null) {
+                    var118 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                } else {
+                    if (null != null) {
+                        var118 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    } else {
+                        if (null != null) {
+                            var118 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        } else {
+                            if (null != null) {
+                                var118 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            } else {
+                                var118 = var28 == null || infosFlagsProps.visualFlags & 1 << cast(var28, Int) != 0;
+                            }
+                        }
+                    }
+                }
+                if (var118 && this.waterMarkers.length > 0) {
+                    if (this.waterMarkers.length > 1) {
+                        i = 0;
+                        while (true) {
+                            waterMarkers2 = cast this.waterMarkers;
+                            if (i >= this.waterMarkers.length) {
+                                break;
+                            }
+                            if (this.waterMarkers[i].right >= x) {
+                                break;
+                            }
+                            i++;
+                        }
+                        if (i < this.waterMarkers.length) {
+                            if (y >= this.waterMarkers[i].cy - 1) {
+                                if (this.level.map.getRoomAt(x, y) == null) {
+                                    return null;
+                                }
+                                levelMap4 = this.level.map;
+                                if (x >= 0 && x < levelMap4.wid && y + 1 >= 0 && y + 1 < levelMap4.hei && levelMap4.collisions[x + (y + 1) * levelMap4.wid] & 32 != 0) {
+                                    levelMap3 = this.level.map;
+                                    var188 = y - 1;
+                                    if (x >= 0 && x < levelMap3.wid && y - 1 >= 0 && y - 1 < levelMap3.hei) {
+                                        var194 = x + var188 * levelMap3.wid;
+                                        if (var194 >= levelMap3.fastSpots.length) {
+                                            var197 = false;
+                                        } else {
+                                            var200 = levelMap3.fastSpots[var194];
+                                            if (var200 != null) {
+                                                if (31 < 24) {
+                                                    var204 = var200.high;
+                                                } else {
+                                                    var204 = var200.low;
+                                                }
+                                                var197 = var204 & 1 << 24 != 0;
+                                            } else {
+                                                var197 = false;
+                                            }
+                                        }
+                                        var209 = !var197;
+                                    } else {
+                                        var209 = false;
+                                    }
+                                    if (var209) {
+                                        var235 = levelMap3.collisions[x + var188 * levelMap3.wid] & 289 == 1 || levelMap3.collisions[x + var188 * levelMap3.wid] & 512 != 0;
+                                    } else {
+                                        var235 = true;
+                                    }
+                                    var236 = var235;
+                                } else {
+                                    var236 = false;
+                                }
+                                if (var236) {
+                                    levelMap5 = this.level.map;
+                                    var241 = x - 1;
+                                    var243 = y - 1;
+                                    if (var241 >= 0 && var241 < levelMap5.wid && y - 1 >= 0 && y - 1 < levelMap5.hei) {
+                                        var250 = var241 + var243 * levelMap5.wid;
+                                        if (var250 >= levelMap5.fastSpots.length) {
+                                            var253 = false;
+                                        } else {
+                                            var256 = levelMap5.fastSpots[var250];
+                                            if (var256 != null) {
+                                                if (31 < 24) {
+                                                    var260 = var256.high;
+                                                } else {
+                                                    var260 = var256.low;
+                                                }
+                                                var253 = var260 & 1 << 24 != 0;
+                                            } else {
+                                                var253 = false;
+                                            }
+                                        }
+                                        var265 = !var253;
+                                    } else {
+                                        var265 = false;
+                                    }
+                                    if (var265) {
+                                        var291 = levelMap5.collisions[var241 + var243 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[var241 + var243 * levelMap5.wid] & 512 != 0;
+                                    } else {
+                                        var291 = true;
+                                    }
+                                    var292 = var291;
+                                } else {
+                                    var292 = false;
+                                }
+                                if (var292) {
+                                    levelMap6 = this.level.map;
+                                    var297 = x + 1;
+                                    var299 = y - 1;
+                                    if (var297 >= 0 && var297 < levelMap6.wid && y - 1 >= 0 && y - 1 < levelMap6.hei) {
+                                        var307 = var297 + var299 * levelMap6.wid;
+                                        if (var307 >= levelMap6.fastSpots.length) {
+                                            var310 = false;
+                                        } else {
+                                            var313 = levelMap6.fastSpots[var307];
+                                            if (var313 != null) {
+                                                if (31 < 24) {
+                                                    var317 = var313.high;
+                                                } else {
+                                                    var317 = var313.low;
+                                                }
+                                                var310 = var317 & 1 << 24 != 0;
+                                            } else {
+                                                var310 = false;
+                                            }
+                                        }
+                                        var322 = !var310;
+                                    } else {
+                                        var322 = false;
+                                    }
+                                    if (var322) {
+                                        var348 = levelMap6.collisions[var297 + var299 * levelMap6.wid] & 289 == 1 || levelMap6.collisions[var297 + var299 * levelMap6.wid] & 512 != 0;
+                                    } else {
+                                        var348 = true;
+                                    }
+                                    var349 = var348;
+                                } else {
+                                    var349 = false;
+                                }
+                                if (var349) {
+                                    return null;
+                                }
+                            }
+                        }
+                    }
+                    if (this.level.map.id == "Swamp") {
+                        firstZone = this.waterMarkers[0];
+                        lastZone = this.waterMarkers[this.waterMarkers.length - 1];
+                        room = this.level.map.getRoomAt(x, y);
+                        if (lastZone.right + 8 < x && y >= lastZone.cy - 1 || room != null && room.rTemplate == "SwToUpCorridor0" && x < firstZone.left - 10 && y >= firstZone.cy - 1) {
+                            return null;
+                        }
+                    }
+                }
+            }
+            return { color: c, alpha: 0.1 };
+        }
+        var levelMap7: LevelMap = this.level.map;
+        if (x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei) {
+            if (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0) {
+                if (x < 0 || x >= levelMap7.wid || y + 1 < 0 || y + 1 >= levelMap7.hei || levelMap7.collisions[x + (y + 1) * levelMap7.wid] & 1 != 0) {
+                    var441 = x >= 0 && x < levelMap7.wid && y - 1 >= 0 && y - 1 < levelMap7.hei && levelMap7.collisions[x + (y - 1) * levelMap7.wid] & 512 != 0;
+                } else {
+                    var441 = true;
+                }
+            } else {
+                var441 = false;
+            }
+        } else {
+            var441 = false;
+        }
+        if (var441) {
+            var levelMap8: LevelMap = this.level.map;
+            var var447: Int = x + y * levelMap8.wid;
+            if (var447 >= levelMap8.fastSpots.length) {
+                var450 = false;
+            } else {
+                var453 = levelMap8.fastSpots[var447];
+                if (var453 != null) {
+                    if (31 < 24) {
+                        var457 = var453.high;
+                    } else {
+                        var457 = var453.low;
+                    }
+                    var450 = var457 & 1 << 24 != 0;
+                } else {
+                    var450 = false;
+                }
+            }
+            var463 = !var450;
+        } else {
+            var463 = false;
+        }
+        if (var463) {
+            return { color: 9279725, alpha: 0.25 };
+        }
+        if (this.level.map.id == "Tumulus") {
+            var levelMap9: LevelMap = this.level.map;
+            var var477: Int = x + y * levelMap9.wid;
+            if (var477 >= levelMap9.fastSpots.length) {
+                var480 = false;
+            } else {
+                var483 = levelMap9.fastSpots[var477];
+                if (var483 != null) {
+                    if (31 < 24) {
+                        var487 = var483.high;
+                    } else {
+                        var487 = var483.low;
+                    }
+                    var480 = var487 & 1 << 24 != 0;
+                } else {
+                    var480 = false;
+                }
+            }
+        } else {
+            var480 = false;
+        }
+        if (var480) {
+            return { color: 5271796, alpha: 0.1 };
+        }
+        var levelMap10: LevelMap = this.level.map;
+        var var498: Int = x + 1;
+        if (x + 1 >= 0 && x + 1 < levelMap10.wid && y >= 0 && y < levelMap10.hei) {
+            var var506: Int = var498 + y * levelMap10.wid;
+            if (var506 >= levelMap10.fastSpots.length) {
+                var509 = false;
+            } else {
+                var512 = levelMap10.fastSpots[var506];
+                if (var512 != null) {
+                    if (31 < 24) {
+                        var516 = var512.high;
+                    } else {
+                        var516 = var512.low;
+                    }
+                    var509 = var516 & 1 << 24 != 0;
+                } else {
+                    var509 = false;
+                }
+            }
+            var521 = !var509;
+        } else {
+            var521 = false;
+        }
+        if (var521) {
+            var547 = levelMap10.collisions[var498 + y * levelMap10.wid] & 289 == 1 || levelMap10.collisions[var498 + y * levelMap10.wid] & 512 != 0;
+        } else {
+            var547 = true;
+        }
+        if (var547) {
+            var levelMap11: LevelMap = this.level.map;
+            var var551: Int = y + 1;
+            if (x >= 0 && x < levelMap11.wid && y + 1 >= 0 && y + 1 < levelMap11.hei) {
+                var559 = x + var551 * levelMap11.wid;
+                if (var559 >= levelMap11.fastSpots.length) {
+                    var562 = false;
+                } else {
+                    var565 = levelMap11.fastSpots[var559];
+                    if (var565 != null) {
+                        if (31 < 24) {
+                            var569 = var565.high;
+                        } else {
+                            var569 = var565.low;
+                        }
+                        var562 = var569 & 1 << 24 != 0;
+                    } else {
+                        var562 = false;
+                    }
+                }
+                var574 = !var562;
+            } else {
+                var574 = false;
+            }
+            if (var574) {
+                var600 = levelMap11.collisions[x + var551 * levelMap11.wid] & 289 == 1 || levelMap11.collisions[x + var551 * levelMap11.wid] & 512 != 0;
+            } else {
+                var600 = true;
+            }
+            var602 = !var600;
+        } else {
+            var602 = true;
+        }
+        if (!var602) {
+            var levelMap12: LevelMap = this.level.map;
+            var var607: Int = x - 1;
+            if (x - 1 >= 0 && x - 1 < levelMap12.wid && y >= 0 && y < levelMap12.hei) {
+                var615 = var607 + y * levelMap12.wid;
+                if (var615 >= levelMap12.fastSpots.length) {
+                    var618 = false;
+                } else {
+                    var621 = levelMap12.fastSpots[var615];
+                    if (var621 != null) {
+                        if (31 < 24) {
+                            var625 = var621.high;
+                        } else {
+                            var625 = var621.low;
+                        }
+                        var618 = var625 & 1 << 24 != 0;
+                    } else {
+                        var618 = false;
+                    }
+                }
+                var630 = !var618;
+            } else {
+                var630 = false;
+            }
+            if (var630) {
+                var656 = levelMap12.collisions[var607 + y * levelMap12.wid] & 289 == 1 || levelMap12.collisions[var607 + y * levelMap12.wid] & 512 != 0;
+            } else {
+                var656 = true;
+            }
+            var658 = !var656;
+        } else {
+            var658 = true;
+        }
+        if (!var658) {
+            var levelMap13: LevelMap = this.level.map;
+            var var663: Int = y - 1;
+            if (x >= 0 && x < levelMap13.wid && y - 1 >= 0 && y - 1 < levelMap13.hei) {
+                var671 = x + var663 * levelMap13.wid;
+                if (var671 >= levelMap13.fastSpots.length) {
+                    var674 = false;
+                } else {
+                    var677 = levelMap13.fastSpots[var671];
+                    if (var677 != null) {
+                        if (31 < 24) {
+                            var681 = var677.high;
+                        } else {
+                            var681 = var677.low;
+                        }
+                        var674 = var681 & 1 << 24 != 0;
+                    } else {
+                        var674 = false;
+                    }
+                }
+                var686 = !var674;
+            } else {
+                var686 = false;
+            }
+            if (var686) {
+                var712 = levelMap13.collisions[x + var663 * levelMap13.wid] & 289 == 1 || levelMap13.collisions[x + var663 * levelMap13.wid] & 512 != 0;
+            } else {
+                var712 = true;
+            }
+            var714 = !var712;
+        } else {
+            var714 = true;
+        }
+        if (!var714) {
+            var levelMap14: LevelMap = this.level.map;
+            var var719: Int = x + 1;
+            var var721: Int = y + 1;
+            if (var719 >= 0 && var719 < levelMap14.wid && y + 1 >= 0 && y + 1 < levelMap14.hei) {
+                var729 = var719 + var721 * levelMap14.wid;
+                if (var729 >= levelMap14.fastSpots.length) {
+                    var732 = false;
+                } else {
+                    var735 = levelMap14.fastSpots[var729];
+                    if (var735 != null) {
+                        if (31 < 24) {
+                            var739 = var735.high;
+                        } else {
+                            var739 = var735.low;
+                        }
+                        var732 = var739 & 1 << 24 != 0;
+                    } else {
+                        var732 = false;
+                    }
+                }
+                var744 = !var732;
+            } else {
+                var744 = false;
+            }
+            if (var744) {
+                var770 = levelMap14.collisions[var719 + var721 * levelMap14.wid] & 289 == 1 || levelMap14.collisions[var719 + var721 * levelMap14.wid] & 512 != 0;
+            } else {
+                var770 = true;
+            }
+            var772 = !var770;
+        } else {
+            var772 = true;
+        }
+        if (!var772) {
+            var levelMap15: LevelMap = this.level.map;
+            var var777: Int = x - 1;
+            var var779: Int = y - 1;
+            if (var777 >= 0 && var777 < levelMap15.wid && y - 1 >= 0 && y - 1 < levelMap15.hei) {
+                var787 = var777 + var779 * levelMap15.wid;
+                if (var787 >= levelMap15.fastSpots.length) {
+                    var790 = false;
+                } else {
+                    var793 = levelMap15.fastSpots[var787];
+                    if (var793 != null) {
+                        if (31 < 24) {
+                            var797 = var793.high;
+                        } else {
+                            var797 = var793.low;
+                        }
+                        var790 = var797 & 1 << 24 != 0;
+                    } else {
+                        var790 = false;
+                    }
+                }
+                var802 = !var790;
+            } else {
+                var802 = false;
+            }
+            if (var802) {
+                var828 = levelMap15.collisions[var777 + var779 * levelMap15.wid] & 289 == 1 || levelMap15.collisions[var777 + var779 * levelMap15.wid] & 512 != 0;
+            } else {
+                var828 = true;
+            }
+            var830 = !var828;
+        } else {
+            var830 = true;
+        }
+        if (!var830) {
+            var levelMap16: LevelMap = this.level.map;
+            var var835: Int = x + 1;
+            var var837: Int = y - 1;
+            if (var835 >= 0 && var835 < levelMap16.wid && y - 1 >= 0 && y - 1 < levelMap16.hei) {
+                var845 = var835 + var837 * levelMap16.wid;
+                if (var845 >= levelMap16.fastSpots.length) {
+                    var848 = false;
+                } else {
+                    var851 = levelMap16.fastSpots[var845];
+                    if (var851 != null) {
+                        if (31 < 24) {
+                            var855 = var851.high;
+                        } else {
+                            var855 = var851.low;
+                        }
+                        var848 = var855 & 1 << 24 != 0;
+                    } else {
+                        var848 = false;
+                    }
+                }
+                var860 = !var848;
+            } else {
+                var860 = false;
+            }
+            if (var860) {
+                var886 = levelMap16.collisions[var835 + var837 * levelMap16.wid] & 289 == 1 || levelMap16.collisions[var835 + var837 * levelMap16.wid] & 512 != 0;
+            } else {
+                var886 = true;
+            }
+            var888 = !var886;
+        } else {
+            var888 = true;
+        }
+        if (!var888) {
+            var levelMap17: LevelMap = this.level.map;
+            var var893: Int = x - 1;
+            var var895: Int = y + 1;
+            if (var893 >= 0 && var893 < levelMap17.wid && y + 1 >= 0 && y + 1 < levelMap17.hei) {
+                var903 = var893 + var895 * levelMap17.wid;
+                if (var903 >= levelMap17.fastSpots.length) {
+                    var906 = false;
+                } else {
+                    var909 = levelMap17.fastSpots[var903];
+                    if (var909 != null) {
+                        if (31 < 24) {
+                            var913 = var909.high;
+                        } else {
+                            var913 = var909.low;
+                        }
+                        var906 = var913 & 1 << 24 != 0;
+                    } else {
+                        var906 = false;
+                    }
+                }
+                var918 = !var906;
+            } else {
+                var918 = false;
+            }
+            if (var918) {
+                var944 = levelMap17.collisions[var893 + var895 * levelMap17.wid] & 289 == 1 || levelMap17.collisions[var893 + var895 * levelMap17.wid] & 512 != 0;
+            } else {
+                var944 = true;
+            }
+            var946 = !var944;
+        } else {
+            var946 = true;
+        }
+        if (var946) {
+            return { color: 16769505, alpha: cast 1 };
+        }
+        return null;
     }
 }

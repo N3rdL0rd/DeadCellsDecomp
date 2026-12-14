@@ -1,7 +1,11 @@
+// This file has been completely decompiled.
 package light;
 
-class Scatterer extends light.DeferredSprite {
-    public static var GROUP: Int;
+import light.LightedLayers.DeferredSprite;
+
+class Scatterer extends DeferredSprite {
+    public static var GROUP: Int = 2;
+
     public var exposure: Float;
     public var decay: Float;
     public var density: Float;
@@ -10,7 +14,7 @@ class Scatterer extends light.DeferredSprite {
     public var offsetX: Float;
     public var offsetY: Float;
 
-    public function new(p: h2d.Object) {
+    public function new(p: h2d.Object<Dynamic>) {
         this.offsetY = 0.0;
         this.offsetX = 0.0;
         super(p);
@@ -19,7 +23,6 @@ class Scatterer extends light.DeferredSprite {
         this.density = 1.0;
         this.weight = 1.0;
         this.skyColor = -16777216;
-        this.groups = light.Scatterer.GROUP;
+        this.groups = Scatterer.GROUP;
     }
-
 }

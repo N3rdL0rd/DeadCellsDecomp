@@ -1,10 +1,12 @@
+// This file has been completely decompiled.
 package uicore.signals;
 
+import libs.signals.Signal;
+
 class WindowSignals {
-    public var closeSignal: libs.signals.Signal;
+    public var closeSignal: Signal;
 
     public function new() {
-        this.closeSignal = new libs.signals.Signal(null);
+        this.closeSignal = new Signal(null);
     }
-
 }

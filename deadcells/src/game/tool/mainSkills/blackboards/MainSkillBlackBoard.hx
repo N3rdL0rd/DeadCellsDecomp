@@ -1,34 +1,42 @@
+// This file has been completely decompiled.
 package tool.mainSkills.blackboards;
 
-class MainSkillBlackBoard {
-    public static var __clid: Int;
+class MainSkillBlackBoard implements hxbit.Serializable {
+    public static var __clid: Int = hxbit.Serializer.registerClass(tool.mainSkills.blackboards.MainSkillBlackBoard);
+
     public var __uid: Int;
 
     public function new() {
+        var var5: Int = hxbit.Serializer.SEQ << 24;
+        var var8: Int = hxbit.Serializer.UID + 1;
+        hxbit.Serializer.UID = var8;
+        this.__uid = var5 | var8;
     }
 
     public function get_user(): User {
-        throw "stub: get_user not decompiled";
+        return Main.ME.user;
     }
 
     public function get_game(): pr.Game {
-        throw "stub: get_game not decompiled";
+        return Main.ME.user.game;
     }
 
     public function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return tool.mainSkills.blackboards.MainSkillBlackBoard.__clid;
     }
 
-    public function serialize(arg0: hxbit.Serializer): Void {
+    public function serialize(__ctx: hxbit.Serializer): Void {
     }
 
     public function getSerializeSchema(): hxbit.Schema {
-        throw "stub: getSerializeSchema not decompiled";
+        var schema: hxbit.Schema = new hxbit.Schema();
+        schema.isFinal = hxbit.Serializer.isClassFinal(tool.mainSkills.blackboards.MainSkillBlackBoard.__clid);
+        return schema;
     }
 
     public function unserializeInit(): Void {
     }
 
-    public function unserialize(arg0: hxbit.Serializer): Void {
+    public function unserialize(__ctx: hxbit.Serializer): Void {
     }
 }

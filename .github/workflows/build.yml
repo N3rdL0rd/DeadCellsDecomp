@@ -1,0 +1,77 @@
+name: Build and diff report
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAXE_STD_PATH: ${{ github.workspace }}/.haxe-4.0.5/std
+      HAXELIB_PATH: ${{ github.workspace }}/.haxe405-libs/haxelib
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --frozen
+
+      - name: Install Haxe 4.0.5
+        run: |
+          mkdir -p .haxe-4.0.5
+          curl -fsSL https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-linux64.tar.gz \
+            | tar -xz -C .haxe-4.0.5 --strip-components=1
+          echo "$PWD/.haxe-4.0.5" >> "$GITHUB_PATH"
+
+      - name: Install patched Haxe libraries
+        run: bash tools/setup_haxe405_libs.sh
+
+      - name: Build decompiled client
+        working-directory: deadcells
+        run: haxe build.match.hxml
+
+      - name: Upload built client
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-hl
+          path: deadcells/bin/client.hl
+
+      - name: Fetch original bytecode
+        id: fetch
+        env:
+          HLBOOT_DAT_URL: ${{ secrets.HLBOOT_DAT_URL }}
+        run: |
+          if [ -f hlboot.dat ]; then
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$HLBOOT_DAT_URL" ]; then
+            curl -fsSL "$HLBOOT_DAT_URL" -o hlboot.dat
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::HLBOOT_DAT_URL secret is not configured; skipping the per-function diff report."
+          fi
+
+      - name: Generate per-function diff report
+        if: steps.fetch.outputs.have == 'true'
+        run: uv run tools/diff_report.py --game-only --output function-diffs.html
+
+      - name: Upload function diff report
+        if: steps.fetch.outputs.have == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: function-diffs
+          path: function-diffs.html
+          retention-days: 30

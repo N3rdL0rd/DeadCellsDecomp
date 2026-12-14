@@ -1,7 +1,17 @@
+// This file has been completely decompiled.
 package critter;
 
+import level.LevelMap;
+import level.Platform;
+import libs.heaps.slib.AnimManager;
+import libs.heaps.slib.HSpriteBE;
+import libs.heaps.slib.SpritePivot;
+import libs.Cooldown;
+import libs.Cooldown.CdInst;
+import Critter;
 class Crow extends Critter {
-    public static var flySounds: Array<Dynamic>;
+    public static var flySounds: Array<hxd.res.Sound>;
+
     public var tang: Float;
     public var spd: Float;
     public var fleeDist2: Float;
@@ -11,20 +21,312 @@ class Crow extends Critter {
     public var sndSpace: hxd.snd.effect.Spatialization;
     public var fixed: Bool;
 
-    public function new(arg0: pr.Level = null, arg1: Int = 0, arg2: Int = 0) {
-        super();
+    public function new(lvl: pr.Level, x: Int, y: Int) {
+        this.fixed = false;
+        super(lvl, x, y);
     }
 
     public override function init(): Void {
+        var var96: CdInst;
+        var var146: CdInst;
+        var var198: CdInst;
+        super.init();
+        this.fleeDist2 = 5.0 + Math.random() * 3.0;
+        var fleeDist22: Float = this.fleeDist2;
+        var fleeDist23: Float = this.fleeDist2;
+        this.fleeDist2 = fleeDist22 * fleeDist23;
+        this.spd = 1.0 + Math.random() * 0.3999999999999999;
+        this.fleeSpd = 0.0;
+        this.scale = 0.75 + Math.random() * 0.25;
+        this.xr = 0.1 + Math.random() * 0.8;
+        this.jumps = 0;
+        this.fleeing = false;
+        var cd2: Cooldown = this.cd;
+        var var78: Float = Math.ffloor(Math.random() * this.cd.baseFps * 1000.0) / 1000.0;
+        var var10: CdInst = cd2._getCdObject(331350016);
+        if (var10 == null || var78 >= var10.frames || !false) {
+            if (var78 <= 0.0) {
+                if (var10 != null) {
+                    cd2.cdList.remove(var10);
+                    var10.frames = 0.0;
+                    var10.cb = null;
+                    cd2.fastCheck.remove(var10.k);
+                }
+            } else {
+                cd2.fastCheck.set(331350016, true);
+                if (var10 != null) {
+                    var10.frames = var78;
+                } else {
+                    cd2.cdList.push(new CdInst(331350016, var78));
+                }
+            }
+            if (null != null) {
+                if (var78 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var96 = cd2._getCdObject(331350016);
+                    if (var96 == null) {
+                        throw 'cannot bind onComplete(${331350016}): cooldown ${331350016} isn\'t running';
+                    }
+                    var96.cb = null;
+                }
+            }
+        }
+        var cd3: Cooldown = this.cd;
+        var var122: Float = Math.ffloor((2.0 + Math.random() * 8.0) * this.cd.baseFps * 1000.0) / 1000.0;
+        var var125: CdInst = cd3._getCdObject(335544320);
+        if (var125 == null || var122 >= var125.frames || !false) {
+            if (var122 <= 0.0) {
+                if (var125 != null) {
+                    cd3.cdList.remove(var125);
+                    var125.frames = 0.0;
+                    var125.cb = null;
+                    cd3.fastCheck.remove(var125.k);
+                }
+            } else {
+                cd3.fastCheck.set(335544320, true);
+                if (var125 != null) {
+                    var125.frames = var122;
+                } else {
+                    cd3.cdList.push(new CdInst(335544320, var122));
+                }
+            }
+            if (null != null) {
+                if (var122 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var146 = cd3._getCdObject(335544320);
+                    if (var146 == null) {
+                        throw 'cannot bind onComplete(${335544320}): cooldown ${335544320} isn\'t running';
+                    }
+                    var146.cb = null;
+                }
+            }
+        }
+        var cd4: Cooldown = this.cd;
+        var var174: Float = Math.ffloor(Math.random() * 0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+        var var177: CdInst = cd4._getCdObject(339738624);
+        if (var177 == null || var174 >= var177.frames || !false) {
+            if (var174 <= 0.0) {
+                if (var177 != null) {
+                    cd4.cdList.remove(var177);
+                    var177.frames = 0.0;
+                    var177.cb = null;
+                    cd4.fastCheck.remove(var177.k);
+                }
+            } else {
+                cd4.fastCheck.set(339738624, true);
+                if (var177 != null) {
+                    var177.frames = var174;
+                } else {
+                    cd4.cdList.push(new CdInst(339738624, var174));
+                }
+            }
+            if (null != null) {
+                if (var174 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var198 = cd4._getCdObject(339738624);
+                    if (var198 == null) {
+                        throw 'cannot bind onComplete(${339738624}): cooldown ${339738624} isn\'t running';
+                    }
+                    var198.cb = null;
+                }
+            }
+        }
+        var spr2: HSpriteBE = this.spr;
+        var pivot2: SpritePivot = spr2.pivot;
+        pivot2.centerFactorX = 0.5;
+        pivot2.centerFactorY = 0.5;
+        pivot2.usingFactor = true;
+        pivot2.isUndefined = false;
+        spr2.updateTile();
+        var spr8: HSpriteBE = this.spr;
+        if (spr8._animManager == null) {
+            spr8._animManager = new AnimManager(spr8);
+            if (spr8.batch != null) {
+                spr8.batch.hasUpdate = true;
+            }
+            if (spr8.onAnimManAlloc != null) {
+                spr8.onAnimManAlloc(spr8._animManager);
+            }
+        }
+        spr8._animManager.registerStateAnim("critterCrowFly", 3, 0.4 * this.spd, () -> this.fleeing, true, null);
+        var spr3: HSpriteBE = this.spr;
+        if (spr3._animManager == null) {
+            spr3._animManager = new AnimManager(spr3);
+            if (spr3.batch != null) {
+                spr3.batch.hasUpdate = true;
+            }
+            if (spr3.onAnimManAlloc != null) {
+                spr3.onAnimManAlloc(spr3._animManager);
+            }
+        }
+        spr3._animManager.registerStateAnim("critterCrowPick", 2, null, () -> this.cd.fastCheck.exists(343932928), true, null);
+        var spr4: HSpriteBE = this.spr;
+        if (spr4._animManager == null) {
+            spr4._animManager = new AnimManager(spr4);
+            if (spr4.batch != null) {
+                spr4.batch.hasUpdate = true;
+            }
+            if (spr4.onAnimManAlloc != null) {
+                spr4.onAnimManAlloc(spr4._animManager);
+            }
+        }
+        spr4._animManager.registerStateAnim("critterCrowIdleBack", 1, null, () -> this.cd.fastCheck.exists(348127232), true, null);
+        var spr5: HSpriteBE = this.spr;
+        if (spr5._animManager == null) {
+            spr5._animManager = new AnimManager(spr5);
+            if (spr5.batch != null) {
+                spr5.batch.hasUpdate = true;
+            }
+            if (spr5.onAnimManAlloc != null) {
+                spr5.onAnimManAlloc(spr5._animManager);
+            }
+        }
+        spr5._animManager.registerStateAnim("critterCrowIdle", 0, null, null, true, null);
+        var spr6: HSpriteBE = this.spr;
+        if (spr6._animManager == null) {
+            spr6._animManager = new AnimManager(spr6);
+            if (spr6.batch != null) {
+                spr6.batch.hasUpdate = true;
+            }
+            if (spr6.onAnimManAlloc != null) {
+                spr6.onAnimManAlloc(spr6._animManager);
+            }
+        }
+        spr6._animManager.stopWithStateAnims();
+        var spr7: HSpriteBE = this.spr;
+        var var292: Float = 16777215 >>> 16;
+        var var298: Float = var292 + ((0 >>> 16) - var292) * 1.0;
+        spr7.r = Std.int((var298 > 0.0 ? var298 + 0.5 : (var298 < 0.0 ? var298 - 0.5 : 0.0))) / 255.0;
+        var var312: Float = 16777215 >>> 8 & 255;
+        var var320: Float = var312 + ((0 >>> 8 & 255) - var312) * 1.0;
+        spr7.g = Std.int((var320 > 0.0 ? var320 + 0.5 : (var320 < 0.0 ? var320 - 0.5 : 0.0))) / 255.0;
+        var var332: Float = 16777215 & 255;
+        var var338: Float = var332 + ((0 & 255) - var332) * 1.0;
+        spr7.b = Std.int((var338 > 0.0 ? var338 + 0.5 : (var338 < 0.0 ? var338 - 0.5 : 0.0))) / 255.0;
+        if (Crow.flySounds == null) {
+            Crow.flySounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/bird_fly1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/bird_fly2.wav", hxd.res.Sound) : hxd.res.Sound)];
+        }
     }
 
     public override function onStepY(): Void {
+        var var9: Bool;
+        super.onStepY();
+        if (this.dy >= 0.0 && this.yr >= 1.0) {
+            var levelMap: LevelMap = this.level.map;
+            var cx2: Int = this.cx;
+            var var16: Int = this.cy + 1;
+            var9 = cx2 < 0 || cx2 >= levelMap.wid || var16 < 0 || var16 >= levelMap.hei || levelMap.collisions[cx2 + var16 * levelMap.wid] & 1 != 0;
+        } else {
+            var9 = false;
+        }
+        if (var9) {
+            this.yr = 1.0;
+            this.dy = 0.0;
+        }
     }
 
     public override function postUpdate(): Void {
+        super.postUpdate();
+        if (this.fleeing) {
+            var var21: Float = this.scale - 0.003 * pr.Game.ME.tmod;
+            this.scale = (var21 < 0.0 ? 0.0 : var21);
+            var var29: Float = this.spr.a - 0.002 * pr.Game.ME.tmod;
+            this.spr.a = (var29 < 0.0 ? 0.0 : var29);
+            var ta: Float = (this.dir == 1 ? -0.4 : 0.4);
+            var spr2: HSpriteBE = this.spr;
+            var rotation2: Float = spr2.rotation;
+            var sprRotation: Float = this.spr.rotation;
+            var var14: Float = ta;
+            while (var14 < -3.141592653589793) {
+                var14 += 6.283185307179586;
+            }
+            while (var14 > 3.141592653589793) {
+                var14 -= 6.283185307179586;
+            }
+            var var40: Float = sprRotation;
+            while (var40 < -3.141592653589793) {
+                var40 += 6.283185307179586;
+            }
+            while (var40 > 3.141592653589793) {
+                var40 -= 6.283185307179586;
+            }
+            var var46: Float = var14 - var40;
+            while (var46 < -3.141592653589793) {
+                var46 += 6.283185307179586;
+            }
+            while (var46 > 3.141592653589793) {
+                var46 -= 6.283185307179586;
+            }
+            spr2.rotation = rotation2 + var46 * 0.35;
+        }
     }
 
-    public function flee(arg0: Int): Void {
+    public function flee(d: Int): Void {
+        var var5: Int;
+        var var103: CdInst;
+        if (this.fleeing || this.fixed) {
+            return;
+        }
+        if (d > 0) {
+            var5 = 1;
+        } else {
+            if (d < 0) {
+                var5 = -1;
+            } else {
+                var5 = this.dir;
+            }
+        }
+        this.dir = var5;
+        this.fleeing = true;
+        this.fleeSpd = 0.2;
+        var a: Float = 0.15 + Math.random() * 1.05;
+        this.tang = (this.dir == 1 ? -a : -3.14 + a);
+        this.dx = this.dy = 0.0;
+        this.yr = 0.7 + Math.random() * 0.10000000000000009;
+        this.onScreenPersistenceS = 1.0;
+        if (!this.level.cd.fastCheck.exists(352321536)) {
+            this.sndSpace = new hxd.snd.effect.Spatialization();
+            this.sndSpace.referenceDistance = 16.0;
+            this.sndSpace.rollOffFactor = 4.0;
+            var c: hxd.snd.Channel = Crow.flySounds[Std.random(Crow.flySounds.length)].play(null, null, Audio.ME.ambientChanGroup, Audio.ME.ambientSoundGroup);
+            c.set_volume(0.0);
+            c.fadeTo(0.5, 0.25, null);
+            (cast c.addEffect(this.sndSpace) : hxd.snd.effect.Spatialization);
+            var levelCd: Cooldown = this.level.cd;
+            var var82: Float = Math.ffloor(0.66 * this.level.cd.baseFps * 1000.0) / 1000.0;
+            var var30: CdInst = levelCd._getCdObject(352321536);
+            if (var30 == null || var82 >= var30.frames || !false) {
+                if (var82 <= 0.0) {
+                    if (var30 != null) {
+                        levelCd.cdList.remove(var30);
+                        var30.frames = 0.0;
+                        var30.cb = null;
+                        levelCd.fastCheck.remove(var30.k);
+                    }
+                } else {
+                    levelCd.fastCheck.set(352321536, true);
+                    if (var30 != null) {
+                        var30.frames = var82;
+                    } else {
+                        levelCd.cdList.push(new CdInst(352321536, var82));
+                    }
+                }
+                if (null != null) {
+                    if (var82 <= 0.0) {
+                        (null : () -> Dynamic)();
+                    } else {
+                        var103 = levelCd._getCdObject(352321536);
+                        if (var103 == null) {
+                            throw 'cannot bind onComplete(${352321536}): cooldown ${352321536} isn\'t running';
+                        }
+                        var103.cb = null;
+                    }
+                }
+            }
+        }
     }
 
     public override function onLeaveScreen(): Void {
@@ -34,7 +336,527 @@ class Crow extends Critter {
         }
     }
 
-
     public override function fixedUpdate(): Void {
+        var pf2: Platform;
+        var cx2: Int;
+        var var346: Int;
+        var var25: Bool;
+        var var356: Int;
+        var var358: Int;
+        var cd9: Cooldown;
+        var var374: Float;
+        var var377: CdInst;
+        var var398: CdInst;
+        var cd10: Cooldown;
+        var var432: Float;
+        var var435: CdInst;
+        var var456: CdInst;
+        var var474: Int;
+        var var476: Int;
+        var levelMap: LevelMap;
+        var cx3: Int;
+        var var485: Int;
+        var var29: Bool;
+        var var501: Bool;
+        var cd11: Cooldown;
+        var var539: Float;
+        var var542: CdInst;
+        var var563: CdInst;
+        var levelMap2: LevelMap;
+        var cx4: Int;
+        var var586: Int;
+        var var603: Bool;
+        var cd12: Cooldown;
+        var var626: Float;
+        var var629: CdInst;
+        var var650: CdInst;
+        var cd2: Cooldown;
+        var var72: Float;
+        var var13: CdInst;
+        var var91: CdInst;
+        var cd3: Cooldown;
+        var cd4: Cooldown;
+        var var106: CdInst;
+        var var107: Float;
+        var var123: Float;
+        var var126: CdInst;
+        var var146: CdInst;
+        var cd5: Cooldown;
+        var var184: Float;
+        var var187: CdInst;
+        var var208: CdInst;
+        var cd6: Cooldown;
+        var var240: Float;
+        var var243: CdInst;
+        var var264: CdInst;
+        var cd7: Cooldown;
+        var cd8: Cooldown;
+        var var284: CdInst;
+        var var285: Float;
+        var var302: Float;
+        var var305: CdInst;
+        var var326: CdInst;
+        var levelMap3: LevelMap;
+        var cx5: Int;
+        var var673: Int;
+        var var690: Bool;
+        var cd13: Cooldown;
+        var var714: Float;
+        var var717: CdInst;
+        var var738: CdInst;
+        var var763: Float;
+        var var771: Float;
+        var var775: Float;
+        var var783: Float;
+        var var808: Int;
+        var sndSpacePosition: h3d.Vector;
+        super.fixedUpdate();
+        if (this.fleeing) {
+            var s: Float = 0.4 * this.spd * this.fleeSpd;
+            this.dx = Math.cos(this.tang) * s;
+            this.dy = Math.sin(this.tang) * s;
+            var var51: Float = this.fleeSpd + 0.07;
+            this.fleeSpd = (var51 > 1.0 ? 1.0 : var51);
+        } else {
+            if (!this.fixed && !this.cd.fastCheck.exists(331350016)) {
+                if (this.pf != null) {
+                    pf2 = this.pf;
+                    cx2 = this.cx;
+                    if (this.dir == -1) {
+                        var346 = cx2 - pf2.left;
+                    } else {
+                        var346 = pf2.left + pf2.wid - 1 - cx2;
+                    }
+                    var25 = var346 <= 1;
+                } else {
+                    var25 = false;
+                }
+                if (var25) {
+                    this.jumps = 0;
+                    var356 = this.dir * -1;
+                    if (var356 > 0) {
+                        var358 = 1;
+                    } else {
+                        if (var356 < 0) {
+                            var358 = -1;
+                        } else {
+                            var358 = this.dir;
+                        }
+                    }
+                    this.dir = var358;
+                    cd9 = this.cd;
+                    var374 = Math.ffloor((3.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var377 = cd9._getCdObject(335544320);
+                    if (var377 == null || var374 >= var377.frames || !false) {
+                        if (var374 <= 0.0) {
+                            if (var377 != null) {
+                                cd9.cdList.remove(var377);
+                                var377.frames = 0.0;
+                                var377.cb = null;
+                                cd9.fastCheck.remove(var377.k);
+                            }
+                        } else {
+                            cd9.fastCheck.set(335544320, true);
+                            if (var377 != null) {
+                                var377.frames = var374;
+                            } else {
+                                cd9.cdList.push(new CdInst(335544320, var374));
+                            }
+                        }
+                        if (null != null) {
+                            if (var374 <= 0.0) {
+                                (null : () -> Dynamic)();
+                            } else {
+                                var398 = cd9._getCdObject(335544320);
+                                if (var398 == null) {
+                                    throw 'cannot bind onComplete(${335544320}): cooldown ${335544320} isn\'t running';
+                                }
+                                var398.cb = null;
+                            }
+                        }
+                    }
+                }
+                if (!this.cd.fastCheck.exists(335544320)) {
+                    cd10 = this.cd;
+                    var432 = Math.ffloor((3.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var435 = cd10._getCdObject(335544320);
+                    if (var435 == null || var432 >= var435.frames || !false) {
+                        if (var432 <= 0.0) {
+                            if (var435 != null) {
+                                cd10.cdList.remove(var435);
+                                var435.frames = 0.0;
+                                var435.cb = null;
+                                cd10.fastCheck.remove(var435.k);
+                            }
+                        } else {
+                            cd10.fastCheck.set(335544320, true);
+                            if (var435 != null) {
+                                var435.frames = var432;
+                            } else {
+                                cd10.cdList.push(new CdInst(335544320, var432));
+                            }
+                        }
+                        if (null != null) {
+                            if (var432 <= 0.0) {
+                                (null : () -> Dynamic)();
+                            } else {
+                                var456 = cd10._getCdObject(335544320);
+                                if (var456 == null) {
+                                    throw 'cannot bind onComplete(${335544320}): cooldown ${335544320} isn\'t running';
+                                }
+                                var456.cb = null;
+                            }
+                        }
+                    }
+                    var474 = this.dir * -1;
+                    if (var474 > 0) {
+                        var476 = 1;
+                    } else {
+                        if (var474 < 0) {
+                            var476 = -1;
+                        } else {
+                            var476 = this.dir;
+                        }
+                    }
+                    this.dir = var476;
+                }
+                if (this.jumps > 0) {
+                    if (this.yr == 1.0) {
+                        levelMap = this.level.map;
+                        cx3 = this.cx;
+                        var485 = this.cy + 1;
+                        var29 = cx3 < 0 || cx3 >= levelMap.wid || var485 < 0 || var485 >= levelMap.hei || levelMap.collisions[cx3 + var485 * levelMap.wid] & 1 != 0;
+                    } else {
+                        var29 = false;
+                    }
+                    var501 = var29 && this.dy == 0.0;
+                } else {
+                    var501 = false;
+                }
+                if (var501 && !this.cd.fastCheck.exists(369098752)) {
+                    this.jumps--;
+                    this.dx = (0.1 + Math.random() * 0.1) * this.dir * this.spd;
+                    this.dy = -(0.1 + Math.random() * 0.06);
+                    cd11 = this.cd;
+                    var539 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var542 = cd11._getCdObject(369098752);
+                    if (var542 == null || var539 >= var542.frames || !false) {
+                        if (var539 <= 0.0) {
+                            if (var542 != null) {
+                                cd11.cdList.remove(var542);
+                                var542.frames = 0.0;
+                                var542.cb = null;
+                                cd11.fastCheck.remove(var542.k);
+                            }
+                        } else {
+                            cd11.fastCheck.set(369098752, true);
+                            if (var542 != null) {
+                                var542.frames = var539;
+                            } else {
+                                cd11.cdList.push(new CdInst(369098752, var539));
+                            }
+                        }
+                        if (null != null) {
+                            if (var539 <= 0.0) {
+                                (null : () -> Dynamic)();
+                            } else {
+                                var563 = cd11._getCdObject(369098752);
+                                if (var563 == null) {
+                                    throw 'cannot bind onComplete(${369098752}): cooldown ${369098752} isn\'t running';
+                                }
+                                var563.cb = null;
+                            }
+                        }
+                    }
+                }
+                if (this.yr == 1.0) {
+                    levelMap2 = this.level.map;
+                    cx4 = this.cx;
+                    var586 = this.cy + 1;
+                    var603 = cx4 < 0 || cx4 >= levelMap2.wid || var586 < 0 || var586 >= levelMap2.hei || levelMap2.collisions[cx4 + var586 * levelMap2.wid] & 1 != 0;
+                } else {
+                    var603 = false;
+                }
+                if (var603 && this.dy == 0.0 && this.jumps <= 0) {
+                    this.jumps = 1 + Std.random(4);
+                    cd12 = this.cd;
+                    var626 = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var629 = cd12._getCdObject(331350016);
+                    if (var629 == null || var626 >= var629.frames || !false) {
+                        if (var626 <= 0.0) {
+                            if (var629 != null) {
+                                cd12.cdList.remove(var629);
+                                var629.frames = 0.0;
+                                var629.cb = null;
+                                cd12.fastCheck.remove(var629.k);
+                            }
+                        } else {
+                            cd12.fastCheck.set(331350016, true);
+                            if (var629 != null) {
+                                var629.frames = var626;
+                            } else {
+                                cd12.cdList.push(new CdInst(331350016, var626));
+                            }
+                        }
+                        if (null != null) {
+                            if (var626 <= 0.0) {
+                                (null : () -> Dynamic)();
+                            } else {
+                                var650 = cd12._getCdObject(331350016);
+                                if (var650 == null) {
+                                    throw 'cannot bind onComplete(${331350016}): cooldown ${331350016} isn\'t running';
+                                }
+                                var650.cb = null;
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (!this.cd.fastCheck.exists(360710144)) {
+                    cd2 = this.cd;
+                    var72 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var13 = cd2._getCdObject(348127232);
+                    if (var13 == null || var72 >= var13.frames || !false) {
+                        if (var72 <= 0.0) {
+                            if (var13 != null) {
+                                cd2.cdList.remove(var13);
+                                var13.frames = 0.0;
+                                var13.cb = null;
+                                cd2.fastCheck.remove(var13.k);
+                            }
+                        } else {
+                            cd2.fastCheck.set(348127232, true);
+                            if (var13 != null) {
+                                var13.frames = var72;
+                            } else {
+                                cd2.cdList.push(new CdInst(348127232, var72));
+                            }
+                        }
+                        if (null != null) {
+                            if (var72 <= 0.0) {
+                                (null : () -> Dynamic)();
+                            } else {
+                                var91 = cd2._getCdObject(348127232);
+                                if (var91 == null) {
+                                    throw 'cannot bind onComplete(${348127232}): cooldown ${348127232} isn\'t running';
+                                }
+                                var91.cb = null;
+                            }
+                        }
+                    }
+                    cd3 = this.cd;
+                    cd4 = this.cd;
+                    var106 = this.cd._getCdObject(348127232);
+                    if (var106 == null) {
+                        var107 = 0.0;
+                    } else {
+                        var107 = var106.frames;
+                    }
+                    var123 = Math.ffloor((var107 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps * 1000.0) / 1000.0;
+                    var126 = cd3._getCdObject(360710144);
+                    if (var126 == null || var123 >= var126.frames || !false) {
+                        if (var123 <= 0.0) {
+                            if (var126 != null) {
+                                cd3.cdList.remove(var126);
+                                var126.frames = 0.0;
+                                var126.cb = null;
+                                cd3.fastCheck.remove(var126.k);
+                            }
+                        } else {
+                            cd3.fastCheck.set(360710144, true);
+                            if (var126 != null) {
+                                var126.frames = var123;
+                            } else {
+                                cd3.cdList.push(new CdInst(360710144, var123));
+                            }
+                        }
+                        if (null != null) {
+                            if (var123 <= 0.0) {
+                                (null : () -> Dynamic)();
+                            } else {
+                                var146 = cd3._getCdObject(360710144);
+                                if (var146 == null) {
+                                    throw 'cannot bind onComplete(${360710144}): cooldown ${360710144} isn\'t running';
+                                }
+                                var146.cb = null;
+                            }
+                        }
+                    }
+                }
+                if (!this.cd.fastCheck.exists(348127232) && !this.cd.fastCheck.exists(364904448)) {
+                    cd5 = this.cd;
+                    var184 = Math.ffloor((0.15 + Math.random() * 0.25) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var187 = cd5._getCdObject(343932928);
+                    if (var187 == null || var184 >= var187.frames || !false) {
+                        if (var184 <= 0.0) {
+                            if (var187 != null) {
+                                cd5.cdList.remove(var187);
+                                var187.frames = 0.0;
+                                var187.cb = null;
+                                cd5.fastCheck.remove(var187.k);
+                            }
+                        } else {
+                            cd5.fastCheck.set(343932928, true);
+                            if (var187 != null) {
+                                var187.frames = var184;
+                            } else {
+                                cd5.cdList.push(new CdInst(343932928, var184));
+                            }
+                        }
+                        if (null != null) {
+                            if (var184 <= 0.0) {
+                                (null : () -> Dynamic)();
+                            } else {
+                                var208 = cd5._getCdObject(343932928);
+                                if (var208 == null) {
+                                    throw 'cannot bind onComplete(${343932928}): cooldown ${343932928} isn\'t running';
+                                }
+                                var208.cb = null;
+                            }
+                        }
+                    }
+                    if (Std.random(100) < 15) {
+                        cd6 = this.cd;
+                        var240 = Math.ffloor((3.0 + Math.random() * 3.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                        var243 = cd6._getCdObject(364904448);
+                        if (var243 == null || var240 >= var243.frames || !false) {
+                            if (var240 <= 0.0) {
+                                if (var243 != null) {
+                                    cd6.cdList.remove(var243);
+                                    var243.frames = 0.0;
+                                    var243.cb = null;
+                                    cd6.fastCheck.remove(var243.k);
+                                }
+                            } else {
+                                cd6.fastCheck.set(364904448, true);
+                                if (var243 != null) {
+                                    var243.frames = var240;
+                                } else {
+                                    cd6.cdList.push(new CdInst(364904448, var240));
+                                }
+                            }
+                            if (null != null) {
+                                if (var240 <= 0.0) {
+                                    (null : () -> Dynamic)();
+                                } else {
+                                    var264 = cd6._getCdObject(364904448);
+                                    if (var264 == null) {
+                                        throw 'cannot bind onComplete(${364904448}): cooldown ${364904448} isn\'t running';
+                                    }
+                                    var264.cb = null;
+                                }
+                            }
+                        }
+                    } else {
+                        cd7 = this.cd;
+                        cd8 = this.cd;
+                        var284 = this.cd._getCdObject(343932928);
+                        if (var284 == null) {
+                            var285 = 0.0;
+                        } else {
+                            var285 = var284.frames;
+                        }
+                        var302 = Math.ffloor((var285 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps * 1000.0) / 1000.0;
+                        var305 = cd7._getCdObject(364904448);
+                        if (var305 == null || var302 >= var305.frames || !false) {
+                            if (var302 <= 0.0) {
+                                if (var305 != null) {
+                                    cd7.cdList.remove(var305);
+                                    var305.frames = 0.0;
+                                    var305.cb = null;
+                                    cd7.fastCheck.remove(var305.k);
+                                }
+                            } else {
+                                cd7.fastCheck.set(364904448, true);
+                                if (var305 != null) {
+                                    var305.frames = var302;
+                                } else {
+                                    cd7.cdList.push(new CdInst(364904448, var302));
+                                }
+                            }
+                            if (null != null) {
+                                if (var302 <= 0.0) {
+                                    (null : () -> Dynamic)();
+                                } else {
+                                    var326 = cd7._getCdObject(364904448);
+                                    if (var326 == null) {
+                                        throw 'cannot bind onComplete(${364904448}): cooldown ${364904448} isn\'t running';
+                                    }
+                                    var326.cb = null;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (this.yr == 1.0) {
+                levelMap3 = this.level.map;
+                cx5 = this.cx;
+                var673 = this.cy + 1;
+                var690 = cx5 < 0 || cx5 >= levelMap3.wid || var673 < 0 || var673 >= levelMap3.hei || levelMap3.collisions[cx5 + var673 * levelMap3.wid] & 1 != 0;
+            } else {
+                var690 = false;
+            }
+            if (var690 && this.dy == 0.0 || this.fixed) {
+                this.dx *= 0.6;
+            } else {
+                this.dy += 0.04;
+            }
+            if (!this.cd.fastCheck.exists(339738624)) {
+                cd13 = this.cd;
+                var714 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+                var717 = cd13._getCdObject(339738624);
+                if (var717 == null || var714 >= var717.frames || !false) {
+                    if (var714 <= 0.0) {
+                        if (var717 != null) {
+                            cd13.cdList.remove(var717);
+                            var717.frames = 0.0;
+                            var717.cb = null;
+                            cd13.fastCheck.remove(var717.k);
+                        }
+                    } else {
+                        cd13.fastCheck.set(339738624, true);
+                        if (var717 != null) {
+                            var717.frames = var714;
+                        } else {
+                            cd13.cdList.push(new CdInst(339738624, var714));
+                        }
+                    }
+                    if (null != null) {
+                        if (var714 <= 0.0) {
+                            (null : () -> Dynamic)();
+                        } else {
+                            var738 = cd13._getCdObject(339738624);
+                            if (var738 == null) {
+                                throw 'cannot bind onComplete(${339738624}): cooldown ${339738624} isn\'t running';
+                            }
+                            var738.cb = null;
+                        }
+                    }
+                }
+                for (e in this.level.teamHero.members) {
+                    var763 = this.cx + this.xr;
+                    var771 = this.cy + this.yr - this.radius / 24.0;
+                    var775 = e.cx + e.xr;
+                    var783 = e.cy + e.yr - 0.5 * e.hei / 24.0;
+                    if (this.fleeDist2 >= (var763 - var775) * (var763 - var775) + (var771 - var783) * (var771 - var783) && e.canBeDetected()) {
+                        if (Std.random(100) < 70) {
+                            var808 = -((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? 1 : -1);
+                        } else {
+                            var808 = this.dir;
+                        }
+                        this.flee(var808);
+                        break;
+                    }
+                }
+            }
+            if (this.sndSpace != null) {
+                sndSpacePosition = this.sndSpace.position;
+                sndSpacePosition.x = (this.cx + this.xr) * 24.0 / 24.0;
+                sndSpacePosition.y = ((this.cy + this.yr) * 24.0 - this.radius) / 24.0;
+                sndSpacePosition.z = 8.0;
+                sndSpacePosition.w = 1.0;
+            }
+        }
     }
 }

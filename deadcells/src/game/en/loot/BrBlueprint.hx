@@ -1,37 +1,76 @@
+// This file has been completely decompiled.
 package en.loot;
 
 class BrBlueprint extends en.loot.Blueprint {
-    public static var __clid: Int;
-    public static var __eclids: Array<Int>;
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.BrBlueprint);
+    public static var __eclids: Array<Int> = [15542, 60887, 35645, 38538];
+
     public var partRarity: Int;
     public var flawless: Bool;
 
-    public function new(arg0: pr.Level = null, arg1: Int = 0, arg2: Int = 0, arg3: String = null, arg4: Int = 0, arg5: Ref = null) {
-        super();
+    public function new(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false) {
+        this.flawless = false;
+        super(lvl, x, y, k);
+        this.partRarity = rarity;
+        this.flawless = flawless;
     }
 
-    public static function create(arg0: pr.Level, arg1: Int, arg2: Int, arg3: String, arg4: Int, arg5: Ref): en.loot.BrBlueprint {
-        throw "stub: create not decompiled";
+    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false): en.loot.BrBlueprint {
+        var e: en.loot.BrBlueprint = new en.loot.BrBlueprint(lvl, x, y, k, rarity, flawless);
+        e.init();
+        return e;
     }
 
     public override function getBackgroundImage(): String {
-        throw "stub: getBackgroundImage not decompiled";
+        return (this.flawless ? "scrollStatueRare" : "scrollStatue");
     }
 
-    public override function onActivate(arg0: en.Hero, arg1: Bool): Void {
+    public override function onActivate(by: en.Hero, lp: Bool): Void {
+        var var7: User;
+        super.onActivate(by, lp);
+        if (this._level == null) {
+            var7 = null;
+        } else {
+            var7 = this._level.game.user;
+        }
+        var bossRushData: tool.bossRush.BossRushData = var7.userStats.bossRushData;
+        var itemId2: String = this.itemId;
+        switch (itemId2) {
+            case "BRS_Basement":
+                bossRushData.basementUnlock[this.partRarity].unlock = true;
+            case "BRS_Cap":
+                bossRushData.capUnlock[this.partRarity].unlock = true;
+            case "BRS_Material":
+                bossRushData.materialUnlock[this.partRarity].unlock = true;
+            case "BRS_Pant":
+                bossRushData.pantUnlock[this.partRarity].unlock = true;
+            case "BRS_Skirt":
+                bossRushData.skirtUnlock[this.partRarity].unlock = true;
+            case "BRS_Skull":
+                bossRushData.skullUnlock[this.partRarity].unlock = true;
+            case "BRS_Top":
+                bossRushData.topUnlock[this.partRarity].unlock = true;
+            case "BRS_Weapon":
+                bossRushData.weaponUnlock[this.partRarity].unlock = true;
+            default:
+                tool.log.LogUtils.logError("Item Id not supported " + this.itemId, cast { fileName: "src/en/loot/BrBlueprint.hx", lineNumber: 37, className: "en.loot.BrBlueprint", methodName: "onActivate" });
+        }
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return en.loot.BrBlueprint.__clid;
     }
 
     public override function unserializeInit(): Void {
+        super.unserializeInit();
+        this.flawless = false;
     }
 
-    public override function unserialize(arg0: hxbit.Serializer): Void {
+    public override function unserialize(__ctx: hxbit.Serializer): Void {
+        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        throw "stub: getEntityCLIDS not decompiled";
+        return en.loot.BrBlueprint.__eclids;
     }
 }

@@ -1,7 +1,7 @@
+// This file has been completely decompiled.
 package uicore;
 
-// enum recovered from hlboot.dat via crashlink.
 enum SelectionMode {
-	FromKey(p0:Bool);
-	FromMouse(p0:Bool);
+    FromKey(arg0: Bool);
+    FromMouse(arg0: Bool);
 }

@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package spine.support.error;
 
 class Error {
@@ -5,7 +6,10 @@ class Error {
     public var message: String;
     public var name: String;
 
-    public function new(arg0: String = null, arg1: Ref = null) {
+    public function new(message: String = "", id: Int = 0) {
+        this.message = message;
+        this.errorID = id;
+        this.name = "Error";
     }
 
     public function toString(): String {
@@ -15,8 +19,7 @@ class Error {
         return "Error";
     }
 
-
     public function __string(): hl.Bytes {
-        throw "stub: __string not decompiled";
+        return (@:privateAccess this.toString().bytes);
     }
 }

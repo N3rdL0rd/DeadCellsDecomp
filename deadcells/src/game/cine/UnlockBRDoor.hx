@@ -1,7 +1,41 @@
+// This file has been completely decompiled.
 package cine;
 
 class UnlockBRDoor extends GameCinematic {
-    public function new(arg0: en.Hero = null, arg1: Int = 0) {
+    public function new(hero: en.Hero, doorIdx: Int) {
         super();
+        var doorArr: Array<en.inter.door.BossRushDoor> = ([] : Array<en.inter.door.BossRushDoor>);
+        for (var15 in (cast pr.Level.inlineL41(hero._level.entitiesByClass, 64105) : Array<en.inter.door.BossRushDoor>)) {
+            if (var15.typeIdx == doorIdx) {
+                doorArr.push(var15);
+            }
+        }
+        var door: en.inter.door.BossRushDoor = null;
+        if (doorArr.length > 0) {
+            door = doorArr[0];
+        }
+        if (door == null) {
+            this.destroyed = true;
+            return;
+        }
+        this.cm.__beginNewQueue();
+        this.cm.__add(__anon_16620, 2000, null);
+        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(door, null), 0, null);
+        this.cm.__add(__anon_16622, 1000, null);
+        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6), 0, null);
+        this.cm.__add(() -> door.open(), 0, null);
+        this.cm.__add(__anon_16625, 1500, null);
+        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, null), 0, null);
+        this.cm.__add(() -> pr.Game.ME.user.userStats.bossRushData.newGameMode = null, 0, null);
+        this.cm.__add(() -> this.destroyed = true, 0, null);
+    }
+
+    public static function __anon_16620(): Void {
+    }
+
+    public static function __anon_16622(): Void {
+    }
+
+    public static function __anon_16625(): Void {
     }
 }

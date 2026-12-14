@@ -1,22 +1,31 @@
+// This file has been completely decompiled.
 package level.lore;
 
-class DoorPrisonner3 extends level.LoreManager {
-    public static var __clid: Int;
+import level.LoreManager;
+import level.Room;
 
-    public function new(l: pr.Level, r: level.Room) {
+class DoorPrisonner3 extends LoreManager {
+    public static var __clid: Int = hxbit.Serializer.registerClass(DoorPrisonner3);
+
+    public function new(l: pr.Level, r: Room) {
         super(l, r);
     }
-
 
     public override function dispose(): Void {
         super.dispose();
     }
 
-
-    public override function onCustomEvent(arg0: String, arg1: en.inter.Examinable): Void {
+    public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
+        super.onCustomEvent(id, e);
+        if (id == "death") {
+            this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/scream.wav", hxd.res.Sound) : hxd.res.Sound), 0.3, null, null);
+        }
+        if (id == "splash") {
+            this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), 0.3, null, null);
+        }
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return DoorPrisonner3.__clid;
     }
 }

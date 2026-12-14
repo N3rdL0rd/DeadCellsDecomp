@@ -1,13 +1,13 @@
+// This file has been completely decompiled.
 package tool;
 
-// enum recovered from hlboot.dat via crashlink.
 enum UserPlatform {
-	Unknown;
-	Steam;
-	Gog;
-	__DEAD__Discord;
-	Origin;
-	GDKWindows;
-	Epic;
-	Stadia;
+    Unknown;
+    Steam;
+    Gog;
+    __DEAD__Discord;
+    Origin;
+    GDKWindows;
+    Epic;
+    Stadia;
 }

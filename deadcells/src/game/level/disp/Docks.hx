@@ -1,28 +1,549 @@
+// This file has been completely decompiled.
 package level.disp;
 
-class Docks extends level.BiomeDisp {
+import level.JunkMode;
+import level.LevelMap;
+import level.LevelTypes.Marker;
+import level.Room;
+import level.BiomeDisp;
+import libs.heaps.Emitter;
+import libs.Rand;
+import libs.heaps.slib.HSpriteBE;
+import libs.heaps.slib.HSpriteBatch;
+import libs.heaps.slib.SpriteLib.LibGroup;
+import libs.heaps.slib.SpritePivot;
+import light.Background;
+import light.TopFx;
+import light.Water;
+import shader.LScatContrib;
+import shader.ReflectIgnored;
+import shader.Reflected;
+import shader.SSReflection;
+import libs.heaps.slib.AnimManager;
+import libs.heaps.slib.AnimManager.AnimInstance;
+import libs.heaps.slib.AnimManager.SpriteLib;
+class Docks extends BiomeDisp {
     public var water: h2d.col.Bounds;
     public var horizonY: Float;
     public var mainY: Float;
     public var frontY: Float;
-    public var boats: Array<Dynamic>;
-    public var sbCaustics: libs.heaps.slib.HSpriteBatch;
-    public var sbWaterFx: libs.heaps.slib.HSpriteBatch;
+    public var boats: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
+    public var sbCaustics: HSpriteBatch;
+    public var sbWaterFx: HSpriteBatch;
 
-    public function new(arg0: pr.Level = null, arg1: level.LevelMap = null) {
-        super();
+    public function new(p: pr.Level, map: LevelMap) {
+        var var45: Int;
+        var var47: Int;
+        super(p, map, null);
+        var levelMap: LevelMap = this.level.map;
+        var bounds: h2d.col.Bounds = new h2d.col.Bounds();
+        var var8: Bool = true;
+        for (var13 in levelMap.rooms) {
+            for (var17 in (cast var13.markers : Array<Marker>)) {
+                if (var17.kind == "ReflectWater") {
+                    var45 = var13.x + var17.cx;
+                    var47 = var13.y + var17.cy;
+                    if (var8 || var45 < bounds.xMin) {
+                        bounds.xMin = var45;
+                    }
+                    if (var8 || var47 < bounds.yMin) {
+                        bounds.yMin = var47;
+                    }
+                    if (var8 || bounds.xMax < var45 + var17.width) {
+                        bounds.xMax = var45 + var17.width;
+                    }
+                    if (var8 || bounds.yMax < var47 + var17.height) {
+                        bounds.yMax = var47 + var17.height;
+                    }
+                    var8 = false;
+                }
+            }
+        }
+        this.water = bounds;
+        this.horizonY = this.water.yMin * 24.0;
+        this.mainY = this.horizonY + 24.0;
+        this.frontY = this.water.yMax * 24.0;
+        this.boats = ([] : Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>);
+        var s: TopFx = new TopFx(null);
+        this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN_FX);
+        var assetsFx: SpriteLib = Assets.fx;
+        if (assetsFx.pages.length > 1) {
+            throw "Cannot access tile when there is multiple pages";
+        }
+        this.sbWaterFx = new HSpriteBatch(assetsFx.pages[0], s);
+        this.sbWaterFx.hasRotationScale = true;
+        var levelSlib: SpriteLib = this.level.slib;
+        if (levelSlib.pages.length > 1) {
+            throw "Cannot access tile when there is multiple pages";
+        }
+        this.sbCaustics = new HSpriteBatch(levelSlib.pages[0], s);
+        this.sbCaustics.blendMode = h2d.BlendMode.Add;
+        this.fxTorch = "fxTorchTurquoise";
+        this.fxCauldron = "fxTorchYellow";
+        this.fxBrasero = "fxTorchYellow";
+        this.junkMode = JunkMode.None;
     }
 
     public override function render(): Void {
+        super.render();
+        this.renderBackground();
+        this.renderFrontRocks();
     }
 
     public function addWater(): Void {
+        var w: Water = new Water(null);
+        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        t.set_wrap(h3d.mat.Wrap.Repeat);
+        w.shader.normal__ = t;
+        var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/bridgeWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
+        tile.setSize(Math.ceil(lmapBounds.xMax - lmapBounds.xMin), tile.height);
+        var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
+        g.posChanged = true;
+        g.x = 0.0;
+        g.posChanged = true;
+        g.y = this.horizonY;
+        g.posChanged = true;
+        g.scaleY = (this.frontY - this.horizonY) / tile.height;
+        g.set_tileWrap(true);
+        g.blendMode = h2d.BlendMode.None;
+        (cast g.addShader(w.shader) : SSReflection);
+        this.level.scroller.hasReflectBg = true;
+        this.level.scroller.reflectFarY = this.horizonY;
+        this.level.scroller.reflectNearY = this.frontY;
+        this.level.scroller.reflectedDefaultY = this.mainY;
+        this.level.scroller.addChildAt(w, Const.DP_BACKGROUND);
+        var f: TopFx = new TopFx(null);
+        this.level.scroller.addChildAt(f, Const.DP_BACKGROUND);
+        var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
+        var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
+        p.posChanged = true;
+        p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
+        p.posChanged = true;
+        p.y = this.horizonY;
+        f.addChild(p);
+        var levelFx: Fx = this.level.fx;
+        var e: Emitter = new Emitter("waterWave", 60);
+        if (null != null) {
+            e.x = cast(null, Float);
+        }
+        if (null != null) {
+            e.y = cast(null, Float);
+        }
+        if (null != null) {
+            e.tickS = cast(null, Float);
+        }
+        e.padding = 100;
+        levelFx.emitters.push(e);
+        e.activeCond = () -> {
+        var var44: Float;
+        var hei2: Float;
+        var viewport2: Viewport = levelFx.viewport;
+        var x2: Float = e.x;
+        var y2: Float = e.y;
+        var padding2: Int = e.padding;
+        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
+            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+            var wid2: Float = e.wid;
+            if (x2 + wid2 >= var25) {
+                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    hei2 = e.hei;
+                    if (y2 + hei2 >= var44) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+        return false;
+    };
+        var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
+        var var34: Null<Float> = lmapBounds3.xMax - lmapBounds3.xMin;
+        var var39: Null<Float> = this.frontY - this.horizonY;
+        e.x = 0.0;
+        e.y = this.horizonY;
+        if (var34 != null) {
+            e.wid = cast(var34, Float);
+        }
+        if (var39 != null) {
+            e.hei = cast(var39, Float);
+        }
+        if (var39 == null && var34 != null) {
+            e.hei = cast(var34, Float);
+        }
+        e.tickS = 0.25;
+        e.onUpdate = () -> {
+        var i: Int = 0;
+        while (i < 15) {
+            i++;
+            var var6: Docks = this;
+            var level2: pr.Level = var6.level;
+            var levelViewport: Viewport = var6.level.viewport;
+            var wid2: Int = levelViewport.wid;
+            var var23: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
+            var var24: Docks = this;
+            var level3: pr.Level = var24.level;
+            var levelViewport2: Viewport = var24.level.viewport;
+            var realX2: Float = levelViewport2.realX;
+            var wid3: Int = levelViewport2.wid;
+            var wid4: Float = levelViewport2.wid;
+            var var34: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - var23);
+            var x: Float = var23 + var34;
+            var y2: Float = e.y;
+            var y3: Float = e.y;
+            var var38: Emitter = e;
+            var hei2: Float = var38.hei;
+            var var39: Float = y3 + var38.hei;
+            var var42: Float = Math.random() * (var39 - 1.0 - y2);
+            var y: Float = y2 + var42;
+            var var43: Emitter = e;
+            var y4: Float = var43.y;
+            var var45: Float = y - var43.y;
+            var var46: Emitter = e;
+            var hei3: Float = var46.hei;
+            var z: Float = var45 / var46.hei;
+            var var48: Docks = this;
+            var level4: pr.Level = var48.level;
+            var48.level.fx.waterWave(this.sbWaterFx, x, y, z);
+        }
+        return;
+    };
+        var levelFx2: Fx = this.level.fx;
+        var e1: Emitter = new Emitter("waterHalo", 60);
+        if (null != null) {
+            e1.x = cast(null, Float);
+        }
+        if (null != null) {
+            e1.y = cast(null, Float);
+        }
+        if (null != null) {
+            e1.tickS = cast(null, Float);
+        }
+        e1.padding = 100;
+        levelFx2.emitters.push(e1);
+        e1.activeCond = () -> {
+        var var44: Float;
+        var hei2: Float;
+        var viewport2: Viewport = levelFx2.viewport;
+        var x2: Float = e1.x;
+        var y2: Float = e1.y;
+        var padding2: Int = e1.padding;
+        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
+            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+            var wid2: Float = e1.wid;
+            if (x2 + wid2 >= var25) {
+                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    hei2 = e1.hei;
+                    if (y2 + hei2 >= var44) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+        return false;
+    };
+        var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
+        var var44: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
+        var var45: Null<Float> = this.frontY - this.horizonY;
+        e1.x = 0.0;
+        e1.y = this.horizonY;
+        if (var44 != null) {
+            e1.wid = cast(var44, Float);
+        }
+        if (var45 != null) {
+            e1.hei = cast(var45, Float);
+        }
+        if (var45 == null && var44 != null) {
+            e1.hei = cast(var44, Float);
+        }
+        e1.tickS = 0.25;
+        e1.onUpdate = () -> {
+        var levelViewport: Viewport = this.level.viewport;
+        var var22: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
+        var levelViewport2: Viewport = this.level.viewport;
+        var levelFx: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
+        var x: Float = var22 + Math.random() * (levelFx - var22);
+        var y2: Float = e1.y;
+        var var38: Float = e1.y + e1.hei;
+        var y: Float = y2 + Math.random() * (var38 - 1.0 - y2);
+        var z: Float = (y - e1.y) / e1.hei;
+        this.level.fx.waterHalo(this.sbWaterFx, x, y, z, null);
+        return;
+    };
     }
 
-    public override function decorateRoom(arg0: level.Room): Void {
+    public override function decorateRoom(r: Room): Void {
+        var mcx: Int;
+        var mcy: Int;
+        var mCustomId: String;
+        super.decorateRoom(r);
+        var m: Marker = null;
+        for (m_it in r.getMarkersOfType("CustomDeco")) {
+            m = m_it;
+            mcx = r.x + m.cx;
+            mcy = r.y + m.cy;
+            mCustomId = m.customId;
+            switch (mCustomId) {
+                case "wallTrSmall5", "wallTrSmallLeft5":
+                    super.addTile(this.groupBackWalls, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
+                default:
+                    continue;
+            }
+        }
+        for (m in r.getMarkersOfType("CustomEntity")) {
+            mcx = r.x + m.cx;
+            mcy = r.y + m.cy;
+            if (m.customId == "DockedBoat") {
+                (new en.deco.DockedBoat(this.level, mcx, mcy, m.xr, m.yr)).init();
+            }
+        }
     }
 
     public override function decorateLevel(): Void {
+        var var84: Int;
+        var var97: Int;
+        var rng2: Rand;
+        var seed2: Float;
+        var var102: Float;
+        var var105: Int;
+        var var26: Int;
+        var var134: Int;
+        var var137: Int;
+        var cx: Int;
+        var var179: Float;
+        var levelFx: Fx;
+        var e: Emitter;
+        var emitters2: Array<Emitter>;
+        var var59: (Void -> Bool);
+        var var61: (Void -> Void);
+        var levelSlib: SpriteLib;
+        var sbCaustics2: HSpriteBatch;
+        var tile2: h2d.Tile;
+        var isDisposed2: Bool;
+        var caustic: HSpriteBE;
+        var causticPivot: SpritePivot;
+        var var229: AnimManager;
+        var rng3: Rand;
+        var seed3: Float;
+        var var235: Float;
+        var var39: Int;
+        var var243: Float;
+        var stack2: Array<AnimInstance>;
+        var var261: AnimManager;
+        var play2: AnimManager;
+        var levelSlib2: SpriteLib;
+        var sbCaustics3: HSpriteBatch;
+        var var270: Null<Float>;
+        var tile3: h2d.Tile;
+        var isDisposed3: Bool;
+        var causticPivot2: SpritePivot;
+        var var303: AnimManager;
+        var rng4: Rand;
+        var seed4: Float;
+        var var309: Float;
+        var var321: Float;
+        var var344: AnimManager;
+        super.decorateLevel();
+        for (pf in this.lmap.listDecoPlatforms(15, 8192, 10)) {
+            var84 = Std.int(pf.wid / 3.0);
+            for (x in 0...var84) {
+                super.addTile(this.groupBackWalls, "bridgeRamp", pf.cx + x * 3, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
+            }
+            var97 = Math.round((pf.wid - 10) / 10.0);
+            for (x in 0...var97) {
+                rng2 = this.rng;
+                seed2 = rng2.seed;
+                var102 = (rng2.seed * 16807.0) % 2147483647.0;
+                rng2.seed = var102;
+                var105 = pf.cx + 8;
+                var26 = Std.int(var102);
+                var26 = var26 & 1073741823;
+                var26 = var26 % 3;
+                super.addCauldronBrasero((var105 + x * 10) * 24, (pf.cy + 1) * 24, var26 > 0, null);
+            }
+        }
+        var var114: Float = 1e+20;
+        var var115: Float = 1e+20;
+        var var41: Float = -1e+20;
+        var var42: Float = -1e+20;
+        var var43: Bool = true;
+        for (var45 in this.level.map.rooms) {
+            for (var47 in (cast var45.markers : Array<Marker>)) {
+                if (var47.kind == "CustomDeco" && var47.customId == "bridge") {
+                    var134 = var45.x + var47.cx;
+                    var137 = var45.y + var47.cy;
+                    if (var43 || var134 < var114) {
+                        var114 = var134;
+                    }
+                    if (var43 || var137 < var115) {
+                        var115 = var137;
+                    }
+                    if (var43 || var41 < var134 + var47.width) {
+                        var41 = var134 + var47.width;
+                    }
+                    if (var43 || var42 < var137 + var47.height) {
+                        var42 = var137 + var47.height;
+                    }
+                    var43 = false;
+                }
+            }
+        }
+        var cy: Int = Std.int(var115);
+        var var155: Int = Math.ceil((var41 - var114) / 6.0);
+        for (x in 0...var155) {
+            cx = Std.int(var114 + x * 6);
+            super.addTile(this.groupGameplayProps, "bridgeTileFull", cx, cy, cast 0, cast 0, cast 0, cast 0, null, null, null, null, null, null);
+            var179 = (cx + 3) * 24;
+            super.addDecoLight(var179, (var115 + 1.0) * 24.0, "BridgeArch");
+            levelFx = this.level.fx;
+            e = new Emitter("waterPool", 60);
+            if (null != null) {
+                e.x = cast(null, Float);
+            }
+            if (null != null) {
+                e.y = cast(null, Float);
+            }
+            if (null != null) {
+                e.tickS = cast(null, Float);
+            }
+            e.padding = 100;
+            emitters2 = cast levelFx.emitters;
+            levelFx.emitters.push(e);
+            var59 = () -> {
+        var var44: Float;
+        var hei2: Float;
+        var viewport2: Viewport = levelFx.viewport;
+        var x2: Float = e.x;
+        var y2: Float = e.y;
+        var padding2: Int = e.padding;
+        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
+            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+            var wid2: Float = e.wid;
+            if (x2 + wid2 >= var25) {
+                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    hei2 = e.hei;
+                    if (y2 + hei2 >= var44) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+        return false;
+    };
+            e.activeCond = var59;
+            e.x = (cx - 1.5) * 24.0;
+            e.y = (var115 + 3.0) * 24.0 + 2.0;
+            e.setSize(72.0, 5.0);
+            e.tickS = 0.25;
+            var61 = () -> this.level.fx.waterShore(this.sbWaterFx, e);
+            e.onUpdate = var61;
+            levelSlib = this.level.slib;
+            sbCaustics2 = this.sbCaustics;
+            tile2 = sbCaustics2.tile;
+            isDisposed2 = sbCaustics2.tile.isDisposed();
+            if (isDisposed2 && levelSlib.pages.length == 1) {
+                sbCaustics2.tile.setTexture(levelSlib.pages[0].innerTex);
+            }
+            caustic = new HSpriteBE(sbCaustics2, levelSlib, "fxCaustic", 0);
+            causticPivot = caustic.pivot;
+            causticPivot.centerFactorX = 0.0;
+            causticPivot.centerFactorY = 0.0;
+            causticPivot.usingFactor = true;
+            causticPivot.isUndefined = false;
+            caustic.updateTile();
+            caustic.x = cx * 24;
+            caustic.y = var115 * 24.0;
+            if (caustic._animManager == null) {
+                caustic._animManager = new AnimManager(caustic);
+                if (caustic.batch != null) {
+                    caustic.batch.hasUpdate = true;
+                }
+                if (caustic.onAnimManAlloc != null) {
+                    caustic.onAnimManAlloc(caustic._animManager);
+                }
+            }
+            var229 = caustic._animManager;
+            rng3 = this.rng;
+            seed3 = rng3.seed;
+            var235 = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = var235;
+            var39 = Std.int(var235);
+            var39 = var39 & 1073741823;
+            var39 = var39 % 10007;
+            var243 = 0.8 + var39 / 10007.0 * 0.19999999999999996;
+            if (!var229.destroyed && var229.stack.length > 0) {
+                stack2 = cast var229.stack;
+                var39 = var229.stack.length;
+                var39 = var229.stack.length - 1;
+                stack2[var39].speed = var243;
+            }
+            if (caustic._animManager == null) {
+                caustic._animManager = new AnimManager(caustic);
+                if (caustic.batch != null) {
+                    caustic.batch.hasUpdate = true;
+                }
+                if (caustic.onAnimManAlloc != null) {
+                    caustic.onAnimManAlloc(caustic._animManager);
+                }
+            }
+            var261 = caustic._animManager;
+            play2 = caustic._animManager.play("fxCaustic", null, null);
+            play2.loop(null);
+            levelSlib2 = this.level.slib;
+            sbCaustics3 = this.sbCaustics;
+            var270 = 0.5;
+            if (var270 == null) {
+                var270 = 0.0;
+            }
+            tile3 = sbCaustics3.tile;
+            isDisposed3 = sbCaustics3.tile.isDisposed();
+            if (isDisposed3 && levelSlib2.pages.length == 1) {
+                sbCaustics3.tile.setTexture(levelSlib2.pages[0].innerTex);
+            }
+            caustic = new HSpriteBE(sbCaustics3, levelSlib2, "fxPillarCaustic", 0);
+            causticPivot2 = caustic.pivot;
+            causticPivot2.centerFactorX = cast(var270, Float);
+            causticPivot2.centerFactorY = 0.0;
+            causticPivot2.usingFactor = true;
+            causticPivot2.isUndefined = false;
+            caustic.updateTile();
+            caustic.x = cx * 24;
+            caustic.y = var115 * 24.0;
+            if (caustic._animManager == null) {
+                caustic._animManager = new AnimManager(caustic);
+                if (caustic.batch != null) {
+                    caustic.batch.hasUpdate = true;
+                }
+                if (caustic.onAnimManAlloc != null) {
+                    caustic.onAnimManAlloc(caustic._animManager);
+                }
+            }
+            var303 = caustic._animManager;
+            rng4 = this.rng;
+            seed4 = rng4.seed;
+            var309 = (rng4.seed * 16807.0) % 2147483647.0;
+            rng4.seed = var309;
+            var321 = 0.8 + ((Std.int(var309) & 1073741823) : Int) % 10007 / 10007.0 * 0.19999999999999996;
+            if (!var303.destroyed && var303.stack.length > 0) {
+                var303.stack[var303.stack.length - 1].speed = var321;
+            }
+            if (caustic._animManager == null) {
+                caustic._animManager = new AnimManager(caustic);
+                if (caustic.batch != null) {
+                    caustic.batch.hasUpdate = true;
+                }
+                if (caustic.onAnimManAlloc != null) {
+                    caustic.onAnimManAlloc(caustic._animManager);
+                }
+            }
+            var344 = caustic._animManager;
+            caustic._animManager.play("fxPillarCaustic", null, null).loop(null);
+        }
     }
 
     public override function renderFloorStamps(): Void {
@@ -41,15 +562,317 @@ class Docks extends level.BiomeDisp {
     }
 
     public override function postUpdate(): Void {
+        var var16: Float;
+        super.postUpdate();
+        for (b in this.boats) {
+            var16 = Math.cos(this.ftime * b.r + b.s);
+            b.e.scaleX = 1.0 + 0.12 * var16;
+        }
     }
 
     public function renderBackground(): Void {
+        var e: ParallaxElement;
+        var var71: Float;
+        var var72: Float;
+        var boats2: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
+        var rng3: Rand;
+        var var66: Int;
+        var rng2: Rand;
+        var var73: Float;
+        var var76: { var e: ParallaxElement; var r: Float; var s: Float; };
+        var atlas: SpriteLib = this.level.slib;
+        if (atlas.pages.length > 1) {
+            throw "Cannot access tile when there is multiple pages";
+        }
+        var t: h2d.Tile = atlas.pages[0];
+        var vpX: Int = this.lmap.viewportRect.xMin * 24;
+        var vpW: Int = (this.lmap.viewportRect.xMax - this.lmap.viewportRect.xMin) * 24;
+        var vpY: Int = this.lmap.viewportRect.yMin * 24;
+        var vpH: Int = (this.lmap.viewportRect.yMax - this.lmap.viewportRect.yMin) * 24;
+        var moonY: Float = this.horizonY - 168.0;
+        var bgSky: Background = new Background(null);
+        this.level.scroller.addChildAt(bgSky, Const.DP_BACKGROUND);
+        var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
+        bgSky.addChild(p);
+        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
+        sky.posChanged = true;
+        sky.y = vpY;
+        var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
+        sky.posChanged = true;
+        sky.scaleX = (lmapBounds.xMax - lmapBounds.xMin) / sky.tile.width;
+        sky.posChanged = true;
+        sky.scaleY = (this.horizonY - sky.y) / sky.tile.height;
+        var reflected: Reflected = new Reflected(this.level.scroller.reflectFarY);
+        (cast sky.addShader(reflected) : Reflected);
+        sky.blendMode = h2d.BlendMode.None;
+        p = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
+        var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
+        p.posChanged = true;
+        p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
+        p.posChanged = true;
+        p.y = moonY;
+        bgSky.addChild(p);
+        if (atlas.pages.length > 1) {
+            throw "Cannot access tile when there is multiple pages";
+        }
+        var p1: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
+        super.applyLayerConf(p1, "BackgroundFar");
+        p1.blendMode = h2d.BlendMode.None;
+        (cast p1.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
+        (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
+        var l: ParallaxLayer = p1.createLayer(1, 0.05, 1.0);
+        var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        if (0 < 0 || !atlas.groups.exists("cloudTile") || (atlas.groups.get("cloudTile") : LibGroup).frames.length <= 0) {
+            throw "Unknown group " + "cloudTile";
+        }
+        var framesLength: Int = (atlas.groups.get("cloudTile") : LibGroup).frames.length;
+        for (i in 0...framesLength) {
+            tiles.push(atlas.getTile("cloudTile", i, 0.0, 1.0, null));
+        }
+        l.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
+        this.addWater();
+        var bg: Background = new Background(null);
+        this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
+        p1 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        bg.addChild(p1);
+        (cast p1.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
+        p1.blendMode = h2d.BlendMode.None;
+        super.applyLayerConf(p1, "BackgroundFar");
+        var x: Array<Float> = [0.5, 0.35, 0.65];
+        var var189: hl.Bytes = new hl.Bytes(24);
+        var189.setF64(0 << 3, 0.45);
+        var var30: Int = 0 + 1;
+        var189.setF64(var30 << 3, 0.52);
+        var30++;
+        var189.setF64(var30 << 3, 0.59);
+        var scrollX: Array<Float> = cast hl.types.ArrayBase.allocF64(var189, 3);
+        var y: Array<Int> = [1, 2, 3];
+        var n: Int = 3;
+        for (f in 0...n) {
+            l = p1.createLayer(1, scrollX[f], 1.0);
+            e = l.alloc(atlas.getTile("boat", f, 0.45, 1.0, null));
+            var71 = vpX;
+            var72 = vpW;
+            var72 *= x[f];
+            var71 += var72;
+            var72 = this.horizonY;
+            e.setPosition(var71, this.horizonY + y[f]);
+            boats2 = cast this.boats;
+            rng3 = this.rng;
+            var71 = rng3.seed;
+            var71 = rng3.seed * 16807.0;
+            var71 %= 2147483647.0;
+            rng3.seed = var71;
+            var66 = Std.int(var71);
+            var66 = var66 & 1073741823;
+            var66 = var66 % 10007;
+            var72 = var66;
+            var72 /= 10007.0;
+            var72 *= 15.0;
+            rng2 = this.rng;
+            var73 = rng2.seed;
+            var73 = rng2.seed * 16807.0;
+            var73 %= 2147483647.0;
+            rng2.seed = var73;
+            var76 = cast {};
+            var76.e = e;
+            var76.s = var72;
+            var66 = Std.int(var73);
+            var66 = var66 & 1073741823;
+            var66 = var66 % 10007;
+            var76.r = 0.004 + var66 / 10007.0 * 0.002;
+            boats2.push(var76);
+        }
+        l = p1.createLayer(1, 0.8, 1.0);
+        e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));
+        e.setPosition(vpX + 192, this.horizonY + 4.0);
+        p = super.createParallax(Const.DP_BACKGROUND, 0.9, 1.0);
+        var fog: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bridgeFog", 0, 0.5, 0.5, null), p);
+        var reflectIgnored: ReflectIgnored = new ReflectIgnored();
+        (cast fog.addShader(reflectIgnored) : ReflectIgnored);
+        p.posChanged = true;
+        p.x = vpX + 264;
+        p.posChanged = true;
+        p.y = this.horizonY - 144.0;
+        bg = new Background(null);
+        this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
+        p1 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        bg.addChild(p1);
+        (cast p1.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
+        p1.blendMode = h2d.BlendMode.None;
+        super.applyLayerConf(p1, "BackgroundFar");
+        l = p1.createLayer(1, 0.9, 1.0);
+        var y1: Float = this.horizonY + 10.0;
+        var x1: Int = 120;
+        e = l.alloc(atlas.getTile("castleTile", 0, cast 0, 1.0, null));
+        e.setPosition(vpX - 24, y1);
+        e.scaleX = x1 / e.t.width;
+        e = l.alloc(atlas.getTile("castle", 0, cast 0, 1.0, null));
+        e.setPosition(vpX - 24 + x1, y1);
+        e = l.alloc(atlas.getTile("castleTile", 0, cast 0, 1.0, null));
+        e.setPosition(vpX - 24, y1 - 288.0);
+        e.scaleX = x1 / e.t.width;
+        e = l.alloc(atlas.getTile("castle", 0, cast 0, 1.0, null));
+        e.setPosition(vpX - 24 + x1, y1 - 288.0);
     }
 
-    public function addWaterShore(arg0: Float, arg1: Float, arg2: Float, arg3: Float): ParallaxEmitter {
-        throw "stub: addWaterShore not decompiled";
+    public function addWaterShore(x: Float, y: Float, wid: Float, scrollX: Float): ParallaxEmitter {
+        var levelFx: Fx = this.level.fx;
+        var e: ParallaxEmitter = new ParallaxEmitter("waterPool", 60, levelFx.level.viewport, levelFx.level.map.bounds);
+        e.scrollX = scrollX;
+        e.scrollY = 1.0;
+        if (null != null) {
+            e.tickS = cast(null, Float);
+        }
+        levelFx.emitters.push(e);
+        e.absX = x;
+        e.absY = y;
+        e.setSize(wid, 1.0);
+        e.tickS = 0.25;
+        e.onUpdate = () -> this.level.fx.waterShore(this.sbWaterFx, e);
+        return e;
     }
 
     public function renderFrontRocks(): Void {
+        var rng2: Rand;
+        var var27: Null<Bool>;
+        var seed2: Float;
+        var var87: Float;
+        var var25: Int;
+        var var91: Float;
+        var var33: Float;
+        var var34: Float;
+        var t: h2d.Tile;
+        var rng3: Rand;
+        var var124: Float;
+        var rng4: Rand;
+        var var39: Float;
+        var sx: Float;
+        var rng5: Rand;
+        var seed3: Float;
+        var var143: Float;
+        var sy: Float;
+        var tHeight: Int;
+        var var159: Int;
+        var min: Int;
+        var rng6: Rand;
+        var water2: h2d.col.Bounds;
+        var yMin2: Float;
+        var var165: Int;
+        var seed4: Float;
+        var var169: Float;
+        var y: Int;
+        var p: Parallax;
+        var bmp: h2d.Bitmap;
+        var reflected: Reflected;
+        var bmpAddShader: hxsl.Shader;
+        var bmpTile: h2d.Tile;
+        var var209: Float;
+        var bmpTile2: h2d.Tile;
+        var levelSlib: SpriteLib = this.level.slib;
+        if (0 < 0 || !levelSlib.groups.exists("waterRock") || (levelSlib.groups.get("waterRock") : LibGroup).frames.length <= 0) {
+            throw "Unknown group " + "waterRock";
+        }
+        var frames: Int = (levelSlib.groups.get("waterRock") : LibGroup).frames.length;
+        var n: Int = 9;
+        var pos: Array<Float> = ([] : Array<Float>);
+        var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
+        var w: Float = (lmapBounds.xMax - lmapBounds.xMin) * 0.5;
+        for (i in 0...n) {
+            rng2 = this.rng;
+            var27 = true;
+            if (var27 == null) {
+                var27 = false;
+            }
+            seed2 = rng2.seed;
+            var87 = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = var87;
+            var25 = Std.int(var87);
+            var25 = var25 & 1073741823;
+            var25 = var25 % 10007;
+            var91 = var25 / 10007.0 * (w * 0.6 / n);
+            if (cast(var27, Bool)) {
+                var33 = rng2.seed;
+                var33 = rng2.seed * 16807.0;
+                var33 %= 2147483647.0;
+                rng2.seed = var33;
+                var25 = ((Std.int(var33) & 1073741823) : Int) % 2 * 2 - 1;
+            } else {
+                var25 = 1;
+            }
+            var34 = i;
+            var34 /= n;
+            var33 = w * var34;
+            var33 += var91 * var25;
+            pos.push(var33);
+        }
+        var rng7: Rand = this.rng;
+        var var107: Float = n * 0.35;
+        var var110: Float = (rng7.seed * 16807.0) % 2147483647.0;
+        rng7.seed = var110;
+        var b: Array<Float> = (cast pos.splice(Math.round(var107 + ((Std.int(var110) & 1073741823) : Int) % 10007 / 10007.0 * (n * 0.65 - var107)) - 1, 2) : Array<Float>);
+        var posLength: Int = pos.length;
+        for (i in 0...posLength) {
+            t = this.level.slib.getTile("waterRock", i % frames, 0.5, 1.0, null);
+            rng3 = this.rng;
+            var124 = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = var124;
+            if (((Std.int(var124) & 1073741823) : Int) % 2 == 0) {
+                t.flipX();
+            }
+            rng4 = this.rng;
+            var39 = rng4.seed;
+            var39 = rng4.seed * 16807.0;
+            var39 %= 2147483647.0;
+            rng4.seed = var39;
+            sx = 0.8 + ((Std.int(var39) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999;
+            rng5 = this.rng;
+            seed3 = rng5.seed;
+            var143 = (rng5.seed * 16807.0) % 2147483647.0;
+            rng5.seed = var143;
+            sy = 0.6 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
+            tHeight = t.height;
+            var159 = Math.ceil(t.height * sy / 24.0);
+            min = 1 + var159;
+            rng6 = this.rng;
+            water2 = this.water;
+            yMin2 = water2.yMin;
+            var165 = Std.int(water2.yMax - water2.yMin - 4.0);
+            seed4 = rng6.seed;
+            var169 = (rng6.seed * 16807.0) % 2147483647.0;
+            rng6.seed = var169;
+            y = min + ((Std.int(var169) & 1073741823) : Int) % ((var165 - min + 1) : Int);
+            p = super.createParallax(Const.DP_FOREGROUND, 1.0 + y * 0.08, cast 1);
+            p.posChanged = true;
+            p.x = pos[i];
+            p.posChanged = true;
+            p.y = this.horizonY + y * 24 + 3.0;
+            bmp = new h2d.Bitmap(t, p);
+            bmp.posChanged = true;
+            bmp.scaleX = sx;
+            bmp.posChanged = true;
+            bmp.scaleY = sy;
+            bmp.blendMode = h2d.BlendMode.None;
+            super.applyLayerConf(bmp, "MainFrontWalls");
+            reflected = new Reflected(this.horizonY + y * 24);
+            bmpAddShader = bmp.addShader(reflected);
+            (cast bmpAddShader : Reflected);
+            bmpTile = bmp.tile;
+            var209 = p.x - bmp.tile.width * 0.5;
+            bmpTile2 = bmp.tile;
+            this.addWaterShore(var209, p.y, bmp.tile.width, p.scrollX);
+        }
+        var y1: Float = this.horizonY + 72.0;
+        p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);
+        p.posChanged = true;
+        p.x = b[1];
+        p.posChanged = true;
+        p.y = y1 + 3.0;
+        var bmp1: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("frontBoat", 0, 0.5, 1.0, null), p);
+        bmp1.blendMode = h2d.BlendMode.None;
+        super.applyLayerConf(bmp1, "MainFrontWalls");
+        var reflected2: Reflected = new Reflected(y1);
+        (cast bmp1.addShader(reflected2) : Reflected);
+        this.addWaterShore(p.x - bmp1.tile.width * 0.5, p.y, bmp1.tile.width, p.scrollX);
     }
 }

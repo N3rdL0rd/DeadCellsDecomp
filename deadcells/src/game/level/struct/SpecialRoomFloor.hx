@@ -1,8 +1,8 @@
+// This file has been completely decompiled.
 package level.struct;
 
-// enum recovered from hlboot.dat via crashlink.
 enum SpecialRoomFloor {
-	First;
-	Second;
-	Both;
+    First;
+    Second;
+    Both;
 }

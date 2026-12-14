@@ -1,12 +1,22 @@
+// This file has been completely decompiled.
 package pr;
 
-class ChallengeManager extends libs.Process {
-    public static var __clid: Int;
+import achievements.EAchievement;
+import libs.Process;
+
+class ChallengeManager extends Process implements hxbit.Serializable {
+    public static var __clid: Int = hxbit.Serializer.registerClass(pr.ChallengeManager);
+
     public var lvl: pr.Level;
     public var __uid: Int;
 
-    public function new(arg0: pr.Level) {
-        super();
+    public function new(lvl: pr.Level) {
+        var var6: Int = hxbit.Serializer.SEQ << 24;
+        var var9: Int = hxbit.Serializer.UID + 1;
+        hxbit.Serializer.UID = var9;
+        this.__uid = var6 | var9;
+        super(lvl);
+        this.lvl = lvl;
     }
 
     public function onReload(): Void {
@@ -14,33 +24,65 @@ class ChallengeManager extends libs.Process {
         this.onResume();
     }
 
-
     public function onResume(): Void {
+        if (pr.Game.ME.curLevel != this.lvl) {
+            return;
+        }
     }
 
     public function fail(): Void {
+        var userUserStats: UserStats = this.lvl.game.user.userStats;
+        userUserStats.challengeFailed++;
     }
 
     public function success(): Void {
+        var lvlFrom: pr.Level;
+        var fromLastHeroCX: Int;
+        var lvlFrom2: pr.Level;
+        var lastHeroCY2: Int;
+        var nid: en.inter.ItemDrop;
+        var userUserStats: UserStats = this.lvl.game.user.userStats;
+        userUserStats.challengeSucceded++;
+        Achievements.setAchievement(EAchievement.EXPLO_FIRST_RIFTCHALLENGE);
+        for (id in (cast pr.Level.inlineL41(this.lvl.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+            lvlFrom = this.lvl.from;
+            fromLastHeroCX = this.lvl.from.lastHeroCX;
+            lvlFrom2 = this.lvl.from;
+            lastHeroCY2 = lvlFrom2.lastHeroCY;
+            nid = new en.inter.ItemDrop(lvlFrom, fromLastHeroCX, lvlFrom2.lastHeroCY, id.item, false, false);
+            nid.init();
+            nid.bump((Std.random(2) * 2 - 1) * 0.4, -0.25, true);
+        }
+        this.lvl.from.closePortal(this.lvl.map);
     }
 
     public override function postUpdate(): Void {
+        super.postUpdate();
+        if (pr.Game.ME.curLevel != this.lvl) {
+            return;
+        }
     }
 
     public function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return pr.ChallengeManager.__clid;
     }
 
-    public function serialize(arg0: hxbit.Serializer): Void {
+    public function serialize(__ctx: hxbit.Serializer): Void {
+        __ctx.addKnownRef(this.lvl);
     }
 
     public function getSerializeSchema(): hxbit.Schema {
-        throw "stub: getSerializeSchema not decompiled";
+        var schema: hxbit.Schema = new hxbit.Schema();
+        schema.fieldsNames.push("lvl");
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("pr.Level"));
+        schema.isFinal = hxbit.Serializer.isClassFinal(pr.ChallengeManager.__clid);
+        return schema;
     }
 
     public function unserializeInit(): Void {
     }
 
-    public function unserialize(arg0: hxbit.Serializer): Void {
+    public function unserialize(__ctx: hxbit.Serializer): Void {
+        this.lvl = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
     }
 }

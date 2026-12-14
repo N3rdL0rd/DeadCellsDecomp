@@ -1,25 +1,61 @@
+// This file has been completely decompiled.
 package libs.heaps.slib;
+
+import libs.heaps.slib.HSpriteBE;
 
 class HSpriteBatch extends h2d.SpriteBatch {
     public var syncOnlyIfVisible: Bool;
 
-    public function new(arg0: h2d.Tile = null, arg1: h2d.Object = null) {
-        super(null, null);
+    public function new(t: h2d.Tile, parent: h2d.Object<Dynamic>) {
+        super(t, parent);
+        this.syncOnlyIfVisible = true;
     }
 
     public override function onAdd(): Void {
+        var is2: Bool;
+        super.onAdd();
+        var c: h2d.SpriteBatch.BatchElement = this.first;
+        while (c != null) {
+            is2 = Std.is(c, HSpriteBE);
+            if (is2) {
+                (cast c : HSpriteBE).onAdd();
+            }
+            c = c.next;
+        }
     }
 
     public override function onRemove(): Void {
+        var is2: Bool;
+        super.onRemove();
+        var c: h2d.SpriteBatch.BatchElement = this.first;
+        while (c != null) {
+            is2 = Std.is(c, HSpriteBE);
+            if (is2) {
+                (cast c : HSpriteBE).onRemove();
+            }
+            c = c.next;
+        }
     }
 
-    public override function add(arg0: h2d.SpriteBatch.BatchElement, arg1: Bool = false): h2d.SpriteBatch.BatchElement {
-        throw "stub: add not decompiled";
+    public override function add(e: h2d.SpriteBatch.BatchElement, before: Bool = false): h2d.SpriteBatch.BatchElement {
+        e = super.add(e, before);
+        if (this.allocated && Std.is(e, HSpriteBE)) {
+            (cast e : HSpriteBE).onAdd();
+        }
+        return e;
     }
 
-    public override function delete(arg0: h2d.SpriteBatch.BatchElement): Void {
+    public override function delete(e: h2d.SpriteBatch.BatchElement): Void {
+        super.delete(e);
+        if (this.allocated && Std.is(e, HSpriteBE)) {
+            (cast e : HSpriteBE).onRemove();
+        }
     }
 
-    public override function sync(arg0: h2d.RenderContext): Void {
+    public override function sync(ctx: h2d.RenderContext): Void {
+        if (this.syncOnlyIfVisible && !this.visible) {
+            return;
+        }
+        super.sync(ctx);
     }
 }

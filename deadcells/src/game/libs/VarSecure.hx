@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package libs;
 
 class VarSecure {
@@ -8,17 +9,25 @@ class VarSecure {
     public var dummies: Array<Dynamic>;
     public var bug: Bool;
 
-    public function new(arg0: Dynamic = null) {
+    public function new(init: Null<Int> = 0) {
+        this.key1 = this.fullRand();
+        this.key2 = this.fullRand();
+        this.bug = false;
+        this.dummies = new Array<Dynamic>();
+        var var15: Int = 50 + Std.random(50);
+        for (i in 0...var15) {
+            this.dummies[i] = this.fullRand();
+        }
+        this.setValue(cast(init, Int));
     }
 
     public function get(): Int {
-        var v: Int = this.value ^ this.key1;
-        if (this.check ^ this.key2 != v) {
+        var v: Int = cast(this.value, Int) ^ this.key1;
+        if (cast(this.check, Int) ^ this.key2 != v) {
             this.bug = true;
         }
         return v;
     }
-
 
     public function setValue(v: Int): Void {
         this.value = v ^ this.key1;
@@ -26,18 +35,24 @@ class VarSecure {
         this.updateDummies();
     }
 
-
     public function addValue(v: Int): Void {
-        this.value = (this.value ^ this.key1) + v ^ this.key1;
-        this.check = (this.check ^ this.key2) + v ^ this.key2;
+        var var7: Int = (cast(this.value, Int) ^ this.key1) + v;
+        this.value = var7 ^ this.key1;
+        var var15: Int = (cast(this.check, Int) ^ this.key2) + v;
+        this.check = var15 ^ this.key2;
         this.updateDummies();
     }
 
-
     public function fullRand(): Int {
-        throw "stub: fullRand not decompiled";
+        return Std.random(65536) ^ Std.random(65536) << 8;
     }
 
     public function updateDummies(): Void {
+        var dummies2: Array<Dynamic>;
+        var length2: Int = this.dummies.length;
+        for (i in 0...length2) {
+            dummies2 = this.dummies;
+            dummies2[i] = (dummies2[i] + this.key1 + i);
+        }
     }
 }

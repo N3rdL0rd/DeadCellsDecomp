@@ -1,7 +1,8 @@
+// This file has been completely decompiled.
 package shader;
 
 class DirLighted extends hxsl.Shader {
-    public static var SRC: String;
+    public static var SRC: String = "oy4:namey17:shader.DirLightedy4:funsaoy3:retjy9:hxsl.Type:0:0y4:kindjy17:hxsl.FunctionKind:1:0y3:refoR0y8:fragmenty2:idi-739R5jy12:hxsl.VarKind:6:0y4:typejR4:14:1aoR3r3y4:argsahghgy4:exproy1:poy3:mini229y3:maxi437y4:filey28:src%2Fshader%2FDirLighted.hxgy1:tr3y1:ejy13:hxsl.TExprDef:4:1aoR14oR15i234R16i286R17R18gR19r3R20jR21:7:2oR0y4:diffR9i-740R5jR10:4:0R11jR4:3:0goR14oR15i245R16i285R17R18gR19r18R20jR21:8:2oR14oR15i245R16i277R17R18gR19jR4:14:1aoR3r18R12aoR0y1:_R11r18goR0y1:bR11r18ghghR20jR21:2:1jy12:hxsl.TGlobal:22:0gaoR14oR15i245R16i277R17R18gR19r18R20jR21:8:2oR14oR15i245R16i256R17R18gR19jR4:14:1aoR3r18R12aoR0R23R11jR4:5:2i3jy12:hxsl.VecType:1:0goR0R24R11jR4:5:2i3r40ghghR20jR21:2:1jR25:29:0gaoR14oR15i245R16i256R17R18gR19r41R20jR21:1:1oR0y11:pixelNormalR9i-737R5r17R11r41ggoR14oR15i262R16i275R17R18gR19jR4:5:2i3r40R20jR21:6:2jy15:haxe.macro.Unop:3:0oR14oR15i263R16i275R17R18gR19r54R20jR21:1:1oR0y6:dirVecR9i-736y6:parentoR0y5:lightR9i-734R5jR10:0:0R11jR4:13:1aoR0y11:shadowColorR9i-735R30r59R5r60R11jR4:5:2i3r40gr58hgR5r60R11r54ggghgoR14oR15i282R16i284R17R18gR19r18R20jR21:0:1jy10:hxsl.Const:3:1d0ghggoR14oR15i290R16i323R17R18gR19r18R20jR21:5:3jy16:haxe.macro.Binop:4:0oR14oR15i290R16i294R17R18gR19r18R20jR21:1:1r16goR14oR15i297R16i323R17R18gR19r18R20jR21:9:2oR14oR15i297R16i321R17R18gR19jR4:5:2i2r40R20jR21:3:1oR14oR15i298R16i320R17R18gR19r84R20jR21:5:3jR34:7:0oR14oR15i298R16i308R17R18gR19r84R20jR21:8:2oR14oR15i298R16i302R17R18gR19jR4:14:1ahR20jR21:2:1jR25:38:0gaoR14oR15i303R16i307R17R18gR19r18R20jR21:1:1r16ghgoR14oR15i311R16i320R17R18gR19jR4:5:2i2r40R20jR21:8:2oR14oR15i311R16i315R17R18gR19r93R20jR21:2:1r94gaoR14oR15i316R16i319R17R18gR19r18R20jR21:0:1jR33:3:1d0.5ghgggajy14:hxsl.Component:0:0hggoR14oR15i328R16i349R17R18gR19r18R20jR21:5:3r76oR14oR15i328R16i332R17R18gR19r18R20jR21:1:1r16goR14oR15i335R16i349R17R18gR19r18R20jR21:8:2oR14oR15i335R16i339R17R18gR19jR4:14:1aoR3r18R12aoR0R23R11r18gr27hghR20jR21:2:1r29gaoR14oR15i335R16i339R17R18gR19r18R20jR21:1:1r16goR14oR15i344R16i348R17R18gR19r18R20jR21:0:1jR33:3:1d0.33ghggoR14oR15i354R16i432R17R18gR19jR4:5:2i3r40R20jR21:5:3r76oR14oR15i354R16i368R17R18gR19r146R20jR21:9:2oR14oR15i354R16i364R17R18gR19jR4:5:2i4r40R20jR21:1:1oR0y10:pixelColorR9i-738R5r17R11r151ggar116jR35:1:0jR35:2:0hgoR14oR15i371R16i432R17R18gR19r43R20jR21:8:2oR14oR15i371R16i374R17R18gR19jR4:14:1aoR3r43R12aoR0y1:xR11r43goR0y1:yR11r43goR0y1:aR11r18ghghR20jR21:2:1jR25:24:0gaoR14oR15i375R16i409R17R18gR19jR4:5:2i3r40R20jR21:5:3jR34:1:0oR14oR15i375R16i392R17R18gR19r63R20jR21:1:1r62goR14oR15i395R16i409R17R18gR19jR4:5:2i3r40R20jR21:9:2oR14oR15i395R16i405R17R18gR19r151R20jR21:1:1r152gar116r155r156hggoR14oR15i411R16i425R17R18gR19jR4:5:2i3r40R20jR21:9:2oR14oR15i411R16i421R17R18gR19r151R20jR21:1:1r152gar116r155r156hgoR14oR15i427R16i431R17R18gR19r18R20jR21:1:1r16ghgghgR12ahghy4:varsar59r50r152r5hg";
     public static var _SHADER: hxsl.SharedShader;
 
     public function new() {
@@ -9,15 +10,16 @@ class DirLighted extends hxsl.Shader {
         this.priority = 25;
     }
 
-
-    public override function updateConstants(arg0: hxsl.Globals): Void {
+    public override function updateConstants(globals: hxsl.Globals): Void {
+        this.constBits = 0;
+        super.updateConstantsFinal(globals);
     }
 
-    public override function getParamValue(arg0: Int): Dynamic {
-        throw "stub: getParamValue not decompiled";
+    public override function getParamValue(index: Int): Dynamic {
+        return null;
     }
 
-    public override function getParamFloatValue(arg0: Int): Float {
-        throw "stub: getParamFloatValue not decompiled";
+    public override function getParamFloatValue(index: Int): Float {
+        return 0.0;
     }
 }

@@ -1,8 +1,8 @@
+// This file has been completely decompiled.
 package en.mob.boss;
 
-// enum recovered from hlboot.dat via crashlink.
 enum TeleportDistance {
-	CloseToTarget;
-	FarFromTarget;
-	MidDistance;
+    CloseToTarget;
+    FarFromTarget;
+    MidDistance;
 }

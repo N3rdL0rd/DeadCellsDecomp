@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tiled;
 
 class TmxObject extends tiled.TmxBaseObject {
@@ -20,8 +21,7 @@ class TmxObject extends tiled.TmxBaseObject {
         this.rotationDegrees = 0.0;
         this.flipX = false;
         this.flipY = false;
-        this.shape = Rectangle;
+        this.shape = tiled.TmxShape.Rectangle;
         this.points = null;
     }
-
 }

@@ -1,21 +1,37 @@
+// This file has been completely decompiled.
+import libs.heaps.AnyExtender;
+import libs.heaps.GamePad;
+import libs.heaps.ImageExtender;
+import libs.heaps.slib.AnimManager;
+import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.HSprite;
+import libs.heaps.slib.SpriteLib.LibGroup;
+import libs.heaps.slib.SpritePivot;
+import libs.heaps.slib.assets.Atlas;
+import shader.DirLighted;
+import shader.GlowKey;
+import shader.NormalMap;
+import ui.Text;
+import ui.hud.LevelLogos;
+
 class Assets {
     public static var font12: h2d.Font;
     public static var font18: h2d.Font;
     public static var font27: h2d.Font;
     public static var fontOnlyNum16: h2d.Font;
     public static var buttonFont: h2d.Font;
-    public static var fx: libs.heaps.slib.SpriteLib;
+    public static var fx: SpriteLib;
     public static var fxTile: tool.FxTileCache;
-    public static var fxEnemy: libs.heaps.slib.SpriteLib;
-    public static var fxWeapon: libs.heaps.slib.SpriteLib;
-    public static var fxDisplace: libs.heaps.slib.SpriteLib;
-    public static var gameElements: libs.heaps.slib.SpriteLib;
-    public static var ui: libs.heaps.slib.SpriteLib;
-    public static var loading: libs.heaps.slib.SpriteLib;
-    public static var achievements: libs.heaps.slib.SpriteLib;
-    public static var common: libs.heaps.slib.SpriteLib;
-    public static var currentLevelCommonLoaded: Dynamic;
-    public static var dynamicAtlasByAtlasId: haxe.ds.EnumValueMap<Dynamic, Dynamic>;
+    public static var fxEnemy: SpriteLib;
+    public static var fxWeapon: SpriteLib;
+    public static var fxDisplace: SpriteLib;
+    public static var gameElements: SpriteLib;
+    public static var ui: SpriteLib;
+    public static var loading: SpriteLib;
+    public static var achievements: SpriteLib;
+    public static var common: SpriteLib;
+    public static var currentLevelCommonLoaded: Null<Int> = null;
+    public static var dynamicAtlasByAtlasId: haxe.ds.EnumValueMap<Dynamic,SpriteLib>;
     public static var lib: AssetsLibManager;
     public static var truelleIcons: h2d.Tile;
     public static var itemIcons: h2d.Tile;
@@ -23,131 +39,3545 @@ class Assets {
     public static var mobIcons: h2d.Tile;
     public static var skillIcons: h2d.Tile;
     public static var infectionIcons: h2d.Tile;
-    public static var levelLogos: ui.hud.LevelLogos;
-    public static var animationTracks: haxe.ds.StringMap<Dynamic>;
-    public static var shaderQueue: Array<Dynamic>;
-    public static var initDone: Bool;
-    public static var AVAILABLE_FONTS: Array<Dynamic>;
-    public static var FONT_LANGS_CHARS: String;
-    public static var PRELOAD_SUB_MUSICS: Array<Dynamic>;
-    public static var fontConf: Dynamic;
-    public static var schineseCharset: hxd.Charset.SimplifiedChineseCharset;
-    public static var tchineseCharset: hxd.Charset.TraditionalChineseCharset;
-    public static var japaneseCharset: hxd.Charset.JapaneseCharset;
-    public static var koreanCharset: hxd.Charset.KoreanCharset;
+    public static var levelLogos: LevelLogos;
+    public static var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>;
+    public static var shaderQueue: Array<hxsl.RuntimeShader>;
+    public static var initDone: Bool = false;
+    public static var AVAILABLE_FONTS: Array<Dynamic> = ["latin", "schinese", "tchinese", "greek", "cyrillic", "korean", "japanese", "thai"];
+    public static var FONT_LANGS_CHARS: String = "nsraeucovmскиทยългаνικньñüiçtpâêEgFDIРTБΕSУїRăčšPlhkйλурη日ά한국体中本어简文語繁體ไ";
+    public static var PRELOAD_SUB_MUSICS: Array<String> = ["shop_loop_food", "shop_loop_forge", "shop_loop1", "dc_eliteloops"];
+    public static var fontConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
+    public static var schineseCharset: hxd.Charset.SimplifiedChineseCharset = new hxd.Charset.SimplifiedChineseCharset();
+    public static var tchineseCharset: hxd.Charset.TraditionalChineseCharset = new hxd.Charset.TraditionalChineseCharset();
+    public static var japaneseCharset: hxd.Charset.JapaneseCharset = new hxd.Charset.JapaneseCharset();
+    public static var koreanCharset: hxd.Charset.KoreanCharset = new hxd.Charset.KoreanCharset();
     public static var backFramesCache: haxe.ds.StringMap<Dynamic>;
 
-    public static function checkBackFrames(arg0: libs.heaps.slib.HSprite, arg1: Int): Bool {
-        throw "stub: checkBackFrames not decompiled";
+    public static function checkBackFrames(spr: HSprite, mode: Int): Bool {
+        var anim: AnimManager;
+        var var38: Int;
+        var anim2: AnimManager;
+        var var61: Int;
+        var var73: Bool;
+        if (Assets.backFramesCache == null) {
+            Assets.initBackFramesCache();
+        }
+        var windowsInfoByModeId: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = Assets.backFramesCache.get(spr.groupName);
+        if (windowsInfoByModeId == null) {
+            return false;
+        }
+        var modeInfo: Array<{ var end: Int; var start: Int; }> = windowsInfoByModeId.get(mode);
+        if (modeInfo == null) {
+            return false;
+        }
+        for (window in modeInfo) {
+            anim = spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
+                if (!anim.destroyed && anim.stack.length > 0) {
+                    var38 = anim.stack[0].animCursor;
+                } else {
+                    var38 = 0;
+                }
+            } else {
+                var38 = anim.spr.totalFrames() - 1;
+            }
+            if (var38 >= window.start) {
+                anim2 = spr.get_anim();
+                if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
+                    if (!anim2.destroyed && anim2.stack.length > 0) {
+                        var61 = anim2.stack[0].animCursor;
+                    } else {
+                        var61 = 0;
+                    }
+                } else {
+                    var61 = anim2.spr.totalFrames() - 1;
+                }
+                var73 = var61 <= window.end;
+            } else {
+                var73 = false;
+            }
+            if (var73) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static function initBackFramesCache(): Void {
+        var modesList: haxe.Constraints.IMap<Dynamic, Dynamic>;
+        var modeMode: Null<Int>;
+        var var34: hl.NativeArray<{ var end: Int; var start: Int; }>;
+        var var21: { var end: Int; var start: Int; };
+        var var38: Int;
+        var var40: Array<Dynamic>;
+        var windows: Array<{ var end: Int; var start: Int; }>;
+        var var44: { var end: Int; var start: Int; };
+        var var48: Int;
+        Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
+        for (e in (cast (cast (Data.backFrames.all)) : Array<{ var animId: String; var modes: Array<Dynamic>; }>)) {
+            modesList = new haxe.ds.IntMap<Dynamic>();
+            for (mode in (cast e.modes : Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>)) {
+                if (modesList.get(mode.mode) == null) {
+                    modeMode = mode.mode;
+                    var34 = new hl.NativeArray<{ var end: Int; var start: Int; }>(1);
+                    var21 = cast {};
+                    var21.start = mode.startFrame;
+                    if (mode.endFrame == 0) {
+                        var38 = 999;
+                    } else {
+                        var38 = mode.endFrame;
+                    }
+                    var21.end = var38;
+                    var34[0] = var21;
+                    var40 = cast hl.types.ArrayObj.alloc(var34);
+                    modesList.set(modeMode, var40);
+                } else {
+                    windows = modesList.get(mode.mode);
+                    var44 = cast {};
+                    var44.start = mode.startFrame;
+                    if (mode.endFrame == 0) {
+                        var48 = 999;
+                    } else {
+                        var48 = mode.endFrame;
+                    }
+                    var44.end = var48;
+                    windows.push(var44);
+                    modesList.set(mode.mode, windows);
+                }
+            }
+            Assets.backFramesCache.set(e.animId, modesList);
+        }
     }
 
-    public static function getSprMob(arg0: String, arg1: Ref): libs.heaps.slib.HSprite {
-        throw "stub: getSprMob not decompiled";
+    public static function getSprMob(id: String, glow: Bool = true): HSprite {
+        var var170: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
+        var glowShader: GlowKey;
+        var spr: HSprite = null;
+        var nrmTex: h3d.mat.Texture = null;
+        var infos: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(id);
+        switch (id) {
+            case "AggressiveZombie":
+                var get2: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
+                var var406: Null<Float> = 0.5;
+                var var32: Null<Float> = cast 0;
+                if (var32 == null) {
+                    var32 = 0.0;
+                }
+                if (var406 == null) {
+                    var406 = 0.0;
+                }
+                var hSprite: HSprite = new HSprite(get2, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite);
+                }
+                var pivot2: SpritePivot = hSprite.pivot;
+                pivot2.centerFactorX = cast(var406, Float);
+                pivot2.centerFactorY = cast(var32, Float);
+                pivot2.usingFactor = true;
+                pivot2.isUndefined = false;
+                if (null != null) {
+                    hSprite.smooth = null;
+                }
+                spr = hSprite;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/AgressiveZombi0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "AmazonBrutal":
+                var get3: SpriteLib = Assets.lib.get("atlas/ServanteC.atlas");
+                var var425: Null<Float> = 0.5;
+                var var427: Null<Float> = cast 0;
+                if (var427 == null) {
+                    var427 = 0.0;
+                }
+                if (var425 == null) {
+                    var425 = 0.0;
+                }
+                var hSprite2: HSprite = new HSprite(get3, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite2);
+                }
+                var pivot3: SpritePivot = hSprite2.pivot;
+                pivot3.centerFactorX = cast(var425, Float);
+                pivot3.centerFactorY = cast(var427, Float);
+                pivot3.usingFactor = true;
+                pivot3.isUndefined = false;
+                if (null != null) {
+                    hSprite2.smooth = null;
+                }
+                spr = hSprite2;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/ServanteC0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "AmazonSurvival":
+                var get4: SpriteLib = Assets.lib.get("atlas/Servante.atlas");
+                var var454: Null<Float> = 0.5;
+                var var456: Null<Float> = 0.5;
+                if (var456 == null) {
+                    var456 = 0.0;
+                }
+                if (var454 == null) {
+                    var454 = 0.0;
+                }
+                var hSprite3: HSprite = new HSprite(get4, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite3);
+                }
+                var pivot4: SpritePivot = hSprite3.pivot;
+                pivot4.centerFactorX = cast(var454, Float);
+                pivot4.centerFactorY = cast(var456, Float);
+                pivot4.usingFactor = true;
+                pivot4.isUndefined = false;
+                if (null != null) {
+                    hSprite3.smooth = null;
+                }
+                spr = hSprite3;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Servante0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "AmazonTactic":
+                var get5: SpriteLib = Assets.lib.get("atlas/ServanteB.atlas");
+                var var483: Null<Float> = 0.5;
+                var var485: Null<Float> = cast 0;
+                if (var485 == null) {
+                    var485 = 0.0;
+                }
+                if (var483 == null) {
+                    var483 = 0.0;
+                }
+                var hSprite4: HSprite = new HSprite(get5, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite4);
+                }
+                var pivot5: SpritePivot = hSprite4.pivot;
+                pivot5.centerFactorX = cast(var483, Float);
+                pivot5.centerFactorY = cast(var485, Float);
+                pivot5.usingFactor = true;
+                pivot5.isUndefined = false;
+                if (null != null) {
+                    hSprite4.smooth = null;
+                }
+                spr = hSprite4;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/ServanteB0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "AnchorGuy":
+                var get6: SpriteLib = Assets.lib.get("atlas/AnchorBoy.atlas");
+                var var512: Null<Float> = 0.5;
+                var var514: Null<Float> = 0.5;
+                if (var514 == null) {
+                    var514 = 0.0;
+                }
+                if (var512 == null) {
+                    var512 = 0.0;
+                }
+                var hSprite5: HSprite = new HSprite(get6, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite5);
+                }
+                var pivot6: SpritePivot = hSprite5.pivot;
+                pivot6.centerFactorX = cast(var512, Float);
+                pivot6.centerFactorY = cast(var514, Float);
+                pivot6.usingFactor = true;
+                pivot6.isUndefined = false;
+                if (null != null) {
+                    hSprite5.smooth = null;
+                }
+                spr = hSprite5;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/AnchorBoy0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Arbiter":
+                var get7: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
+                var var541: Null<Float> = 0.5;
+                var var543: Null<Float> = cast 0;
+                if (var543 == null) {
+                    var543 = 0.0;
+                }
+                if (var541 == null) {
+                    var541 = 0.0;
+                }
+                var hSprite6: HSprite = new HSprite(get7, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite6);
+                }
+                var pivot7: SpritePivot = hSprite6.pivot;
+                pivot7.centerFactorX = cast(var541, Float);
+                pivot7.centerFactorY = cast(var543, Float);
+                pivot7.usingFactor = true;
+                pivot7.isUndefined = false;
+                if (null != null) {
+                    hSprite6.smooth = null;
+                }
+                spr = hSprite6;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/arbiter0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Archer":
+                var get8: SpriteLib = Assets.lib.get("atlas/skeletonArcher.atlas");
+                var var570: Null<Float> = 0.5;
+                var var572: Null<Float> = cast 0;
+                if (var572 == null) {
+                    var572 = 0.0;
+                }
+                if (var570 == null) {
+                    var570 = 0.0;
+                }
+                var hSprite7: HSprite = new HSprite(get8, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite7);
+                }
+                var pivot8: SpritePivot = hSprite7.pivot;
+                pivot8.centerFactorX = cast(var570, Float);
+                pivot8.centerFactorY = cast(var572, Float);
+                pivot8.usingFactor = true;
+                pivot8.isUndefined = false;
+                if (null != null) {
+                    hSprite7.smooth = null;
+                }
+                spr = hSprite7;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/skeletonArcher_n.png", hxd.res.Image) : hxd.res.Image));
+            case "AxeStatue":
+                var get9: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
+                var var599: Null<Float> = 0.5;
+                var var601: Null<Float> = 0.5;
+                if (var601 == null) {
+                    var601 = 0.0;
+                }
+                if (var599 == null) {
+                    var599 = 0.0;
+                }
+                var hSprite8: HSprite = new HSprite(get9, "inactive", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite8);
+                }
+                var pivot9: SpritePivot = hSprite8.pivot;
+                pivot9.centerFactorX = cast(var599, Float);
+                pivot9.centerFactorY = cast(var601, Float);
+                pivot9.usingFactor = true;
+                pivot9.isUndefined = false;
+                if (null != null) {
+                    hSprite8.smooth = null;
+                }
+                spr = hSprite8;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Statue40_n.png", hxd.res.Image) : hxd.res.Image));
+            case "AxeThrower":
+                var get10: SpriteLib = Assets.lib.get("atlas/axeKnight.atlas");
+                var var628: Null<Float> = 0.5;
+                var var630: Null<Float> = cast 0;
+                if (var630 == null) {
+                    var630 = 0.0;
+                }
+                if (var628 == null) {
+                    var628 = 0.0;
+                }
+                var hSprite9: HSprite = new HSprite(get10, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite9);
+                }
+                var pivot10: SpritePivot = hSprite9.pivot;
+                pivot10.centerFactorX = cast(var628, Float);
+                pivot10.centerFactorY = cast(var630, Float);
+                pivot10.usingFactor = true;
+                pivot10.isUndefined = false;
+                if (null != null) {
+                    hSprite9.smooth = null;
+                }
+                spr = hSprite9;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/axeKnight_n.png", hxd.res.Image) : hxd.res.Image));
+            case "BatDasher":
+                var var653: Null<Float> = 0.5;
+                var var655: Null<Float> = cast 0;
+                if (var655 == null) {
+                    var655 = 0.0;
+                }
+                if (var653 == null) {
+                    var653 = 0.0;
+                }
+                var hSprite10: HSprite = new HSprite(Assets.gameElements, "brigitte", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite10);
+                }
+                var pivot11: SpritePivot = hSprite10.pivot;
+                pivot11.centerFactorX = cast(var653, Float);
+                pivot11.centerFactorY = cast(var655, Float);
+                pivot11.usingFactor = true;
+                pivot11.isUndefined = false;
+                if (null != null) {
+                    hSprite10.smooth = null;
+                }
+                spr = hSprite10;
+            case "BatDasherPurple":
+                var var674: Null<Float> = 0.5;
+                var var676: Null<Float> = cast 0;
+                if (var676 == null) {
+                    var676 = 0.0;
+                }
+                if (var674 == null) {
+                    var674 = 0.0;
+                }
+                var hSprite11: HSprite = new HSprite(Assets.gameElements, "brigittePurple", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite11);
+                }
+                var pivot12: SpritePivot = hSprite11.pivot;
+                pivot12.centerFactorX = cast(var674, Float);
+                pivot12.centerFactorY = cast(var676, Float);
+                pivot12.usingFactor = true;
+                pivot12.isUndefined = false;
+                if (null != null) {
+                    hSprite11.smooth = null;
+                }
+                spr = hSprite11;
+            case "BatKamikaze":
+                var var695: Null<Float> = 0.5;
+                var var697: Null<Float> = cast 0;
+                if (var697 == null) {
+                    var697 = 0.0;
+                }
+                if (var695 == null) {
+                    var695 = 0.0;
+                }
+                var hSprite12: HSprite = new HSprite(Assets.gameElements, "doorBreaker", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite12);
+                }
+                var pivot13: SpritePivot = hSprite12.pivot;
+                pivot13.centerFactorX = cast(var695, Float);
+                pivot13.centerFactorY = cast(var697, Float);
+                pivot13.usingFactor = true;
+                pivot13.isUndefined = false;
+                if (null != null) {
+                    hSprite12.smooth = null;
+                }
+                spr = hSprite12;
+            case "Behemoth":
+                var get11: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
+                var var720: Null<Float> = 0.5;
+                var var722: Null<Float> = cast 0;
+                if (var722 == null) {
+                    var722 = 0.0;
+                }
+                if (var720 == null) {
+                    var720 = 0.0;
+                }
+                var hSprite13: HSprite = new HSprite(get11, "behemothWalkIdleA", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite13);
+                }
+                var pivot14: SpritePivot = hSprite13.pivot;
+                pivot14.centerFactorX = cast(var720, Float);
+                pivot14.centerFactorY = cast(var722, Float);
+                pivot14.usingFactor = true;
+                pivot14.isUndefined = false;
+                if (null != null) {
+                    hSprite13.smooth = null;
+                }
+                spr = hSprite13;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/behemoth0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Blobby":
+                var get12: SpriteLib = Assets.lib.get("atlas/blobby.atlas");
+                var var749: Null<Float> = 0.5;
+                var var751: Null<Float> = cast 0;
+                if (var751 == null) {
+                    var751 = 0.0;
+                }
+                if (var749 == null) {
+                    var749 = 0.0;
+                }
+                var hSprite14: HSprite = new HSprite(get12, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite14);
+                }
+                var pivot15: SpritePivot = hSprite14.pivot;
+                pivot15.centerFactorX = cast(var749, Float);
+                pivot15.centerFactorY = cast(var751, Float);
+                pivot15.usingFactor = true;
+                pivot15.isUndefined = false;
+                if (null != null) {
+                    hSprite14.smooth = null;
+                }
+                spr = hSprite14;
+            case "Blowgunner":
+                var get13: SpriteLib = Assets.lib.get("atlas/Blowgunner.atlas");
+                var var772: Null<Float> = 0.5;
+                var var774: Null<Float> = cast 0;
+                if (var774 == null) {
+                    var774 = 0.0;
+                }
+                if (var772 == null) {
+                    var772 = 0.0;
+                }
+                var hSprite15: HSprite = new HSprite(get13, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite15);
+                }
+                var pivot16: SpritePivot = hSprite15.pivot;
+                pivot16.centerFactorX = cast(var772, Float);
+                pivot16.centerFactorY = cast(var774, Float);
+                pivot16.usingFactor = true;
+                pivot16.isUndefined = false;
+                if (null != null) {
+                    hSprite15.smooth = null;
+                }
+                spr = hSprite15;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Blowgunner0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "BoilerRoom":
+                var get14: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
+                var var801: Null<Float> = 0.5;
+                var var803: Null<Float> = 0.5;
+                if (var803 == null) {
+                    var803 = 0.0;
+                }
+                if (var801 == null) {
+                    var801 = 0.0;
+                }
+                var hSprite16: HSprite = new HSprite(get14, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite16);
+                }
+                var pivot17: SpritePivot = hSprite16.pivot;
+                pivot17.centerFactorX = cast(var801, Float);
+                pivot17.centerFactorY = cast(var803, Float);
+                pivot17.usingFactor = true;
+                pivot17.isUndefined = false;
+                if (null != null) {
+                    hSprite16.smooth = null;
+                }
+                spr = hSprite16;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/boilerroom_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Bomber":
+                var get15: SpriteLib = Assets.lib.get("atlas/Bomber.atlas");
+                var var830: Null<Float> = 0.5;
+                var var832: Null<Float> = cast 0;
+                if (var832 == null) {
+                    var832 = 0.0;
+                }
+                if (var830 == null) {
+                    var830 = 0.0;
+                }
+                var hSprite17: HSprite = new HSprite(get15, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite17);
+                }
+                var pivot18: SpritePivot = hSprite17.pivot;
+                pivot18.centerFactorX = cast(var830, Float);
+                pivot18.centerFactorY = cast(var832, Float);
+                pivot18.usingFactor = true;
+                pivot18.isUndefined = false;
+                if (null != null) {
+                    hSprite17.smooth = null;
+                }
+                spr = hSprite17;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Bomber0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "BoneThrower":
+                var get16: SpriteLib = Assets.lib.get("atlas/BoneThrower.atlas");
+                var var859: Null<Float> = 0.5;
+                var var861: Null<Float> = cast 0;
+                if (var861 == null) {
+                    var861 = 0.0;
+                }
+                if (var859 == null) {
+                    var859 = 0.0;
+                }
+                var hSprite18: HSprite = new HSprite(get16, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite18);
+                }
+                var pivot19: SpritePivot = hSprite18.pivot;
+                pivot19.centerFactorX = cast(var859, Float);
+                pivot19.centerFactorY = cast(var861, Float);
+                pivot19.usingFactor = true;
+                pivot19.isUndefined = false;
+                if (null != null) {
+                    hSprite18.smooth = null;
+                }
+                spr = hSprite18;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/BoneThrower0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "BootlegBowman":
+                var get17: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
+                var var888: Null<Float> = 0.5;
+                var var890: Null<Float> = cast 0;
+                if (var890 == null) {
+                    var890 = 0.0;
+                }
+                if (var888 == null) {
+                    var888 = 0.0;
+                }
+                var hSprite19: HSprite = new HSprite(get17, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite19);
+                }
+                var pivot20: SpritePivot = hSprite19.pivot;
+                pivot20.centerFactorX = cast(var888, Float);
+                pivot20.centerFactorY = cast(var890, Float);
+                pivot20.usingFactor = true;
+                pivot20.isUndefined = false;
+                if (null != null) {
+                    hSprite19.smooth = null;
+                }
+                spr = hSprite19;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/BootlegBeheadedBow0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "BootlegHomunculus", "BootlegRandom":
+                var get18: SpriteLib = Assets.lib.get("atlas/BootlegBeheaded.atlas");
+                var var917: Null<Float> = 0.5;
+                var var919: Null<Float> = cast 0;
+                if (var919 == null) {
+                    var919 = 0.0;
+                }
+                if (var917 == null) {
+                    var917 = 0.0;
+                }
+                var hSprite20: HSprite = new HSprite(get18, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite20);
+                }
+                var pivot21: SpritePivot = hSprite20.pivot;
+                pivot21.centerFactorX = cast(var917, Float);
+                pivot21.centerFactorY = cast(var919, Float);
+                pivot21.usingFactor = true;
+                pivot21.isUndefined = false;
+                if (null != null) {
+                    hSprite20.smooth = null;
+                }
+                spr = hSprite20;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/BootlegBeheaded0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "BootlegShovelman":
+                var get19: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
+                var var946: Null<Float> = 0.5;
+                var var948: Null<Float> = cast 0;
+                if (var948 == null) {
+                    var948 = 0.0;
+                }
+                if (var946 == null) {
+                    var946 = 0.0;
+                }
+                var hSprite21: HSprite = new HSprite(get19, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite21);
+                }
+                var pivot22: SpritePivot = hSprite21.pivot;
+                pivot22.centerFactorX = cast(var946, Float);
+                pivot22.centerFactorY = cast(var948, Float);
+                pivot22.usingFactor = true;
+                pivot22.isUndefined = false;
+                if (null != null) {
+                    hSprite21.smooth = null;
+                }
+                spr = hSprite21;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/BootlegBeheadedShovel0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "BootlegSwordsman":
+                var get20: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
+                var var975: Null<Float> = 0.5;
+                var var977: Null<Float> = cast 0;
+                if (var977 == null) {
+                    var977 = 0.0;
+                }
+                if (var975 == null) {
+                    var975 = 0.0;
+                }
+                var hSprite22: HSprite = new HSprite(get20, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite22);
+                }
+                var pivot23: SpritePivot = hSprite22.pivot;
+                pivot23.centerFactorX = cast(var975, Float);
+                pivot23.centerFactorY = cast(var977, Float);
+                pivot23.usingFactor = true;
+                pivot23.isUndefined = false;
+                if (null != null) {
+                    hSprite22.smooth = null;
+                }
+                spr = hSprite22;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/BootlegBeheadedSword0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Buer":
+                var get21: SpriteLib = Assets.lib.get("atlas/buer.atlas");
+                var var1004: Null<Float> = 0.5;
+                var var1006: Null<Float> = cast 0;
+                if (var1006 == null) {
+                    var1006 = 0.0;
+                }
+                if (var1004 == null) {
+                    var1004 = 0.0;
+                }
+                var hSprite23: HSprite = new HSprite(get21, "Walk", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite23);
+                }
+                var pivot24: SpritePivot = hSprite23.pivot;
+                pivot24.centerFactorX = cast(var1004, Float);
+                pivot24.centerFactorY = cast(var1006, Float);
+                pivot24.usingFactor = true;
+                pivot24.isUndefined = false;
+                if (null != null) {
+                    hSprite23.smooth = null;
+                }
+                spr = hSprite23;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/buer0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "CastleKnight":
+                var get22: SpriteLib = Assets.lib.get("atlas/basher.atlas");
+                var var1033: Null<Float> = 0.5;
+                var var1035: Null<Float> = cast 0;
+                if (var1035 == null) {
+                    var1035 = 0.0;
+                }
+                if (var1033 == null) {
+                    var1033 = 0.0;
+                }
+                var hSprite24: HSprite = new HSprite(get22, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite24);
+                }
+                var pivot25: SpritePivot = hSprite24.pivot;
+                pivot25.centerFactorX = cast(var1033, Float);
+                pivot25.centerFactorY = cast(var1035, Float);
+                pivot25.usingFactor = true;
+                pivot25.isUndefined = false;
+                if (null != null) {
+                    hSprite24.smooth = null;
+                }
+                spr = hSprite24;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/basher_n.png", hxd.res.Image) : hxd.res.Image));
+            case "ClusterGrenader":
+                var get23: SpriteLib = Assets.lib.get("atlas/grenadierCluster.atlas");
+                var var1062: Null<Float> = 0.5;
+                var var1064: Null<Float> = cast 0;
+                if (var1064 == null) {
+                    var1064 = 0.0;
+                }
+                if (var1062 == null) {
+                    var1062 = 0.0;
+                }
+                var hSprite25: HSprite = new HSprite(get23, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite25);
+                }
+                var pivot26: SpritePivot = hSprite25.pivot;
+                pivot26.centerFactorX = cast(var1062, Float);
+                pivot26.centerFactorY = cast(var1064, Float);
+                pivot26.usingFactor = true;
+                pivot26.isUndefined = false;
+                if (null != null) {
+                    hSprite25.smooth = null;
+                }
+                spr = hSprite25;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/grenadierCluster_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Comboter":
+                var get24: SpriteLib = Assets.lib.get("atlas/comboter.atlas");
+                var var1091: Null<Float> = 0.5;
+                var var1093: Null<Float> = cast 0;
+                if (var1093 == null) {
+                    var1093 = 0.0;
+                }
+                if (var1091 == null) {
+                    var1091 = 0.0;
+                }
+                var hSprite26: HSprite = new HSprite(get24, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite26);
+                }
+                var pivot27: SpritePivot = hSprite26.pivot;
+                pivot27.centerFactorX = cast(var1091, Float);
+                pivot27.centerFactorY = cast(var1093, Float);
+                pivot27.usingFactor = true;
+                pivot27.isUndefined = false;
+                if (null != null) {
+                    hSprite26.smooth = null;
+                }
+                spr = hSprite26;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/comboter_n.png", hxd.res.Image) : hxd.res.Image));
+            case "CrossbowMan":
+                var get25: SpriteLib = Assets.lib.get("atlas/CrossbowMan.atlas");
+                var var1120: Null<Float> = 0.5;
+                var var1122: Null<Float> = cast 0;
+                if (var1122 == null) {
+                    var1122 = 0.0;
+                }
+                if (var1120 == null) {
+                    var1120 = 0.0;
+                }
+                var hSprite27: HSprite = new HSprite(get25, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite27);
+                }
+                var pivot28: SpritePivot = hSprite27.pivot;
+                pivot28.centerFactorX = cast(var1120, Float);
+                pivot28.centerFactorY = cast(var1122, Float);
+                pivot28.usingFactor = true;
+                pivot28.isUndefined = false;
+                if (null != null) {
+                    hSprite27.smooth = null;
+                }
+                spr = hSprite27;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/CrossbowMan0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Curser":
+                var get26: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
+                var var1149: Null<Float> = 0.5;
+                var var1151: Null<Float> = cast 0;
+                if (var1151 == null) {
+                    var1151 = 0.0;
+                }
+                if (var1149 == null) {
+                    var1149 = 0.0;
+                }
+                var hSprite28: HSprite = new HSprite(get26, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite28);
+                }
+                var pivot29: SpritePivot = hSprite28.pivot;
+                pivot29.centerFactorX = cast(var1149, Float);
+                pivot29.centerFactorY = cast(var1151, Float);
+                pivot29.usingFactor = true;
+                pivot29.isUndefined = false;
+                if (null != null) {
+                    hSprite28.smooth = null;
+                }
+                spr = hSprite28;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Curser0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Death":
+                var get27: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
+                var var1178: Null<Float> = 0.5;
+                var var1180: Null<Float> = cast 0;
+                if (var1180 == null) {
+                    var1180 = 0.0;
+                }
+                if (var1178 == null) {
+                    var1178 = 0.0;
+                }
+                var hSprite29: HSprite = new HSprite(get27, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite29);
+                }
+                var pivot30: SpritePivot = hSprite29.pivot;
+                pivot30.centerFactorX = cast(var1178, Float);
+                pivot30.centerFactorY = cast(var1180, Float);
+                pivot30.usingFactor = true;
+                pivot30.isUndefined = false;
+                if (null != null) {
+                    hSprite29.smooth = null;
+                }
+                spr = hSprite29;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Gardener0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "DeathMage":
+                var get28: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
+                var var1207: Null<Float> = 0.5;
+                var var1209: Null<Float> = cast 0;
+                if (var1209 == null) {
+                    var1209 = 0.0;
+                }
+                if (var1207 == null) {
+                    var1207 = 0.0;
+                }
+                var hSprite30: HSprite = new HSprite(get28, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite30);
+                }
+                var pivot31: SpritePivot = hSprite30.pivot;
+                pivot31.centerFactorX = cast(var1207, Float);
+                pivot31.centerFactorY = cast(var1209, Float);
+                pivot31.usingFactor = true;
+                pivot31.isUndefined = false;
+                if (null != null) {
+                    hSprite30.smooth = null;
+                }
+                spr = hSprite30;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/deathMage0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Defender":
+                var get29: SpriteLib = Assets.lib.get("atlas/defender.atlas");
+                var var1236: Null<Float> = 0.5;
+                var var1238: Null<Float> = cast 0;
+                if (var1238 == null) {
+                    var1238 = 0.0;
+                }
+                if (var1236 == null) {
+                    var1236 = 0.0;
+                }
+                var hSprite31: HSprite = new HSprite(get29, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite31);
+                }
+                var pivot32: SpritePivot = hSprite31.pivot;
+                pivot32.centerFactorX = cast(var1236, Float);
+                pivot32.centerFactorY = cast(var1238, Float);
+                pivot32.usingFactor = true;
+                pivot32.isUndefined = false;
+                if (null != null) {
+                    hSprite31.smooth = null;
+                }
+                spr = hSprite31;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/defender0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Demon":
+                var get30: SpriteLib = Assets.lib.get("atlas/Demon.atlas");
+                var var1265: Null<Float> = 0.5;
+                var var1267: Null<Float> = cast 0;
+                if (var1267 == null) {
+                    var1267 = 0.0;
+                }
+                if (var1265 == null) {
+                    var1265 = 0.0;
+                }
+                var hSprite32: HSprite = new HSprite(get30, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite32);
+                }
+                var pivot33: SpritePivot = hSprite32.pivot;
+                pivot33.centerFactorX = cast(var1265, Float);
+                pivot33.centerFactorY = cast(var1267, Float);
+                pivot33.usingFactor = true;
+                pivot33.isUndefined = false;
+                if (null != null) {
+                    hSprite32.smooth = null;
+                }
+                spr = hSprite32;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Demon0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Dooku":
+                var get31: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
+                var var1294: Null<Float> = 0.5;
+                var var1296: Null<Float> = cast 0;
+                if (var1296 == null) {
+                    var1296 = 0.0;
+                }
+                if (var1294 == null) {
+                    var1294 = 0.0;
+                }
+                var hSprite33: HSprite = new HSprite(get31, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite33);
+                }
+                var pivot34: SpritePivot = hSprite33.pivot;
+                pivot34.centerFactorX = cast(var1294, Float);
+                pivot34.centerFactorY = cast(var1296, Float);
+                pivot34.usingFactor = true;
+                pivot34.isUndefined = false;
+                if (null != null) {
+                    hSprite33.smooth = null;
+                }
+                spr = hSprite33;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/DookuHumanoid0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "DookuBeast":
+                var get32: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
+                var var1323: Null<Float> = 0.5;
+                var var1325: Null<Float> = cast 0;
+                if (var1325 == null) {
+                    var1325 = 0.0;
+                }
+                if (var1323 == null) {
+                    var1323 = 0.0;
+                }
+                var hSprite34: HSprite = new HSprite(get32, "behemothWalkIdleA", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite34);
+                }
+                var pivot35: SpritePivot = hSprite34.pivot;
+                pivot35.centerFactorX = cast(var1323, Float);
+                pivot35.centerFactorY = cast(var1325, Float);
+                pivot35.usingFactor = true;
+                pivot35.isUndefined = false;
+                if (null != null) {
+                    hSprite34.smooth = null;
+                }
+                spr = hSprite34;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/behemoth0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "DoomBringer":
+                var get33: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
+                var var1352: Null<Float> = 0.5;
+                var var1354: Null<Float> = cast 0;
+                if (var1354 == null) {
+                    var1354 = 0.0;
+                }
+                if (var1352 == null) {
+                    var1352 = 0.0;
+                }
+                var hSprite35: HSprite = new HSprite(get33, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite35);
+                }
+                var pivot36: SpritePivot = hSprite35.pivot;
+                pivot36.centerFactorX = cast(var1352, Float);
+                pivot36.centerFactorY = cast(var1354, Float);
+                pivot36.usingFactor = true;
+                pivot36.isUndefined = false;
+                if (null != null) {
+                    hSprite35.smooth = null;
+                }
+                spr = hSprite35;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/DoomBringer0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Duelist":
+                var get34: SpriteLib = Assets.lib.get("atlas/Duelist.atlas");
+                var var1381: Null<Float> = 0.5;
+                var var1383: Null<Float> = cast 0;
+                if (var1383 == null) {
+                    var1383 = 0.0;
+                }
+                if (var1381 == null) {
+                    var1381 = 0.0;
+                }
+                var hSprite36: HSprite = new HSprite(get34, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite36);
+                }
+                var pivot37: SpritePivot = hSprite36.pivot;
+                pivot37.centerFactorX = cast(var1381, Float);
+                pivot37.centerFactorY = cast(var1383, Float);
+                pivot37.usingFactor = true;
+                pivot37.isUndefined = false;
+                if (null != null) {
+                    hSprite36.smooth = null;
+                }
+                spr = hSprite36;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Duelist0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Earthquaker":
+                var get35: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
+                var var1410: Null<Float> = 0.5;
+                var var1412: Null<Float> = cast 0;
+                if (var1412 == null) {
+                    var1412 = 0.0;
+                }
+                if (var1410 == null) {
+                    var1410 = 0.0;
+                }
+                var hSprite37: HSprite = new HSprite(get35, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite37);
+                }
+                var pivot38: SpritePivot = hSprite37.pivot;
+                pivot38.centerFactorX = cast(var1410, Float);
+                pivot38.centerFactorY = cast(var1412, Float);
+                pivot38.usingFactor = true;
+                pivot38.isUndefined = false;
+                if (null != null) {
+                    hSprite37.smooth = null;
+                }
+                spr = hSprite37;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/earthquaker0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "EliteSideKick":
+                var get36: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
+                var var1439: Null<Float> = 0.5;
+                var var1441: Null<Float> = cast 0;
+                if (var1441 == null) {
+                    var1441 = 0.0;
+                }
+                if (var1439 == null) {
+                    var1439 = 0.0;
+                }
+                var hSprite38: HSprite = new HSprite(get36, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite38);
+                }
+                var pivot39: SpritePivot = hSprite38.pivot;
+                pivot39.centerFactorX = cast(var1439, Float);
+                pivot39.centerFactorY = cast(var1441, Float);
+                pivot39.usingFactor = true;
+                pivot39.isUndefined = false;
+                if (null != null) {
+                    hSprite38.smooth = null;
+                }
+                spr = hSprite38;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/zombie0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Enforcer":
+                var get37: SpriteLib = Assets.lib.get("atlas/Enforcer.atlas");
+                var var1468: Null<Float> = 0.5;
+                var var1470: Null<Float> = cast 0;
+                if (var1470 == null) {
+                    var1470 = 0.0;
+                }
+                if (var1468 == null) {
+                    var1468 = 0.0;
+                }
+                var hSprite39: HSprite = new HSprite(get37, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite39);
+                }
+                var pivot40: SpritePivot = hSprite39.pivot;
+                pivot40.centerFactorX = cast(var1468, Float);
+                pivot40.centerFactorY = cast(var1470, Float);
+                pivot40.usingFactor = true;
+                pivot40.isUndefined = false;
+                if (null != null) {
+                    hSprite39.smooth = null;
+                }
+                spr = hSprite39;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Enforcer0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "FatZombie":
+                var get38: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
+                var var1497: Null<Float> = 0.5;
+                var var1499: Null<Float> = cast 0;
+                if (var1499 == null) {
+                    var1499 = 0.0;
+                }
+                if (var1497 == null) {
+                    var1497 = 0.0;
+                }
+                var hSprite40: HSprite = new HSprite(get38, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite40);
+                }
+                var pivot41: SpritePivot = hSprite40.pivot;
+                pivot41.centerFactorX = cast(var1497, Float);
+                pivot41.centerFactorY = cast(var1499, Float);
+                pivot41.usingFactor = true;
+                pivot41.isUndefined = false;
+                if (null != null) {
+                    hSprite40.smooth = null;
+                }
+                spr = hSprite40;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/FatZombie0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Fly":
+                var get39: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
+                var var1526: Null<Float> = 0.5;
+                var var1528: Null<Float> = cast 0;
+                if (var1528 == null) {
+                    var1528 = 0.0;
+                }
+                if (var1526 == null) {
+                    var1526 = 0.0;
+                }
+                var hSprite41: HSprite = new HSprite(get39, "fly", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite41);
+                }
+                var pivot42: SpritePivot = hSprite41.pivot;
+                pivot42.centerFactorX = cast(var1526, Float);
+                pivot42.centerFactorY = cast(var1528, Float);
+                pivot42.usingFactor = true;
+                pivot42.isUndefined = false;
+                if (null != null) {
+                    hSprite41.smooth = null;
+                }
+                spr = hSprite41;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/macFly_n.png", hxd.res.Image) : hxd.res.Image));
+            case "FlyZombie":
+                var get40: SpriteLib = Assets.lib.get("atlas/immortalZombie.atlas");
+                var var1555: Null<Float> = 0.5;
+                var var1557: Null<Float> = cast 0;
+                if (var1557 == null) {
+                    var1557 = 0.0;
+                }
+                if (var1555 == null) {
+                    var1555 = 0.0;
+                }
+                var hSprite42: HSprite = new HSprite(get40, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite42);
+                }
+                var pivot43: SpritePivot = hSprite42.pivot;
+                pivot43.centerFactorX = cast(var1555, Float);
+                pivot43.centerFactorY = cast(var1557, Float);
+                pivot43.usingFactor = true;
+                pivot43.isUndefined = false;
+                if (null != null) {
+                    hSprite42.smooth = null;
+                }
+                spr = hSprite42;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/immortalZombie_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Fogger":
+                var get41: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
+                var var1584: Null<Float> = 0.5;
+                var var1586: Null<Float> = cast 0;
+                if (var1586 == null) {
+                    var1586 = 0.0;
+                }
+                if (var1584 == null) {
+                    var1584 = 0.0;
+                }
+                var hSprite43: HSprite = new HSprite(get41, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite43);
+                }
+                var pivot44: SpritePivot = hSprite43.pivot;
+                pivot44.centerFactorX = cast(var1584, Float);
+                pivot44.centerFactorY = cast(var1586, Float);
+                pivot44.usingFactor = true;
+                pivot44.isUndefined = false;
+                if (null != null) {
+                    hSprite43.smooth = null;
+                }
+                spr = hSprite43;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/fogger_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Fugitive":
+                var get42: SpriteLib = Assets.lib.get("atlas/Fugitive.atlas");
+                var var1613: Null<Float> = 0.5;
+                var var1615: Null<Float> = cast 0;
+                if (var1615 == null) {
+                    var1615 = 0.0;
+                }
+                if (var1613 == null) {
+                    var1613 = 0.0;
+                }
+                var hSprite44: HSprite = new HSprite(get42, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite44);
+                }
+                var pivot45: SpritePivot = hSprite44.pivot;
+                pivot45.centerFactorX = cast(var1613, Float);
+                pivot45.centerFactorY = cast(var1615, Float);
+                pivot45.usingFactor = true;
+                pivot45.isUndefined = false;
+                if (null != null) {
+                    hSprite44.smooth = null;
+                }
+                spr = hSprite44;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Fugitive0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "GardenerBoss":
+                var get43: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
+                var var1642: Null<Float> = 0.5;
+                var var1644: Null<Float> = cast 0;
+                if (var1644 == null) {
+                    var1644 = 0.0;
+                }
+                if (var1642 == null) {
+                    var1642 = 0.0;
+                }
+                var hSprite45: HSprite = new HSprite(get43, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite45);
+                }
+                var pivot46: SpritePivot = hSprite45.pivot;
+                pivot46.centerFactorX = cast(var1642, Float);
+                pivot46.centerFactorY = cast(var1644, Float);
+                pivot46.usingFactor = true;
+                pivot46.isUndefined = false;
+                if (null != null) {
+                    hSprite45.smooth = null;
+                }
+                spr = hSprite45;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Gardener0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Beholder", "BeholderTtcl", "GenericEliteInfos", "SewerTtcl", "Giant":
+            case "GoldenBatKamikaze":
+                var var1667: Null<Float> = 0.5;
+                var var1669: Null<Float> = cast 0;
+                if (var1669 == null) {
+                    var1669 = 0.0;
+                }
+                if (var1667 == null) {
+                    var1667 = 0.0;
+                }
+                var hSprite46: HSprite = new HSprite(Assets.gameElements, "doorBreakerGolden", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite46);
+                }
+                var pivot47: SpritePivot = hSprite46.pivot;
+                pivot47.centerFactorX = cast(var1667, Float);
+                pivot47.centerFactorY = cast(var1669, Float);
+                pivot47.usingFactor = true;
+                pivot47.isUndefined = false;
+                if (null != null) {
+                    hSprite46.smooth = null;
+                }
+                spr = hSprite46;
+            case "Golem":
+                var get44: SpriteLib = Assets.lib.get("atlas/golem.atlas");
+                var var1692: Null<Float> = 0.5;
+                var var1694: Null<Float> = cast 0;
+                if (var1694 == null) {
+                    var1694 = 0.0;
+                }
+                if (var1692 == null) {
+                    var1692 = 0.0;
+                }
+                var hSprite47: HSprite = new HSprite(get44, "Idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite47);
+                }
+                var pivot48: SpritePivot = hSprite47.pivot;
+                pivot48.centerFactorX = cast(var1692, Float);
+                pivot48.centerFactorY = cast(var1694, Float);
+                pivot48.usingFactor = true;
+                pivot48.isUndefined = false;
+                if (null != null) {
+                    hSprite47.smooth = null;
+                }
+                spr = hSprite47;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/golem_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Grenader":
+                var get45: SpriteLib = Assets.lib.get("atlas/grenadier.atlas");
+                var var1721: Null<Float> = 0.5;
+                var var1723: Null<Float> = cast 0;
+                if (var1723 == null) {
+                    var1723 = 0.0;
+                }
+                if (var1721 == null) {
+                    var1721 = 0.0;
+                }
+                var hSprite48: HSprite = new HSprite(get45, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite48);
+                }
+                var pivot49: SpritePivot = hSprite48.pivot;
+                pivot49.centerFactorX = cast(var1721, Float);
+                pivot49.centerFactorY = cast(var1723, Float);
+                pivot49.usingFactor = true;
+                pivot49.isUndefined = false;
+                if (null != null) {
+                    hSprite48.smooth = null;
+                }
+                spr = hSprite48;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/grenadier_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Hammer":
+                var get46: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
+                var var1750: Null<Float> = 0.5;
+                var var1752: Null<Float> = cast 0;
+                if (var1752 == null) {
+                    var1752 = 0.0;
+                }
+                if (var1750 == null) {
+                    var1750 = 0.0;
+                }
+                var hSprite49: HSprite = new HSprite(get46, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite49);
+                }
+                var pivot50: SpritePivot = hSprite49.pivot;
+                pivot50.centerFactorX = cast(var1750, Float);
+                pivot50.centerFactorY = cast(var1752, Float);
+                pivot50.usingFactor = true;
+                pivot50.isUndefined = false;
+                if (null != null) {
+                    hSprite49.smooth = null;
+                }
+                spr = hSprite49;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/hammer_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Harpy":
+                var get47: SpriteLib = Assets.lib.get("atlas/Harpy.atlas");
+                var var1779: Null<Float> = 0.5;
+                var var1781: Null<Float> = cast 0;
+                if (var1781 == null) {
+                    var1781 = 0.0;
+                }
+                if (var1779 == null) {
+                    var1779 = 0.0;
+                }
+                var hSprite50: HSprite = new HSprite(get47, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite50);
+                }
+                var pivot51: SpritePivot = hSprite50.pivot;
+                pivot51.centerFactorX = cast(var1779, Float);
+                pivot51.centerFactorY = cast(var1781, Float);
+                pivot51.usingFactor = true;
+                pivot51.isUndefined = false;
+                if (null != null) {
+                    hSprite50.smooth = null;
+                }
+                spr = hSprite50;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Harpy0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "HauntedArmor":
+                var get48: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
+                var var1808: Null<Float> = 0.5;
+                var var1810: Null<Float> = cast 0;
+                if (var1810 == null) {
+                    var1810 = 0.0;
+                }
+                if (var1808 == null) {
+                    var1808 = 0.0;
+                }
+                var hSprite51: HSprite = new HSprite(get48, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite51);
+                }
+                var pivot52: SpritePivot = hSprite51.pivot;
+                pivot52.centerFactorX = cast(var1808, Float);
+                pivot52.centerFactorY = cast(var1810, Float);
+                pivot52.usingFactor = true;
+                pivot52.isUndefined = false;
+                if (null != null) {
+                    hSprite51.smooth = null;
+                }
+                spr = hSprite51;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/HauntedArmor0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Hooker":
+                var get49: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
+                var var1837: Null<Float> = 0.5;
+                var var1839: Null<Float> = cast 0;
+                if (var1839 == null) {
+                    var1839 = 0.0;
+                }
+                if (var1837 == null) {
+                    var1837 = 0.0;
+                }
+                var hSprite52: HSprite = new HSprite(get49, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite52);
+                }
+                var pivot53: SpritePivot = hSprite52.pivot;
+                pivot53.centerFactorX = cast(var1837, Float);
+                pivot53.centerFactorY = cast(var1839, Float);
+                pivot53.usingFactor = true;
+                pivot53.isUndefined = false;
+                if (null != null) {
+                    hSprite52.smooth = null;
+                }
+                spr = hSprite52;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/hooker_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Hurler":
+                var get50: SpriteLib = Assets.lib.get("atlas/Hurler.atlas");
+                var var1866: Null<Float> = 0.5;
+                var var1868: Null<Float> = cast 0;
+                if (var1868 == null) {
+                    var1868 = 0.0;
+                }
+                if (var1866 == null) {
+                    var1866 = 0.0;
+                }
+                var hSprite53: HSprite = new HSprite(get50, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite53);
+                }
+                var pivot54: SpritePivot = hSprite53.pivot;
+                pivot54.centerFactorX = cast(var1866, Float);
+                pivot54.centerFactorY = cast(var1868, Float);
+                pivot54.usingFactor = true;
+                pivot54.isUndefined = false;
+                if (null != null) {
+                    hSprite53.smooth = null;
+                }
+                spr = hSprite53;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Hurler0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Imp":
+                var get51: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
+                var var1895: Null<Float> = 0.5;
+                var var1897: Null<Float> = 0.5;
+                if (var1897 == null) {
+                    var1897 = 0.0;
+                }
+                if (var1895 == null) {
+                    var1895 = 0.0;
+                }
+                var hSprite54: HSprite = new HSprite(get51, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite54);
+                }
+                var pivot55: SpritePivot = hSprite54.pivot;
+                pivot55.centerFactorX = cast(var1895, Float);
+                pivot55.centerFactorY = cast(var1897, Float);
+                pivot55.usingFactor = true;
+                pivot55.isUndefined = false;
+                if (null != null) {
+                    hSprite54.smooth = null;
+                }
+                spr = hSprite54;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Imp0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "JavelinSnake":
+                var get52: SpriteLib = Assets.lib.get("atlas/Serpent.atlas");
+                var var1924: Null<Float> = 0.5;
+                var var1926: Null<Float> = cast 0;
+                if (var1926 == null) {
+                    var1926 = 0.0;
+                }
+                if (var1924 == null) {
+                    var1924 = 0.0;
+                }
+                var hSprite55: HSprite = new HSprite(get52, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite55);
+                }
+                var pivot56: SpritePivot = hSprite55.pivot;
+                pivot56.centerFactorX = cast(var1924, Float);
+                pivot56.centerFactorY = cast(var1926, Float);
+                pivot56.usingFactor = true;
+                pivot56.isUndefined = false;
+                if (null != null) {
+                    hSprite55.smooth = null;
+                }
+                spr = hSprite55;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Serpent0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "KingsFinger":
+                var get53: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
+                var var1953: Null<Float> = 0.5;
+                var var1955: Null<Float> = cast 0;
+                if (var1955 == null) {
+                    var1955 = 0.0;
+                }
+                if (var1953 == null) {
+                    var1953 = 0.0;
+                }
+                var hSprite56: HSprite = new HSprite(get53, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite56);
+                }
+                var pivot57: SpritePivot = hSprite56.pivot;
+                pivot57.centerFactorX = cast(var1953, Float);
+                pivot57.centerFactorY = cast(var1955, Float);
+                pivot57.usingFactor = true;
+                pivot57.isUndefined = false;
+                if (null != null) {
+                    hSprite56.smooth = null;
+                }
+                spr = hSprite56;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/fingerOfTheKing0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "KunaiMaster":
+                var get54: SpriteLib = Assets.lib.get("atlas/kunai.atlas");
+                var var1982: Null<Float> = 0.5;
+                var var1984: Null<Float> = cast 0;
+                if (var1984 == null) {
+                    var1984 = 0.0;
+                }
+                if (var1982 == null) {
+                    var1982 = 0.0;
+                }
+                var hSprite57: HSprite = new HSprite(get54, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite57);
+                }
+                var pivot58: SpritePivot = hSprite57.pivot;
+                pivot58.centerFactorX = cast(var1982, Float);
+                pivot58.centerFactorY = cast(var1984, Float);
+                pivot58.usingFactor = true;
+                pivot58.isUndefined = false;
+                if (null != null) {
+                    hSprite57.smooth = null;
+                }
+                spr = hSprite57;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/kunai0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Lancer":
+                var get55: SpriteLib = Assets.lib.get("atlas/lancer.atlas");
+                var var2011: Null<Float> = 0.5;
+                var var2013: Null<Float> = cast 0;
+                if (var2013 == null) {
+                    var2013 = 0.0;
+                }
+                if (var2011 == null) {
+                    var2011 = 0.0;
+                }
+                var hSprite58: HSprite = new HSprite(get55, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite58);
+                }
+                var pivot59: SpritePivot = hSprite58.pivot;
+                pivot59.centerFactorX = cast(var2011, Float);
+                pivot59.centerFactorY = cast(var2013, Float);
+                pivot59.usingFactor = true;
+                pivot59.isUndefined = false;
+                if (null != null) {
+                    hSprite58.smooth = null;
+                }
+                spr = hSprite58;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/lancer_n.png", hxd.res.Image) : hxd.res.Image));
+            case "LancerPurple":
+                var get56: SpriteLib = Assets.lib.get("atlas/lancerPurple.atlas");
+                var var2040: Null<Float> = 0.5;
+                var var2042: Null<Float> = cast 0;
+                if (var2042 == null) {
+                    var2042 = 0.0;
+                }
+                if (var2040 == null) {
+                    var2040 = 0.0;
+                }
+                var hSprite59: HSprite = new HSprite(get56, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite59);
+                }
+                var pivot60: SpritePivot = hSprite59.pivot;
+                pivot60.centerFactorX = cast(var2040, Float);
+                pivot60.centerFactorY = cast(var2042, Float);
+                pivot60.usingFactor = true;
+                pivot60.isUndefined = false;
+                if (null != null) {
+                    hSprite59.smooth = null;
+                }
+                spr = hSprite59;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/lancerPurple0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "LeapingDuelyst":
+                var get57: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
+                var var2069: Null<Float> = 0.5;
+                var var2071: Null<Float> = cast 0;
+                if (var2071 == null) {
+                    var2071 = 0.0;
+                }
+                if (var2069 == null) {
+                    var2069 = 0.0;
+                }
+                var hSprite60: HSprite = new HSprite(get57, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite60);
+                }
+                var pivot61: SpritePivot = hSprite60.pivot;
+                pivot61.centerFactorX = cast(var2069, Float);
+                pivot61.centerFactorY = cast(var2071, Float);
+                pivot61.usingFactor = true;
+                pivot61.isUndefined = false;
+                if (null != null) {
+                    hSprite60.smooth = null;
+                }
+                spr = hSprite60;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/leapingDuelyst_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Librarian":
+                var get58: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
+                var var2098: Null<Float> = 0.5;
+                var var2100: Null<Float> = cast 0;
+                if (var2100 == null) {
+                    var2100 = 0.0;
+                }
+                if (var2098 == null) {
+                    var2098 = 0.0;
+                }
+                var hSprite61: HSprite = new HSprite(get58, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite61);
+                }
+                var pivot62: SpritePivot = hSprite61.pivot;
+                pivot62.centerFactorX = cast(var2098, Float);
+                pivot62.centerFactorY = cast(var2100, Float);
+                pivot62.usingFactor = true;
+                pivot62.isUndefined = false;
+                if (null != null) {
+                    hSprite61.smooth = null;
+                }
+                spr = hSprite61;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Librarian0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Mage360":
+                var get59: SpriteLib = Assets.lib.get("atlas/mago360.atlas");
+                var var2127: Null<Float> = 0.5;
+                var var2129: Null<Float> = cast 0;
+                if (var2129 == null) {
+                    var2129 = 0.0;
+                }
+                if (var2127 == null) {
+                    var2127 = 0.0;
+                }
+                var hSprite62: HSprite = new HSprite(get59, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite62);
+                }
+                var pivot63: SpritePivot = hSprite62.pivot;
+                pivot63.centerFactorX = cast(var2127, Float);
+                pivot63.centerFactorY = cast(var2129, Float);
+                pivot63.usingFactor = true;
+                pivot63.isUndefined = false;
+                if (null != null) {
+                    hSprite62.smooth = null;
+                }
+                spr = hSprite62;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/mago360_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Medusa":
+                var get60: SpriteLib = Assets.lib.get("atlas/Medusa.atlas");
+                var var2156: Null<Float> = 0.5;
+                var var2158: Null<Float> = cast 0;
+                if (var2158 == null) {
+                    var2158 = 0.0;
+                }
+                if (var2156 == null) {
+                    var2156 = 0.0;
+                }
+                var hSprite63: HSprite = new HSprite(get60, "Idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite63);
+                }
+                var pivot64: SpritePivot = hSprite63.pivot;
+                pivot64.centerFactorX = cast(var2156, Float);
+                pivot64.centerFactorY = cast(var2158, Float);
+                pivot64.usingFactor = true;
+                pivot64.isUndefined = false;
+                if (null != null) {
+                    hSprite63.smooth = null;
+                }
+                spr = hSprite63;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Medusa0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Merman":
+                var get61: SpriteLib = Assets.lib.get("atlas/Merman.atlas");
+                var var2185: Null<Float> = 0.5;
+                var var2187: Null<Float> = cast 0;
+                if (var2187 == null) {
+                    var2187 = 0.0;
+                }
+                if (var2185 == null) {
+                    var2185 = 0.0;
+                }
+                var hSprite64: HSprite = new HSprite(get61, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite64);
+                }
+                var pivot65: SpritePivot = hSprite64.pivot;
+                pivot65.centerFactorX = cast(var2185, Float);
+                pivot65.centerFactorY = cast(var2187, Float);
+                pivot65.usingFactor = true;
+                pivot65.isUndefined = false;
+                if (null != null) {
+                    hSprite64.smooth = null;
+                }
+                spr = hSprite64;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Merman0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Mimic":
+                var get62: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
+                var var2214: Null<Float> = 0.5;
+                var var2216: Null<Float> = cast 0;
+                if (var2216 == null) {
+                    var2216 = 0.0;
+                }
+                if (var2214 == null) {
+                    var2214 = 0.0;
+                }
+                var hSprite65: HSprite = new HSprite(get62, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite65);
+                }
+                var pivot66: SpritePivot = hSprite65.pivot;
+                pivot66.centerFactorX = cast(var2214, Float);
+                pivot66.centerFactorY = cast(var2216, Float);
+                pivot66.usingFactor = true;
+                pivot66.isUndefined = false;
+                if (null != null) {
+                    hSprite65.smooth = null;
+                }
+                spr = hSprite65;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Mimic0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "MiniWerewolf":
+                var get63: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
+                var var2243: Null<Float> = 0.5;
+                var var2245: Null<Float> = cast 0;
+                if (var2245 == null) {
+                    var2245 = 0.0;
+                }
+                if (var2243 == null) {
+                    var2243 = 0.0;
+                }
+                var hSprite66: HSprite = new HSprite(get63, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite66);
+                }
+                var pivot67: SpritePivot = hSprite66.pivot;
+                pivot67.centerFactorX = cast(var2243, Float);
+                pivot67.centerFactorY = cast(var2245, Float);
+                pivot67.usingFactor = true;
+                pivot67.isUndefined = false;
+                if (null != null) {
+                    hSprite66.smooth = null;
+                }
+                spr = hSprite66;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/werewolf0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Minimoth":
+                var get64: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
+                var var2272: Null<Float> = 0.5;
+                var var2274: Null<Float> = cast 0;
+                if (var2274 == null) {
+                    var2274 = 0.0;
+                }
+                if (var2272 == null) {
+                    var2272 = 0.0;
+                }
+                var hSprite67: HSprite = new HSprite(get64, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite67);
+                }
+                var pivot68: SpritePivot = hSprite67.pivot;
+                pivot68.centerFactorX = cast(var2272, Float);
+                pivot68.centerFactorY = cast(var2274, Float);
+                pivot68.usingFactor = true;
+                pivot68.isUndefined = false;
+                if (null != null) {
+                    hSprite67.smooth = null;
+                }
+                spr = hSprite67;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Minimoth0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Necromant":
+                var get65: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
+                var var2301: Null<Float> = 0.5;
+                var var2303: Null<Float> = cast 0;
+                if (var2303 == null) {
+                    var2303 = 0.0;
+                }
+                if (var2301 == null) {
+                    var2301 = 0.0;
+                }
+                var hSprite68: HSprite = new HSprite(get65, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite68);
+                }
+                var pivot69: SpritePivot = hSprite68.pivot;
+                pivot69.centerFactorX = cast(var2301, Float);
+                pivot69.centerFactorY = cast(var2303, Float);
+                pivot69.usingFactor = true;
+                pivot69.isUndefined = false;
+                if (null != null) {
+                    hSprite68.smooth = null;
+                }
+                spr = hSprite68;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Necromant0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Ninja":
+                var get66: SpriteLib = Assets.lib.get("atlas/ninja.atlas");
+                var var2330: Null<Float> = 0.5;
+                var var2332: Null<Float> = cast 0;
+                if (var2332 == null) {
+                    var2332 = 0.0;
+                }
+                if (var2330 == null) {
+                    var2330 = 0.0;
+                }
+                var hSprite69: HSprite = new HSprite(get66, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite69);
+                }
+                var pivot70: SpritePivot = hSprite69.pivot;
+                pivot70.centerFactorX = cast(var2330, Float);
+                pivot70.centerFactorY = cast(var2332, Float);
+                pivot70.usingFactor = true;
+                pivot70.isUndefined = false;
+                if (null != null) {
+                    hSprite69.smooth = null;
+                }
+                spr = hSprite69;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/ninja_n.png", hxd.res.Image) : hxd.res.Image));
+            case "OrbLauncher":
+                var get67: SpriteLib = Assets.lib.get("atlas/rockLauncher.atlas");
+                var var2359: Null<Float> = 0.5;
+                var var2361: Null<Float> = cast 0;
+                if (var2361 == null) {
+                    var2361 = 0.0;
+                }
+                if (var2359 == null) {
+                    var2359 = 0.0;
+                }
+                var hSprite70: HSprite = new HSprite(get67, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite70);
+                }
+                var pivot71: SpritePivot = hSprite70.pivot;
+                pivot71.centerFactorX = cast(var2359, Float);
+                pivot71.centerFactorY = cast(var2361, Float);
+                pivot71.usingFactor = true;
+                pivot71.isUndefined = false;
+                if (null != null) {
+                    hSprite70.smooth = null;
+                }
+                spr = hSprite70;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/rockLauncher_n.png", hxd.res.Image) : hxd.res.Image));
+            case "PirateChief":
+                var get68: SpriteLib = Assets.lib.get("atlas/pirate.atlas");
+                var var2388: Null<Float> = 0.5;
+                var var2390: Null<Float> = cast 0;
+                if (var2390 == null) {
+                    var2390 = 0.0;
+                }
+                if (var2388 == null) {
+                    var2388 = 0.0;
+                }
+                var hSprite71: HSprite = new HSprite(get68, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite71);
+                }
+                var pivot72: SpritePivot = hSprite71.pivot;
+                pivot72.centerFactorX = cast(var2388, Float);
+                pivot72.centerFactorY = cast(var2390, Float);
+                pivot72.usingFactor = true;
+                pivot72.isUndefined = false;
+                if (null != null) {
+                    hSprite71.smooth = null;
+                }
+                spr = hSprite71;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/pirate_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Pitcher":
+                var get69: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
+                var var2417: Null<Float> = 0.5;
+                var var2419: Null<Float> = cast 0;
+                if (var2419 == null) {
+                    var2419 = 0.0;
+                }
+                if (var2417 == null) {
+                    var2417 = 0.0;
+                }
+                var hSprite72: HSprite = new HSprite(get69, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite72);
+                }
+                var pivot73: SpritePivot = hSprite72.pivot;
+                pivot73.centerFactorX = cast(var2417, Float);
+                pivot73.centerFactorY = cast(var2419, Float);
+                pivot73.usingFactor = true;
+                pivot73.isUndefined = false;
+                if (null != null) {
+                    hSprite72.smooth = null;
+                }
+                spr = hSprite72;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Laurel0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Rampager":
+                var get70: SpriteLib = Assets.lib.get("atlas/Rampager.atlas");
+                var var2446: Null<Float> = 0.5;
+                var var2448: Null<Float> = cast 0;
+                if (var2448 == null) {
+                    var2448 = 0.0;
+                }
+                if (var2446 == null) {
+                    var2446 = 0.0;
+                }
+                var hSprite73: HSprite = new HSprite(get70, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite73);
+                }
+                var pivot74: SpritePivot = hSprite73.pivot;
+                pivot74.centerFactorX = cast(var2446, Float);
+                pivot74.centerFactorY = cast(var2448, Float);
+                pivot74.usingFactor = true;
+                pivot74.isUndefined = false;
+                if (null != null) {
+                    hSprite73.smooth = null;
+                }
+                spr = hSprite73;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Rampager0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Rat":
+                var get71: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
+                var var2475: Null<Float> = 0.5;
+                var var2477: Null<Float> = cast 0;
+                if (var2477 == null) {
+                    var2477 = 0.0;
+                }
+                if (var2475 == null) {
+                    var2475 = 0.0;
+                }
+                var hSprite74: HSprite = new HSprite(get71, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite74);
+                }
+                var pivot75: SpritePivot = hSprite74.pivot;
+                pivot75.centerFactorX = cast(var2475, Float);
+                pivot75.centerFactorY = cast(var2477, Float);
+                pivot75.usingFactor = true;
+                pivot75.isUndefined = false;
+                if (null != null) {
+                    hSprite74.smooth = null;
+                }
+                spr = hSprite74;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Rat0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Runner":
+                var get72: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
+                var var2504: Null<Float> = 0.5;
+                var var2506: Null<Float> = cast 0;
+                if (var2506 == null) {
+                    var2506 = 0.0;
+                }
+                if (var2504 == null) {
+                    var2504 = 0.0;
+                }
+                var hSprite75: HSprite = new HSprite(get72, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite75);
+                }
+                var pivot76: SpritePivot = hSprite75.pivot;
+                pivot76.centerFactorX = cast(var2504, Float);
+                pivot76.centerFactorY = cast(var2506, Float);
+                pivot76.usingFactor = true;
+                pivot76.isUndefined = false;
+                if (null != null) {
+                    hSprite75.smooth = null;
+                }
+                spr = hSprite75;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/heroTracker_n.png", hxd.res.Image) : hxd.res.Image));
+            case "S_Fly":
+                var get73: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
+                var var2533: Null<Float> = 0.5;
+                var var2535: Null<Float> = cast 0;
+                if (var2535 == null) {
+                    var2535 = 0.0;
+                }
+                if (var2533 == null) {
+                    var2533 = 0.0;
+                }
+                var hSprite76: HSprite = new HSprite(get73, "fly", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite76);
+                }
+                var pivot77: SpritePivot = hSprite76.pivot;
+                pivot77.centerFactorX = cast(var2533, Float);
+                pivot77.centerFactorY = cast(var2535, Float);
+                pivot77.usingFactor = true;
+                pivot77.isUndefined = false;
+                if (null != null) {
+                    hSprite76.smooth = null;
+                }
+                spr = hSprite76;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/macFly_n.png", hxd.res.Image) : hxd.res.Image));
+                var var2558: Null<Float> = 0.7;
+                if (var2558 == null) {
+                    var2558 = 1.0;
+                }
+                var sprColor: h3d.Vector = spr.color;
+                var var2560: Null<Float> = var2558;
+                if (var2558 == null) {
+                    var2560 = 1.0;
+                }
+                var var120: Int = Std.int(cast(var2560, Float) * 255.0) << 24 | 3509645;
+                sprColor.x = (var120 >> 16 & 255) / 255.0;
+                sprColor.y = (var120 >> 8 & 255) / 255.0;
+                sprColor.z = (var120 & 255) / 255.0;
+                sprColor.w = (var120 >>> 24) / 255.0;
+                var var2577: Null<Float> = 0.7;
+                var var2578: Null<Float> = null;
+                if (var2577 == null) {
+                    var2577 = 1.0;
+                }
+                if (null == null) {
+                    var2578 = 1.0 - cast(var2577, Float);
+                }
+                var var2589: Float = cast(var2577, Float) * (cast 53) / 255.0;
+                var var2593: Float = cast(var2577, Float) * (cast 141) / 255.0;
+                var var2597: Float = cast(var2577, Float) * (cast 141) / 255.0;
+                spr.set_colorMatrix(h3d.Matrix.L([cast(var2578, Float) + var2589, var2593, var2597, 0.0, var2589, cast(var2578, Float) + var2593, var2597, 0.0, var2589, var2593, cast(var2578, Float) + var2597, 0.0, 0.0, 0.0, 0.0, 1.0]));
+            case "S_ProtectorMushroom":
+                var get74: SpriteLib = Assets.lib.get("atlas/Hardypet.atlas");
+                var var2618: Null<Float> = 0.5;
+                var var2620: Null<Float> = cast 0;
+                if (var2620 == null) {
+                    var2620 = 0.0;
+                }
+                if (var2618 == null) {
+                    var2618 = 0.0;
+                }
+                var hSprite77: HSprite = new HSprite(get74, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite77);
+                }
+                var pivot78: SpritePivot = hSprite77.pivot;
+                pivot78.centerFactorX = cast(var2618, Float);
+                pivot78.centerFactorY = cast(var2620, Float);
+                pivot78.usingFactor = true;
+                pivot78.isUndefined = false;
+                if (null != null) {
+                    hSprite77.smooth = null;
+                }
+                spr = hSprite77;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Hardypet0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "S_WallEggWorm":
+                var var2643: Null<Float> = 0.5;
+                var var2645: Null<Float> = cast 0;
+                if (var2645 == null) {
+                    var2645 = 0.0;
+                }
+                if (var2643 == null) {
+                    var2643 = 0.0;
+                }
+                var hSprite78: HSprite = new HSprite(Assets.gameElements, "redWorm", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite78);
+                }
+                var pivot79: SpritePivot = hSprite78.pivot;
+                pivot79.centerFactorX = cast(var2643, Float);
+                pivot79.centerFactorY = cast(var2645, Float);
+                pivot79.usingFactor = true;
+                pivot79.isUndefined = false;
+                if (null != null) {
+                    hSprite78.smooth = null;
+                }
+                spr = hSprite78;
+            case "S_Worm":
+                var var2664: Null<Float> = 0.5;
+                var var2666: Null<Float> = cast 0;
+                if (var2666 == null) {
+                    var2666 = 0.0;
+                }
+                if (var2664 == null) {
+                    var2664 = 0.0;
+                }
+                var hSprite79: HSprite = new HSprite(Assets.gameElements, "worm", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite79);
+                }
+                var pivot80: SpritePivot = hSprite79.pivot;
+                pivot80.centerFactorX = cast(var2664, Float);
+                pivot80.centerFactorY = cast(var2666, Float);
+                pivot80.usingFactor = true;
+                pivot80.isUndefined = false;
+                if (null != null) {
+                    hSprite79.smooth = null;
+                }
+                spr = hSprite79;
+            case "S_ZombieFly":
+                var get75: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
+                var var2689: Null<Float> = 0.5;
+                var var2691: Null<Float> = cast 0;
+                if (var2691 == null) {
+                    var2691 = 0.0;
+                }
+                if (var2689 == null) {
+                    var2689 = 0.0;
+                }
+                var hSprite80: HSprite = new HSprite(get75, "fly", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite80);
+                }
+                var pivot81: SpritePivot = hSprite80.pivot;
+                pivot81.centerFactorX = cast(var2689, Float);
+                pivot81.centerFactorY = cast(var2691, Float);
+                pivot81.usingFactor = true;
+                pivot81.isUndefined = false;
+                if (null != null) {
+                    hSprite80.smooth = null;
+                }
+                spr = hSprite80;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/macFly_n.png", hxd.res.Image) : hxd.res.Image));
+                var var2714: Null<Float> = 0.7;
+                if (var2714 == null) {
+                    var2714 = 1.0;
+                }
+                var sprColor2: h3d.Vector = spr.color;
+                var var2718: Null<Float> = var2714;
+                if (var2714 == null) {
+                    var2718 = 1.0;
+                }
+                var var128: Int = Std.int(cast(var2718, Float) * 255.0) << 24 | 11577190;
+                sprColor2.x = (var128 >> 16 & 255) / 255.0;
+                sprColor2.y = (var128 >> 8 & 255) / 255.0;
+                sprColor2.z = (var128 & 255) / 255.0;
+                sprColor2.w = (var128 >>> 24) / 255.0;
+                var var2737: Null<Float> = 0.7;
+                var var2738: Null<Float> = null;
+                if (var2737 == null) {
+                    var2737 = 1.0;
+                }
+                if (null == null) {
+                    var2738 = 1.0 - cast(var2737, Float);
+                }
+                var var2749: Float = cast(var2737, Float) * (cast 176) / 255.0;
+                var var2754: Float = cast(var2737, Float) * (cast 167) / 255.0;
+                var var2759: Float = cast(var2737, Float) * (cast 102) / 255.0;
+                spr.set_colorMatrix(h3d.Matrix.L([cast(var2738, Float) + var2749, var2754, var2759, 0.0, var2749, cast(var2738, Float) + var2754, var2759, 0.0, var2749, var2754, cast(var2738, Float) + var2759, 0.0, 0.0, 0.0, 0.0, 1.0]));
+            case "Samurai":
+                var get76: SpriteLib = Assets.lib.get("atlas/Samurai.atlas");
+                var var2782: Null<Float> = 0.5;
+                var var2784: Null<Float> = cast 0;
+                if (var2784 == null) {
+                    var2784 = 0.0;
+                }
+                if (var2782 == null) {
+                    var2782 = 0.0;
+                }
+                var hSprite81: HSprite = new HSprite(get76, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite81);
+                }
+                var pivot82: SpritePivot = hSprite81.pivot;
+                pivot82.centerFactorX = cast(var2782, Float);
+                pivot82.centerFactorY = cast(var2784, Float);
+                pivot82.usingFactor = true;
+                pivot82.isUndefined = false;
+                if (null != null) {
+                    hSprite81.smooth = null;
+                }
+                spr = hSprite81;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Samurai0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Scarecrow":
+                var var2807: Null<Float> = 0.5;
+                var var2809: Null<Float> = cast 0;
+                if (var2809 == null) {
+                    var2809 = 0.0;
+                }
+                if (var2807 == null) {
+                    var2807 = 0.0;
+                }
+                var hSprite82: HSprite = new HSprite(Assets.gameElements, "scareCrow", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite82);
+                }
+                var pivot83: SpritePivot = hSprite82.pivot;
+                pivot83.centerFactorX = cast(var2807, Float);
+                pivot83.centerFactorY = cast(var2809, Float);
+                pivot83.usingFactor = true;
+                pivot83.isUndefined = false;
+                if (null != null) {
+                    hSprite82.smooth = null;
+                }
+                spr = hSprite82;
+            case "Scorpio":
+                var get77: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
+                var var2832: Null<Float> = 0.5;
+                var var2834: Null<Float> = cast 0;
+                if (var2834 == null) {
+                    var2834 = 0.0;
+                }
+                if (var2832 == null) {
+                    var2832 = 0.0;
+                }
+                var hSprite83: HSprite = new HSprite(get77, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite83);
+                }
+                var pivot84: SpritePivot = hSprite83.pivot;
+                pivot84.centerFactorX = cast(var2832, Float);
+                pivot84.centerFactorY = cast(var2834, Float);
+                pivot84.usingFactor = true;
+                pivot84.isUndefined = false;
+                if (null != null) {
+                    hSprite83.smooth = null;
+                }
+                spr = hSprite83;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/spitter_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Shield":
+                var get78: SpriteLib = Assets.lib.get("atlas/zombieShield.atlas");
+                var var2861: Null<Float> = 0.5;
+                var var2863: Null<Float> = cast 0;
+                if (var2863 == null) {
+                    var2863 = 0.0;
+                }
+                if (var2861 == null) {
+                    var2861 = 0.0;
+                }
+                var hSprite84: HSprite = new HSprite(get78, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite84);
+                }
+                var pivot85: SpritePivot = hSprite84.pivot;
+                pivot85.centerFactorX = cast(var2861, Float);
+                pivot85.centerFactorY = cast(var2863, Float);
+                pivot85.usingFactor = true;
+                pivot85.isUndefined = false;
+                if (null != null) {
+                    hSprite84.smooth = null;
+                }
+                spr = hSprite84;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/zombieShield_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Shielder":
+                var var2886: Null<Float> = 0.5;
+                var var2888: Null<Float> = cast 0;
+                if (var2888 == null) {
+                    var2888 = 0.0;
+                }
+                if (var2886 == null) {
+                    var2886 = 0.0;
+                }
+                var hSprite85: HSprite = new HSprite(Assets.gameElements, "shielder", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite85);
+                }
+                var pivot86: SpritePivot = hSprite85.pivot;
+                pivot86.centerFactorX = cast(var2886, Float);
+                pivot86.centerFactorY = cast(var2888, Float);
+                pivot86.usingFactor = true;
+                pivot86.isUndefined = false;
+                if (null != null) {
+                    hSprite85.smooth = null;
+                }
+                spr = hSprite85;
+            case "Shocker":
+                var get79: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
+                var var2911: Null<Float> = 0.5;
+                var var2913: Null<Float> = cast 0;
+                if (var2913 == null) {
+                    var2913 = 0.0;
+                }
+                if (var2911 == null) {
+                    var2911 = 0.0;
+                }
+                var hSprite86: HSprite = new HSprite(get79, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite86);
+                }
+                var pivot87: SpritePivot = hSprite86.pivot;
+                pivot87.centerFactorX = cast(var2911, Float);
+                pivot87.centerFactorY = cast(var2913, Float);
+                pivot87.usingFactor = true;
+                pivot87.isUndefined = false;
+                if (null != null) {
+                    hSprite86.smooth = null;
+                }
+                spr = hSprite86;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/shocker_n.png", hxd.res.Image) : hxd.res.Image));
+            case "ShopMimic":
+                var get80: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
+                var var2940: Null<Float> = 0.5;
+                var var2942: Null<Float> = cast 0;
+                if (var2942 == null) {
+                    var2942 = 0.0;
+                }
+                if (var2940 == null) {
+                    var2940 = 0.0;
+                }
+                var hSprite87: HSprite = new HSprite(get80, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite87);
+                }
+                var pivot88: SpritePivot = hSprite87.pivot;
+                pivot88.centerFactorX = cast(var2940, Float);
+                pivot88.centerFactorY = cast(var2942, Float);
+                pivot88.usingFactor = true;
+                pivot88.isUndefined = false;
+                if (null != null) {
+                    hSprite87.smooth = null;
+                }
+                spr = hSprite87;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/ShopMimic0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "SoreLooser":
+                var get81: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
+                var var2969: Null<Float> = 0.5;
+                var var2971: Null<Float> = cast 0;
+                if (var2971 == null) {
+                    var2971 = 0.0;
+                }
+                if (var2969 == null) {
+                    var2969 = 0.0;
+                }
+                var hSprite88: HSprite = new HSprite(get81, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite88);
+                }
+                var pivot89: SpritePivot = hSprite88.pivot;
+                pivot89.centerFactorX = cast(var2969, Float);
+                pivot89.centerFactorY = cast(var2971, Float);
+                pivot89.usingFactor = true;
+                pivot89.isUndefined = false;
+                if (null != null) {
+                    hSprite88.smooth = null;
+                }
+                spr = hSprite88;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/soreLooser0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Spawner":
+                var var2994: Null<Float> = 0.5;
+                var var2996: Null<Float> = cast 0;
+                if (var2996 == null) {
+                    var2996 = 0.0;
+                }
+                if (var2994 == null) {
+                    var2994 = 0.0;
+                }
+                var hSprite89: HSprite = new HSprite(Assets.gameElements, "spawnerCenter", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite89);
+                }
+                var pivot90: SpritePivot = hSprite89.pivot;
+                pivot90.centerFactorX = cast(var2994, Float);
+                pivot90.centerFactorY = cast(var2996, Float);
+                pivot90.usingFactor = true;
+                pivot90.isUndefined = false;
+                if (null != null) {
+                    hSprite89.smooth = null;
+                }
+                spr = hSprite89;
+            case "Spawnling":
+                var get82: SpriteLib = Assets.lib.get("atlas/limon.atlas");
+                var var3019: Null<Float> = 0.5;
+                var var3021: Null<Float> = cast 0;
+                if (var3021 == null) {
+                    var3021 = 0.0;
+                }
+                if (var3019 == null) {
+                    var3019 = 0.0;
+                }
+                var hSprite90: HSprite = new HSprite(get82, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite90);
+                }
+                var pivot91: SpritePivot = hSprite90.pivot;
+                pivot91.centerFactorX = cast(var3019, Float);
+                pivot91.centerFactorY = cast(var3021, Float);
+                pivot91.usingFactor = true;
+                pivot91.isUndefined = false;
+                if (null != null) {
+                    hSprite90.smooth = null;
+                }
+                spr = hSprite90;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/limon_n.png", hxd.res.Image) : hxd.res.Image));
+            case "SpikedSatyr":
+                var get83: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
+                var var3048: Null<Float> = 0.5;
+                var var3050: Null<Float> = cast 0;
+                if (var3050 == null) {
+                    var3050 = 0.0;
+                }
+                if (var3048 == null) {
+                    var3048 = 0.0;
+                }
+                var hSprite91: HSprite = new HSprite(get83, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite91);
+                }
+                var pivot92: SpritePivot = hSprite91.pivot;
+                pivot92.centerFactorX = cast(var3048, Float);
+                pivot92.centerFactorY = cast(var3050, Float);
+                pivot92.usingFactor = true;
+                pivot92.isUndefined = false;
+                if (null != null) {
+                    hSprite91.smooth = null;
+                }
+                spr = hSprite91;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/satyrSpike_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Spiker":
+                var get84: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
+                var var3077: Null<Float> = 0.5;
+                var var3079: Null<Float> = cast 0;
+                if (var3079 == null) {
+                    var3079 = 0.0;
+                }
+                if (var3077 == null) {
+                    var3077 = 0.0;
+                }
+                var hSprite92: HSprite = new HSprite(get84, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite92);
+                }
+                var pivot93: SpritePivot = hSprite92.pivot;
+                pivot93.centerFactorX = cast(var3077, Float);
+                pivot93.centerFactorY = cast(var3079, Float);
+                pivot93.usingFactor = true;
+                pivot93.isUndefined = false;
+                if (null != null) {
+                    hSprite92.smooth = null;
+                }
+                spr = hSprite92;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/mushroom_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Spinner":
+                var get85: SpriteLib = Assets.lib.get("atlas/spinner.atlas");
+                var var3106: Null<Float> = 0.5;
+                var var3108: Null<Float> = cast 0;
+                if (var3108 == null) {
+                    var3108 = 0.0;
+                }
+                if (var3106 == null) {
+                    var3106 = 0.0;
+                }
+                var hSprite93: HSprite = new HSprite(get85, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite93);
+                }
+                var pivot94: SpritePivot = hSprite93.pivot;
+                pivot94.centerFactorX = cast(var3106, Float);
+                pivot94.centerFactorY = cast(var3108, Float);
+                pivot94.usingFactor = true;
+                pivot94.isUndefined = false;
+                if (null != null) {
+                    hSprite93.smooth = null;
+                }
+                spr = hSprite93;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/spinner_n.png", hxd.res.Image) : hxd.res.Image));
+            case "StompSkeleton":
+                var get86: SpriteLib = Assets.lib.get("atlas/StompSkeleton.atlas");
+                var var3135: Null<Float> = 0.5;
+                var var3137: Null<Float> = cast 0;
+                if (var3137 == null) {
+                    var3137 = 0.0;
+                }
+                if (var3135 == null) {
+                    var3135 = 0.0;
+                }
+                var hSprite94: HSprite = new HSprite(get86, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite94);
+                }
+                var pivot95: SpritePivot = hSprite94.pivot;
+                pivot95.centerFactorX = cast(var3135, Float);
+                pivot95.centerFactorY = cast(var3137, Float);
+                pivot95.usingFactor = true;
+                pivot95.isUndefined = false;
+                if (null != null) {
+                    hSprite94.smooth = null;
+                }
+                spr = hSprite94;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/StompSkeleton0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Stomper":
+                var get87: SpriteLib = Assets.lib.get("atlas/stomper.atlas");
+                var var3164: Null<Float> = 0.5;
+                var var3166: Null<Float> = cast 0;
+                if (var3166 == null) {
+                    var3166 = 0.0;
+                }
+                if (var3164 == null) {
+                    var3164 = 0.0;
+                }
+                var hSprite95: HSprite = new HSprite(get87, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite95);
+                }
+                var pivot96: SpritePivot = hSprite95.pivot;
+                pivot96.centerFactorX = cast(var3164, Float);
+                pivot96.centerFactorY = cast(var3166, Float);
+                pivot96.usingFactor = true;
+                pivot96.isUndefined = false;
+                if (null != null) {
+                    hSprite95.smooth = null;
+                }
+                spr = hSprite95;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/stomper0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "ThrowableMushroom":
+                var get88: SpriteLib = Assets.lib.get("atlas/Hardy.atlas");
+                var var3193: Null<Float> = 0.5;
+                var var3195: Null<Float> = cast 0;
+                if (var3195 == null) {
+                    var3195 = 0.0;
+                }
+                if (var3193 == null) {
+                    var3193 = 0.0;
+                }
+                var hSprite96: HSprite = new HSprite(get88, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite96);
+                }
+                var pivot97: SpritePivot = hSprite96.pivot;
+                pivot97.centerFactorX = cast(var3193, Float);
+                pivot97.centerFactorY = cast(var3195, Float);
+                pivot97.usingFactor = true;
+                pivot97.isUndefined = false;
+                if (null != null) {
+                    hSprite96.smooth = null;
+                }
+                spr = hSprite96;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Hardy0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Tick":
+                var get89: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
+                var var3222: Null<Float> = 0.5;
+                var var3224: Null<Float> = cast 0;
+                if (var3224 == null) {
+                    var3224 = 0.0;
+                }
+                if (var3222 == null) {
+                    var3222 = 0.0;
+                }
+                var hSprite97: HSprite = new HSprite(get89, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite97);
+                }
+                var pivot98: SpritePivot = hSprite97.pivot;
+                pivot98.centerFactorX = cast(var3222, Float);
+                pivot98.centerFactorY = cast(var3224, Float);
+                pivot98.usingFactor = true;
+                pivot98.isUndefined = false;
+                if (null != null) {
+                    hSprite97.smooth = null;
+                }
+                spr = hSprite97;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/Tick0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "TimeKeeper":
+                var get90: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
+                var var3251: Null<Float> = 0.5;
+                var var3253: Null<Float> = cast 0;
+                if (var3253 == null) {
+                    var3253 = 0.0;
+                }
+                if (var3251 == null) {
+                    var3251 = 0.0;
+                }
+                var hSprite98: HSprite = new HSprite(get90, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite98);
+                }
+                var pivot99: SpritePivot = hSprite98.pivot;
+                pivot99.centerFactorX = cast(var3251, Float);
+                pivot99.centerFactorY = cast(var3253, Float);
+                pivot99.usingFactor = true;
+                pivot99.isUndefined = false;
+                if (null != null) {
+                    hSprite98.smooth = null;
+                }
+                spr = hSprite98;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/timeKeeper0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "TimeKeeperBot":
+                var get91: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
+                var var3280: Null<Float> = 0.5;
+                var var3282: Null<Float> = cast 0;
+                if (var3282 == null) {
+                    var3282 = 0.0;
+                }
+                if (var3280 == null) {
+                    var3280 = 0.0;
+                }
+                var hSprite99: HSprite = new HSprite(get91, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite99);
+                }
+                var pivot100: SpritePivot = hSprite99.pivot;
+                pivot100.centerFactorX = cast(var3280, Float);
+                pivot100.centerFactorY = cast(var3282, Float);
+                pivot100.usingFactor = true;
+                pivot100.isUndefined = false;
+                if (null != null) {
+                    hSprite99.smooth = null;
+                }
+                spr = hSprite99;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/TimeKeeperBot0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "U28_Steal":
+                var get92: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas");
+                var var3309: Null<Float> = 0.5;
+                var var3311: Null<Float> = cast 0;
+                if (var3311 == null) {
+                    var3311 = 0.0;
+                }
+                if (var3309 == null) {
+                    var3309 = 0.0;
+                }
+                var hSprite100: HSprite = new HSprite(get92, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite100);
+                }
+                var pivot101: SpritePivot = hSprite100.pivot;
+                pivot101.centerFactorX = cast(var3309, Float);
+                pivot101.centerFactorY = cast(var3311, Float);
+                pivot101.usingFactor = true;
+                pivot101.isUndefined = false;
+                if (null != null) {
+                    hSprite100.smooth = null;
+                }
+                spr = hSprite100;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/zombie0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "U28_VacuumCleaner":
+                var get93: SpriteLib = Assets.lib.get("atlas/GoldGorgerSmall.atlas");
+                var var3338: Null<Float> = 0.5;
+                var var3340: Null<Float> = cast 0;
+                if (var3340 == null) {
+                    var3340 = 0.0;
+                }
+                if (var3338 == null) {
+                    var3338 = 0.0;
+                }
+                var hSprite101: HSprite = new HSprite(get93, "Idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite101);
+                }
+                var pivot102: SpritePivot = hSprite101.pivot;
+                pivot102.centerFactorX = cast(var3338, Float);
+                pivot102.centerFactorY = cast(var3340, Float);
+                pivot102.usingFactor = true;
+                pivot102.isUndefined = false;
+                if (null != null) {
+                    hSprite101.smooth = null;
+                }
+                spr = hSprite101;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/golem_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Werewolf":
+                var get94: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
+                var var3367: Null<Float> = 0.5;
+                var var3369: Null<Float> = cast 0;
+                if (var3369 == null) {
+                    var3369 = 0.0;
+                }
+                if (var3367 == null) {
+                    var3367 = 0.0;
+                }
+                var hSprite102: HSprite = new HSprite(get94, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite102);
+                }
+                var pivot103: SpritePivot = hSprite102.pivot;
+                pivot103.centerFactorX = cast(var3367, Float);
+                pivot103.centerFactorY = cast(var3369, Float);
+                pivot103.usingFactor = true;
+                pivot103.isUndefined = false;
+                if (null != null) {
+                    hSprite102.smooth = null;
+                }
+                spr = hSprite102;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/werewolf0_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Worm":
+                var get95: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
+                var var3396: Null<Float> = 0.5;
+                var var3398: Null<Float> = cast 0;
+                if (var3398 == null) {
+                    var3398 = 0.0;
+                }
+                if (var3396 == null) {
+                    var3396 = 0.0;
+                }
+                var hSprite103: HSprite = new HSprite(get95, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite103);
+                }
+                var pivot104: SpritePivot = hSprite103.pivot;
+                pivot104.centerFactorX = cast(var3396, Float);
+                pivot104.centerFactorY = cast(var3398, Float);
+                pivot104.usingFactor = true;
+                pivot104.isUndefined = false;
+                if (null != null) {
+                    hSprite103.smooth = null;
+                }
+                spr = hSprite103;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/unstableWorm_n.png", hxd.res.Image) : hxd.res.Image));
+            case "WormZombie":
+                var get96: SpriteLib = Assets.lib.get("atlas/zombieWorm.atlas");
+                var var3425: Null<Float> = 0.5;
+                var var3427: Null<Float> = cast 0;
+                if (var3427 == null) {
+                    var3427 = 0.0;
+                }
+                if (var3425 == null) {
+                    var3425 = 0.0;
+                }
+                var hSprite104: HSprite = new HSprite(get96, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite104);
+                }
+                var pivot105: SpritePivot = hSprite104.pivot;
+                pivot105.centerFactorX = cast(var3425, Float);
+                pivot105.centerFactorY = cast(var3427, Float);
+                pivot105.usingFactor = true;
+                pivot105.isUndefined = false;
+                if (null != null) {
+                    hSprite104.smooth = null;
+                }
+                spr = hSprite104;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/zombieWorm_n.png", hxd.res.Image) : hxd.res.Image));
+            case "Zombie":
+                var get97: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
+                var var3454: Null<Float> = 0.5;
+                var var3456: Null<Float> = cast 0;
+                if (var3456 == null) {
+                    var3456 = 0.0;
+                }
+                if (var3454 == null) {
+                    var3454 = 0.0;
+                }
+                var hSprite105: HSprite = new HSprite(get97, "idle", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite105);
+                }
+                var pivot106: SpritePivot = hSprite105.pivot;
+                pivot106.centerFactorX = cast(var3454, Float);
+                pivot106.centerFactorY = cast(var3456, Float);
+                pivot106.usingFactor = true;
+                pivot106.isUndefined = false;
+                if (null != null) {
+                    hSprite105.smooth = null;
+                }
+                spr = hSprite105;
+                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/zombie0_n.png", hxd.res.Image) : hxd.res.Image));
+            default:
+                spr = new HSprite(null, null, 0, null);
+                nrmTex = null;
+                spr.rawTile = h2d.Tile.fromColor(16711935, 48, 48, null, null);
+                tool.log.LogUtils.logError("" + id + " is not handle in this case because you forgot it or it's still in WIP section", cast { fileName: "src/Assets.hx", lineNumber: 1447, className: "Assets", methodName: "getSprMob" });
+        }
+        if (spr != null && spr.lib != null) {
+            if (0 >= 0 && spr.lib.groups.exists("idle") && (spr.lib.groups.get("idle") : LibGroup).frames.length > 0) {
+                spr.get_anim().play("idle", null, null).loop(null);
+            } else {
+                if (0 >= 0 && spr.lib.groups.exists("Idle") && (spr.lib.groups.get("Idle") : LibGroup).frames.length > 0) {
+                    spr.get_anim().play("Idle", null, null).loop(null);
+                } else {
+                    if (0 >= 0 && spr.lib.groups.exists("fly") && (spr.lib.groups.get("fly") : LibGroup).frames.length > 0) {
+                        spr.get_anim().play("fly", null, null).loop(null);
+                    } else {
+                        if (0 >= 0 && spr.lib.groups.exists("heroTrackerIdleA") && (spr.lib.groups.get("heroTrackerIdleA") : LibGroup).frames.length > 0) {
+                            spr.get_anim().play("heroTrackerIdleA", null, null).loop(null);
+                        } else {
+                            if (0 >= 0 && spr.lib.groups.exists("behemothWalkIdleA") && (spr.lib.groups.get("behemothWalkIdleA") : LibGroup).frames.length > 0) {
+                                spr.get_anim().play("behemothWalkIdleA", null, null).loop(null);
+                            }
+                        }
+                    }
+                }
+            }
+            (cast spr.addShader(new DirLighted()) : DirLighted);
+            if (nrmTex != null) {
+                (cast spr.addShader(new NormalMap(nrmTex)) : NormalMap);
+            }
+            if (glow && infos.glowInnerColor != null) {
+                var170 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var170[0] = cast { inner: cast(infos.glowInnerColor, Int), outer: infos.glowOuterColor };
+                colorsData = cast hl.types.ArrayObj.alloc(var170);
+                glowShader = (cast spr.getShader(GlowKey) : GlowKey);
+                if (glowShader == null) {
+                    glowShader = new GlowKey(null);
+                    (cast spr.addShader(glowShader) : GlowKey);
+                }
+                glowShader.setGlowDatas(colorsData);
+            }
+        }
+        return spr;
     }
 
-    public static function getControlId(arg0: tool.MainKey): String {
-        throw "stub: getControlId not decompiled";
+    public static function getControlId(id: tool.MainKey): String {
+        var gc2: GamePad;
+        var var18: String = "";
+        var gc3: GamePad;
+        var gc4: GamePad;
+        var var56: Bool;
+        var var1810: String;
+        var k: String;
+        var var67: Int;
+        var var95: Int;
+        var var123: Int;
+        var var151: Int;
+        var var180: Int;
+        var var1811: String;
+        var var1812: String;
+        var autoDetect: Bool = true;
+        if (Main.ME.options.overrideControlIconsController != 0) {
+            autoDetect = false;
+        }
+        var isPS4: Bool = false;
+        var isPS5: Bool = false;
+        var isNX: Bool = false;
+        var isNXPro: Bool = false;
+        if (autoDetect) {
+            var controller2: tool.Controller = Boot.ME.controller;
+            if (controller2.gc != null && controller2.gc.device != null) {
+                gc2 = controller2.gc;
+                if (gc2.device == null) {
+                    var18 = null;
+                } else {
+                    var18 = gc2.device.get_name();
+                }
+                isPS4 = var18.indexOf("PS4", null) >= 0;
+            } else {
+                isPS4 = false;
+            }
+            var controller3: tool.Controller = Boot.ME.controller;
+            if (controller3.gc != null && controller3.gc.device != null) {
+                gc3 = controller3.gc;
+                if (gc3.device == null) {
+                    var18 = null;
+                } else {
+                    var18 = gc3.device.get_name();
+                }
+                isPS5 = var18.indexOf("PS5", null) >= 0;
+            } else {
+                isPS5 = false;
+            }
+            var controller4: tool.Controller = Boot.ME.controller;
+            if (controller4.gc != null && controller4.gc.device != null) {
+                gc4 = controller4.gc;
+                if (gc4.device == null) {
+                    var18 = null;
+                } else {
+                    var18 = gc4.device.get_name();
+                }
+                var56 = var18.indexOf("Nintendo Switch", null) >= 0;
+                isNX = var56;
+            } else {
+                var56 = false;
+                isNX = false;
+            }
+            isNXPro = var56;
+        } else {
+            var optionsOverrideControlIconsController: Int = Main.ME.options.overrideControlIconsController;
+            switch (optionsOverrideControlIconsController) {
+                case 2:
+                    isPS4 = true;
+                case 3:
+                    isPS5 = true;
+                case 4:
+                    isNX = true;
+                case 5:
+                    isNXPro = true;
+                    isNX = true;
+            }
+        }
+        switch (id) {
+            case MK_Gamepad(btn):
+                if (isNX) {
+                    if (btn == null) {
+                        k = "btnNone";
+                    } else {
+                        var67 = cast(btn, Int);
+                        k = switch (var67) {
+                            case 0: "switchB";
+                            case 1: "switchA";
+                            case 2: "switchY";
+                            case 3: "switchX";
+                            case 4: "switchMinus";
+                            case 5: "switchPlus";
+                            case 6: "switchZl";
+                            case 7: "switchZr";
+                            case 8: "switchL";
+                            case 9: "switchR";
+                            case 10: "switchStickL";
+                            case 11: "switchStickR";
+                            case 12: (isNXPro ? "switchProDirUp" : "switchDirUpB");
+                            case 13: (isNXPro ? "switchProDirDown" : "switchDirDownB");
+                            case 14: (isNXPro ? "switchProDirLeft" : "switchDirLeftB");
+                            case 15: (isNXPro ? "switchProDirRight" : "switchDirRightB");
+                            case 16, 19, 22, 25: null;
+                            case 17: "switchStickArrowLeft";
+                            case 18: "switchStickArrowRight";
+                            case 20: "switchStickArrowDown";
+                            case 21: "switchStickArrowUp";
+                            case 23: "switchStickRArrowLeft";
+                            case 24: "switchStickRArrowRight";
+                            case 26: "switchStickRArrowDown";
+                            case 27: "switchStickRArrowUp";
+                            default: "btnNone";
+                        }
+                    }
+                } else {
+                    if (isPS4) {
+                        if (btn == null) {
+                            k = "btnNone";
+                        } else {
+                            var95 = cast(btn, Int);
+                            k = switch (var95) {
+                                case 0: "ps4Cross";
+                                case 1: "ps4Circle";
+                                case 2: "ps4Square";
+                                case 3: "ps4Triangle";
+                                case 4: "ps4Share";
+                                case 5: "ps4Options";
+                                case 6: "ps4Lb";
+                                case 7: "ps4Rb";
+                                case 8: "ps4La";
+                                case 9: "ps4Ra";
+                                case 10: "ps4L3";
+                                case 11: "ps4R3";
+                                case 12: "ps4DpadUp";
+                                case 13: "ps4DpadDown";
+                                case 14: "ps4DpadLeft";
+                                case 15: "ps4DpadRight";
+                                case 16, 19, 22, 25: null;
+                                case 17: "ps4StickLLeft";
+                                case 18: "ps4StickLRight";
+                                case 20: "ps4StickLDown";
+                                case 21: "ps4StickLUp";
+                                case 23: "ps4StickRLeft";
+                                case 24: "ps4StickRRight";
+                                case 26: "ps4StickRDown";
+                                case 27: "ps4StickRUp";
+                                default: "btnNone";
+                            }
+                        }
+                    } else {
+                        if (isPS5) {
+                            if (btn == null) {
+                                k = "btnNone";
+                            } else {
+                                var123 = cast(btn, Int);
+                                k = switch (var123) {
+                                    case 0: "ps4Cross";
+                                    case 1: "ps4Circle";
+                                    case 2: "ps4Square";
+                                    case 3: "ps4Triangle";
+                                    case 4: "ps4Share";
+                                    case 5: "ps5Options";
+                                    case 6: "ps4Lb";
+                                    case 7: "ps4Rb";
+                                    case 8: "ps4La";
+                                    case 9: "ps4Ra";
+                                    case 10: "ps4L3";
+                                    case 11: "ps4R3";
+                                    case 12: "ps4DpadUp";
+                                    case 13: "ps4DpadDown";
+                                    case 14: "ps4DpadLeft";
+                                    case 15: "ps4DpadRight";
+                                    case 16, 19, 22, 25: null;
+                                    case 17: "ps4StickLLeft";
+                                    case 18: "ps4StickLRight";
+                                    case 20: "ps4StickLDown";
+                                    case 21: "ps4StickLUp";
+                                    case 23: "ps4StickRLeft";
+                                    case 24: "ps4StickRRight";
+                                    case 26: "ps4StickRDown";
+                                    case 27: "ps4StickRUp";
+                                    default: "btnNone";
+                                }
+                            }
+                        } else {
+                            if (btn == null) {
+                                k = "btnNone";
+                            } else {
+                                var151 = cast(btn, Int);
+                                k = switch (var151) {
+                                    case 0: "btnA";
+                                    case 1: "btnB";
+                                    case 2: "btnX";
+                                    case 3: "btnY";
+                                    case 4: "btnSelect";
+                                    case 5: "btnStart";
+                                    case 6: "btnLt";
+                                    case 7: "btnRt";
+                                    case 8: "btnLb";
+                                    case 9: "btnRb";
+                                    case 10: "stickLS";
+                                    case 11: "stickRS";
+                                    case 12: "xboxDpadUp";
+                                    case 13: "xboxDpadDown";
+                                    case 14: "xboxDpadLeft";
+                                    case 15: "xboxDpadRight";
+                                    case 16, 19, 22, 25: null;
+                                    case 17: "StickLLeft";
+                                    case 18: "StickLRight";
+                                    case 20: "StickLDown";
+                                    case 21: "StickLUp";
+                                    case 23: "StickRLeft";
+                                    case 24: "StickRRight";
+                                    case 26: "StickRDown";
+                                    case 27: "StickRUp";
+                                    default: "btnNone";
+                                }
+                            }
+                        }
+                    }
+                }
+                var1810 = k;
+            case MK_Keyboard(var178):
+                if (var178 == null) {
+                    k = "btnNone";
+                } else {
+                    var180 = cast(var178, Int);
+                    k = switch (var180) {
+                        case 0: "mouseLeftClic";
+                        case 1: "mouseRightClic";
+                        case 2: "mouseMiddleClic";
+                        case 3: "mousePrevious";
+                        case 4: "mouseNext";
+                        case 9: "keyboardTab";
+                        case 16: "keyboardShift";
+                        case 37: "keyboardArrowLeft";
+                        case 38: "keyboardArrowUp";
+                        case 39: "keyboardArrowRight";
+                        case 40: "keyboardArrowDown";
+                        default: null;
+                    }
+                }
+                var1810 = k;
+            default:
+                var1810 = var18;
+        }
+        if (var1810 != null && var1810 != "btnNone") {
+            var optionsControlIconsType: Int = Main.ME.options.controlIconsType;
+            switch (optionsControlIconsType) {
+                case 1:
+                    k = "new_" + var1810;
+                    var1811 = k;
+                case 2:
+                    k = "big_" + var1810;
+                    var1811 = k;
+                default:
+                    var1811 = var1810;
+            }
+            var1812 = var1811;
+        } else {
+            var1812 = var1810;
+        }
+        return var1812;
     }
 
-    public static function getLevelBanner(arg0: Dynamic): h2d.Tile {
-        throw "stub: getLevelBanner not decompiled";
+    public static function getLevelBanner(level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): h2d.Tile {
+        var res: h2d.Tile;
+        var k: String = "textures/loadingScreens/" + level_.id + ".png";
+        var kNoBlood: String = "textures/loadingScreens/" + level_.id + "_noblood.png";
+        if (Main.ME != null && Main.ME.options.noBlood == false || !hxd.Res.get_loader().exists(kNoBlood)) {
+            if (hxd.Res.get_loader().exists(k)) {
+                res = hxd.Res.load(k).toTile();
+                return res.sub(0, 0, 640, 180);
+            }
+            return null;
+        }
+        res = hxd.Res.load(kNoBlood).toTile();
+        return res.sub(0, 0, 640, 180);
     }
 
-    public static function getInfectionRule(arg0: String): h2d.Tile {
-        throw "stub: getInfectionRule not decompiled";
+    public static function getInfectionRule(k: String): h2d.Tile {
+        if (Assets.infectionIcons == null) {
+            return null;
+        }
+        var inf: { @:optional var description: String; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; } = Data.infectionRule.byId.get(k);
+        if (inf == null) {
+            throw "unknown mob " + k;
+        }
+        return Assets.infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
-    public static function getMob(arg0: String): h2d.Tile {
-        throw "stub: getMob not decompiled";
+    public static function getMob(k: String): h2d.Tile {
+        if (Assets.mobIcons == null) {
+            return null;
+        }
+        var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(k);
+        if (inf == null) {
+            throw "unknown mob " + k;
+        }
+        return Assets.mobIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
-    public static function getItem(arg0: String): h2d.Tile {
-        throw "stub: getItem not decompiled";
+    public static function getItem(i: String): h2d.Tile {
+        if (Assets.itemIcons == null) {
+            return null;
+        }
+        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get(i);
+        if (inf == null) {
+            return Assets.itemIcons.sub(0, 0, 0, 0);
+        }
+        return Assets.itemIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
-    public static function getDifficulty(arg0: Int): h2d.Tile {
-        throw "stub: getDifficulty not decompiled";
+    public static function getDifficulty(d: Int): h2d.Tile {
+        switch (d) {
+            case 0:
+                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                return Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
+            case 1:
+                var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
+                return Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
+            case 2:
+                var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
+                return Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
+            case 3:
+                var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
+                return Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
+            case 4:
+                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
+                return Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
+            case 5:
+                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
+                return Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
+            default:
+                var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                return Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
+        }
     }
 
-    public static function getAnimationTracks(arg0: hxd.res.Resource): haxe.ds.StringMap<Dynamic> {
-        throw "stub: getAnimationTracks not decompiled";
+    public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<Dynamic> {
+        var adat: Dynamic;
+        var tmap: haxe.ds.StringMap<Array<Int>>;
+        var pdat: Array<Int>;
+        if (Assets.animationTracks.exists(res.entry.get_path())) {
+            return Assets.animationTracks.get(res.entry.get_path());
+        }
+        var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = new haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>();
+        var dat: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(res.entry.getBytes().toString())).doParse());
+        for (anim in Reflect.fields(dat)) {
+            adat = Reflect.field(dat, anim);
+            tmap = new haxe.ds.StringMap<Array<Int>>();
+            for (track in Reflect.fields(adat)) {
+                pdat = Reflect.field(adat, track);
+                tmap.set(track, new tool.AnimationTrack.AnimationTrack(pdat));
+            }
+            animTracks.set(anim, tmap);
+        }
+        Assets.animationTracks.set(res.entry.get_path(), animTracks);
+        return animTracks;
     }
 
-    public static function makeMedievalText(arg0: String, arg1: Dynamic, arg2: h2d.Object, arg3: Dynamic): ui.Text {
-        throw "stub: makeMedievalText not decompiled";
+    public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object<Dynamic>, customFont: { var chars: String; var font: String; }): Text {
+        var t: Text = new Text(parent, big, true, 1.0, null, customFont);
+        t.setLangCharset(Lang.getCurrentCharset());
+        if (str != null) {
+            t.set_text(str);
+        }
+        return t;
     }
 
-    public static function makeText(arg0: String, arg1: Dynamic, arg2: Dynamic, arg3: h2d.Object): ui.Text {
-        throw "stub: makeText not decompiled";
+    public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object<Dynamic>): Text {
+        var t: Text = new Text(p, big, null, 1.0, null, null);
+        t.set_textColor(cast(col, Int));
+        t.set_text((str != null ? str : Lang.t.untranslated("")));
+        return t;
     }
 
-    public static function getFont(arg0: String, arg1: String): Dynamic {
-        throw "stub: getFont not decompiled";
+    public static function getFont(chars: String, font: String): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+        var available_fonts: Array<String> = Lang.getCompatibleFonts(chars);
+        var has2: Bool = Lambda.has(available_fonts, font);
+        if (!has2) {
+            font = "classic";
+        }
+        var fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } = Assets.defaultFontConf();
+        switch (chars) {
+            case "cyrillic", "greek":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = hxd.Charset.getDefault();
+            case "japanese":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.japaneseCharset;
+            case "korean":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.koreanCharset;
+            case "langs":
+                fConf.legacyFontCompatible = false;
+                fConf.useLegacyFont = false;
+                fConf.charset = hxd.Charset.getDefault();
+            case "latin":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = hxd.Charset.getDefault();
+            case "numbers":
+                fConf.legacyFontCompatible = false;
+                fConf.useLegacyFont = false;
+                fConf.charset = hxd.Charset.getDefault();
+            case "schinese":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.schineseCharset;
+            case "tchinese":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.tchineseCharset;
+            case "thai":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = hxd.Charset.getDefault();
+            default:
+                throw "Unknown font category: " + chars;
+        }
+        Assets.setFontConfFonts(fConf, chars, font);
+        return fConf;
     }
 
-    public static function defaultFontConf(): Dynamic {
-        throw "stub: defaultFontConf not decompiled";
+    public static function defaultFontConf(): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+        return { legacyFontCompatible: false, useLegacyFont: false, font8: null, font12: null, font18: null, font27: null, medievalFont18: null, medievalFont27: null, medievalFont48: null, medievalFont100: null, buttonFont: null, charset: null };
     }
 
-    public static function setFontConfFonts(arg0: Dynamic, arg1: String, arg2: String): Void {
+    public static function setFontConfFonts(fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; }, chars: String, font: String): Void {
+        var var28: hxd.res.BitmapFont;
+        switch (font) {
+            case "adys":
+                switch (chars) {
+                    case "cyrillic", "greek":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "latin":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "arial":
+                switch (chars) {
+                    case "cyrillic", "greek":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "latin":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "avril":
+                if (chars == "latin") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont100 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "classic", "legacy":
+                switch (chars) {
+                    case "cyrillic", "greek":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "japanese":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "korean":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/noto_sans_cjk_kr_regular_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "langs":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "latin":
+                        fConf.font8 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        if (font == "classic") {
+                            var28 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        } else {
+                            var28 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        }
+                        fConf.font12 = var28;
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont100 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_100.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "schinese":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "tchinese":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "thai":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "hotline":
+                if (chars == "numbers") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_20.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_30.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_45.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "monoUbuntu":
+                if (chars == "latin") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "sts":
+                if (chars == "numbers") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_25.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_38.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+        }
     }
 
-    public static function initFont(arg0: String, arg1: String): Void {
+    public static function initFont(chars: String, font: String): Void {
+        Assets.fontConf = Assets.getFont(chars, font);
+        Assets.font12 = Assets.fontConf.font12.toFont();
+        var assetsFont12: h2d.Font = Assets.font12;
+        var var12: h2d.Font.FontChar = assetsFont12.glyphs.get(65533);
+        if (var12 == null) {
+            var resolveChar2: h2d.Font.FontChar = assetsFont12.charset.resolveChar(65533, assetsFont12.glyphs);
+            var12 = resolveChar2;
+            if (resolveChar2 == null) {
+                var12 = assetsFont12.defaultChar;
+            }
+        }
+        Assets.font12.defaultChar = var12;
+        Assets.font12.charset = Assets.fontConf.charset;
+        Assets.font18 = Assets.fontConf.font18.toFont();
+        var assetsFont18: h2d.Font = Assets.font18;
+        var var47: h2d.Font.FontChar = assetsFont18.glyphs.get(65533);
+        if (var47 == null) {
+            var resolveChar3: h2d.Font.FontChar = assetsFont18.charset.resolveChar(65533, assetsFont18.glyphs);
+            var47 = resolveChar3;
+            if (resolveChar3 == null) {
+                var47 = assetsFont18.defaultChar;
+            }
+        }
+        Assets.font18.defaultChar = var47;
+        Assets.font18.charset = Assets.fontConf.charset;
+        Assets.font27 = Assets.fontConf.font27.toFont();
+        var assetsFont27: h2d.Font = Assets.font27;
+        var var69: h2d.Font.FontChar = assetsFont27.glyphs.get(65533);
+        if (var69 == null) {
+            var resolveChar4: h2d.Font.FontChar = assetsFont27.charset.resolveChar(65533, assetsFont27.glyphs);
+            var69 = resolveChar4;
+            if (resolveChar4 == null) {
+                var69 = assetsFont27.defaultChar;
+            }
+        }
+        Assets.font27.defaultChar = var69;
+        Assets.font27.charset = Assets.fontConf.charset;
+        Assets.fontOnlyNum16 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_16.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont).toFont();
+        Assets.buttonFont = Assets.fontConf.buttonFont.toFont();
     }
 
     public static function preloadShaders(): Void {
+        var allowCompile: Bool = false;
+        var recompileRT: Bool = false;
+        if (Std.is(hxd.Res.get_loader().fs, hxd.fmt.pak.FileSystem)) {
+            hxsl.CacheFile.FILENAME = "shaders.cache";
+            hxsl.CacheFile.USE_RESOURCE = true;
+        }
+        var c: hxsl.CacheFile = new hxsl.CacheFile(allowCompile, recompileRT);
+        c.onNewShader = __anon_6036;
+        c.onMissingShader = function(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
+        var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromShaderList(shaders);
+        Assets.onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
+        var shaderLinker: hxsl.Shader = c.getLinkShader([hxsl.Output.Value("output.color", null)]);
+        return c.link(tool.ShaderTool.createFallbackShaderList(shaderLinker));
+    };
+        hxsl.Flatten.Cache.set(c);
+        Assets.shaderQueue = c.runtimeShaders.copy();
     }
 
-    public static function onShaderCacheError(arg0: String): Void {
+    public static function onShaderCacheError(str: String): Void {
+        tool.log.LogUtils.logError(str, cast { fileName: "src/Assets.hx", lineNumber: 493, className: "Assets", methodName: "onShaderCacheError" });
+        tool.ErrorHandler.reportError(str, false, false);
     }
 
     public static function preloadSubMusics(): Void {
+        for (e in Assets.PRELOAD_SUB_MUSICS) {
+            tool.MusicManager.preload(e);
+            Boot.tryRender();
+        }
     }
 
     public static function preloadSfx(): Void {
+        var loadSfxIn: ((String) -> Void) = null;
+        var var11: ((String) -> Void) = function(path: String) {
+        var e: hxd.fs.FileEntry;
+        var entryIterator: hxd.impl.ArrayIterator.ArrayIterator_hxd_fs_FileEntry = hxd.Res.load(path).entry.iterator();
+        while (entryIterator.i < entryIterator.l) {
+            e = entryIterator.a[entryIterator.i++];
+            if (e.get_isDirectory()) {
+                loadSfxIn(e.get_path());
+            } else {
+                if (e.name.charCodeAt(0) == 46) {
+                    continue;
+                }
+                hxd.Res.load(e.get_path()).toSound().getData();
+                Boot.tryRender();
+            }
+        }
+    };
+        loadSfxIn = var11;
+        loadSfxIn("sfx");
     }
 
     public static function update(): Void {
+        var loadedAtlas1: SpriteLib;
+        if (Assets.lib == null) {
+            return;
+        }
+        if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
+            var loadedAtlas: { function hasNext(): Bool; function next(): SpriteLib; } = Assets.dynamicAtlasByAtlasId.iterator();
+            while (loadedAtlas.hasNext()) {
+                loadedAtlas1 = loadedAtlas.next();
+                if (loadedAtlas1 != null) {
+                    loadedAtlas1.preventAutoDispose();
+                }
+            }
+            if (Assets.common != null) {
+                Assets.common.preventAutoDispose();
+            }
+            Assets.ui.preventAutoDispose();
+            Assets.fx.preventAutoDispose();
+            Assets.fxEnemy.preventAutoDispose();
+            Assets.fxWeapon.preventAutoDispose();
+            Assets.fxDisplace.preventAutoDispose();
+            Assets.gameElements.preventAutoDispose();
+            Assets.skillIcons.innerTex.preventAutoDispose();
+            Assets.truelleIcons.innerTex.preventAutoDispose();
+            Assets.itemIcons.innerTex.preventAutoDispose();
+            Assets.passiveIcons.innerTex.preventAutoDispose();
+            Assets.mobIcons.innerTex.preventAutoDispose();
+            Assets.infectionIcons.innerTex.preventAutoDispose();
+            Assets.levelLogos.preventAutoDispose();
+            Assets.lib.preventAutoDispose();
+        }
     }
 
-    public static function getColorMap(arg0: String, arg1: String): h3d.mat.Texture {
-        throw "stub: getColorMap not decompiled";
+    public static function getColorMap(model: String, colorMap: String): h3d.mat.Texture {
+        var path: String = 'atlas/${model}_${colorMap}_s.png';
+        if (!hxd.Res.get_loader().exists(path)) {
+            return null;
+        }
+        var t: h3d.mat.Texture = hxd.Res.load(path).toTexture();
+        t.set_filter(h3d.mat.Filter.Nearest);
+        return t;
     }
 
-    public static function getHeroColorMap(arg0: Dynamic): h3d.mat.Texture {
-        throw "stub: getHeroColorMap not decompiled";
+    public static function getHeroColorMap(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }): h3d.mat.Texture {
+        return Assets.getColorMap(skin.model, skin.colorMap);
     }
 
-    public static function getHeroLib(arg0: Dynamic): libs.heaps.slib.SpriteLib {
-        throw "stub: getHeroLib not decompiled";
+    public static function getHeroLib(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }): SpriteLib {
+        return Assets.lib.get("atlas/" + skin.model + ".atlas");
     }
 
-    public static function getNoiseTexture(arg0: NoiseTexture): h3d.mat.Texture {
-        throw "stub: getNoiseTexture not decompiled";
+    public static function getNoiseTexture(noise: NoiseTexture): h3d.mat.Texture {
+        switch (noise) {
+            case PerlinNoise:
+                return (cast hxd.Res.get_loader().loadCache("perlinNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case RgbCloud:
+                return (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case RgbNoise:
+                return (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case DarknessCloud:
+                return (cast hxd.Res.get_loader().loadCache("darknessCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case DarknessScreenEffect:
+                return (cast hxd.Res.get_loader().loadCache("darknessScreenEffect.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            default:
+                return null;
+        }
     }
 
-    public static function replaceLevelCommonAtlas(arg0: Int): Void {
+    public static function replaceLevelCommonAtlas(atlas: Int): Void {
+        if (Assets.currentLevelCommonLoaded == null || Assets.currentLevelCommonLoaded != atlas) {
+            if (Assets.common != null) {
+                Assets.common.destroy();
+            }
+            Assets.common = Atlas.load(Assets.getLevelCommonAtlasPath(atlas), null, null, null);
+            Assets.currentLevelCommonLoaded = atlas;
+        }
     }
 
-    public static function tryGetAtlas(arg0: DynamicLoadAtlas): libs.heaps.slib.SpriteLib {
-        throw "stub: tryGetAtlas not decompiled";
+    public static function tryGetAtlas(atlas: DynamicLoadAtlas): SpriteLib {
+        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 381, className: "Assets", methodName: "tryGetAtlas" });
+            return null;
+        }
+        Assets.loadAtlas(atlas);
+        return Assets.dynamicAtlasByAtlasId.get(atlas);
     }
 
-    public static function disposeAtlas(arg0: DynamicLoadAtlas): Void {
+    public static function disposeAtlas(atlas: DynamicLoadAtlas): Void {
+        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 368, className: "Assets", methodName: "disposeAtlas" });
+            return;
+        }
+        var atlasLoaded: SpriteLib = Assets.dynamicAtlasByAtlasId.get(atlas);
+        if (atlasLoaded != null && !atlasLoaded.isDestroyed()) {
+            tool.log.LogUtils.logTrace("Dispose atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 374, className: "Assets", methodName: "disposeAtlas" });
+            atlasLoaded.destroy();
+        }
     }
 
-    public static function loadAtlas(arg0: DynamicLoadAtlas): Void {
+    public static function loadAtlas(atlas: DynamicLoadAtlas): Void {
+        if (Assets.dynamicAtlasByAtlasId.get(atlas) != null && !(Assets.dynamicAtlasByAtlasId.get(atlas) : SpriteLib).isDestroyed()) {
+            return;
+        }
+        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 358, className: "Assets", methodName: "loadAtlas" });
+            return;
+        }
+        tool.log.LogUtils.logTrace("Load atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 362, className: "Assets", methodName: "loadAtlas" });
+        var assetsDynamicAtlasByAtlasId: haxe.Constraints.IMap<Dynamic, Dynamic> = Assets.dynamicAtlasByAtlasId;
+        var load2: SpriteLib = Atlas.load(Assets.getAtlasPath(atlas), null, null, null);
+        (cast assetsDynamicAtlasByAtlasId : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(atlas, load2);
     }
 
-    public static function getLevelCommonAtlasPath(arg0: Int): String {
-        throw "stub: getLevelCommonAtlasPath not decompiled";
+    public static function getLevelCommonAtlasPath(atlas: Int): String {
+        switch (atlas) {
+            case 0:
+                return "atlas/common.atlas";
+            case 1:
+                return "atlas/common_L2.atlas";
+            case 2:
+                return "atlas/common_Purple.atlas";
+            default:
+                return null;
+        }
     }
 
-    public static function getDynamicLoadAtlasEnumFromString(arg0: String): DynamicLoadAtlas {
-        throw "stub: getDynamicLoadAtlasEnumFromString not decompiled";
+    public static function getDynamicLoadAtlasEnumFromString(atlasName: String): DynamicLoadAtlas {
+        if (atlasName == null || atlasName == "") {
+            return DynamicLoadAtlas.Unknow;
+        }
+        switch (atlasName) {
+            case "customHead":
+                return DynamicLoadAtlas.CustomHead;
+            case "friends":
+                return DynamicLoadAtlas.Friends;
+            case "fxAdele":
+                return DynamicLoadAtlas.FxDeath;
+            case "fxBeholder":
+                return DynamicLoadAtlas.FxBeholder;
+            case "fxBuer":
+                return DynamicLoadAtlas.FxBuer;
+            case "fxCollector":
+                return DynamicLoadAtlas.FxCollector;
+            case "fxDooku":
+                return DynamicLoadAtlas.FxDooku;
+            case "fxGoldGorger":
+                return DynamicLoadAtlas.FxGoldGorger;
+            case "fxHandOfTheKing":
+                return DynamicLoadAtlas.FxHandOfTheKing;
+            case "fxLevelCandle":
+                return DynamicLoadAtlas.LevelCandle;
+            case "fxLevelFire":
+                return DynamicLoadAtlas.LevelFire;
+            case "fxLevelGodRay":
+                return DynamicLoadAtlas.LevelGodRay;
+            case "fxLevelWind":
+                return DynamicLoadAtlas.LevelWind;
+            case "fxLibrarian":
+                return DynamicLoadAtlas.FxLibrarian;
+            case "fxMamaTick":
+                return DynamicLoadAtlas.FxMamaTick;
+            case "fxMedusa":
+                return DynamicLoadAtlas.FxMedusa;
+            case "fxQueen":
+                return DynamicLoadAtlas.FxQueen;
+            case "fxServante":
+                return DynamicLoadAtlas.FxServante;
+            case "fxShopMimic":
+                return DynamicLoadAtlas.FxShopMimic;
+            case "fxTick":
+                return DynamicLoadAtlas.FxTick;
+            case "fxTimeKeeper":
+                return DynamicLoadAtlas.FxTimeKeeper;
+            case "lore":
+                return DynamicLoadAtlas.Lore;
+            default:
+                tool.log.LogUtils.logError("No DynamicLoadAtlas enum with the name " + atlasName, cast { fileName: "src/Assets.hx", lineNumber: 336, className: "Assets", methodName: "getDynamicLoadAtlasEnumFromString" });
+                return DynamicLoadAtlas.Unknow;
+        }
     }
 
     public static function getAtlasPath(atlas: DynamicLoadAtlas): String {
@@ -201,44 +3631,235 @@ class Assets {
         }
     }
 
-
     public static function initDynamicAtlasByAtlasId(): Void {
+        var enumValueMap: haxe.ds.EnumValueMap<Dynamic,SpriteLib> = new haxe.ds.EnumValueMap<Dynamic,SpriteLib>();
+        enumValueMap.set(DynamicLoadAtlas.Lore, null);
+        enumValueMap.set(DynamicLoadAtlas.Friends, null);
+        enumValueMap.set(DynamicLoadAtlas.CustomHead, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelFire, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelWind, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelCandle, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelGodRay, null);
+        enumValueMap.set(DynamicLoadAtlas.FxMamaTick, null);
+        enumValueMap.set(DynamicLoadAtlas.FxQueen, null);
+        enumValueMap.set(DynamicLoadAtlas.FxDooku, null);
+        enumValueMap.set(DynamicLoadAtlas.FxDeath, null);
+        enumValueMap.set(DynamicLoadAtlas.FxBeholder, null);
+        enumValueMap.set(DynamicLoadAtlas.FxBuer, null);
+        enumValueMap.set(DynamicLoadAtlas.FxCollector, null);
+        enumValueMap.set(DynamicLoadAtlas.FxGoldGorger, null);
+        enumValueMap.set(DynamicLoadAtlas.FxHandOfTheKing, null);
+        enumValueMap.set(DynamicLoadAtlas.FxMedusa, null);
+        enumValueMap.set(DynamicLoadAtlas.FxServante, null);
+        enumValueMap.set(DynamicLoadAtlas.FxShopMimic, null);
+        enumValueMap.set(DynamicLoadAtlas.FxTick, null);
+        enumValueMap.set(DynamicLoadAtlas.FxTimeKeeper, null);
+        enumValueMap.set(DynamicLoadAtlas.FxLibrarian, null);
+        Assets.dynamicAtlasByAtlasId = enumValueMap;
     }
 
     public static function init(): Bool {
-        throw "stub: init not decompiled";
+        if (Assets.initDone) {
+            return true;
+        }
+        Assets.initDone = true;
+        Assets.animationTracks = new haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>();
+        Boot.tryRender();
+        Data.loadFrom(Const.CDB_PATH, false);
+        Boot.tryRender();
+        Boot.tryRender();
+        Boot.tryRender();
+        Assets.lib = new AssetsLibManager();
+        Assets.initDynamicAtlasByAtlasId();
+        Assets.ui = Atlas.load("atlas/ui.atlas", null, null, null);
+        Assets.achievements = Atlas.load("atlas/achievements.atlas", null, null, null);
+        Assets.fx = Atlas.load("atlas/fxCommon.atlas", null, null, null);
+        Assets.fxEnemy = Atlas.load("atlas/fxEnemy.atlas", null, null, null);
+        Assets.fxWeapon = Atlas.load("atlas/fxWeapon.atlas", null, null, null);
+        Assets.fxDisplace = Atlas.load("atlas/fxDisplace.atlas", null, null, null);
+        Assets.gameElements = Atlas.load("atlas/gameElements.atlas", null, null, null);
+        Assets.fxTile = new tool.FxTileCache(Assets.fx);
+        Assets.truelleIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.itemIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.passiveIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.skillIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.mobIcons = (cast hxd.Res.get_loader().loadCache("mobIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.infectionIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.levelLogos = new LevelLogos();
+        Boot.tryRender();
+        Assets.preloadSfx();
+        Assets.preloadSubMusics();
+        while (Assets.shaderQueue != null) {
+            if (Assets.shaderQueue.length <= 0) {
+                break;
+            }
+            var shader_: hxsl.RuntimeShader = Assets.shaderQueue.shift();
+            h3d.Engine.CURRENT.driver.selectShader(shader_);
+            Boot.tryRender();
+        }
+        tool.File.dailyBackup();
+        tool.File.purgeOldBackups();
+        Boot.tryRender();
+        return true;
     }
 
     public static function preInit(): Void {
+        Assets.loading = Atlas.load("atlas/loading.atlas", null, null, null);
+        Lang.init();
+        Main.ME.options.applyLang();
+        new ui.Console();
+    }
+
+    public static function __anon_6036(r: hxsl.RuntimeShader): Void {
+        var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
+        Assets.onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
     }
 }
 
 class AssetsLibManager {
     public var cache: haxe.ds.StringMap<Dynamic>;
     public var levelCache: haxe.ds.StringMap<Dynamic>;
-    public var acache: Array<Dynamic>;
+    public var acache: Array<SpriteLib>;
     public var shouldLoad: Bool;
 
     public function new() {
+        this.shouldLoad = true;
+        this.cache = new haxe.ds.StringMap<Dynamic>();
+        this.levelCache = new haxe.ds.StringMap<Dynamic>();
+        this.acache = ([] : Array<SpriteLib>);
     }
 
     public function preventAutoDispose(): Void {
+        for (lib in this.acache) {
+            lib.preventAutoDispose();
+        }
     }
 
     public function resetUsed(): Void {
+        var o: { function hasNext(): Bool; function next(): { var lib: SpriteLib; var used: Bool; }; } = this.cache.iterator();
+        while (o.hasNext()) {
+            var o1: { var lib: SpriteLib; var used: Bool; } = o.next();
+            o1.used = false;
+        }
+        var o2: { function hasNext(): Bool; function next(): { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; }; } = this.levelCache.iterator();
+        while (o2.hasNext()) {
+            var o3: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = o2.next();
+            o3.used = false;
+        }
+        this.shouldLoad = true;
     }
 
-    public function reloadCache(arg0: Array<Dynamic>): Void {
+    public function reloadCache(exceptions: Array<String>): Void {
+        var key1: String;
+        var usedGnlAssets: Array<Dynamic> = new Array();
+        var key: { function hasNext(): Bool; function next(): String; } = this.cache.keys();
+        while (key.hasNext()) {
+            key1 = key.next();
+            if (exceptions != null && exceptions.indexOf(key1, null) != -1) {
+                continue;
+            }
+            (cast this.cache.get(key1) : { var lib: SpriteLib; var used: Bool; }).used = false;
+        }
+        var usedLevelAssets: Array<Dynamic> = new Array();
+        key = this.levelCache.keys();
+        while (key.hasNext()) {
+            key1 = key.next();
+            if (exceptions != null && exceptions.indexOf(key1, null) != -1) {
+                continue;
+            }
+            (cast this.levelCache.get(key1) : { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; }).used = false;
+        }
+        this.flushCache();
     }
 
     public function flushCache(): Void {
+        var k1: String;
+        var o: { var lib: SpriteLib; var used: Bool; };
+        var o1: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; };
+        var k: { function hasNext(): Bool; function next(): String; } = this.cache.keys();
+        while (k.hasNext()) {
+            k1 = k.next();
+            o = this.cache.get(k1);
+            if (!o.used) {
+                o.lib.destroy();
+                this.cache.remove(k1);
+                this.acache.remove(o.lib);
+            } else {
+                o.lib.ensureTexturesAllocated();
+            }
+        }
+        k = this.levelCache.keys();
+        while (k.hasNext()) {
+            k1 = k.next();
+            o1 = this.levelCache.get(k1);
+            if (!o1.used) {
+                o1.slib.destroy();
+                o1.norm.dispose();
+                this.levelCache.remove(k1);
+                this.acache.remove(o1.slib);
+            } else {
+                o1.slib.ensureTexturesAllocated();
+            }
+        }
+        this.shouldLoad = false;
     }
 
-    public function get(arg0: String): libs.heaps.slib.SpriteLib {
-        throw "stub: get not decompiled";
+    public function get(path: String): SpriteLib {
+        var o: { var lib: SpriteLib; var used: Bool; };
+        if (this.cache.exists(path)) {
+            o = this.cache.get(path);
+            if (!o.lib.isDestroyed()) {
+                o.used = true;
+                return o.lib;
+            }
+            this.cache.remove(path);
+        }
+        var onAtlasReloaded: (Void -> Void) = () -> {
+        var r: { var lib: SpriteLib; var used: Bool; } = this.cache.get(path);
+        if (r == null) {
+            return;
+        }
+        this.cache.remove(path);
+        this.acache.remove(r.lib);
+        var newLib: SpriteLib = Atlas.load(path, null, null, null);
+        r.lib.reloadUsing(newLib);
+        return;
+    };
+        o = { used: true, lib: Atlas.load(path, onAtlasReloaded, null, null) };
+        this.cache.set(path, o);
+        this.acache.push(o.lib);
+        return o.lib;
     }
 
-    public function getLevel(arg0: String, arg1: Dynamic): Dynamic {
-        throw "stub: getLevel not decompiled";
+    public function getLevel(name: String, onLevelAssetsReload: (Void -> Void)): { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } {
+        var toLowerCase2: String = name.charAt(0).toLowerCase();
+        var substr2: String = name.substr(1, null);
+        name = toLowerCase2 + substr2;
+        var r: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = this.levelCache.get(name);
+        var onLevelReload: (Void -> Void) = () -> {
+        var r: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = this.levelCache.get(name);
+        this.levelCache.remove(name);
+        if (r != null) {
+            this.acache.remove(r.slib);
+        }
+        if (onLevelAssetsReload != null) {
+            onLevelAssetsReload();
+        }
+        return;
+    };
+        if (r == null) {
+            r = { slib: Atlas.load("atlas/" + name + ".atlas", onLevelReload, null, null), norm: AnyExtender.toNormalMap(hxd.Res.load("atlas/" + name + "_n.png")), used: true };
+            this.levelCache.set(name, r);
+            this.acache.push(r.slib);
+        } else {
+            r.used = true;
+        }
+        return r;
     }
 }

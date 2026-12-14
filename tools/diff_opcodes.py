@@ -4,8 +4,11 @@ Function-level bytecode matching for the decompilation.
 
 Compares every function in the recompiled build (deadcells/bin/client.hl)
 against the same-named function in the original game (hlboot.dat), using
-crashlink's disassembler as the source of truth for both, and reports a
-match percentage per function plus an overall project score.
+crashlink's disassembler as the source of truth for both. Functions that do
+not have identical opcodes are then checked with crashlink's behavioural
+signatures (`crashlink.equivalence`): equal signatures prove the functions
+behave the same even when register allocation, instruction order, jump layout,
+or constant materialisation differ.
 
 Operand formatting/scoring mirrors crashlink's own `crashtest` decompiler
 test harness (crashtest/run.py: _fmt_operand/to_asm_resolved/op_similarity),
@@ -15,13 +18,20 @@ differences that aren't real mismatches.
 
 Usage:
     uv run tools/diff_opcodes.py                       # summary table
-    uv run tools/diff_opcodes.py --function Boot.main   # unified diff for one function
-    uv run tools/diff_opcodes.py --json out.json        # machine-readable dump
+    uv run tools/diff_opcodes.py --game-only           # only game packages/classes
+    uv run tools/diff_opcodes.py --function Boot.main  # opcode diff + signature verdict
+    uv run tools/diff_opcodes.py --function Boot.main --explain  # canonical form diff
+    uv run tools/diff_opcodes.py --json out.json       # machine-readable dump
+    uv run tools/diff_opcodes.py --no-equivalence      # fast opcode-only pass
+    uv run tools/diff_opcodes.py --relaxed             # ignore throwing checks in signatures
 """
 
 import argparse
+import collections
 import difflib
 import json
+import multiprocessing
+import os
 import sys
 from pathlib import Path
 
@@ -39,16 +49,17 @@ from crashlink.core import (
     tIndex,
 )
 from crashlink.disasm import type_name
-from crashlink.equivalence import equivalent
+from crashlink.equivalence import Signature, signature
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINAL_HL = ROOT / "hlboot.dat"
 RECOMPILED_HL = ROOT / "deadcells" / "bin" / "client.hl"
 SRC = ROOT / "deadcells" / "src" / "game"
 
-# Generated project tooling that lives under deadcells/src/game but isn't game
-# code - never part of decompilation stats. See tools/gen_match_include.py.
-TOOLING_CLASSES = {"_MatchInclude"}
+# Generated project tooling / module glue that lives under deadcells/src/game
+# but isn't game code - never part of decompilation stats. See
+# tools/gen_match_include.py.
+TOOLING_CLASSES = {"_MatchInclude", "import"}
 
 
 def game_top_level_names() -> set[str]:
@@ -56,14 +67,18 @@ def game_top_level_names() -> set[str]:
     Top-level package/class names that are actually ours to decompile, derived
     from what's physically present under deadcells/src/game rather than a
     hand-maintained list - this is what's left after vendored libraries
-    (h2d/h3d/hxd/hxsl/hxbit/hscript/format/cdb/steam/dx/chroma) were pulled out
+    (h2d/h3d/hxd/hxsl/hxbit/hscript/format/cdb/steam/dx/sdl) were pulled out
     via -lib (see docs/notes.md), so anything NOT in this set is either one of
     those libraries or the Haxe/HashLink/SDL standard library - present in
     both the original and recompiled bytecode "for free," not something this
     project is decompiling.
     """
     names = set()
+    if not SRC.is_dir():
+        return names
     for entry in SRC.iterdir():
+        if entry.name.startswith("."):
+            continue
         if entry.is_dir():
             names.add(entry.name)
         elif entry.suffix == ".hx":
@@ -123,77 +138,255 @@ def score(a_lines: list[str], b_lines: list[str]) -> float:
     return difflib.SequenceMatcher(None, a_lines, b_lines).ratio()
 
 
-def is_equivalent(original: Bytecode, orig_func: Function, recompiled: Bytecode, recomp_func: Function) -> bool:
+def signature_of(
+    code: Bytecode,
+    func: Function,
+    *,
+    strict: bool = True,
+    ignore_positions: bool = True,
+) -> Signature:
+    """Crashlink behavioural signature, converting a bug/unsupported path into
+    a reason instead of aborting the whole project comparison."""
+    try:
+        return signature(code, func, strict=strict, ignore_positions=ignore_positions)
+    except Exception as exc:  # pragma: no cover - defensive against crashlink bugs
+        return Signature(None, f"{type(exc).__name__}: {exc}")
+
+
+def is_equivalent(
+    original: Bytecode,
+    orig_func: Function,
+    recompiled: Bytecode,
+    recomp_func: Function,
+    *,
+    strict: bool = True,
+) -> bool:
     """True when crashlink's behavioural signatures prove the two functions behave
     the same even though their opcodes differ (see crashlink.equivalence). A
     False only means 'not proven'. Calls are compared by callee name, so this is
     relative to the callees themselves being matched/equivalent."""
-    try:
-        return equivalent(original, orig_func, recompiled, recomp_func)
-    except Exception:
-        return False
+    a = signature_of(original, orig_func, strict=strict)
+    b = signature_of(recompiled, recomp_func, strict=strict)
+    return a.matches(b)
 
 
-def compare_project(original: Bytecode, recompiled: Bytecode) -> dict:
+def _compare_function(
+    name: str,
+    original: Bytecode,
+    recompiled: Bytecode,
+    orig_idx: SearchIndex,
+    recomp_idx: SearchIndex,
+    strict: bool,
+    use_equivalence: bool,
+) -> dict:
+    recomp_funcs = recomp_idx._full.get(name)
+    if not recomp_funcs or not isinstance(recomp_funcs[0], Function):
+        return {
+            "status": "missing",
+            "score": 0.0,
+            "orig_ops": len(func_asm_lines(original, orig_idx._full[name][0])),
+            "recomp_ops": 0,
+            "equivalence": "missing",
+        }
+
+    orig_func = orig_idx._full[name][0]
+    recomp_func = recomp_funcs[0]
+    a = func_asm_lines(original, orig_func)
+    b = func_asm_lines(recompiled, recomp_func)
+    s = score(a, b)
+    result = {
+        "status": "matched" if s == 1.0 else "partial",
+        "score": s,
+        "orig_ops": len(a),
+        "recomp_ops": len(b),
+    }
+
+    if s == 1.0:
+        result["equivalence"] = "exact"
+        return result
+
+    if not use_equivalence:
+        result["equivalence"] = "skipped"
+        return result
+
+    orig_sig = signature_of(original, orig_func, strict=strict)
+    recomp_sig = signature_of(recompiled, recomp_func, strict=strict)
+    if orig_sig.matches(recomp_sig):
+        result["status"] = "equivalent"
+        result["score"] = 1.0
+        result["equivalence"] = "proven"
+    elif orig_sig.digest is None or recomp_sig.digest is None:
+        result["equivalence"] = "unsupported"
+        reasons = []
+        if orig_sig.digest is None:
+            reasons.append(f"original: {orig_sig.reason}")
+        if recomp_sig.digest is None:
+            reasons.append(f"recompiled: {recomp_sig.reason}")
+        result["signature_reason"] = "; ".join(reasons)
+    else:
+        result["equivalence"] = "different"
+    return result
+
+
+# Forked worker processes inherit these globals copy-on-write, avoiding any
+# pickling of the two loaded Bytecode images (which would be very slow).
+_WORKER_CTX: dict = {}
+
+
+def _worker_compare(name: str) -> tuple[str, dict]:
+    ctx = _WORKER_CTX
+    return name, _compare_function(
+        name,
+        ctx["original"],
+        ctx["recompiled"],
+        ctx["orig_idx"],
+        ctx["recomp_idx"],
+        ctx["strict"],
+        ctx["use_equivalence"],
+    )
+
+
+def compare_project(
+    original: Bytecode,
+    recompiled: Bytecode,
+    *,
+    strict: bool = True,
+    use_equivalence: bool = True,
+    jobs: int | None = None,
+    name_filter=None,
+) -> dict:
+    """Compare every original function name against the recompiled image.
+
+    `jobs=None` uses up to 8 forked workers for signature checking; pass
+    `jobs=1` to stay in-process. `name_filter` receives each original name and
+    lets callers (e.g. build_site --game-only) skip vendor/stdlib functions
+    before any opcode/signature work is done.
+    """
     orig_idx = SearchIndex.build(original)
     recomp_idx = SearchIndex.build(recompiled)
 
-    results = {}
-    for name, funcs in orig_idx._full.items():
-        if not isinstance(funcs[0], Function):
-            continue  # skip natives, nothing to match against
-        recomp_funcs = recomp_idx._full.get(name)
-        if not recomp_funcs or not isinstance(recomp_funcs[0], Function):
-            results[name] = {"status": "missing", "score": 0.0}
-            continue
-        a = func_asm_lines(original, funcs[0])
-        b = func_asm_lines(recompiled, recomp_funcs[0])
-        s = score(a, b)
-        status = "matched" if s == 1.0 else "partial"
-        if s < 1.0 and is_equivalent(original, funcs[0], recompiled, recomp_funcs[0]):
-            s, status = 1.0, "equivalent"  # counts as a full match everywhere downstream
-        results[name] = {
-            "status": status,
-            "score": s,
-            "orig_ops": len(a),
-            "recomp_ops": len(b),
+    names = [
+        name
+        for name, funcs in orig_idx._full.items()
+        if isinstance(funcs[0], Function) and (name_filter is None or name_filter(name))
+    ]
+
+    if jobs is None:
+        jobs = min(8, os.cpu_count() or 1)
+
+    if jobs <= 1 or len(names) < 64 or "fork" not in multiprocessing.get_all_start_methods():
+        return {
+            name: _compare_function(
+                name, original, recompiled, orig_idx, recomp_idx, strict, use_equivalence
+            )
+            for name in names
         }
-    return results
+
+    _WORKER_CTX.clear()
+    _WORKER_CTX.update(
+        original=original,
+        recompiled=recompiled,
+        orig_idx=orig_idx,
+        recomp_idx=recomp_idx,
+        strict=strict,
+        use_equivalence=use_equivalence,
+    )
+    try:
+        ctx = multiprocessing.get_context("fork")
+        chunksize = max(1, min(64, len(names) // max(1, jobs * 4)))
+        with ctx.Pool(processes=jobs) as pool:
+            pairs = pool.map(_worker_compare, names, chunksize=chunksize)
+    finally:
+        _WORKER_CTX.clear()
+    by_name = dict(pairs)
+    return {name: by_name[name] for name in names}
 
 
-def print_summary(results: dict) -> None:
+def print_summary(results: dict, *, show_reasons: bool = False) -> None:
     total = len(results)
-    matched = sum(1 for r in results.values() if r["score"] == 1.0)
+    exact = sum(1 for r in results.values() if r["status"] == "matched")
+    equivalent = sum(1 for r in results.values() if r["status"] == "equivalent")
+    matched = exact + equivalent
     missing = sum(1 for r in results.values() if r["status"] == "missing")
+    partial = sum(1 for r in results.values() if r["status"] == "partial")
+    unsupported = sum(1 for r in results.values() if r.get("equivalence") == "unsupported")
+    different = sum(1 for r in results.values() if r.get("equivalence") == "different")
     avg = sum(r["score"] for r in results.values()) / total if total else 0.0
 
-    print(f"{matched}/{total} functions fully matched ({matched / total:.1%})")
-    print(f"{missing} missing entirely, {avg:.1%} average score")
-    print()
+    print(f"{matched}/{total} functions matched ({matched / total:.1%})")
+    print(
+        f"  {exact} byte-identical, {equivalent} proven equivalent by crashlink signatures"
+    )
+    print(
+        f"  {missing} missing entirely, {partial} partial "
+        f"({different} differing signatures, {unsupported} signature unavailable), "
+        f"{avg:.1%} average score"
+    )
+
+    if show_reasons and unsupported:
+        reasons = collections.Counter(
+            r.get("signature_reason", "unknown") for r in results.values()
+        )
+        print("\nMost common signature-unavailable reasons:")
+        for reason, count in reasons.most_common(10):
+            print(f"  {count:5}x  {reason}")
+
     worst = sorted(
         (r for r in results.items() if r[1]["score"] < 1.0),
         key=lambda kv: kv[1]["score"],
     )[:20]
     if worst:
-        print("Lowest-scoring functions:")
+        print("\nLowest-scoring functions:")
         for name, r in worst:
-            print(f"  {r['score']:6.1%}  {name}")
+            extra = f" [{r['equivalence']}]" if "equivalence" in r else ""
+            print(f"  {r['score']:6.1%}  {name}{extra}")
 
 
-def print_function_diff(original: Bytecode, recompiled: Bytecode, name: str) -> None:
+def print_function_diff(
+    original: Bytecode,
+    recompiled: Bytecode,
+    name: str,
+    *,
+    strict: bool = True,
+    show_explain: bool = False,
+) -> None:
     orig_idx = SearchIndex.build(original)
     recomp_idx = SearchIndex.build(recompiled)
     a_func = orig_idx._full.get(name)
     b_func = recomp_idx._full.get(name)
-    if not a_func:
+    if not a_func or not isinstance(a_func[0], Function):
         sys.exit(f"'{name}' not found in original bytecode")
-    if not b_func:
+    if not b_func or not isinstance(b_func[0], Function):
         sys.exit(f"'{name}' not found in recompiled bytecode")
-    a = func_asm_lines(original, a_func[0])
-    b = func_asm_lines(recompiled, b_func[0])
+
+    orig_func = a_func[0]
+    recomp_func = b_func[0]
+    a = func_asm_lines(original, orig_func)
+    b = func_asm_lines(recompiled, recomp_func)
+    s = score(a, b)
     diff = difflib.unified_diff(a, b, fromfile="original", tofile="recompiled", lineterm="")
     print("\n".join(diff) or "(identical)")
-    print(f"\nscore: {score(a, b):.1%}")
+    print(f"\nopcode score: {s:.1%}")
+
+    orig_sig = signature_of(original, orig_func, strict=strict)
+    recomp_sig = signature_of(recompiled, recomp_func, strict=strict)
+    if orig_sig.matches(recomp_sig):
+        verdict = "MATCH - crashlink proves identical behaviour"
+    elif orig_sig.digest is not None and recomp_sig.digest is not None:
+        verdict = "DIFFERENT - both functions have signatures, and they differ"
+    else:
+        verdict = "UNKNOWN - no signature for one or both functions"
+    print(f"signature: {verdict}")
+    print(f"  original:   {orig_sig}")
+    print(f"  recompiled: {recomp_sig}")
+
+    if show_explain and orig_sig.digest is not None and recomp_sig.digest is not None:
+        from crashlink.equivalence.digest import explain
+
+        ea = explain(original, orig_func, strict=strict).splitlines()
+        eb = explain(recompiled, recomp_func, strict=strict).splitlines()
+        print("\ncanonical form diff:")
+        print("\n".join(difflib.unified_diff(ea, eb, fromfile="original", tofile="recompiled", lineterm="")))
 
 
 def main() -> None:
@@ -201,11 +394,33 @@ def main() -> None:
     parser.add_argument("--original", default=str(ORIGINAL_HL), help="path to the original hlboot.dat")
     parser.add_argument("--recompiled", default=str(RECOMPILED_HL), help="path to the recompiled .hl")
     parser.add_argument("--function", help="show a unified opcode diff for one Class.method")
+    parser.add_argument("--explain", action="store_true", help="with --function, also diff canonical forms")
     parser.add_argument("--json", help="write full per-function results to this path")
     parser.add_argument(
         "--game-only",
         action="store_true",
         help="exclude vendored libraries and the Haxe/HL/SDL standard library from the summary",
+    )
+    parser.add_argument(
+        "--no-equivalence",
+        action="store_true",
+        help="skip crashlink behavioural signatures (opcode matching only, much faster)",
+    )
+    parser.add_argument(
+        "--relaxed",
+        action="store_true",
+        help="use relaxed signatures (ignore null/cast checks that can throw)",
+    )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=None,
+        help="parallel workers for signature checks (default: up to 8; 1 = in-process)",
+    )
+    parser.add_argument(
+        "--reasons",
+        action="store_true",
+        help="print the most common reasons a partial function has no signature",
     )
     args = parser.parse_args()
 
@@ -213,14 +428,25 @@ def main() -> None:
     recompiled = Bytecode.from_path(args.recompiled)
 
     if args.function:
-        print_function_diff(original, recompiled, args.function)
+        print_function_diff(
+            original, recompiled, args.function, strict=not args.relaxed, show_explain=args.explain
+        )
         return
 
-    results = compare_project(original, recompiled)
+    name_filter = None
     if args.game_only:
         game_names = game_top_level_names()
-        results = {name: r for name, r in results.items() if is_game_function(name, game_names)}
-    print_summary(results)
+        name_filter = lambda name: is_game_function(name, game_names)
+
+    results = compare_project(
+        original,
+        recompiled,
+        strict=not args.relaxed,
+        use_equivalence=not args.no_equivalence,
+        jobs=args.jobs,
+        name_filter=name_filter,
+    )
+    print_summary(results, show_reasons=args.reasons)
     if args.json:
         Path(args.json).write_text(json.dumps(results, indent=2))
         print(f"\nwrote {args.json}")

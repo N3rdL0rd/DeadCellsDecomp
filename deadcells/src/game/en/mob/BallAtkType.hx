@@ -1,8 +1,8 @@
+// This file has been completely decompiled.
 package en.mob;
 
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
 enum BallAtkType {
-	Front;
-	Top;
-	Diagonal;
+    Front;
+    Top;
+    Diagonal;
 }

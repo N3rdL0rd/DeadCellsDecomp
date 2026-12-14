@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -171,7 +171,11 @@ wheels = [
 [[package]]
 name = "crashlink"
 version = "0.0.10"
-source = { git = "https://github.com/N3rdL0rd/crashlink#a7e5a0f26ed8fcaefac690132d234464c6baf266" }
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/07/7f/9ef8db2ac9b4f3364571eee64dbad52f728761045e822a37a3858ff900ec/crashlink-0.0.10.tar.gz", hash = "sha256:103b83314e5138b8d4a5ad5f0ca15eb5aa26eb9bc166f0c05110c8bdb8dfcbc7", size = 913364, upload-time = "2026-12-13T03:55:57.265Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/96/40/b2c796612ab2359a25b25608a17e7d4605f1d874c1c1d6831f587780e43b/crashlink-0.0.10-py3-none-any.whl", hash = "sha256:f119d4b6f0d7e5b1721cb7486236ae59265ed3e12af774da92f017248a148cc1", size = 999702, upload-time = "2026-12-13T03:55:51.251Z" },
+]
 
 [package.optional-dependencies]
 extras = [
@@ -246,7 +250,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "crashlink", extras = ["extras"], git = "https://github.com/N3rdL0rd/crashlink" }]
+requires-dist = [{ name = "crashlink", extras = ["extras"] }]
 
 [[package]]
 name = "decorator"
@@ -514,7 +518,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [

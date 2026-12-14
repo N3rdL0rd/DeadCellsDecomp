@@ -1,7 +1,20 @@
+// This file has been completely decompiled.
 package tool.weap;
 
-class Scissor extends tool.Weapon {
-    public var delayer: libs.Delayer;
+import libs.Delayer;
+import libs.heaps.slib.AnimManager;
+import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.HSprite;
+import libs.heaps.slib.SpriteLib.FrameData;
+import libs.heaps.slib.SpriteLib.LibGroup;
+import libs.heaps.slib.SpritePivot;
+
+enum __ClosureCtx_23091 {
+    Ctx(arg0: Entity, arg1: en.Mob, arg2: tool.weap.Scissor);
+}
+
+class Scissor extends tool.Cooldown.Weapon {
+    public var delayer: Delayer;
     public var mobDead: Bool;
     public var lastRndFrame: Int;
 
@@ -9,36 +22,335 @@ class Scissor extends tool.Weapon {
         this.lastRndFrame = -1;
         this.mobDead = false;
         super(o, i);
-        this.delayer = new libs.Delayer(60.0);
+        this.delayer = new Delayer(60.0);
     }
 
-
     public override function onExecute(): Bool {
-        throw "stub: onExecute not decompiled";
+        var e: tool.Team.TeamIterator;
+        var e1: Entity;
+        var var76: tool.Team;
+        var eMob: en.Mob;
+        var delayer2: Delayer;
+        var var30: (Void -> Void);
+        var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
+        var duration4: Null<Float>;
+        var duration5: Float;
+        var var86: Float;
+        super.onExecute();
+        var anyHit: Bool = false;
+        this.owner._level.viewport.bumpDir(this.owner.dir, 1.5);
+        this.owner._level.viewport.shakeS(0.5, 0.5, 0.2);
+        if (super.get_cycle() == 0) {
+            var owner3: en.Hero = this.owner;
+            var owner2: en.Hero = this.owner;
+            this.owner._level.fx.stoneExplosion((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 4 * 24, (owner2.cy + owner2.yr) * 24.0, 7.199999999999999, 4940167, false, 15);
+        }
+        var owner4: en.Hero = this.owner;
+        if (owner4._team == null) {
+            e = null;
+        } else {
+            var var66: tool.Team = owner4._team;
+            e = var66.opponentsIterator.reset(var66);
+        }
+        while (e.hasNext()) {
+            e1 = e.next();
+            if (super.canHit(e1, null)) {
+                this.hitFromWeapon(e1);
+                anyHit = true;
+            }
+        }
+        if (this.mobDead) {
+            var hitEnm: Int = 0;
+            var owner5: en.Hero = this.owner;
+            if (owner5._team == null) {
+                e = null;
+            } else {
+                var76 = owner5._team;
+                e = var76.opponentsIterator.reset(var76);
+            }
+            while (e.hasNext()) {
+                e1 = e.next();
+                if (!Std.is(e1, en.Mob)) {
+                    continue;
+                }
+                eMob = (cast e1 : en.Mob);
+                if (super.canHit(e1, null) && e1.life > 0) {
+                    delayer2 = this.delayer;
+                    var30 = (__anon_36253).bind(__ClosureCtx_23091.Ctx(e1, eMob, this));
+                    itemInfProps = this.itemInf.props;
+                    duration4 = itemInfProps.duration;
+                    duration5 = cast(itemInfProps.duration, Float);
+                    var86 = hitEnm;
+                    delayer2.addS(null, var30, duration5 * var86);
+                    hitEnm++;
+                }
+            }
+            this.mobDead = false;
+        }
+        return anyHit;
     }
 
     public function setRandomFrame(): Void {
+        var var75: LibGroup;
+        var pivot2: SpritePivot;
+        var lib4: SpriteLib;
+        var groupName3: String;
+        var var104: LibGroup;
+        var lib3: SpriteLib;
+        var groupName4: String;
+        var var108: LibGroup;
+        var var111: FrameData;
+        var ownerSpr2: HSprite;
+        var groupName5: String;
+        var var164: ((Int) -> Int);
+        var lib5: SpriteLib;
+        var var177: LibGroup;
+        var var183: Int;
+        var pivot3: SpritePivot;
+        var lib6: SpriteLib;
+        var groupName6: String;
+        var var214: LibGroup;
+        var lib7: SpriteLib;
+        var groupName7: String;
+        var var219: LibGroup;
+        var var222: FrameData;
+        var anim: AnimManager = this.owner.spr.get_anim();
+        anim.play("scissorsAtkC", null, null).loop(null);
+        if (!anim.destroyed && anim.stack.length > 0) {
+            anim.stack[anim.stack.length - 1].playDuration = 1.0;
+        }
+        this.owner.spr.get_anim().suspendForF(60.0 * (cast(this.itemInf.props.duration, Float) * 1.2));
+        var ownerSpr: HSprite = this.owner.spr;
+        if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null) {
+            var groupName2: String = ownerSpr.groupName;
+            var var25: ((Int) -> Int) = (null == null ? Std.random : null);
+            var lib2: SpriteLib = ownerSpr.lib;
+            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
+                throw "Unknown group " + groupName2;
+            }
+            if (groupName2 == null) {
+                var75 = lib2.currentGroup;
+            } else {
+                var75 = lib2.groups.get(groupName2);
+            }
+            var var80: Int = (var25 == null ? Std.random : var25)(var75.frames.length);
+            if (null != null) {
+                if (null.pages == null || null.pages.length == 0) {
+                    throw "sprite sheet has no backing texture, please generate one";
+                }
+                if (groupName2 == null) {
+                    ownerSpr.groupName = null;
+                    ownerSpr.group = null;
+                    ownerSpr.frameData = null;
+                }
+                if (ownerSpr.allocated && ownerSpr.lib != null) {
+                    ownerSpr.lib.removeChild(ownerSpr);
+                }
+                ownerSpr.lib = null;
+                if (ownerSpr.allocated) {
+                    ownerSpr.lib.addChild(ownerSpr);
+                }
+                if (ownerSpr.pivot.isUndefined) {
+                    pivot2 = ownerSpr.pivot;
+                    pivot2.centerFactorX = ownerSpr.lib.defaultCenterX;
+                    pivot2.centerFactorY = ownerSpr.lib.defaultCenterY;
+                    pivot2.usingFactor = true;
+                    pivot2.isUndefined = false;
+                }
+            }
+            if (groupName2 != null && groupName2 != ownerSpr.groupName) {
+                ownerSpr.groupName = groupName2;
+            }
+            if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null) {
+                lib4 = ownerSpr.lib;
+                groupName3 = ownerSpr.groupName;
+                if (groupName3 == null) {
+                    var104 = lib4.currentGroup;
+                } else {
+                    var104 = lib4.groups.get(groupName3);
+                }
+                ownerSpr.group = var104;
+                lib3 = ownerSpr.lib;
+                groupName4 = ownerSpr.groupName;
+                if (groupName4 == null) {
+                    var108 = lib3.currentGroup;
+                } else {
+                    var108 = lib3.groups.get(groupName4);
+                }
+                if (var108 == null) {
+                    var111 = null;
+                } else {
+                    var111 = var108.frames[var80];
+                }
+                ownerSpr.frameData = var111;
+                if (ownerSpr.frameData == null) {
+                    throw 'Unknown frame: ${ownerSpr.groupName}($var80)';
+                }
+                if (ownerSpr.rawTile == null) {
+                    ownerSpr.rawTile = ownerSpr.lib.pages[ownerSpr.frameData.page].clone();
+                } else {
+                    ownerSpr.rawTile.setTexture(ownerSpr.lib.pages[ownerSpr.frameData.page].innerTex);
+                }
+                if (ownerSpr.lastPage != ownerSpr.frameData.page && ownerSpr.onPageChange != null) {
+                    ownerSpr.onPageChange();
+                }
+                ownerSpr.lastPage = ownerSpr.frameData.page;
+                ownerSpr.setFrame(var80);
+            } else {
+                ownerSpr.setEmptyTexture();
+            }
+        }
+        if (this.lastRndFrame == -1) {
+            this.lastRndFrame = this.owner.spr.frame;
+        } else {
+            while (this.lastRndFrame == this.owner.spr.frame) {
+                ownerSpr2 = this.owner.spr;
+                if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
+                    groupName5 = ownerSpr2.groupName;
+                    var164 = (null == null ? Std.random : null);
+                    lib5 = ownerSpr2.lib;
+                    if (groupName5 == null || 0 < 0 || !lib5.groups.exists(groupName5) || (lib5.groups.get(groupName5) : LibGroup).frames.length <= 0) {
+                        throw "Unknown group " + groupName5;
+                    }
+                    if (groupName5 == null) {
+                        var177 = lib5.currentGroup;
+                    } else {
+                        var177 = lib5.groups.get(groupName5);
+                    }
+                    var183 = (var164 == null ? Std.random : var164)(var177.frames.length);
+                    if (null != null) {
+                        if (null.pages == null || null.pages.length == 0) {
+                            throw "sprite sheet has no backing texture, please generate one";
+                        }
+                        if (groupName5 == null) {
+                            ownerSpr2.groupName = null;
+                            ownerSpr2.group = null;
+                            ownerSpr2.frameData = null;
+                        }
+                        if (ownerSpr2.allocated && ownerSpr2.lib != null) {
+                            ownerSpr2.lib.removeChild(ownerSpr2);
+                        }
+                        ownerSpr2.lib = null;
+                        if (ownerSpr2.allocated) {
+                            ownerSpr2.lib.addChild(ownerSpr2);
+                        }
+                        if (ownerSpr2.pivot.isUndefined) {
+                            pivot3 = ownerSpr2.pivot;
+                            pivot3.centerFactorX = ownerSpr2.lib.defaultCenterX;
+                            pivot3.centerFactorY = ownerSpr2.lib.defaultCenterY;
+                            pivot3.usingFactor = true;
+                            pivot3.isUndefined = false;
+                        }
+                    }
+                    if (groupName5 != null && groupName5 != ownerSpr2.groupName) {
+                        ownerSpr2.groupName = groupName5;
+                    }
+                    if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
+                        lib6 = ownerSpr2.lib;
+                        groupName6 = ownerSpr2.groupName;
+                        if (groupName6 == null) {
+                            var214 = lib6.currentGroup;
+                        } else {
+                            var214 = lib6.groups.get(groupName6);
+                        }
+                        ownerSpr2.group = var214;
+                        lib7 = ownerSpr2.lib;
+                        groupName7 = ownerSpr2.groupName;
+                        if (groupName7 == null) {
+                            var219 = lib7.currentGroup;
+                        } else {
+                            var219 = lib7.groups.get(groupName7);
+                        }
+                        if (var219 == null) {
+                            var222 = null;
+                        } else {
+                            var222 = var219.frames[var183];
+                        }
+                        ownerSpr2.frameData = var222;
+                        if (ownerSpr2.frameData == null) {
+                            throw 'Unknown frame: ${ownerSpr2.groupName}($var183)';
+                        }
+                        if (ownerSpr2.rawTile == null) {
+                            ownerSpr2.rawTile = ownerSpr2.lib.pages[ownerSpr2.frameData.page].clone();
+                        } else {
+                            ownerSpr2.rawTile.setTexture(ownerSpr2.lib.pages[ownerSpr2.frameData.page].innerTex);
+                        }
+                        if (ownerSpr2.lastPage != ownerSpr2.frameData.page && ownerSpr2.onPageChange != null) {
+                            ownerSpr2.onPageChange();
+                        }
+                        ownerSpr2.lastPage = ownerSpr2.frameData.page;
+                        ownerSpr2.setFrame(var183);
+                    } else {
+                        ownerSpr2.setEmptyTexture();
+                    }
+                }
+            }
+        }
+        this.lastRndFrame = this.owner.spr.frame;
     }
 
-    public function createAttack(arg0: Ref): tool.atk.AttackData {
-        throw "stub: createAttack not decompiled";
+    public function createAttack(critical: Bool = false): tool.atk.AttackData {
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        atk.setTag(7, true);
+        atk.setTag(2, critical);
+        return atk;
     }
 
-    public override function hitFromWeapon(arg0: Entity, arg1: Ref): Void {
+    public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
+        var var19: Bool;
+        super.hitFromWeapon(e, _cycle);
+        if (Std.is(e, en.Mob)) {
+            (cast e : en.Mob).useBodyParts = false;
+        }
+        var atk: tool.atk.AttackData = this.createAttack();
+        tool.atk.AttackUtils.hit(atk, e);
+        if (Std.is(e, en.Mob) && atk.isSuccess() && e.life <= 0 && !(cast e : en.Mob).isTrashMob()) {
+            var var27: en.Mob = (cast e : en.Mob);
+            if (var27._infos == null) {
+                var27._infos = Data.mob.byId.get(var27.type);
+            }
+            var19 = var27._infos.genTags & 1 << 2 == 0;
+        } else {
+            var19 = false;
+        }
+        if (var19) {
+            this.mobDead = true;
+            this.createSlice(e);
+        }
+        if (Std.is(e, en.Mob)) {
+            (cast e : en.Mob).useBodyParts = true;
+        }
     }
 
-    public function createSlice(arg0: Entity): Void {
+    public function createSlice(e: Entity): Void {
+        var owner2: en.Hero;
+        var var34: Int;
+        var slicedPart: Array<en.SlicePart> = tool.SliceSprite.slice(e, 1, null);
+        var var22: Float = Math.PI * 2.0;
+        this.owner._level.viewport.bumpAng(Math.random() * var22, 0.3);
+        this.owner._level.viewport.shakeS(0.5, 0.5, 0.2);
+        if (slicedPart.length > 0) {
+            for (sp in slicedPart) {
+                owner2 = this.owner;
+                if (e == null) {
+                    var34 = owner2.dir;
+                } else {
+                    var34 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
+                }
+                sp.dx = 4 * var34 * (0.045 + Math.random() * 0.020000000000000004);
+                sp.dy = -0.4;
+            }
+            var var18: en.SlicePart = slicedPart[0];
+            var18.dy *= 2.7;
+        }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.delayer != null) {
-            if (pr.Game.ME != null) {
-                this.delayer.update(pr.Game.ME.tmod);
-            }
+        if (this.delayer != null && pr.Game.ME != null) {
+            this.delayer.update(pr.Game.ME.tmod);
         }
     }
-
 
     public override function dispose(): Void {
         super.dispose();
@@ -47,4 +359,114 @@ class Scissor extends tool.Weapon {
         }
     }
 
+    public static function __anon_36253(e: __ClosureCtx_23091): Void {
+        var var25: Float;
+        var var27: Float;
+        var var38: h2d.col.IPoint;
+        if ((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).item.hasAffix("Cutcutcut")) {
+            (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.addKillCount(null);
+            (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.addKillCount(null);
+        }
+        (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; })._level.freezeEntities(cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 1.3, null, [en.Hero, en.SlicePart], true);
+        (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; })._level.freezeEntities(cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 0.6, [en.SlicePart], null, true);
+        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.setAffectS(28, cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 1.3, 0.0, null);
+        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).setRandomFrame();
+        var owner2: en.Hero = (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner;
+        var ownerSpr: HSprite = (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.spr;
+        if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null && ownerSpr.frameData != null) {
+            var frameData2: FrameData = ownerSpr.frameData;
+            ownerSpr.rawTile.setPosition(frameData2.x, frameData2.y);
+            ownerSpr.rawTile.setSize(frameData2.wid, frameData2.hei);
+            var25 = frameData2.realX;
+            var27 = frameData2.realY;
+            var realWid2: Float = frameData2.realWid;
+            var realHei2: Float = frameData2.realHei;
+            var38 = new h2d.col.IPoint();
+            var pivot2: SpritePivot = ownerSpr.pivot;
+            if (!pivot2.isUndefined && !pivot2.usingFactor) {
+                var38.x = -Std.int(ownerSpr.pivot.coordX + var25);
+                var38.y = -Std.int(ownerSpr.pivot.coordY + var27);
+            } else {
+                if (!ownerSpr.pivot.isUndefined && ownerSpr.pivot.usingFactor) {
+                    var38.x = -Std.int(realWid2 * ownerSpr.pivot.centerFactorX + var25);
+                    var38.y = -Std.int(realHei2 * ownerSpr.pivot.centerFactorY + var27);
+                }
+            }
+        } else {
+            var25 = ownerSpr.rawTile.width;
+            var27 = ownerSpr.rawTile.height;
+            var38 = new h2d.col.IPoint();
+            var pivot3: SpritePivot = ownerSpr.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
+                var38.x = -Std.int(ownerSpr.pivot.coordX);
+                var38.y = -Std.int(ownerSpr.pivot.coordY);
+            } else {
+                if (!ownerSpr.pivot.isUndefined && ownerSpr.pivot.usingFactor) {
+                    var38.x = -Std.int(var25 * ownerSpr.pivot.centerFactorX);
+                    var38.y = -Std.int(var27 * ownerSpr.pivot.centerFactorY);
+                }
+            }
+        }
+        ownerSpr.rawTile.dx = var38.x;
+        ownerSpr.rawTile.dy = var38.y;
+        var clone2: h2d.Tile = ownerSpr.rawTile.clone();
+        var var48: Null<Int> = 16777215;
+        var27 = cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 1.3;
+        var o: tool.OnionSkin = tool.OnionSkin.fromEntity(owner2, clone2, var48, cast 1, var27, false, true, 0.6);
+        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.lockControlsS(cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 1.2);
+        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner._level.fx.scissorKillAnnounce(((switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }).cx + (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }).cy + (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }).hei * 0.5, 1);
+        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/scissors_Combo.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).delayer.addS(null, function() {
+        var get3: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
+        var var12: Bool;
+        var var19: Null<Float>;
+        var var20: Null<Float>;
+        if ((switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; })._infos == null) {
+            var get2: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get((switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; }).type);
+            (switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; })._infos = get2;
+        }
+        var realWid2: Int = (switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; })._infos.genTags & 1 << 2;
+        if (realWid2 == 0) {
+            if ((switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; })._infos == null) {
+                get3 = Data.mob.byId.get((switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; }).type);
+                (switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; })._infos = get3;
+            }
+            var12 = (switch (e) { case __ClosureCtx_23091.Ctx(_, __param, _): __param; })._infos.group == 4;
+        } else {
+            var12 = true;
+        }
+        if (var12) {
+            var atk: tool.atk.AttackData = (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).createAttack(true);
+            (cast ((switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; })) : en.Mob).useBodyParts = false;
+            tool.atk.AttackUtils.hit(atk, (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }));
+            var life2: Int = (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }).life;
+            if (life2 <= 0) {
+                (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).createSlice((switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }));
+                var19 = 0.03;
+                var20 = 0.05;
+                if (var20 == null) {
+                    var20 = 0.1;
+                }
+                if (var19 == null) {
+                    var19 = 0.35;
+                }
+                (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner._level.fx.customMask(16777215, cast(var19, Float), 0.04, cast(var20, Float), cast(var20, Float) * 1.5, null);
+            }
+            (cast ((switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; })) : en.Mob).useBodyParts = true;
+        } else {
+            (cast ((switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; })) : en.Mob).useBodyParts = false;
+            (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }).kill();
+            (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).createSlice((switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; }));
+            var var78: Null<Float> = 0.03;
+            var var80: Null<Float> = 0.05;
+            if (var80 == null) {
+                var80 = 0.1;
+            }
+            if (var78 == null) {
+                var78 = 0.35;
+            }
+            (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner._level.fx.customMask(16777215, cast(var78, Float), 0.04, cast(var80, Float), cast(var80, Float) * 1.5, null);
+        }
+    }, cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float));
+    }
 }

@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 class AssistModeData {
     public var enabled: Bool;
     public var continueEnabled: Bool;
@@ -32,19 +33,17 @@ class AssistModeData {
         }
     }
 
-
     public function clone(data: Dynamic): Void {
-        this.enabled = data.enabled;
-        this.continueEnabled = data.continueEnabled;
-        this.gameContinue = data.gameContinue;
-        this.easyParry = data.easyParry;
-        this.easyTrap = data.easyTrap;
-        this.revealMap = data.revealMap;
-        this.trapDamage = data.trapDamage;
-        this.enemyHealth = data.enemyHealth;
-        this.enemyDamage = data.enemyDamage;
-        this.modeAuto = data.modeAuto;
-        this.autoBreakDoors = data.autoBreakDoors;
+        this.enabled = cast((data : Dynamic).enabled, Bool);
+        this.continueEnabled = cast((data : Dynamic).continueEnabled, Bool);
+        this.gameContinue = cast((data : Dynamic).gameContinue, Int);
+        this.easyParry = cast((data : Dynamic).easyParry, Bool);
+        this.easyTrap = cast((data : Dynamic).easyTrap, Bool);
+        this.revealMap = cast((data : Dynamic).revealMap, Bool);
+        this.trapDamage = cast((data : Dynamic).trapDamage, Float);
+        this.enemyHealth = cast((data : Dynamic).enemyHealth, Float);
+        this.enemyDamage = cast((data : Dynamic).enemyDamage, Float);
+        this.modeAuto = cast((data : Dynamic).modeAuto, Bool);
+        this.autoBreakDoors = cast((data : Dynamic).autoBreakDoors, Bool);
     }
-
 }

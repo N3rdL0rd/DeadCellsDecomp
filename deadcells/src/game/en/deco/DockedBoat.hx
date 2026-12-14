@@ -1,21 +1,31 @@
+// This file has been completely decompiled.
 package en.deco;
 
-class DockedBoat extends en.Deco {
-    public static var __eclids: Array<Int>;
-    public static var __clid: Int;
+import shader.Reflected;
 
-    public function new(arg0: pr.Level = null, arg1: Int = 0, arg2: Int = 0, arg3: Float = 0., arg4: Float = 0.) {
-        super();
+class DockedBoat extends en.Deco {
+    public static var __eclids: Array<Int> = [54204, 56110, 38538];
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.DockedBoat);
+
+    public function new(lvl: pr.Level, x: Int, y: Int, xr: Float, yr: Float) {
+        super(lvl, x, y);
+        this.xr = xr;
+        this.yr = yr;
     }
 
     public override function initGfx(): Void {
+        super.initGfx();
+        super.initSprite(this._level.slib, "boatEndgame", 0.5, 1.0, Const.DP_FOREGROUND, null, null, null);
+        this.spr.blendMode = h2d.BlendMode.None;
+        (cast this.spr.addShader(new Reflected(this.cy * 24)) : Reflected);
+        this.isAlwaysUpdated = true;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        throw "stub: getEntityCLIDS not decompiled";
+        return en.deco.DockedBoat.__eclids;
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return en.deco.DockedBoat.__clid;
     }
 }

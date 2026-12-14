@@ -1,18 +1,29 @@
+// This file has been completely decompiled.
 package en;
 
+import level.LevelDisp;
+import level.LevelTypes.Marker;
+import libs.heaps.slib.AnimManager.SpriteLib;
+
 class GodRay extends en.LoreDeco {
-    public function new(arg0: level.LevelDisp, arg1: level.LevelTypes.Marker, arg2: Int, arg3: Int, arg4: Float, arg5: Float, arg6: Dynamic, arg7: Dynamic, arg8: Dynamic, arg9: Dynamic, arg10: Dynamic, arg11: Ref, arg12: Ref) {
-        super();
+    public function new(lDisp: LevelDisp, m: Marker, casePosX: Int, casePosY: Int, xr: Float, yr: Float, setFlags: Null<Int>, abortFlags: Null<Int>, onBounds: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void), _templateFlip: Null<Bool> = false, dir: Null<Int> = 1, ratio: Float = 0.5, reload: Bool = true) {
+        super(lDisp, m, casePosX, casePosY, xr, yr, setFlags, abortFlags, onBounds, _templateFlip, dir, ratio, reload);
     }
 
-    public override function getAtlas(): libs.heaps.slib.SpriteLib {
-        return Assets.tryGetAtlas(LevelGodRay);
+    public override function getAtlas(): SpriteLib {
+        return Assets.tryGetAtlas(DynamicLoadAtlas.LevelGodRay);
     }
-
 
     public override function addNormalMap(): Void {
     }
 
     public override function colorizeSprite(): Void {
+        var lightColor: String;
+        var darkColor: String = this.m.color;
+        if (this.m.color2 == null) {
+            lightColor = this.m.color;
+        } else {
+            lightColor = this.m.color2;
+        }
     }
 }

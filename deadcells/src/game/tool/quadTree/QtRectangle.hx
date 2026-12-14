@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tool.quadTree;
 
 class QtRectangle {
@@ -13,12 +14,14 @@ class QtRectangle {
         this.h = h;
     }
 
-
-    public function contains(arg0: tool.quadTree.QtPoint): Bool {
-        throw "stub: contains not decompiled";
+    public function contains(point: tool.quadTree.QtPoint): Bool {
+        return point.cx >= this.x && this.x + this.w >= point.cx && point.cy >= this.y && point.cy <= this.y + this.h;
     }
 
-    public function intersects(arg0: tool.quadTree.QtRectangle): Bool {
-        throw "stub: intersects not decompiled";
+    public function intersects(range: tool.quadTree.QtRectangle): Bool {
+        if (range.x < this.x + this.w && this.x < range.x + range.w && range.y < this.y + this.h && this.y < range.y + range.h) {
+            return true;
+        }
+        return false;
     }
 }

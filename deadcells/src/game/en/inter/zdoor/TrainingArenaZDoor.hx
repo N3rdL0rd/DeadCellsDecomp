@@ -1,21 +1,28 @@
+// This file has been completely decompiled.
 package en.inter.zdoor;
 
-class TrainingArenaZDoor extends en.inter.ZDoor {
-    public static var __clid: Int;
-    public static var __eclids: Array<Int>;
+import level.LevelMap;
+import libs.heaps.slib.AnimManager.SpriteLib;
 
-    public function new(arg0: pr.Level = null, arg1: Int = 0, arg2: Int = 0, arg3: level.LevelMap = null, arg4: Int = 0) {
-        super();
+class TrainingArenaZDoor extends en.inter.ZDoor {
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.zdoor.TrainingArenaZDoor);
+    public static var __eclids: Array<Int> = [24158, 3929, 47977, 38538];
+
+    public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int) {
+        super(lvl, x, y, destMap, linkId);
     }
 
     public override function initGfx(): Void {
+        super.initGfx();
+        var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
+        super.initSprite(loreAtlas, "porteTrainingRoom", 0.5, cast 1, this.backLayer, true, 0.85, loreAtlas.getNormalMapFromGroup("porteTrainingRoom"));
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return en.inter.zdoor.TrainingArenaZDoor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        throw "stub: getEntityCLIDS not decompiled";
+        return en.inter.zdoor.TrainingArenaZDoor.__eclids;
     }
 }

@@ -1,11 +1,13 @@
+// This file has been completely decompiled.
 package light;
 
-class SplatterCont extends light.DeferredSprite {
-    public static var GROUP: Int;
+import light.LightedLayers.DeferredSprite;
 
-    public function new(p: h2d.Object) {
+class SplatterCont extends DeferredSprite {
+    public static var GROUP: Int = 32;
+
+    public function new(p: h2d.Object<Dynamic>) {
         super(p);
-        this.groups = light.SplatterCont.GROUP;
+        this.groups = SplatterCont.GROUP;
     }
-
 }

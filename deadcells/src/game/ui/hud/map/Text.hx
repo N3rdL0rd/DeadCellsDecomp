@@ -1,10 +1,20 @@
+// This file has been completely decompiled.
 package ui.hud.map;
 
-class Text extends ui.Text {
-    public var fow: ui.hud.map.MapFow;
-    public var shader: shader.MiniMap.FowText;
+import shader.Macros.FowText;
+import ui.Text as Pkg_ui_Text;
+import ui.hud.map.MapFow;
 
-    public function new(arg0: h2d.Object = null, arg1: ui.hud.map.MapFow = null, arg2: String = null) {
-        super();
+class Text extends Pkg_ui_Text {
+    public var fow: MapFow;
+    public var shader: FowText;
+
+    public function new(p: h2d.Object<Dynamic>, fow: MapFow, str: String) {
+        super(p, false, null, 1.0, null, null);
+        super.set_text(str);
+        this.fow = fow;
+        this.shader = new FowText(fow.getTile().innerTex);
+        (cast super.addShader(this.shader) : FowText);
+        (cast this.background.addShader(this.shader) : FowText);
     }
 }

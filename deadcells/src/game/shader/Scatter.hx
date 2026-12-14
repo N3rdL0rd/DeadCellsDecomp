@@ -1,8 +1,10 @@
+// This file has been completely decompiled.
 package shader;
 
 class Scatter extends h3d.shader.ScreenShader {
-    public static var SRC: String;
+    public static var SRC: String = "oy4:namey14:shader.Scattery4:funsaoy3:retjy9:hxsl.Type:0:0y4:kindjy17:hxsl.FunctionKind:2:0y3:refoR0y8:__init__y2:idi-628R5jy12:hxsl.VarKind:6:0y4:typejR4:14:1aoR3r3y4:argsahghgy4:exproy1:poy3:mini330y3:maxi396y4:filey140:%2Fhome%2Fplaydibuild%2FDocuments%2Fdc-mp2c%2Fclient_20260616_101923%2F.haxelib%2Fheaps%2Fgit-haxe4%2C0%2C2%2Fh3d%2Fshader%2FScreenShader.hxgy1:tr3y1:ejy13:hxsl.TExprDef:4:1aoR14oR15i336R16i361R17R18gR19jR4:5:2i4jy12:hxsl.VecType:1:0R20jR21:5:3jy16:haxe.macro.Binop:4:0oR14oR15i336R16i348R17R18gR19r17R20jR21:1:1oR0y5:colorR9i-618y6:parentoR0y6:outputR9i-616R5jR10:4:0R11jR4:13:1aoR0y8:positionR9i-617R25r22R5r23R11jR4:5:2i4r16gr21hgR5r23R11r17ggoR14oR15i351R16i361R17R18gR19jR4:5:2i4r16R20jR21:1:1oR0y10:pixelColorR9i-619R5r23R11r31gggoR14oR15i367R16i390R17R18gR19jR4:5:2i2r16R20jR21:5:3r18oR14oR15i367R16i379R17R18gR19r37R20jR21:1:1oR0y12:calculatedUVR9i-620R5r23R11r37ggoR14oR15i382R16i390R17R18gR19jR4:5:2i2r16R20jR21:1:1oR0y2:uvR9i-614R25oR0y5:inputR9i-612R5jR10:1:0R11jR4:13:1aoR0R27R9i-613R25r46R5r47R11jR4:5:2i2r16gr45hgR5r47R11r44ggghgR12ahgoR3r3R5jR6:0:0R7oR0y6:vertexR9i-629R5r6R11jR4:14:1aoR3r3R12ahghgR13oR14oR15i420R16i504R17R18gR19r3R20jR21:4:1aoR14oR15i426R16i498R17R18gR19r26R20jR21:5:3r18oR14oR15i426R16i441R17R18gR19r26R20jR21:1:1r25goR14oR15i444R16i498R17R18gR19jR4:5:2i4r16R20jR21:8:2oR14oR15i444R16i448R17R18gR19jR4:14:1ahR20jR21:2:1jy12:hxsl.TGlobal:40:0gaoR14oR15i449R16i465R17R18gR19jR4:3:0R20jR21:9:2oR14oR15i449R16i463R17R18gR19r50R20jR21:1:1r49gajy14:hxsl.Component:0:0hgoR14oR15i467R16i491R17R18gR19r83R20jR21:5:3jR23:1:0oR14oR15i467R16i483R17R18gR19r83R20jR21:9:2oR14oR15i467R16i481R17R18gR19r50R20jR21:1:1r49gajR34:1:0hgoR14oR15i486R16i491R17R18gR19r83R20jR21:1:1oR0y5:flipYR9i-615R5jR10:2:0R11r83gggoR14oR15i493R16i494R17R18gR19r83R20jR21:0:1jy10:hxsl.Const:3:1zgoR14oR15i496R16i497R17R18gR19r83R20jR21:0:1jR36:3:1i1ghgghgR12ahgoR3r3R5jR6:1:0R7oR0y8:fragmentR9i-630R5r6R11jR4:14:1aoR3r3R12ahghgR13oR14oR15i342R16i858R17y25:src%2Fshader%2FScatter.hxgR19r3R20jR21:4:1aoR14oR15i348R16i385R17R38gR19r3R20jR21:7:2oR0y7:dtCoordR9i-631R5r23R11jR4:5:2i2r16goR14oR15i362R16i384R17R38gR19r132R20jR21:5:3jR23:3:0oR14oR15i362R16i370R17R38gR19r44R20jR21:1:1r45goR14oR15i373R16i384R17R38gR19jR4:5:2i2r16R20jR21:9:2oR14oR15i373R16i381R17R38gR19jR4:5:2i2r16R20jR21:1:1oR0y8:lightPosR9i-626R5r104R11r144ggar88r99hgggoR14oR15i390R16i411R17R38gR19r3R20jR21:7:2oR0y5:coordR9i-632R5r23R11r44goR14oR15i402R16i410R17R38gR19r44R20jR21:1:1r45ggoR14oR15i416R16i453R17R38gR19r132R20jR21:5:3jR23:20:1r92oR14oR15i416R16i423R17R38gR19r132R20jR21:1:1r131goR14oR15i427R16i453R17R38gR19r83R20jR21:5:3r92oR14oR15i427R16i443R17R38gR19r83R20jR21:5:3jR23:2:0oR14oR15i427R16i430R17R38gR19r83R20jR21:0:1jR36:3:1d1goR14oR15i433R16i443R17R38gR19r83R20jR21:8:2oR14oR15i433R16i443R17R38gR19jR4:14:1ahR20jR21:2:1jR33:36:0gaoR14oR15i433R16i443R17R38gR19jR4:1:0R20jR21:1:1oR0y10:numSamplesy10:qualifiersajy17:hxsl.VarQualifier:0:1nhR9i-621R5r104R11r184gghggoR14oR15i446R16i453R17R38gR19r83R20jR21:1:1oR0y7:densityR9i-624R5r104R11r83ggggoR14oR15i461R16i510R17R38gR19r3R20jR21:7:2oR0y6:rdecayR9i-633R5r23R11r83goR14oR15i474R16i509R17R38gR19r83R20jR21:5:3r135oR14oR15i474R16i475R17R38gR19r83R20jR21:0:1jR36:3:1i1goR14oR15i478R16i509R17R38gR19r83R20jR21:3:1oR14oR15i479R16i508R17R38gR19r83R20jR21:5:3r168oR14oR15i479R16i495R17R38gR19r83R20jR21:5:3r92oR14oR15i479R16i490R17R38gR19r83R20jR21:3:1oR14oR15i480R16i489R17R38gR19r83R20jR21:5:3r135oR14oR15i480R16i481R17R38gR19r83R20jR21:0:1jR36:3:1i1goR14oR15i484R16i489R17R38gR19r83R20jR21:1:1oR0y5:decayR9i-623R5r104R11r83ggggoR14oR15i493R16i495R17R38gR19r83R20jR21:0:1jR36:3:1i64ggoR14oR15i498R16i508R17R38gR19r83R20jR21:8:2oR14oR15i498R16i508R17R38gR19jR4:14:1ahR20jR21:2:1r179gaoR14oR15i498R16i508R17R38gR19r184R20jR21:1:1r185ghgggggoR14oR15i515R16i554R17R38gR19r3R20jR21:7:2oR0y7:rweightR9i-634R5r23R11r83goR14oR15i529R16i553R17R38gR19r83R20jR21:5:3r168oR14oR15i529R16i540R17R38gR19r83R20jR21:5:3r92oR14oR15i529R16i535R17R38gR19r83R20jR21:1:1oR0y6:weightR9i-625R5r104R11r83ggoR14oR15i538R16i540R17R38gR19r83R20jR21:0:1jR36:3:1i64ggoR14oR15i543R16i553R17R38gR19r83R20jR21:8:2oR14oR15i543R16i553R17R38gR19jR4:14:1ahR20jR21:2:1r179gaoR14oR15i543R16i553R17R38gR19r184R20jR21:1:1r185ghgggoR14oR15i559R16i580R17R38gR19r3R20jR21:7:2oR0y10:decayValueR9i-635R5r23R11r83goR14oR15i576R16i579R17R38gR19r83R20jR21:0:1jR36:3:1d1ggoR14oR15i587R16i608R17R38gR19r3R20jR21:7:2oR0R24R9i-636R5r23R11jR4:5:2i3r16goR14oR15i600R16i607R17R38gR19r288R20jR21:8:2oR14oR15i600R16i604R17R38gR19jR4:14:1ahR20jR21:2:1jR33:39:0gaoR14oR15i605R16i606R17R38gR19r83R20jR21:0:1jR36:3:1zghggoR14oR15i613R16i634R17R38gR19r3R20jR21:7:2oR0y6:sampleR9i-637R5r23R11jR4:5:2i3r16goR14oR15i626R16i633R17R38gR19r307R20jR21:8:2oR14oR15i626R16i630R17R38gR19r294R20jR21:2:1r295gaoR14oR15i631R16i632R17R38gR19r83R20jR21:0:1jR36:3:1zghggoR14oR15i639R16i805R17R38gR19r3R20jR21:13:3oR0y1:iR9i-638R5r23R11r184goR14oR15i649R16i663R17R38gR19jR4:15:2r184jy13:hxsl.SizeDecl:0:1zR20jR21:5:3jR23:21:0oR14oR15i649R16i653R17R38gR19r184R20jR21:0:1jR36:2:1zgoR14oR15i653R16i663R17R38gR19r184R20jR21:1:1r185ggoR14oR15i665R16i805R17R38gR19r3R20jR21:4:1aoR14oR15i672R16i688R17R38gR19r44R20jR21:5:3jR23:20:1r135oR14oR15i672R16i677R17R38gR19r44R20jR21:1:1r153goR14oR15i681R16i688R17R38gR19r132R20jR21:1:1r131ggoR14oR15i695R16i749R17R38gR19r307R20jR21:5:3r18oR14oR15i695R16i701R17R38gR19r307R20jR21:1:1r306goR14oR15i704R16i749R17R38gR19jR4:5:2i3r16R20jR21:5:3r92oR14oR15i704R16i739R17R38gR19r356R20jR21:5:3r92oR14oR15i704R16i726R17R38gR19r356R20jR21:9:2oR14oR15i704R16i722R17R38gR19jR4:5:2i4r16R20jR21:8:2oR14oR15i704R16i711R17R38gR19jR4:14:1aoR3r363R12aoR0y1:_R11jR4:10:0goR0R30R11jR4:5:2i2r16ghghR20jR21:2:1jR33:33:0gaoR14oR15i704R16i711R17R38gR19r370R20jR21:1:1oR0y7:textureR9i-627R5r104R11r370ggoR14oR15i716R16i721R17R38gR19r44R20jR21:1:1r153ghgar88r99jR34:2:0hgoR14oR15i729R16i739R17R38gR19r83R20jR21:1:1r279ggoR14oR15i742R16i749R17R38gR19r83R20jR21:1:1r249gggoR14oR15i756R16i771R17R38gR19r288R20jR21:5:3jR23:20:1jR23:0:0oR14oR15i756R16i761R17R38gR19r288R20jR21:1:1r287goR14oR15i765R16i771R17R38gR19r307R20jR21:1:1r306ggoR14oR15i778R16i798R17R38gR19r83R20jR21:5:3jR23:20:1r92oR14oR15i778R16i788R17R38gR19r83R20jR21:1:1r279goR14oR15i792R16i798R17R38gR19r83R20jR21:1:1r199gghggoR14oR15i810R16i852R17R38gR19r17R20jR21:5:3r18oR14oR15i810R16i822R17R38gR19r17R20jR21:1:1r21goR14oR15i825R16i852R17R38gR19jR4:5:2i4r16R20jR21:8:2oR14oR15i825R16i829R17R38gR19r77R20jR21:2:1r78gaoR14oR15i830R16i846R17R38gR19r288R20jR21:5:3r92oR14oR15i830R16i835R17R38gR19r288R20jR21:1:1r287goR14oR15i838R16i846R17R38gR19r83R20jR21:1:1oR0y8:exposureR9i-622R5r104R11r83gggoR14oR15i848R16i851R17R38gR19r83R20jR21:0:1jR36:3:1d1ghgghgR12ahghy4:varsar46r103r22r32r40r185r439r222r193r256r145r379r5r58r121hg";
     public static var _SHADER: hxsl.SharedShader;
+
     public var numSamples__: Int;
     public var exposure__: Float;
     public var decay__: Float;
@@ -12,17 +14,73 @@ class Scatter extends h3d.shader.ScreenShader {
     public var texture__: h3d.mat.Texture;
 
     public function new() {
+        this.lightPos__ = new h3d.Vector();
+        this.weight__ = 0.0;
+        this.density__ = 0.0;
+        this.decay__ = 0.0;
+        this.exposure__ = 0.0;
+        this.numSamples__ = 0;
         super();
+        this.constModified = true;
+        this.numSamples__ = 64;
+        this.exposure__ = 0.05;
+        this.decay__ = 0.95;
+        this.density__ = 0.9;
+        this.weight__ = 1.0;
+        var lightPos__2: h3d.Vector = this.lightPos__;
+        lightPos__2.x = 0.5;
+        lightPos__2.y = 0.5;
+        lightPos__2.z = 0.0;
+        lightPos__2.w = 1.0;
     }
 
-    public override function updateConstants(arg0: hxsl.Globals): Void {
+    public override function updateConstants(globals: hxsl.Globals): Void {
+        this.constBits = 0;
+        var v: Int = this.numSamples__;
+        if (v >>> 8 != 0) {
+            throw 'numSamples is out of range $v>${255}';
+        }
+        this.constBits = this.constBits | v;
+        super.updateConstantsFinal(globals);
     }
 
-    public override function getParamValue(arg0: Int): Dynamic {
-        throw "stub: getParamValue not decompiled";
+    public override function getParamValue(index: Int): Dynamic {
+        switch (index) {
+            case 0:
+                return this.flipY__;
+            case 1:
+                return this.numSamples__;
+            case 2:
+                return this.exposure__;
+            case 3:
+                return this.decay__;
+            case 4:
+                return this.density__;
+            case 5:
+                return this.weight__;
+            case 6:
+                return this.lightPos__;
+            case 7:
+                return this.texture__;
+            default:
+                return null;
+        }
     }
 
-    public override function getParamFloatValue(arg0: Int): Float {
-        throw "stub: getParamFloatValue not decompiled";
+    public override function getParamFloatValue(index: Int): Float {
+        switch (index) {
+            case 0:
+                return this.flipY__;
+            case 2:
+                return this.exposure__;
+            case 3:
+                return this.decay__;
+            case 4:
+                return this.density__;
+            case 5:
+                return this.weight__;
+            default:
+                return 0.0;
+        }
     }
 }

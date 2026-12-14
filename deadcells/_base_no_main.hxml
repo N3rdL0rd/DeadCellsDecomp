@@ -1,12 +1,7 @@
 -cp src/game
+-cp src/vendor
+-D hl_check_align
 
 -lib castle
--lib heaps
 -lib hscript
--lib hxbit
--lib format
--lib deepnightLibs
--lib ldtk-haxe-api
--lib heaps-aseprite
 -lib hlsteam
--lib hlchroma

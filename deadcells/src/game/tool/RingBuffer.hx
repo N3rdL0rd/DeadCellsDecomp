@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tool;
 
 class RingBuffer {
@@ -7,20 +8,48 @@ class RingBuffer {
     public var indexEnd: Int;
     public var curIndex: Int;
 
-    public function new(arg0: Int = 0) {
+    public function new(size: Int) {
+        this.size = size;
+        var var4: Array<Dynamic> = [];
+        if ((0 : UInt) < (size : UInt)) {
+            var4[size - 1] = null;
+        }
+        this.vector = var4;
+        this.indexStart = 0;
+        this.indexEnd = 0;
+        this.curIndex = 0;
     }
 
     public function incrementStart(): Void {
+        this.indexStart++;
+        var var4: Bool = (this.indexStart : UInt) >= (this.size : UInt);
+        if (var4) {
+            this.indexStart = 0;
+        }
+        this.curIndex = this.indexStart;
     }
 
     public function incrementEnd(): Void {
+        this.indexEnd++;
+        var var4: Bool = (this.indexEnd : UInt) >= (this.size : UInt);
+        if (var4) {
+            this.indexEnd = 0;
+        }
     }
 
     public function incrementCurIndex(): Void {
+        this.curIndex++;
+        var var4: Bool = (this.curIndex : UInt) >= (this.size : UInt);
+        if (var4) {
+            this.curIndex = 0;
+        }
     }
 
-    public function precedes(arg0: Int, arg1: Int): Bool {
-        throw "stub: precedes not decompiled";
+    public function precedes(a: Int, b: Int): Bool {
+        if (b == 0) {
+            return a == this.size - 1;
+        }
+        return a == b - 1;
     }
 
     public function hasNext(): Bool {
@@ -31,20 +60,31 @@ class RingBuffer {
         return r;
     }
 
-
-    public function next(): Dynamic {
+    public function next<T>(): T {
         var element: Dynamic = this.vector[this.curIndex];
         this.incrementCurIndex();
-        return element;
+        return cast element;
     }
-
 
     public function reset(): Void {
+        this.curIndex = this.indexStart = this.indexEnd;
     }
 
-    public function push(arg0: Dynamic): Void {
+    public function push(newElement: Dynamic): Void {
+        this.vector[this.indexEnd] = newElement;
+        this.incrementEnd();
+        if (this.indexEnd == this.indexStart) {
+            this.incrementStart();
+            if (this.onBufferFull != null) {
+                this.onBufferFull();
+            }
+        } else {
+            if (this.precedes(this.indexEnd, this.indexStart) && this.onBufferFull != null) {
+                this.onBufferFull();
+            }
+        }
     }
 
-    public function onBufferFull(): Void {
+    public dynamic function onBufferFull(): Void {
     }
 }

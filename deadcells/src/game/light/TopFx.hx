@@ -1,11 +1,13 @@
+// This file has been completely decompiled.
 package light;
 
-class TopFx extends light.DeferredSprite {
-    public static var GROUP: Int;
+import light.LightedLayers.DeferredSprite;
 
-    public function new(p: h2d.Object) {
+class TopFx extends DeferredSprite {
+    public static var GROUP: Int = 16;
+
+    public function new(p: h2d.Object<Dynamic>) {
         super(p);
-        this.groups = light.TopFx.GROUP;
+        this.groups = TopFx.GROUP;
     }
-
 }

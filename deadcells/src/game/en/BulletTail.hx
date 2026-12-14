@@ -1,10 +1,10 @@
+// This file has been completely decompiled.
 package en;
 
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
 enum BulletTail {
-	None;
-	Line(p0:Dynamic, p1:Dynamic, p2:Dynamic);
-	Dots(p0:Dynamic);
-	LineDots(p0:Dynamic);
-	Custom(p0:Dynamic, p1:Dynamic, p2:Dynamic, p3:Dynamic);
+    None;
+    Line(arg0: Int, arg1: Float, arg2: Null<Float>);
+    Dots(arg0: Int);
+    LineDots(arg0: Int);
+    Custom(arg0: String, arg1: Int, arg2: Float, arg3: Null<Float>);
 }

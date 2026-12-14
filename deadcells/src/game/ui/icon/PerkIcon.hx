@@ -1,7 +1,15 @@
+// This file has been completely decompiled.
 package ui.icon;
 
-class PerkIcon extends ui.icon.Icon {
-    public function new(arg0: String = null, arg1: h2d.Tile = null, arg2: h2d.Object = null) {
-        super();
+import shader.GradientHiLo;
+import ui.icon.Icon;
+
+class PerkIcon extends Icon {
+    public function new(tierKind: String, fgTile: h2d.Tile, parent: h2d.Object<Dynamic>) {
+        var bgTile: h2d.Tile = Assets.ui.getTile("perkBg", 0, 0.0, 0.0, null);
+        super(bgTile, parent);
+        var gradientHiLo: GradientHiLo = new GradientHiLo(0, Main.ME.options.getTierColor(tierKind), null);
+        (cast super.addShader(gradientHiLo) : GradientHiLo);
+        super.addForeground(fgTile);
     }
 }

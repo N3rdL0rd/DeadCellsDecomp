@@ -1,5 +1,5 @@
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
+// This file has been completely decompiled.
 enum UserFlag {
-	CollectorMet;
-	CollectorLeft;
+    CollectorMet;
+    CollectorLeft;
 }

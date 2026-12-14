@@ -1,21 +1,21 @@
+// This file has been completely decompiled.
 package spine;
 
 class AnimationStateData {
     public var skeletonData: spine.SkeletonData;
     public var animationToMixTime: haxe.ds.IntMap<Dynamic>;
-    public var tempAnimationStateDataKey: spine.AnimationStateDataKey;
+    public var tempAnimationStateDataKey: spine.AnimationStateData.AnimationStateDataKey;
     public var defaultMix: Float;
 
     public function new(skeletonData: spine.SkeletonData) {
         this.defaultMix = 0.0;
-        this.tempAnimationStateDataKey = new spine.AnimationStateDataKey();
-        this.animationToMixTime = new haxe.ds.IntMap();
+        this.tempAnimationStateDataKey = new spine.AnimationStateData.AnimationStateDataKey();
+        this.animationToMixTime = new haxe.ds.IntMap<Dynamic>();
         if (skeletonData == null) {
             throw new spine.support.error.IllegalArgumentException("skeletonData cannot be null.");
         }
         this.skeletonData = skeletonData;
     }
-
 }
 
 class AnimationStateDataKey {
@@ -26,11 +26,9 @@ class AnimationStateDataKey {
         this.a2 = null;
     }
 
-
     public function getHashCode(): Int {
         return 31 * (31 + this.a1.hashCode) + this.a2.hashCode;
     }
-
 
     public function equals(obj: Dynamic): Bool {
         if (this == obj) {
@@ -39,7 +37,7 @@ class AnimationStateDataKey {
         if (obj == null) {
             return false;
         }
-        var other: spine.AnimationStateDataKey = obj;
+        var other: spine.AnimationStateData.AnimationStateDataKey = obj;
         if (this.a1 == null) {
             if (other.a1 != null) {
                 return false;
@@ -60,5 +58,4 @@ class AnimationStateDataKey {
         }
         return true;
     }
-
 }

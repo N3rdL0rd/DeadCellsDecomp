@@ -1,6 +1,6 @@
+// This file has been completely decompiled.
 package parallax;
 
-// enum recovered from hlboot.dat via crashlink.
 enum ScrollingDir {
-	BottomToTop;
+    BottomToTop;
 }

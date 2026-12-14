@@ -1,18 +1,27 @@
+// This file has been completely decompiled.
 package light;
 
-class Water extends light.DeferredSprite {
-    public static var GROUP: Int;
-    public var stepSize: Int;
-    public var shader: shader.SSReflection;
+import light.LightedLayers.DeferredSprite;
+import shader.SSReflection;
 
-    public function new(p: h2d.Object) {
+class Water extends DeferredSprite {
+    public static var GROUP: Int = 8;
+
+    public var stepSize: Int;
+    public var shader: SSReflection;
+
+    public function new(p: h2d.Object<Dynamic>) {
         this.stepSize = 24;
         super(p);
-        this.groups = light.Water.GROUP;
-        this.shader = new shader.SSReflection();
+        this.groups = Water.GROUP;
+        this.shader = new SSReflection();
     }
 
-
-    public override function sync(arg0: h2d.RenderContext): Void {
+    public override function sync(ctx: h2d.RenderContext): Void {
+        super.sync(ctx);
+        this.shader.time__ = pr.Game.ME.ftime / hxd.Timer.wantedFPS;
+        if (this.lightedLayers != null) {
+            this.shader.stepSize__ = this.stepSize / this.lightedLayers.maxHei;
+        }
     }
 }

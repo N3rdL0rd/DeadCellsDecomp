@@ -1,23 +1,41 @@
+// This file has been completely decompiled.
 package shader;
 
 class Consume extends hxsl.Shader {
-    public static var SRC: String;
+    public static var SRC: String = "oy4:namey14:shader.Consumey4:funsaoy3:retjy9:hxsl.Type:0:0y4:kindjy17:hxsl.FunctionKind:1:0y3:refoR0y8:fragmenty2:idi-1056R5jy12:hxsl.VarKind:6:0y4:typejR4:14:1aoR3r3y4:argsahghgy4:exproy1:poy3:mini215y3:maxi538y4:filey25:src%2Fshader%2FConsume.hxgy1:tr3y1:ejy13:hxsl.TExprDef:4:1aoR14oR15i220R16i260R17R18gR19r3R20jR21:7:2oR0y4:holeR9i-1057R5jR10:4:0R11jR4:3:0goR14oR15i231R16i259R17R18gR19r18R20jR21:9:2oR14oR15i231R16i257R17R18gR19jR4:5:2i4jy12:hxsl.VecType:1:0R20jR21:8:2oR14oR15i231R16i234R17R18gR19jR4:14:1aoR3r24R12aoR0y1:_R11jR4:10:0goR0y2:uvR11jR4:5:2i2r23ghghR20jR21:2:1jy12:hxsl.TGlobal:33:0gaoR14oR15i231R16i234R17R18gR19r31R20jR21:1:1oR0y3:mapR9i-1052R5jR10:2:0R11r31ggoR14oR15i239R16i256R17R18gR19jR4:5:2i2r23R20jR21:9:2oR14oR15i239R16i253R17R18gR19jR4:5:2i4r23R20jR21:1:1oR0y14:spritePositionR9i-1055R5r17R11r48ggajy14:hxsl.Component:0:0jR29:1:0hghgar52hggoR14oR15i264R16i286R17R18gR19r18R20jR21:5:3jy16:haxe.macro.Binop:20:1jR30:1:0oR14oR15i264R16i278R17R18gR19r18R20jR21:9:2oR14oR15i264R16i276R17R18gR19jR4:5:2i4r23R20jR21:1:1oR0y12:textureColorR9i-1054R5r17R11r67ggajR29:3:0hgoR14oR15i282R16i286R17R18gR19r18R20jR21:1:1r16ggoR14oR15i292R16i335R17R18gR19r3R20jR21:7:2oR0y6:sampleR9i-1058R5r17R11jR4:5:2i2r23goR14oR15i305R16i334R17R18gR19r80R20jR21:9:2oR14oR15i305R16i331R17R18gR19r24R20jR21:8:2oR14oR15i305R16i308R17R18gR19jR4:14:1aoR3r24R12aoR0R24R11r31gr32hghR20jR21:2:1r35gaoR14oR15i305R16i308R17R18gR19r31R20jR21:1:1r40goR14oR15i313R16i330R17R18gR19jR4:5:2i2r23R20jR21:9:2oR14oR15i313R16i327R17R18gR19r48R20jR21:1:1r49gar52r53hghgar52r53hggoR14oR15i339R16i399R17R18gR19r3R20jR21:7:2oR0y6:borderR9i-1059R5r17R11r18goR14oR15i352R16i398R17R18gR19r18R20jR21:5:3r61oR14oR15i352R16i381R17R18gR19r18R20jR21:8:2oR14oR15i352R16i360R17R18gR19jR4:14:1aoR3r18R12aoR0y5:valueR11r18ghghR20jR21:2:1jR26:51:0gaoR14oR15i361R16i380R17R18gR19r18R20jR21:5:3jR30:3:0oR14oR15i361R16i369R17R18gR19r18R20jR21:9:2oR14oR15i361R16i367R17R18gR19r80R20jR21:1:1r79gar52hgoR14oR15i372R16i380R17R18gR19r18R20jR21:9:2oR14oR15i372R16i378R17R18gR19r80R20jR21:1:1r79gar53hgghgoR14oR15i384R16i398R17R18gR19r18R20jR21:9:2oR14oR15i384R16i396R17R18gR19r67R20jR21:1:1r68gar71hgggoR14oR15i403R16i436R17R18gR19r18R20jR21:5:3jR30:4:0oR14oR15i403R16i409R17R18gR19r18R20jR21:1:1r111goR14oR15i412R16i436R17R18gR19r18R20jR21:10:3oR14oR15i412R16i424R17R18gR19jR4:2:0R20jR21:5:3jR30:7:0oR14oR15i412R16i418R17R18gR19r18R20jR21:1:1r111goR14oR15i421R16i424R17R18gR19r18R20jR21:0:1jy10:hxsl.Const:3:1d0.5ggoR14oR15i427R16i430R17R18gR19r18R20jR21:0:1jR35:3:1d1goR14oR15i433R16i436R17R18gR19r18R20jR21:0:1jR35:3:1d0gggoR14oR15i441R16i458R17R18gR19r18R20jR21:5:3jR30:20:1r61oR14oR15i441R16i447R17R18gR19r18R20jR21:1:1r111goR14oR15i451R16i458R17R18gR19r18R20jR21:1:1oR0y7:useGlowR9i-1053R5r41R11r18gggoR14oR15i464R16i533R17R18gR19jR4:5:2i3r23R20jR21:5:3r156oR14oR15i464R16i480R17R18gR19r197R20jR21:9:2oR14oR15i464R16i476R17R18gR19r67R20jR21:1:1r68gar52r53jR29:2:0hgoR14oR15i483R16i533R17R18gR19jR4:5:2i3r23R20jR21:8:2oR14oR15i483R16i486R17R18gR19jR4:14:1aoR3r208R12aoR0y1:xR11r208goR0y1:yR11r208goR0y1:aR11r18ghghR20jR21:2:1jR26:24:0gaoR14oR15i487R16i503R17R18gR19jR4:5:2i3r23R20jR21:9:2oR14oR15i487R16i499R17R18gR19r67R20jR21:1:1r68gar52r53r204hgoR14oR15i505R16i524R17R18gR19jR4:5:2i3r23R20jR21:8:2oR14oR15i505R16i509R17R18gR19jR4:14:1ahR20jR21:2:1jR26:39:0gaoR14oR15i510R16i513R17R18gR19r18R20jR21:0:1jR35:3:1d1goR14oR15i515R16i518R17R18gR19r18R20jR21:0:1jR35:3:1d0goR14oR15i520R16i523R17R18gR19r18R20jR21:0:1jR35:3:1d1ghgoR14oR15i526R16i532R17R18gR19r18R20jR21:1:1r111ghgghgR12ahghy4:varsar40r192r68r49r5hg";
     public static var _SHADER: hxsl.SharedShader;
+
     public var map__: h3d.mat.Texture;
     public var useGlow__: Float;
 
-    public function new(arg0: h3d.mat.Texture, arg1: Bool) {
+    public function new(map: h3d.mat.Texture, glow: Bool) {
+        this.useGlow__ = 0.0;
         super();
+        this.map__ = map;
+        this.useGlow__ = (glow ? 1.0 : 0.0);
+        this.priority = 30;
     }
 
-    public override function updateConstants(arg0: hxsl.Globals): Void {
+    public override function updateConstants(globals: hxsl.Globals): Void {
+        this.constBits = 0;
+        super.updateConstantsFinal(globals);
     }
 
-    public override function getParamValue(arg0: Int): Dynamic {
-        throw "stub: getParamValue not decompiled";
+    public override function getParamValue(index: Int): Dynamic {
+        switch (index) {
+            case 0:
+                return this.map__;
+            case 1:
+                return this.useGlow__;
+            default:
+                return null;
+        }
     }
 
-    public override function getParamFloatValue(arg0: Int): Float {
-        throw "stub: getParamFloatValue not decompiled";
+    public override function getParamFloatValue(index: Int): Float {
+        if (index == 1) {
+            return this.useGlow__;
+        }
+        return 0.0;
     }
 }

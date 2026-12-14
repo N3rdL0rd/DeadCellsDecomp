@@ -1,10 +1,12 @@
+// This file has been completely decompiled.
 package tool.signals;
 
+import libs.signals.Signal1;
+
 class GameSignals {
-    public var heroInitDone: libs.signals.Signal1;
+    public var heroInitDone: Signal1;
 
     public function new() {
-        this.heroInitDone = new libs.signals.Signal1();
+        this.heroInitDone = new Signal1();
     }
-
 }

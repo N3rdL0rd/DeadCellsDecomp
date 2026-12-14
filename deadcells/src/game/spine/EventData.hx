@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package spine;
 
 class EventData {
@@ -14,5 +15,4 @@ class EventData {
         }
         this.name = name;
     }
-
 }

@@ -1,15 +1,15 @@
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
+// This file has been completely decompiled.
 enum LootType {
-	MoneyGold(p0:Dynamic);
-	MoneyGem(p0:Dynamic);
-	GenericCell;
-	GenericCellBonus;
-	Blueprint(p0:Dynamic);
-	InvItem(p0:Dynamic);
-	Ammo(p0:Dynamic, p1:Dynamic);
-	LeechDrop;
-	HealDrop(p0:Dynamic);
-	MoneyGoldCombo(p0:Dynamic);
-	MoneyGemCombo(p0:Dynamic);
-	Heart(p0:Dynamic);
+    @dropPrio(6) MoneyGold(arg0: Int);
+    @dropPrio(6) MoneyGem(arg0: Int);
+    @dropPrio(4) GenericCell;
+    @dropPrio(5) GenericCellBonus;
+    @dropPrio(1) Blueprint(arg0: String);
+    @dropPrio(0) InvItem(arg0: tool.InventItem);
+    @dropPrio(7) Ammo(arg0: tool.InventItem, arg1: String);
+    @dropPrio(7) LeechDrop;
+    @dropPrio(7) HealDrop(arg0: Float);
+    @dropPrio(0) MoneyGoldCombo(arg0: Int);
+    @dropPrio(0) MoneyGemCombo(arg0: Int);
+    @dropPrio(3) Heart(arg0: Bool);
 }

@@ -1,7 +1,7 @@
+// This file has been completely decompiled.
 package tool;
 
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
 enum ChainMode {
-	ForwardKinematic;
-	InverseKinematic;
+    ForwardKinematic;
+    InverseKinematic;
 }

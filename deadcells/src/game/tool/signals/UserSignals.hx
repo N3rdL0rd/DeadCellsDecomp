@@ -1,10 +1,12 @@
+// This file has been completely decompiled.
 package tool.signals;
 
+import libs.signals.Signal1;
+
 class UserSignals {
-    public var itemUnlocked: libs.signals.Signal1;
+    public var itemUnlocked: Signal1;
 
     public function new() {
-        this.itemUnlocked = new libs.signals.Signal1();
+        this.itemUnlocked = new Signal1();
     }
-
 }

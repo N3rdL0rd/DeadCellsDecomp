@@ -1,11 +1,11 @@
+// This file has been completely decompiled.
 package tool;
 
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
 enum HeadMode {
-	None;
-	Normal;
-	NormalNoEye;
-	EyeOnly;
-	Fire(p0:Dynamic, p1:Dynamic);
-	Electric(p0:Dynamic, p1:Dynamic);
+    None;
+    Normal;
+    NormalNoEye;
+    EyeOnly;
+    Fire(arg0: Int, arg1: Int);
+    Electric(arg0: Int, arg1: Int);
 }

@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tiled;
 
 class TmxBaseLayer extends tiled.TmxBaseObject {
@@ -18,5 +19,4 @@ class TmxBaseLayer extends tiled.TmxBaseObject {
         this.offsetY = 0.0;
         this.opacity = 1.0;
     }
-
 }

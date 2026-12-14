@@ -1,0 +1,2323 @@
+diff --git a/cdb/Data.hx b/cdb/Data.hx
+--- a/cdb/Data.hx
++++ b/cdb/Data.hx
+@@ -42,44 +42,44 @@
+ #else
+ @:enum
+ abstract DisplayType(Int) {
+-	var Default = 0;
+-	var Percent = 1;
++	public var Default = 0;
++	public var Percent = 1;
+ }
+ @:enum
+ abstract ColumnKind(String) {
+-	var Localizable = "localizable";
+-	var Script = "script";
++	public var Localizable = "localizable";
++	public var Script = "script";
+ }
+ #end
+ 
+ typedef Column = {
+-	var name : String;
+-	var type : ColumnType;
+-	var typeStr : String;
+-	@:optional var opt : Bool;
+-	@:optional var display : DisplayType;
+-	@:optional var kind : ColumnKind;
++	public var name : String;
++	public var type : ColumnType;
++	public var typeStr : String;
++	@:optional public var opt : Bool;
++	@:optional public var display : DisplayType;
++	@:optional public var kind : ColumnKind;
+ }
+ 
+ @:enum abstract LayerMode(String) {
+-	var Tiles = "tiles";
+-	var Ground = "ground";
+-	var Objects = "objects";
++	public var Tiles = "tiles";
++	public var Ground = "ground";
++	public var Objects = "objects";
+ }
+ 
+ typedef LayerProps = {
+-	var alpha : Float;
+-	@:optional var mode : LayerMode;
+-	@:optional var color : Int;
++	public var alpha : Float;
++	@:optional public var mode : LayerMode;
++	@:optional public var color : Int;
+ }
+ 
+ @:enum abstract TileMode(String) {
+-	var Tile = "tile";
+-	var Ground = "ground";
+-	var Border = "border";
+-	var Object = "object";
+-	var Group = "group";
+-	function new(s) {
++	public var Tile = "tile";
++	public var Ground = "ground";
++	public var Border = "border";
++	public var Object = "object";
++	public var Group = "group";
++	public function new(s) {
+ 		this = s;
+ 	}
+ 	public static function ofString( s : String ) {
+@@ -100,52 +100,52 @@
+ };
+ 
+ typedef TilesetProps = {
+-	var stride : Int;
+-	var sets : Array<{ x : Int, y : Int, w : Int, h : Int, t : TileMode, opts : TileModeOptions }>;
+-	var props : Array<Dynamic>;
++	public var stride : Int;
++	public var sets : Array<{ x : Int, y : Int, w : Int, h : Int, t : TileMode, opts : TileModeOptions }>;
++	public var props : Array<Dynamic>;
+ }
+ 
+ typedef LevelProps = {
+-	@:optional var tileSize : Int;
+-	@:optional var layers : Array<{ l : String, p : LayerProps }>;
++	@:optional public var tileSize : Int;
++	@:optional public var layers : Array<{ l : String, p : LayerProps }>;
+ }
+ 
+ typedef LevelsProps = {
+-	var tileSets : Dynamic<TilesetProps>;
++	public var tileSets : Dynamic<TilesetProps>;
+ }
+ 
+ typedef SheetProps = {
+-	@:optional var displayColumn : Null<String>;
+-	@:optional var displayIcon : Null<String>;
+-	@:optional var separatorTitles : Array<String>;
+-	@:optional var hide : Bool;
+-	@:optional var isProps : Bool;
+-	@:optional var hasIndex : Bool;
+-	@:optional var hasGroup : Bool;
+-	@:optional var level : LevelsProps;
++	@:optional public var displayColumn : Null<String>;
++	@:optional public var displayIcon : Null<String>;
++	@:optional public var separatorTitles : Array<String>;
++	@:optional public var hide : Bool;
++	@:optional public var isProps : Bool;
++	@:optional public var hasIndex : Bool;
++	@:optional public var hasGroup : Bool;
++	@:optional public var level : LevelsProps;
+ }
+ 
+ typedef SheetData = {
+-	var name : String;
+-	var columns : Array<Column>;
+-	var lines : Array<Dynamic>;
+-	var props : SheetProps;
+-	var separators : Array<Int>;
++	public var name : String;
++	public var columns : Array<Column>;
++	public var lines : Array<Dynamic>;
++	public var props : SheetProps;
++	public var separators : Array<Int>;
+ }
+ 
+ typedef CustomTypeCase = {
+-	var name : String;
+-	var args : Array<Column>;
++	public var name : String;
++	public var args : Array<Column>;
+ }
+ 
+ typedef CustomType = {
+-	var name : String;
+-	var cases : Array<CustomTypeCase>;
++	public var name : String;
++	public var cases : Array<CustomTypeCase>;
+ }
+ 
+ typedef Data = {
+-	@:optional var format : String;
+-	var sheets : Array<SheetData>;
+-	var customTypes : Array<CustomType>;
+-	var compress : Bool;
++	@:optional public var format : String;
++	public var sheets : Array<SheetData>;
++	public var customTypes : Array<CustomType>;
++	public var compress : Bool;
+ }
+diff --git a/cdb/Database.hx b/cdb/Database.hx
+--- a/cdb/Database.hx
++++ b/cdb/Database.hx
+@@ -22,8 +22,8 @@
+ 
+ class Database {
+ 
+-	var smap : Map<String, Sheet>;
+-	var tmap : Map<String, CustomType>;
++	public var smap : Map<String, Sheet>;
++	public var tmap : Map<String, CustomType>;
+ 	public var data : cdb.Data;
+ 
+ 	public var sheets(default, null) : Array<Sheet>;
+@@ -44,11 +44,11 @@
+ 	}
+ 
+ 
+-	function get_isMultifile() return data.format == MultifileLoadSave.MULTIFILE_FORMAT;
++	public function get_isMultifile() return data.format == MultifileLoadSave.MULTIFILE_FORMAT;
+ 
+-	inline function get_compress() return data.compress;
++	public inline function get_compress() return data.compress;
+ 
+-	function set_compress(b) {
++	public function set_compress(b) {
+ 		if( data.compress == b )
+ 			return b;
+ 		data.compress = b;
+@@ -91,7 +91,7 @@
+ 		return _getNestedSheetAndRow(pos)[0];
+ 	}
+ 
+-	private function _getNestedSheetAndRow(pos : NestedRowPos) {
++	public function _getNestedSheetAndRow(pos : NestedRowPos) {
+ 		var row : Dynamic;
+ 
+ 		var subtable = getSheet(pos[0].col).lines;
+@@ -162,7 +162,7 @@
+ 		return true;
+ 	}
+ 
+-	function addSheet( s : cdb.Data.SheetData, ?index : Int ) : Sheet {
++	public function addSheet( s : cdb.Data.SheetData, ?index : Int ) : Sheet {
+ 		var sobj = new Sheet(this, s);
+ 		if( index != null )
+ 			data.sheets.insert(index, s);
+@@ -245,7 +245,7 @@
+ 		cleanLayers();
+ 	}
+ 
+-	function cleanLayers() {
++	public function cleanLayers() {
+ 		var count = 0;
+ 		for( s in sheets ) {
+ 			if( s.props.level == null ) continue;
+@@ -273,7 +273,7 @@
+ 		return count;
+ 	}
+ 
+-	private function prepForSaving() {
++	public function prepForSaving() {
+ 		// process
+ 		for( s in sheets ) {
+ 			// clean props
+@@ -705,7 +705,7 @@
+ 		}
+ 	}
+ 
+-	function valueToString( v : Dynamic ) {
++	public function valueToString( v : Dynamic ) {
+ 		switch (Type.typeof(v)) {
+ 		case TNull:
+ 			return "null";
+diff --git a/cdb/DiffFile.hx b/cdb/DiffFile.hx
+--- a/cdb/DiffFile.hx
++++ b/cdb/DiffFile.hx
+@@ -1,9 +1,9 @@
+ package cdb;
+ 
+ private typedef SheetView = {
+-	var insert : Bool;
+-	var ?edit : Array<String>;
+-	var ?sub : haxe.DynamicAccess<SheetView>;
++	public var insert : Bool;
++	public var ?edit : Array<String>;
++	public var ?sub : haxe.DynamicAccess<SheetView>;
+ }
+ 
+ private typedef ConfigView = haxe.DynamicAccess<SheetView>;
+@@ -12,8 +12,8 @@
+ 
+ class DiffFile {
+ 
+-	var db1 : Database;
+-	var db2 : Database;
++	public var db1 : Database;
++	public var db2 : Database;
+ 
+ 	public function new() {
+ 	}
+@@ -24,7 +24,7 @@
+ 			applySheet(s, s.lines, Reflect.field(diff,s.name), Reflect.field(view, s.name));
+ 	}
+ 
+-	function applySheet( s : Sheet, lines : Array<Dynamic>, diff : DiffData, view : SheetView ) {
++	public function applySheet( s : Sheet, lines : Array<Dynamic>, diff : DiffData, view : SheetView ) {
+ 		if( view == null || diff == null )
+ 			return;
+ 		var cid = null;
+@@ -65,7 +65,7 @@
+ 		}
+ 	}
+ 
+-	function applyObject( s : Sheet, obj : {}, diff : DiffData, view : SheetView ) {
++	public function applyObject( s : Sheet, obj : {}, diff : DiffData, view : SheetView ) {
+ 		if( view == null )
+ 			return;
+ 		for( f in Reflect.fields(diff) ) {
+@@ -122,7 +122,7 @@
+ 		return diff;
+ 	}
+ 
+-	function diffSheets( s1 : Sheet, s2 : Sheet, lines1 : Array<Dynamic>, lines2 : Array<Dynamic> ) : DiffData {
++	public function diffSheets( s1 : Sheet, s2 : Sheet, lines1 : Array<Dynamic>, lines2 : Array<Dynamic> ) : DiffData {
+ 		var diff = null;
+ 		var cid = null;
+ 		for( c in s1.columns )
+@@ -169,7 +169,7 @@
+ 		return diff;
+ 	}
+ 
+-	function diffObject( s1 : Sheet, s2 : Sheet, obj1 : Dynamic, obj2 : Dynamic ) : DiffData {
++	public function diffObject( s1 : Sheet, s2 : Sheet, obj1 : Dynamic, obj2 : Dynamic ) : DiffData {
+ 		var diff = null;
+ 		for( c1 in s1.columns ) {
+ 			var vnew = Reflect.field(obj1,c1.name);
+@@ -205,7 +205,7 @@
+ 		return diff;
+ 	}
+ 
+-	function copy<T>( obj : T ) : T {
++	public function copy<T>( obj : T ) : T {
+ 		return haxe.Json.parse(haxe.Json.stringify(obj));
+ 	}
+ 
+diff --git a/cdb/Lang.hx b/cdb/Lang.hx
+--- a/cdb/Lang.hx
++++ b/cdb/Lang.hx
+@@ -19,7 +19,7 @@
+ 
+ class Lang {
+ 
+-	var root : Data;
++	public var root : Data;
+ 
+ 	public function new(root) {
+ 		this.root = root;
+@@ -33,14 +33,14 @@
+ 		return getSheet(s.name + "@" + c.name);
+ 	}
+ 
+-	function getSheet( name : String ) {
++	public function getSheet( name : String ) {
+ 		for( s in root.sheets )
+ 			if( s.name == name )
+ 				return s;
+ 		return null;
+ 	}
+ 
+-	function makeLocField(c:Column, s:SheetData) {
++	public function makeLocField(c:Column, s:SheetData) {
+ 		switch( c.type ) {
+ 		case TString if( c.kind == Localizable ):
+ 			return LName(c);
+@@ -55,7 +55,7 @@
+ 		}
+ 	}
+ 
+-	function makeSheetFields(s:SheetData) : Array<LocField> {
++	public function makeSheetFields(s:SheetData) : Array<LocField> {
+ 		var fields = [];
+ 		for( c in s.columns ) {
+ 			var f = makeLocField(c, s);
+@@ -110,7 +110,7 @@
+ 		}
+ 	}
+ 
+-	function deleteSheet( s : SheetData, loc : Array<LocField>, del : Array<{}>, lines : Array<Dynamic> ) {
++	public function deleteSheet( s : SheetData, loc : Array<LocField>, del : Array<{}>, lines : Array<Dynamic> ) {
+ 		var inf = getSheetHelpers(s);
+ 		if( inf.id == null ) {
+ 			for( i in 0...lines.length )
+@@ -128,7 +128,7 @@
+ 		}
+ 	}
+ 
+-	function deleteObj( loc : Array<LocField>, del : {}, obj : Dynamic ) {
++	public function deleteObj( loc : Array<LocField>, del : {}, obj : Dynamic ) {
+ 		for( l in loc )
+ 			switch( l ) {
+ 			case LName(c):
+@@ -147,7 +147,7 @@
+ 			}
+ 	}
+ 
+-	function applySheet( path : Array<String>, s : SheetData, fields : Array<LocField>, objects : Array<Dynamic>, x : Ref, out : Array<{}> ) {
++	public function applySheet( path : Array<String>, s : SheetData, fields : Array<LocField>, objects : Array<Dynamic>, x : Ref, out : Array<{}> ) {
+ 		var inf = getSheetHelpers(s);
+ 
+ 		if( inf.id == null ) {
+@@ -227,7 +227,7 @@
+ 		}
+ 	}
+ 
+-	function applyRec( path : Array<String>, f : LocField, o : Dynamic, data : Map<String,Ref>, out : Dynamic ) {
++	public function applyRec( path : Array<String>, f : LocField, o : Dynamic, data : Map<String,Ref>, out : Dynamic ) {
+ 		switch( f ) {
+ 		case LName(c):
+ 			var v = data == null ? null : data.get(c.name);
+@@ -289,7 +289,7 @@
+ 		return buf.toString();
+ 	}
+ 
+-	function getLines( s : SheetData, diff : LangDiff ) : Array<Dynamic> {
++	public function getLines( s : SheetData, diff : LangDiff ) : Array<Dynamic> {
+ 		if( diff != null ) {
+ 			var m = diff.get(s.name);
+ 			if( m == null ) throw "Missing diff for " + s.name;
+@@ -298,7 +298,7 @@
+ 		return s.lines;
+ 	}
+ 
+-	function getLocText( tabs : String, o : Dynamic, f : LocField, diff : LangDiff ) {
++	public function getLocText( tabs : String, o : Dynamic, f : LocField, diff : LangDiff ) {
+ 		switch( f ) {
+ 		case LName(c):
+ 			var v = Reflect.field(o, c.name);
+@@ -313,7 +313,7 @@
+ 		}
+ 	}
+ 
+-	function getSheetHelpers(s:SheetData) {
++	public function getSheetHelpers(s:SheetData) {
+ 		var id = null;
+ 		var helpers = [];
+ 		for( c in s.columns ) {
+@@ -349,7 +349,7 @@
+ 		return { id : id == null ? null : id.name, helpers : helpers };
+ 	}
+ 
+-	function buildSheetXml(s:SheetData, tabs, values : Array<Dynamic>, locFields:Array<LocField>, diff : Map<String,Array<{}>> ) {
++	public function buildSheetXml(s:SheetData, tabs, values : Array<Dynamic>, locFields:Array<LocField>, diff : Map<String,Array<{}>> ) {
+ 		var inf = getSheetHelpers(s);
+ 		var id = inf.id;
+ 		var buf = new StringBuf();
+diff --git a/cdb/Lz4Reader.hx b/cdb/Lz4Reader.hx
+--- a/cdb/Lz4Reader.hx
++++ b/cdb/Lz4Reader.hx
+@@ -25,17 +25,17 @@
+ 
+ class Lz4Reader {
+ 
+-	var bytes : haxe.io.Bytes;
+-	var pos : Int;
++	public var bytes : haxe.io.Bytes;
++	public var pos : Int;
+ 
+ 	public function new() {
+ 	}
+ 
+-	inline function b() {
++	public inline function b() {
+ 		return bytes.get(pos++);
+ 	}
+ 
+-	function grow( out : haxe.io.Bytes, pos : Int, len : Int ) {
++	public function grow( out : haxe.io.Bytes, pos : Int, len : Int ) {
+ 		var size = out.length;
+ 		do {
+ 			size = (size * 3) >> 1;
+diff --git a/cdb/Module.hx b/cdb/Module.hx
+--- a/cdb/Module.hx
++++ b/cdb/Module.hx
+@@ -20,7 +20,7 @@
+ class Module {
+ 
+ 	#if macro
+-	static function makeFakeEnum( tname : String, curMod, pos, values : Array<String> ) : haxe.macro.Expr.TypeDefinition {
++	public static function makeFakeEnum( tname : String, curMod, pos, values : Array<String> ) : haxe.macro.Expr.TypeDefinition {
+ 		var fields : Array<haxe.macro.Expr.Field> = [for( i in 0...values.length ) { name : values[i], pos : pos, kind : FVar(null, macro $v { i } ) } ];
+ 		var tint = macro : Int;
+ 		fields.push( {
+@@ -66,7 +66,7 @@
+ 	}
+ 	#end
+ 
+-	static function getSheetLines( sheets : Array<Data.SheetData>, s : Data.SheetData ) {
++	public static function getSheetLines( sheets : Array<Data.SheetData>, s : Data.SheetData ) {
+ 		if( !s.props.hide )
+ 			return s.lines;
+ 		var name = s.name.split("@");
+@@ -93,7 +93,7 @@
+ 	#if macro
+ 	// Workaround for VS Code completion consistently invoking build(), which takes a while with large cdb files.
+ 	// The cache is invalidated for a given CDB file when the file's modification time changes.
+-	@:persistent static var buildCache =
++	@:persistent public static var buildCache =
+ 		new Map<
+ 			String, // path to cdb file
+ 			{ cdbFileMTime : Float, types : Array<haxe.macro.Expr.TypeDefinition> }
+@@ -557,7 +557,7 @@
+ 			pack : curMod,
+ 			kind : TDClass(),
+ 			fields : (macro class {
+-				private static var root : cdb.Data;
++				public static var root : cdb.Data;
+ 				public static function applyLang( xml : String, ?reference : String, ?onMissing : String -> Void ) {
+ 					var c = new cdb.Lang(root);
+ 					if( onMissing != null ) c.onMissing = onMissing;
+diff --git a/cdb/MultifileLoadSave.hx b/cdb/MultifileLoadSave.hx
+--- a/cdb/MultifileLoadSave.hx
++++ b/cdb/MultifileLoadSave.hx
+@@ -8,8 +8,8 @@
+ class MultifileLoadSave {
+ 
+ #if EDITOR
+-	private static var lastStateOnDisk : Map<String, String> = new Map<String, String>();
+-	private static var saveStateOnDisk : Map<String, String> = null;
++	public static var lastStateOnDisk : Map<String, String> = new Map<String, String>();
++	public static var saveStateOnDisk : Map<String, String> = null;
+ #end
+ 	
+ 	public static var MULTIFILE_CDB_DIR = "cdb";
+@@ -26,7 +26,7 @@
+ 			: null;
+ 	}
+ #else
+-	private inline static function intmax(a:Int, b:Int) : Int {
++	public inline static function intmax(a:Int, b:Int) : Int {
+ 		return a > b ? a : b;
+ 	}
+ 
+@@ -131,7 +131,7 @@
+ 		sys.io.File.saveContent(schemaPath, haxe.Json.stringify(schema, null, "\t"));
+ 	}
+ 
+-	private static function getIdField(table: SheetData) {
++	public static function getIdField(table: SheetData) {
+ 		// find which column to use as ID
+ 		for (column in table.columns) {
+ 			if (column.type == TId) {
+@@ -190,7 +190,7 @@
+ #end
+ 	}
+ 
+-	private static function _saveTable(table: SheetData, schemaPath: String)
++	public static function _saveTable(table: SheetData, schemaPath: String)
+ 	{
+ 		if (table.lines.length == 0) // don't bother dumping empty tables
+ 			return;
+@@ -250,7 +250,7 @@
+ 	}
+ 
+ 	// Write string to file if absent or different from lastStateOnDisk
+-	private static function writeIfDiff(path : String, contents : String) {
++	public static function writeIfDiff(path : String, contents : String) {
+ #if EDITOR
+ 		saveStateOnDisk.set(path, contents);
+ 
+diff --git a/cdb/Parser.hx b/cdb/Parser.hx
+--- a/cdb/Parser.hx
++++ b/cdb/Parser.hx
+@@ -119,7 +119,7 @@
+ 		return postProcessParsedData(data, editMode);
+ 	}
+ 
+-	private static function postProcessParsedData(data : Data, editMode: Bool) : Data {
++	public static function postProcessParsedData(data : Data, editMode: Bool) : Data {
+ 		for( s in data.sheets )
+ 			for( c in s.columns ) {
+ 				c.type = getType(c.typeStr);
+diff --git a/cdb/Sheet.hx b/cdb/Sheet.hx
+--- a/cdb/Sheet.hx
++++ b/cdb/Sheet.hx
+@@ -31,7 +31,7 @@
+ 	public var lines(get, never) : Array<Dynamic>;
+ 	public var separators(get, never) : Array<Int>;
+ 
+-	var path : String;
++	public var path : String;
+ 	public var parent : { sheet : Sheet, column : Int, line : Int };
+ 
+ 	public function new(base, sheet, ?path, ?parent) {
+@@ -41,11 +41,11 @@
+ 		this.parent = parent;
+ 	}
+ 
+-	inline function get_lines() return sheet.lines;
+-	inline function get_props() return sheet.props;
+-	inline function get_columns() return sheet.columns;
+-	inline function get_name() return sheet.name;
+-	inline function get_separators() return sheet.separators;
++	public inline function get_lines() return sheet.lines;
++	public inline function get_props() return sheet.props;
++	public inline function get_columns() return sheet.columns;
++	public inline function get_name() return sheet.name;
++	public inline function get_separators() return sheet.separators;
+ 
+ 	public inline function isLevel() {
+ 		return sheet.props.level != null;
+@@ -409,7 +409,7 @@
+ 		return results;
+ 	}
+ 
+-	function sortById( a : SheetIndex, b : SheetIndex ) {
++	public function sortById( a : SheetIndex, b : SheetIndex ) {
+ 		return if( a.disp > b.disp ) 1 else -1;
+ 	}
+ 
+diff --git a/cdb/TileBuilder.hx b/cdb/TileBuilder.hx
+--- a/cdb/TileBuilder.hx
++++ b/cdb/TileBuilder.hx
+@@ -52,9 +52,9 @@
+ 	*/
+ 
+ 
+-	var groundMap : Array<Int>;
+-	var groundIds = new Map<String, { id : Int, fill : Array<Int> }>();
+-	var borders = new Array<Array<Array<Int>>>();
++	public var groundMap : Array<Int>;
++	public var groundIds = new Map<String, { id : Int, fill : Array<Int> }>();
++	public var borders = new Array<Array<Array<Int>>>();
+ 
+ 	public function new( t : TilesetProps, stride : Int, total : Int ) {
+ 		groundMap = [];
+@@ -206,7 +206,7 @@
+ 		}
+ 	}
+ 
+-	function random( n : Int ) {
++	public function random( n : Int ) {
+ 		n *= 0xcc9e2d51;
+ 		n = (n << 15) | (n >>> 17);
+ 		n *= 0x1b873593;
+diff --git a/cdb/Types.hx b/cdb/Types.hx
+--- a/cdb/Types.hx
++++ b/cdb/Types.hx
+@@ -16,8 +16,8 @@
+ package cdb;
+ 
+ private class ArrayIterator<T> {
+-	var a : Array<T>;
+-	var pos : Int;
++	public var a : Array<T>;
++	public var pos : Int;
+ 	public inline function new(a) {
+ 		this.a = a;
+ 		this.pos = 0;
+@@ -31,8 +31,8 @@
+ }
+ 
+ private class FlagsIterator<T> {
+-	var flags : Flags<T>;
+-	var k : Int;
++	public var flags : Flags<T>;
++	public var k : Int;
+ 	public inline function new(flags) {
+ 		this.flags = flags;
+ 		k = 0;
+@@ -57,11 +57,15 @@
+ 		this = a;
+ 	}
+ 
+-	inline function get_length() {
++	public inline function get_length() {
+ 		return this.length;
+ 	}
+ 
+-	@:to inline function toIterable() : Iterable<T> {
++	@:to public inline function toIterable() : Iterable<T> {
++		return this;
++	}
++
++	@:to public inline function toArray() : Array<T> {
+ 		return this;
+ 	}
+ 
+@@ -69,7 +73,7 @@
+ 		return new ArrayIterator(castArray());
+ 	}
+ 
+-	inline function castArray() : Array<T> {
++	public inline function castArray() : Array<T> {
+ 		return this;
+ 	}
+ 
+@@ -77,7 +81,7 @@
+ 		return this.copy();
+ 	}
+ 
+-	@:arrayAccess inline function getIndex( v : Int ) {
++	@:arrayAccess public inline function getIndex( v : Int ) {
+ 		return this[v];
+ 	}
+ 
+@@ -85,7 +89,7 @@
+ 
+ abstract Flags<T>(Int) {
+ 
+-	inline function new(x:Int) {
++	public inline function new(x:Int) {
+ 		this = x;
+ 	}
+ 
+@@ -113,7 +117,7 @@
+ 
+ abstract Layer<T>(String) {
+ 
+-	inline function new(x:String) {
++	public inline function new(x:String) {
+ 		this = x;
+ 	}
+ 
+@@ -133,7 +137,7 @@
+ 
+ abstract TileLayerData(String) {
+ 
+-	function new(v) {
++	public function new(v) {
+ 		this = v;
+ 	}
+ 
+@@ -158,7 +162,7 @@
+ 
+ 	public var tileSize(get, never) : Int;
+ 
+-	function get_tileSize() {
++	public function get_tileSize() {
+ 		return this.tileSize;
+ 	}
+ 
+@@ -176,26 +180,26 @@
+ }
+ 
+ typedef TilePos = {
+-	var file(default, never) : String;
+-	var size(default, never) : Int;
+-	var x(default, never) : Int;
+-	var y(default, never) : Int;
+-	var width(default, never) : Null<Int>;
+-	var height(default, never) : Null<Int>;
++	public var file(default, never) : String;
++	public var size(default, never) : Int;
++	public var x(default, never) : Int;
++	public var y(default, never) : Int;
++	public var width(default, never) : Null<Int>;
++	public var height(default, never) : Null<Int>;
+ }
+ 
+ typedef TileLayer = {
+-	var file(default, never) : String;
+-	var stride(default, never) : Int;
+-	var size(default, never) : Int;
+-	var data(default, never) : TileLayerData;
++	public var file(default, never) : String;
++	public var stride(default, never) : Int;
++	public var size(default, never) : Int;
++	public var data(default, never) : TileLayerData;
+ }
+ 
+ class Index<T> {
+ 
+ 	public var all(default,null) : ArrayRead<T>;
+-	var name : String;
+-	var sheet : Data.SheetData;
++	public var name : String;
++	public var sheet : Data.SheetData;
+ 
+ 	public function new(data:Data , name) {
+ 		this.name = name;
+@@ -204,7 +208,7 @@
+ 			throw "'" + name + "' not found in CDB data";
+ 	}
+ 
+-	function initSheet(data:Data) {
++	public function initSheet(data:Data) {
+ 		for( s in data.sheets )
+ 			if( s.name == name ) {
+ 				all = cast s.lines;
+@@ -220,10 +224,10 @@
+ 
+ class IndexId<T,Kind> extends Index<T> {
+ 
+-	var byIndex : Array<T>;
+-	var byId : Map<String,T>;
++	public var byIndex : Array<T>;
++	public var byId : Map<String,T>;
+ 
+-	override function initSheet(data:Data) {
++	public override function initSheet(data:Data) {
+ 		super.initSheet(data);
+ 		if(sheet == null) {
+ 			return;
+@@ -247,7 +251,7 @@
+ 			}
+ 	}
+ 
+-	function reload( data : Data ) {
++	public function reload( data : Data ) {
+ 		var oldId = byId;
+ 		var oldIndex = byIndex;
+ 		initSheet(data);
+diff --git a/src/JqPages.hx b/src/JqPages.hx
+--- a/src/JqPages.hx
++++ b/src/JqPages.hx
+@@ -16,35 +16,35 @@
+ import js.jquery.Helper.*;
+ 
+ extern class DockNode {
+-	var elementPanel : js.html.HtmlElement;
++	public var elementPanel : js.html.HtmlElement;
+ }
+ 
+ @:native("dockspawn.DockManager") extern class DockManager {
+-	function new( e : js.html.Element ) : Void;
+-	function initialize() : Void;
+-	function resize( width : Float, height : Float ) : Void;
+-	var context : {
++	public function new( e : js.html.Element ) : Void;
++	public function initialize() : Void;
++	public function resize( width : Float, height : Float ) : Void;
++	public var context : {
+ 		var model : {
+ 			var documentManagerNode : DockNode;
+ 		};
+ 	};
+-	function dockLeft( node : DockNode, p : Panel, v : Float ) : DockNode;
+-	function dockRight( node : DockNode, p : Panel, v : Float ) : DockNode;
+-	function dockDown( node : DockNode, p : Panel, v : Float ) : DockNode;
+-	function dockUp( node : DockNode, p : Panel, v : Float ) : DockNode;
+-	function dockFill( node : DockNode, p : Panel ) : DockNode;
++	public function dockLeft( node : DockNode, p : Panel, v : Float ) : DockNode;
++	public function dockRight( node : DockNode, p : Panel, v : Float ) : DockNode;
++	public function dockDown( node : DockNode, p : Panel, v : Float ) : DockNode;
++	public function dockUp( node : DockNode, p : Panel, v : Float ) : DockNode;
++	public function dockFill( node : DockNode, p : Panel ) : DockNode;
+ }
+ 
+ @:native("dockspawn.EventListener") extern class EventListener {
+-	var source : js.html.Element;
+-	var eventName : String;
+-	function cancel() : Void;
++	public var source : js.html.Element;
++	public var eventName : String;
++	public function cancel() : Void;
+ }
+ 
+ @:native("dockspawn.PanelContainer") extern class Panel {
+-	function new( e : js.html.Element, m : DockManager ) : Void;
+-	dynamic function __onDestroy() : Void;
+-	function onCloseButtonClicked() : Void; // force close
++	public function new( e : js.html.Element, m : DockManager ) : Void;
++	public dynamic function __onDestroy() : Void;
++	public function onCloseButtonClicked() : Void; // force close
+ }
+ 
+ class JqPage extends vdom.Server {
+@@ -52,12 +52,12 @@
+ 	public var page : js.html.Element;
+ 	public var name : String;
+ 	public var tab : js.jquery.JQuery;
+-	var sock : js.node.net.Socket;
+-	var pages : JqPages;
+-	var dockManager : DockManager;
+-	var panels : Map<js.html.Element, Panel>;
+-	var dnodes : Map<js.html.Element, DockNode>;
+-	var prevSelectEvent : String -> Void;
++	public var sock : js.node.net.Socket;
++	public var pages : JqPages;
++	public var dockManager : DockManager;
++	public var panels : Map<js.html.Element, Panel>;
++	public var dnodes : Map<js.html.Element, DockNode>;
++	public var prevSelectEvent : String -> Void;
+ 
+ 	public function new(sock) {
+ 		super(js.Browser.document.createElement("div"));
+@@ -79,7 +79,7 @@
+ 		dnodes.set(root, dockManager.context.model.documentManagerNode);
+ 	}
+ 
+-	override function send( msg : vdom.Answer ) {
++	public override function send( msg : vdom.Answer ) {
+ 		var bytes = encodeAnswer(msg);
+ 		var buf = new js.node.Buffer(bytes.length + 2);
+ 		buf[0] = bytes.length & 0xFF;
+@@ -89,7 +89,7 @@
+ 		sock.write(buf);
+ 	}
+ 
+-	override function onMessage(msg) {
++	public override function onMessage(msg) {
+ 		super.onMessage(msg);
+ 		switch( msg ) {
+ 		case SetAttr(0, "title", val):
+@@ -98,7 +98,7 @@
+ 		}
+ 	}
+ 
+-	override function bindEvent( n : js.html.Element, id : Int, name : String, eid : Int ) {
++	public override function bindEvent( n : js.html.Element, id : Int, name : String, eid : Int ) {
+ 		switch( name ) {
+ 		case "paneldock":
+ 			var p = panels.get(n);
+@@ -110,7 +110,7 @@
+ 		}
+ 	}
+ 
+-	override function handleSpecial( e : js.html.Element, name : String, args : Array<Dynamic>, result : Dynamic -> Void ) {
++	public override function handleSpecial( e : js.html.Element, name : String, args : Array<Dynamic>, result : Dynamic -> Void ) {
+ 		switch( name ) {
+ 		case "colorPick":
+ 			var id = Std.random(0x1);
+@@ -288,7 +288,7 @@
+ 
+ class JqPages {
+ 
+-	var main : Main;
++	public var main : Main;
+ 	public var pages : Array<JqPage>;
+ 	public var curPage : Int = -1;
+ 
+@@ -334,7 +334,7 @@
+ 		}
+ 	}
+ 
+-	function onClient( sock : js.node.net.Socket ) {
++	public function onClient( sock : js.node.net.Socket ) {
+ 		var p = new JqPage(sock);
+ 		pages.push(p);
+ 		updateTabs();
+diff --git a/src/Level.hx b/src/Level.hx
+--- a/src/Level.hx
++++ b/src/Level.hx
+@@ -26,22 +26,22 @@
+ import js.node.webkit.MenuItemType;
+ 
+ typedef LevelState = {
+-	var curLayer : String;
+-	var zoomView : Float;
+-	var scrollX : Int;
+-	var scrollY : Int;
+-	var smallPalette : Bool;
+-	var paintMode : Bool;
+-	var randomMode : Bool;
+-	var paletteMode : Null<String>;
+-	var paletteModeCursor : Int;
+-	var flipMode : Bool;
+-	var rotation : Int;
++	public var curLayer : String;
++	public var zoomView : Float;
++	public var scrollX : Int;
++	public var scrollY : Int;
++	public var smallPalette : Bool;
++	public var paintMode : Bool;
++	public var randomMode : Bool;
++	public var paletteMode : Null<String>;
++	public var paletteModeCursor : Int;
++	public var flipMode : Bool;
++	public var rotation : Int;
+ }
+ 
+ class Level {
+ 
+-	static var UID = 0;
++	public static var UID = 0;
+ 
+ 	public var sheetPath : String;
+ 	public var index : Int;
+@@ -53,39 +53,39 @@
+ 	public var layers : Array<LayerData>;
+ 	public var palette : lvl.Palette;
+ 
+-	var obj : Dynamic;
+-	var content : JQuery;
+-	var props : LevelProps;
+-
+-	var currentLayer : LayerData;
+-	var cursor : JQuery;
+-	var cursorImage : lvl.Image;
+-	var tmpImage : lvl.Image;
+-	var zoomView = 1.;
+-	var curPos : { x : Int, y : Int, xf : Float, yf : Float };
+-	var mouseDown : { rx : Int, ry : Int, w : Int, h : Int };
+-	var deleteMode : { l : LayerData };
+-	var needSave : Bool;
+-	var opInProgress : RowModify;
+-	var waitCount : Int;
+-	var mouseCapture(default,set) : JQuery;
+-
+-	var view : lvl.Image3D;
+-
+-	var mousePos = { x : 0, y : 0 };
+-	var startPos : { x : Int, y : Int, xf : Float, yf : Float } = null;
+-	var newLayer : Column;
+-	var spaceDown : Bool;
+-	var flipMode : Bool = false;
+-	var rotation = 0;
+-
+-	var watchList : Array<{ path : String, time : Float, callb : Array<Void -> Void> }>;
+-	var watchTimer : haxe.Timer;
+-	var references : Array<{ ref : Dynamic -> Void }>;
++	public var obj : Dynamic;
++	public var content : JQuery;
++	public var props : LevelProps;
++
++	public var currentLayer : LayerData;
++	public var cursor : JQuery;
++	public var cursorImage : lvl.Image;
++	public var tmpImage : lvl.Image;
++	public var zoomView = 1.;
++	public var curPos : { x : Int, y : Int, xf : Float, yf : Float };
++	public var mouseDown : { rx : Int, ry : Int, w : Int, h : Int };
++	public var deleteMode : { l : LayerData };
++	public var needSave : Bool;
++	public var opInProgress : RowModify;
++	public var waitCount : Int;
++	public var mouseCapture(default,set) : JQuery;
++
++	public var view : lvl.Image3D;
++
++	public var mousePos = { x : 0, y : 0 };
++	public var startPos : { x : Int, y : Int, xf : Float, yf : Float } = null;
++	public var newLayer : Column;
++	public var spaceDown : Bool;
++	public var flipMode : Bool = false;
++	public var rotation = 0;
++
++	public var watchList : Array<{ path : String, time : Float, callb : Array<Void -> Void> }>;
++	public var watchTimer : haxe.Timer;
++	public var references : Array<{ ref : Dynamic -> Void }>;
+ 
+-	var selection : { sx : Float, sy : Float, x : Float, y : Float, w : Float, h : Float, down : Bool };
++	public var selection : { sx : Float, sy : Float, x : Float, y : Float, w : Float, h : Float, down : Bool };
+ 
+-	static var loadedTilesCache = new Map< String, { pending : Array < Int->Int->Array<lvl.Image>->Array<Bool>->Void >, data : { w : Int, h : Int, img : Array<lvl.Image>, blanks : Array<Bool> }} >();
++	public static var loadedTilesCache = new Map< String, { pending : Array < Int->Int->Array<lvl.Image>->Array<Bool>->Void >, data : { w : Int, h : Int, img : Array<lvl.Image>, blanks : Array<Bool> }} >();
+ 
+ 	public function new( model : Main, sheet : Sheet, index : Int ) {
+ 		this.sheet = sheet;
+@@ -112,7 +112,7 @@
+ 		return name;
+ 	}
+ 
+-	function set_mouseCapture(e) {
++	public function set_mouseCapture(e) {
+ 		mouseCapture = e;
+ 		if( e != null ) {
+ 			function onUp(_) {
+@@ -231,7 +231,7 @@
+ 		waitDone();
+ 	}
+ 
+-	function watchSplit(key:String) {
++	public function watchSplit(key:String) {
+ 		var file = key.split("@").shift();
+ 		var abs = model.getAbsPath(file);
+ 		watch(file, function() lvl.Image.load(abs, function(_) { loadedTilesCache.remove(key); reload(); } , function() {
+@@ -272,7 +272,7 @@
+ 			a.pending.push(callb);
+ 	}
+ 
+-	var reloading = false;
++	public var reloading = false;
+ 	public function reload() {
+ 		if( !reloading ) {
+ 			reloading = true;
+@@ -280,7 +280,7 @@
+ 		}
+ 	}
+ 
+-	function allocRef(f) {
++	public function allocRef(f) {
+ 		var r = { ref : f };
+ 		references.push(r);
+ 		return r;
+@@ -313,7 +313,7 @@
+ 		watchList.push( { path : path, time : getFileTime(path), callb : [callb] } );
+ 	}
+ 
+-	function checkWatch() {
++	public function checkWatch() {
+ 		for( w in watchList ) {
+ 			var f = getFileTime(w.path);
+ 			if( f != w.time && f != 0. ) {
+@@ -325,7 +325,7 @@
+ 		}
+ 	}
+ 
+-	function getFileTime(path) {
++	public function getFileTime(path) {
+ 		return try sys.FileSystem.stat(path).mtime.getTime()*1. catch( e : Dynamic ) 0.;
+ 	}
+ 
+@@ -386,7 +386,7 @@
+ 		return "#" + StringTools.hex(v, 6);
+ 	}
+ 
+-	function hasHole( i : lvl.Image, x : Int, y : Int ) {
++	public function hasHole( i : lvl.Image, x : Int, y : Int ) {
+ 		for( dx in -1...2 )
+ 			for( dy in -1...2 ) {
+ 				var x = x + dx, y = y + dy;
+@@ -396,7 +396,7 @@
+ 		return true;
+ 	}
+ 
+-	function pick( ?filter ) {
++	public function pick( ?filter ) {
+ 		if( curPos == null ) return null;
+ 		var i = layers.length - 1;
+ 		while( i >= 0 ) {
+@@ -478,7 +478,7 @@
+ 		return null;
+ 	}
+ 
+-	@:keep function action(name, ?val:Dynamic) {
++	@:keep public function action(name, ?val:Dynamic) {
+ 		var op = prepOp("Action '" + name + "'");
+ 		var l = currentLayer;
+ 		switch( name ) {
+@@ -555,7 +555,7 @@
+ 	}
+ 
+ 
+-	@:keep function addNewLayer( name ) {
++	@:keep public function addNewLayer( name ) {
+ 		var op = prepOp("New Layer");
+ 		switch( newLayer.type ) {
+ 		case TList:
+@@ -586,7 +586,7 @@
+ 		}
+ 	}
+ 
+-	function popupLayer( l : LayerData, mouseX : Int, mouseY : Int ) {
++	public function popupLayer( l : LayerData, mouseX : Int, mouseY : Int ) {
+ 		setLayer(l);
+ 
+ 		var n = new Menu();
+@@ -671,7 +671,7 @@
+ 		content.find(".scroll").css("height", (win.height - 240) + "px");
+ 	}
+ 
+-	function setSort( j : JQuery, callb : { ref : Dynamic -> Void } ) {
++	public function setSort( j : JQuery, callb : { ref : Dynamic -> Void } ) {
+ 		(untyped j.sortable)( {
+ 			vertical : false,
+ 			onDrop : function(item, container, _super) {
+@@ -681,7 +681,7 @@
+ 		});
+ 	}
+ 
+-	function spectrum( j : JQuery, options : { }, change : { ref : Dynamic -> Void }, ?show : { ref : Dynamic -> Void } ) {
++	public function spectrum( j : JQuery, options : { }, change : { ref : Dynamic -> Void }, ?show : { ref : Dynamic -> Void } ) {
+ 		untyped options.change = function(c) {
+ 			change.ref(Std.parseInt("0x" + c.toHex()));
+ 		};
+@@ -692,7 +692,7 @@
+ 		(untyped j).spectrum(options);
+ 	}
+ 
+-	function setup() {
++	public function setup() {
+ 		var page = J("#content");
+ 		page.html("");
+ 		content = J(J("#levelContent").html()).appendTo(page);
+@@ -913,7 +913,7 @@
+ 		});
+ 	}
+ 
+-	function setObject() {
++	public function setObject() {
+ 		var op = prepOp("Set Object");
+ 		
+ 		switch( currentLayer.data ) {
+@@ -980,7 +980,7 @@
+ 		}
+ 	}
+ 
+-	function deleteSelection() {
++	public function deleteSelection() {
+ 		for( l in layers ) {
+ 			if( !l.enabled() ) continue;
+ 			l.dirty = true;
+@@ -1017,7 +1017,7 @@
+ 		}
+ 	}
+ 
+-	function moveSelection() {
++	public function moveSelection() {
+ 		var dx = selection.x - selection.sx;
+ 		var dy = selection.y - selection.sy;
+ 		if( dx == 0 && dy == 0 )
+@@ -1101,7 +1101,7 @@
+ 		draw();
+ 	}
+ 
+-	function updateCursorPos() {
++	public function updateCursorPos() {
+ 		if( currentLayer == null ) return;
+ 		var off = J(view.getCanvas()).parent().offset();
+ 		var cxf = Std.int((mousePos.x - off.left) / zoomView) / tileSize;
+@@ -1201,7 +1201,7 @@
+ 		}
+ 	}
+ 
+-	function hasProps( l : LayerData, required = false ) {
++	public function hasProps( l : LayerData, required = false ) {
+ 		var idCol = switch( l.data ) { case Objects(idCol, _): idCol; default: null; };
+ 		for( c in l.baseSheet.columns )
+ 			if( c.name != "x" && c.name != "y" && c.name != idCol && (!required || (!c.opt && model.base.getDefault(c) == null)) )
+@@ -1209,7 +1209,7 @@
+ 		return false;
+ 	}
+ 
+-	function editProps( l : LayerData, index : Int ) {
++	public function editProps( l : LayerData, index : Int ) {
+ 		if( !hasProps(l) ) return;
+ 		var o = Reflect.field(obj, l.name)[index];
+ 		var scroll = content.find(".scrollContent");
+@@ -1260,7 +1260,7 @@
+ 		popup.css( { marginLeft : Std.int(x) + "px", marginTop : Std.int(y) + "px" } );
+ 	}
+ 
+-	function updateZoom( ?f ) {
++	public function updateZoom( ?f ) {
+ 		var tx = 0, ty = 0;
+ 		var sc = content.find(".scroll");
+ 		if( f != null ) {
+@@ -1284,7 +1284,7 @@
+ 		}
+ 	}
+ 
+-	function paint(x, y) {
++	public function paint(x, y) {
+ 		var l = currentLayer;
+ 		if( !l.enabled() ) return;
+ 		var op = prepOp("Paint");
+@@ -1584,14 +1584,14 @@
+ 		}
+ 	}
+ 
+-	function clearSelection() {
++	public function clearSelection() {
+ 		selection = null;
+ 		cursor.removeClass("select");
+ 		cursor.css( { width : "auto", height : "auto" } );
+ 		setCursor();
+ 	}
+ 
+-	function deleteAll( l : LayerData, k : Int, index : Int ) {
++	public function deleteAll( l : LayerData, k : Int, index : Int ) {
+ 		var op = prepOp("Delete All");
+ 		switch( l.data ) {
+ 		case Layer(data), Tiles(_, data):
+@@ -1610,7 +1610,7 @@
+ 		draw();
+ 	}
+ 
+-	function doDelete() {
++	public function doDelete() {
+ 		var p = pick(deleteMode.l == null ? null : function(l2) return l2 == deleteMode.l);
+ 		if( p == null ) return;
+ 		
+@@ -1679,7 +1679,7 @@
+ 		}
+ 	}
+ 
+-	function set( x, y, replace ) {
++	public function set( x, y, replace ) {
+ 		if( selection != null )
+ 			return;
+ 		if( palette.paintMode ) {
+@@ -1864,7 +1864,7 @@
+ 		js.Browser.getLocalStorage().setItem(sheetPath+"#"+index, haxe.Serializer.run(state));
+ 	}
+ 
+-	@:keep function scale( s : Float ) {
++	@:keep public function scale( s : Float ) {
+ 		if( s == null || Math.isNaN(s) )
+ 			return;
+ 		var op = prepOp("Scale " + s);
+@@ -1877,7 +1877,7 @@
+ 		draw();
+ 	}
+ 
+-	@:keep function scroll( dx : Int, dy : Int ) {
++	@:keep public function scroll( dx : Int, dy : Int ) {
+ 		var op = prepOp("Scroll " + dx + ", " + dy);
+ 		if( dx == null || Math.isNaN(dx) ) dx = 0;
+ 		if( dy == null || Math.isNaN(dy) ) dy = 0;
+@@ -1890,7 +1890,7 @@
+ 		draw();
+ 	}
+ 
+-	@:keep function setTileSize( value : Int ) {
++	@:keep public function setTileSize( value : Int ) {
+ 		var op = prepOp();
+ 		this.props.tileSize = tileSize = value;
+ 		for( l in layers ) {
+@@ -1913,7 +1913,7 @@
+ 		draw();
+ 	}
+ 
+-	function setLayerMode( mode : LayerMode ) {
++	public function setLayerMode( mode : LayerMode ) {
+ 		if( currentLayer.tileProps == null ) {
+ 			js.Browser.alert("Choose file first");
+ 			return;
+@@ -1924,7 +1924,7 @@
+ 		reload();
+ 	}
+ 
+-	@:keep function paletteOption(name, ?val:String) {
++	@:keep public function paletteOption(name, ?val:String) {
+ 		var op = prepOp();
+ 		if( palette.option(name, val) ) {
+ 			commitOp(op);
+@@ -1932,7 +1932,7 @@
+ 		}
+ 	}
+ 
+-	function setLayer( l : LayerData ) {
++	public function setLayer( l : LayerData ) {
+ 		var old = currentLayer;
+ 		if( l == old ) {
+ 			setCursor();
+diff --git a/src/Main.hx b/src/Main.hx
+--- a/src/Main.hx
++++ b/src/Main.hx
+@@ -53,33 +53,33 @@
+ 
+ class Main extends Model {
+ 
+-	static var UID = 0;
++	public static var UID = 0;
+ 
+ 	public var window : js.node.webkit.Window;
+-	var viewSheet : Sheet;
+-	var mousePos : { x : Int, y : Int };
+-	var typesStr : String;
+-	var clipboard : {
++	public var viewSheet : Sheet;
++	public var mousePos : { x : Int, y : Int };
++	public var typesStr : String;
++	public var clipboard : {
+ 		text : String,
+ 		data : Array<Dynamic>,
+ 		schema : Array<Column>,
+ 	};
+-	var cursor : Cursor;
+-	var checkCursor : Bool;
+-	var sheetCursors : Map<String, Cursor>;
+-	var colProps : { sheet : String, ref : Column, index : Null<Int> };
+-	var levels : Array<Level>;
+-	var level : Level;
+-	var mcompress : MenuItem;
+-	var pages : JqPages;
++	public var cursor : Cursor;
++	public var checkCursor : Bool;
++	public var sheetCursors : Map<String, Cursor>;
++	public var colProps : { sheet : String, ref : Column, index : Null<Int> };
++	public var levels : Array<Level>;
++	public var level : Level;
++	public var mcompress : MenuItem;
++	public var pages : JqPages;
+ 
+-	var macEditMenu : MenuItem;
+-	var editMenu : Menu;
++	public var macEditMenu : MenuItem;
++	public var editMenu : Menu;
+ 
+-	var currentRefreshCallback : Null<Int>;
++	public var currentRefreshCallback : Null<Int>;
+ 
+-	var fileWatchers : Array<js.node.fs.FSWatcher> = [];
+-	var currentSyncCallback : Null<Int>;
++	public var fileWatchers : Array<js.node.fs.FSWatcher> = [];
++	public var currentSyncCallback : Null<Int>;
+ 
+ 	public static function getCallstackString(skip:Int = 1) {
+ 		var cs = haxe.CallStack.callStack();
+@@ -102,7 +102,7 @@
+ 		return str;
+ 	}
+ 
+-	function new() {
++	public function new() {
+ 		super();
+ 		window = js.node.webkit.Window.get();
+ 		window.on("resize", onResize);
+@@ -142,7 +142,7 @@
+ 		load(true);
+ 	}
+ 
+-	function initCurFilePath() {
++	public function initCurFilePath() {
+ 		var gui = js.Lib.require("nw.gui");
+ 		var arg = gui.App.argv;
+ 		var filePath = haxe.io.Path.normalize('${Sys.getCwd()}/${arg}');
+@@ -154,23 +154,23 @@
+ 	//-------------------------------------------------------------------------
+ 	// Snapshot
+ 
+-	function prepSnapshot(operationName : String = "unknown operation") {
++	public function prepSnapshot(operationName : String = "unknown operation") {
+ 		return new ops.FullSnapshot().setPreviousState(this);
+ 	}
+ 
+-	function commitSnapshot(op: FullSnapshot) {
++	public function commitSnapshot(op: FullSnapshot) {
+ 		op.setCurrentState(this);
+ 		opStack.pushNoApply(op);
+ 		refresh();
+ 	}
+ 
+-	function rollbackSnapshot(op) {
++	public function rollbackSnapshot(op) {
+ 		op.rollback(this);
+ 	}
+ 
+ 	//-------------------------------------------------------------------------
+ 
+-	function doDeleteSelectedRow() {
++	public function doDeleteSelectedRow() {
+ 		J(".selected.deletable").change();
+ 		if( cursor.s == null )
+ 			return;
+@@ -207,7 +207,7 @@
+ 		commitSnapshot(op);
+ 	}
+ 
+-	function doCopy() {
++	public function doCopy() {
+ 		if (cursor.s == null) {
+ 			return;
+ 		}
+@@ -229,7 +229,7 @@
+ 		setClipBoard([for( x in s.x1...s.x2+1 ) cursor.s.columns[x]], data);
+ 	}
+ 
+-	function doPaste() {
++	public function doPaste() {
+ 		if( cursor.s == null || clipboard == null || js.node.webkit.Clipboard.getInstance().get("text")  != clipboard.text )
+ 			return;
+ 
+@@ -289,7 +289,7 @@
+ 		commitSnapshot(snapshot);
+ 	}
+ 
+-	function openTableReferencedBySelectedCell() {
++	public function openTableReferencedBySelectedCell() {
+ 		if (cursor.s == null || cursor.x < 0)
+ 			return;
+ 
+@@ -316,7 +316,7 @@
+ 
+ 	//-------------------------------------------------------------------------
+ 
+-	function searchFilter( filter : String ) {
++	public function searchFilter( filter : String ) {
+ 		if( filter == "" ) filter = null;
+ 		if( filter != null ) filter = filter.toLowerCase();
+ 
+@@ -344,17 +344,17 @@
+ 		}
+ 	}
+ 
+-	function onResize(_) {
++	public function onResize(_) {
+ 		if( level != null ) level.onResize();
+ 		pages.onResize();
+ 	}
+ 
+-	function onMouseMove( e : js.html.MouseEvent ) {
++	public function onMouseMove( e : js.html.MouseEvent ) {
+ 		mousePos.x = e.clientX;
+ 		mousePos.y = e.clientY;
+ 	}
+ 
+-	function onDragDrop( e : js.html.DragEvent ) {
++	public function onDragDrop( e : js.html.DragEvent ) {
+ 		e.preventDefault();
+ 		for ( i in 0...e.dataTransfer.files.length ) {
+ 			var file = e.dataTransfer.files[i];
+@@ -365,7 +365,7 @@
+ 		}
+ 	}
+ 
+-	function setClipBoard( schema : Array<Column>, data : Array<Dynamic> ) {
++	public function setClipBoard( schema : Array<Column>, data : Array<Dynamic> ) {
+ 		clipboard = {
+ 			text : Std.string([for( o in data ) cursor.s.objToString(o,true)]),
+ 			data : data,
+@@ -374,7 +374,7 @@
+ 		js.node.webkit.Clipboard.getInstance().set(clipboard.text, "text");
+ 	}
+ 
+-	function moveCursor( dx : Int, dy : Int, shift : Bool, ctrl : Bool ) {
++	public function moveCursor( dx : Int, dy : Int, shift : Bool, ctrl : Bool ) {
+ 		if( cursor.s == null )
+ 			return;
+ 		if( cursor.x == -1 && ctrl ) {
+@@ -397,11 +397,11 @@
+ 		updateCursor();
+ 	}
+ 
+-	function isInput() {
++	public function isInput() {
+ 		return js.Browser.document.activeElement != null && js.Browser.document.activeElement.nodeName == "INPUT";
+ 	}
+ 
+-	function onKeyPress( e : js.html.KeyboardEvent ) {
++	public function onKeyPress( e : js.html.KeyboardEvent ) {
+ 		if( !e.ctrlKey && !isInput() ) {
+ 			var c = J(".cursor").not(".edit");
+ 			if( c.length>0 ) {
+@@ -412,7 +412,7 @@
+ 		}
+ 	}
+ 
+-	function getSelection() {
++	public function getSelection() {
+ 		if( cursor.s == null )
+ 			return null;
+ 		var x1 = if( cursor.x < 0 ) 0 else cursor.x;
+@@ -432,15 +432,15 @@
+ 		return { x1 : x1, x2 : x2, y1 : y1, y2 : y2 };
+ 	}
+ 
+-	function isInCDB() {
++	public function isInCDB() {
+ 		return !isInLevel() && pages.curPage < 0;
+ 	}
+ 
+-	function isInLevel() {
++	public function isInLevel() {
+ 		return level != null;
+ 	}
+ 
+-	function onKey( e : js.html.KeyboardEvent ) {
++	public function onKey( e : js.html.KeyboardEvent ) {
+ 		var ctrlDown = e.ctrlKey;
+ 		if(Sys.systemName().indexOf("Mac") != -1) {
+ 			ctrlDown = e.metaKey;
+@@ -505,7 +505,7 @@
+ 		if( pages.curPage >= 0 ) pages.onKey(e);
+ 	}
+ 
+-	function onKeyUp( e : js.html.KeyboardEvent ) {
++	public function onKeyUp( e : js.html.KeyboardEvent ) {
+ 		if( level != null && !isInput() ) level.onKeyUp(e);
+ 	}
+ 
+@@ -513,7 +513,7 @@
+ 		return J("table[sheet='"+sheet.getPath()+"'] > tbody > tr").not(".head,.separator,.list").eq(index);
+ 	}
+ 
+-	function showReferences( sheet : Sheet, index : Int ) {
++	public function showReferences( sheet : Sheet, index : Int ) {
+ 		var results = sheet.getReferences(index);
+ 		if( results == null )
+ 			return;
+@@ -583,7 +583,7 @@
+ 	}
+ 
+ 	#if false
+-	function changed( sheet : Sheet, c : Column, index : Int, old : Dynamic ) {
++	public function changed( sheet : Sheet, c : Column, index : Int, old : Dynamic ) {
+ 		switch( c.type ) {
+ 		case TImage:
+ 			var op = prepSnapshot();
+@@ -617,7 +617,7 @@
+ 
+ 
+ 
+-	function changed(sheet: Sheet, c: Column, index: Int, old: Dynamic) {
++	public function changed(sheet: Sheet, c: Column, index: Int, old: Dynamic) {
+ 		switch( c.type ) {
+ 		// ========FROM MAIN=========
+ 		case TImage:
+@@ -765,7 +765,7 @@
+ 		}
+ 	}
+ 
+-	function tileHtml( v : cdb.Types.TilePos, ?isInline ) {
++	public function tileHtml( v : cdb.Types.TilePos, ?isInline ) {
+ 		var path = getAbsPath(v.file);
+ 		if( !quickExists(path) ) {
+ 			if( isInline ) return "";
+@@ -3221,7 +3221,7 @@
+ 			(change, path) -> onFileWatcherChange(change, path)));
+ 	}
+ 
+-	private function onFileWatcherChange(change, path) {
++	public function onFileWatcherChange(change, path) {
+ 		if (change == null || change == "")
+ 			return;
+ 			
+diff --git a/src/Model.hx b/src/Model.hx
+--- a/src/Model.hx
++++ b/src/Model.hx
+@@ -29,9 +29,9 @@
+ 
+ 	public var base : cdb.Database;
+ 	public var prefs : Prefs;
+-	var imageBank : Dynamic<String>;
++	public var imageBank : Dynamic<String>;
+ 	public var openedList : Map<String,Bool>;
+-	var existsCache : Map<String,{ t : Float, r : Bool }>;
++	public var existsCache : Map<String,{ t : Float, r : Bool }>;
+ 
+ 	public var opStack : OperationStack;
+ 
+@@ -41,7 +41,7 @@
+ 		return prefs.curFile;
+ 	}
+ 
+-	function new() {
++	public function new() {
+ 		openedList = new Map();
+ 		prefs = {
+ 			windowPos : { x : 50, y : 50, w : 800, h : 600, max : false },
+@@ -60,7 +60,7 @@
+ 
+ 	public function removeFileWatcher() {}
+ 
+-	function quickExists(path) {
++	public function quickExists(path) {
+ 		var c = existsCache.get(path);
+ 		if( c == null ) {
+ 			c = { t : -1e9, r : false };
+@@ -119,7 +119,7 @@
+ 		});
+ 	}
+ 
+-	function saveImages() {
++	public function saveImages() {
+ 		if( prefs.curFile == null )
+ 			return;
+ 		var img = prefs.curFile.split(".");
+@@ -135,11 +135,11 @@
+ 		return base.compress;
+ 	}
+ 
+-	function error( msg ) {
++	public function error( msg ) {
+ 		js.Browser.alert(msg + "\n\n" + Main.getCallstackString(2));
+ 	}
+ 
+-	function load(noError = false) {
++	public function load(noError = false) {
+ 		removeFileWatcher();
+ 
+ 		opStack = new OperationStack(cast(this, Main));
+@@ -168,7 +168,7 @@
+ 		js.Browser.window.setTimeout(() -> installFileWatcher());
+ 	}
+ 
+-	function cleanImages() {
++	public function cleanImages() {
+ 		if( imageBank == null )
+ 			return;
+ 		var used = new Map();
+@@ -188,7 +188,7 @@
+ 				Reflect.deleteField(imageBank, f);
+ 	}
+ 
+-	function loadPrefs() {
++	public function loadPrefs() {
+ 		try {
+ 			prefs = haxe.Unserializer.run(js.Browser.getLocalStorage().getItem("prefs"));
+ 			if( prefs.recent == null ) prefs.recent = [];
+@@ -196,7 +196,7 @@
+ 		}
+ 	}
+ 
+-	function savePrefs() {
++	public function savePrefs() {
+ 		js.Browser.getLocalStorage().setItem("prefs", haxe.Serializer.run(prefs));
+ 	}
+ 
+diff --git a/src/OperationStack.hx b/src/OperationStack.hx
+--- a/src/OperationStack.hx
++++ b/src/OperationStack.hx
+@@ -2,15 +2,15 @@
+ import js.html.BodyElement;
+ 
+ class OperationStack {
+-	var stack : Array<Operation>;
++	public var stack : Array<Operation>;
+ 	// Index of where are in the undo stack.
+ 	// New ops will be inserted at cursor+0.
+ 	// Undo will decrement the cursor.
+ 	// Redo will increment it.
+-	var cursor : Int;
+-	var context : Main;
++	public var cursor : Int;
++	public var context : Main;
+ 
+-	var savePoint : Int;
++	public var savePoint : Int;
+ 	
+ 	public function new(context : Main) {
+ 		stack = new Array<Operation>();
+@@ -82,11 +82,11 @@
+ 			trace("can't remove last op");
+ 	}
+ 
+-	private var unsavedCSSLinkTag : js.html.LinkElement;
++	public var unsavedCSSLinkTag : js.html.LinkElement;
+ 
+ 	// forceQueryTag: necessary after Reload From Disk, which renews the op stack,
+ 	// and therefore we lose the reference to the existing tag
+-	private function checkSavePoint(forceQueryTag : Bool = false) {
++	public function checkSavePoint(forceQueryTag : Bool = false) {
+ 		if (savePoint != cursor) {
+ 			context.window.title = "[*] CastleDB: " + context.prefs.curFile;
+ 			if (unsavedCSSLinkTag == null) {
+diff --git a/src/Resolver.hx b/src/Resolver.hx
+--- a/src/Resolver.hx
++++ b/src/Resolver.hx
+@@ -16,9 +16,9 @@
+ class Resolver {
+ 
+ 
+-	var hasError = false;
++	public var hasError = false;
+ 
+-	function new() {
++	public function new() {
+ 	}
+ 
+ 	public function check( file : String ) {
+@@ -71,12 +71,12 @@
+ 		return true;
+ 	}
+ 
+-	function resolveError( message : String, path : Array<String> ) {
++	public function resolveError( message : String, path : Array<String> ) {
+ 		error(message+"\n  in\n" + path.join("."));
+ 		hasError = true;
+ 	}
+ 
+-	function resolveRec( mine : Dynamic, origin : Dynamic, other : Dynamic, path : Array<String> ) {
++	public function resolveRec( mine : Dynamic, origin : Dynamic, other : Dynamic, path : Array<String> ) {
+ 		if( mine == origin || mine == other )
+ 			return other;
+ 		if( other == origin )
+@@ -149,7 +149,7 @@
+ 		return other;
+ 	}
+ 
+-	function error( msg ) {
++	public function error( msg ) {
+ 		js.Browser.alert(msg);
+ 	}
+ 
+diff --git a/src/js/node/webkit/App.hx b/src/js/node/webkit/App.hx
+--- a/src/js/node/webkit/App.hx
++++ b/src/js/node/webkit/App.hx
+@@ -3,19 +3,19 @@
+ @:jsRequire("nw.gui", "App")
+ extern class App {
+ 
+-	static var argv : Array<String>;
+-	static var fullArgv : Array<String>;
+-	static var dataPath : String;
+-	static var manifest : Dynamic;
++	public static var argv : Array<String>;
++	public static var fullArgv : Array<String>;
++	public static var dataPath : String;
++	public static var manifest : Dynamic;
+ 
+-	static function quit() : Void;
+-	static function clearCache() : Void;
+-	static function closeAllWindows() : Void;
+-	static function crashBrowser() : Void;
+-	static function crashRenderer() : Void;
+-	static function getProxyForURL( url : String ) : String;
+-	static function setProxyConfig( config : String ) : Void;
++	public static function quit() : Void;
++	public static function clearCache() : Void;
++	public static function closeAllWindows() : Void;
++	public static function crashBrowser() : Void;
++	public static function crashRenderer() : Void;
++	public static function getProxyForURL( url : String ) : String;
++	public static function setProxyConfig( config : String ) : Void;
+ 
+-	static function on( event : String, callb : Dynamic -> Void ) : Void;
++	public static function on( event : String, callb : Dynamic -> Void ) : Void;
+ 
+ }
+\ No newline at end of file
+diff --git a/src/js/node/webkit/Menu.hx b/src/js/node/webkit/Menu.hx
+--- a/src/js/node/webkit/Menu.hx
++++ b/src/js/node/webkit/Menu.hx
+@@ -3,17 +3,17 @@
+ @:jsRequire("nw.gui", "Menu")
+ extern class Menu {
+ 
+-	var items(default, null) : Array<MenuItem>;
++	public var items(default, null) : Array<MenuItem>;
+ 
+-	function new( ?t : { type : String } ) : Void;
+-	function append( it : MenuItem ) : Void;
+-	function insert( it : MenuItem, pos : Int ) : Void;
+-	function remove( it : MenuItem ) : Void;
+-	function removeAt( pos : Int ) : Void;
+-	function popup( x : Int, y : Int ) : Void;
+-	function createMacBuiltin( appName : String, options : Dynamic ) : Void;
++	public function new( ?t : { type : String } ) : Void;
++	public function append( it : MenuItem ) : Void;
++	public function insert( it : MenuItem, pos : Int ) : Void;
++	public function remove( it : MenuItem ) : Void;
++	public function removeAt( pos : Int ) : Void;
++	public function popup( x : Int, y : Int ) : Void;
++	public function createMacBuiltin( appName : String, options : Dynamic ) : Void;
+ 
+-	static inline function createWindowMenu() : Menu {
++	public static inline function createWindowMenu() : Menu {
+ 		return new Menu( { type : "menubar" } );
+ 	}
+ 
+diff --git a/src/js/node/webkit/MenuItem.hx b/src/js/node/webkit/MenuItem.hx
+--- a/src/js/node/webkit/MenuItem.hx
++++ b/src/js/node/webkit/MenuItem.hx
+@@ -3,17 +3,17 @@
+ @:jsRequire("nw.gui", "MenuItem")
+ extern class MenuItem {
+ 
+-	var type(default, null) : MenuItemType;
+-	var label : String;
+-	var icon : String;
+-	var tooltip : String;
+-	var checked : Bool;
+-	var enabled : Bool;
+-	var submenu : Menu;
++	public var type(default, null) : MenuItemType;
++	public var label : String;
++	public var icon : String;
++	public var tooltip : String;
++	public var checked : Bool;
++	public var enabled : Bool;
++	public var submenu : Menu;
+ 
+-	function new( ?t : { ?label : String, ?icon : String, ?type : MenuItemType, ?key : String, ?modifiers : String } ) : Void;
++	public function new( ?t : { ?label : String, ?icon : String, ?type : MenuItemType, ?key : String, ?modifiers : String } ) : Void;
+ 
+-	dynamic function click() : Void;
+-	function on( event : String, callb : Void -> Void ) : Void;
++	public dynamic function click() : Void;
++	public function on( event : String, callb : Void -> Void ) : Void;
+ 
+ }
+\ No newline at end of file
+diff --git a/src/js/node/webkit/MenuItemType.hx b/src/js/node/webkit/MenuItemType.hx
+--- a/src/js/node/webkit/MenuItemType.hx
++++ b/src/js/node/webkit/MenuItemType.hx
+@@ -2,7 +2,7 @@
+ 
+ @:enum
+ abstract MenuItemType(String) {
+-	var separator = "separator";
+-	var checkbox = "checkbox";
+-	var normal = "normal";
++	public var separator = "separator";
++	public var checkbox = "checkbox";
++	public var normal = "normal";
+ }
+diff --git a/src/js/node/webkit/Shell.hx b/src/js/node/webkit/Shell.hx
+--- a/src/js/node/webkit/Shell.hx
++++ b/src/js/node/webkit/Shell.hx
+@@ -3,8 +3,8 @@
+ @:jsRequire("nw.gui", "Shell")
+ extern class Shell {
+ 
+-	static function openExternal( url : String ) : Void;
+-	static function openItem( filePath : String ) : Void;
+-	static function showItemInFolder( filePath : String ) : Void;
++	public static function openExternal( url : String ) : Void;
++	public static function openItem( filePath : String ) : Void;
++	public static function showItemInFolder( filePath : String ) : Void;
+ 
+ }
+diff --git a/src/lvl/Image.hx b/src/lvl/Image.hx
+--- a/src/lvl/Image.hx
++++ b/src/lvl/Image.hx
+@@ -21,13 +21,13 @@
+ 	public var alpha(get, set) : Float;
+ 	public var smooth(get, set) : Bool;
+ 
+-	var ctx : js.html.CanvasRenderingContext2D;
+-	var canvas : js.html.CanvasElement;
++	public var ctx : js.html.CanvasRenderingContext2D;
++	public var canvas : js.html.CanvasElement;
+ 	// origin can be either the canvas element or the original IMG if not modified
+ 	// this speed up things a lot since drawing canvas to canvas is very slow on Chrome
+-	var origin : Dynamic;
+-	var originX : Int = 0;
+-	var originY : Int = 0;
++	public var origin : Dynamic;
++	public var originX : Int = 0;
++	public var originY : Int = 0;
+ 
+ 	public function new(w, h) {
+ 		this.width = w;
+@@ -39,28 +39,28 @@
+ 		init();
+ 	}
+ 
+-	function get_smooth() {
++	public function get_smooth() {
+ 		return ctx.imageSmoothingEnabled;
+ 	}
+ 
+-	function set_smooth(v) {
++	public function set_smooth(v) {
+ 		return ctx.imageSmoothingEnabled = v;
+ 	}
+ 
+-	function get_alpha() {
++	public function get_alpha() {
+ 		return ctx.globalAlpha;
+ 	}
+ 
+-	function set_alpha(v) {
++	public function set_alpha(v) {
+ 		return ctx.globalAlpha = v;
+ 	}
+ 
+-	function init() {
++	public function init() {
+ 		ctx = canvas.getContext2d();
+ 		ctx.imageSmoothingEnabled = false;
+ 	}
+ 
+-	function getColor( color : Int ) {
++	public function getColor( color : Int ) {
+ 		 return color >>> 24 == 0xFF ? "#" + StringTools.hex(color&0xFFFFFF, 6) : "rgba(" + ((color >> 16) & 0xFF) + "," + ((color >> 8) & 0xFF) + "," + (color & 0xFF) + "," + ((color >>> 24) / 255) + ")";
+ 	}
+ 
+@@ -73,7 +73,7 @@
+ 		invalidate();
+ 	}
+ 
+-	function invalidate() {
++	public function invalidate() {
+ 		if( origin == canvas ) return;
+ 		origin = canvas;
+ 		originX = originY = 0;
+@@ -178,7 +178,7 @@
+ 		invalidate();
+ 	}
+ 
+-	static var cache = new Map<String,js.html.ImageElement>();
++	public static var cache = new Map<String,js.html.ImageElement>();
+ 
+ 	public static function clearCache( url : String ) {
+ 		cache.remove(url);
+diff --git a/src/lvl/Image3D.hx b/src/lvl/Image3D.hx
+--- a/src/lvl/Image3D.hx
++++ b/src/lvl/Image3D.hx
+@@ -19,37 +19,37 @@
+ 
+ class Image3D extends Image {
+ 
+-	static inline var CANVAS_SIZE = 2048;
++	public static inline var CANVAS_SIZE = 2048;
+ 
+-	var gl : js.html.webgl.RenderingContext;
+-	var curTexture : Texture;
+-	var curDraw : js.lib.Float32Array;
+-	var curIndex : js.lib.Uint16Array;
+-	var drawPos : Int;
+-	var indexPos : Int;
+-
+-	var attribPos : Int;
+-	var attribUV : Int;
+-	var uniTex : js.html.webgl.UniformLocation;
+-	var uniAlpha : js.html.webgl.UniformLocation;
+-	var uniScroll : js.html.webgl.UniformLocation;
++	public var gl : js.html.webgl.RenderingContext;
++	public var curTexture : Texture;
++	public var curDraw : js.lib.Float32Array;
++	public var curIndex : js.lib.Uint16Array;
++	public var drawPos : Int;
++	public var indexPos : Int;
++
++	public var attribPos : Int;
++	public var attribUV : Int;
++	public var uniTex : js.html.webgl.UniformLocation;
++	public var uniAlpha : js.html.webgl.UniformLocation;
++	public var uniScroll : js.html.webgl.UniformLocation;
+ 
+ 	public var zoom(default, set) : Float = 1;
+ 
+ 	public var viewport : js.html.Element;
+ 
+-	var scaleX : Float;
+-	var scaleY : Float;
+-	var alphaValue = 1.;
++	public var scaleX : Float;
++	public var scaleY : Float;
++	public var alphaValue = 1.;
+ 
+-	var scrollX : Int = 0;
+-	var scrollY : Int = 0;
++	public var scrollX : Int = 0;
++	public var scrollY : Int = 0;
+ 
+-	var colorCache : Map<Int,Image>;
+-	var texturesObjects : Array<Dynamic>;
++	public var colorCache : Map<Int,Image>;
++	public var texturesObjects : Array<Dynamic>;
+ 
+-	var drawCommands : Array < Void -> Void > ;
+-	var allocatedBuffers : Array< js.html.webgl.Buffer >;
++	public var drawCommands : Array < Void -> Void > ;
++	public var allocatedBuffers : Array< js.html.webgl.Buffer >;
+ 
+ 	public function new(w, h) {
+ 		super(w, h);
+@@ -66,7 +66,7 @@
+ 		curIndex = new js.lib.Uint16Array(65536);
+ 	}
+ 
+-	override function init() {
++	public override function init() {
+ 		dispose();
+ 
+ 		gl = untyped canvas.gl;
+@@ -149,17 +149,17 @@
+ 		}
+ 	}
+ 
+-	override function get_alpha() {
++	public override function get_alpha() {
+ 		return alphaValue;
+ 	}
+ 
+-	override function set_alpha(v) {
++	public override function set_alpha(v) {
+ 		if( alphaValue == v ) return v;
+ 		endDraw();
+ 		return alphaValue = v;
+ 	}
+ 
+-	function beginDraw( t : Texture ) {
++	public function beginDraw( t : Texture ) {
+ 		if( t != curTexture ) {
+ 			endDraw();
+ 			curTexture = t;
+@@ -168,7 +168,7 @@
+ 		}
+ 	}
+ 
+-	function getColorImage( color : Int ) : Image {
++	public function getColorImage( color : Int ) : Image {
+ 		var i = colorCache.get(color);
+ 		if( i != null ) return i;
+ 		i = new Image(1, 1);
+@@ -177,7 +177,7 @@
+ 		return i;
+ 	}
+ 
+-	function getTexture( i : Image ) : Texture {
++	public function getTexture( i : Image ) : Texture {
+ 		var t = i.origin.texture;
+ 		if( t != null ) return t;
+ 		t = gl.createTexture();
+@@ -198,7 +198,7 @@
+ 		return t;
+ 	}
+ 
+-	override function drawMat( i : Image, m : { a : Float, b : Float, c : Float, d : Float, x : Float, y : Float } ) {
++	public override function drawMat( i : Image, m : { a : Float, b : Float, c : Float, d : Float, x : Float, y : Float } ) {
+ 
+ 		beginDraw(getTexture(i));
+ 
+@@ -251,7 +251,7 @@
+ 		if( indexPos > 65500 ) endDraw();
+ 	}
+ 
+-	override function draw( i : Image, x : Int, y : Int ) {
++	public override function draw( i : Image, x : Int, y : Int ) {
+ 
+ 		beginDraw(getTexture(i));
+ 
+@@ -306,7 +306,7 @@
+ 		if( indexPos > 65500 ) endDraw();
+ 	}
+ 
+-	function endDraw() {
++	public function endDraw() {
+ 		if( curTexture == null || indexPos == 0 ) return;
+ 
+ 		var index = gl.createBuffer();
+@@ -343,19 +343,19 @@
+ 	}
+ 
+ 
+-	override function setSize(w:Int, h:Int) {
++	public override function setSize(w:Int, h:Int) {
+ 		viewport.style.width = w + "px";
+ 		viewport.style.height = h + "px";
+ 		this.width = w;
+ 		this.height = h;
+ 	}
+ 
+-	function initScale() {
++	public function initScale() {
+ 		scaleX = (zoom / CANVAS_SIZE) * 2;
+ 		scaleY = (zoom / CANVAS_SIZE) * -2;
+ 	}
+ 
+-	override function fill(color) {
++	public override function fill(color) {
+ 		gl.clearColor(((color >> 16) & 0xFF) / 255, ((color >> 8) & 0xFF) / 255, (color & 0xFF) / 255, (color >>> 24) / 255);
+ 		if( allocatedBuffers != null )
+ 			for( b in allocatedBuffers )
+@@ -366,7 +366,7 @@
+ 		];
+ 	}
+ 
+-	override function fillRect( x : Int, y : Int, w : Int, h : Int, color : Int ) {
++	public override function fillRect( x : Int, y : Int, w : Int, h : Int, color : Int ) {
+ 		var i = getColorImage(color);
+ 		i.width = w;
+ 		i.height = h;
+@@ -390,7 +390,7 @@
+ 		redraw();
+ 	}
+ 
+-	function redraw() {
++	public function redraw() {
+ 		gl.viewport(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+ 		canvas.style.marginLeft = Std.int(scrollX) + "px";
+ 		canvas.style.marginTop = Std.int(scrollY) + "px";
+@@ -400,13 +400,13 @@
+ 				d();
+ 	}
+ 
+-	function set_zoom(z) {
++	public function set_zoom(z) {
+ 		zoom = z;
+ 		initScale();
+ 		return z;
+ 	}
+ 
+-	static var inst : Image3D;
++	public static var inst : Image3D;
+ 	public static function getInstance() {
+ 		if( inst == null )
+ 			inst = new Image3D(0, 0);
+diff --git a/src/lvl/LayerData.hx b/src/lvl/LayerData.hx
+--- a/src/lvl/LayerData.hx
++++ b/src/lvl/LayerData.hx
+@@ -18,12 +18,12 @@
+ import cdb.Sheet;
+ 
+ typedef LayerState = {
+-	var current : Int;
+-	var visible : Bool;
+-	var lockGrid : Bool;
+-	var lock : Bool;
+-	var cw : Int;
+-	var ch : Int;
++	public var current : Int;
++	public var visible : Bool;
++	public var lockGrid : Bool;
++	public var lock : Bool;
++	public var cw : Int;
++	public var ch : Int;
+ }
+ 
+ typedef TileInfos = { file : String, stride : Int, size : Int };
+@@ -61,7 +61,7 @@
+ 	public var listColumnn : Column;
+ 	public var tileProps : TilesetProps;
+ 
+-	var stateLoaded : Bool;
++	public var stateLoaded : Bool;
+ 
+ 	public function new(level, name, p, target) {
+ 		super(level);
+@@ -95,7 +95,7 @@
+ 		return visible && !lock;
+ 	}
+ 
+-	function loadState() {
++	public function loadState() {
+ 		var state : LayerState = try haxe.Unserializer.run(js.Browser.getLocalStorage().getItem(level.sheetPath + ":" + name)) catch( e : Dynamic ) null;
+ 		if( state != null ) {
+ 			visible = state.visible;
+@@ -231,13 +231,13 @@
+ 		});
+ 	}
+ 
+-	function set_visible(v) {
++	public function set_visible(v) {
+ 		visible = v;
+ 		if( comp != null ) comp.toggleClass("hidden", !visible);
+ 		return v;
+ 	}
+ 
+-	function set_current(v) {
++	public function set_current(v) {
+ 		current = v;
+ 		currentWidth = 1;
+ 		currentHeight = 1;
+@@ -245,7 +245,7 @@
+ 		return v;
+ 	}
+ 
+-	function setCurrent(id, w, h) {
++	public function setCurrent(id, w, h) {
+ 		if( current == id && currentWidth == w && currentHeight == h )
+ 			return;
+ 		Reflect.setField(this, "current", id);
+@@ -288,7 +288,7 @@
+ 		Reflect.setField(targetObj.o, targetObj.f, getData());
+ 	}
+ 
+-	function getData() : Dynamic {
++	public function getData() : Dynamic {
+ 		switch( data ) {
+ 		case Layer(data):
+ 			var b = haxe.io.Bytes.alloc(level.width * level.height);
+diff --git a/src/lvl/LayerGfx.hx b/src/lvl/LayerGfx.hx
+--- a/src/lvl/LayerGfx.hx
++++ b/src/lvl/LayerGfx.hx
+@@ -19,7 +19,7 @@
+ 
+ class LayerGfx {
+ 
+-	var level : Level;
++	public var level : Level;
+ 	public var names : Array<String>;
+ 	public var colors : Array<Int>;
+ 	public var images : Array<Image>;
+diff --git a/src/lvl/Palette.hx b/src/lvl/Palette.hx
+--- a/src/lvl/Palette.hx
++++ b/src/lvl/Palette.hx
+@@ -20,18 +20,18 @@
+ 
+ class Palette {
+ 
+-	static var colorPalette = [
++	public static var colorPalette = [
+ 		0xFF0000, 0x00FF00,
+ 		0xFF00FF, 0x00FFFF, 0xFFFF00,
+ 		0xFFFFFF,
+ 		0x0080FF, 0x00FF80, 0x8000FF, 0x80FF00, 0xFF0080, 0xFF8000,
+ 	];
+ 
+-	var p : JQuery;
+-	var level : Level;
+-	var perTileProps : Array<Column>;
+-	var perTileGfx : Map<String, lvl.LayerGfx>;
+-	var currentLayer : LayerData;
++	public var p : JQuery;
++	public var level : Level;
++	public var perTileProps : Array<Column>;
++	public var perTileGfx : Map<String, lvl.LayerGfx>;
++	public var currentLayer : LayerData;
+ 	public var zoom : Int;
+ 	public var select : lvl.Image;
+ 	public var small : Bool = false;
+@@ -62,11 +62,11 @@
+ 			}
+ 	}
+ 
+-	function getDefault( c : Column ) : Dynamic {
++	public function getDefault( c : Column ) : Dynamic {
+ 		return level.model.base.getDefault(c);
+ 	}
+ 
+-	function getTileProp(x, y,create=true) {
++	public function getTileProp(x, y,create=true) {
+ 		var l = currentLayer;
+ 		var a = x + y * l.stride;
+ 		var p = currentLayer.tileProps.props[a];
+@@ -113,7 +113,7 @@
+ 		return p;
+ 	}
+ 
+-	function saveTileProps() {
++	public function saveTileProps() {
+ 		var pr = currentLayer.tileProps.props;
+ 		for( i in 0...pr.length ) {
+ 			var p = pr[i];
+diff --git a/src/ops/RowModify.hx b/src/ops/RowModify.hx
+--- a/src/ops/RowModify.hx
++++ b/src/ops/RowModify.hx
+@@ -4,7 +4,7 @@
+ import cdb.*;
+ 
+ class RowModify implements Operation {
+-	var rowPos : cdb.NestedRowPos;
++	public var rowPos : cdb.NestedRowPos;
+ 	public var oldState : String;
+ 	public var newState : String;
+ 
+@@ -18,7 +18,7 @@
+ 		newState = serialize(context.base.getNestedRow(rowPos));
+ 	}
+ 
+-	private function _apply(context: Main, state: String) {
++	public function _apply(context: Main, state: String) {
+ 		var arr = context.base.getNestedSheetRowArray(rowPos);
+ 		var idx = rowPos[rowPos.length-1].row;
+ 		arr[idx] = haxe.Json.parse(state);
+@@ -37,7 +37,7 @@
+ 		return oldState == newState;
+ 	}
+ 
+-	private static function serialize(obj : Dynamic) {
++	public static function serialize(obj : Dynamic) {
+ 		return haxe.Json.stringify(obj, null, "");
+ 	}
+ 
+diff --git a/src/ops/RowMove.hx b/src/ops/RowMove.hx
+--- a/src/ops/RowMove.hx
++++ b/src/ops/RowMove.hx
+@@ -3,8 +3,8 @@
+ import cdb.NestedRowPos;
+ 
+ class RowMove implements Operation {
+-	var initialPos : NestedRowPos;
+-	var newIndex : Int;
++	public var initialPos : NestedRowPos;
++	public var newIndex : Int;
+ 
+ 	public function new(initialPos: NestedRowPos, newIndex : Int) {
+ 		this.initialPos = initialPos;
+diff --git a/src/ops/SeparatorMove.hx b/src/ops/SeparatorMove.hx
+--- a/src/ops/SeparatorMove.hx
++++ b/src/ops/SeparatorMove.hx
+@@ -1,10 +1,10 @@
+ package ops;
+ 
+ class SeparatorMove implements Operation {
+-	private var tableName : String;
+-	private var sepIdx : Int;
+-	private var oldPos : Int;
+-	private var newPos : Int;
++	public var tableName : String;
++	public var sepIdx : Int;
++	public var oldPos : Int;
++	public var newPos : Int;
+ 
+ 	public function new(sheet: cdb.Sheet, separatorIndex: Int, newSeparatorPos: Int) {
+ 		this.tableName = sheet.name;
+@@ -13,7 +13,7 @@
+ 		this.newPos = newSeparatorPos;
+ 	}
+ 
+-	private function _apply(context: Main, pos1: Int, pos2: Int) {
++	public function _apply(context: Main, pos1: Int, pos2: Int) {
+ 		var table = context.base.getSheet(tableName);
+ 		table.separators[sepIdx] = pos2;
+ 	}

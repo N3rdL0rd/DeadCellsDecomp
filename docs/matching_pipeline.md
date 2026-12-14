@@ -1,119 +1,91 @@
 # Matching & diffing pipeline
 
-This describes how "matching" is measured in this project, mirroring the
-objdiff/asm-differ pattern used by native-code decomp scenes, adapted to
-HashLink bytecode via `crashlink`.
+This describes how bytecode matching is measured and reported in this project, adapted to HashLink bytecode through [crashlink](https://github.com/N3rdL0rd/crashlink).
 
-## The loop
+## Build and comparison loop
 
-1. **Compile with `haxe deadcells/build.match.hxml`** (not `build.opengl.hxml` -
-   see "Reachability gap" below for why) to produce `deadcells/bin/client.hl` -
-   a real HashLink bytecode file, structurally the same kind of artifact as
-   `hlboot.dat`.
-2. **Load both** with `crashlink.core.Bytecode.from_path()` - the original
-   (`hlboot.dat`) and the recompiled output.
-3. **Index both** with `crashlink.core.SearchIndex.build(code)`. Its `_full`
-   map gives a direct `"Class.method"` -> `Function` lookup, so functions pair
-   up by name across the two files without needing matching `findex` values
-   (which will differ, since the recompiled file has a different, growing set
-   of types).
-4. **Disassemble both sides** with resolved operands (adapted from
-   `crashlink`'s own `crashtest` decompiler-test harness: `_fmt_operand`/
-   `to_asm_resolved` in `crashtest/run.py`) rather than raw `to_asm` - string/
-   int/float/function/type operands get resolved to their real values instead
-   of constant-pool indices, so a diff isn't polluted by pool-ordering noise
-   that isn't a real mismatch. One instruction per line, for line-based
-   diffing.
-5. **Score** with `difflib.SequenceMatcher` over the two line lists - same
-   family of algorithm objdiff/asm-differ use for instruction-level match
-   percentages. 100% = byte-for-byte identical opcode sequence. Anything less
-   gives a unified diff of exactly which instructions differ.
+1. Install the Haxe 4.0.5 toolchain and patched libraries described in [Getting Started](gettingstarted.md).
+2. Build the matching target from `deadcells/`:
 
-`tools/diff_opcodes.py` implements this. It has been smoke-tested by diffing
-`hlboot.dat` against itself (100.0% across all 23,170 functions, confirming
-the loop is sound) and produces a summary table plus a `--function
-Class.method` mode for a single unified diff.
+   ```bash
+   haxe build.match.hxml
+   ```
+
+   This produces `deadcells/bin/client.hl`. `build.match.hxml` includes `_MatchInclude.hx`, sets `-dce no`, and includes both `src/game` and `src/vendor` so every decompiled module is present in the output.
+
+3. Load the original `hlboot.dat` and the recompiled `deadcells/bin/client.hl` with `crashlink.core.Bytecode.from_path()`.
+4. Index both images with `crashlink.core.SearchIndex.build()`. Functions pair by their full `"Class.method"` name rather than function index.
+5. Disassemble both sides with resolved operands. String, integer, float, function, and type operands resolve to their semantic values, so a diff is not affected by constant-pool ordering.
+6. Score opcode sequences with `difflib.SequenceMatcher`, and compare differing functions with crashlink's behavioural signatures (`crashlink.equivalence`).
+
+`crashlink` equivalence signatures collapse register numbering, instruction ordering, pure computations, constant materialisation, dead code, jump layout, and branch polarity. A matching signature proves the two functions behave identically even when their opcodes differ. The signature check remains strict about calls, stores, allocations, and checks that can throw; use `--relaxed` only when ignoring those throwing checks is acceptable.
+
+## Tools
+
+### `tools/diff_opcodes.py`
+
+Compares all functions or only game functions and prints a summary.
 
 ```bash
-uv run tools/diff_opcodes.py                        # full project summary
-uv run tools/diff_opcodes.py --function Boot.main    # one function's diff
-uv run tools/diff_opcodes.py --json report.json      # machine-readable, for the web progress page later
+uv run tools/diff_opcodes.py --game-only
+uv run tools/diff_opcodes.py --function Boot.main
+uv run tools/diff_opcodes.py --function Boot.main --explain
+uv run tools/diff_opcodes.py --game-only --json report.json
 ```
 
-## Why opcodes, not source
+Options:
 
-Two Haxe functions can be semantically identical but compile to different
-bytecode (temp variable order, `for` vs `while` desugaring shape, etc). Since
-the goal is a byte-matching decompilation (not just "looks right"), the score
-has to be measured on what the compiler actually emits, not on source text -
-same reasoning as any native-code matching decomp project.
+- `--game-only` excludes vendored libraries and the Haxe/HashLink/SDL standard libraries.
+- `--no-equivalence` skips behavioural signature checks.
+- `--relaxed` uses relaxed signatures.
+- `--jobs N` controls worker processes for signature checks.
 
-## Known gap (fixed): reachability
+The summary classifies functions as byte-identical, proven equivalent, partial, or missing, and reports the average equivalence-adjusted score. A function is matched when it is byte-identical or proven equivalent. Partial functions include those with differing signatures and those for which crashlink cannot produce a signature.
 
-Haxe only type-checks (let alone compiles) code reachable from `-main`. Most
-of Dead Cells isn't wired into `Boot.hx`'s real game loop yet, so building
-with the normal `build.opengl.hxml`/`build.dev.hxml` targets left most classes
-never even typed - not dead-code-eliminated, just never considered - making
-them permanently absent from `client.hl` and scored as "missing" regardless of
-decompilation quality. This was discovered by testing the LLM agent pipeline
-(`tools/agent_pipeline.py`) against trivial one-op functions and finding every
-single one scored 0%, no matter what was generated.
+### `tools/diff_report.py`
 
-Fixed via `tools/gen_match_include.py`, which generates:
-- `deadcells/src/game/_MatchInclude.hx` - null-casts every flat root-level
-  class to force it to be typed (`haxe.macro.Compiler.include()` only forces
-  whole packages/directories, not individual files).
-- `deadcells/build.match.hxml` - `-dce no` plus `--macro include(pkg, true,
-  null, ['src/game'])` for every top-level game package, explicitly scoped to
-  our own source tree (unscoped `include()` also scans vendor library
-  classpaths and can collide with a same-named vendor package, e.g. our own
-  `tools.pak` vs. heaps' `tools.mikktspace`).
-
-Forcing full-tree typing immediately surfaced several previously-invisible
-real bugs - multiple giant duplicate-class "junk dump" files left over from
-an earlier bulk stub-regeneration merge (`tool/EntityHelper.hx`,
-`en/pet/EntityHelper.hx`, `en/Const.hx`, `en/Macros.hx`, and smaller
-within-file duplicates), plus a partial one (`level/DecoTypes.hx` mixed 4
-genuinely unique classes with 4 stale duplicates of classes that already had
-proper homes) - all since cleaned up. Regenerate after adding/removing a
-top-level class or package:
-```bash
-uv run tools/gen_match_include.py
-```
-
-## Known gap: register renumbering
-
-`to_asm` prints raw register indices as assigned by the compiler. Two
-functions that are logically identical but happen to allocate registers in a
-different order will currently score as a diff even though they're
-equivalent. This hasn't come up yet (nothing is close enough to matching for
-it to matter), so it isn't handled - if/when it becomes the dominant source of
-false negatives, the fix is a register-renaming normalization pass before
-diffing (assign both sides' registers fresh IDs in first-use order), not a
-different comparison algorithm.
-
-## Web progress page
-
-`tools/build_site.py` is a barebones static page (`docs/progress/index.html`,
-plain HTML/CSS, no template engine or JS) combining both signals: this tool's
-per-class opcode-match average, and a scan of `deadcells/src/game` for the
-`// This file has been completely decompiled.` marker - a file can compile
-and be marked complete while still being a 0% bytecode match, so both numbers
-are shown rather than conflated.
+Builds a standalone HTML report containing unified opcode diffs for every function that is not byte-identical. The report includes partial functions, functions proven equivalent despite differing opcodes, and functions missing from the recompiled build.
 
 ```bash
-uv run tools/build_site.py   # regenerates docs/progress/index.html
+uv run tools/diff_report.py --game-only --output function-diffs.html
 ```
 
-`build_site.py` also appends a small summary snapshot (commit, timestamp,
-avg score, matched/total counts - not full per-method data, unlike
-`crashtest`'s much heavier per-run JSON) to `docs/progress/history.json` on
-every run, and renders it as a hand-rolled inline SVG line chart (no charting
-library) once there are 2+ points, the same "score over time" graph other
-decomp scenes publish. History starts from whenever this tool first ran
-(2026-07-23) - there's no way to retroactively measure earlier commits since
-the project didn't compile and this tool didn't exist before that. Run
-`tools/build_site.py` again after future meaningful commits to build the line
-out; if a fuller run-by-run drill-down (like `crashtest`'s per-method
-detail-per-run pages) becomes valuable later, adapt `crashtest`'s
-`Run`/`TestCase` schema instead of growing this one ad hoc.
+The report is filterable by function name and status. Each entry shows the raw opcode match score, original and recompiled instruction counts, and a unified diff using resolved operands. Clicking a row expands its diff.
+
+### `tools/build_site.py`
+
+Generates the progress page at `docs/progress/index.html` and records a snapshot in `docs/progress/history.json`.
+
+```bash
+uv run tools/build_site.py
+```
+
+The page combines the per-function matching results with the `// This file has been completely decompiled.` marker scan. Its overview shows:
+- the matched-function percentage and counts for byte-identical, proven-equivalent, partial, and missing functions;
+- a segmented match bar;
+- the average opcode score and marked-complete file count;
+- a history chart drawn from `history.json`;
+- a searchable, sortable, filterable per-class table.
+
+Snapshots record the commit, dirty state, timestamp, match counts, average score, and marked-file counts. Rerunning on the same commit updates that commit's snapshot.
+
+### `tools/gen_match_include.py`
+
+Writes `deadcells/src/game/_MatchInclude.hx` and `deadcells/build.match.hxml`. Run it after adding or removing top-level game packages or classes.
+
+## Reachability and module layout
+
+Haxe type-checks and emits code only for classes reachable from `-main` unless explicitly included. The matching build uses a minimal `_MatchInclude` main and a scoped `--macro include()` call over `src/game` and `src/vendor` so all decompiled classes are present in `client.hl` while vendor library classpaths cannot collide with game packages.
+
+The decompiled game source currently uses files under `deadcells/src/vendor` for `h2d`, `h3d`, `hxd`, `hxsl`, `format`, `sdl`, and `hxbit`. `castle`, `hscript`, and `hlsteam` are linked from patched upstream clones created by `tools/setup_haxe405_libs.sh`. See [WIP Notes](notes.md) for details on library mapping.
+
+## Known limitations
+
+- Opcode scoring compares raw register numbers from the compiler. Functions that differ only by register allocation can score below 100% in the raw opcode diff even when crashlink proves them equivalent.
+- Functions missing from the recompiled build receive a 0% score and are listed separately in reports.
+- Equivalence signatures are checked relative to callees being matched or equivalent by name; a signature match does not independently prove that every callee in a deep call graph is equivalent.
+- The original `hlboot.dat` is not distributed with the repository. Comparisons require a local copy or a CI-provided download URL.
+
+## Continuous integration
+
+`.github/workflows/build.yml` builds `deadcells/bin/client.hl` with Haxe 4.0.5 and uploads it as the `client-hl` artifact. When the repository secret `HLBOOT_DAT_URL` is configured, the workflow downloads the original bytecode, generates `function-diffs.html` with `tools/diff_report.py --game-only`, and uploads it as the `function-diffs` artifact. Without the secret, the build succeeds and the diff report step is skipped.

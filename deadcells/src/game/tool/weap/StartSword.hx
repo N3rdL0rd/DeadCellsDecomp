@@ -1,15 +1,69 @@
+// This file has been completely decompiled.
 package tool.weap;
 
-class StartSword extends tool.Weapon {
+import level.Platform;
+
+class StartSword extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }
 
-
     public override function onExecute(): Bool {
-        throw "stub: onExecute not decompiled";
+        var var46: Float;
+        var var50: Float;
+        var var52: Int;
+        var pf: Platform;
+        var var59: Float;
+        var e: tool.Team.TeamIterator;
+        var e1: Entity;
+        super.onExecute();
+        this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
+        var owner2: en.Hero = this.owner;
+        var var33: Float = (super.isLastCycle() ? 0.25 : 0.1) * this.owner.dir;
+        if (owner2.life > 0 && !owner2.destroyed) {
+            var var36: Int = (var33 > 0.0 ? 1 : -1);
+            var var44: Float = 0.5 + (owner2.dx + owner2.bdx + (var33 < 0.0 ? -var33 : var33)) * 5.0;
+            if (owner2.get_pf() == null) {
+                var46 = 0.0;
+            } else {
+                var50 = owner2.cx + owner2.xr;
+                if (var36 == -1) {
+                    var52 = owner2.get_pf().left;
+                } else {
+                    pf = owner2.get_pf();
+                    var52 = pf.left + pf.wid - 1 + 1;
+                }
+                var59 = var50 - var52;
+                var46 = (var59 < 0.0 ? -var59 : var59);
+            }
+            if (var44 < var46) {
+                owner2.bump(var33, 0.0, true);
+            }
+        }
+        var anyHit: Bool = false;
+        var owner3: en.Hero = this.owner;
+        if (owner3._team == null) {
+            e = null;
+        } else {
+            var var64: tool.Team = owner3._team;
+            e = var64.opponentsIterator.reset(var64);
+        }
+        while (e.hasNext()) {
+            e1 = e.next();
+            if (super.canHit(e1, null)) {
+                this.hitFromWeapon(e1);
+                anyHit = true;
+            }
+        }
+        return anyHit;
     }
 
-    public override function hitFromWeapon(arg0: Entity, arg1: Ref): Void {
+    public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
+        super.hitFromWeapon(e, _cycle);
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        tool.atk.AttackUtils.hit(atk, e);
+        if (super.isLastCycle()) {
+            e.bump(this.owner.dir * 0.1, -0.15, null);
+        }
     }
 }

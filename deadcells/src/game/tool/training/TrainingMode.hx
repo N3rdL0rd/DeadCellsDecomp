@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tool.training;
 
 class TrainingMode {
@@ -18,12 +19,11 @@ class TrainingMode {
         this.game = game;
     }
 
-
     public function getDmgTier(): Int {
-        throw "stub: getDmgTier not decompiled";
+        return Cdb.getMobTier(this.globalBiome, this.game.user.br_numActivated());
     }
 
     public function getLifeTier(): Int {
-        throw "stub: getLifeTier not decompiled";
+        return Cdb.getMobTier(this.globalBiome, this.game.user.br_numActivated(), true);
     }
 }

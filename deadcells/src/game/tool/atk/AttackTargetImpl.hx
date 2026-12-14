@@ -1,72 +1,1260 @@
+// This file has been completely decompiled.
 package tool.atk;
 
-class AttackTargetImpl {
+import libs.misc.Bresenham;
+import tool.Cooldown.__ClosureCtx_21884;
+class AttackTargetImpl implements tool.atk.AttackTarget {
     public var parent: Entity;
 
-    public function new(arg0: Entity = null) {
+    public function new(parent: Entity) {
+        this.parent = parent;
     }
 
-    public function onHitInit(arg0: tool.atk.AttackData): Void {
+    public function onHitInit(atk: tool.atk.AttackData): Void {
     }
 
-    public function shouldMissEarly(arg0: tool.atk.AttackData): Bool {
-        throw "stub: shouldMissEarly not decompiled";
+    public function shouldMissEarly(atk: tool.atk.AttackData): Bool {
+        if (this.parent._level.game != null && !this.parent._level.game.paused) {
+            if (this.parent._level.game.hasCinematic()) {
+                return true;
+            }
+            var parent2: Entity = this.parent;
+            if (parent2.life > 0 && !parent2.destroyed) {
+                if (!this.parent.canBeHit()) {
+                    return true;
+                }
+                if (atk.source != null && !this.parent.canBeHitBy(atk.source)) {
+                    return true;
+                }
+                if (!this.parent.canReceiveAttack(atk)) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        } else {
+            return true;
+        }
     }
 
-    public function preAttack(arg0: tool.atk.AttackData): Void {
+    public function preAttack(atk: tool.atk.AttackData): Void {
+        if (this.parent.affects[22].length > 0) {
+            atk.dmgMultiplier = 0.0;
+        }
     }
 
-    public function updateAffixes(arg0: tool.atk.AttackData): Void {
+    public function updateAffixes(atk: tool.atk.AttackData): Void {
     }
 
-    public function updateHitResult(arg0: HitResult, arg1: tool.atk.AttackData): HitResult {
-        throw "stub: updateHitResult not decompiled";
+    public function updateHitResult(hitResult: HitResult, atk: tool.atk.AttackData): HitResult {
+        if (!atk.hasTag(7)) {
+            if (!this.isFrontBlockingAttack(atk) && !this.isBackBlockingAttack(atk)) {
+                if (hitResult != HitResult.Block && this.isFacingAttack(atk)) {
+                    if (this.parent.affects[100].length > 0 && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) {
+                        hitResult = HitResult.Block;
+                    } else {
+                        if (hitResult != HitResult.Block && this.isFacingAttack(atk)) {
+                            if (this.parent.affects[99].length > 0 && atk.carrier != null) {
+                                hitResult = HitResult.Partial;
+                            } else {
+                                if (hitResult != HitResult.Block && this.isFacingAttack(atk)) {
+                                    if (this.parent.affects[98].length > 0) {
+                                        hitResult = HitResult.Partial;
+                                    } else {
+                                        if (hitResult != HitResult.Block) {
+                                            if (this.parent.affects[101].length > 0) {
+                                                hitResult = HitResult.Partial;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (hitResult != HitResult.Block) {
+                                        if (this.parent.affects[101].length > 0) {
+                                            hitResult = HitResult.Partial;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (hitResult != HitResult.Block && this.isFacingAttack(atk)) {
+                                if (this.parent.affects[98].length > 0) {
+                                    hitResult = HitResult.Partial;
+                                } else {
+                                    if (hitResult != HitResult.Block) {
+                                        if (this.parent.affects[101].length > 0) {
+                                            hitResult = HitResult.Partial;
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (hitResult != HitResult.Block) {
+                                    if (this.parent.affects[101].length > 0) {
+                                        hitResult = HitResult.Partial;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (hitResult != HitResult.Block && this.isFacingAttack(atk)) {
+                        if (this.parent.affects[99].length > 0 && atk.carrier != null) {
+                            hitResult = HitResult.Partial;
+                        } else {
+                            if (hitResult != HitResult.Block && this.isFacingAttack(atk)) {
+                                if (this.parent.affects[98].length > 0) {
+                                    hitResult = HitResult.Partial;
+                                } else {
+                                    if (hitResult != HitResult.Block) {
+                                        if (this.parent.affects[101].length > 0) {
+                                            hitResult = HitResult.Partial;
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (hitResult != HitResult.Block) {
+                                    if (this.parent.affects[101].length > 0) {
+                                        hitResult = HitResult.Partial;
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (hitResult != HitResult.Block && this.isFacingAttack(atk)) {
+                            if (this.parent.affects[98].length > 0) {
+                                hitResult = HitResult.Partial;
+                            } else {
+                                if (hitResult != HitResult.Block) {
+                                    if (this.parent.affects[101].length > 0) {
+                                        hitResult = HitResult.Partial;
+                                    }
+                                }
+                            }
+                        } else {
+                            if (hitResult != HitResult.Block) {
+                                if (this.parent.affects[101].length > 0) {
+                                    hitResult = HitResult.Partial;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                hitResult = HitResult.Block;
+            }
+        }
+        if (!atk.hasTag(8) && !atk.hasAffix("IgnoreGlobalShield")) {
+            if (this.parent.affects[28].length <= 0) {
+                if (this.parent.affects[29].length <= 0) {
+                    if (this.parent.affects[86].length > 0) {
+                        hitResult = HitResult.Block;
+                    }
+                } else {
+                    hitResult = HitResult.Block;
+                }
+            } else {
+                hitResult = HitResult.Block;
+            }
+        }
+        if (hitResult == HitResult.Critical) {
+            if (this.parent.affects[21].length > 0) {
+                hitResult = HitResult.Normal;
+            }
+        }
+        if (hitResult == HitResult.Miss) {
+            if (this.parent.affects[18].length > 0) {
+                hitResult = HitResult.Normal;
+            }
+        }
+        if (atk.hasTag(2) && hitResult == HitResult.Normal) {
+            hitResult = HitResult.Critical;
+        }
+        if (atk.hasTag(3) && (hitResult == HitResult.Miss || hitResult == HitResult.Block)) {
+            hitResult = HitResult.Normal;
+        }
+        return hitResult;
     }
 
-    public function computeBonusMul(arg0: tool.atk.AttackData): Float {
-        throw "stub: computeBonusMul not decompiled";
+    public function computeBonusMul(atk: tool.atk.AttackData): Float {
+        var n: Int;
+        var propsPrct: Null<Float>;
+        var var280: Float;
+        var typeof2: Type.ValueType;
+        var var41: String;
+        var var31: Array<Float>;
+        var var296: Float;
+        var var34: Float;
+        var var306: Float;
+        var var318: Float;
+        var var331: Float;
+        var var349: Float;
+        var var365: Float;
+        var var373: Float;
+        var var417: Float;
+        var typeof3: Type.ValueType;
+        var var546: String;
+        var var429: Array<Float>;
+        var var442: Float;
+        var var451: Float;
+        var var456: Float;
+        var var469: Float;
+        var var485: Float;
+        var var503: Float;
+        var var519: Float;
+        var var527: Float;
+        var propsPrct3: Null<Float>;
+        var var573: Float;
+        var typeof4: Type.ValueType;
+        var var702: String;
+        var var585: Array<Float>;
+        var var598: Float;
+        var var607: Float;
+        var var612: Float;
+        var var625: Float;
+        var var641: Float;
+        var var659: Float;
+        var var675: Float;
+        var var683: Float;
+        var propsPrct4: Null<Float>;
+        var var729: Float;
+        var typeof5: Type.ValueType;
+        var var858: String;
+        var var741: Array<Float>;
+        var var754: Float;
+        var var763: Float;
+        var var768: Float;
+        var var781: Float;
+        var var797: Float;
+        var var815: Float;
+        var var831: Float;
+        var var839: Float;
+        var propsPrct5: Null<Float>;
+        var var885: Float;
+        var typeof6: Type.ValueType;
+        var var1014: String;
+        var var897: Array<Float>;
+        var var910: Float;
+        var var919: Float;
+        var var924: Float;
+        var var937: Float;
+        var var953: Float;
+        var var971: Float;
+        var var987: Float;
+        var var995: Float;
+        var var1039: Float;
+        var typeof7: Type.ValueType;
+        var var1168: String;
+        var var1051: Array<Float>;
+        var var1064: Float;
+        var var1073: Float;
+        var var1078: Float;
+        var var1091: Float;
+        var var1107: Float;
+        var var1125: Float;
+        var var1141: Float;
+        var var1149: Float;
+        var var1191: Float;
+        var typeof8: Type.ValueType;
+        var var1320: String;
+        var var1203: Array<Float>;
+        var var1216: Float;
+        var var1225: Float;
+        var var1230: Float;
+        var var1243: Float;
+        var var1259: Float;
+        var var1277: Float;
+        var var1293: Float;
+        var var1301: Float;
+        var dmgBonusMul: Float = 0.0;
+        if (atk.hasAffix("IceDamage")) {
+            if (this.parent.affects[23].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("IceDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("SlowDamage")) {
+            if (this.parent.affects[133].length <= 0) {
+                if (this.parent.affects[24].length > 0) {
+                    dmgBonusMul += cast((cast Data.affix.byId.get("SlowDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+                }
+            } else {
+                dmgBonusMul += cast((cast Data.affix.byId.get("SlowDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("FireDamage")) {
+            if (this.parent.affects[88].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("FireDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.dmgType == DamageType.Fire) {
+            if (this.parent.affects[94].length > 0) {
+                dmgBonusMul += 0.12;
+            }
+        }
+        if (atk.hasAffix("PoisonDamageWeap")) {
+            if (this.parent.affects[90].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("PoisonDamageWeap") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("PoisonDamageAct")) {
+            if (this.parent.affects[90].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("PoisonDamageAct") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("BleedDamage")) {
+            if (this.parent.affects[89].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("BleedDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("ShockDamage")) {
+            if (this.parent.affects[91].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("ShockDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("StunDamage")) {
+            if (this.parent.affects[8].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("StunDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("RootDamage")) {
+            if (this.parent.affects[15].length > 0) {
+                dmgBonusMul += cast((cast Data.affix.byId.get("RootDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            }
+        }
+        if (atk.hasAffix("BlueFireDamage")) {
+            if (this.parent.affects[88].length > 0) {
+                if (this.parent.affects[94].length > 0) {
+                    dmgBonusMul += cast((cast Data.affix.byId.get("BlueFireDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+                }
+            }
+        }
+        if (atk.hasAffix("QuadDamage")) {
+            n = atk.countAffix("QuadDamage");
+            if (n > 0) {
+                propsPrct = (cast Data.affix.byId.get("QuadDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                if (propsPrct == null) {
+                    var280 = 0.0;
+                } else {
+                    typeof2 = Type.typeof(propsPrct);
+                    switch (typeof2) {
+                        case TInt, TFloat:
+                            var280 = cast(propsPrct, Float);
+                        case TBool:
+                            var280 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
+                        case TClass(var28):
+                            if (var28 != hl.types.ArrayBase) {
+                                if (var28 != String) {
+                                    var280 = 0.0;
+                                } else {
+                                    if (propsPrct == null) {
+                                        var41 = null;
+                                    } else {
+                                        var41 = Std.string(propsPrct);
+                                    }
+                                    var280 = cast(Std.parseInt("0x" + var41.substr(1, 999)), Int);
+                                }
+                            } else {
+                                var31 = cast cast propsPrct;
+                                if (var31.length == 1) {
+                                    if (!false && !Cdb.NO_RANDOM) {
+                                        var296 = var31[0];
+                                        if (null == null) {
+                                            var34 = 0.9 + Math.random() * 0.20000000000000007;
+                                        } else {
+                                            var306 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var306;
+                                            var34 = 0.9 + ((Std.int(var306) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        }
+                                        var318 = var296 * var34;
+                                        if (Type.typeof(var31[0]) == Type.ValueType.TInt) {
+                                            var331 = Std.int((var318 > 0.0 ? var318 + 0.5 : (var318 < 0.0 ? var318 - 0.5 : 0.0)));
+                                        } else {
+                                            var331 = var318;
+                                        }
+                                        var280 = var331;
+                                    } else {
+                                        var280 = var31[0];
+                                    }
+                                } else {
+                                    if (false) {
+                                        var280 = (var31[0] + var31[1]) * 0.5;
+                                    } else {
+                                        if (null == null) {
+                                            var349 = var31[0];
+                                            var280 = var349 + Math.random() * (var31[1] - var349);
+                                        } else {
+                                            var365 = var31[0];
+                                            var373 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var373;
+                                            var280 = var365 + ((Std.int(var373) & 1073741823) : Int) % 10007 / 10007.0 * (var31[1] - var365);
+                                        }
+                                    }
+                                }
+                            }
+                        default:
+                            var280 = 0.0;
+                    }
+                }
+                dmgBonusMul += n * var280;
+            }
+        }
+        if (atk.hasAffix("MoreDamage")) {
+            var countAffix2: Int = atk.countAffix("MoreDamage");
+            var propsPrct2: Null<Float> = (cast Data.affix.byId.get("MoreDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+            if (propsPrct2 == null) {
+                var417 = 0.0;
+            } else {
+                typeof3 = Type.typeof(propsPrct2);
+                switch (typeof3) {
+                    case TInt, TFloat:
+                        var417 = cast(propsPrct2, Float);
+                    case TBool:
+                        var417 = (cast(propsPrct2, Bool) == true ? 1.0 : 0.0);
+                    case TClass(var425):
+                        if (var425 != hl.types.ArrayBase) {
+                            if (var425 != String) {
+                                var417 = 0.0;
+                            } else {
+                                if (propsPrct2 == null) {
+                                    var546 = null;
+                                } else {
+                                    var546 = Std.string(propsPrct2);
+                                }
+                                var417 = cast(Std.parseInt("0x" + var546.substr(1, 999)), Int);
+                            }
+                        } else {
+                            var429 = cast cast propsPrct2;
+                            if (var429.length == 1) {
+                                if (!false && !Cdb.NO_RANDOM) {
+                                    var442 = var429[0];
+                                    if (null == null) {
+                                        var451 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var456 = (null.seed * 16807.0) % 2147483647.0;
+                                        null.seed = var456;
+                                        var451 = 0.9 + ((Std.int(var456) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var469 = var442 * var451;
+                                    if (Type.typeof(var429[0]) == Type.ValueType.TInt) {
+                                        var485 = Std.int((var469 > 0.0 ? var469 + 0.5 : (var469 < 0.0 ? var469 - 0.5 : 0.0)));
+                                    } else {
+                                        var485 = var469;
+                                    }
+                                    var417 = var485;
+                                } else {
+                                    var417 = var429[0];
+                                }
+                            } else {
+                                if (false) {
+                                    var417 = (var429[0] + var429[1]) * 0.5;
+                                } else {
+                                    if (null == null) {
+                                        var503 = var429[0];
+                                        var417 = var503 + Math.random() * (var429[1] - var503);
+                                    } else {
+                                        var519 = var429[0];
+                                        var527 = (null.seed * 16807.0) % 2147483647.0;
+                                        null.seed = var527;
+                                        var417 = var519 + ((Std.int(var527) & 1073741823) : Int) % 10007 / 10007.0 * (var429[1] - var519);
+                                    }
+                                }
+                            }
+                        }
+                    default:
+                        var417 = 0.0;
+                }
+            }
+            dmgBonusMul += countAffix2 * var417;
+        }
+        if (atk.hasAffix("DoubleDamage")) {
+            n = atk.countAffix("DoubleDamage");
+            if (n > 0) {
+                propsPrct3 = (cast Data.affix.byId.get("DoubleDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                if (propsPrct3 == null) {
+                    var573 = 0.0;
+                } else {
+                    typeof4 = Type.typeof(propsPrct3);
+                    switch (typeof4) {
+                        case TInt, TFloat:
+                            var573 = cast(propsPrct3, Float);
+                        case TBool:
+                            var573 = (cast(propsPrct3, Bool) == true ? 1.0 : 0.0);
+                        case TClass(var581):
+                            if (var581 != hl.types.ArrayBase) {
+                                if (var581 != String) {
+                                    var573 = 0.0;
+                                } else {
+                                    if (propsPrct3 == null) {
+                                        var702 = null;
+                                    } else {
+                                        var702 = Std.string(propsPrct3);
+                                    }
+                                    var573 = cast(Std.parseInt("0x" + var702.substr(1, 999)), Int);
+                                }
+                            } else {
+                                var585 = cast cast propsPrct3;
+                                if (var585.length == 1) {
+                                    if (!false && !Cdb.NO_RANDOM) {
+                                        var598 = var585[0];
+                                        if (null == null) {
+                                            var607 = 0.9 + Math.random() * 0.20000000000000007;
+                                        } else {
+                                            var612 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var612;
+                                            var607 = 0.9 + ((Std.int(var612) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        }
+                                        var625 = var598 * var607;
+                                        if (Type.typeof(var585[0]) == Type.ValueType.TInt) {
+                                            var641 = Std.int((var625 > 0.0 ? var625 + 0.5 : (var625 < 0.0 ? var625 - 0.5 : 0.0)));
+                                        } else {
+                                            var641 = var625;
+                                        }
+                                        var573 = var641;
+                                    } else {
+                                        var573 = var585[0];
+                                    }
+                                } else {
+                                    if (false) {
+                                        var573 = (var585[0] + var585[1]) * 0.5;
+                                    } else {
+                                        if (null == null) {
+                                            var659 = var585[0];
+                                            var573 = var659 + Math.random() * (var585[1] - var659);
+                                        } else {
+                                            var675 = var585[0];
+                                            var683 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var683;
+                                            var573 = var675 + ((Std.int(var683) & 1073741823) : Int) % 10007 / 10007.0 * (var585[1] - var675);
+                                        }
+                                    }
+                                }
+                            }
+                        default:
+                            var573 = 0.0;
+                    }
+                }
+                dmgBonusMul += n * var573;
+            }
+        }
+        if (atk.hasAffix("DoubleDamageFree")) {
+            n = atk.countAffix("DoubleDamageFree");
+            if (n > 0) {
+                propsPrct4 = (cast Data.affix.byId.get("DoubleDamageFree") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                if (propsPrct4 == null) {
+                    var729 = 0.0;
+                } else {
+                    typeof5 = Type.typeof(propsPrct4);
+                    switch (typeof5) {
+                        case TInt, TFloat:
+                            var729 = cast(propsPrct4, Float);
+                        case TBool:
+                            var729 = (cast(propsPrct4, Bool) == true ? 1.0 : 0.0);
+                        case TClass(var737):
+                            if (var737 != hl.types.ArrayBase) {
+                                if (var737 != String) {
+                                    var729 = 0.0;
+                                } else {
+                                    if (propsPrct4 == null) {
+                                        var858 = null;
+                                    } else {
+                                        var858 = Std.string(propsPrct4);
+                                    }
+                                    var729 = cast(Std.parseInt("0x" + var858.substr(1, 999)), Int);
+                                }
+                            } else {
+                                var741 = cast cast propsPrct4;
+                                if (var741.length == 1) {
+                                    if (!false && !Cdb.NO_RANDOM) {
+                                        var754 = var741[0];
+                                        if (null == null) {
+                                            var763 = 0.9 + Math.random() * 0.20000000000000007;
+                                        } else {
+                                            var768 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var768;
+                                            var763 = 0.9 + ((Std.int(var768) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        }
+                                        var781 = var754 * var763;
+                                        if (Type.typeof(var741[0]) == Type.ValueType.TInt) {
+                                            var797 = Std.int((var781 > 0.0 ? var781 + 0.5 : (var781 < 0.0 ? var781 - 0.5 : 0.0)));
+                                        } else {
+                                            var797 = var781;
+                                        }
+                                        var729 = var797;
+                                    } else {
+                                        var729 = var741[0];
+                                    }
+                                } else {
+                                    if (false) {
+                                        var729 = (var741[0] + var741[1]) * 0.5;
+                                    } else {
+                                        if (null == null) {
+                                            var815 = var741[0];
+                                            var729 = var815 + Math.random() * (var741[1] - var815);
+                                        } else {
+                                            var831 = var741[0];
+                                            var839 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var839;
+                                            var729 = var831 + ((Std.int(var839) & 1073741823) : Int) % 10007 / 10007.0 * (var741[1] - var831);
+                                        }
+                                    }
+                                }
+                            }
+                        default:
+                            var729 = 0.0;
+                    }
+                }
+                dmgBonusMul += n * var729;
+            }
+        }
+        if (atk.hasAffix("QuadDamageFree")) {
+            n = atk.countAffix("QuadDamageFree");
+            if (n > 0) {
+                propsPrct5 = (cast Data.affix.byId.get("QuadDamageFree") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                if (propsPrct5 == null) {
+                    var885 = 0.0;
+                } else {
+                    typeof6 = Type.typeof(propsPrct5);
+                    switch (typeof6) {
+                        case TInt, TFloat:
+                            var885 = cast(propsPrct5, Float);
+                        case TBool:
+                            var885 = (cast(propsPrct5, Bool) == true ? 1.0 : 0.0);
+                        case TClass(var893):
+                            if (var893 != hl.types.ArrayBase) {
+                                if (var893 != String) {
+                                    var885 = 0.0;
+                                } else {
+                                    if (propsPrct5 == null) {
+                                        var1014 = null;
+                                    } else {
+                                        var1014 = Std.string(propsPrct5);
+                                    }
+                                    var885 = cast(Std.parseInt("0x" + var1014.substr(1, 999)), Int);
+                                }
+                            } else {
+                                var897 = cast cast propsPrct5;
+                                if (var897.length == 1) {
+                                    if (!false && !Cdb.NO_RANDOM) {
+                                        var910 = var897[0];
+                                        if (null == null) {
+                                            var919 = 0.9 + Math.random() * 0.20000000000000007;
+                                        } else {
+                                            var924 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var924;
+                                            var919 = 0.9 + ((Std.int(var924) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        }
+                                        var937 = var910 * var919;
+                                        if (Type.typeof(var897[0]) == Type.ValueType.TInt) {
+                                            var953 = Std.int((var937 > 0.0 ? var937 + 0.5 : (var937 < 0.0 ? var937 - 0.5 : 0.0)));
+                                        } else {
+                                            var953 = var937;
+                                        }
+                                        var885 = var953;
+                                    } else {
+                                        var885 = var897[0];
+                                    }
+                                } else {
+                                    if (false) {
+                                        var885 = (var897[0] + var897[1]) * 0.5;
+                                    } else {
+                                        if (null == null) {
+                                            var971 = var897[0];
+                                            var885 = var971 + Math.random() * (var897[1] - var971);
+                                        } else {
+                                            var987 = var897[0];
+                                            var995 = (null.seed * 16807.0) % 2147483647.0;
+                                            null.seed = var995;
+                                            var885 = var987 + ((Std.int(var995) & 1073741823) : Int) % 10007 / 10007.0 * (var897[1] - var987);
+                                        }
+                                    }
+                                }
+                            }
+                        default:
+                            var885 = 0.0;
+                    }
+                }
+                dmgBonusMul += n * var885;
+            }
+        }
+        if (atk.hasAffix("HeavyDamage")) {
+            var propsPrct6: Null<Float> = (cast Data.affix.byId.get("HeavyDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+            if (propsPrct6 == null) {
+                var1039 = 0.0;
+            } else {
+                typeof7 = Type.typeof(propsPrct6);
+                switch (typeof7) {
+                    case TInt, TFloat:
+                        var1039 = cast(propsPrct6, Float);
+                    case TBool:
+                        var1039 = (cast(propsPrct6, Bool) == true ? 1.0 : 0.0);
+                    case TClass(var1047):
+                        if (var1047 != hl.types.ArrayBase) {
+                            if (var1047 != String) {
+                                var1039 = 0.0;
+                            } else {
+                                if (propsPrct6 == null) {
+                                    var1168 = null;
+                                } else {
+                                    var1168 = Std.string(propsPrct6);
+                                }
+                                var1039 = cast(Std.parseInt("0x" + var1168.substr(1, 999)), Int);
+                            }
+                        } else {
+                            var1051 = cast cast propsPrct6;
+                            if (var1051.length == 1) {
+                                if (!false && !Cdb.NO_RANDOM) {
+                                    var1064 = var1051[0];
+                                    if (null == null) {
+                                        var1073 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var1078 = (null.seed * 16807.0) % 2147483647.0;
+                                        null.seed = var1078;
+                                        var1073 = 0.9 + ((Std.int(var1078) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var1091 = var1064 * var1073;
+                                    if (Type.typeof(var1051[0]) == Type.ValueType.TInt) {
+                                        var1107 = Std.int((var1091 > 0.0 ? var1091 + 0.5 : (var1091 < 0.0 ? var1091 - 0.5 : 0.0)));
+                                    } else {
+                                        var1107 = var1091;
+                                    }
+                                    var1039 = var1107;
+                                } else {
+                                    var1039 = var1051[0];
+                                }
+                            } else {
+                                if (false) {
+                                    var1039 = (var1051[0] + var1051[1]) * 0.5;
+                                } else {
+                                    if (null == null) {
+                                        var1125 = var1051[0];
+                                        var1039 = var1125 + Math.random() * (var1051[1] - var1125);
+                                    } else {
+                                        var1141 = var1051[0];
+                                        var1149 = (null.seed * 16807.0) % 2147483647.0;
+                                        null.seed = var1149;
+                                        var1039 = var1141 + ((Std.int(var1149) & 1073741823) : Int) % 10007 / 10007.0 * (var1051[1] - var1141);
+                                    }
+                                }
+                            }
+                        }
+                    default:
+                        var1039 = 0.0;
+                }
+            }
+            dmgBonusMul += var1039;
+        }
+        if (atk.hasAffix("HeavyDamageRare")) {
+            var propsPrct7: Null<Float> = (cast Data.affix.byId.get("HeavyDamageRare") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+            if (propsPrct7 == null) {
+                var1191 = 0.0;
+            } else {
+                typeof8 = Type.typeof(propsPrct7);
+                switch (typeof8) {
+                    case TInt, TFloat:
+                        var1191 = cast(propsPrct7, Float);
+                    case TBool:
+                        var1191 = (cast(propsPrct7, Bool) == true ? 1.0 : 0.0);
+                    case TClass(var1199):
+                        if (var1199 != hl.types.ArrayBase) {
+                            if (var1199 != String) {
+                                var1191 = 0.0;
+                            } else {
+                                if (propsPrct7 == null) {
+                                    var1320 = null;
+                                } else {
+                                    var1320 = Std.string(propsPrct7);
+                                }
+                                var1191 = cast(Std.parseInt("0x" + var1320.substr(1, 999)), Int);
+                            }
+                        } else {
+                            var1203 = cast cast propsPrct7;
+                            if (var1203.length == 1) {
+                                if (!false && !Cdb.NO_RANDOM) {
+                                    var1216 = var1203[0];
+                                    if (null == null) {
+                                        var1225 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var1230 = (null.seed * 16807.0) % 2147483647.0;
+                                        null.seed = var1230;
+                                        var1225 = 0.9 + ((Std.int(var1230) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var1243 = var1216 * var1225;
+                                    if (Type.typeof(var1203[0]) == Type.ValueType.TInt) {
+                                        var1259 = Std.int((var1243 > 0.0 ? var1243 + 0.5 : (var1243 < 0.0 ? var1243 - 0.5 : 0.0)));
+                                    } else {
+                                        var1259 = var1243;
+                                    }
+                                    var1191 = var1259;
+                                } else {
+                                    var1191 = var1203[0];
+                                }
+                            } else {
+                                if (false) {
+                                    var1191 = (var1203[0] + var1203[1]) * 0.5;
+                                } else {
+                                    if (null == null) {
+                                        var1277 = var1203[0];
+                                        var1191 = var1277 + Math.random() * (var1203[1] - var1277);
+                                    } else {
+                                        var1293 = var1203[0];
+                                        var1301 = (null.seed * 16807.0) % 2147483647.0;
+                                        null.seed = var1301;
+                                        var1191 = var1293 + ((Std.int(var1301) & 1073741823) : Int) % 10007 / 10007.0 * (var1203[1] - var1293);
+                                    }
+                                }
+                            }
+                        }
+                    default:
+                        var1191 = 0.0;
+                }
+            }
+            dmgBonusMul += var1191;
+        }
+        if (atk.hitResult == HitResult.Critical && atk.hasAffix("SuperCrit")) {
+            var countAffix3: Int = atk.countAffix("SuperCrit");
+            var propsPrct8: Float = cast((cast Data.affix.byId.get("SuperCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            dmgBonusMul += countAffix3 * propsPrct8;
+        }
+        if (atk.hitResult == HitResult.Critical && atk.hasAffix("HeavyCrit")) {
+            var countAffix4: Int = atk.countAffix("HeavyCrit");
+            var propsPrct9: Float = cast((cast Data.affix.byId.get("HeavyCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            dmgBonusMul += countAffix4 * propsPrct9;
+        }
+        if (atk.hitResult == HitResult.Critical && atk.hasAffix("MegaCrit")) {
+            var countAffix5: Int = atk.countAffix("MegaCrit");
+            var propsPrct10: Float = cast((cast Data.affix.byId.get("MegaCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
+            dmgBonusMul += countAffix5 * propsPrct10;
+        }
+        return dmgBonusMul;
     }
 
-    public function computeBonusAdd(arg0: tool.atk.AttackData): Float {
-        throw "stub: computeBonusAdd not decompiled";
+    public function computeBonusAdd(atk: tool.atk.AttackData): Float {
+        return 0.0;
     }
 
-    public function computeReduceMul(arg0: tool.atk.AttackData): Float {
-        throw "stub: computeReduceMul not decompiled";
+    public function computeReduceMul(atk: tool.atk.AttackData): Float {
+        var dmgReduceMul: Float = 1.0 * this.parent.getDamageReduction(atk);
+        if (atk.carrier != null && atk.hitResult == HitResult.Partial) {
+            if (this.parent.affects[99].length > 0) {
+                dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(99);
+            } else {
+                if (atk.hitResult == HitResult.Partial) {
+                    if (this.parent.affects[98].length > 0) {
+                        dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(98);
+                    } else {
+                        if (atk.hitResult == HitResult.Partial) {
+                            if (this.parent.affects[101].length > 0) {
+                                dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(101);
+                            }
+                        }
+                    }
+                } else {
+                    if (atk.hitResult == HitResult.Partial) {
+                        if (this.parent.affects[101].length > 0) {
+                            dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(101);
+                        }
+                    }
+                }
+            }
+        } else {
+            if (atk.hitResult == HitResult.Partial) {
+                if (this.parent.affects[98].length > 0) {
+                    dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(98);
+                } else {
+                    if (atk.hitResult == HitResult.Partial) {
+                        if (this.parent.affects[101].length > 0) {
+                            dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(101);
+                        }
+                    }
+                }
+            } else {
+                if (atk.hitResult == HitResult.Partial) {
+                    if (this.parent.affects[101].length > 0) {
+                        dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(101);
+                    }
+                }
+            }
+        }
+        if (this.parent.affects[120].length > 0) {
+            dmgReduceMul *= 1.0 - (this.parent : Dynamic).getHighestAffectValue(120);
+        }
+        return dmgReduceMul;
     }
 
-    public function computeDamageCap(arg0: tool.atk.AttackData): Float {
-        throw "stub: computeDamageCap not decompiled";
+    public function computeDamageCap(atk: tool.atk.AttackData): Float {
+        return -1.0;
     }
 
-    public function computeDamageNegation(arg0: tool.atk.AttackData): Float {
-        throw "stub: computeDamageNegation not decompiled";
+    public function computeDamageNegation(atk: tool.atk.AttackData): Float {
+        return 0.0;
     }
 
-    public function preHitResultUpdate(arg0: tool.atk.AttackData): Void {
+    public function preHitResultUpdate(atk: tool.atk.AttackData): Void {
     }
 
-    public function applyHit(arg0: tool.atk.AttackData): Void {
+    public function applyHit(atk: tool.atk.AttackData): Void {
+        if (atk.affixes != null) {
+            for (a in atk.affixes) {
+                (this.parent : Dynamic).addReceivedAffix(a, null);
+            }
+        }
+        this.parent.applyAttackResult(atk);
     }
 
-    public function applyMiss(arg0: tool.atk.AttackData): Void {
+    public function applyMiss(atk: tool.atk.AttackData): Void {
+        this.parent.onAttackMissed(atk);
     }
 
-    public function postHitResultUpdate(arg0: tool.atk.AttackData): Void {
+    public function postHitResultUpdate(atk: tool.atk.AttackData): Void {
+        var parentCd: tool.Cooldown;
+        var parentCd2: tool.Cooldown;
+        var var73: Float;
+        var var25: Bool;
+        var var26: Float;
+        var get2: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.CdInst;
+        var var90: Bool;
+        var parent2: Entity;
+        var propsDuration: Float;
+        var var5: Float;
+        var parentCd3: tool.Cooldown;
+        var parentCd4: tool.Cooldown;
+        var var128: Float;
+        var var132: Bool;
+        var var27: Float;
+        var get3: tool.Cooldown.CdInst;
+        var cdInst2: tool.Cooldown.CdInst;
+        var var149: Bool;
+        var parent3: Entity;
+        var propsDuration2: Float;
+        var parentCd5: tool.Cooldown;
+        var parentCd6: tool.Cooldown;
+        var var188: Float;
+        var var192: Bool;
+        var var32: Float;
+        var get4: tool.Cooldown.CdInst;
+        var cdInst3: tool.Cooldown.CdInst;
+        var var209: Bool;
+        var parent4: Entity;
+        var propsDuration3: Float;
+        var parentCd7: tool.Cooldown;
+        var parentCd8: tool.Cooldown;
+        var var248: Float;
+        var var252: Bool;
+        var var34: Float;
+        var get5: tool.Cooldown.CdInst;
+        var cdInst4: tool.Cooldown.CdInst;
+        var var269: Bool;
+        var parent5: Entity;
+        var propsDuration4: Float;
+        var random2: Int;
+        var parent6: Entity;
+        var var385: Float;
+        var propsDuration5: Null<Float>;
+        var parent7: Entity;
+        var var422: Float;
+        var propsDuration6: Null<Float>;
+        var parent8: Entity;
+        var var445: Float;
+        var propsDuration7: Null<Float>;
+        var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
+        if (atk.isSuccess() && atk.targetFreezeCast > 0.0 && !atk.hasTag(5)) {
+            this.parent.setAffectS(9, atk.targetFreezeCast, 0.0, null);
+        }
+        if (this.parent.affects[86].length > 0) {
+            (this.parent : Dynamic).removeAllAffects(86);
+        }
+        if (atk.isSuccess()) {
+            if (!atk.hasTag(27) && atk.hasAffix("PoisonOnHit")) {
+                parentCd = this.parent.cd;
+                parentCd2 = this.parent.cd;
+                var73 = cast((cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd2.baseFps;
+                if (parentCd.fastCheck.exists(-1923088384)) {
+                    var25 = true;
+                } else {
+                    var26 = Math.ffloor(var73 * 1000.0);
+                    var26 /= 1000.0;
+                    get2 = parentCd.fastCheck.get(-1923088384);
+                    if (get2 == null || var26 >= get2.frames || !false) {
+                        if (var26 <= 0.0 && get2 != null) {
+                            if (get2 != null) {
+                                parentCd.cdList.remove(get2);
+                                get2.frames = 0.0;
+                                parentCd.fastCheck.remove(get2.k);
+                            }
+                        } else {
+                            if (get2 != null) {
+                                get2.frames = var26;
+                            } else {
+                                cdInst = new tool.Cooldown.CdInst(-1923088384, var26);
+                                parentCd.fastCheck.set(-1923088384, cdInst);
+                                parentCd.cdList.push(cdInst);
+                            }
+                        }
+                    }
+                    var25 = false;
+                }
+                var90 = !var25;
+            } else {
+                var90 = false;
+            }
+            if (var90) {
+                parent2 = this.parent;
+                propsDuration = cast((cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
+                var5 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
+                var5 *= atk.dmgMultiplier;
+                parent2.setAffectS(90, propsDuration, var5, null);
+            }
+            if (atk.hasAffix("BleedOnHit")) {
+                parentCd3 = this.parent.cd;
+                parentCd4 = this.parent.cd;
+                var128 = cast((cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd4.baseFps;
+                if (parentCd3.fastCheck.exists(-1920991232)) {
+                    var132 = true;
+                } else {
+                    var27 = Math.ffloor(var128 * 1000.0);
+                    var27 /= 1000.0;
+                    get3 = parentCd3.fastCheck.get(-1920991232);
+                    if (get3 == null || var27 >= get3.frames || !false) {
+                        if (var27 <= 0.0 && get3 != null) {
+                            if (get3 != null) {
+                                parentCd3.cdList.remove(get3);
+                                get3.frames = 0.0;
+                                parentCd3.fastCheck.remove(get3.k);
+                            }
+                        } else {
+                            if (get3 != null) {
+                                get3.frames = var27;
+                            } else {
+                                cdInst2 = new tool.Cooldown.CdInst(-1920991232, var27);
+                                parentCd3.fastCheck.set(-1920991232, cdInst2);
+                                parentCd3.cdList.push(cdInst2);
+                            }
+                        }
+                    }
+                    var132 = false;
+                }
+                var149 = !var132;
+            } else {
+                var149 = false;
+            }
+            if (var149) {
+                parent3 = this.parent;
+                propsDuration2 = cast((cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
+                var26 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
+                var26 *= atk.dmgMultiplier;
+                parent3.setAffectS(89, propsDuration2, var26, null);
+            }
+            if (atk.hasAffix("FireOnHit")) {
+                parentCd5 = this.parent.cd;
+                parentCd6 = this.parent.cd;
+                var188 = cast((cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd6.baseFps;
+                if (parentCd5.fastCheck.exists(-1918894080)) {
+                    var192 = true;
+                } else {
+                    var32 = Math.ffloor(var188 * 1000.0);
+                    var32 /= 1000.0;
+                    get4 = parentCd5.fastCheck.get(-1918894080);
+                    if (get4 == null || var32 >= get4.frames || !false) {
+                        if (var32 <= 0.0 && get4 != null) {
+                            if (get4 != null) {
+                                parentCd5.cdList.remove(get4);
+                                get4.frames = 0.0;
+                                parentCd5.fastCheck.remove(get4.k);
+                            }
+                        } else {
+                            if (get4 != null) {
+                                get4.frames = var32;
+                            } else {
+                                cdInst3 = new tool.Cooldown.CdInst(-1918894080, var32);
+                                parentCd5.fastCheck.set(-1918894080, cdInst3);
+                                parentCd5.cdList.push(cdInst3);
+                            }
+                        }
+                    }
+                    var192 = false;
+                }
+                var209 = !var192;
+            } else {
+                var209 = false;
+            }
+            if (var209) {
+                parent4 = this.parent;
+                propsDuration3 = cast((cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
+                var27 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
+                var27 *= atk.dmgMultiplier;
+                parent4.setAffectS(88, propsDuration3, var27, null);
+            }
+            if (atk.hasAffix("SuperBleedOnCrit") && atk.hitResult == HitResult.Critical) {
+                parentCd7 = this.parent.cd;
+                parentCd8 = this.parent.cd;
+                var248 = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd8.baseFps;
+                if (parentCd7.fastCheck.exists(-1920991232)) {
+                    var252 = true;
+                } else {
+                    var34 = Math.ffloor(var248 * 1000.0);
+                    var34 /= 1000.0;
+                    get5 = parentCd7.fastCheck.get(-1920991232);
+                    if (get5 == null || var34 >= get5.frames || !false) {
+                        if (var34 <= 0.0 && get5 != null) {
+                            if (get5 != null) {
+                                parentCd7.cdList.remove(get5);
+                                get5.frames = 0.0;
+                                parentCd7.fastCheck.remove(get5.k);
+                            }
+                        } else {
+                            if (get5 != null) {
+                                get5.frames = var34;
+                            } else {
+                                cdInst4 = new tool.Cooldown.CdInst(-1920991232, var34);
+                                parentCd7.fastCheck.set(-1920991232, cdInst4);
+                                parentCd7.cdList.push(cdInst4);
+                            }
+                        }
+                    }
+                    var252 = false;
+                }
+                var269 = !var252;
+            } else {
+                var269 = false;
+            }
+            if (var269) {
+                parent5 = this.parent;
+                propsDuration4 = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
+                var32 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("SuperBleedOnCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
+                var32 *= atk.dmgMultiplier;
+                parent5.setAffectS(130, propsDuration4, var32, null);
+            }
+            if (atk.hasAffix("Oil")) {
+                this.parent.setAffectS(94, cast((cast Data.affix.byId.get("Oil") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), cast 0, null);
+            }
+            if (atk.hasAffix("RandomEffect")) {
+                random2 = Std.random(9);
+                switch (random2) {
+                    case 0:
+                        this.parent.setAffectS(8, cast((cast Data.affix.byId.get("HeavyStun") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float) * this.parent.getDiminishingFactor(6, 5, 12, null), 0.0, null);
+                    case 1:
+                        this.parent.setAffectS(15, cast((cast Data.affix.byId.get("DeathRoot") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), 0.0, null);
+                    case 2:
+                        this.parent.setAffectS(23, cast((cast Data.affix.byId.get("DeathFreeze") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), 0.0, null);
+                    case 3:
+                        this.parent.setAffectS(133, cast((cast Data.affix.byId.get("HeavyDeathThaw") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), cast 1, null);
+                    case 4:
+                        parent6 = this.parent;
+                        var385 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier) * atk.dmgMultiplier;
+                        propsDuration5 = (cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration;
+                        parent6.setAffectS(88, var385, propsDuration5, null);
+                    case 5:
+                        this.parent.setAffectS(94, cast((cast Data.affix.byId.get("Oil") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), cast 0, null);
+                    case 6:
+                        parent7 = this.parent;
+                        var422 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier) * atk.dmgMultiplier;
+                        propsDuration6 = (cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration;
+                        parent7.setAffectS(90, var422, propsDuration6, null);
+                    case 7:
+                        parent8 = this.parent;
+                        var445 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier) * atk.dmgMultiplier;
+                        propsDuration7 = (cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration;
+                        parent8.setAffectS(89, var445, propsDuration7, null);
+                    case 8:
+                        this.parent.setAffectS(91, Const.scaleHeroValueToTier((cast Data.affix.byId.get("RandomEffect") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.power, atk.sourceTier) * atk.dmgMultiplier, cast 3, null);
+                    default:
+                        tool.log.LogUtils.logError("Random effect length too large, pls change irnd range", cast { fileName: "src/tool/atk/AttackTarget.hx", lineNumber: 319, className: "tool.atk.AttackTargetImpl", methodName: "postHitResultUpdate" });
+                }
+            }
+            if (this.parent._level != null && atk.hasAffix("PoisonCloudOnHit")) {
+                inf = Data.affix.byId.get("PoisonCloudOnHit");
+                Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (__anon_35950).bind(__ClosureCtx_21884.Ctx(atk, inf, this), _, _));
+            }
+            if (atk.hasAffix("AmmoRetrieval")) {
+                en.loot.Ammo.dropFromEntity(this.parent, null, true);
+            }
+        }
     }
 
-    public function isFrontBlockingAttack(arg0: tool.atk.AttackData): Bool {
-        throw "stub: isFrontBlockingAttack not decompiled";
+    public function isFrontBlockingAttack(atk: tool.atk.AttackData): Bool {
+        if (!this.parent.isUnconscious()) {
+            if (this.parent.affects[96].length > 0) {
+                if (this.isFacingAttack(atk)) {
+                    return true;
+                }
+                return false;
+            }
+        }
+        return false;
     }
 
-    public function isBackBlockingAttack(arg0: tool.atk.AttackData): Bool {
-        throw "stub: isBackBlockingAttack not decompiled";
+    public function isBackBlockingAttack(atk: tool.atk.AttackData): Bool {
+        if (this.parent.affects[97].length <= 0) {
+            return false;
+        }
+        return !this.isFacingAttack(atk);
     }
 
-    public function isFacingAttack(arg0: tool.atk.AttackData): Bool {
-        throw "stub: isFacingAttack not decompiled";
+    public function isFacingAttack(atk: tool.atk.AttackData): Bool {
+        var source: Entity;
+        var var24: Float;
+        var var49: Int;
+        var var19: Bool;
+        if (atk.carrier != null) {
+            source = atk.carrier;
+        } else {
+            source = atk.source;
+        }
+        if (source != null && Std.is(source, en.Bullet)) {
+            var ang: Float = Math.atan2(source.dy + source.bdy, source.dx + source.bdx);
+            if (this.parent.dir == 1) {
+                var24 = Math.PI;
+            } else {
+                var24 = 0.0;
+            }
+            var var12: Float = ang;
+            while (var12 < -3.141592653589793) {
+                var12 += 6.283185307179586;
+            }
+            while (var12 > 3.141592653589793) {
+                var12 -= 6.283185307179586;
+            }
+            var var30: Float = var24;
+            while (var30 < -3.141592653589793) {
+                var30 += 6.283185307179586;
+            }
+            while (var30 > 3.141592653589793) {
+                var30 -= 6.283185307179586;
+            }
+            var var36: Float = var12 - var30;
+            while (var36 < -3.141592653589793) {
+                var36 += 6.283185307179586;
+            }
+            while (var36 > 3.141592653589793) {
+                var36 -= 6.283185307179586;
+            }
+            if (Math.PI * 0.4 >= (var36 < 0.0 ? -var36 : var36)) {
+                return true;
+            }
+            return false;
+        }
+        if (source != null) {
+            var parent2: Entity = this.parent;
+            if (source == null) {
+                var49 = parent2.dir;
+            } else {
+                var49 = ((source.cx + source.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1);
+            }
+            var19 = var49 == this.parent.dir;
+        } else {
+            var19 = false;
+        }
+        if (var19) {
+            return true;
+        }
+        return false;
     }
 
-    public function onAffectChange(arg0: Int, arg1: Bool): Void {
+    public function onAffectChange(x: Int, isActive: Bool): Void {
+    }
+
+    public static function __anon_35950(atk: __ClosureCtx_21884, inf: Int, this_: Int): Void {
+        if ((switch (atk) { case __ClosureCtx_21884.Ctx(_, _, __param): __param; }).parent.sightCheckCase(inf, this_, false, null)) {
+            (switch (atk) { case __ClosureCtx_21884.Ctx(_, _, __param): __param; }).parent._level.addAreaAffectS(inf, this_, (0.7 + Math.random() * 0.5) * cast((switch (atk) { case __ClosureCtx_21884.Ctx(_, __param, _): __param; }).props.aoeDuration, Float), 90, cast((switch (atk) { case __ClosureCtx_21884.Ctx(_, __param, _): __param; }).props.duration, Float), Const.scaleHeroValueToTier((switch (atk) { case __ClosureCtx_21884.Ctx(_, __param, _): __param; }).props.dps, (switch (atk) { case __ClosureCtx_21884.Ctx(__param, _, _): __param; }).sourceTier) * (switch (atk) { case __ClosureCtx_21884.Ctx(__param, _, _): __param; }).dmgMultiplier, null);
+        }
     }
 }

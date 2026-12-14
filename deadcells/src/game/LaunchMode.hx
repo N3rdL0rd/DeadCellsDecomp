@@ -1,9 +1,9 @@
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
+// This file has been completely decompiled.
 enum LaunchMode {
-	LoadSave;
-	NewGame(p0:Dynamic, p1:Dynamic);
-	NewScoringGame;
-	NewTrainingGame(p0:Dynamic);
-	NewBossRushGame(p0:Dynamic, p1:Dynamic, p2:Dynamic, p3:Dynamic);
-	Debug(p0:Dynamic, p1:Dynamic, p2:Dynamic);
+    LoadSave;
+    NewGame(arg0: Bool, arg1: Bool);
+    NewScoringGame;
+    NewTrainingGame(arg0: Bool);
+    NewBossRushGame(arg0: Bool, arg1: tool.bossRush.BossRushModeLength, arg2: tool.bossRush.BossRushModeDifficulty, arg3: Array<Dynamic>);
+    Debug(arg0: Bool, arg1: Bool, arg2: Bool);
 }

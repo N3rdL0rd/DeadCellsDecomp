@@ -1,11 +1,19 @@
+// This file has been completely decompiled.
 package libs.heaps;
 
-class SpriteBatchGroup extends libs.heaps.MultiTileObject.MultiTileObject_libs_heaps_slib_HSpriteBatch {
-    public function new(libs: Array<Dynamic>, parent: h2d.Object) {
-        super(libs, parent);
+import libs.heaps.MultiTileObject.MultiTileObject_libs_heaps_slib_HSpriteBatch;
+import libs.heaps.slib.HSpriteBatch;
+
+class SpriteBatchGroup extends MultiTileObject_libs_heaps_slib_HSpriteBatch {
+    public function new(libs_: Array<Dynamic>, parent: h2d.Object<Dynamic>) {
+        super(cast libs_, parent);
     }
 
-
-    public function setHasRotationScale(arg0: Bool): Void {
+    public function setHasRotationScale(hasRotationScale: Bool): Void {
+        var spriteBatch: { function hasNext(): Bool; function next(): HSpriteBatch; } = this.objectsByTextureId.iterator();
+        while (spriteBatch.hasNext()) {
+            var spriteBatch1: HSpriteBatch = spriteBatch.next();
+            spriteBatch1.hasRotationScale = hasRotationScale;
+        }
     }
 }

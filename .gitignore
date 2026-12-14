@@ -14,3 +14,6 @@ __pycache__/
 tools/agent_runs/
 .env
 res.pak
+.haxe405-libs/
+.haxe-4.0.5/
+function-diffs.html

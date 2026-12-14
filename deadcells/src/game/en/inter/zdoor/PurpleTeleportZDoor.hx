@@ -1,24 +1,33 @@
+// This file has been completely decompiled.
 package en.inter.zdoor;
 
-class PurpleTeleportZDoor extends en.inter.ZDoor {
-    public static var __clid: Int;
-    public static var __eclids: Array<Int>;
+import cine.PurpleTeleport;
+import cine.PurpleTeleportLevelTransition;
+import level.LevelMap;
 
-    public function new(arg0: pr.Level = null, arg1: Int = 0, arg2: Int = 0, arg3: level.LevelMap = null, arg4: Int = 0) {
-        super();
+class PurpleTeleportZDoor extends en.inter.ZDoor {
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.zdoor.PurpleTeleportZDoor);
+    public static var __eclids: Array<Int> = [28460, 3929, 47977, 38538];
+
+    public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int) {
+        super(lvl, x, y, destMap, linkId);
     }
 
     public override function initGfx(): Void {
+        super.initGfx();
+        this.spr.set_visible(false);
+        super.set_sprAlpha(0.0);
     }
 
-    public override function enter(arg0: en.Hero): Void {
+    public override function enter(h: en.Hero): Void {
+        new PurpleTeleport(h, this, () -> PurpleTeleportLevelTransition.gotoSub(this.destMap, this.linkId));
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return en.inter.zdoor.PurpleTeleportZDoor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        throw "stub: getEntityCLIDS not decompiled";
+        return en.inter.zdoor.PurpleTeleportZDoor.__eclids;
     }
 }

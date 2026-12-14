@@ -1,33 +1,81 @@
+// This file has been completely decompiled.
 package level.disp;
 
-class CastleVegan extends level.disp.Castle {
-    public function new(arg0: pr.Level = null, arg1: level.LevelMap = null, arg2: String = null) {
-        super();
+import level.LevelMap;
+import level.Room;
+import level.disp.Castle;
+import libs.heaps.slib.HSprite;
+import libs.heaps.slib.SpritePivot;
+
+class CastleVegan extends Castle {
+    public function new(p: pr.Level, m: LevelMap, biome: String) {
+        super(p, m, biome);
+        this.fxTorch = "fxTorchRed";
     }
 
-    public override function decorateRoom(arg0: level.Room): Void {
+    public override function decorateRoom(r: Room): Void {
+        var rX: Int;
+        var var48: Null<Float>;
+        var var50: Null<Float>;
+        var glow: HSprite;
+        var glowPivot: SpritePivot;
+        var var66: Int;
+        var var73: Int;
+        for (m in r.getMarkersOfType("CustomDeco")) {
+            if (m.customId == "LandmarkVegan" && this.landmarksActivated) {
+                rX = r.x;
+                super.addTile(this.groupBackWallProps, "landmarkVegan", r.x + m.cx, r.y + m.cy, 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
+                var48 = 0.0;
+                var50 = cast 0;
+                if (var50 == null) {
+                    var50 = 0.0;
+                }
+                if (var48 == null) {
+                    var48 = 0.0;
+                }
+                glow = new HSprite(this.level.slib, "landmarkVeganGlow", 0, null);
+                if (null != null) {
+                    null.addChild(glow);
+                }
+                glowPivot = glow.pivot;
+                glowPivot.centerFactorX = cast(var48, Float);
+                glowPivot.centerFactorY = cast(var50, Float);
+                glowPivot.usingFactor = true;
+                glowPivot.isUndefined = false;
+                if (null != null) {
+                    glow.smooth = null;
+                }
+                glow.posChanged = true;
+                var66 = (r.x + m.cx) * 24;
+                glow.x = var66;
+                glow.posChanged = true;
+                var73 = (r.y + m.cy) * 24;
+                glow.y = var73;
+                glow.blendMode = h2d.BlendMode.Add;
+                this.level.scroller.addChildAt(glow, Const.DP_ROOM_WALLS_FX);
+            }
+        }
+        super.decorateRoom(r);
     }
 
     public override function getFloorJunkNames(): String {
         return "veganFloorJunk";
     }
 
-
     public override function getWallJunkNames(): String {
         return "veganWallJunk";
     }
-
 
     public override function getSpecificJunkName(): String {
         return "flower";
     }
 
-
     public override function getSpecificJunkGlowName(): String {
         return "flowerGlow";
     }
 
-
     public override function updateBiomeFx(): Void {
+        super.updateBiomeFx();
+        this.level.fx.biomeCastle(14397467);
     }
 }

@@ -1,50 +1,122 @@
+// This file has been completely decompiled.
 package tool.mod.script;
 
+import steam.Api;
+
 class Meta {
-    public static function removeSaveKey(arg0: String): Bool {
-        throw "stub: removeSaveKey not decompiled";
+    public static inline function removeSaveKey(saveKey: String): Bool {
+        return pr.Game.ME.keyModdedSave.remove(saveKey);
     }
 
-    public static function getSaveKey(arg0: String): Dynamic {
-        throw "stub: getSaveKey not decompiled";
+    public static function getSaveKey(saveKey: String): Dynamic {
+        if (!pr.Game.ME.keyModdedSave.exists(saveKey)) {
+            return null;
+        }
+        return pr.Game.ME.keyModdedSave.get(saveKey);
     }
 
-    public static function setSaveKey(arg0: String, arg1: Dynamic): Bool {
-        throw "stub: setSaveKey not decompiled";
+    public static function setSaveKey(saveKey: String, data: Dynamic): Bool {
+        if (pr.Game.ME.keyModdedSave.exists(saveKey)) {
+            return false;
+        }
+        pr.Game.ME.keyModdedSave.set(saveKey, data);
+        return true;
     }
 
-    public static function changeAssistModeValue(arg0: Ref, arg1: Ref, arg2: Ref, arg3: Ref): Void {
+    public static function changeAssistModeValue(_enemyDamage: Float = 1.0, _enemyHealth: Float = 1.0, _trapDamage: Float = 1.0, _lock: Bool = false): Void {
+        Main.ME.options.assistMode.enemyDamage = _enemyDamage;
+        Main.ME.options.assistMode.enemyHealth = _enemyHealth;
+        Main.ME.options.assistMode.trapDamage = _trapDamage;
+        pr.Game.ME.lockAssistModeValues = _lock;
     }
 
-    public static function hasDlc(arg0: String): Bool {
-        throw "stub: hasDlc not decompiled";
+    public static function hasDlc(cdbId: String): Bool {
+        var enumFromCdbId: tool.DLCId;
+        var var5: Int;
+        var var6: Int;
+        var dlcKind: String = CdbKindsByName.getDlcKind(cdbId);
+        if (dlcKind != null) {
+            enumFromCdbId = tool.DLC.getEnumFromCdbId(dlcKind);
+            if (tool.DLC.installMaskCacheDirty) {
+                var5 = 0;
+                var6 = 1;
+                for (var13 in Type.allEnums(tool.DLCId)) {
+                    if (Api.isDlcInstalled(tool.DLC.getSteamId(var13))) {
+                        var5 = var5 | var6;
+                    }
+                    var6 = var6 << 1;
+                }
+                tool.DLC.installMask = var5;
+                tool.DLC.installMaskCacheDirty = false;
+            }
+        } else {
+            return true;
+        }
+        switch (enumFromCdbId) {
+            case RiseOfTheGiant:
+                return tool.DLC.installMask & 1 != 0;
+            case BadSeed:
+                return tool.DLC.installMask & 2 != 0;
+            case FatalFalls:
+                return tool.DLC.installMask & 4 != 0;
+            case TheQueenAndTheSea:
+                return tool.DLC.installMask & 8 != 0;
+            case Purple:
+                return tool.DLC.installMask & 16 != 0;
+            default:
+                return false;
+        }
     }
 
-    public static function hasMetaRune(arg0: String): Bool {
-        throw "stub: hasMetaRune not decompiled";
+    public static inline function hasMetaRune(_runeName: String): Bool {
+        return Main.ME.user.itemMeta.hasPermanentItem(_runeName);
     }
 
-    public static function getAllUnlockedMetaNames(): Array<Dynamic> {
-        throw "stub: getAllUnlockedMetaNames not decompiled";
+    public static function getAllUnlockedMetaNames(): Array<String> {
+        var unlockedMeta: Array<String> = Main.ME.user.itemMeta.getAllMetaUnlocked();
+        var result: Array<String> = new Array();
+        for (item in unlockedMeta) {
+            result.push(item);
+        }
+        return result;
     }
 
-    public static function getAllUnlockedSkillNames(): Array<Dynamic> {
-        throw "stub: getAllUnlockedSkillNames not decompiled";
+    public static function getAllUnlockedSkillNames(): Array<String> {
+        var unlockedSkills: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
+        var result: Array<String> = new Array();
+        for (item in unlockedSkills) {
+            result.push(item);
+        }
+        return result;
     }
 
-    public static function getAllUnlockedWeaponNames(): Array<Dynamic> {
-        throw "stub: getAllUnlockedWeaponNames not decompiled";
+    public static function getAllUnlockedWeaponNames(): Array<String> {
+        var unlockedWeapons: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
+        var result: Array<String> = new Array();
+        for (item in unlockedWeapons) {
+            result.push(item);
+        }
+        return result;
     }
 
     public static function getAllUnlockedItemNames(): Array<Dynamic> {
-        throw "stub: getAllUnlockedItemNames not decompiled";
+        var res: Array<Dynamic> = new Array();
+        res.concat(tool.mod.script.Meta.getAllUnlockedWeaponNames());
+        res.concat(tool.mod.script.Meta.getAllUnlockedSkillNames());
+        res.concat(tool.mod.script.Meta.getAllUnlockedMetaNames());
+        return res;
     }
 
-    public static function getAllLockedItemNames(): Array<Dynamic> {
-        throw "stub: getAllLockedItemNames not decompiled";
+    public static function getAllLockedItemNames(): Array<String> {
+        var allLockedItems: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
+        var result: Array<String> = new Array();
+        for (item in allLockedItems) {
+            result.push(item);
+        }
+        return result;
     }
 
-    public static function isItemUnlocked(arg0: String): Bool {
-        throw "stub: isItemUnlocked not decompiled";
+    public static inline function isItemUnlocked(_itemName: String): Bool {
+        return Main.ME.user.itemMeta.hasUnlockedItem(_itemName);
     }
 }

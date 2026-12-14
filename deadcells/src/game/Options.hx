@@ -1,13 +1,30 @@
+// This file has been completely decompiled.
+import ui.OptionsBase;
+import pr.TitleScreen;
+import libs.GitVersion;
+import libs.data.GetText;
+import steam.Api;
+import ui.ControlIcon;
+
+enum __ClosureCtx_5566 {
+    Ctx(arg0: Array<Dynamic>, arg1: Options);
+}
+
+enum __ClosureCtx_5587 {
+    Ctx(arg0: Int, arg1: Null<Int>, arg2: Null<Int>, arg3: Null<Int>);
+}
+
 class Options {
-    public static var defaultLeftStickDeadzone: Float;
-    public static var defaultRightStickDeadzone: Float;
-    public static var defaultTriggerDeadzone: Float;
-    public static var inGameAction: Array<Int>;
-    public static var keyboardRestrainedMultibindActions: Array<Int>;
-    public static var LEGACY_FILE: String;
-    public static var FILE: String;
+    public static var defaultLeftStickDeadzone: Float = 0.3;
+    public static var defaultRightStickDeadzone: Float = 0.3;
+    public static var defaultTriggerDeadzone: Float = 0.18;
+    public static var inGameAction: Array<Int> = [0, 1, 2, 3, 4, 5, 6, 35, 7, 28, 8, 9];
+    public static var keyboardRestrainedMultibindActions: Array<Int> = [2, 3, 4, 5];
+    public static var LEGACY_FILE: String = "options.json";
+    public static var FILE: String = "dc_options.json";
     public static var _keepUniqId: String;
     public static var keyLayout: String;
+
     public var gamepadRumble: Bool;
     public var isEditingCustomBindings: Bool;
     public var gamepad_normal: Dynamic;
@@ -76,7 +93,7 @@ class Options {
     public var sfxInterVolume: Float;
     public var sfxNpcVolume: Float;
     public var sfxWeapVolume: Float;
-    public var sfxPrioPresets: Array<Dynamic>;
+    public var sfxPrioPresets: Array<SfxPrioPreset>;
     public var sfxPrioPresetId: Int;
     public var sfxThreshold: Int;
     public var sfxThresholdId: Int;
@@ -137,39 +154,1005 @@ class Options {
     public var twitchLevelSuggestion: Bool;
     public var twitchUIIsOnRight: Bool;
     public var twitchBoss: Bool;
-    public var curSlot: Dynamic;
+    public var curSlot: Null<Int>;
     public var version: String;
     public var uniqId: String;
     public var speedrunMode: Bool;
     public var speedrunPanel: Bool;
-    public var debug: Dynamic;
+    public var debug: { @:optional var autoLoad: Null<Bool>; @:optional var forceLoad: Null<Bool>; @:optional var forceShopType: String; @:optional var gotoTitleScreen: Null<Bool>; @:optional var hideCineBars: Null<Bool>; @:optional var isInCustomMode: Null<Bool>; @:optional var isInTwitchMode: Null<Bool>; @:optional var isLevelCursed: Null<Bool>; @:optional var level: String; @:optional var levelHistory: Array<Dynamic>; @:optional var neverLoadGame: Null<Bool>; @:optional var resetUser: Null<Bool>; @:optional var seed: Null<Int>; @:optional var speedDeco: Null<Bool>; };
     public var assistMode: AssistModeData;
     public var savedAssistMode: AssistModeData;
     public var titleScreen: Int;
 
     public function new() {
+        this.titleScreen = 2;
+        this.savedAssistMode = new AssistModeData(null);
+        this.assistMode = new AssistModeData(null);
+        this.speedrunPanel = false;
+        this.speedrunMode = false;
+        this.twitchBoss = true;
+        this.twitchUIIsOnRight = true;
+        this.twitchLevelSuggestion = true;
+        this.twitchCommentary = true;
+        this.twitchTalismanAffix = true;
+        this.twitchSecretTip = true;
+        this.twitchChest = true;
+        this.twitchCommunityScroll = true;
+        this.twitchLevelsMods = true;
+        this.twitchChickenSpeak = true;
+        this.twitchFreeChicken = true;
+        this.twitchChicken = true;
+        this.twitchNewVoteSystem = true;
+        this.useTwitch = false;
+        this.foodKind = "carn";
+        this.dialogueTextScale = 1.0;
+        this.itemNameTextScale = 1.0;
+        this.itemDescTextScale = 1.0;
+        this.overrideSurvivalColor = 3600519;
+        this.doOverrideSurvivalColor = false;
+        this.overrideTacticColor = 12093175;
+        this.doOverrideTacticColor = false;
+        this.overrideBrutalityColor = 15887468;
+        this.doOverrideBrutalityColor = false;
+        this.tierIcons = false;
+        this.outlineSpikesColor = 0;
+        this.outlineSpikes = false;
+        this.outlineSecretsColor = 16711680;
+        this.outlineSecrets = false;
+        this.outlineActivesColor = 0;
+        this.outlineActives = false;
+        this.outlineProjectilesColor = 0;
+        this.outlineProjectiles = false;
+        this.outlineNPCsColor = 0;
+        this.outlineNPCs = false;
+        this.outlineMobsColor = 0;
+        this.outlineMobs = false;
+        this.outlineHeroColor = 0;
+        this.outlineHero = false;
+        this.textBackgroundAlpha = 0.5;
+        this.textBackgroundColor = 0;
+        this.textBackground = false;
+        this.altFakeBlackWalls = false;
+        this.backgroundDarkenerAlpha = 0.5;
+        this.backgroundDarkenerColor = 8421504;
+        this.backgroundDarkenerShow = false;
+        this.noBlood = false;
+        this.particleLimiterBlock = 0;
+        this.particleLimiterPass = 1;
+        this.particleLimiterValue = 1.0;
+        this.poiCameraSpeed = 1.0;
+        this.playerCameraSpeed = 1.0;
+        this.cameraCombatInfluence = 1.0;
+        this.cameraPlayerMovementInfluence = 1.0;
+        this.screenShakes = true;
+        this.lightFlashes = true;
+        this.sfxThresholdId = 0;
+        this.sfxThreshold = -1;
+        this.sfxPrioPresetId = 0;
+        this.sfxPrioPresets = [new SfxPrioPreset(), new SfxPrioPreset()];
+        this.sfxWeapVolume = 1.0;
+        this.sfxNpcVolume = 1.0;
+        this.sfxInterVolume = 1.0;
+        this.sfxHeroVolume = 1.0;
+        this.sfxEnvVolume = 1.0;
+        this.sfxEnmVolume = 1.0;
+        this.sfxActVolume = 1.0;
+        this.musicFolder = "default";
+        this.playElevatorMusic = true;
+        this.playShopMusic = true;
+        this.ambientVolume = 0.8;
+        this.musicVolume = 0.8;
+        this.sfxVolume = 0.8;
+        this.masterVolume = 1.0;
+        this.mute = false;
+        this.displaySeed = false;
+        this.displayMilliseconds = false;
+        this.showKillCount = true;
+        this.showLifeAsPct = false;
+        this.critFeedback = true;
+        this.hideControls = false;
+        this.backpackAlpha = 1.0;
+        this.backpackNextToWeapon = false;
+        this.hudSize = 1.0;
+        this.hudAlpha = 1.0;
+        this.overrideControlIconsController = 0;
+        this.controlIconsType = 1;
+        this.hideCursePopup = false;
+        this.font = "classic";
+        this.synergyFeedback = true;
+        this.vsync = true;
+        this.displayMode = 2;
+        this.ignoreModAutoInstall = false;
+        this.showModsUI = false;
+        this.disableSlowMo = false;
+        this.skipCinematics = false;
+        this.disableLoreRooms = false;
+        this.enableChroma = true;
+        this.attackAnnounceScale = 1.0;
+        this.offScreenAnnounceOff = false;
+        this.enemyAnnounce = true;
+        this.showDodgeCd = false;
+        this.controlTuto = true;
+        this.timerPermanent = 0;
+        this.stopDodgeOnCliff = false;
+        this.holdToDodge = false;
+        this.pressToggleShield = false;
+        this.holdToJump = false;
+        this.holdToAttack = false;
+        this.captureMouse = true;
+        this.invertCameraMovements = false;
+        this.invertPlayerMovements = false;
+        this.dpadFunction = 2;
+        this.rstickFunction = 1;
+        this.lstickFunction = 0;
+        this.jumpDownBind = 0;
+        this.diveAttackBind = 0;
+        this.longActivateBind = 0;
+        this.triggerDeadzone = Options.defaultTriggerDeadzone;
+        this.rightStickDeadzone = Options.defaultRightStickDeadzone;
+        this.leftStickDeadzone = Options.defaultLeftStickDeadzone;
+        this.isEditingCustomBindings = false;
+        this.gamepadRumble = true;
     }
 
-    public static function keyName(arg0: Int): String {
-        throw "stub: keyName not decompiled";
+    public static function keyName(code: Int): String {
+        switch (code) {
+            case 0:
+                return GetText.inlineL113(Lang.t, "Clic G. || Mouse left click", null);
+            case 1:
+                return GetText.inlineL113(Lang.t, "Clic D. || Mouse right click", null);
+            case 2:
+                return GetText.inlineL113(Lang.t, "Clic M. || Mouse middle click", null);
+            case 3:
+                return GetText.inlineL113(Lang.t, "Clic Préc. || Mouse back click", null);
+            case 4:
+                return GetText.inlineL113(Lang.t, "Clic Suiv. || Mouse forward click", null);
+            case 8:
+                return GetText.inlineL113(Lang.t, "Retour || Backspace key", null);
+            case 9:
+                return GetText.inlineL113(Lang.t, "Tab", null);
+            case 13:
+                return GetText.inlineL113(Lang.t, "Entrée", null);
+            case 16:
+                return GetText.inlineL113(Lang.t, "Maj || Shift key", null);
+            case 17:
+                return GetText.inlineL113(Lang.t, "Ctrl || Ctrl key", null);
+            case 18:
+                return GetText.inlineL113(Lang.t, "Alt || Alt key", null);
+            case 27:
+                return GetText.inlineL113(Lang.t, "Echap || Escape key", null);
+            case 32:
+                return GetText.inlineL113(Lang.t, "Espace", null);
+            case 33:
+                return GetText.inlineL113(Lang.t, "Page préc.", null);
+            case 34:
+                return GetText.inlineL113(Lang.t, "Page suiv.", null);
+            case 35:
+                return GetText.inlineL113(Lang.t, "Fin || End key", null);
+            case 36:
+                return GetText.inlineL113(Lang.t, "Début || Home key", null);
+            case 37:
+                return GetText.inlineL113(Lang.t, "Gauche", null);
+            case 38:
+                return GetText.inlineL113(Lang.t, "Haut", null);
+            case 39:
+                return GetText.inlineL113(Lang.t, "Droite", null);
+            case 40:
+                return GetText.inlineL113(Lang.t, "Bas", null);
+            case 45:
+                return GetText.inlineL113(Lang.t, "Insér.", null);
+            case 46:
+                return GetText.inlineL113(Lang.t, "Suppr.", null);
+            case 48:
+                return "0";
+            case 49:
+                return "1";
+            case 50:
+                return "2";
+            case 51:
+                return "3";
+            case 52:
+                return "4";
+            case 53:
+                return "5";
+            case 54:
+                return "6";
+            case 55:
+                return "7";
+            case 56:
+                return "8";
+            case 57:
+                return "9";
+            case 65:
+                return "A";
+            case 66:
+                return "B";
+            case 67:
+                return "C";
+            case 68:
+                return "D";
+            case 69:
+                return "E";
+            case 70:
+                return "F";
+            case 71:
+                return "G";
+            case 72:
+                return "H";
+            case 73:
+                return "I";
+            case 74:
+                return "J";
+            case 75:
+                return "K";
+            case 76:
+                return "L";
+            case 77:
+                return "M";
+            case 78:
+                return "N";
+            case 79:
+                return "O";
+            case 80:
+                return "P";
+            case 81:
+                return "Q";
+            case 82:
+                return "R";
+            case 83:
+                return "S";
+            case 84:
+                return "T";
+            case 85:
+                return "U";
+            case 86:
+                return "V";
+            case 87:
+                return "W";
+            case 88:
+                return "X";
+            case 89:
+                return "Y";
+            case 90:
+                return "Z";
+            case 96:
+                return GetText.inlineL113(Lang.t, "Num. 0", null);
+            case 97:
+                return GetText.inlineL113(Lang.t, "Num. 1", null);
+            case 98:
+                return GetText.inlineL113(Lang.t, "Num. 2", null);
+            case 99:
+                return GetText.inlineL113(Lang.t, "Num. 3", null);
+            case 100:
+                return GetText.inlineL113(Lang.t, "Num. 4", null);
+            case 101:
+                return GetText.inlineL113(Lang.t, "Num. 5", null);
+            case 102:
+                return GetText.inlineL113(Lang.t, "Num. 6", null);
+            case 103:
+                return GetText.inlineL113(Lang.t, "Num. 7", null);
+            case 104:
+                return GetText.inlineL113(Lang.t, "Num. 8", null);
+            case 105:
+                return GetText.inlineL113(Lang.t, "Num. 9", null);
+            case 106:
+                return GetText.inlineL113(Lang.t, "Num. *", null);
+            case 107:
+                return GetText.inlineL113(Lang.t, "Num. +", null);
+            case 108:
+                return GetText.inlineL113(Lang.t, "Num. Entrée", null);
+            case 109:
+                return GetText.inlineL113(Lang.t, "Num. -", null);
+            case 110:
+                return GetText.inlineL113(Lang.t, "Num. .", null);
+            case 111:
+                return GetText.inlineL113(Lang.t, "Num. /", null);
+            case 112:
+                return "F1";
+            case 113:
+                return "F2";
+            case 114:
+                return "F3";
+            case 115:
+                return "F4";
+            case 116:
+                return "F5";
+            case 117:
+                return "F6";
+            case 118:
+                return "F7";
+            case 119:
+                return "F8";
+            case 120:
+                return "F9";
+            case 121:
+                return "F10";
+            case 122:
+                return "F11";
+            case 123:
+                return "F12";
+            case 272:
+                return GetText.inlineL113(Lang.t, "Maj. G. || Left shift key", null);
+            case 273:
+                return GetText.inlineL113(Lang.t, "Ctrl G. || Left control key", null);
+            case 274:
+                return GetText.inlineL113(Lang.t, "Alt G. || Left Alt key", null);
+            case 528:
+                return GetText.inlineL113(Lang.t, "Maj. D. || Right shift key", null);
+            case 529:
+                return GetText.inlineL113(Lang.t, "Ctrl D. || Right control key", null);
+            default:
+                if (code != 530) {
+                    return "?";
+                }
+                return GetText.inlineL113(Lang.t, "Alt D. || Right Alt key", null);
+        }
     }
 
-    public static function convKey(arg0: Int): Int {
-        throw "stub: convKey not decompiled";
+    public static function convKey(azertyKey: Int): Int {
+        if (Options.keyLayout == null) {
+            Options.keyLayout = sdl.Sdl.detectKeyboardLayout();
+        }
+        var optionsKeyLayout: String = Options.keyLayout;
+        switch (optionsKeyLayout) {
+            case "azerty":
+                return azertyKey;
+            case "qwertz":
+                switch (azertyKey) {
+                    case 65:
+                        return 81;
+                    case 81:
+                        return 65;
+                    case 87:
+                        return 89;
+                    case 89:
+                        return 90;
+                    case 90:
+                        return 87;
+                    default:
+                        return azertyKey;
+                }
+            case "qzerty":
+                switch (azertyKey) {
+                    case 65:
+                        return 81;
+                    case 81:
+                        return 65;
+                    default:
+                        return azertyKey;
+                }
+            default:
+                switch (azertyKey) {
+                    case 65:
+                        return 81;
+                    case 81:
+                        return 65;
+                    case 87:
+                        return 90;
+                    case 90:
+                        return 87;
+                    default:
+                        return azertyKey;
+                }
+        }
     }
 
-    public static function dumpControllerConfig(arg0: Dynamic, arg1: Dynamic, arg2: Bool): Void {
+    public static function dumpControllerConfig(_gamepad: Dynamic, _keyboard: Dynamic, isNormalBindings: Bool): Void {
+        var var12: tool.Controller.BindingProfiles;
+        var var19: Null<Int>;
+        var var15: tool.Controller.BindingProfiles;
+        var var47: Null<Int>;
+        var var21: tool.Controller.BindingProfiles;
+        var var55: Null<Int>;
+        var var24: tool.Controller.BindingProfiles;
+        var var32: tool.Controller.BindingProfiles;
+        var var33: tool.Controller.BindingProfiles;
+        var var80: Null<Int>;
+        var var83: Null<Int>;
+        var var86: Null<Int>;
+        var ctrl: tool.Controller = Boot.ME.controller;
+        var var7: Int = 0;
+        while (var7 < 38) {
+            var idx: Int = var7;
+            var act: Int = idx;
+            var7++;
+            var var11: String = switch (idx) {
+                case 0: "JUMP";
+                case 1: "DODGE";
+                case 2: "MAIN_WEAPON";
+                case 3: "SIDE_WEAPON";
+                case 4: "RIGHT_SKILL";
+                case 5: "LEFT_SKILL";
+                case 6: "ACTIVATE";
+                case 7: "HEAL";
+                case 8: "MENU";
+                case 9: "MAP";
+                case 10: "UP";
+                case 11: "LEFT";
+                case 12: "DOWN";
+                case 13: "RIGHT";
+                case 14: "VALIDATE";
+                case 15: "MENU_SECONDARY";
+                case 16: "CANCEL";
+                case 17: "MAP_ZOOM_IN";
+                case 18: "MAP_ZOOM_OUT";
+                case 19: "MAP_FOCUS";
+                case 20: "UI_SWAP";
+                case 21: "UI_SWAP_ALT";
+                case 22: "UI_PREV";
+                case 23: "UI_NEXT";
+                case 24: "MAP_LEFT";
+                case 25: "MAP_RIGHT";
+                case 26: "MAP_UP";
+                case 27: "MAP_DOWN";
+                case 28: "HOMUNCULUS";
+                case 29: "CAM_UP";
+                case 30: "CAM_LEFT";
+                case 31: "CAM_DOWN";
+                case 32: "CAM_RIGHT";
+                case 33: "MAP_SWITCH";
+                case 34: "UI_SWAP_BP";
+                case 35: "LONG_ACTIVATE";
+                case 36: "DIVE_ATTACK";
+                case 37: "JUMP_DOWN";
+                case 38: "LENGTH";
+                default: null;
+            }
+            var name: String = var11.toLowerCase();
+            if (isNormalBindings) {
+                var12 = ctrl.normalBindings;
+            } else {
+                var12 = ctrl.customBindings;
+            }
+            var var10: Int = var12.padA[idx];
+            if (var10 < 0) {
+                var19 = null;
+            } else {
+                var19 = var10;
+            }
+            if (isNormalBindings) {
+                var15 = ctrl.normalBindings;
+            } else {
+                var15 = ctrl.customBindings;
+            }
+            var var43: Int = var15.padB[idx];
+            if (var43 < 0) {
+                var47 = null;
+            } else {
+                var47 = var43;
+            }
+            if (isNormalBindings) {
+                var21 = ctrl.normalBindings;
+            } else {
+                var21 = ctrl.customBindings;
+            }
+            var var51: Int = var21.padC[idx];
+            if (var51 < 0) {
+                var55 = null;
+            } else {
+                var55 = var51;
+            }
+            Reflect.setField(_gamepad, name, [var19, var47, var55]);
+            if (isNormalBindings) {
+                var24 = ctrl.normalBindings;
+            } else {
+                var24 = ctrl.customBindings;
+            }
+            var var63: Int = var24.primary[idx];
+            if (isNormalBindings) {
+                var32 = ctrl.normalBindings;
+            } else {
+                var32 = ctrl.customBindings;
+            }
+            var var68: Int = var32.secondary[idx];
+            if (isNormalBindings) {
+                var33 = ctrl.normalBindings;
+            } else {
+                var33 = ctrl.customBindings;
+            }
+            var var73: Int = var33.third[idx];
+            var var79: hl.NativeArray<Dynamic> = new hl.NativeArray<Dynamic>(4);
+            if (var63 < 0) {
+                var80 = null;
+            } else {
+                var80 = var63;
+            }
+            var79[0] = var80;
+            if (var68 < 0) {
+                var83 = null;
+            } else {
+                var83 = var68;
+            }
+            var79[1] = var83;
+            if (var73 < 0) {
+                var86 = null;
+            } else {
+                var86 = var73;
+            }
+            var79[2] = var86;
+            var79[3] = null;
+            Reflect.setField(_keyboard, name, cast hl.types.ArrayDyn.alloc((@:privateAccess (cast cast hl.types.ArrayObj.alloc(var79) : hl.types.ArrayDyn).array), true));
+        }
     }
 
     public static function reset(): Void {
+        if (Main.ME.options != null) {
+            Options._keepUniqId = Main.ME.options.uniqId;
+        }
+        tool.File.delete(Options.FILE);
+        Main.ME.options = Options.loadAndApply();
     }
 
-    public static function loadAndApply(arg0: Ref): Options {
-        throw "stub: loadAndApply not decompiled";
+    public static function loadAndApply(ignoreLang: Bool = false): Options {
+        var o: Options = Options.load();
+        o.apply(ignoreLang);
+        return o;
     }
 
     public static function load(): Options {
-        throw "stub: load not decompiled";
+        var var353: Int;
+        var var354: Int;
+        var setObjectFields: Array<((Dynamic, Dynamic) -> Void)> = [null];
+        var var40: ((Dynamic, Dynamic) -> Void) = function(obj: Dynamic, other: Dynamic) {
+        var field: Dynamic;
+        for (fieldName in Reflect.fields(other)) {
+            if (Reflect.hasField(obj, fieldName)) {
+                field = Reflect.field(other, fieldName);
+                if (Reflect.isObject(field) && !Std.is(field, String) && !Std.is(field, hl.BaseType.Enum)) {
+                    setObjectFields[0](Reflect.field(obj, fieldName), field);
+                } else {
+                    Reflect.setField(obj, fieldName, field);
+                }
+            }
+        }
+    };
+        setObjectFields[0] = var40;
+        var o: Options = new Options();
+        var readFile: ((String) -> Void) = (__anon_8398).bind(__ClosureCtx_5566.Ctx(setObjectFields, o), _);
+        if (tool.File.exists(Options.FILE)) {
+            readFile(Options.FILE);
+            if (tool.File.exists(Options.LEGACY_FILE)) {
+                tool.File.delete(Options.LEGACY_FILE);
+            }
+        } else {
+            if (tool.File.exists(Options.LEGACY_FILE)) {
+                readFile(Options.LEGACY_FILE);
+                o.configController(true);
+                o.save();
+                tool.File.delete(Options.LEGACY_FILE);
+            } else {
+                o.genUniqId();
+                o.save();
+            }
+        }
+        var oEnemyAnnounce: Dynamic = o.enemyAnnounce;
+        if (oEnemyAnnounce == null) {
+            o.enemyAnnounce = true;
+        }
+        var oOffScreenAnnounceOff: Dynamic = o.offScreenAnnounceOff;
+        if (oOffScreenAnnounceOff == null) {
+            o.offScreenAnnounceOff = false;
+        }
+        var oShowDodgeCd: Dynamic = o.showDodgeCd;
+        if (oShowDodgeCd == null) {
+            o.showDodgeCd = false;
+        }
+        var oHideControls: Dynamic = o.hideControls;
+        if (oHideControls == null) {
+            o.hideControls = false;
+        }
+        var oHideCursePopup: Dynamic = o.hideCursePopup;
+        if (oHideCursePopup == null) {
+            o.hideCursePopup = false;
+        }
+        var oShowLifeAsPct: Dynamic = o.showLifeAsPct;
+        if (oShowLifeAsPct == null) {
+            o.showLifeAsPct = false;
+        }
+        var oDisableLoreRooms: Dynamic = o.disableLoreRooms;
+        if (oDisableLoreRooms == null) {
+            o.disableLoreRooms = false;
+        }
+        var oDisplayMilliseconds: Dynamic = o.displayMilliseconds;
+        if (oDisplayMilliseconds == null) {
+            o.displayMilliseconds = false;
+        }
+        var oDisplaySeed: Dynamic = o.displaySeed;
+        if (oDisplaySeed == null) {
+            o.displaySeed = false;
+        }
+        var oDisableSlowMo: Dynamic = o.disableSlowMo;
+        if (oDisableSlowMo == null) {
+            o.disableSlowMo = false;
+        }
+        var oSkipCinematics: Dynamic = o.skipCinematics;
+        if (oSkipCinematics == null) {
+            o.skipCinematics = false;
+        }
+        var oControlTuto: Dynamic = o.controlTuto;
+        if (oControlTuto == null) {
+            o.controlTuto = true;
+        }
+        var oShowKillCount: Dynamic = o.showKillCount;
+        if (oShowKillCount == null) {
+            o.showKillCount = true;
+        }
+        var oShowModsUI: Dynamic = o.showModsUI;
+        if (oShowModsUI == null) {
+            o.showModsUI = false;
+        }
+        var oEnableChroma: Dynamic = o.enableChroma;
+        if (oEnableChroma == null) {
+            o.enableChroma = true;
+        }
+        var oVsync: Dynamic = o.vsync;
+        if (oVsync == null) {
+            o.vsync = true;
+        }
+        var oLightFlashes: Dynamic = o.lightFlashes;
+        if (oLightFlashes == null) {
+            o.lightFlashes = true;
+        }
+        var oScreenShakes: Dynamic = o.screenShakes;
+        if (oScreenShakes == null) {
+            o.screenShakes = true;
+        }
+        var oCameraPlayerMovementInfluence: Dynamic = o.cameraPlayerMovementInfluence;
+        if (oCameraPlayerMovementInfluence == null) {
+            o.cameraPlayerMovementInfluence = 1.0;
+        }
+        var oCameraCombatInfluence: Dynamic = o.cameraCombatInfluence;
+        if (oCameraCombatInfluence == null) {
+            o.cameraCombatInfluence = 1.0;
+        }
+        var oPlayerCameraSpeed: Dynamic = o.playerCameraSpeed;
+        if (oPlayerCameraSpeed == null) {
+            o.playerCameraSpeed = 1.0;
+        }
+        var oPoiCameraSpeed: Dynamic = o.poiCameraSpeed;
+        if (oPoiCameraSpeed == null) {
+            o.poiCameraSpeed = 1.0;
+        }
+        var oHoldToAttack: Dynamic = o.holdToAttack;
+        if (oHoldToAttack == null) {
+            o.holdToAttack = false;
+        }
+        var oStopDodgeOnCliff: Dynamic = o.stopDodgeOnCliff;
+        if (oStopDodgeOnCliff == null) {
+            o.stopDodgeOnCliff = false;
+        }
+        var oHoldToDodge: Dynamic = o.holdToDodge;
+        if (oHoldToDodge == null) {
+            o.holdToDodge = false;
+        }
+        var oSfxThreshold: Dynamic = o.sfxThreshold;
+        if (oSfxThreshold == null) {
+            o.sfxThreshold = -1;
+        }
+        var oSfxThresholdId: Dynamic = o.sfxThresholdId;
+        if (oSfxThresholdId == null) {
+            o.sfxThresholdId = 0;
+        }
+        var oMute: Dynamic = o.mute;
+        if (oMute == null) {
+            o.mute = false;
+        }
+        var oIgnoreModAutoInstall: Dynamic = o.ignoreModAutoInstall;
+        if (oIgnoreModAutoInstall == null) {
+            o.ignoreModAutoInstall = false;
+        }
+        var oBackpackNextToWeapon: Dynamic = o.backpackNextToWeapon;
+        if (oBackpackNextToWeapon == null) {
+            o.backpackNextToWeapon = false;
+        }
+        var oTimerPermanent: Dynamic = o.timerPermanent;
+        if (oTimerPermanent == null) {
+            o.timerPermanent = 0;
+        }
+        var oNoBlood: Dynamic = o.noBlood;
+        if (oNoBlood == null) {
+            o.noBlood = false;
+        }
+        var oBackpackAlpha: Dynamic = o.backpackAlpha;
+        if (oBackpackAlpha == null) {
+            o.backpackAlpha = 1.0;
+        }
+        var oHudAlpha: Dynamic = o.hudAlpha;
+        if (oHudAlpha == null) {
+            o.hudAlpha = 1.0;
+        }
+        var oHudSize: Dynamic = o.hudSize;
+        if (oHudSize == null) {
+            o.hudSize = 1.0;
+        }
+        var oLeftStickDeadzone: Dynamic = o.leftStickDeadzone;
+        if (oLeftStickDeadzone == null) {
+            o.leftStickDeadzone = Options.defaultLeftStickDeadzone;
+        }
+        var oRightStickDeadzone: Dynamic = o.rightStickDeadzone;
+        if (oRightStickDeadzone == null) {
+            o.rightStickDeadzone = Options.defaultRightStickDeadzone;
+        }
+        var oTriggerDeadzone: Dynamic = o.triggerDeadzone;
+        if (oTriggerDeadzone == null) {
+            o.triggerDeadzone = Options.defaultTriggerDeadzone;
+        }
+        var oDisplayMode: Dynamic = o.displayMode;
+        if (oDisplayMode == null) {
+            o.displayMode = 2;
+        }
+        var oGamepadRumble: Dynamic = o.gamepadRumble;
+        if (oGamepadRumble == null) {
+            o.gamepadRumble = true;
+        }
+        if (o.foodKind == null) {
+            var var17: FoodKind = FoodKind.Carnivorous;
+            o.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var17)) : Dynamic).opt[0];
+        }
+        if (o.musicFolder == null) {
+            o.set_musicKind("Default");
+        }
+        if (o.curSlot == null) {
+            o.curSlot = 0;
+        }
+        var oCaptureMouse: Dynamic = o.captureMouse;
+        if (oCaptureMouse == null) {
+            o.captureMouse = true;
+        }
+        if (o.modsLocalPath == null || Type.typeof(o.modsLocalPath) != Type.ValueType.TObject) {
+            o.modsLocalPath = {};
+        }
+        var oSpeedrunMode: Dynamic = o.speedrunMode;
+        if (oSpeedrunMode == null) {
+            o.speedrunMode = false;
+        }
+        var oSpeedrunPanel: Dynamic = o.speedrunPanel;
+        if (oSpeedrunPanel == null) {
+            o.speedrunPanel = false;
+        }
+        var oTierIcons: Dynamic = o.tierIcons;
+        if (oTierIcons == null) {
+            o.tierIcons = false;
+        }
+        var oAltFakeBlackWalls: Dynamic = o.altFakeBlackWalls;
+        if (oAltFakeBlackWalls == null) {
+            o.altFakeBlackWalls = false;
+        }
+        var oParticleLimiterValue: Dynamic = o.particleLimiterValue;
+        if (oParticleLimiterValue == null) {
+            o.particleLimiterValue = 1.0;
+        }
+        var oParticleLimiterPass: Dynamic = o.particleLimiterPass;
+        if (oParticleLimiterPass == null) {
+            o.particleLimiterPass = 1;
+        }
+        var oParticleLimiterBlock: Dynamic = o.particleLimiterBlock;
+        if (oParticleLimiterBlock == null) {
+            o.particleLimiterBlock = 0;
+        }
+        var oOutlineHero: Dynamic = o.outlineHero;
+        if (oOutlineHero == null) {
+            o.outlineHero = false;
+        }
+        var oOutlineMobs: Dynamic = o.outlineMobs;
+        if (oOutlineMobs == null) {
+            o.outlineMobs = false;
+        }
+        var oOutlineActives: Dynamic = o.outlineActives;
+        if (oOutlineActives == null) {
+            o.outlineActives = false;
+        }
+        var oOutlineProjectiles: Dynamic = o.outlineProjectiles;
+        if (oOutlineProjectiles == null) {
+            o.outlineProjectiles = false;
+        }
+        var oOutlineSecrets: Dynamic = o.outlineSecrets;
+        if (oOutlineSecrets == null) {
+            o.outlineSecrets = false;
+        }
+        var oOutlineSpikes: Dynamic = o.outlineSpikes;
+        if (oOutlineSpikes == null) {
+            o.outlineSpikes = false;
+        }
+        var oUseTwitch: Dynamic = o.useTwitch;
+        if (oUseTwitch == null) {
+            o.useTwitch = false;
+        }
+        var oTwitchNewVoteSystem: Dynamic = o.twitchNewVoteSystem;
+        if (oTwitchNewVoteSystem == null) {
+            o.twitchNewVoteSystem = true;
+        }
+        var oTwitchChicken: Dynamic = o.twitchChicken;
+        if (oTwitchChicken == null) {
+            o.twitchChicken = true;
+        }
+        var oTwitchFreeChicken: Dynamic = o.twitchFreeChicken;
+        if (oTwitchFreeChicken == null) {
+            o.twitchFreeChicken = true;
+        }
+        var oTwitchChickenSpeak: Dynamic = o.twitchChickenSpeak;
+        if (oTwitchChickenSpeak == null) {
+            o.twitchChickenSpeak = true;
+        }
+        var oTwitchLevelsMods: Dynamic = o.twitchLevelsMods;
+        if (oTwitchLevelsMods == null) {
+            o.twitchLevelsMods = true;
+        }
+        var oTwitchCommunityScroll: Dynamic = o.twitchCommunityScroll;
+        if (oTwitchCommunityScroll == null) {
+            o.twitchCommunityScroll = true;
+        }
+        var oTwitchChest: Dynamic = o.twitchChest;
+        if (oTwitchChest == null) {
+            o.twitchChest = true;
+        }
+        var oTwitchSecretTip: Dynamic = o.twitchSecretTip;
+        if (oTwitchSecretTip == null) {
+            o.twitchSecretTip = true;
+        }
+        var oTwitchTalismanAffix: Dynamic = o.twitchTalismanAffix;
+        if (oTwitchTalismanAffix == null) {
+            o.twitchTalismanAffix = true;
+        }
+        var oTwitchCommentary: Dynamic = o.twitchCommentary;
+        if (oTwitchCommentary == null) {
+            o.twitchCommentary = true;
+        }
+        var oTwitchLevelSuggestion: Dynamic = o.twitchLevelSuggestion;
+        if (oTwitchLevelSuggestion == null) {
+            o.twitchLevelSuggestion = true;
+        }
+        var oTwitchUIIsOnRight: Dynamic = o.twitchUIIsOnRight;
+        if (oTwitchUIIsOnRight == null) {
+            o.twitchUIIsOnRight = true;
+        }
+        var oTwitchBoss: Dynamic = o.twitchBoss;
+        if (oTwitchBoss == null) {
+            o.twitchBoss = true;
+        }
+        if (o.assistMode == null) {
+            o.assistMode = new AssistModeData(null);
+        }
+        if (o.savedAssistMode == null) {
+            o.savedAssistMode = new AssistModeData(null);
+        }
+        var oDoOverrideBrutalityColor: Dynamic = o.doOverrideBrutalityColor;
+        if (oDoOverrideBrutalityColor == null) {
+            o.doOverrideBrutalityColor = false;
+        }
+        var oOverrideBrutalityColor: Dynamic = o.overrideBrutalityColor;
+        if (oOverrideBrutalityColor == null) {
+            o.overrideBrutalityColor = 15887468;
+        }
+        var oDoOverrideTacticColor: Dynamic = o.doOverrideTacticColor;
+        if (oDoOverrideTacticColor == null) {
+            o.doOverrideTacticColor = false;
+        }
+        var oOverrideTacticColor: Dynamic = o.overrideTacticColor;
+        if (oOverrideTacticColor == null) {
+            o.overrideTacticColor = 12093175;
+        }
+        var oDoOverrideSurvivalColor: Dynamic = o.doOverrideSurvivalColor;
+        if (oDoOverrideSurvivalColor == null) {
+            o.doOverrideSurvivalColor = false;
+        }
+        var oOverrideSurvivalColor: Dynamic = o.overrideSurvivalColor;
+        if (oOverrideSurvivalColor == null) {
+            o.overrideSurvivalColor = 3600519;
+        }
+        var oCritFeedback: Dynamic = o.critFeedback;
+        if (oCritFeedback == null) {
+            o.critFeedback = true;
+        }
+        var oSynergyFeedback: Dynamic = o.synergyFeedback;
+        if (oSynergyFeedback == null) {
+            o.synergyFeedback = true;
+        }
+        var oItemDescTextScale: Dynamic = o.itemDescTextScale;
+        if (oItemDescTextScale == null) {
+            o.itemDescTextScale = 1.0;
+        }
+        var oItemNameTextScale: Dynamic = o.itemNameTextScale;
+        if (oItemNameTextScale == null) {
+            o.itemNameTextScale = 1.0;
+        }
+        var oDialogueTextScale: Dynamic = o.dialogueTextScale;
+        if (oDialogueTextScale == null) {
+            o.dialogueTextScale = 1.0;
+        }
+        var oAttackAnnounceScale: Dynamic = o.attackAnnounceScale;
+        if (oAttackAnnounceScale == null) {
+            o.attackAnnounceScale = 1.0;
+        }
+        var oBackgroundDarkenerShow: Dynamic = o.backgroundDarkenerShow;
+        if (oBackgroundDarkenerShow == null) {
+            o.backgroundDarkenerShow = false;
+        }
+        var oBackgroundDarkenerColor: Dynamic = o.backgroundDarkenerColor;
+        if (oBackgroundDarkenerColor == null) {
+            o.backgroundDarkenerColor = 8421504;
+        }
+        var oBackgroundDarkenerAlpha: Dynamic = o.backgroundDarkenerAlpha;
+        if (oBackgroundDarkenerAlpha == null) {
+            o.backgroundDarkenerAlpha = 0.5;
+        }
+        var oLongActivateBind: Dynamic = o.longActivateBind;
+        if (oLongActivateBind == null) {
+            o.longActivateBind = 0;
+        }
+        var oDiveAttackBind: Dynamic = o.diveAttackBind;
+        if (oDiveAttackBind == null) {
+            o.diveAttackBind = 0;
+        }
+        var oJumpDownBind: Dynamic = o.jumpDownBind;
+        if (oJumpDownBind == null) {
+            o.jumpDownBind = 0;
+        }
+        var oLstickFunction: Dynamic = o.lstickFunction;
+        if (oLstickFunction == null) {
+            o.lstickFunction = 0;
+        }
+        var oRstickFunction: Dynamic = o.rstickFunction;
+        if (oRstickFunction == null) {
+            o.rstickFunction = 1;
+        }
+        var oDpadFunction: Dynamic = o.dpadFunction;
+        if (oDpadFunction == null) {
+            o.dpadFunction = 2;
+        }
+        var oHoldToJump: Dynamic = o.holdToJump;
+        if (oHoldToJump == null) {
+            o.holdToJump = false;
+        }
+        var oPressToggleShield: Dynamic = o.pressToggleShield;
+        if (oPressToggleShield == null) {
+            o.pressToggleShield = false;
+        }
+        if (o.titleScreen == 2) {
+            var var352: Bool = tool.DLC.installMaskCacheDirty;
+            if (var352) {
+                var353 = 0;
+                var354 = 1;
+                for (var33 in Type.allEnums(tool.DLCId)) {
+                    if (Api.isDlcInstalled(tool.DLC.getSteamId(var33))) {
+                        var353 = var353 | var354;
+                    }
+                    var354 = var354 << 1;
+                }
+                tool.DLC.installMask = var353;
+                var352 = false;
+                tool.DLC.installMaskCacheDirty = false;
+            }
+            var var366: Int = Type.enumIndex(tool.DLCId.Purple);
+            switch (var366) {
+                case 0:
+                    var352 = tool.DLC.installMask & 1 != 0;
+                case 1:
+                    var352 = tool.DLC.installMask & 2 != 0;
+                case 2:
+                    var352 = tool.DLC.installMask & 4 != 0;
+                case 3:
+                    var352 = tool.DLC.installMask & 8 != 0;
+                case 4:
+                    var352 = tool.DLC.installMask & 16 != 0;
+            }
+            o.titleScreen = (var352 ? 1 : 0);
+        }
+        o.debug = null;
+        if ((o.version == null || o.version < "2017-07-25") && o.get_keyboard() != null) {
+            var a: Array<Dynamic> = Reflect.field(o.get_keyboard(), "ui_prev");
+            if (a != null && a[0] == 33 && a[1] == null) {
+                o.get_keyboard().ui_prev = null;
+            }
+            a = Reflect.field(o.get_keyboard(), "ui_next");
+            if (a != null && a[0] == 34 && a[1] == null) {
+                o.get_keyboard().ui_next = null;
+            }
+        }
+        if (!o.ignoreModAutoInstall) {
+            Lang.tryAutoInstallMod();
+        }
+        return o;
     }
 
     public function get_gamepad(): Dynamic {
@@ -178,7 +1161,6 @@ class Options {
         }
         return this.gamepad_normal;
     }
-
 
     public function set_gamepad(v: Dynamic): Dynamic {
         if (this.isEditingCustomBindings) {
@@ -189,14 +1171,12 @@ class Options {
         return v;
     }
 
-
     public function get_keyboard(): Dynamic {
         if (this.isEditingCustomBindings) {
             return this.keyboard_custom;
         }
         return this.keyboard_normal;
     }
-
 
     public function set_keyboard(v: Dynamic): Dynamic {
         if (this.isEditingCustomBindings) {
@@ -207,84 +1187,697 @@ class Options {
         return v;
     }
 
-
     public function get_foodKindEnum(): FoodKind {
-        throw "stub: get_foodKindEnum not decompiled";
+        var field2: Dynamic;
+        var opt2: Dynamic;
+        var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+        for (k in Reflect.fields(meta)) {
+            field2 = Reflect.field(meta, k);
+            opt2 = (field2 : Dynamic).opt;
+            if ((field2 : Dynamic).opt[0] == this.foodKind) {
+                return Type.createEnum(FoodKind, k, null);
+            }
+        }
+        return FoodKind.Carnivorous;
     }
 
     public function get_musicKind(): String {
-        throw "stub: get_musicKind not decompiled";
+        var packDlc: String;
+        var enumFromCdbId: tool.DLCId;
+        var var15: Bool;
+        var var25: Int;
+        var var26: Int;
+        for (pack in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
+            if (pack.folderName == this.musicFolder) {
+                packDlc = pack.dlc;
+                if (packDlc != null) {
+                    enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
+                    var15 = tool.DLC.installMaskCacheDirty;
+                    if (var15) {
+                        var25 = 0;
+                        var26 = 1;
+                        for (var21 in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var21))) {
+                                var25 = var25 | var26;
+                            }
+                            var26 = var26 << 1;
+                        }
+                        tool.DLC.installMask = var25;
+                        var15 = false;
+                        tool.DLC.installMaskCacheDirty = false;
+                    }
+                    switch (enumFromCdbId) {
+                        case RiseOfTheGiant:
+                            var15 = tool.DLC.installMask & 1 != 0;
+                        case BadSeed:
+                            var15 = tool.DLC.installMask & 2 != 0;
+                        case FatalFalls:
+                            var15 = tool.DLC.installMask & 4 != 0;
+                        case TheQueenAndTheSea:
+                            var15 = tool.DLC.installMask & 8 != 0;
+                        case Purple:
+                            var15 = tool.DLC.installMask & 16 != 0;
+                    }
+                } else {
+                    var15 = true;
+                }
+            } else {
+                var15 = false;
+            }
+            if (var15) {
+                return pack.id;
+            }
+        }
+        return this.set_musicKind("Default");
     }
 
-    public function set_musicKind(arg0: String): String {
-        throw "stub: set_musicKind not decompiled";
+    public function set_musicKind(value: String): String {
+        this.musicFolder = (cast Data.musicPack.byId.get(value) : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }).folderName;
+        return value;
     }
 
     public function genUniqId(): Bool {
-        throw "stub: genUniqId not decompiled";
+        if (this.uniqId != null) {
+            return false;
+        }
+        if (Options._keepUniqId == null) {
+            var o: haxe.io.BytesOutput = new haxe.io.BytesOutput();
+            o.writeFloat(Date.now().getTime());
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            o.writeByte(Std.random(256));
+            this.uniqId = haxe.crypto.Base64.encode(o.getBytes(), false);
+        } else {
+            this.uniqId = Options._keepUniqId;
+        }
+        return true;
     }
 
     public function applyLang(): Void {
         if (this.lang != null) {
-            Lang.set(this.lang, null);
+            Lang.set(this.lang);
         } else {
             Lang.setDefault();
         }
         Main.ME.refreshLoadingText();
     }
 
-
-    public function apply(arg0: Ref): Void {
+    public function apply(ignoreLang: Bool = false): Void {
+        if (!ignoreLang) {
+            this.applyLang();
+        }
+        this.configController(null);
+        this.applyVolumes();
+        if (pr.Game.ME != null) {
+            pr.Game.ME.onApplyOptions();
+        }
+        hxd.Window.getInstance().set_vsync(this.vsync == true);
+        var var10: Int = this.displayMode;
+        switch (var10) {
+            case 0, 2:
+                var10 = 1;
+            case 1:
+                var10 = 1;
+            case 3:
+                var10 = 3;
+        }
+        hxd.Window.getInstance().fullScreenMode = var10;
+        h3d.Engine.CURRENT.set_fullScreen(this.displayMode != 0);
+        ControlIcon.syncAll();
+        if (TitleScreen.ME != null) {
+            TitleScreen.ME.setTitleScreen(this.titleScreen);
+        }
     }
 
     public function applyVolumes(): Void {
+        var var1: Float;
+        var var5: Float;
+        var var18: Float;
+        var var24: Float;
+        var var30: Float;
+        var var36: Float;
+        var var9: Float;
+        var var50: Float;
+        var var58: Float;
+        var var66: Float;
+        var var74: Float;
+        var var82: Float;
+        var var90: Float;
+        if (this.mute) {
+            var1 = 0.0;
+        } else {
+            var1 = this.masterVolume;
+        }
+        hxd.snd.Manager.get().masterVolume = var1;
+        if (Audio.ME != null) {
+            var musicChanGroup2: hxd.snd.ChannelGroup = Audio.ME.musicChanGroup;
+            if (this.mute) {
+                var5 = 0.0;
+            } else {
+                var5 = this.musicVolume;
+            }
+            musicChanGroup2.set_volume(var5);
+            var jingleChanGroup2: hxd.snd.ChannelGroup = Audio.ME.jingleChanGroup;
+            if (this.mute) {
+                var18 = 0.0;
+            } else {
+                var18 = this.sfxVolume;
+            }
+            jingleChanGroup2.set_volume(var18);
+            var sfxChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxChanGroup;
+            if (this.mute) {
+                var24 = 0.0;
+            } else {
+                var24 = this.sfxVolume;
+            }
+            sfxChanGroup2.set_volume(var24);
+            var uiChanGroup2: hxd.snd.ChannelGroup = Audio.ME.uiChanGroup;
+            if (this.mute) {
+                var30 = 0.0;
+            } else {
+                var30 = this.sfxVolume;
+            }
+            uiChanGroup2.set_volume(var30);
+            var ambientChanGroup2: hxd.snd.ChannelGroup = Audio.ME.ambientChanGroup;
+            if (this.mute) {
+                var36 = 0.0;
+            } else {
+                var36 = this.ambientVolume;
+            }
+            ambientChanGroup2.set_volume(var36);
+            var sfxActiveChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxActiveChanGroup;
+            var sfxActVolume2: Float = this.sfxActVolume;
+            if (this.mute) {
+                var9 = 0.0;
+            } else {
+                var9 = this.sfxVolume;
+            }
+            sfxActiveChanGroup2.set_volume(sfxActVolume2 * var9);
+            var sfxEnmChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnmChanGroup;
+            var sfxEnmVolume2: Float = this.sfxEnmVolume;
+            if (this.mute) {
+                var50 = 0.0;
+            } else {
+                var50 = this.sfxVolume;
+            }
+            sfxEnmChanGroup2.set_volume(sfxEnmVolume2 * var50);
+            var sfxEnvChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnvChanGroup;
+            var sfxEnvVolume2: Float = this.sfxEnvVolume;
+            if (this.mute) {
+                var58 = 0.0;
+            } else {
+                var58 = this.sfxVolume;
+            }
+            sfxEnvChanGroup2.set_volume(sfxEnvVolume2 * var58);
+            var sfxHeroChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxHeroChanGroup;
+            var sfxHeroVolume2: Float = this.sfxHeroVolume;
+            if (this.mute) {
+                var66 = 0.0;
+            } else {
+                var66 = this.sfxVolume;
+            }
+            sfxHeroChanGroup2.set_volume(sfxHeroVolume2 * var66);
+            var sfxInterChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxInterChanGroup;
+            var sfxInterVolume2: Float = this.sfxInterVolume;
+            if (this.mute) {
+                var74 = 0.0;
+            } else {
+                var74 = this.sfxVolume;
+            }
+            sfxInterChanGroup2.set_volume(sfxInterVolume2 * var74);
+            var sfxNpcChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxNpcChanGroup;
+            var sfxNpcVolume2: Float = this.sfxNpcVolume;
+            if (this.mute) {
+                var82 = 0.0;
+            } else {
+                var82 = this.sfxVolume;
+            }
+            sfxNpcChanGroup2.set_volume(sfxNpcVolume2 * var82);
+            var sfxWeaponChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxWeaponChanGroup;
+            var sfxWeapVolume2: Float = this.sfxWeapVolume;
+            if (this.mute) {
+                var90 = 0.0;
+            } else {
+                var90 = this.sfxVolume;
+            }
+            sfxWeaponChanGroup2.set_volume(sfxWeapVolume2 * var90);
+        }
     }
 
     public function save(): Void {
+        this.version = GitVersion.BUILD_DATE;
+        var json: String = haxe.format.JsonPrinter.print(this, null, "\t");
+        var bytes: haxe.io.Bytes = haxe.io.Bytes.ofString(json, null);
+        tool.File.saveBytes(Options.FILE, bytes);
     }
 
-    public function setPadMapping(arg0: Int, arg1: Int): Void {
+    public function setPadMapping(act: Int, key: Int): Void {
+        var var17: Bool;
+        if (this.get_gamepad() == null) {
+            this.set_gamepad({});
+        }
+        var var7: String = switch (act) {
+            case 0: "JUMP";
+            case 1: "DODGE";
+            case 2: "MAIN_WEAPON";
+            case 3: "SIDE_WEAPON";
+            case 4: "RIGHT_SKILL";
+            case 5: "LEFT_SKILL";
+            case 6: "ACTIVATE";
+            case 7: "HEAL";
+            case 8: "MENU";
+            case 9: "MAP";
+            case 10: "UP";
+            case 11: "LEFT";
+            case 12: "DOWN";
+            case 13: "RIGHT";
+            case 14: "VALIDATE";
+            case 15: "MENU_SECONDARY";
+            case 16: "CANCEL";
+            case 17: "MAP_ZOOM_IN";
+            case 18: "MAP_ZOOM_OUT";
+            case 19: "MAP_FOCUS";
+            case 20: "UI_SWAP";
+            case 21: "UI_SWAP_ALT";
+            case 22: "UI_PREV";
+            case 23: "UI_NEXT";
+            case 24: "MAP_LEFT";
+            case 25: "MAP_RIGHT";
+            case 26: "MAP_UP";
+            case 27: "MAP_DOWN";
+            case 28: "HOMUNCULUS";
+            case 29: "CAM_UP";
+            case 30: "CAM_LEFT";
+            case 31: "CAM_DOWN";
+            case 32: "CAM_RIGHT";
+            case 33: "MAP_SWITCH";
+            case 34: "UI_SWAP_BP";
+            case 35: "LONG_ACTIVATE";
+            case 36: "DIVE_ATTACK";
+            case 37: "JUMP_DOWN";
+            case 38: "LENGTH";
+            default: null;
+        }
+        var field: String = var7.toLowerCase();
+        var previousKey: Dynamic = Reflect.getProperty(this.get_gamepad(), field);
+        if (!this.isEditingCustomBindings) {
+            var var6: Int = -1;
+            var var12: Int = -1;
+            for (var14 in Options.inGameAction) {
+                var12++;
+                if (var14 == act) {
+                    var6 = var12;
+                    break;
+                }
+            }
+            var17 = var6 >= 0;
+        } else {
+            var17 = false;
+        }
+        if (var17) {
+            var previousAct: String = this.getPadMapping(key);
+            if (previousAct != null) {
+                Reflect.setField(this.get_gamepad(), previousAct, previousKey);
+                OptionsBase.shouldUpdateEveryWidget = true;
+            }
+        }
+        Reflect.setField(this.get_gamepad(), field, [key]);
     }
 
-    public function getPadMapping(arg0: Int): String {
-        throw "stub: getPadMapping not decompiled";
+    public function getPadMapping(key: Int): String {
+        var var12: String;
+        var field: String;
+        var keyArray: Array<Dynamic>;
+        if (this.get_gamepad() == null) {
+            this.set_gamepad({});
+        }
+        var keyValue: Null<Int> = key;
+        for (action in Options.inGameAction) {
+            var12 = switch (action) {
+                case 0: "JUMP";
+                case 1: "DODGE";
+                case 2: "MAIN_WEAPON";
+                case 3: "SIDE_WEAPON";
+                case 4: "RIGHT_SKILL";
+                case 5: "LEFT_SKILL";
+                case 6: "ACTIVATE";
+                case 7: "HEAL";
+                case 8: "MENU";
+                case 9: "MAP";
+                case 10: "UP";
+                case 11: "LEFT";
+                case 12: "DOWN";
+                case 13: "RIGHT";
+                case 14: "VALIDATE";
+                case 15: "MENU_SECONDARY";
+                case 16: "CANCEL";
+                case 17: "MAP_ZOOM_IN";
+                case 18: "MAP_ZOOM_OUT";
+                case 19: "MAP_FOCUS";
+                case 20: "UI_SWAP";
+                case 21: "UI_SWAP_ALT";
+                case 22: "UI_PREV";
+                case 23: "UI_NEXT";
+                case 24: "MAP_LEFT";
+                case 25: "MAP_RIGHT";
+                case 26: "MAP_UP";
+                case 27: "MAP_DOWN";
+                case 28: "HOMUNCULUS";
+                case 29: "CAM_UP";
+                case 30: "CAM_LEFT";
+                case 31: "CAM_DOWN";
+                case 32: "CAM_RIGHT";
+                case 33: "MAP_SWITCH";
+                case 34: "UI_SWAP_BP";
+                case 35: "LONG_ACTIVATE";
+                case 36: "DIVE_ATTACK";
+                case 37: "JUMP_DOWN";
+                case 38: "LENGTH";
+                default: null;
+            }
+            field = var12.toLowerCase();
+            keyArray = Reflect.getProperty(this.get_gamepad(), field);
+            if (keyArray == null) {
+                return null;
+            }
+            for (value in keyArray) {
+                if (value == keyValue) {
+                    return field;
+                }
+            }
+        }
+        return null;
     }
 
-    public function getKeyFromPadMapping(arg0: Int): Array<Dynamic> {
-        throw "stub: getKeyFromPadMapping not decompiled";
+    public function getKeyFromPadMapping(act: Int): Array<Dynamic> {
+        if (this.get_gamepad() == null) {
+            this.set_gamepad({});
+        }
+        var var4: String = switch (act) {
+            case 0: "JUMP";
+            case 1: "DODGE";
+            case 2: "MAIN_WEAPON";
+            case 3: "SIDE_WEAPON";
+            case 4: "RIGHT_SKILL";
+            case 5: "LEFT_SKILL";
+            case 6: "ACTIVATE";
+            case 7: "HEAL";
+            case 8: "MENU";
+            case 9: "MAP";
+            case 10: "UP";
+            case 11: "LEFT";
+            case 12: "DOWN";
+            case 13: "RIGHT";
+            case 14: "VALIDATE";
+            case 15: "MENU_SECONDARY";
+            case 16: "CANCEL";
+            case 17: "MAP_ZOOM_IN";
+            case 18: "MAP_ZOOM_OUT";
+            case 19: "MAP_FOCUS";
+            case 20: "UI_SWAP";
+            case 21: "UI_SWAP_ALT";
+            case 22: "UI_PREV";
+            case 23: "UI_NEXT";
+            case 24: "MAP_LEFT";
+            case 25: "MAP_RIGHT";
+            case 26: "MAP_UP";
+            case 27: "MAP_DOWN";
+            case 28: "HOMUNCULUS";
+            case 29: "CAM_UP";
+            case 30: "CAM_LEFT";
+            case 31: "CAM_DOWN";
+            case 32: "CAM_RIGHT";
+            case 33: "MAP_SWITCH";
+            case 34: "UI_SWAP_BP";
+            case 35: "LONG_ACTIVATE";
+            case 36: "DIVE_ATTACK";
+            case 37: "JUMP_DOWN";
+            case 38: "LENGTH";
+            default: null;
+        }
+        var field: String = var4.toLowerCase();
+        return Reflect.getProperty(this.get_gamepad(), field);
     }
 
-    public function getKeysFromKeyMapping(arg0: Int): Array<Dynamic> {
-        throw "stub: getKeysFromKeyMapping not decompiled";
+    public function getKeysFromKeyMapping(act: Int): Array<Dynamic> {
+        if (this.get_keyboard() == null) {
+            this.set_keyboard({});
+        }
+        var var4: String = switch (act) {
+            case 0: "JUMP";
+            case 1: "DODGE";
+            case 2: "MAIN_WEAPON";
+            case 3: "SIDE_WEAPON";
+            case 4: "RIGHT_SKILL";
+            case 5: "LEFT_SKILL";
+            case 6: "ACTIVATE";
+            case 7: "HEAL";
+            case 8: "MENU";
+            case 9: "MAP";
+            case 10: "UP";
+            case 11: "LEFT";
+            case 12: "DOWN";
+            case 13: "RIGHT";
+            case 14: "VALIDATE";
+            case 15: "MENU_SECONDARY";
+            case 16: "CANCEL";
+            case 17: "MAP_ZOOM_IN";
+            case 18: "MAP_ZOOM_OUT";
+            case 19: "MAP_FOCUS";
+            case 20: "UI_SWAP";
+            case 21: "UI_SWAP_ALT";
+            case 22: "UI_PREV";
+            case 23: "UI_NEXT";
+            case 24: "MAP_LEFT";
+            case 25: "MAP_RIGHT";
+            case 26: "MAP_UP";
+            case 27: "MAP_DOWN";
+            case 28: "HOMUNCULUS";
+            case 29: "CAM_UP";
+            case 30: "CAM_LEFT";
+            case 31: "CAM_DOWN";
+            case 32: "CAM_RIGHT";
+            case 33: "MAP_SWITCH";
+            case 34: "UI_SWAP_BP";
+            case 35: "LONG_ACTIVATE";
+            case 36: "DIVE_ATTACK";
+            case 37: "JUMP_DOWN";
+            case 38: "LENGTH";
+            default: null;
+        }
+        var field: String = var4.toLowerCase();
+        return Reflect.getProperty(this.get_keyboard(), field);
     }
 
-    public function setKeyMapping(arg0: Int, arg1: Int, arg2: Dynamic): Void {
+    public function setKeyMapping(act: Int, idx: Int, key: Null<Int>): Void {
+        var previousKey: Null<Int>;
+        var var25: Bool;
+        var otherInput: Array<Dynamic>;
+        var tempKey: Int;
+        var otherInputLength: Int;
+        if (this.get_keyboard() == null) {
+            this.set_keyboard({});
+        }
+        var var8: String = switch (act) {
+            case 0: "JUMP";
+            case 1: "DODGE";
+            case 2: "MAIN_WEAPON";
+            case 3: "SIDE_WEAPON";
+            case 4: "RIGHT_SKILL";
+            case 5: "LEFT_SKILL";
+            case 6: "ACTIVATE";
+            case 7: "HEAL";
+            case 8: "MENU";
+            case 9: "MAP";
+            case 10: "UP";
+            case 11: "LEFT";
+            case 12: "DOWN";
+            case 13: "RIGHT";
+            case 14: "VALIDATE";
+            case 15: "MENU_SECONDARY";
+            case 16: "CANCEL";
+            case 17: "MAP_ZOOM_IN";
+            case 18: "MAP_ZOOM_OUT";
+            case 19: "MAP_FOCUS";
+            case 20: "UI_SWAP";
+            case 21: "UI_SWAP_ALT";
+            case 22: "UI_PREV";
+            case 23: "UI_NEXT";
+            case 24: "MAP_LEFT";
+            case 25: "MAP_RIGHT";
+            case 26: "MAP_UP";
+            case 27: "MAP_DOWN";
+            case 28: "HOMUNCULUS";
+            case 29: "CAM_UP";
+            case 30: "CAM_LEFT";
+            case 31: "CAM_DOWN";
+            case 32: "CAM_RIGHT";
+            case 33: "MAP_SWITCH";
+            case 34: "UI_SWAP_BP";
+            case 35: "LONG_ACTIVATE";
+            case 36: "DIVE_ATTACK";
+            case 37: "JUMP_DOWN";
+            case 38: "LENGTH";
+            default: null;
+        }
+        var field: String = var8.toLowerCase();
+        var input: Array<Null<Int>> = Reflect.field(this.get_keyboard(), field);
+        if (input == null) {
+            input = ([] : Array<Null<Int>>);
+            previousKey = null;
+        }
+        previousKey = input[idx];
+        if (!this.isEditingCustomBindings) {
+            var var33: Int = -1;
+            var var34: Int = -1;
+            for (var21 in Options.keyboardRestrainedMultibindActions) {
+                var34++;
+                if (var21 == act) {
+                    var33 = var34;
+                    break;
+                }
+            }
+            var25 = var33 >= 0;
+        } else {
+            var25 = false;
+        }
+        if (var25) {
+            var previousAction: String = this.getKeyMapping(key);
+            if (previousAction != null) {
+                otherInput = Reflect.field(this.get_keyboard(), previousAction);
+                if (otherInput != null) {
+                    tempKey = cast(key, Int);
+                    otherInputLength = otherInput.length;
+                    for (i in 0...otherInputLength) {
+                        if (otherInput[i] != null && otherInput[i] == tempKey) {
+                            otherInput[i] = previousKey;
+                            break;
+                        }
+                    }
+                    Reflect.setField(this.get_keyboard(), previousAction, otherInput);
+                    OptionsBase.shouldUpdateEveryWidget = true;
+                }
+            }
+        }
+        input[idx] = key;
+        Reflect.setField(this.get_keyboard(), field, input);
     }
 
-    public function setTriggerDeadZone(arg0: Float): Void {
+    public function setTriggerDeadZone(value: Float): Void {
+        if (pr.Game != null && pr.Game.ME != null && pr.Game.ME.hero != null && pr.Game.ME.hero.controller != null) {
+            var clampedValue: Float = (value < 0.0 ? 0.0 : (value > 0.98 ? 0.98 : value));
+            pr.Game.ME.hero.controller.setAnalogButtonThreshold(clampedValue);
+        }
+        this.triggerDeadzone = value;
     }
 
     public function setDeadZoneLeftJoystick(value: Float): Void {
-        this.setDeadZoneJoystick(Left, value);
+        this.setDeadZoneJoystick(JoystickId.Left, value);
     }
-
 
     public function setDeadZoneRightJoystick(value: Float): Void {
-        this.setDeadZoneJoystick(Right, value);
+        this.setDeadZoneJoystick(JoystickId.Right, value);
     }
 
-
-    public function setDeadZoneJoystick(arg0: JoystickId, arg1: Float): Void {
+    public function setDeadZoneJoystick(joystickId: JoystickId, value: Float): Void {
+        if (joystickId == JoystickId.Unknow) {
+            tool.log.LogUtils.logError("Undefined joystick id provided", cast { fileName: "src/Options.hx", lineNumber: 934, className: "Options", methodName: "setDeadZoneJoystick" });
+            return;
+        }
+        if (pr.Game.ME != null && pr.Game.ME.hero != null && pr.Game.ME.hero.controller != null) {
+            switch (joystickId) {
+                case Left:
+                    pr.Game.ME.hero.controller.leftDeadZone = value;
+                    this.leftStickDeadzone = value;
+                case Right:
+                    pr.Game.ME.hero.controller.rightDeadZone = value;
+                    this.rightStickDeadzone = value;
+                default:
+                    tool.log.LogUtils.logError("Unhandled joystick id provided", cast { fileName: "src/Options.hx", lineNumber: 951, className: "Options", methodName: "setDeadZoneJoystick" });
+            }
+        } else {
+            tool.log.LogUtils.logError("Couldn't get controller when updating dead zone options", cast { fileName: "src/Options.hx", lineNumber: 939, className: "Options", methodName: "setDeadZoneJoystick" });
+            return;
+        }
     }
 
-    public function getKeyMapping(arg0: Dynamic): String {
-        throw "stub: getKeyMapping not decompiled";
+    public function getKeyMapping(key: Null<Int>): String {
+        var var11: String;
+        var field: String;
+        var keyArray: Array<Dynamic>;
+        if (this.get_keyboard() == null) {
+            this.set_keyboard({});
+        }
+        for (action in Options.keyboardRestrainedMultibindActions) {
+            var11 = switch (action) {
+                case 0: "JUMP";
+                case 1: "DODGE";
+                case 2: "MAIN_WEAPON";
+                case 3: "SIDE_WEAPON";
+                case 4: "RIGHT_SKILL";
+                case 5: "LEFT_SKILL";
+                case 6: "ACTIVATE";
+                case 7: "HEAL";
+                case 8: "MENU";
+                case 9: "MAP";
+                case 10: "UP";
+                case 11: "LEFT";
+                case 12: "DOWN";
+                case 13: "RIGHT";
+                case 14: "VALIDATE";
+                case 15: "MENU_SECONDARY";
+                case 16: "CANCEL";
+                case 17: "MAP_ZOOM_IN";
+                case 18: "MAP_ZOOM_OUT";
+                case 19: "MAP_FOCUS";
+                case 20: "UI_SWAP";
+                case 21: "UI_SWAP_ALT";
+                case 22: "UI_PREV";
+                case 23: "UI_NEXT";
+                case 24: "MAP_LEFT";
+                case 25: "MAP_RIGHT";
+                case 26: "MAP_UP";
+                case 27: "MAP_DOWN";
+                case 28: "HOMUNCULUS";
+                case 29: "CAM_UP";
+                case 30: "CAM_LEFT";
+                case 31: "CAM_DOWN";
+                case 32: "CAM_RIGHT";
+                case 33: "MAP_SWITCH";
+                case 34: "UI_SWAP_BP";
+                case 35: "LONG_ACTIVATE";
+                case 36: "DIVE_ATTACK";
+                case 37: "JUMP_DOWN";
+                case 38: "LENGTH";
+                default: null;
+            }
+            field = var11.toLowerCase();
+            keyArray = Reflect.getProperty(this.get_keyboard(), field);
+            for (value in keyArray) {
+                if (value == key) {
+                    return field;
+                }
+            }
+        }
+        return null;
     }
 
     public function resetKeyMapping(): Void {
         this.set_keyboard(null);
     }
-
 
     public function resetPadMapping(): Void {
         this.set_gamepad(null);
@@ -293,25 +1886,335 @@ class Options {
         this.setTriggerDeadZone(Options.defaultTriggerDeadzone);
     }
 
-
     public function resetSticksMapping(): Void {
-        this.resetStickMapping(this.lstickFunction, ui.OptionsBase.LSTICK_PAD_KEYS);
-        this.resetStickMapping(this.rstickFunction, ui.OptionsBase.RSTICK_PAD_KEYS);
-        this.resetStickMapping(this.dpadFunction, ui.OptionsBase.DPAD_PAD_KEYS);
+        this.resetStickMapping(this.lstickFunction, OptionsBase.LSTICK_PAD_KEYS);
+        this.resetStickMapping(this.rstickFunction, OptionsBase.RSTICK_PAD_KEYS);
+        this.resetStickMapping(this.dpadFunction, OptionsBase.DPAD_PAD_KEYS);
     }
 
-
-    public function resetStickMapping(arg0: Int, arg1: Array<Int>): Void {
+    public function resetStickMapping(stickOption: Int, padKeys: Array<Int>): Void {
+        var action: String;
+        if (stickOption != 2) {
+            for (key in padKeys) {
+                action = this.getPadMapping(key);
+                if (action != null) {
+                    Reflect.setField(this.get_gamepad(), action, [28, null, null]);
+                }
+            }
+        }
     }
 
-    public function configController(arg0: Dynamic): Void {
+    public function configController(resetSticksAndDpad: Null<Bool> = false): Void {
+        var directionBinds0: Array<Null<Int>>;
+        var directionBinds1: Array<Null<Int>>;
+        var directionBinds2: Array<Null<Int>>;
+        var cameraBinds0: Array<Null<Int>>;
+        var cameraBinds1: Array<Null<Int>>;
+        var cameraBinds2: Array<Null<Int>>;
+        this.resetSticksMapping();
+        if (this.lstickFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
+            directionBinds0 = [21, 17, 20, 18];
+        } else {
+            directionBinds0 = [29, 29, 29, 29];
+        }
+        if (this.rstickFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
+            directionBinds1 = [27, 23, 26, 24];
+        } else {
+            directionBinds1 = [29, 29, 29, 29];
+        }
+        if (this.dpadFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
+            directionBinds2 = [12, 14, 13, 15];
+        } else {
+            directionBinds2 = [29, 29, 29, 29];
+        }
+        if (this.lstickFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
+            cameraBinds0 = [21, 17, 20, 18];
+        } else {
+            cameraBinds0 = [29, 29, 29, 29];
+        }
+        if (this.rstickFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
+            cameraBinds1 = [27, 23, 26, 24];
+        } else {
+            cameraBinds1 = [29, 29, 29, 29];
+        }
+        if (this.dpadFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
+            cameraBinds2 = [12, 14, 13, 15];
+        } else {
+            cameraBinds2 = [29, 29, 29, 29];
+        }
+        this.ctrlBind(0, 0, null, null, 32, Options.convKey(90), 38);
+        this.ctrlBind(1, 1, null, null, 16, 17, null);
+        this.ctrlBind(2, 2, null, null, 0, 49, null);
+        this.ctrlBind(3, 3, null, null, 1, 50, null);
+        this.ctrlBind(28, 11, null, null, Options.convKey(86), 2, null);
+        this.ctrlBind(4, 7, null, null, Options.convKey(69), 4, 51);
+        this.ctrlBind(5, 6, null, null, Options.convKey(65), 3, 52);
+        this.ctrlBind(6, 9, null, null, Options.convKey(82), null, null);
+        this.ctrlBind(7, 8, null, null, Options.convKey(70), Options.convKey(72), 2);
+        this.ctrlBind(8, 5, null, null, 27, null, null);
+        this.ctrlBind(9, 4, null, null, 9, null, null);
+        this.ctrlBind(10, directionBinds0[0], directionBinds1[0], directionBinds2[0], Options.convKey(90), 38, null);
+        this.ctrlBind(11, directionBinds0[1], directionBinds1[1], directionBinds2[1], Options.convKey(81), 37, null);
+        this.ctrlBind(12, directionBinds0[2], directionBinds1[2], directionBinds2[2], Options.convKey(83), 40, null);
+        this.ctrlBind(13, directionBinds0[3], directionBinds1[3], directionBinds2[3], Options.convKey(68), 39, null);
+        this.ctrlBind(29, cameraBinds0[0], cameraBinds1[0], cameraBinds2[0], Options.convKey(73), null, null);
+        this.ctrlBind(30, cameraBinds0[1], cameraBinds1[1], cameraBinds2[1], Options.convKey(74), null, null);
+        this.ctrlBind(31, cameraBinds0[2], cameraBinds1[2], cameraBinds2[2], Options.convKey(75), null, null);
+        this.ctrlBind(32, cameraBinds0[3], cameraBinds1[3], cameraBinds2[3], Options.convKey(76), null, null);
+        this.ctrlBind(15, 2, null, null, 9, Options.convKey(65), null);
+        this.ctrlBind(14, 0, null, null, 32, 13, null);
+        this.ctrlBind(16, 1, null, null, 27, null, null);
+        this.ctrlBind(17, 7, null, null, Options.convKey(79), 107, null);
+        this.ctrlBind(18, 6, null, null, Options.convKey(85), 109, null);
+        this.ctrlBind(19, 11, null, null, Options.convKey(72), 96, null);
+        this.ctrlBind(26, cameraBinds0[0], cameraBinds1[0], cameraBinds2[0], Options.convKey(73), 104, null);
+        this.ctrlBind(24, cameraBinds0[1], cameraBinds1[1], cameraBinds2[1], Options.convKey(74), 100, null);
+        this.ctrlBind(27, cameraBinds0[2], cameraBinds1[2], cameraBinds2[2], Options.convKey(75), 98, null);
+        this.ctrlBind(25, cameraBinds0[3], cameraBinds1[3], cameraBinds2[3], Options.convKey(76), 102, null);
+        this.ctrlBind(33, 2, null, null, Options.convKey(65), null, null);
+        this.ctrlBind(20, 2, null, null, Options.convKey(88), null, null);
+        this.ctrlBind(21, 3, null, null, Options.convKey(89), null, null);
+        this.ctrlBind(22, 6, 8, null, Options.convKey(65), 33, null);
+        this.ctrlBind(23, 7, 9, null, Options.convKey(69), 34, null);
+        this.ctrlBind(34, 9, null, null, Options.convKey(82), null, null);
+        this.ctrlBind(35, 28, null, null, null, null, null);
+        this.ctrlBind(36, 28, null, null, null, null, null);
+        this.ctrlBind(37, 28, null, null, null, null, null);
+        this.keyboard_normal = {};
+        this.gamepad_normal = {};
+        Options.dumpControllerConfig(this.gamepad_normal, this.keyboard_normal, true);
+        this.keyboard_custom = {};
+        this.gamepad_custom = {};
+        Options.dumpControllerConfig(this.gamepad_custom, this.keyboard_custom, false);
     }
 
-    public function ctrlBind(arg0: Int, arg1: Dynamic, arg2: Dynamic, arg3: Dynamic, arg4: Dynamic, arg5: Dynamic, arg6: Dynamic): Void {
+    public function ctrlBind(act: Int, padKeyA: Null<Int>, padKeyB: Null<Int>, padKeyC: Null<Int>, keyA: Null<Int>, keyB: Null<Int>, keyC: Null<Int>): Void {
+        var getConfKeys: ((Dynamic, Dynamic, { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> Void) = (__anon_8407).bind(__ClosureCtx_5587.Ctx(act, padKeyA, padKeyB, padKeyC), _, _, _);
+        var binding_normal: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; } = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
+        getConfKeys(this.gamepad_normal, this.keyboard_normal, binding_normal);
+        Boot.ME.controller.bind(act, binding_normal.padKeyA, binding_normal.padKeyB, binding_normal.padKeyC, binding_normal.first, binding_normal.second, binding_normal.third, true);
+        var binding_custom: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; } = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
+        getConfKeys(this.gamepad_custom, this.keyboard_custom, binding_custom);
+        Boot.ME.controller.bind(act, binding_custom.padKeyA, binding_custom.padKeyB, binding_custom.padKeyC, binding_custom.first, binding_custom.second, binding_custom.third, false);
     }
 
-    public function getTierColor(arg0: String): Int {
-        throw "stub: getTierColor not decompiled";
+    public function getTierColor(tierKind: String): Int {
+        if (tierKind == null) {
+            return 14670520;
+        }
+        switch (tierKind) {
+            case "Brutality":
+                if (this.doOverrideBrutalityColor) {
+                    return this.overrideBrutalityColor;
+                }
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+            case "Survival":
+                if (this.doOverrideSurvivalColor) {
+                    return this.overrideSurvivalColor;
+                }
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+            case "Tactic":
+                if (this.doOverrideTacticColor) {
+                    return this.overrideTacticColor;
+                }
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+            default:
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+        }
+    }
+
+    public static function __anon_8398(setObjectFields: __ClosureCtx_5566, o: String): Void {
+        var d: Dynamic = null;
+        var var8: Dynamic = null;
+        var f: String;
+        var var11: Int = 0;
+        var field: Dynamic = null;
+        var savedArray: Array<Dynamic> = null;
+        var localArray: Array<Dynamic> = null;
+        var i: Int = 0;
+        var var25: ((Dynamic, Dynamic) -> Void) = null;
+        var var17: Dynamic = null;
+        var dyn: Dynamic = null;
+        var fieldToSet: Dynamic = null;
+        var var13: Array<Dynamic> = null;
+        try {
+            d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(o).toString())).doParse());
+        } catch (var3:Dynamic) {
+            var8 = null;
+            d = null;
+        }
+        if (d != null) {
+            var var9: Int = 0;
+            var fields2: Array<Dynamic> = Reflect.fields(d);
+            while (var9 < fields2.length) {
+                if ((var9 : UInt) >= (fields2.length : UInt)) {
+                    f = null;
+                } else {
+                    var8 = fields2[var9];
+                    f = var8;
+                }
+                var9++;
+                if (f == "fullscreen") {
+                    var8 = Reflect.field(d, f);
+                    var11 = (var8 == false ? 0 : 2);
+                    (switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }).displayMode = var11;
+                } else {
+                    if (Reflect.hasField((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }), f)) {
+                        try {
+                            field = Reflect.field(d, f);
+                            if (Std.is(field, hl.types.ArrayBase)) {
+                                savedArray = field;
+                                if (savedArray.length == 0) {
+                                    continue;
+                                }
+                                var11 = 0;
+                                if (Reflect.isObject(savedArray[0]) && !Std.is(savedArray[0], String) && !Std.is(savedArray[0], hl.BaseType.Enum)) {
+                                    localArray = Reflect.field((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }), f);
+                                    i = 0;
+                                    while (i < savedArray.length) {
+                                        var25 = (switch (setObjectFields) { case __ClosureCtx_5566.Ctx(__param, _): __param; })[0];
+                                        var17 = localArray[i];
+                                        dyn = savedArray[i];
+                                        var25(var17, dyn);
+                                        i++;
+                                        continue;
+                                    }
+                                } else {
+                                    Reflect.setField((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }), f, field);
+                                    continue;
+                                }
+                            } else {
+                                if (Reflect.isObject(field) && !Std.is(field, String) && !Std.is(field, hl.BaseType.Enum)) {
+                                    var17 = Reflect.field((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }), f);
+                                    if (var17 != null) {
+                                        fieldToSet = Reflect.field((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }), f);
+                                        var13 = (switch (setObjectFields) { case __ClosureCtx_5566.Ctx(__param, _): __param; });
+                                        var11 = 0;
+                                        var13[0](fieldToSet, field);
+                                    } else {
+                                        Reflect.setField((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }), f, field);
+                                    }
+                                } else {
+                                    Reflect.setField((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }), f, field);
+                                }
+                            }
+                            continue;
+                        } catch (var8:Dynamic) {
+                        }
+                    }
+                }
+            }
+        }
+        if ((switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }).genUniqId()) {
+            (switch (setObjectFields) { case __ClosureCtx_5566.Ctx(_, __param): __param; }).save();
+        }
+    }
+
+    public static function __anon_8407(act: __ClosureCtx_5587, padKeyA: Dynamic, padKeyB: Dynamic, padKeyC: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }): Void {
+        var var5: Int = (switch (act) { case __ClosureCtx_5587.Ctx(__param, _, _, _): __param; });
+        var var6: String = switch (var5) {
+            case 0: "JUMP";
+            case 1: "DODGE";
+            case 2: "MAIN_WEAPON";
+            case 3: "SIDE_WEAPON";
+            case 4: "RIGHT_SKILL";
+            case 5: "LEFT_SKILL";
+            case 6: "ACTIVATE";
+            case 7: "HEAL";
+            case 8: "MENU";
+            case 9: "MAP";
+            case 10: "UP";
+            case 11: "LEFT";
+            case 12: "DOWN";
+            case 13: "RIGHT";
+            case 14: "VALIDATE";
+            case 15: "MENU_SECONDARY";
+            case 16: "CANCEL";
+            case 17: "MAP_ZOOM_IN";
+            case 18: "MAP_ZOOM_OUT";
+            case 19: "MAP_FOCUS";
+            case 20: "UI_SWAP";
+            case 21: "UI_SWAP_ALT";
+            case 22: "UI_PREV";
+            case 23: "UI_NEXT";
+            case 24: "MAP_LEFT";
+            case 25: "MAP_RIGHT";
+            case 26: "MAP_UP";
+            case 27: "MAP_DOWN";
+            case 28: "HOMUNCULUS";
+            case 29: "CAM_UP";
+            case 30: "CAM_LEFT";
+            case 31: "CAM_DOWN";
+            case 32: "CAM_RIGHT";
+            case 33: "MAP_SWITCH";
+            case 34: "UI_SWAP_BP";
+            case 35: "LONG_ACTIVATE";
+            case 36: "DIVE_ATTACK";
+            case 37: "JUMP_DOWN";
+            case 38: "LENGTH";
+            default: null;
+        }
+        var confPad: Array<Dynamic> = Reflect.field(padKeyA, var6.toLowerCase());
+        if (confPad != null) {
+            if (confPad[0] != null && confPad[0] != 29 && (switch (act) { case __ClosureCtx_5587.Ctx(_, __param, _, _): __param; }) != 29) {
+                padKeyC.padKeyA = cast(confPad[0], Int);
+            }
+            if (confPad[1] != null && confPad[1] != 29 && (switch (act) { case __ClosureCtx_5587.Ctx(_, _, __param, _): __param; }) != 29) {
+                padKeyC.padKeyB = cast(confPad[1], Int);
+            }
+            if (confPad[2] != null && confPad[2] != 29 && (switch (act) { case __ClosureCtx_5587.Ctx(_, _, _, __param): __param; }) != 29) {
+                padKeyC.padKeyC = cast(confPad[2], Int);
+            }
+        }
+        var var78: Int = (switch (act) { case __ClosureCtx_5587.Ctx(__param, _, _, _): __param; });
+        var var14: String = switch (var78) {
+            case 0: "JUMP";
+            case 1: "DODGE";
+            case 2: "MAIN_WEAPON";
+            case 3: "SIDE_WEAPON";
+            case 4: "RIGHT_SKILL";
+            case 5: "LEFT_SKILL";
+            case 6: "ACTIVATE";
+            case 7: "HEAL";
+            case 8: "MENU";
+            case 9: "MAP";
+            case 10: "UP";
+            case 11: "LEFT";
+            case 12: "DOWN";
+            case 13: "RIGHT";
+            case 14: "VALIDATE";
+            case 15: "MENU_SECONDARY";
+            case 16: "CANCEL";
+            case 17: "MAP_ZOOM_IN";
+            case 18: "MAP_ZOOM_OUT";
+            case 19: "MAP_FOCUS";
+            case 20: "UI_SWAP";
+            case 21: "UI_SWAP_ALT";
+            case 22: "UI_PREV";
+            case 23: "UI_NEXT";
+            case 24: "MAP_LEFT";
+            case 25: "MAP_RIGHT";
+            case 26: "MAP_UP";
+            case 27: "MAP_DOWN";
+            case 28: "HOMUNCULUS";
+            case 29: "CAM_UP";
+            case 30: "CAM_LEFT";
+            case 31: "CAM_DOWN";
+            case 32: "CAM_RIGHT";
+            case 33: "MAP_SWITCH";
+            case 34: "UI_SWAP_BP";
+            case 35: "LONG_ACTIVATE";
+            case 36: "DIVE_ATTACK";
+            case 37: "JUMP_DOWN";
+            case 38: "LENGTH";
+            default: null;
+        }
+        var confKey: Array<Dynamic> = Reflect.field(padKeyB, var14.toLowerCase());
+        if (confKey != null) {
+            padKeyC.first = confKey[0];
+            padKeyC.second = confKey[1];
+            padKeyC.third = confKey[2];
+        }
     }
 }
 
@@ -325,8 +2228,16 @@ class SfxPrioPreset {
     public var sfxWeapPriority: Float;
 
     public function new() {
+        this.reset();
     }
 
     public function reset(): Void {
+        this.sfxActPriority = 0.5;
+        this.sfxEnmPriority = 0.6;
+        this.sfxEnvPriority = 0.3;
+        this.sfxHeroPriority = 0.4;
+        this.sfxInterPriority = 0.9;
+        this.sfxNpcPriority = 0.8;
+        this.sfxWeapPriority = 0.7;
     }
 }

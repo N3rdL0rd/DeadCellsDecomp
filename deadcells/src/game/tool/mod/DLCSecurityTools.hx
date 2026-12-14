@@ -1,7 +1,13 @@
+// This file has been completely decompiled.
 package tool.mod;
 
 class DLCSecurityTools {
-    public static function canOverride(arg0: String, arg1: hxd.fmt.pak.FileSystem.PakEntry, arg2: haxe.ds.StringMap<Dynamic>): Bool {
-        throw "stub: canOverride not decompiled";
+    public static function canOverride(_subDirName: String, _entry: hxd.fmt.pak.FileSystem.PakEntry, filesContent: haxe.ds.StringMap<Dynamic>): Bool {
+        if (StringTools.startsWith(_subDirName.toLowerCase(), "dlc")) {
+            return false;
+        }
+        var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(_subDirName + _entry.name) : { var additionalData: String; var content: String; }).content)).doParse());
+        var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_entry.getBytes().toString())).doParse());
+        return (newData : Dynamic).dlc == (oldData : Dynamic).dlc;
     }
 }

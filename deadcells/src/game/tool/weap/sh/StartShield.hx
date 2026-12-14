@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tool.weap.sh;
 
 class StartShield extends tool.weap.BaseShield {
@@ -6,5 +7,4 @@ class StartShield extends tool.weap.BaseShield {
         this.holdAnimId = "blockWoodenShield";
         this.parryAnimId = "blockEndWoodenShield";
     }
-
 }

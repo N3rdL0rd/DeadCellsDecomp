@@ -1,7 +1,16 @@
+// This file has been completely decompiled.
 package level.disp;
 
-class Template extends level.BiomeDisp {
-    public function new(arg0: pr.Level = null, arg1: level.LevelMap = null) {
-        super();
+import level.JunkMode;
+import level.LevelMap;
+import level.BiomeDisp;
+
+class Template extends BiomeDisp {
+    public function new(p: pr.Level, map: LevelMap) {
+        super(p, map, null);
+        this.junkMode = JunkMode.OnlyInside;
+        this.fxTorch = "fxTorchTurquoise";
+        this.fxCauldron = "fxTorchYellow";
+        this.fxBrasero = "fxTorchYellow";
     }
 }

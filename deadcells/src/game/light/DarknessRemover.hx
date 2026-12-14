@@ -1,11 +1,13 @@
+// This file has been completely decompiled.
 package light;
 
-class DarknessRemover extends light.DeferredSprite {
-    public static var GROUP: Int;
+import light.LightedLayers.DeferredSprite;
 
-    public function new(p: h2d.Object) {
+class DarknessRemover extends DeferredSprite {
+    public static var GROUP: Int = 64;
+
+    public function new(p: h2d.Object<Dynamic>) {
         super(p);
-        this.groups = light.DarknessRemover.GROUP;
+        this.groups = DarknessRemover.GROUP;
     }
-
 }

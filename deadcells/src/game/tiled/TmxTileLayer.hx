@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tiled;
 
 class TmxTileLayer extends tiled.TmxBaseLayer {
@@ -7,5 +8,8 @@ class TmxTileLayer extends tiled.TmxBaseLayer {
 
     public function new() {
         super();
+        this.width = 0;
+        this.height = 0;
+        this.data = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
     }
 }

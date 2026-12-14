@@ -1,5 +1,17 @@
+// This file has been completely decompiled.
 package level;
 
-// TODO: enum-abstract inlined to Int in bytecode; real constructor values need recovery from Haxe source/CDB.
-enum abstract GameplayMod(Int) {
+enum GameplayMod {
+    ForcedDarkness;
+    DeathBombs;
+    ExplodingDoors;
+    BloodThirst;
+    FullPoison;
+    @noCustom ChickenLightning;
+    ExtraFlyingBois;
+    InvisibleMobs;
+    BulletHell;
+    SpikedMushrooms;
+    SuperJumps;
+    @noStream RandomEquipment;
 }

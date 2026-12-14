@@ -1,20 +1,141 @@
+// This file has been completely decompiled.
 package tool;
+
+import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.HSpriteBE;
+import libs.heaps.slib.HSpriteBatch;
+import libs.heaps.slib.SpritePivot;
 
 class BrambleLigament {
     public var initTime: Float;
-    public var parts: Array<Dynamic>;
+    public var parts: Array<HSpriteBE>;
     public var offX: Float;
     public var offY: Float;
     public var curveDist: Float;
     public var oscilSpd: Float;
     public var visible: Bool;
 
-    public function new(arg0: libs.heaps.slib.HSpriteBatch, arg1: Int, arg2: Float, arg3: Int) {
+    public function new(sb: HSpriteBatch, n: Int, alpha: Float, type: Int) {
+        this.curveDist = 80.0;
+        this.offY = 0.0;
+        this.offX = 0.0;
+        this.parts = ([] : Array<HSpriteBE>);
+        this.oscilSpd = 0.01 + Math.random() * 0.01;
+        var e: HSpriteBE = null;
+        var i: Int = 0;
+        while (i < n) {
+            i++;
+            var rand: Int = 1 + Std.random(5);
+            var ind: Int = 1;
+            switch (type) {
+                case 1:
+                    if (rand == 1) {
+                        ind = 8;
+                    } else {
+                        ind = 7;
+                    }
+                case 2:
+                    if (rand == 1) {
+                        ind = 2;
+                    } else {
+                        ind = 1;
+                    }
+                case 3:
+                    ind = switch (rand) {
+                        case 1: 3;
+                        case 2: 4;
+                        case 3: 5;
+                        default: 6;
+                    }
+            }
+            var assetsGameElements: SpriteLib = Assets.gameElements;
+            var string2: String = Std.string(ind);
+            var var57: String = "ligamentBramble" + string2;
+            var var25: Null<Int> = 0;
+            var var26: Null<Float> = cast 0;
+            var var27: Null<Float> = 0.5;
+            if (var27 == null) {
+                var27 = 0.0;
+            }
+            if (var26 == null) {
+                var26 = 0.0;
+            }
+            if (var25 == null) {
+                var25 = 0;
+            }
+            if (sb.tile.isDisposed() && assetsGameElements.pages.length == 1) {
+                sb.tile.setTexture(assetsGameElements.pages[0].innerTex);
+            }
+            e = new HSpriteBE(sb, assetsGameElements, var57, var25);
+            var ePivot: SpritePivot = e.pivot;
+            ePivot.centerFactorX = cast(var26, Float);
+            ePivot.centerFactorY = cast(var27, Float);
+            ePivot.usingFactor = true;
+            ePivot.isUndefined = false;
+            e.updateTile();
+            e.a = alpha;
+            e.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
+            this.parts.push(e);
+        }
+        this.visible = true;
+        for (var34 in this.parts) {
+            var34.visible = true;
+        }
+        this.initTime = pr.Game.ME.ftime;
     }
 
-    public function render(arg0: Float, arg1: Float, arg2: Float, arg3: Float, arg4: Float): Void {
+    public function render(fx: Float, fy: Float, tx: Float, ty: Float, tension: Float): Void {
+        var e: HSpriteBE;
+        var var18: pr.Game;
+        var ftime2: Float;
+        var var40: Float;
+        var var50: Float;
+        var var52: pr.Game;
+        var ftime3: Float;
+        var var69: Float;
+        var var78: Float;
+        var curveY: Float;
+        var t: Float;
+        var nextT: Float;
+        var nextX: Float;
+        var nextY: Float;
+        var eX: Float;
+        var eY: Float;
+        fx += this.offX;
+        fy += this.offY;
+        var var34: Int = this.parts.length - 1;
+        for (i in 0...var34) {
+            e = this.parts[i];
+            var18 = pr.Game.ME;
+            ftime2 = var18.ftime;
+            var40 = (var18.ftime - this.initTime) / 90.0;
+            var50 = fy + (ty - fy) * 0.5 + this.curveDist * (1.0 - tension) * (var40 < 0.0 ? 0.0 : (var40 > 1.0 ? 1.0 : var40));
+            var52 = pr.Game.ME;
+            ftime3 = var52.ftime;
+            var69 = var50 + Math.cos(var52.ftime * 3.14 * this.oscilSpd + this.offX + this.offY) * (3.0 + 4.0 * (1.0 - tension));
+            if (tension >= 1.0) {
+                var78 = Math.cos(pr.Game.ME.ftime * 0.8) * 8.0;
+            } else {
+                var78 = 0.0;
+            }
+            curveY = var69 + var78;
+            t = i / (this.parts.length - 1);
+            e.x = fx + t * (tx - fx);
+            e.y = (1.0 - t) * (1.0 - t) * fy + 2.0 * t * (1.0 - t) * curveY + t * t * ty;
+            nextT = (i + 1) / (this.parts.length - 1);
+            nextX = fx + nextT * (tx - fx);
+            nextY = (1.0 - nextT) * (1.0 - nextT) * fy + 2.0 * nextT * (1.0 - nextT) * curveY + nextT * nextT * ty;
+            e.rotation = Math.atan2(nextY - e.y, nextX - e.x);
+            eX = e.x;
+            eY = e.y;
+            e.scaleX = Math.sqrt((eX - nextX) * (eX - nextX) + (eY - nextY) * (eY - nextY)) / e.t.width;
+        }
     }
 
     public function dispose(): Void {
+        for (e in this.parts) {
+            e.remove();
+        }
+        this.parts = null;
     }
 }

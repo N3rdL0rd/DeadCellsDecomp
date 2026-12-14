@@ -1,53 +1,113 @@
+// This file has been completely decompiled.
 package en.active;
 
+import libs.heaps.slib.HSprite;
+
 class EtheralDoorSocle extends en.Active {
-    public static var __eclids: Array<Int>;
-    public static var __clid: Int;
+    public static var __eclids: Array<Int> = [58953, 30318, 38538];
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.EtheralDoorSocle);
+
     public var door: en.inter.door.EtheralDoor;
 
-    public function new(arg0: en.Hero = null, arg1: Int = 0, arg2: Int = 0, arg3: tool.InventItem = null, arg4: en.inter.door.EtheralDoor = null) {
-        super();
+    public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem, door: en.inter.door.EtheralDoor) {
+        super(h, cx, cy, i);
+        this.dontStopBullets = true;
+        this.hasGravity = false;
+        this.door = door;
+        this.hei = door.hei;
+        this.radius = door.radius;
     }
 
-    public static function create(arg0: en.Hero, arg1: Int, arg2: Int, arg3: tool.InventItem, arg4: en.inter.door.EtheralDoor): en.active.EtheralDoorSocle {
-        throw "stub: create not decompiled";
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem, door: en.inter.door.EtheralDoor): en.active.EtheralDoorSocle {
+        var e: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(h, cx, cy, i, door);
+        e.init();
+        return e;
     }
 
     public override function initGfx(): Void {
+        super.initGfx();
+        var spr2: HSprite = this.spr;
+        if (spr2 != null && spr2.parent != null) {
+            spr2.parent.removeChild(spr2);
+        }
     }
 
-    public override function setAffectS(arg0: Int, arg1: Float, arg2: Ref, arg3: Dynamic): Void {
+    public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
+        var door2: en.inter.door.EtheralDoor;
+        var var14: Bool;
+        switch (x) {
+            case 89, 90, 91:
+            default:
+                if (this.door != null) {
+                    door2 = this.door;
+                    var14 = door2.life > 0 && !door2.destroyed;
+                } else {
+                    var14 = false;
+                }
+                if (var14) {
+                    this.door.setAffectS(x, sec, val, ignoreResist);
+                }
+        }
     }
 
-    public override function bump(arg0: Float, arg1: Float, arg2: Dynamic): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
     }
 
-    public override function applyAttackResult(arg0: tool.atk.AttackData): Void {
+    public override function applyAttackResult(a: tool.atk.AttackData): Void {
+        var var9: Bool;
+        if (this.door != null) {
+            var door2: en.inter.door.EtheralDoor = this.door;
+            var9 = !(door2.life > 0 && !door2.destroyed);
+        } else {
+            var9 = true;
+        }
+        if (var9) {
+            return;
+        }
+        this.door.applyAttackResult(a);
     }
 
     public override function fixedUpdate(): Void {
+        var var8: Bool;
+        super.fixedUpdate();
+        if (this.door != null) {
+            var door2: en.inter.door.EtheralDoor = this.door;
+            var8 = !(door2.life > 0 && !door2.destroyed);
+        } else {
+            var8 = true;
+        }
+        if (var8) {
+            super.destroy();
+        }
     }
 
     public override function dispose(): Void {
         super.dispose();
     }
 
-
     public override function getEntityCLIDS(): Array<Int> {
-        throw "stub: getEntityCLIDS not decompiled";
+        return en.active.EtheralDoorSocle.__eclids;
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return en.active.EtheralDoorSocle.__clid;
     }
 
-    public override function serialize(arg0: hxbit.Serializer): Void {
+    public override function serialize(__ctx: hxbit.Serializer): Void {
+        super.serialize(__ctx);
+        __ctx.addKnownRef(this.door);
     }
 
     public override function getSerializeSchema(): hxbit.Schema {
-        throw "stub: getSerializeSchema not decompiled";
+        var schema: hxbit.Schema = super.getSerializeSchema();
+        schema.fieldsNames.push("door");
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.door.EtheralDoor"));
+        schema.isFinal = hxbit.Serializer.isClassFinal(en.active.EtheralDoorSocle.__clid);
+        return schema;
     }
 
-    public override function unserialize(arg0: hxbit.Serializer): Void {
+    public override function unserialize(__ctx: hxbit.Serializer): Void {
+        super.unserialize(__ctx);
+        this.door = (cast __ctx.getRef(en.inter.door.EtheralDoor, en.inter.door.EtheralDoor.__clid) : en.inter.door.EtheralDoor);
     }
 }

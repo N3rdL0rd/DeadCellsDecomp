@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tool.quadTree;
 
 class QtPoint {
@@ -8,5 +9,4 @@ class QtPoint {
         this.cx = x;
         this.cy = y;
     }
-
 }

@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package spine.attachments;
 
 class MeshAttachment extends spine.attachments.VertexAttachment {
@@ -14,11 +15,20 @@ class MeshAttachment extends spine.attachments.VertexAttachment {
     public var width: Float;
     public var height: Float;
 
-    public function new(arg0: String = null) {
-        super();
+    public function new(name: String) {
+        this.height = 0.0;
+        this.width = 0.0;
+        this.inheritDeform = false;
+        this.hullLength = 0;
+        this.color = new spine.support.graphics.Color(cast 1, cast 1, cast 1, cast 1);
+        this.uvs = null;
+        super(name);
     }
 
-    public override function applyDeform(arg0: spine.attachments.VertexAttachment): Bool {
-        throw "stub: applyDeform not decompiled";
+    public override function applyDeform(sourceAttachment: spine.attachments.VertexAttachment): Bool {
+        if (this != sourceAttachment) {
+            return this.inheritDeform && this.parentMesh == sourceAttachment;
+        }
+        return true;
     }
 }

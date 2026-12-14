@@ -1,8 +1,8 @@
+// This file has been completely decompiled.
 package tool.weap;
 
-// enum recovered from hlboot.dat via crashlink.
 enum PureNailAttackType {
-	PureNailHorizontal;
-	PureNailUp;
-	PureNailDown;
+    PureNailHorizontal;
+    PureNailUp;
+    PureNailDown;
 }

@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package tool.mod.script;
 
 class LevelMob {
@@ -15,7 +16,27 @@ class LevelMob {
         this.props = {};
     }
 
-
-    public function p_CopyInfoFrom(arg0: Dynamic): Void {
+    public function p_CopyInfoFrom(_cdbLevelMob: { @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<Dynamic>; }): Void {
+        var var10: Float;
+        var var15: Int;
+        this.mobName = _cdbLevelMob.mob;
+        this.quantityFactor = _cdbLevelMob.quantityFactor;
+        this.singleRoom = _cdbLevelMob.singleRoom;
+        if (_cdbLevelMob.singleRoomRatio == null) {
+            var10 = -1.0;
+        } else {
+            var10 = cast(_cdbLevelMob.singleRoomRatio, Float);
+        }
+        this.singleRoomRatio = var10;
+        this.minCombatRoomsBefore = _cdbLevelMob.minCombatRoomsBefore;
+        this.maxCombatRoomsBefore = cast(_cdbLevelMob.maxCombatRoomsBefore, Int);
+        this.minDifficulty = _cdbLevelMob.minDifficulty;
+        if (_cdbLevelMob.maxDifficulty == null) {
+            var15 = 5;
+        } else {
+            var15 = cast(_cdbLevelMob.maxDifficulty, Int);
+        }
+        this.maxDifficulty = var15;
+        this.props = _cdbLevelMob.props;
     }
 }

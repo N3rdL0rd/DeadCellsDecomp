@@ -1,11 +1,11 @@
+// This file has been completely decompiled.
 package cine;
 
-// enum recovered from hlboot.dat via crashlink.
 enum EndRunKind {
-	KingKilled;
-	KingPossessed;
-	CollectorKilledByPrisoner;
-	CollectorKilledByKing;
-	QueenKilled;
-	DookuKilled;
+    KingKilled;
+    KingPossessed;
+    CollectorKilledByPrisoner;
+    CollectorKilledByKing;
+    QueenKilled;
+    DookuKilled;
 }

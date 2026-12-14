@@ -1,15 +1,16 @@
+// This file has been completely decompiled.
 package tool;
 
-class AnimationTrack_Impl_ {
-    public static function y(arg0: Array<Int>, arg1: Int): Int {
-        throw "stub: y not decompiled";
+abstract AnimationTrack(Array<Int>) from Array<Int> to Array<Int> {
+    public function y(frame: Int): Int {
+        return this[frame * 3 + 1];
     }
 
-    public static function x(arg0: Array<Int>, arg1: Int): Int {
-        throw "stub: x not decompiled";
+    public function x(frame: Int): Int {
+        return this[frame * 3];
     }
 
-    public static function _new(arg0: Array<Int>): Array<Int> {
-        throw "stub: _new not decompiled";
+    public function new(arr: Array<Int>) {
+        this = arr;
     }
 }

@@ -1,16 +1,17 @@
+// This file has been completely decompiled.
 package spine;
 
 class SkeletonData {
     public var name: String;
-    public var bones: Array<Dynamic>;
-    public var slots: Array<Dynamic>;
-    public var skins: Array<Dynamic>;
+    public var bones: Array<spine.BoneData>;
+    public var slots: Array<spine.SlotData>;
+    public var skins: Array<spine.Skin>;
     public var defaultSkin: spine.Skin;
-    public var events: Array<Dynamic>;
-    public var animations: Array<Dynamic>;
-    public var ikConstraints: Array<Dynamic>;
-    public var transformConstraints: Array<Dynamic>;
-    public var pathConstraints: Array<Dynamic>;
+    public var events: Array<spine.EventData>;
+    public var animations: Array<spine.Animation>;
+    public var ikConstraints: Array<spine.IkConstraintData>;
+    public var transformConstraints: Array<spine.TransformConstraintData>;
+    public var pathConstraints: Array<spine.PathConstraintData>;
     public var width: Float;
     public var height: Float;
     public var version: String;
@@ -19,42 +20,153 @@ class SkeletonData {
     public var imagesPath: String;
 
     public function new() {
+        this.fps = 30.0;
+        this.hash = null;
+        this.height = 0.0;
+        this.width = 0.0;
+        this.pathConstraints = ([] : Array<spine.PathConstraintData>);
+        this.transformConstraints = ([] : Array<spine.TransformConstraintData>);
+        this.ikConstraints = ([] : Array<spine.IkConstraintData>);
+        this.animations = ([] : Array<spine.Animation>);
+        this.events = ([] : Array<spine.EventData>);
+        this.skins = ([] : Array<spine.Skin>);
+        this.slots = ([] : Array<spine.SlotData>);
+        this.bones = ([] : Array<spine.BoneData>);
     }
 
-    public function findBone(arg0: String): spine.BoneData {
-        throw "stub: findBone not decompiled";
+    public function findBone(boneName: String): spine.BoneData {
+        var bone: spine.BoneData;
+        if (boneName == null) {
+            throw new spine.support.error.IllegalArgumentException("boneName cannot be null.");
+        }
+        var bones: Array<spine.BoneData> = cast this.bones;
+        var i: Int = 0;
+        var n: Int = bones.length;
+        while (i < n) {
+            bone = bones[i];
+            if (bone.name == boneName) {
+                return bone;
+            }
+            i++;
+        }
+        return null;
     }
 
-    public function findSlot(arg0: String): spine.SlotData {
-        throw "stub: findSlot not decompiled";
+    public function findSlot(slotName: String): spine.SlotData {
+        var slot: spine.SlotData;
+        if (slotName == null) {
+            throw new spine.support.error.IllegalArgumentException("slotName cannot be null.");
+        }
+        var slots: Array<spine.SlotData> = cast this.slots;
+        var i: Int = 0;
+        var n: Int = slots.length;
+        while (i < n) {
+            slot = slots[i];
+            if (slot.name == slotName) {
+                return slot;
+            }
+            i++;
+        }
+        return null;
     }
 
     public function getDefaultSkin(): spine.Skin {
         return this.defaultSkin;
     }
 
-
-    public function findSkin(arg0: String): spine.Skin {
-        throw "stub: findSkin not decompiled";
+    public function findSkin(skinName: String): spine.Skin {
+        if (skinName == null) {
+            throw new spine.support.error.IllegalArgumentException("skinName cannot be null.");
+        }
+        for (skin in this.skins) {
+            if (skin.name == skinName) {
+                return skin;
+            }
+        }
+        return null;
     }
 
-    public function findEvent(arg0: String): spine.EventData {
-        throw "stub: findEvent not decompiled";
+    public function findEvent(eventDataName: String): spine.EventData {
+        if (eventDataName == null) {
+            throw new spine.support.error.IllegalArgumentException("eventDataName cannot be null.");
+        }
+        for (eventData in this.events) {
+            if (eventData.name == eventDataName) {
+                return eventData;
+            }
+        }
+        return null;
     }
 
-    public function findAnimation(arg0: String): spine.Animation {
-        throw "stub: findAnimation not decompiled";
+    public function findAnimation(animationName: String): spine.Animation {
+        var animation: spine.Animation;
+        if (animationName == null) {
+            throw new spine.support.error.IllegalArgumentException("animationName cannot be null.");
+        }
+        var animations: Array<spine.Animation> = cast this.animations;
+        var i: Int = 0;
+        var n: Int = animations.length;
+        while (i < n) {
+            animation = animations[i];
+            if (animation.name == animationName) {
+                return animation;
+            }
+            i++;
+        }
+        return null;
     }
 
-    public function findIkConstraint(arg0: String): spine.IkConstraintData {
-        throw "stub: findIkConstraint not decompiled";
+    public function findIkConstraint(constraintName: String): spine.IkConstraintData {
+        var constraint: spine.IkConstraintData;
+        if (constraintName == null) {
+            throw new spine.support.error.IllegalArgumentException("constraintName cannot be null.");
+        }
+        var ikConstraints: Array<spine.IkConstraintData> = cast this.ikConstraints;
+        var i: Int = 0;
+        var n: Int = ikConstraints.length;
+        while (i < n) {
+            constraint = ikConstraints[i];
+            if (constraint.name == constraintName) {
+                return constraint;
+            }
+            i++;
+        }
+        return null;
     }
 
-    public function findTransformConstraint(arg0: String): spine.TransformConstraintData {
-        throw "stub: findTransformConstraint not decompiled";
+    public function findTransformConstraint(constraintName: String): spine.TransformConstraintData {
+        var constraint: spine.TransformConstraintData;
+        if (constraintName == null) {
+            throw new spine.support.error.IllegalArgumentException("constraintName cannot be null.");
+        }
+        var transformConstraints: Array<spine.TransformConstraintData> = cast this.transformConstraints;
+        var i: Int = 0;
+        var n: Int = transformConstraints.length;
+        while (i < n) {
+            constraint = transformConstraints[i];
+            if (constraint.name == constraintName) {
+                return constraint;
+            }
+            i++;
+        }
+        return null;
     }
 
-    public function findPathConstraint(arg0: String): spine.PathConstraintData {
-        throw "stub: findPathConstraint not decompiled";
+    public function findPathConstraint(constraintName: String): spine.PathConstraintData {
+        var constraint: spine.PathConstraintData;
+        if (constraintName == null) {
+            throw new spine.support.error.IllegalArgumentException("constraintName cannot be null.");
+        }
+        var pathConstraints: Array<spine.PathConstraintData> = cast this.pathConstraints;
+        var i: Int = 0;
+        var n: Int = pathConstraints.length;
+        while (i < n) {
+            constraint = pathConstraints[i];
+            if (constraint.name == constraintName) {
+                return constraint;
+            }
+            i++;
+        }
+        return null;
     }
 }

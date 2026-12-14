@@ -1,14 +1,17 @@
+// This file has been completely decompiled.
 package level.lore;
 
-class LoreTest extends level.LoreManager {
-    public static var __clid: Int;
+import level.LoreManager;
+import level.Room;
 
-    public function new(l: pr.Level, r: level.Room) {
+class LoreTest extends LoreManager {
+    public static var __clid: Int = hxbit.Serializer.registerClass(LoreTest);
+
+    public function new(l: pr.Level, r: Room) {
         super(l, r);
     }
 
-
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return LoreTest.__clid;
     }
 }

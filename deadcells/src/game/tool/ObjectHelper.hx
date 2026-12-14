@@ -1,15 +1,45 @@
+// This file has been completely decompiled.
 package tool;
 
+import light.LightedLayers.DeferredSprite;
+
 class ObjectHelper {
-    public static function getVisibleObjectsCount(arg0: Array<Dynamic>): Int {
-        throw "stub: getVisibleObjectsCount not decompiled";
+    public static function getVisibleObjectsCount(objects: Array<h2d.Object<Dynamic>>): Int {
+        var isVisible: Bool;
+        var totalVisible: Int = 0;
+        for (object in objects) {
+            if (Std.is(object, DeferredSprite)) {
+                isVisible = !(cast object : DeferredSprite).culled;
+            } else {
+                isVisible = object.visible;
+            }
+            if (isVisible) {
+                totalVisible++;
+            }
+        }
+        return totalVisible;
     }
 
-    public static function getChildren(arg0: Array<Dynamic>, arg1: Array<Dynamic>): Array<Dynamic> {
-        throw "stub: getChildren not decompiled";
+    public static function getChildren(objects: Array<h2d.Object<Dynamic>>, results: Array<h2d.Object<Dynamic>>): Array<h2d.Object<Dynamic>> {
+        for (object in objects) {
+            results.push(object);
+            tool.ObjectHelper.getChildren(object.children, results);
+        }
+        return results;
     }
 
-    public static function getChildOfType(arg0: Class<Dynamic>, arg1: hxd.impl.ArrayIterator<h2d.Object>): h2d.Object {
-        throw "stub: getChildOfType not decompiled";
+    public static function getChildOfType(t: Class<Dynamic>, it: hxd.impl.ArrayIterator.ArrayIterator_h2d_Object): h2d.Object<Dynamic> {
+        var result: h2d.Object<Dynamic>;
+        while (it.i < it.l) {
+            var item: h2d.Object<Dynamic> = it.a[it.i++];
+            if (Std.is(item, t)) {
+                return item;
+            }
+            result = tool.ObjectHelper.getChildOfType(t, new hxd.impl.ArrayIterator.ArrayIterator_h2d_Object(cast item.children));
+            if (result != null) {
+                return result;
+            }
+        }
+        return null;
     }
 }

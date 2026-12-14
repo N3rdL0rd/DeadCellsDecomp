@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package uicore.element;
 
 class UIWindow extends uicore.UIElement {
@@ -12,7 +13,6 @@ class UIWindow extends uicore.UIElement {
         this.controllerExclusivity = false;
     }
 
-
     public override function update(ftime: Float): Void {
         if (this.paused) {
             return;
@@ -20,16 +20,13 @@ class UIWindow extends uicore.UIElement {
         super.update(ftime);
     }
 
-
     public override function _canBeSelected(): Bool {
         return false;
     }
 
-
     public override function selectFromMouse(click: Bool): Bool {
         return false;
     }
-
 
     public override function requestSelectionFromMouse(element: uicore.UIElement): Bool {
         var selected: uicore.UIElement = super.getSelectedChildRecursive();
@@ -39,20 +36,19 @@ class UIWindow extends uicore.UIElement {
         return true;
     }
 
-
-    public override function handleAction(action: Int, actionStatus: Dynamic): Void {
+    public override function handleAction(action: Int, actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {
         if (this.paused) {
             return;
         }
         super.handleAction(action, actionStatus);
     }
 
-
     public override function bindDefaultActions(): Void {
+        this.canHaveMouseInputs = true;
+        super.registerUnhandledActionCb(16, (actionStatus) -> this.close(), true);
     }
 
     public function close(): Void {
         this.signals.closeSignal.dispatch();
     }
-
 }

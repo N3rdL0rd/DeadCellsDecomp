@@ -1,106 +1,888 @@
+// This file has been completely decompiled.
 package level.struct;
 
-class Greenhouse extends level.LevelStruct {
-    public static var SMALL: Dynamic;
-    public static var MEDIUM: Dynamic;
-    public static var BIG: Dynamic;
-    public var deadends: Array<Dynamic>;
-    public var rightGreenhouses: Array<Dynamic>;
-    public var leftGreenhouses: Array<Dynamic>;
-    public var parentOfPDExit: level.RoomNode;
-    public var replacedRoom: Array<Dynamic>;
+import level.RoomNode;
 
-    public function new(arg0: User = null, arg1: Dynamic = null, arg2: libs.Rand = null) {
-        super();
-    }
-
-    public override function buildMainRooms(): level.RoomNode {
-        throw "stub: buildMainRooms not decompiled";
-    }
-
-    public function buildGreenhousePath(arg0: level.RoomNode, arg1: level.RoomNode, arg2: Array<Dynamic>, arg3: Ref): Void {
-    }
-
-    public function buildGreenhouse(arg0: String, arg1: Int, arg2: Int, arg3: Int, arg4: Ref, arg5: Ref, arg6: Ref, arg7: Ref, arg8: Ref): level.struct.GreenhouseData {
-        throw "stub: buildGreenhouse not decompiled";
-    }
-
-    public override function addTeleports(): Void {
-    }
-
-    public function nearTp(arg0: level.RoomNode, arg1: Dynamic): Bool {
-        throw "stub: nearTp not decompiled";
-    }
-
-    public override function buildSecondaryRooms(): Void {
-    }
-
-    public function placeMetaSecrets(): Void {
-    }
-
-    public override function buildEssentialLoreRooms(): Void {
-    }
-
-    public function getParentQueenLore(): Dynamic {
-        throw "stub: getParentQueenLore not decompiled";
-    }
-
-    public override function addLoreRoom(arg0: Dynamic, arg1: Dynamic): Void {
-    }
-
-    public function replaceDeadEnd(arg0: String, arg1: Dynamic): level.RoomNode {
-        throw "stub: replaceDeadEnd not decompiled";
-    }
-
-    public function splitWithTP(arg0: level.RoomNode): Void {
-    }
-
-    public function replaceByRunicZDoor(arg0: level.RoomNode, arg1: Int, arg2: level.ZDoorContentClue, arg3: Dynamic, arg4: Dynamic): level.RoomNode {
-        throw "stub: replaceByRunicZDoor not decompiled";
-    }
-}
-
+import level.LinkConstraint;
+import level.MerchantType;
+import level.RoomFlag;
+import level.ZDoorContentClue;
+import level.ZDoorType;
+import level.struct.Greenhouse.GreenhouseData as Pkg_level_struct_Greenhouse_GreenhouseData;
+import libs.Rand;
+import libs.RandList;
 class GreenhouseData {
     public var maze: tool.Labyrinth;
     public var height: Int;
     public var width: Int;
-    public var nodeMap: haxe.ds.ObjectMap<Dynamic, Dynamic>;
-    public var entrance: level.RoomNode;
-    public var defaultExit: level.RoomNode;
+    public var nodeMap: haxe.ds.ObjectMap<Dynamic,RoomNode>;
+    public var entrance: RoomNode;
+    public var defaultExit: RoomNode;
     public var depth: Int;
 
-    public function new(arg0: tool.Labyrinth, arg1: haxe.ds.ObjectMap<Dynamic, Dynamic>, arg2: Int) {
+    public function new(maze: tool.Labyrinth, nodeMap: haxe.ds.ObjectMap<Dynamic,RoomNode>, entranceDepth: Int) {
+        this.maze = maze;
+        this.nodeMap = nodeMap;
+        this.height = maze.height;
+        this.width = maze.width;
+        this.entrance = nodeMap.get(maze.startNode);
+        this.defaultExit = nodeMap.get(maze.endNode);
+        this.depth = entranceDepth;
     }
 
-    public function getMazeNode(arg0: level.RoomNode): tool.LabyrinthNode {
-        throw "stub: getMazeNode not decompiled";
+    public function getMazeNode(room: RoomNode): tool.Labyrinth.LabyrinthNode {
+        var k1: { var key: tool.Labyrinth.LabyrinthNode; var value: RoomNode; };
+        var k: { function hasNext(): Bool; function next(): { var key: tool.Labyrinth.LabyrinthNode; var value: RoomNode; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(this.nodeMap);
+        while (k.hasNext()) {
+            k1 = k.next();
+            if (k1.value == room) {
+                return k1.key;
+            }
+        }
+        return null;
     }
 
-    public function isCorner(arg0: tool.LabyrinthNode): Bool {
-        throw "stub: isCorner not decompiled";
+    public function isCorner(nodeMap: tool.Labyrinth.LabyrinthNode): Bool {
+        if (nodeMap.x != 0 && nodeMap.y != this.width - 1) {
+            return false;
+        }
+        return nodeMap.y == 0 || nodeMap.y == this.height - 1;
     }
 
-    public function getDepthOf(arg0: tool.LabyrinthNode): Int {
-        throw "stub: getDepthOf not decompiled";
+    public function getDepthOf(node: tool.Labyrinth.LabyrinthNode): Int {
+        return this.depth + (node.y - this.maze.startNode.y);
     }
 
     public function getMaxDepth(): Int {
-        throw "stub: getMaxDepth not decompiled";
+        return this.depth + (this.height - this.maze.startNode.y - 1);
     }
 
-    public function get_topRooms(): Array<Dynamic> {
-        throw "stub: get_topRooms not decompiled";
+    public function get_topRooms(): Array<RoomNode> {
+        var ret: Array<RoomNode> = ([] : Array<RoomNode>);
+        var width2: Int = this.width;
+        for (x in 0...width2) {
+            ret.push(this.nodeMap.get(this.maze.getNode(x, 0)));
+        }
+        return ret;
     }
 
-    public function get_bottomRooms(): Array<Dynamic> {
-        throw "stub: get_bottomRooms not decompiled";
+    public function get_bottomRooms(): Array<RoomNode> {
+        var ret: Array<RoomNode> = ([] : Array<RoomNode>);
+        var width2: Int = this.width;
+        for (x in 0...width2) {
+            ret.push(this.nodeMap.get(this.maze.getNode(x, this.height - 1)));
+        }
+        return ret;
     }
 
-    public function get_leftRooms(): Array<Dynamic> {
-        throw "stub: get_leftRooms not decompiled";
+    public function get_leftRooms(): Array<RoomNode> {
+        var ret: Array<RoomNode> = ([] : Array<RoomNode>);
+        var height2: Int = this.height;
+        for (y in 0...height2) {
+            ret.push(this.nodeMap.get(this.maze.getNode(0, y)));
+        }
+        return ret;
     }
 
-    public function get_rightRooms(): Array<Dynamic> {
-        throw "stub: get_rightRooms not decompiled";
+    public function get_rightRooms(): Array<RoomNode> {
+        var ret: Array<RoomNode> = ([] : Array<RoomNode>);
+        var height2: Int = this.height;
+        for (y in 0...height2) {
+            ret.push(this.nodeMap.get(this.maze.getNode(this.width - 1, y)));
+        }
+        return ret;
+    }
+}
+
+class Greenhouse extends level.LevelStruct {
+    public static var SMALL: { var big: Int; var small: Int; } = {small: 2, big: 2};
+    public static var MEDIUM: { var big: Int; var small: Int; } = {small: 2, big: 3};
+    public static var BIG: { var big: Int; var small: Int; } = {small: 3, big: 3};
+
+    public var deadends: Array<RoomNode>;
+    public var rightGreenhouses: Array<Pkg_level_struct_Greenhouse_GreenhouseData>;
+    public var leftGreenhouses: Array<Pkg_level_struct_Greenhouse_GreenhouseData>;
+    public var parentOfPDExit: RoomNode;
+    public var replacedRoom: Array<RoomNode>;
+
+    public function new(user: User, level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, rng: Rand) {
+        this.replacedRoom = ([] : Array<RoomNode>);
+        this.leftGreenhouses = ([] : Array<Pkg_level_struct_Greenhouse_GreenhouseData>);
+        this.rightGreenhouses = ([] : Array<Pkg_level_struct_Greenhouse_GreenhouseData>);
+        this.deadends = ([] : Array<RoomNode>);
+        super(user, level_, rng);
+    }
+
+    public override function buildMainRooms(): RoomNode {
+        var start: RoomNode = super.createNode(null, "GH_Entrance", null, "start");
+        var swampExit: RoomNode = super.createExit("T_Swamp", null, null, "exit");
+        var roofExit: RoomNode = super.createExit("T_Roof", null, null, "rExit");
+        var rng2: Rand = this.rng;
+        var var56: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = var56;
+        var swampOnRight: Bool = ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
+        var dimCombos: Array<Array<{ var big: Int; var small: Int; }>> = ([[level.struct.Greenhouse.SMALL, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.SMALL, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.MEDIUM, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.MEDIUM, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.BIG]] : Array<Array<{ var big: Int; var small: Int; }>>);
+        this.buildGreenhousePath(start, swampExit, cast this.rng.arraySplice((cast dimCombos : Array<Dynamic>)), swampOnRight);
+        this.buildGreenhousePath(start, roofExit, cast this.rng.arraySplice((cast dimCombos : Array<Dynamic>)), !swampOnRight);
+        var availableRooms: Array<RoomNode> = ([] : Array<RoomNode>);
+        var lastRightGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
+        var lastLefttGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
+        var availableRooms1: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (var23 in availableRooms.concat(lastRightGH.get_bottomRooms()).concat(lastLefttGH.get_bottomRooms())) {
+            if (var23.children.length < 2) {
+                availableRooms1.push(var23);
+            }
+        }
+        var selectedRoom: RoomNode = this.rng.arraySplice((cast availableRooms1 : Array<Dynamic>));
+        if (selectedRoom == null) {
+            availableRooms = ([] : Array<RoomNode>);
+            for (var24 in availableRooms1.concat(lastRightGH.get_topRooms()).concat(lastLefttGH.get_topRooms())) {
+                if (var24.children.length < 2) {
+                    availableRooms.push(var24);
+                }
+            }
+            selectedRoom = this.rng.arraySplice((cast availableRooms : Array<Dynamic>));
+        }
+        var gh: Pkg_level_struct_Greenhouse_GreenhouseData = lastRightGH;
+        var node: tool.Labyrinth.LabyrinthNode = lastRightGH.getMazeNode(selectedRoom);
+        if (node == null) {
+            gh = lastLefttGH;
+            node = lastLefttGH.getMazeNode(selectedRoom);
+        }
+        if (node != null && gh.isCorner(node) && gh.entrance != selectedRoom && gh.defaultExit != selectedRoom) {
+            var createNode2: RoomNode = super.createNode("WallJumpGate", null, null, null);
+            createNode2.set_parent(selectedRoom);
+            super.createExit("T_PrisonDepths", null, null, "pdExit").set_parent(createNode2);
+        } else {
+            var setConstraint2: RoomNode = super.createNode("WallJumpGate", null, null, null).setConstraint(LinkConstraint.VerticalOnly);
+            setConstraint2.set_parent(selectedRoom);
+            super.createExit("T_PrisonDepths", null, null, "pdExit").set_parent(setConstraint2);
+        }
+        this.parentOfPDExit = selectedRoom;
+        this.deadends.remove(selectedRoom);
+        return this.nodes.get("start");
+    }
+
+    public function buildGreenhousePath(roomBefore: RoomNode, roomAfter: RoomNode, sizes: Array<Dynamic>, toLeft: Bool = true): Void {
+        var var47: Int;
+        var var48: Int;
+        var var10: Array<Pkg_level_struct_Greenhouse_GreenhouseData>;
+        var lastRoom: RoomNode = roomBefore;
+        var depth: Int = 0;
+        while (sizes.length > 0) {
+            var dimensions: { var big: Int; var small: Int; } = this.rng.arraySplice((cast sizes : Array<Dynamic>));
+            var rng2: Rand = this.rng;
+            var var38: Float = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = var38;
+            var taller: Bool = ((Std.int(var38) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
+            var lastRoomUid: String = lastRoom.uid;
+            if (taller) {
+                var47 = dimensions.small;
+            } else {
+                var47 = dimensions.big;
+            }
+            if (taller) {
+                var48 = dimensions.big;
+            } else {
+                var48 = dimensions.small;
+            }
+            var ghData: Pkg_level_struct_Greenhouse_GreenhouseData = this.buildGreenhouse(lastRoomUid, var47, var48, depth, -1, toLeft, toLeft);
+            if (toLeft) {
+                var10 = cast this.leftGreenhouses;
+            } else {
+                var10 = cast this.rightGreenhouses;
+            }
+            var10.push(ghData);
+            lastRoom = ghData.defaultExit;
+            if (sizes.length > 0) {
+                var createNode2: RoomNode = super.createNode(null, "GH_Junction", null, null);
+                createNode2.set_parent(lastRoom);
+                lastRoom = createNode2;
+            }
+            depth = ghData.getDepthOf(ghData.maze.endNode);
+        }
+        roomAfter.set_parent(lastRoom);
+    }
+
+    public function buildGreenhouse(enter: String, width: Int, height: Int, startDepth: Int, startH: Int = -1, exitH: Int = -1, fromRight: Bool = true, toLeft: Bool = true, addDeadends: Bool = true): Pkg_level_struct_Greenhouse_GreenhouseData {
+        var var33: LinkConstraint;
+        var roomOrigin: RoomNode;
+        var var115: Int;
+        var roomDest: RoomNode;
+        var dir: LinkConstraint;
+        if (startH < 0 || startH >= height) {
+            var rng2: Rand = this.rng;
+            var var53: Float = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = var53;
+            startH = ((Std.int(var53) & 1073741823) : Int) % ((height - 1 + 1) : Int);
+        }
+        if (exitH < 0 || exitH >= height) {
+            var rng3: Rand = this.rng;
+            var var66: Float = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = var66;
+            exitH = ((Std.int(var66) & 1073741823) : Int) % ((height - 1 + 1) : Int);
+        }
+        var var23: hl.Bytes = new hl.Bytes(8);
+        var23.setI32(0 << 2, (fromRight ? width - 1 : 0));
+        var23.setI32(0 + 1 << 2, startH);
+        var startPoint: Array<Int> = cast hl.types.ArrayBase.allocI32(var23, 2);
+        var var87: hl.Bytes = new hl.Bytes(8);
+        var87.setI32(0 << 2, (toLeft ? 0 : width - 1));
+        var87.setI32(0 + 1 << 2, exitH);
+        var exitPoint: Array<Int> = cast hl.types.ArrayBase.allocI32(var87, 2);
+        var isValid: ((tool.Labyrinth) -> Bool) = __anon_33540;
+        var maze: tool.Labyrinth = new tool.Labyrinth(width, height, startPoint, exitPoint);
+        while (true) {
+            maze.buildGraph(this.rng);
+            if (isValid(maze)) {
+                break;
+            }
+        }
+        var createNode2: RoomNode = super.createNode("Combat", null, 75, null);
+        if (fromRight) {
+            var33 = LinkConstraint.LeftOnly;
+        } else {
+            var33 = LinkConstraint.RightOnly;
+        }
+        var startRoom: RoomNode = createNode2.setConstraint(var33);
+        startRoom.set_parent(super.getId(enter));
+        var objectMap: haxe.ds.ObjectMap<Dynamic,RoomNode> = new haxe.ds.ObjectMap<Dynamic,RoomNode>();
+        objectMap.set(maze.startNode, startRoom);
+        var roomCorrespondance: haxe.ds.ObjectMap<Dynamic,RoomNode> = objectMap;
+        var toConnect: Array<tool.Labyrinth.LabyrinthNode> = [maze.startNode];
+        while (toConnect.length > 0) {
+            var origin: tool.Labyrinth.LabyrinthNode = toConnect[0];
+            for (dest in origin.children) {
+                roomOrigin = roomCorrespondance.get(origin);
+                var115 = Type.enumIndex(dest.get_direction());
+                switch (var115) {
+                    case 0:
+                        throw "NO PATH";
+                    case 1:
+                    case 2:
+                        dir = LinkConstraint.DownOnly;
+                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
+                        roomDest.set_parent(roomOrigin);
+                        roomCorrespondance.set(dest, roomDest);
+                        if (dest.children.length == 0 && dest != maze.endNode) {
+                            if (addDeadends) {
+                                this.deadends.push(roomDest);
+                                continue;
+                            }
+                            continue;
+                        }
+                        toConnect.push(dest);
+                        continue;
+                    case 3:
+                        dir = LinkConstraint.RightOnly;
+                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
+                        roomDest.set_parent(roomOrigin);
+                        roomCorrespondance.set(dest, roomDest);
+                        if (dest.children.length == 0 && dest != maze.endNode) {
+                            if (addDeadends) {
+                                this.deadends.push(roomDest);
+                                continue;
+                            }
+                            continue;
+                        }
+                        toConnect.push(dest);
+                        continue;
+                    case 4:
+                        dir = LinkConstraint.LeftOnly;
+                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
+                        roomDest.set_parent(roomOrigin);
+                        roomCorrespondance.set(dest, roomDest);
+                        if (dest.children.length == 0 && dest != maze.endNode) {
+                            if (addDeadends) {
+                                this.deadends.push(roomDest);
+                                continue;
+                            }
+                            continue;
+                        }
+                        toConnect.push(dest);
+                        continue;
+                    default:
+                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(var33);
+                        roomDest.set_parent(roomOrigin);
+                        roomCorrespondance.set(dest, roomDest);
+                        if (dest.children.length == 0 && dest != maze.endNode) {
+                            if (addDeadends) {
+                                this.deadends.push(roomDest);
+                                continue;
+                            }
+                            continue;
+                        }
+                        toConnect.push(dest);
+                        continue;
+                }
+                dir = LinkConstraint.UpOnly;
+                roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
+                roomDest.set_parent(roomOrigin);
+                roomCorrespondance.set(dest, roomDest);
+                if (dest.children.length == 0 && dest != maze.endNode) {
+                    if (addDeadends) {
+                        this.deadends.push(roomDest);
+                    }
+                } else {
+                    toConnect.push(dest);
+                }
+            }
+            toConnect.remove(origin);
+        }
+        return new Pkg_level_struct_Greenhouse_GreenhouseData(maze, roomCorrespondance, startDepth);
+    }
+
+    public override function addTeleports(): Void {
+        super.createNode("Teleport", null, null, null).addAfter(super.getId("exit"), null);
+        super.createNode("Teleport", null, null, null).addAfter(super.getId("rExit"), null);
+        super.createNode("Teleport", null, null, null).addAfter(super.getId("pdExit"), null);
+        var getTransformableRooms: (Void -> Array<Dynamic>) = function(): Array<Dynamic> {
+        var var1: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (var9 in this.all) {
+            if (var9.group == 75 && var9.rType == "Combat" && var9.zChildren.length == 0 && var9.children.length > 1 && !this.nearTp(var9, null)) {
+                var1.push(var9);
+            }
+        }
+        return var1;
+    };
+        var transformableRooms: Array<RoomNode> = cast getTransformableRooms();
+        while (transformableRooms.length > 0) {
+            var room: RoomNode = transformableRooms[0];
+            room.rType = "Teleport";
+            transformableRooms = cast getTransformableRooms();
+        }
+    }
+
+    public function nearTp(roomNode: RoomNode, distance: Null<Int> = 2): Bool {
+        var ret: Bool;
+        var roomNodeRType: String = roomNode.rType;
+        var isTp: Bool = switch (roomNodeRType) {
+            case "Entrance", "Teleport": true;
+            default: false;
+        }
+        if (isTp) {
+            return true;
+        }
+        if (cast(distance, Int) <= 0) {
+            return false;
+        }
+        if (roomNode.parent != null && !roomNode.isZRoot) {
+            ret = this.nearTp(roomNode.parent, cast(distance, Int) - 1);
+        } else {
+            ret = false;
+        }
+        for (c in roomNode.children) {
+            ret = ret || this.nearTp(c, cast(distance, Int) - 1);
+        }
+        return ret;
+    }
+
+    public override function buildSecondaryRooms(): Void {
+        this.replaceDeadEnd("Shop", null).addGenData(cast { forcedMerchantType: MerchantType.Weapons }).setUID("WeaponShop");
+        this.replaceDeadEnd("Shop", null).addGenData(cast { forcedMerchantType: MerchantType.Actives }).setUID("ActiveShop");
+        this.replaceDeadEnd("MultiTreasure", null).setUID("MultiTreasure");
+        var rng2: Rand = this.rng;
+        var var39: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = var39;
+        if (((Std.int(var39) & 1073741823) : Int) % 10007 / 10007.0 < 0.3) {
+            this.replaceDeadEnd("HealPotion", null).setUID("Food");
+        }
+        var rng3: Rand = this.rng;
+        var var54: Float = (rng3.seed * 16807.0) % 2147483647.0;
+        rng3.seed = var54;
+        if (((Std.int(var54) & 1073741823) : Int) % 10007 / 10007.0 < 0.2) {
+            this.replaceDeadEnd("Treasure", null).setUID("Treasure");
+        }
+        var rng4: Rand = this.rng;
+        var var71: Float = (rng4.seed * 16807.0) % 2147483647.0;
+        rng4.seed = var71;
+        if (((Std.int(var71) & 1073741823) : Int) % 10007 / 10007.0 < 0.1) {
+            this.replaceDeadEnd("CursedTreasure", null).setUID("CursedTreasure");
+        }
+        this.replaceByRunicZDoor(super.createNode("Shop", null, null, null), 1, null, null, null).setUID("RuneDoor_1");
+        this.replaceByRunicZDoor(super.createNode("CellTreasure", null, null, null), 2, null, null, null).setUID("RuneDoor_2");
+        this.replaceByRunicZDoor(super.createNode("Treasure", null, null, null), 3, null, null, null).setUID("RuneDoor_3");
+        this.replaceByRunicZDoor(super.createNode("Treasure", null, null, null), 4, null, null, null).setUID("RuneDoor_4");
+        this.placeMetaSecrets();
+    }
+
+    public function placeMetaSecrets(): Void {
+        var var52: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
+        var bots: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
+        var concat2: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
+        var rn: { var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; };
+        var arr: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
+        var availableRooms: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+        var exitRoom: { var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; } = null;
+        for (gh in this.rightGreenhouses.concat(cast this.leftGreenhouses)) {
+            if (gh.getMaxDepth() >= 0) {
+                var52 = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+                for (var18 in gh.get_bottomRooms()) {
+                    var52.push({ room: var18, node: gh.getMazeNode(var18), data: gh });
+                }
+                bots = var52;
+                concat2 = cast availableRooms.concat(bots);
+                availableRooms = concat2;
+                for (rn in bots) {
+                    if (rn.room == this.parentOfPDExit) {
+                        exitRoom = rn;
+                    }
+                }
+            }
+        }
+        var availableRooms1: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+        for (var71 in availableRooms) {
+            if (var71.room.group == 75 && var71.room != this.parentOfPDExit && var71.room.children.length <= 1) {
+                availableRooms1.push(var71);
+            }
+        }
+        var var87: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+        for (var92 in availableRooms1) {
+            if (exitRoom != null && var92.data == exitRoom.data && !(1.0 < Math.abs(var92.node.x - exitRoom.node.x))) {
+                continue;
+            }
+            var87.push(var92);
+        }
+        availableRooms = var87;
+        var var105: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+        for (var110 in availableRooms) {
+            if (var110.data.isCorner(var110.node)) {
+                var105.push(var110);
+            }
+        }
+        var priorityRooms: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = var105;
+        var var22: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+        for (var122 in availableRooms) {
+            if (!var122.data.isCorner(var122.node)) {
+                var22.push(var122);
+            }
+        }
+        var otherRooms: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = var22;
+        var types: Array<Int> = [9, 6, 7, 8];
+        while (true) {
+            if (priorityRooms.length <= 0 && otherRooms.length <= 0 || types.length <= 0) {
+                break;
+            }
+            if (priorityRooms.length > 0) {
+                arr = priorityRooms;
+            } else {
+                arr = otherRooms;
+            }
+            rn = this.rng.arraySplice((cast arr : Array<Dynamic>));
+            var shouldBeDown: Bool = !rn.data.isCorner(rn.node) || rn.data.defaultExit == rn.room || rn.data.entrance == rn.room;
+            var metaRoom: RoomNode = super.createNode("Combat", null, this.rng.arraySplice((cast types : Array<Dynamic>)), null);
+            var tp: RoomNode = super.createNode("Teleport", null, null, null);
+            metaRoom.set_parent(tp);
+            if (shouldBeDown) {
+                tp.setConstraint(LinkConstraint.DownOnly);
+            }
+            tp.set_parent(rn.room);
+            this.deadends.remove(rn.room);
+            var var179: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+            for (var23 in priorityRooms) {
+                if (var23.data == rn.data && !(1.0 < Math.abs(var23.node.x - rn.node.x))) {
+                    continue;
+                }
+                var179.push(var23);
+            }
+            priorityRooms = var179;
+            var var199: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+            for (var203 in otherRooms) {
+                if (var203.data == rn.data && !(1.0 < Math.abs(var203.node.x - rn.node.x))) {
+                    continue;
+                }
+                var199.push(var203);
+            }
+            otherRooms = var199;
+        }
+    }
+
+    public override function buildEssentialLoreRooms(): Void {
+        if (pr.Game.ME.user.itemMeta.hasRevealedItem("PrisonerGardener")) {
+            return;
+        }
+        var parent: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = this.getParentQueenLore();
+        if (parent != null) {
+            for (r in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>)) {
+                if (r.room == "GreenhouseLoreQueen") {
+                    this.addLoreRoom(r, null);
+                }
+            }
+        }
+    }
+
+    public function getParentQueenLore(): { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } {
+        var var44: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>;
+        var concat2: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>;
+        var var54: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>;
+        var item2: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
+        var var24: Bool;
+        var item3: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
+        var var126: Bool;
+        var item4: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
+        var nodeParentLinkConstraint: LinkConstraint;
+        var var29: LinkConstraint;
+        var var151: Bool;
+        var var196: Array<RoomNode>;
+        var group2: Int;
+        var var218: Bool;
+        var item5: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
+        var var243: tool.DecisionHelper.DecisionElement;
+        var item6: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
+        var var272: tool.DecisionHelper.DecisionElement;
+        var item7: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
+        var var302: tool.DecisionHelper.DecisionElement;
+        var var326: tool.DecisionHelper.DecisionElement;
+        var rng2: Rand;
+        var var339: Float;
+        var pool: Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }> = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
+        for (gh in this.rightGreenhouses.concat(cast this.leftGreenhouses)) {
+            var44 = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
+            for (var17 in gh.get_rightRooms()) {
+                var44.push({ node: var17, toRight: true, gh: gh });
+            }
+            concat2 = cast pool.concat(var44);
+            pool = concat2;
+            var54 = ([] : Array<{ var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }>);
+            for (var58 in gh.get_leftRooms()) {
+                var54.push({ node: var58, toRight: false, gh: gh });
+            }
+            pool = cast pool.concat(var54);
+        }
+        var ghFarRight: Pkg_level_struct_Greenhouse_GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
+        var ghFarLeft: Pkg_level_struct_Greenhouse_GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
+        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pool : Array<Dynamic>));
+        var dhElementsCount: Int = dh.elementsCount;
+        for (var83 in 0...dhElementsCount) {
+            if (!dh.all[var83].out) {
+                item2 = dh.all[var83].item;
+                var24 = item2.node.group != 75 && item2.node.group != 76;
+            } else {
+                var24 = false;
+            }
+            if (var24) {
+                dh.all[var83].out = true;
+            }
+        }
+        var dhElementsCount2: Int = dh.elementsCount;
+        for (var109 in 0...dhElementsCount2) {
+            if (!dh.all[var109].out) {
+                item3 = dh.all[var109].item;
+                var126 = item3.gh.getDepthOf(item3.gh.getMazeNode(item3.node)) > 0;
+            } else {
+                var126 = false;
+            }
+            if (var126) {
+                dh.all[var109].out = true;
+            }
+        }
+        var dhElementsCount3: Int = dh.elementsCount;
+        for (var135 in 0...dhElementsCount3) {
+            if (!dh.all[var135].out) {
+                item4 = dh.all[var135].item;
+                nodeParentLinkConstraint = item4.node.parentLinkConstraint;
+                if (item4.toRight) {
+                    var29 = LinkConstraint.LeftOnly;
+                } else {
+                    var29 = LinkConstraint.RightOnly;
+                }
+                var151 = nodeParentLinkConstraint == var29;
+            } else {
+                var151 = false;
+            }
+            if (var151) {
+                dh.all[var135].out = true;
+            }
+        }
+        var dhElementsCount4: Int = dh.elementsCount;
+        for (var160 in 0...dhElementsCount4) {
+            if (!dh.all[var160].out) {
+                if ((cast dh.all[var160].item : { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }).node.children.length > 1) {
+                    dh.all[var160].out = true;
+                }
+            }
+        }
+        var dhElementsCount5: Int = dh.elementsCount;
+        for (var186 in 0...dhElementsCount5) {
+            if (!dh.all[var186].out) {
+                var196 = ([] : Array<RoomNode>);
+                for (var208 in (cast (cast dh.all[var186].item : { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; }).node.children : Array<RoomNode>)) {
+                    group2 = var208.group;
+                    switch (group2) {
+                        case 75, 76, 77, 78:
+                        default:
+                            if (!false && var208.parentLinkConstraint != LinkConstraint.DownOnly) {
+                                var196.push(var208);
+                                continue;
+                            }
+                            continue;
+                    }
+                    if (!true && var208.parentLinkConstraint != LinkConstraint.DownOnly) {
+                        var196.push(var208);
+                    }
+                }
+                var218 = var196.length > 0;
+            } else {
+                var218 = false;
+            }
+            if (var218) {
+                dh.all[var186].out = true;
+            }
+        }
+        var dhElementsCount6: Int = dh.elementsCount;
+        for (var227 in 0...dhElementsCount6) {
+            if (!dh.all[var227].out) {
+                item5 = dh.all[var227].item;
+                var243 = dh.all[var227];
+                var243.score += item5.gh.getDepthOf(item5.gh.getMazeNode(item5.node)) * 10;
+            }
+        }
+        var dhElementsCount7: Int = dh.elementsCount;
+        for (var256 in 0...dhElementsCount7) {
+            if (!dh.all[var256].out) {
+                item6 = dh.all[var256].item;
+                var272 = dh.all[var256];
+                var272.score += (item6.gh == ghFarRight && item6.gh.get_rightRooms().indexOf(item6.node, null) != -1 ? 5.0 : 0.0);
+            }
+        }
+        var dhElementsCount8: Int = dh.elementsCount;
+        for (var286 in 0...dhElementsCount8) {
+            if (!dh.all[var286].out) {
+                item7 = dh.all[var286].item;
+                var302 = dh.all[var286];
+                var302.score += (item7.gh == ghFarLeft && item7.gh.get_leftRooms().indexOf(item7.node, null) != -1 ? 5.0 : 0.0);
+            }
+        }
+        var dhElementsCount9: Int = dh.elementsCount;
+        for (var317 in 0...dhElementsCount9) {
+            if (!dh.all[var317].out) {
+                var326 = dh.all[var317];
+                dh.all[var317].item;
+                rng2 = this.rng;
+                var339 = (rng2.seed * 16807.0) % 2147483647.0;
+                rng2.seed = var339;
+                var326.score += ((Std.int(var339) & 1073741823) : Int) % 10007 / 10007.0;
+            }
+        }
+        return cast dh.getBest();
+    }
+
+    public override function addLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }, overrideStructMode: Null<Int>): Void {
+        var structMode: Null<Int>;
+        var lr: RoomNode;
+        var var14: LinkConstraint;
+        var allOther: Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>;
+        var l1: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; };
+        var entrance: RoomNode;
+        var exit: RoomNode;
+        if (overrideStructMode == null) {
+            structMode = lore.structMode;
+        } else {
+            structMode = overrideStructMode;
+        }
+        if (lore.room == "GreenhouseLoreQueen") {
+            var parentNode: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = this.getParentQueenLore();
+            if (parentNode != null) {
+                lr = super.createNode(null, lore.room, null, null);
+                if (parentNode.toRight) {
+                    var14 = LinkConstraint.RightOnly;
+                } else {
+                    var14 = LinkConstraint.LeftOnly;
+                }
+                lr.setConstraint(var14);
+                lr.set_parent(parentNode.node);
+            } else {
+                allOther = ([] : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>);
+                for (e in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>)) {
+                    if (e.rarity != 3 && e.status == 3 && e.room != "GreenhouseLoreQueen") {
+                        for (l in (cast e.levels : Array<{ var level: String; }>)) {
+                            if (this.lInfos.id == l.level) {
+                                allOther.push(e);
+                            }
+                        }
+                    }
+                }
+                l1 = super.pickRandomLoreRoom(allOther);
+                if (l1 != null) {
+                    this.addLoreRoom(l1, null);
+                }
+                return;
+            }
+        } else {
+            if (structMode == 2) {
+                lr = super.createNode(null, lore.room, null, null);
+                entrance = this.replaceDeadEnd("GenericZDoor", null);
+                exit = super.createNode("GenericZDoor", null, null, null);
+                lr.set_parent(exit);
+                entrance.addZChild(exit, null);
+            } else {
+                throw "Cannot place this loreRoom into the structure";
+            }
+        }
+    }
+
+    public function replaceDeadEnd(type: String, scoreFunction: ((RoomNode) -> Float)): RoomNode {
+        var toChoose: Array<RoomNode>;
+        var var67: tool.DecisionHelper.DecisionElement;
+        if (this.deadends.length > 0) {
+            toChoose = cast this.deadends;
+        } else {
+            toChoose = ([] : Array<RoomNode>);
+            for (var14 in this.all) {
+                if (var14 != super.getId("exit") && !var14.isInZBranch() && var14.rType == "Combat" && var14.group == 75 && var14.zChildren.length == 0) {
+                    toChoose.push(var14);
+                }
+            }
+        }
+        if (toChoose.length == 0 && type == "GenericZDoor") {
+            toChoose = ([] : Array<RoomNode>);
+            for (var48 in this.all) {
+                if (var48.group == 76 && !var48.isInZBranch() && var48.zChildren.length < 2) {
+                    toChoose.push(var48);
+                }
+            }
+        }
+        if (scoreFunction == null) {
+            scoreFunction = function(r: RoomNode): Float {
+        var score: Float = 0.0;
+        for (r2 in this.replacedRoom) {
+            score += r.calcDistanceCond((var1) -> var1 == r2, true);
+        }
+        score /= this.replacedRoom.length;
+        var arg0Rng: Rand = this.rng;
+        var var26: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;
+        arg0Rng.seed = var26;
+        score += ((Std.int(var26) & 1073741823) : Int) % 10007 / 10007.0;
+        return score;
+    };
+        }
+        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast toChoose : Array<Dynamic>));
+        var dhElementsCount: Int = dh.elementsCount;
+        for (var61 in 0...dhElementsCount) {
+            if (!dh.all[var61].out) {
+                var67 = dh.all[var61];
+                var67.score += scoreFunction(dh.all[var61].item);
+            }
+        }
+        var chosen: RoomNode = dh.getBest();
+        chosen.rType = type;
+        if (chosen.children.length == 0 && type == "HealPotion") {
+            this.splitWithTP(chosen);
+        } else {
+            if (type == "GenericZDoor") {
+                chosen.group = 76;
+                chosen.rType = "Combat";
+            }
+        }
+        this.deadends.remove(chosen);
+        this.replacedRoom.push(chosen);
+        return chosen;
+    }
+
+    public function splitWithTP(roomNode: RoomNode): Void {
+        roomNode.group = (roomNode.rType == "GenericZDoor" ? 78 : 77);
+        roomNode.addFlag(RoomFlag.NoExitSizeCheck);
+        super.createTeleportAfter(roomNode, 77).setConstraint(roomNode.parentLinkConstraint);
+    }
+
+    public function replaceByRunicZDoor(content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>): RoomNode {
+        var cross: RoomNode;
+        var i: Int;
+        var createNode3: RoomNode;
+        var createNode4: RoomNode;
+        var var87: Int;
+        var createNode5: RoomNode;
+        var createNode6: RoomNode;
+        if (combatRooms == null) {
+            var rlist: RandList = new RandList(this.rng.random, cast null);
+            rlist.add(0, 15);
+            rlist.add(1, 8);
+            rlist.add(2, 1);
+            combatRooms = rlist.draw(null);
+        }
+        if (clue == null) {
+            if (content.searchChildren("Shop") != null) {
+                clue = ZDoorContentClue.CShop;
+            }
+            if (content.searchChildren("Treasure") != null) {
+                clue = ZDoorContentClue.CTreasure;
+            }
+            if (content.searchChildren("CursedTreasure") != null) {
+                clue = ZDoorContentClue.CTreasure;
+            }
+            if (content.searchChildren("Exit") != null) {
+                clue = ZDoorContentClue.CExit;
+            }
+        }
+        var scorer: ((RoomNode) -> Float) = function(r: RoomNode): Float {
+        var calcTypeDistance2: Int = r.calcTypeDistance("GenericZDoor", true);
+        var arg0Rng: Rand = this.rng;
+        var var15: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;
+        arg0Rng.seed = var15;
+        return -calcTypeDistance2 + ((Std.int(var15) & 1073741823) : Int) % 10007 / 10007.0 * 5.0;
+    };
+        var n: RoomNode = this.replaceDeadEnd("GenericZDoor", scorer).addGenData(cast { zDoorType: ZDoorType.BossRune(neededRunes) });
+        var start: RoomNode = super.createNode("GenericZDoor", null, null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(neededRunes) });
+        var sub: RoomNode = start;
+        if (combatRooms == null) {
+            var createNode2: RoomNode = super.createNode("Corridor", null, null, null);
+            createNode2.set_parent(start);
+            cross = createNode2;
+            sub = cross;
+            i = 0;
+            var var69: Int = cast(combatRooms, Int) - 1;
+            while (i < var69) {
+                i++;
+                createNode3 = super.createNode("Combat", null, combatGroup, null);
+                createNode3.set_parent(sub);
+                sub = createNode3;
+            }
+            super.createNode("Combat", null, combatGroup, null).set_parent(cross);
+        } else {
+            var var78: Int = cast(combatRooms, Int);
+            switch (var78) {
+                case 0:
+                case 1:
+                    createNode6 = super.createNode("Combat", null, combatGroup, null);
+                    createNode6.set_parent(start);
+                    sub = createNode6;
+                default:
+                    createNode4 = super.createNode("Corridor", null, null, null);
+                    createNode4.set_parent(start);
+                    cross = createNode4;
+                    sub = cross;
+                    i = 0;
+                    var87 = cast(combatRooms, Int) - 1;
+                    while (i < var87) {
+                        i++;
+                        createNode5 = super.createNode("Combat", null, combatGroup, null);
+                        createNode5.set_parent(sub);
+                        sub = createNode5;
+                    }
+                    super.createNode("Combat", null, combatGroup, null).set_parent(cross);
+            }
+        }
+        content.set_parent(sub);
+        sub = content;
+        while (sub.children.length > 0) {
+            var subChildren: Array<RoomNode> = cast sub.children;
+            sub = sub.children[0];
+        }
+        if (cast(combatRooms, Int) > 0) {
+            var sub1: RoomNode = super.createNode("EntranceTeleport", null, null, null);
+            sub1.set_parent(sub);
+        }
+        n.addZChild(start, clue);
+        return n;
+    }
+
+    public static function __anon_33540(maze: tool.Labyrinth): Bool {
+        for (n in maze.nodes) {
+            if (n.children.length <= 2 && (maze.endNode != n || n.children.length < 2)) {
+                continue;
+            }
+            return false;
+        }
+        return true;
     }
 }

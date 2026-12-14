@@ -1,7 +1,7 @@
+// This file has been completely decompiled.
 package en.mob;
 
-// enum recovered from hlboot.dat via crashlink.
 enum PawMode {
-	Ceiling;
-	Ground;
+    Ceiling;
+    Ground;
 }

@@ -1,3 +1,4 @@
+// This file has been completely decompiled.
 package spine.support.graphics;
 
 class TextureRegion {
@@ -12,5 +13,4 @@ class TextureRegion {
         this.v = 0.0;
         this.u = 0.0;
     }
-
 }

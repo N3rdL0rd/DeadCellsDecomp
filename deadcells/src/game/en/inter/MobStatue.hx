@@ -1,16 +1,34 @@
+// This file has been completely decompiled.
 package en.inter;
 
+import level.LevelMap;
+import level.LevelTypes.Mob as Pkg_level_LevelTypes_Mob;
+import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.HSprite;
+import libs.heaps.slib.SpriteLib.FrameData;
+import libs.heaps.slib.SpriteLib.LibGroup;
+import libs.heaps.slib.SpritePivot;
+import libs.misc.Tweenie;
+import libs.misc.Tweenie.Tween;
+import shader.NormalMap;
+import shader.Stone;
 class MobStatue extends Entity {
-    public static var __clid: Int;
-    public static var __eclids: Array<Int>;
-    public var lMob: level.LevelTypes.Mob;
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.MobStatue);
+    public static var __eclids: Array<Int> = [52764, 38538];
+
+    public var lMob: Pkg_level_LevelTypes_Mob;
     public var cont: Float;
     public var brig: Float;
     public var isReleased: Bool;
     public var canBeReleased: Bool;
 
-    public function new(arg0: pr.Level = null, arg1: Int = 0, arg2: Int = 0, arg3: level.LevelTypes.Mob = null) {
-        super();
+    public function new(lvl: pr.Level, x: Int, y: Int, lMob: Pkg_level_LevelTypes_Mob) {
+        super(lvl, x, y);
+        this.lMob = lMob;
+        this.baseWeight = 0.0;
+        this.brig = 3.0;
+        this.cont = 1.25;
+        this.canBeReleased = true;
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -20,28 +38,469 @@ class MobStatue extends Entity {
         }
     }
 
-
     public override function initGfx(): Void {
+        var pivot2: SpritePivot;
+        var lib3: SpriteLib;
+        var groupName2: String;
+        var var114: LibGroup;
+        var lib2: SpriteLib;
+        var groupName3: String;
+        var var118: LibGroup;
+        var var28: FrameData;
+        var var162: LibGroup;
+        var pivot3: SpritePivot;
+        var lib5: SpriteLib;
+        var groupName5: String;
+        var var193: LibGroup;
+        var lib6: SpriteLib;
+        var groupName6: String;
+        var var198: LibGroup;
+        var var201: FrameData;
+        var var59: h2d.col.IPoint;
+        var var359: h2d.col.IPoint;
+        super.initGfx();
+        var var70: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != var70) {
+            this.onDirChange(var70);
+        }
+        this.dir = var70;
+        this.spr = Assets.getSprMob(this.lMob.kind, false);
+        if (this.spr == null) {
+            throw this.lMob.kind + " is not handled for MobStatue";
+        }
+        var sprPivot: SpritePivot = this.spr.pivot;
+        sprPivot.centerFactorX = 0.5;
+        sprPivot.centerFactorY = 0.5;
+        sprPivot.usingFactor = true;
+        sprPivot.isUndefined = false;
+        var sprLib: SpriteLib = this.spr.lib;
+        if (0 >= 0 && sprLib.groups.exists("atkA") && (sprLib.groups.get("atkA") : LibGroup).frames.length > 0) {
+            var spr2: HSprite = this.spr;
+            if (null != null) {
+                if (null.pages == null || null.pages.length == 0) {
+                    throw "sprite sheet has no backing texture, please generate one";
+                }
+                if (spr2.allocated && spr2.lib != null) {
+                    spr2.lib.removeChild(spr2);
+                }
+                spr2.lib = null;
+                if (spr2.allocated) {
+                    spr2.lib.addChild(spr2);
+                }
+                if (spr2.pivot.isUndefined) {
+                    pivot2 = spr2.pivot;
+                    pivot2.centerFactorX = spr2.lib.defaultCenterX;
+                    pivot2.centerFactorY = spr2.lib.defaultCenterY;
+                    pivot2.usingFactor = true;
+                    pivot2.isUndefined = false;
+                }
+            }
+            if (spr2.groupName != "atkA") {
+                spr2.groupName = "atkA";
+            }
+            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                lib3 = spr2.lib;
+                groupName2 = spr2.groupName;
+                if (groupName2 == null) {
+                    var114 = lib3.currentGroup;
+                } else {
+                    var114 = lib3.groups.get(groupName2);
+                }
+                spr2.group = var114;
+                lib2 = spr2.lib;
+                groupName3 = spr2.groupName;
+                if (groupName3 == null) {
+                    var118 = lib2.currentGroup;
+                } else {
+                    var118 = lib2.groups.get(groupName3);
+                }
+                if (var118 == null) {
+                    var28 = null;
+                } else {
+                    var28 = var118.frames[0];
+                }
+                spr2.frameData = var28;
+                if (spr2.frameData == null) {
+                    throw 'Unknown frame: ${spr2.groupName}(${0})';
+                }
+                if (spr2.rawTile == null) {
+                    spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
+                } else {
+                    spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
+                }
+                if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
+                    spr2.onPageChange();
+                }
+                spr2.lastPage = spr2.frameData.page;
+                spr2.setFrame(0);
+            } else {
+                spr2.setEmptyTexture();
+            }
+        }
+        var spr3: HSprite = this.spr;
+        if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
+            var groupName4: String = spr3.groupName;
+            var var39: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
+            var lib4: SpriteLib = spr3.lib;
+            if (groupName4 == null || 0 < 0 || !lib4.groups.exists(groupName4) || (lib4.groups.get(groupName4) : LibGroup).frames.length <= 0) {
+                throw "Unknown group " + groupName4;
+            }
+            if (groupName4 == null) {
+                var162 = lib4.currentGroup;
+            } else {
+                var162 = lib4.groups.get(groupName4);
+            }
+            var var5: Int = (var39 == null ? Std.random : var39)(var162.frames.length);
+            if (null != null) {
+                if (null.pages == null || null.pages.length == 0) {
+                    throw "sprite sheet has no backing texture, please generate one";
+                }
+                if (groupName4 == null) {
+                    spr3.groupName = null;
+                    spr3.group = null;
+                    spr3.frameData = null;
+                }
+                if (spr3.allocated && spr3.lib != null) {
+                    spr3.lib.removeChild(spr3);
+                }
+                spr3.lib = null;
+                if (spr3.allocated) {
+                    spr3.lib.addChild(spr3);
+                }
+                if (spr3.pivot.isUndefined) {
+                    pivot3 = spr3.pivot;
+                    pivot3.centerFactorX = spr3.lib.defaultCenterX;
+                    pivot3.centerFactorY = spr3.lib.defaultCenterY;
+                    pivot3.usingFactor = true;
+                    pivot3.isUndefined = false;
+                }
+            }
+            if (groupName4 != null && groupName4 != spr3.groupName) {
+                spr3.groupName = groupName4;
+            }
+            if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
+                lib5 = spr3.lib;
+                groupName5 = spr3.groupName;
+                if (groupName5 == null) {
+                    var193 = lib5.currentGroup;
+                } else {
+                    var193 = lib5.groups.get(groupName5);
+                }
+                spr3.group = var193;
+                lib6 = spr3.lib;
+                groupName6 = spr3.groupName;
+                if (groupName6 == null) {
+                    var198 = lib6.currentGroup;
+                } else {
+                    var198 = lib6.groups.get(groupName6);
+                }
+                if (var198 == null) {
+                    var201 = null;
+                } else {
+                    var201 = var198.frames[var5];
+                }
+                spr3.frameData = var201;
+                if (spr3.frameData == null) {
+                    throw 'Unknown frame: ${spr3.groupName}($var5)';
+                }
+                if (spr3.rawTile == null) {
+                    spr3.rawTile = spr3.lib.pages[spr3.frameData.page].clone();
+                } else {
+                    spr3.rawTile.setTexture(spr3.lib.pages[spr3.frameData.page].innerTex);
+                }
+                if (spr3.lastPage != spr3.frameData.page && spr3.onPageChange != null) {
+                    spr3.onPageChange();
+                }
+                spr3.lastPage = spr3.frameData.page;
+                spr3.setFrame(var5);
+            } else {
+                spr3.setEmptyTexture();
+            }
+        }
+        this.spr.get_anim().stopWithoutStateAnims(null, null);
+        (cast this.spr.addShader(new Stone(this.cont, this.brig)) : Stone);
+        this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
+        if (this.lMob.kind == "Shielder") {
+            var sprPivot2: SpritePivot = this.spr.pivot;
+            sprPivot2.centerFactorX = 0.5;
+            sprPivot2.centerFactorY = 1.0;
+            sprPivot2.usingFactor = true;
+            sprPivot2.isUndefined = false;
+        }
+        this.nrmShader = (cast this.spr.getShader(NormalMap) : NormalMap);
+        this.spr.blendMode = h2d.BlendMode.None;
+        this._level.lDisp.applyLayerConf(this.spr, "MainProps");
+        var spr4: HSprite = this.spr;
+        if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
+            var frameData2: FrameData = spr4.frameData;
+            spr4.rawTile.setPosition(frameData2.x, frameData2.y);
+            spr4.rawTile.setSize(frameData2.wid, frameData2.hei);
+            var realX2: Float = frameData2.realX;
+            var realY2: Float = frameData2.realY;
+            var realWid2: Float = frameData2.realWid;
+            var realHei2: Float = frameData2.realHei;
+            var59 = new h2d.col.IPoint();
+            if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
+                var59.x = -Std.int(spr4.pivot.coordX + realX2);
+                var59.y = -Std.int(spr4.pivot.coordY + realY2);
+            } else {
+                if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
+                    var59.x = -Std.int(realWid2 * spr4.pivot.centerFactorX + realX2);
+                    var59.y = -Std.int(realHei2 * spr4.pivot.centerFactorY + realY2);
+                }
+            }
+        } else {
+            var rawTileWidth: Float = spr4.rawTile.width;
+            var rawTileHeight: Float = spr4.rawTile.height;
+            var59 = new h2d.col.IPoint();
+            if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
+                var59.x = -Std.int(spr4.pivot.coordX);
+                var59.y = -Std.int(spr4.pivot.coordY);
+            } else {
+                if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
+                    var59.x = -Std.int(rawTileWidth * spr4.pivot.centerFactorX);
+                    var59.y = -Std.int(rawTileHeight * spr4.pivot.centerFactorY);
+                }
+            }
+        }
+        spr4.rawTile.dx = var59.x;
+        spr4.rawTile.dy = var59.y;
+        this.hei = spr4.rawTile.height;
+        var spr5: HSprite = this.spr;
+        if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
+            var frameData3: FrameData = spr5.frameData;
+            spr5.rawTile.setPosition(frameData3.x, frameData3.y);
+            spr5.rawTile.setSize(frameData3.wid, frameData3.hei);
+            var realX3: Float = frameData3.realX;
+            var realY3: Float = frameData3.realY;
+            var realWid3: Float = frameData3.realWid;
+            var realHei3: Float = frameData3.realHei;
+            var359 = new h2d.col.IPoint();
+            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+                var359.x = -Std.int(spr5.pivot.coordX + realX3);
+                var359.y = -Std.int(spr5.pivot.coordY + realY3);
+            } else {
+                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
+                    var359.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
+                    var359.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
+                }
+            }
+        } else {
+            var rawTileWidth2: Float = spr5.rawTile.width;
+            var rawTileHeight2: Float = spr5.rawTile.height;
+            var359 = new h2d.col.IPoint();
+            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+                var359.x = -Std.int(spr5.pivot.coordX);
+                var359.y = -Std.int(spr5.pivot.coordY);
+            } else {
+                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
+                    var359.x = -Std.int(rawTileWidth2 * spr5.pivot.centerFactorX);
+                    var359.y = -Std.int(rawTileHeight2 * spr5.pivot.centerFactorY);
+                }
+            }
+        }
+        spr5.rawTile.dx = var359.x;
+        spr5.rawTile.dy = var359.y;
+        this.radius = spr5.rawTile.width >> 1;
     }
 
-    public function release(arg0: Dynamic): Void {
+    public function release(onMobGenCB: ((en.Mob) -> Void)): Void {
+        this.isReleased = true;
+        this._level.cm.__beginNewQueue();
+        this._level.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/temple_enmpop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null), 0, null);
+        this._level.cm.__add(function() {
+        var var7: LevelMap;
+        var fx2: Fx = this._level.fx;
+        var var17: Float = this.cx + this.xr;
+        if (this._level == null) {
+            var7 = null;
+        } else {
+            var7 = this._level.map;
+        }
+        fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+    }, 0, null);
+        this._level.cm.__add(__anon_24217, 100, null);
+        this._level.cm.__add(function() {
+        var var7: LevelMap;
+        var fx2: Fx = this._level.fx;
+        var var17: Float = this.cx + this.xr;
+        if (this._level == null) {
+            var7 = null;
+        } else {
+            var7 = this._level.map;
+        }
+        fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+    }, 0, null);
+        this._level.cm.__add(__anon_24219, 100, null);
+        this._level.cm.__add(function() {
+        var var7: LevelMap;
+        var fx2: Fx = this._level.fx;
+        var var17: Float = this.cx + this.xr;
+        if (this._level == null) {
+            var7 = null;
+        } else {
+            var7 = this._level.map;
+        }
+        fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+    }, 0, null);
+        this._level.cm.__add(__anon_24221, 100, null);
+        this._level.cm.__add(__anon_24222, 200, null);
+        this._level.cm.__add(() -> this._level.viewport.shakeS(0.0, 0.5, 0.3), 0, null);
+        this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null), 0, null);
+        this._level.cm.__add(function() {
+        var var4: (Void -> Float);
+        var var6: ((Float) -> Void);
+        var arg0Tw: Tweenie = this.tw;
+        var var3: (Void -> Dynamic) = () -> this.sprAlpha;
+        if (var3 == null) {
+            var4 = null;
+        } else {
+            var4 = () -> cast(var3(), Float);
+        }
+        var var5: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
+        var6 = var5;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 200.0);
+    }, 0, null);
+        this._level.cm.__add(() -> {
+        var cdInst: tool.Cooldown.CdInst;
+        this.isReleased = true;
+        var cd2: tool.Cooldown = this.cd;
+        var var27: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
+        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
+        if (get2 == null || var27 >= get2.frames || !false) {
+            if (var27 <= 0.0 && get2 != null) {
+                if (get2 != null) {
+                    cd2.cdList.remove(get2);
+                    get2.frames = 0.0;
+                    cd2.fastCheck.remove(get2.k);
+                }
+            } else {
+                if (get2 != null) {
+                    get2.frames = var27;
+                } else {
+                    cdInst = new tool.Cooldown.CdInst(52428800, var27);
+                    cd2.fastCheck.set(52428800, cdInst);
+                    cd2.cdList.push(cdInst);
+                }
+            }
+        }
+        var attachMob2: en.Mob = this._level.attachMob(this.lMob);
+        var var45: Int = (this.dir >= 0 ? 1 : -1);
+        if (attachMob2.onDirChange != null && attachMob2.dir != var45) {
+            attachMob2.onDirChange(var45);
+        }
+        attachMob2.dir = var45;
+        attachMob2.hidden = false;
+        attachMob2.enableRepelling();
+        attachMob2.visible = true;
+        if (onMobGenCB != null) {
+            onMobGenCB(attachMob2);
+        }
+        return;
+    }, 0, null);
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return en.inter.MobStatue.__clid;
     }
 
-    public override function serialize(arg0: hxbit.Serializer): Void {
+    public override function serialize(__ctx: hxbit.Serializer): Void {
+        super.serialize(__ctx);
+        __ctx.addKnownRef(this.lMob);
+        var cont2: Float = this.cont;
+        var out2: haxe.io.BytesBuffer = __ctx.out;
+        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
+            (@:privateAccess out2.__expand(0));
+        }
+        if ((@:privateAccess out2.pos) & 3 == 0) {
+            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), cont2);
+        } else {
+            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
+            bytesAlignBuffer.setF32(0, cont2);
+            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
+        }
+        @:privateAccess out2.pos += 4;
+        var brig2: Float = this.brig;
+        var out3: haxe.io.BytesBuffer = __ctx.out;
+        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
+            (@:privateAccess out3.__expand(0));
+        }
+        if ((@:privateAccess out3.pos) & 3 == 0) {
+            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), brig2);
+        } else {
+            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
+            bytesAlignBuffer2.setF32(0, brig2);
+            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
+        }
+        @:privateAccess out3.pos += 4;
+        var var60: Int = (this.isReleased ? 1 : 0);
+        var out4: haxe.io.BytesBuffer = __ctx.out;
+        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
+            (@:privateAccess out4.__expand(0));
+        }
+        var b2: hl.Bytes = (@:privateAccess out4.b);
+        var pos2: Int = (@:privateAccess out4.pos);
+        @:privateAccess out4.pos = pos2 + 1;
+        b2[pos2] = var60;
+        var var70: Int = (this.canBeReleased ? 1 : 0);
+        var out5: haxe.io.BytesBuffer = __ctx.out;
+        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
+            (@:privateAccess out5.__expand(0));
+        }
+        var b3: hl.Bytes = (@:privateAccess out5.b);
+        var pos3: Int = (@:privateAccess out5.pos);
+        @:privateAccess out5.pos = pos3 + 1;
+        b3[pos3] = var70;
     }
 
     public override function getSerializeSchema(): hxbit.Schema {
-        throw "stub: getSerializeSchema not decompiled";
+        var schema: hxbit.Schema = super.getSerializeSchema();
+        schema.fieldsNames.push("lMob");
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.Mob"));
+        schema.fieldsNames.push("cont");
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
+        schema.fieldsNames.push("brig");
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
+        schema.fieldsNames.push("isReleased");
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
+        schema.fieldsNames.push("canBeReleased");
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
+        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.MobStatue.__clid);
+        return schema;
     }
 
-    public override function unserialize(arg0: hxbit.Serializer): Void {
+    public override function unserialize(__ctx: hxbit.Serializer): Void {
+        super.unserialize(__ctx);
+        this.lMob = (cast __ctx.getRef(Pkg_level_LevelTypes_Mob, Pkg_level_LevelTypes_Mob.__clid) : Pkg_level_LevelTypes_Mob);
+        var float: Float = __ctx.input.getFloat(__ctx.inPos);
+        __ctx.inPos += 4;
+        this.cont = float;
+        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
+        __ctx.inPos += 4;
+        this.brig = float2;
+        var input2: haxe.io.Bytes = __ctx.input;
+        var inPos2: Int = __ctx.inPos;
+        __ctx.inPos = inPos2 + 1;
+        this.isReleased = input2.get(inPos2) != 0;
+        var input3: haxe.io.Bytes = __ctx.input;
+        var inPos3: Int = __ctx.inPos;
+        __ctx.inPos = inPos3 + 1;
+        this.canBeReleased = input3.get(inPos3) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        throw "stub: getEntityCLIDS not decompiled";
+        return en.inter.MobStatue.__eclids;
+    }
+
+    public static function __anon_24217(): Void {
+    }
+
+    public static function __anon_24219(): Void {
+    }
+
+    public static function __anon_24221(): Void {
+    }
+
+    public static function __anon_24222(): Void {
     }
 }

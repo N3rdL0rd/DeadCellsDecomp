@@ -1,9 +1,21 @@
+// This file has been completely decompiled.
 package en.inter;
 
+import ui.LightTip;
+import libs.data.GetText;
+import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.HSprite;
+import libs.heaps.slib.SpriteLib.FrameData;
+import libs.heaps.slib.SpritePivot;
+import shader.NormalMap;
+import shader.Stone;
+import ui.sel.TrainingMobSelector;
+
 class TrainingMobSpawnerStatue extends en.Interactive {
-    public static var __eclids: Array<Int>;
-    public static var __clid: Int;
-    public var trainingMobs: Array<Dynamic>;
+    public static var __eclids: Array<Int> = [33156, 47977, 38538];
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TrainingMobSpawnerStatue);
+
+    public var trainingMobs: Array<{ var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>;
     public var selectedMob: String;
     public var spawnedMob: en.Mob;
     public var offsetY: Float;
@@ -11,56 +23,243 @@ class TrainingMobSpawnerStatue extends en.Interactive {
     public var backLight: tool.EntityLight;
     public var hasSpawned: Bool;
 
-    public function new(arg0: pr.Level = null, arg1: Int = 0, arg2: Int = 0) {
-        super();
+    public function new(lvl: pr.Level, cx: Int, cy: Int) {
+        this.offsetY = 0.5;
+        this.trainingMobs = ([] : Array<{ var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>);
+        super(lvl, cx, cy);
+        this.xr = 0.5;
+        super.disableAllPhysics();
+        this.isAlwaysUpdated = true;
+        this.selectedMob = "Zombie";
     }
 
     public function get_training(): tool.training.TrainingMode {
-        throw "stub: get_training not decompiled";
+        return this._level.game.training;
     }
 
     public override function initGfx(): Void {
+        super.initGfx();
+        this.updateStatueVisual();
+        this.frontLight = super.createConfLight("MobSpawnerOn");
+        this.frontLight.offX = 20.0;
+        this.frontLight.l.visibilityGroup = 1;
+        this.frontLight.globalAlpha = 1.0;
+        this.backLight = super.createConfLight("MobSpawnerOff");
+        this.backLight.offX = -20.0;
+        this.backLight.offY = -20.0;
+        this.backLight.l.visibilityGroup = 1;
+        this.backLight.globalAlpha = 1.0;
     }
 
-    public override function canBeActivated(arg0: en.Hero): Bool {
-        throw "stub: canBeActivated not decompiled";
+    public override function canBeActivated(by: en.Hero): Bool {
+        if (super.canBeActivated(by)) {
+            return !this.hasSpawned;
+        }
+        return false;
     }
 
     public override function onFocus(): Void {
+        super.onFocus();
+        var e: LightTip = super.createLightTip(null);
+        e.addActivate(GetText.inlineL113(Lang.t, "Select a mob || Mob select", null), null, null);
     }
 
-    public override function onActivate(arg0: en.Hero, arg1: Bool): Void {
+    public override function onActivate(by: en.Hero, lp: Bool): Void {
+        super.onActivate(by, lp);
+        this.spawnUI();
     }
 
     public function spawnUI(): Void {
+        new TrainingMobSelector([0, 1, 2, 3, 4], this.onCloseUI);
     }
 
-    public function onCloseUI(arg0: String): Void {
+    public function onCloseUI(selectedMob: String): Void {
+        this.selectedMob = selectedMob;
+        this.updateStatueVisual();
     }
 
     public override function fixedUpdate(): Void {
+        var var8: Bool;
+        super.fixedUpdate();
+        if (this.hasSpawned) {
+            var spawnedMob2: en.Mob = this.spawnedMob;
+            var8 = !(spawnedMob2.life > 0 && !spawnedMob2.destroyed);
+        } else {
+            var8 = false;
+        }
+        if (var8) {
+            this.onMobKilled();
+        }
     }
 
     public function spawnMob(): Void {
+        if (this.selectedMob == "NoMob") {
+            return;
+        }
+        this.spawnedMob = en.Mob.create(this.selectedMob, this._level, this.cx, this.cy, this.get_training().getDmgTier(), this.get_training().getLifeTier());
+        this.hasSpawned = true;
+        this.visible = false;
+        this.frontLight.globalAlpha = 0.0;
+        this.backLight.globalAlpha = 0.0;
+        this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
     }
 
     public function onMobKilled(): Void {
+        this.hasSpawned = false;
+        this.visible = true;
+        this.frontLight.globalAlpha = 1.0;
+        this.backLight.globalAlpha = 1.0;
+        this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
+        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/item_break2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public function updateStatueVisual(): Void {
+        var var14: Null<Float>;
+        var var15: Null<Float>;
+        var hSprite: HSprite;
+        var pivot2: SpritePivot;
+        var var42: h2d.col.IPoint;
+        var var213: h2d.col.IPoint;
+        if (this.spr != null) {
+            this._level.scroller.removeChild(this.spr);
+        }
+        if (this.selectedMob == null) {
+            return;
+        }
+        var selectedMob2: String = this.selectedMob;
+        var var10: Float = switch (selectedMob2) {
+            case "BatDasher", "BatDasherPurple", "BatKamikaze", "BoilerRoom", "Fly", "GoldenBatKamikaze", "NoMob", "Shielder", "Spawner": 1.0;
+            default: 0.5;
+        }
+        this.offsetY = var10;
+        if (this.selectedMob == "NoMob") {
+            var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
+            if (loreAtlas != null) {
+                var14 = 0.5;
+                var15 = cast 0;
+                if (var15 == null) {
+                    var15 = 0.0;
+                }
+                if (var14 == null) {
+                    var14 = 0.0;
+                }
+                hSprite = new HSprite(loreAtlas, "dummyTrainingRoom", 0, null);
+                if (null != null) {
+                    null.addChild(hSprite);
+                }
+                pivot2 = hSprite.pivot;
+                pivot2.centerFactorX = cast(var14, Float);
+                pivot2.centerFactorY = cast(var15, Float);
+                pivot2.usingFactor = true;
+                pivot2.isUndefined = false;
+                if (null != null) {
+                    hSprite.smooth = null;
+                }
+                this.spr = hSprite;
+            }
+        } else {
+            this.spr = Assets.getSprMob(this.selectedMob, false);
+        }
+        this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN_BACK);
+        this.spr.get_anim().stopWithoutStateAnims(null, null);
+        var sprPivot: SpritePivot = this.spr.pivot;
+        sprPivot.centerFactorX = 0.5;
+        sprPivot.centerFactorY = this.offsetY;
+        sprPivot.usingFactor = true;
+        sprPivot.isUndefined = false;
+        (cast this.spr.addShader(new Stone(1.25, 3.0)) : Stone);
+        this.nrmShader = (cast this.spr.getShader(NormalMap) : NormalMap);
+        this.spr.blendMode = h2d.BlendMode.None;
+        this._level.lDisp.applyLayerConf(this.spr, "MainProps");
+        var spr2: HSprite = this.spr;
+        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
+            var frameData2: FrameData = spr2.frameData;
+            spr2.rawTile.setPosition(frameData2.x, frameData2.y);
+            spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
+            var realX2: Float = frameData2.realX;
+            var realY2: Float = frameData2.realY;
+            var realWid2: Float = frameData2.realWid;
+            var realHei2: Float = frameData2.realHei;
+            var42 = new h2d.col.IPoint();
+            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                var42.x = -Std.int(spr2.pivot.coordX + realX2);
+                var42.y = -Std.int(spr2.pivot.coordY + realY2);
+            } else {
+                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                    var42.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
+                    var42.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
+                }
+            }
+        } else {
+            var rawTileWidth: Float = spr2.rawTile.width;
+            var rawTileHeight: Float = spr2.rawTile.height;
+            var42 = new h2d.col.IPoint();
+            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                var42.x = -Std.int(spr2.pivot.coordX);
+                var42.y = -Std.int(spr2.pivot.coordY);
+            } else {
+                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                    var42.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
+                    var42.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
+                }
+            }
+        }
+        spr2.rawTile.dx = var42.x;
+        spr2.rawTile.dy = var42.y;
+        this.hei = spr2.rawTile.height;
+        var spr3: HSprite = this.spr;
+        if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
+            var frameData3: FrameData = spr3.frameData;
+            spr3.rawTile.setPosition(frameData3.x, frameData3.y);
+            spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
+            var realX3: Float = frameData3.realX;
+            var realY3: Float = frameData3.realY;
+            var realWid3: Float = frameData3.realWid;
+            var realHei3: Float = frameData3.realHei;
+            var213 = new h2d.col.IPoint();
+            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var213.x = -Std.int(spr3.pivot.coordX + realX3);
+                var213.y = -Std.int(spr3.pivot.coordY + realY3);
+            } else {
+                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var213.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
+                    var213.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
+                }
+            }
+        } else {
+            var rawTileWidth2: Float = spr3.rawTile.width;
+            var rawTileHeight2: Float = spr3.rawTile.height;
+            var213 = new h2d.col.IPoint();
+            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var213.x = -Std.int(spr3.pivot.coordX);
+                var213.y = -Std.int(spr3.pivot.coordY);
+            } else {
+                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var213.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
+                    var213.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
+                }
+            }
+        }
+        spr3.rawTile.dx = var213.x;
+        spr3.rawTile.dy = var213.y;
+        this.radius = spr3.rawTile.width >> 1;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        throw "stub: getEntityCLIDS not decompiled";
+        return en.inter.TrainingMobSpawnerStatue.__eclids;
     }
 
     public override function getCLID(): Int {
-        throw "stub: getCLID not decompiled";
+        return en.inter.TrainingMobSpawnerStatue.__clid;
     }
 
     public override function unserializeInit(): Void {
+        super.unserializeInit();
+        this.trainingMobs = ([] : Array<{ var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>);
+        this.offsetY = 0.5;
     }
 
-    public override function unserialize(arg0: hxbit.Serializer): Void {
+    public override function unserialize(__ctx: hxbit.Serializer): Void {
+        super.unserialize(__ctx);
     }
 }

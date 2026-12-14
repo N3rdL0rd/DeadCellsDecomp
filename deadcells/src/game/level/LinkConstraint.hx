@@ -1,17 +1,17 @@
+// This file has been completely decompiled.
 package level;
 
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
 enum LinkConstraint {
-	All;
-	NeverDown;
-	NeverUp;
-	NeverRight;
-	NeverLeft;
-	HorizontalOnly;
-	VerticalOnly;
-	HorizontalLevelDirOnly;
-	RightOnly;
-	LeftOnly;
-	UpOnly;
-	DownOnly;
+    @possibilities(4) All;
+    @possibilities(3) NeverDown;
+    @possibilities(3) NeverUp;
+    @possibilities(3) NeverRight;
+    @possibilities(3) NeverLeft;
+    @possibilities(2) HorizontalOnly;
+    @possibilities(2) VerticalOnly;
+    @possibilities(1) HorizontalLevelDirOnly;
+    @possibilities(1) RightOnly;
+    @possibilities(1) LeftOnly;
+    @possibilities(1) UpOnly;
+    @possibilities(1) DownOnly;
 }

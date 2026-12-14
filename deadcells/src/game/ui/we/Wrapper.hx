@@ -1,15 +1,27 @@
+// This file has been completely decompiled.
 package ui.we;
 
-class Wrapper extends ui.WindowElement {
+import ui.Window;
+import ui.WindowElement;
+
+class Wrapper extends WindowElement {
     public var element: h2d.Flow;
 
-    public function new(arg0: ui.Window = null, arg1: h2d.Flow = null, arg2: Bool = false) {
-        super();
+    public function new(w: Window, s: h2d.Flow, center: Bool) {
+        super(w);
+        this.element = s;
+        this.contentWrapper.addChild(this.element);
+        if (center) {
+            this.contentWrapper.set_horizontalAlign(h2d.FlowAlign.Middle);
+        }
     }
 
     public override function beforeReflow(): Void {
+        this.onBeforeReflow();
+        this.element.reflow();
+        super.beforeReflow();
     }
 
-    public function onBeforeReflow(): Void {
+    public dynamic function onBeforeReflow(): Void {
     }
 }

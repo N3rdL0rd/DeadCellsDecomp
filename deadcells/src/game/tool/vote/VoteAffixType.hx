@@ -1,7 +1,7 @@
+// This file has been completely decompiled.
 package tool.vote;
 
-// enum recovered from hlboot.dat via crashlink.
 enum VoteAffixType {
-	Affix;
-	Tier;
+    Affix;
+    Tier;
 }

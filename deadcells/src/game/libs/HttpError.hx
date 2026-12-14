@@ -1,10 +1,10 @@
+// This file has been completely decompiled.
 package libs;
 
-// enum recovered from hlboot.dat via crashlink.
 enum HttpError {
-	NetworkError(p0:String);
-	InternalError(p0:String);
-	ServerError(p0:String);
-	ProtocolError(p0:String);
-	Goto(p0:String);
+    NetworkError(arg0: String);
+    InternalError(arg0: String);
+    ServerError(arg0: String);
+    ProtocolError(arg0: String);
+    Goto(arg0: String);
 }

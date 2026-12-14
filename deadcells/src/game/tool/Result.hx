@@ -1,7 +1,7 @@
+// This file has been completely decompiled.
 package tool;
 
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
 enum Result {
-	Error(p0:Dynamic);
-	Data(p0:Dynamic);
+    Error(arg0: String);
+    Data(arg0: Dynamic);
 }

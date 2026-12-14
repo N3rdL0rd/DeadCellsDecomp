@@ -1,31 +1,64 @@
+// This file has been completely decompiled.
 package level.struct;
 
-class ModedLevel extends level.LevelStruct {
-    public static var nextLevel: String;
+import level.RoomNode;
+import libs.Rand;
 
-    public function new(user: User, level: Dynamic, rng: libs.Rand) {
-        super(user, level, rng);
+class ModedLevel extends level.LevelStruct {
+    public static var nextLevel: String = "";
+
+    public function new(user: User, level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, rng: Rand) {
+        super(user, level_, rng);
         var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
         scriptManager.initLevelStruct(this);
     }
 
-
-    public override function buildMainRooms(): level.RoomNode {
-        throw "stub: buildMainRooms not decompiled";
+    public override function buildMainRooms(): RoomNode {
+        var startNode: RoomNode;
+        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
+        if (scriptManager.doesOverrideStructure()) {
+            scriptManager.struct.callBuildMainRooms();
+            startNode = this.nodes.get("start");
+            if (startNode == null || startNode.rType != "Entrance") {
+                throw "You have to create a RoomNode with type \"Entrance\" named \"start\".";
+            }
+        } else {
+            startNode = super.createNode("Entrance", null, null, "start");
+            super.createExit("PrisonCourtyard", null, null, "exit").set_parent(startNode);
+            return this.nodes.get("start");
+        }
+        return startNode;
     }
 
     public override function buildSecondaryRooms(): Void {
+        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildSecondaryRooms()) {
+            super.buildSecondaryRooms();
+        }
     }
 
-    public override function buildTriggeredDoors(arg0: Array<Dynamic>): Void {
+    public override function buildTriggeredDoors(_combatRooms: Array<Dynamic>): Void {
+        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildTriggeredDoors(cast _combatRooms)) {
+            super.buildTriggeredDoors(cast _combatRooms);
+        }
     }
 
     public override function buildTimedDoors(): Void {
+        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildTimedDoors()) {
+            super.buildTimedDoors();
+        }
     }
 
     public override function addTeleports(): Void {
+        if (!tool.mod.script.ScriptManager.get_instance().struct.callAddTeleports()) {
+            super.addTeleports();
+        }
     }
 
     public override function finalize(): Void {
+        if (!tool.mod.script.ScriptManager.get_instance().struct.callFinalize()) {
+            super.finalize();
+        }
+        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
+        scriptManager.releaseLevelStruct();
     }
 }

@@ -1,6 +1,9 @@
+// This file has been completely decompiled.
 package light;
 
-// TODO: definition not present in hlboot.dat; placeholder pending recovery from Haxe source.
-class BlendFilter {
-	public function new() {}
+enum BlendFilter {
+    OnlyOpaque;
+    OnlyTransp;
+    OnlyBg;
+    All;
 }

@@ -1,5 +1,10 @@
+// This file has been completely decompiled.
 package tool;
 
-// TODO: enum-abstract inlined to Int in bytecode; real constructor values need recovery from Haxe source/CDB.
-enum abstract DLCId(Int) {
+enum DLCId {
+    RiseOfTheGiant;
+    BadSeed;
+    FatalFalls;
+    TheQueenAndTheSea;
+    Purple;
 }

@@ -1,31 +1,3 @@
-# Motion Twin forks - these are the actual libraries Dead Cells was built
-# against (see docs/oss_match_report.md). Prefer these over generic upstream.
---cmd haxelib --always git heaps https://github.com/motion-twin/heaps.git master
---cmd haxelib --always git castle https://github.com/motion-twin/castle.git
---cmd haxelib --always git hscript https://github.com/motion-twin/hscript.git
---cmd haxelib --always git hxbit https://github.com/motion-twin/hxbit.git
---cmd haxelib --always git format https://github.com/motion-twin/format.git
---cmd haxelib --always git hlsteam https://github.com/motion-twin/hlsteam.git
---cmd haxelib --always git hlchroma https://github.com/motion-twin/hlchroma.git
-
-# Aseprite
---cmd haxelib --always install ase
---cmd haxelib --always git heaps-aseprite https://github.com/deepnight/heaps-aseprite.git
-
-# Heaps platform backends (generic upstream, no motion-twin fork found)
---cmd haxelib --always git hlsdl https://github.com/HaxeFoundation/hashlink.git master libs/sdl
---cmd haxelib --always git hldx https://github.com/HaxeFoundation/hashlink.git master libs/directx
-
-# Deepnight
---cmd haxelib --always install redistHelper
---cmd haxelib --always git ldtk-haxe-api https://github.com/deepnight/ldtk-haxe-api.git
---cmd haxelib --always git deepnightLibs https://github.com/deepnight/deepnightLibs.git
-
-# Haxe 4.3 compat patches - the motion-twin/heaps and hxbit forks predate several
-# Haxe 4.x language/macro-API changes (see ../patches/*.patch and docs/notes.md).
-# git apply is idempotent-safe here since these forks are freshly (re)cloned above.
---cmd git -C `haxelib libpath heaps` apply ../patches/heaps-haxe4.3-compat.patch
---cmd git -C `haxelib libpath hxbit` apply ../patches/hxbit-haxe4.3-compat.patch
-
-# Done
---cmd haxelib list
+# Install and patch the upstream libraries for Haxe 4.0.5.
+# Run from the repository root: bash tools/setup_haxe405_libs.sh
+--cmd bash ../tools/setup_haxe405_libs.sh

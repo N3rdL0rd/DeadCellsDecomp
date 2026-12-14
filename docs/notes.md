@@ -1,47 +1,61 @@
 # WIP Notes
 
-This document contains some random ideas that I had while decompiling stuff. Eventually, these will all be transferred to their own files.
+Contributor notes on source layout, library provenance, and decompilation conventions.
 
-- After a file is decompiled fully, it should be marked as complete by placing a comment on the first line: `// This file has been completely decompiled.`
+## Completion marker
 
-## Modules
+Mark a file as complete with this comment on its first line:
 
-`achievements`: Achievements
-`cine`: Cinematics
-`critter`: Basic critters (bat, crow, rat)
-`en`: Entities
-`level`: Level-related stuff
-`libs`: Various external classes and functions, maybe from other source trees
-`light`: Lighting classes (apparently not using Heaps PBR)
-`parallax`: Parallax, duh
-`pow`: Powers, affixes
-`pr`: Processes for `libs.Process`
+```haxe
+// This file has been completely decompiled.
+```
 
+`tools/build_site.py` counts files carrying this marker.
 
-## Open-Source Libraries
+## Packages
 
-**The `motion-twin` GitHub org hosts its own forks of most of these — use those, not generic upstream, as the primary reference source.** `motion-twin/heaps` even has a branch named `dc_v10` (Dead Cells v1.0, dated Nov 2018) that's the single best-matching *source* for h2d/h3d/hxd/hxsl for manual comparison while decompiling (wins 84/140 files in the auto-generated report below). Note this is separate from what's actually linked at **compile time**: `setup.hxml` pulls `heaps`'s `master` branch instead, since `dc_v10` predates Haxe's `haxe.macro.Binop`/`FunctionKind` changes (added in 4.3) and fails to compile under a modern Haxe compiler — `dc_v10` is still the better reference to *read*, just not what gets built against.
+- `achievements`: Achievements
+- `cine`: Cinematics
+- `critter`: Basic critters (bat, crow, rat)
+- `en`: Entities
+- `level`: Level-related code
+- `libs`: Helper and process classes, including Motion Twin copies of deepnightLibs code
+- `light`: Lighting classes
+- `parallax`: Parallax
+- `pow`: Powers and affixes
+- `pr`: Processes for `libs.Process`
+- `tool`: Tools, weapons, and gameplay helpers
+- `ui`: Interface classes
 
-- https://github.com/motion-twin/heaps — see branch `dc_v10` specifically, and other branches (`h3d_mt`, `dx_pad`, `webgl`, etc.) for platform-specific variants
+## Open-source libraries
+
+Dead Cells uses several open-source Haxe libraries, mostly from the Motion Twin GitHub organization.
+
+### Compile-time layout
+
+The matching build targets Haxe 4.0.5.
+
+- `castle` (`cdb`), `hscript`, and `hlsteam` are linked with `-lib` from patched upstream clones. Their patches are in `patches/castle-haxe405.patch`, `patches/hscript-haxe405.patch`, and `patches/hlsteam-haxe405.patch`. `tools/setup_haxe405_libs.sh` pins the matching commits and applies those patches.
+- `h2d`, `h3d`, `hxd`, `hxsl`, `format`, `sdl`, and `hxbit` currently come from decompiled source copies under `deadcells/src/vendor`. The upstream versions of these packages use macros or inlining that cause excessive compiler memory use during HashLink code generation on this codebase. Replacing the vendored copies with patched upstream libraries is planned for later.
+
+`libs`, `spine`, and `tiled` are game-specific or not matched safely to upstream libraries, so their source remains in `deadcells/src/game` where present.
+
+### Reference repositories
+
+- https://github.com/motion-twin/heaps - includes the `dc_v10` branch for Dead Cells v1.0-era h2d/h3d/hxd/hxsl reference, plus branches such as `h3d_mt`, `dx_pad`, and `webgl`
 - https://github.com/motion-twin/hxbit
 - https://github.com/motion-twin/hscript
-- https://github.com/motion-twin/castle (cdb module lives at `cdb/` in this repo)
+- https://github.com/motion-twin/castle - includes the `cdb` module
 - https://github.com/motion-twin/format
 - https://github.com/motion-twin/hlsteam
-- https://github.com/motion-twin/hlchroma (windows only; only 2 files — `chroma/ChromaEffect.hx` and `chroma/effects/ChromaBlinkEffect.hx` are Dead Cells' own effect model built on top of it, no upstream match)
+- https://github.com/motion-twin/hlchroma - Windows-only chroma bindings
 - https://github.com/motion-twin/hldiscord
-- https://github.com/motion-twin/deadcells_mods_samples — official modding sample repo (level-layout hscript samples for the mod API). Not engine source, not used for match scoring, but a useful reference for how `en`/`level`-family classes get scripted externally.
-- https://github.com/HaxeFoundation/hashlink/tree/master/libs/directx/dx (directX, windows only — no motion-twin fork found)
-- https://github.com/deepnight/deepnightLibs — `libs.Process`, `libs.Cooldown`, `libs.Delayer`, `libs.RandDeck`/`RandList`/`RandMap` all match content-wise, BUT the stub package is `libs.*` while deepnightLibs' own package is `dn.*` — Motion Twin copy-pasted and renamed the namespace rather than depending on it directly, so **do not delete `deadcells/src/game/libs/*` or add a `-lib` swap for it**; these files still need real decompilation, just with deepnightLibs as a reference while filling in bodies.
-- `libs/signals/{Signal,Signal1,Signal2,BaseSignal}` — searched and ruled out: `massiveinteractive/msignal`, `peteshand/signals` (the two libraries the `robotlegs` Signal wrapper points at), and deepnightLibs. None have `BaseSignal`, chainable `priority()`/`repeat()`, `fireOnAdd`, or `dispatchCallback1/2/3`. No further leads — treat as bespoke Motion Twin code needing manual decompilation.
-- `tiled/{TmxGroupLayer,TmxLayerIterator,TmxBaseObject}` — checked the major Haxe Tiled libraries (`Yanrishatum/haxe-format-tiled`, `Yanrishatum/tiledhx`, `HaxePunk/tiled`); none use this class naming (they use `TmxObjectGroup`, `TmxLayer`, `TmxMap`, etc.). No further leads — treat as bespoke, needs manual decompilation. Only 3 files, small enough that this isn't a big loss.
-- `spine/` — best lead is https://github.com/nadako/hxspine (an older independent Haxe Spine port, NOT the official `EsotericSoftware/spine-runtimes` `spine-haxe`, which didn't exist until Sept 2023 — years after Dead Cells shipped). ~0.64 identifier overlap; package name (`spine`) matches exactly, but the overlap isn't high enough to safely delete-and-relink like the vendored libs below — left as-is for now, decompile by hand using hxspine as a reference.
-- See `docs/oss_match_report.md` for the full per-file, auto-generated match/confidence table.
+- https://github.com/motion-twin/deadcells_mods_samples - official modding samples; useful for understanding how `en` and `level` classes are scripted externally
+- https://github.com/HaxeFoundation/hashlink/tree/master/libs/directx/dx - DirectX bindings
 
-## Vendored trees removed from this repo
+### Library-specific notes
 
-The following packages were **100% matched** (exact package namespace, high identifier overlap) to real upstream libraries and their local stub trees have been deleted — they're now pulled in via `-lib` in `deadcells/_base.hxml` / `build.directx.hxml`, sourced from `deadcells/setup.hxml` (motion-twin forks, `heaps` on the `master` branch — see note above on why `master` rather than `dc_v10` is what's actually built against):
-
-`h2d`, `h3d`, `hxd`, `hxsl` (→ `-lib heaps`), `hxbit` (→ `-lib hxbit`), `hscript` (→ `-lib hscript`), `format` (→ `-lib format`), `cdb` (→ `-lib castle`), `steam` (→ `-lib hlsteam`, directx build only), `dx` (→ `-lib hldx`, directx build only, generic HaxeFoundation/hashlink since no motion-twin fork exists for it).
-
-`chroma`, `libs`, `spine`, `tiled` were deliberately **kept** — either genuinely Dead Cells-original code (`chroma`), a renamed/copied vendor tree that can't be swapped for a `-lib` without breaking imports (`libs`), or not confident enough matches to safely delete (`spine`, `tiled`).
+- `libs.Process`, `libs.Cooldown`, `libs.Delayer`, `libs.RandDeck`, `libs.RandList`, and `libs.RandMap` correspond to deepnightLibs content, but Dead Cells uses the `libs.*` package instead of deepnightLibs' `dn.*` namespace. Keep them under `deadcells/src/game/libs`; use deepnightLibs as a reference for decompiling them.
+- `libs/signals/{Signal,Signal1,Signal2,BaseSignal}` do not match `msignal`, `signals`, or deepnightLibs. Treat them as bespoke Motion Twin code.
+- `tiled/{TmxGroupLayer,TmxLayerIterator,TmxBaseObject}` do not match the common Haxe Tiled libraries and need manual attention.
+- `spine/` has partial identifier overlap with older `hxspine`, but not enough to replace with an external dependency; treat it as decompiled source to verify manually.

@@ -1,8 +1,28 @@
+// This file has been completely decompiled.
 package spine.support.utils;
-class Array_Impl_ {
-    public static function copyFloats(arg0: Array<Float>, arg1: Int, arg2: Array<Float>, arg3: Int, arg4: Int): Void {
+
+abstract Array(Dynamic) from Dynamic to Dynamic {
+    public static function copyFloats(src: std.Array<Float>, srcPos: Int, dest: std.Array<Float>, destPos: Int, length: Int): Void {
+        var srcIndex: Int = srcPos;
+        var destIndex: Int = destPos;
+        var end: Int = length + srcPos;
+        while (srcIndex < end) {
+            var val: Float = src[srcIndex];
+            dest[destIndex] = val;
+            srcIndex++;
+            destIndex++;
+        }
     }
 
-    public static function copy(arg0: Array<Dynamic>, arg1: Int, arg2: Array<Dynamic>, arg3: Int, arg4: Int): Void {
+    public static function copy<T>(src: std.Array<T>, srcPos: Int, dest: std.Array<T>, destPos: Int, length: Int): Void {
+        var srcIndex: Int = srcPos;
+        var destIndex: Int = destPos;
+        var end: Int = length + srcPos;
+        while (srcIndex < end) {
+            var val: Dynamic = src[srcIndex];
+            dest[destIndex] = val;
+            srcIndex++;
+            destIndex++;
+        }
     }
 }

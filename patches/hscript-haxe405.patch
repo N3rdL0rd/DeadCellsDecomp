@@ -1,0 +1,1475 @@
+diff --git a/Test.hx b/Test.hx
+--- a/Test.hx
++++ b/Test.hx
+@@ -8,7 +8,7 @@
+ import haxe.unit.*;
+ 
+ class Test extends TestCase {
+-	function assertScript(x,v:Dynamic,?vars : Dynamic, allowTypes=false, ?pos:haxe.PosInfos) {
++	public function assertScript(x,v:Dynamic,?vars : Dynamic, allowTypes=false, ?pos:haxe.PosInfos) {
+ 		var p = new hscript.Parser();
+ 		p.allowTypes = allowTypes;
+ 		var program = p.parseString(x);
+@@ -22,7 +22,7 @@
+ 		assertEquals(v, ret, pos);
+ 	}
+ 
+-	function test():Void {
++	public function test():Void {
+ 		assertScript("0",0);
+ 		assertScript("0xFF", 255);
+ 		#if !(php || python)
+@@ -112,7 +112,7 @@
+ 		assertScript("var f:(x:Int)->(Int, Int)->Int = (x:Int) -> (y:Int, z:Int) -> x + y + z; f(3)(1, 2)", 6, null, true);
+ 	}
+ 
+-	function testMap():Void {
++	public function testMap():Void {
+ 		var objKey = { ok:true };
+ 		var vars = {
+ 			stringMap: ["foo" => "Foo", "bar" => "Bar"],
+@@ -162,7 +162,7 @@
+ 		assertScript('var newMap = [{a:"a"}=>"foo", objKey=>"bar"]; newMap[objKey];', 'bar', vars);
+ 	}
+ 
+-	static function main() {
++	public static function main() {
+ 		#if ((haxe_ver < 4) && php)
+ 		// uncaught exception: The each() function is deprecated. This message will be suppressed on further calls (errno: 8192)
+ 		// in file: /Users/travis/build/andyli/hscript/bin/lib/Type.class.php line 178
+diff --git a/flash/Install.hx b/flash/Install.hx
+--- a/flash/Install.hx
++++ b/flash/Install.hx
+@@ -6,7 +6,7 @@
+ 
+ class Install {
+ 	// https://www.adobe.com/support/flashplayer/downloads.html
+-	static var fpDownload(default, never) = switch (systemName()) {
++	public static var fpDownload(default, never) = switch (systemName()) {
+ 		case "Linux":
+ 			"http://fpdownload.macromedia.com/pub/flashplayer/updaters/26/flash_player_sa_linux_debug.x86_64.tar.gz";
+ 		case "Mac":
+@@ -17,7 +17,7 @@
+ 			throw "unsupported system";
+ 	}
+ 	// https://helpx.adobe.com/flash-player/kb/configure-debugger-version-flash-player.html
+-	static var mmcfg(default, never) = switch (systemName()) {
++	public static var mmcfg(default, never) = switch (systemName()) {
+ 		case "Linux":
+ 			Path.join([getEnv("HOME"), "mm.cfg"]);
+ 		case "Mac":
+@@ -28,7 +28,7 @@
+ 			throw "unsupported system";
+ 	}
+ 	// http://help.adobe.com/en_US/ActionScript/3.0_ProgrammingAS3/WS5b3ccc516d4fbf351e63e3d118a9b90204-7c95.html
+-	static var fpTrust(default, never) = switch (systemName()) {
++	public static var fpTrust(default, never) = switch (systemName()) {
+ 		case "Linux":
+ 			Path.join([getEnv("HOME"), ".macromedia/Flash_Player/#Security/FlashPlayerTrust"]);
+ 		case "Mac":
+@@ -38,7 +38,7 @@
+ 		case _:
+ 			throw "unsupported system";
+ 	}
+-	static function main() {
++	public static function main() {
+ 		switch (systemName()) {
+ 			case "Linux":
+ 				// Download and unzip flash player
+@@ -66,14 +66,14 @@
+ 		createDirectory(fpTrust);
+ 		saveContent(Path.join([fpTrust, "test.cfg"]), getCwd());
+ 	}
+-	static function download(url:String, saveAs:String):Void {
++	public static function download(url:String, saveAs:String):Void {
+ 		var http = new Http(url);
+ 		http.onError = function(e) {
+ 			throw e;
+ 		};
+ 		http.customRequest(false, write(saveAs));
+ 	}
+-	static function createDirectory(dir:String):Void {
++	public static function createDirectory(dir:String):Void {
+ 		try {
+ 			sys.FileSystem.createDirectory(dir);
+ 		} catch(e:Dynamic) {
+diff --git a/flash/Run.hx b/flash/Run.hx
+--- a/flash/Run.hx
++++ b/flash/Run.hx
+@@ -5,7 +5,7 @@
+ 
+ class Run {
+ 	// https://helpx.adobe.com/flash-player/kb/configure-debugger-version-flash-player.html
+-	static var flashlog(default, never) = switch (systemName()) {
++	public static var flashlog(default, never) = switch (systemName()) {
+ 		case "Linux":
+ 			Path.join([getEnv("HOME"), ".macromedia/Flash_Player/Logs/flashlog.txt"]);
+ 		case "Mac":
+@@ -15,7 +15,7 @@
+ 		case _:
+ 			throw "unsupported system";
+ 	}
+-	static function main() {
++	public static function main() {
+ 		var args = args();
+ 		var swf = args[0];
+ 		var exitCode = switch (systemName()) {
+diff --git a/hscript/Async.hx b/hscript/Async.hx
+--- a/hscript/Async.hx
++++ b/hscript/Async.hx
+@@ -30,21 +30,21 @@
+ 
+ class Async {
+ 
+-	var definedVars : Array<{ n : String, prev : Null<VarMode> }>;
+-	var vars : Map<String,VarMode>;
+-	var currentFun : String;
+-	var currentLoop : Expr;
+-	var currentBreak : Expr -> Expr;
+-	var uid = 0;
++	public var definedVars : Array<{ n : String, prev : Null<VarMode> }>;
++	public var vars : Map<String,VarMode>;
++	public var currentFun : String;
++	public var currentLoop : Expr;
++	public var currentBreak : Expr -> Expr;
++	public var uid = 0;
+ 
+-	static var nullExpr : Expr = #if hscriptPos { e : null, pmin : 0, pmax : 0, origin : "<null>", line : 0 } #else null #end;
+-	static var nullId = mk(EIdent("null"), nullExpr);
++	public static var nullExpr : Expr = #if hscriptPos { e : null, pmin : 0, pmax : 0, origin : "<null>", line : 0 } #else null #end;
++	public static var nullId = mk(EIdent("null"), nullExpr);
+ 
+-	inline static function expr( e : Expr ) {
++	public inline static function expr( e : Expr ) {
+ 		return #if hscriptPos e.e #else e #end;
+ 	}
+ 
+-	inline static function mk( e, inf : Expr ) : Expr {
++	public inline static function mk( e, inf : Expr ) : Expr {
+ 		return #if hscriptPos { e : e, pmin : inf.pmin, pmax : inf.pmax, origin : inf.origin, line : inf.line } #else e #end;
+ 	}
+ 
+@@ -56,10 +56,10 @@
+ 		- @split [ e1, e2, e3 ] is transformed to split(function(_) ...rest, [e1, e2, e3]) which
+ 		  should execute asynchronously all expressions - until they return - before continuing the execution
+ 		- for(i in v) block; loops are translated to the following:
+-			var _i = makeIterator(v);
+-			function _loop() {
++			public var _i = makeIterator(v);
++			public function _loop() {
+ 				if( !_i.hasNext() ) return;
+-				var v = _i.next();
++				public var v = _i.next();
+ 				block(function(_) _loop());
+ 			}
+ 			_loop()
+@@ -88,12 +88,12 @@
+ 		}
+ 	}
+ 
+-	function defineVar( v : String, mode ) {
++	public function defineVar( v : String, mode ) {
+ 		definedVars.push({ n : v, prev : vars.get(v) });
+ 		vars.set(v, mode);
+ 	}
+ 
+-	function lookupFunctions( el : Array<Expr> ) {
++	public function lookupFunctions( el : Array<Expr> ) {
+ 		for( e in el )
+ 			switch( expr(e) ) {
+ 			case EFunction(_, _, name, _) if( name != null ): defineVar(name, Defined);
+@@ -102,7 +102,7 @@
+ 			}
+ 	}
+ 
+-	function buildSync( e : Expr, exit : Expr ) : Expr {
++	public function buildSync( e : Expr, exit : Expr ) : Expr {
+ 		switch( expr(e) ) {
+ 		case EFunction(_,_,name,_):
+ 			if( name != null )
+@@ -142,42 +142,42 @@
+ 		definedVars = [];
+ 	}
+ 
+-	function ignore(?e) : Expr {
++	public function ignore(?e) : Expr {
+ 		var inf = e == null ? nullExpr : e;
+ 		return fun("_", block(e == null ? [] : [e],inf));
+ 	}
+ 
+-	inline function ident(str, e) {
++	public inline function ident(str, e) {
+ 		return mk(EIdent(str), e);
+ 	}
+ 
+-	inline function fun(arg:String, e, ?name) {
++	public inline function fun(arg:String, e, ?name) {
+ 		return mk(EFunction([{ name : arg, t : null }], e, name), e);
+ 	}
+ 
+-	inline function funs(arg:Array<String>, e, ?name) {
++	public inline function funs(arg:Array<String>, e, ?name) {
+ 		return mk(EFunction([for( a in arg ) { name : a, t : null }], e, name), e);
+ 	}
+ 
+-	inline function block(arr:Array<Expr>, e) {
++	public inline function block(arr:Array<Expr>, e) {
+ 		if( arr.length == 1 && expr(arr[0]).match(EBlock(_)) )
+ 			return arr[0];
+ 		return mk(EBlock(arr), e);
+ 	}
+ 
+-	inline function field(e, f, inf) {
++	public inline function field(e, f, inf) {
+ 		return mk(EField(e, f), inf);
+ 	}
+ 
+-	inline function binop(op, e1, e2, inf) {
++	public inline function binop(op, e1, e2, inf) {
+ 		return mk(EBinop(op, e1, e2), inf);
+ 	}
+ 
+-	inline function call(e, args, inf) {
++	public inline function call(e, args, inf) {
+ 		return mk(ECall(e, args), inf);
+ 	}
+ 
+-	function retNull(e:Expr,?pos) : Expr {
++	public function retNull(e:Expr,?pos) : Expr {
+ 		switch( expr(e) ) {
+ 		case EFunction([{name:"_"}], e, _, _): return e;
+ 		default:
+@@ -185,7 +185,7 @@
+ 		return call(e, [nullId], pos == null ? e : pos);
+ 	}
+ 
+-	function makeCall( ecall, args : Array<Expr>, rest : Expr, exit, sync = false ) {
++	public function makeCall( ecall, args : Array<Expr>, rest : Expr, exit, sync = false ) {
+ 		var names = [for( i in 0...args.length ) "_a"+uid++];
+ 		var rargs = [for( i in 0...args.length ) ident(names[i],ecall)];
+ 		if( !sync )
+@@ -199,15 +199,15 @@
+ 		return rest;
+ 	}
+ 
+-	var syncFlag : Bool;
++	public var syncFlag : Bool;
+ 
+-	function isSync( e : Expr ) {
++	public function isSync( e : Expr ) {
+ 		syncFlag = true;
+ 		checkSync(e);
+ 		return syncFlag;
+ 	}
+ 
+-	function checkSync( e : Expr ) {
++	public function checkSync( e : Expr ) {
+ 		if( !syncFlag )
+ 			return;
+ 		switch( expr(e) ) {
+@@ -222,11 +222,11 @@
+ 		}
+ 	}
+ 
+-	function saveVars() {
++	public function saveVars() {
+ 		return definedVars.length;
+ 	}
+ 
+-	function restoreVars(k) {
++	public function restoreVars(k) {
+ 		while( definedVars.length > k ) {
+ 			var v = definedVars.pop();
+ 			if( v.prev == null ) vars.remove(v.n) else vars.set(v.n, v.prev);
+@@ -480,7 +480,7 @@
+ 		callValue(v, args, onResult, vthis);
+ 	}
+ 
+-	function split( rest : Dynamic -> Void, args : Array<Dynamic> ) {
++	public function split( rest : Dynamic -> Void, args : Array<Dynamic> ) {
+ 		if( args.length == 0 )
+ 			rest(null);
+ 		else {
+@@ -493,7 +493,7 @@
+ 		}
+ 	}
+ 
+-	override function fcall( o : Dynamic, f : String, args : Array<Dynamic> ) : Dynamic {
++	public override function fcall( o : Dynamic, f : String, args : Array<Dynamic> ) : Dynamic {
+ 		var m = Reflect.field(o, f);
+ 		if( m == null ) {
+ 			if( f.substr(0, 2) == "a_" ) {
+diff --git a/hscript/Bytes.hx b/hscript/Bytes.hx
+--- a/hscript/Bytes.hx
++++ b/hscript/Bytes.hx
+@@ -24,14 +24,14 @@
+ 
+ class Bytes {
+ 
+-	var bin : haxe.io.Bytes;
+-	var bout : haxe.io.BytesBuffer;
+-	var pin : Int;
+-	var hstrings : #if haxe3 Map<String,Int> #else Hash<Int> #end;
+-	var strings : Array<String>;
+-	var nstrings : Int;
++	public var bin : haxe.io.Bytes;
++	public var bout : haxe.io.BytesBuffer;
++	public var pin : Int;
++	public var hstrings : #if haxe3 Map<String,Int> #else Hash<Int> #end;
++	public var strings : Array<String>;
++	public var nstrings : Int;
+ 
+-	function new( ?bin ) {
++	public function new( ?bin ) {
+ 		this.bin = bin;
+ 		pin = 0;
+ 		bout = new haxe.io.BytesBuffer();
+@@ -40,7 +40,7 @@
+ 		nstrings = 1;
+ 	}
+ 
+-	function doEncodeString( v : String ) {
++	public function doEncodeString( v : String ) {
+ 		var vid = hstrings.get(v);
+ 		if( vid == null ) {
+ 			if( nstrings == 256 ) {
+@@ -57,7 +57,7 @@
+ 			bout.addByte(vid);
+ 	}
+ 
+-	function doDecodeString() {
++	public function doDecodeString() {
+ 		var id = bin.get(pin++);
+ 		if( id == 0 ) {
+ 			var len = bin.get(pin);
+@@ -71,11 +71,11 @@
+ 		return strings[id];
+ 	}
+ 
+-	function doEncodeInt(v: Int) {
++	public function doEncodeInt(v: Int) {
+ 		bout.addInt32(v);
+ 	}
+ 
+-	function doEncodeConst( c : Const ) {
++	public function doEncodeConst( c : Const ) {
+ 		switch( c ) {
+ 		case CInt(v):
+ 			if( v >= 0 && v <= 255 ) {
+@@ -103,13 +103,13 @@
+ 		}
+ 	}
+ 
+-	function doDecodeInt() {
++	public function doDecodeInt() {
+ 		var i = bin.getInt32(pin);
+ 		pin += 4;
+ 		return i;
+ 	}
+ 
+-	function doDecodeConst() {
++	public function doDecodeConst() {
+ 		return switch( bin.get(pin++) ) {
+ 		case 0:
+ 			CInt(bin.get(pin++));
+@@ -132,7 +132,7 @@
+ 		}
+ 	}
+ 
+-	function doEncode( e : Expr ) {
++	public function doEncode( e : Expr ) {
+ 		#if hscriptPos
+ 		doEncodeString(e.origin);
+ 		doEncodeInt(e.line);
+@@ -251,7 +251,7 @@
+ 		}
+ 	}
+ 
+-	function doDecode() : Expr {
++	public function doDecode() : Expr {
+ 	#if hscriptPos
+ 		if (bin.get(pin) == 255) {
+ 			pin++;
+@@ -261,7 +261,7 @@
+ 		var line = doDecodeInt();
+ 		return { e : _doDecode(), pmin : 0, pmax : 0, origin : origin, line : line };
+ 	}
+-	function _doDecode() : ExprDef {
++	public function _doDecode() : ExprDef {
+ 	#end
+ 		return switch( bin.get(pin++) ) {
+ 		case 0:
+diff --git a/hscript/Checker.hx b/hscript/Checker.hx
+--- a/hscript/Checker.hx
++++ b/hscript/Checker.hx
+@@ -40,31 +40,31 @@
+ }
+ 
+ typedef CNamedType = {
+-	var name : String;
+-	var params : Array<TType>;
++	public var name : String;
++	public var params : Array<TType>;
+ }
+ 
+ typedef CClass = {> CNamedType,
+-	@:optional var superClass : TType;
+-	@:optional var constructor : CField;
+-	var fields : Map<String,CField>;
+-	var statics : Map<String,CField>;
++	@:optional public var superClass : TType;
++	@:optional public var constructor : CField;
++	public var fields : Map<String,CField>;
++	public var statics : Map<String,CField>;
+ }
+ 
+ typedef CField = {
+-	var isPublic : Bool;
+-	var complete : Bool;
+-	var params : Array<TType>;
+-	var name : String;
+-	var t : TType;
++	public var isPublic : Bool;
++	public var complete : Bool;
++	public var params : Array<TType>;
++	public var name : String;
++	public var t : TType;
+ }
+ 
+ typedef CEnum = {> CNamedType,
+-	var constructors : Map<String,TType>;
++	public var constructors : Map<String,TType>;
+ }
+ 
+ typedef CTypedef = {> CNamedType,
+-	var t : TType;
++	public var t : TType;
+ }
+ 
+ typedef CAbstract = {> CNamedType,
+@@ -82,9 +82,9 @@
+ @:allow(hscript.Checker)
+ class CheckerTypes {
+ 
+-	var types : Map<String,CTypedecl> = new Map();
+-	var t_string : TType;
+-	var localParams : Map<String,TType>;
++	public var types : Map<String,CTypedecl> = new Map();
++	public var t_string : TType;
++	public var localParams : Map<String,TType>;
+ 
+ 	public function new() {
+ 		types = new Map();
+@@ -106,7 +106,7 @@
+ 		t_string = getType("String");
+ 	}
+ 
+-	function addXmlType(x:haxe.rtti.CType.TypeTree,todo:Array<Void->Void>) {
++	public function addXmlType(x:haxe.rtti.CType.TypeTree,todo:Array<Void->Void>) {
+ 		switch (x) {
+ 		case TPackage(name, full, subs):
+ 			for( s in subs ) addXmlType(s,todo);
+@@ -204,7 +204,7 @@
+ 		}
+ 	}
+ 
+-	function makeXmlType( t : haxe.rtti.CType.CType ) : TType {
++	public function makeXmlType( t : haxe.rtti.CType.CType ) : TType {
+ 		return switch (t) {
+ 		case CUnknown: TUnresolved("Unknown");
+ 		case CEnum(name, params): getType(name,[for( t in params ) makeXmlType(t)]);
+@@ -228,7 +228,7 @@
+ 		}
+ 	}
+ 
+-	function getType( name : String, ?args : Array<TType> ) : TType {
++	public function getType( name : String, ?args : Array<TType> ) : TType {
+ 		if( localParams != null ) {
+ 			var t = localParams.get(name);
+ 			if( t != null ) return t;
+@@ -261,11 +261,11 @@
+ class Checker {
+ 
+ 	public var types : CheckerTypes;
+-	var locals : Map<String,TType>;
+-	var globals : Map<String,TType> = new Map();
+-	var events : Map<String,TType> = new Map();
+-	var currentFunType : TType;
+-	var isCompletion : Bool;
++	public var locals : Map<String,TType>;
++	public var globals : Map<String,TType> = new Map();
++	public var events : Map<String,TType> = new Map();
++	public var currentFunType : TType;
++	public var isCompletion : Bool;
+ 	public var allowAsync : Bool;
+ 	public var allowReturn : Null<TType>;
+ 
+@@ -290,7 +290,7 @@
+ 		return globals;
+ 	}
+ 
+-	function typeArgs( args : Array<Argument>, pos : Expr ) {
++	public function typeArgs( args : Array<Argument>, pos : Expr ) {
+ 		return [for( i in 0...args.length ) {
+ 			var a = args[i];
+ 			var at = a.t == null ? makeMono() : makeType(a.t, pos);
+@@ -333,7 +333,7 @@
+ 		return typeExpr(expr,withType);
+ 	}
+ 
+-	inline function edef( e : Expr ) {
++	public inline function edef( e : Expr ) {
+ 		#if hscriptPos
+ 		return e.e;
+ 		#else
+@@ -341,17 +341,17 @@
+ 		#end
+ 	}
+ 
+-	inline function error( msg : String, curExpr : Expr ) {
++	public inline function error( msg : String, curExpr : Expr ) {
+ 		var e = ECustom(msg);
+ 		#if hscriptPos var e = new Error(e, curExpr.pmin, curExpr.pmax, curExpr.origin, curExpr.line); #end
+ 		if( !isCompletion ) throw e;
+ 	}
+ 
+-	function saveLocals() {
++	public function saveLocals() {
+ 		return [for( k in locals.keys() ) k => locals.get(k)];
+ 	}
+ 
+-	function makeType( t : CType, e : Expr ) : TType {
++	public function makeType( t : CType, e : Expr ) : TType {
+ 		return switch (t) {
+ 		case CTPath(path, params):
+ 			var ct = types.resolve(path.join("."),params == null ? [] : [for( p in params ) makeType(t,e)]);
+@@ -395,7 +395,7 @@
+ 		}
+ 	}
+ 
+-	function linkLoop( a : TType, t : TType ) {
++	public function linkLoop( a : TType, t : TType ) {
+ 		if( t == a ) return true;
+ 		switch( t ) {
+ 		case TMono(r):
+@@ -425,7 +425,7 @@
+ 		}
+ 	}
+ 
+-	function link( a : TType, b : TType, r : { r : TType } ) {
++	public function link( a : TType, b : TType, r : { r : TType } ) {
+ 		if( linkLoop(a,b) )
+ 			return follow(b) == a;
+ 		if( b == TDynamic )
+@@ -434,7 +434,7 @@
+ 		return true;
+ 	}
+ 
+-	function typeEq( t1 : TType, t2 : TType ) {
++	public function typeEq( t1 : TType, t2 : TType ) {
+ 		if( t1 == t2 )
+ 			return true;
+ 		switch( [t1,t2] ) {
+@@ -505,7 +505,7 @@
+ 		return false;
+ 	}
+ 
+-	function tryUnify( t1 : TType, t2 : TType ) {
++	public function tryUnify( t1 : TType, t2 : TType ) {
+ 		if( t1 == t2 )
+ 			return true;
+ 		switch( [t1,t2] ) {
+@@ -587,7 +587,7 @@
+ 			error(typeStr(t1)+" should be "+typeStr(t2),e);
+ 	}
+ 
+-	function apply( t : TType, params : Array<TType>, args : Array<TType> ) {
++	public function apply( t : TType, params : Array<TType>, args : Array<TType> ) {
+ 		if( args.length != params.length ) throw "Invalid number of type parameters";
+ 		if( args.length == 0 )
+ 			return t;
+@@ -658,7 +658,7 @@
+ 		return fields;
+ 	}
+ 
+-	function getField( t : TType, f : String, e : Expr ) {
++	public function getField( t : TType, f : String, e : Expr ) {
+ 		switch( follow(t) ) {
+ 		case TInst(c, args):
+ 			var cf = c.fields.get(f);
+@@ -704,21 +704,21 @@
+ 		return null;
+ 	}
+ 
+-	function typeExprWith( expr : Expr, t : TType ) {
++	public function typeExprWith( expr : Expr, t : TType ) {
+ 		var et = typeExpr(expr, WithType(t));
+ 		unify(et, t, expr);
+ 		return t;
+ 	}
+ 
+-	function makeMono() {
++	public function makeMono() {
+ 		return TMono({r:null});
+ 	}
+ 
+-	function makeIterator(t) : TType {
++	public function makeIterator(t) : TType {
+ 		return TAnon([{ name : "next", opt : false, t : TFun([],t) }, { name : "hasNext", opt : false, t : TFun([],TBool) }]);
+ 	}
+ 
+-	function mk(e,p) : Expr {
++	public function mk(e,p) : Expr {
+ 		#if hscriptPos
+ 		return { e : e, pmin : p.pmin, pmax : p.pmax, origin : p.origin, line : p.line };
+ 		#else
+@@ -726,16 +726,16 @@
+ 		#end
+ 	}
+ 
+-	function isString( t : TType ) {
++	public function isString( t : TType ) {
+ 		t = follow(t);
+ 		return t.match(TInst({name:"String"},_));
+ 	}
+ 
+-	function onCompletion( expr : Expr, t : TType ) {
++	public function onCompletion( expr : Expr, t : TType ) {
+ 		if( isCompletion ) throw new Completion(expr, t);
+ 	}
+ 
+-	function typeExpr( expr : Expr, withType : WithType ) : TType {
++	public function typeExpr( expr : Expr, withType : WithType ) : TType {
+ 		if( expr == null && isCompletion )
+ 			return switch( withType ) {
+ 			case WithType(t): t;
+diff --git a/hscript/Expr.hx b/hscript/Expr.hx
+--- a/hscript/Expr.hx
++++ b/hscript/Expr.hx
+@@ -32,11 +32,11 @@
+ 
+ #if hscriptPos
+ typedef Expr = {
+-	var e : ExprDef;
+-	var pmin : Int;
+-	var pmax : Int;
+-	var origin : String;
+-	var line : Int;
++	public var e : ExprDef;
++	public var pmin : Int;
++	public var pmax : Int;
++	public var origin : String;
++	public var line : Int;
+ }
+ enum ExprDef {
+ #else
+diff --git a/hscript/Interp.hx b/hscript/Interp.hx
+--- a/hscript/Interp.hx
++++ b/hscript/Interp.hx
+@@ -33,21 +33,21 @@
+ 
+ 	#if haxe3
+ 	public var variables : Map<String,Dynamic>;
+-	var locals : Map<String,{ r : Dynamic }>;
+-	var binops : Map<String, Expr -> Expr -> Dynamic >;
++	public var locals : Map<String,{ r : Dynamic }>;
++	public var binops : Map<String, Expr -> Expr -> Dynamic >;
+ 	#else
+ 	public var variables : Hash<Dynamic>;
+-	var locals : Hash<{ r : Dynamic }>;
+-	var binops : Hash< Expr -> Expr -> Dynamic >;
++	public var locals : Hash<{ r : Dynamic }>;
++	public var binops : Hash< Expr -> Expr -> Dynamic >;
+ 	#end
+ 
+-	var depth : Int;
+-	var inTry : Bool;
+-	var declared : Array<{ n : String, old : { r : Dynamic } }>;
+-	var returnValue : Dynamic;
++	public var depth : Int;
++	public var inTry : Bool;
++	public var declared : Array<{ n : String, old : { r : Dynamic } }>;
++	public var returnValue : Dynamic;
+ 
+ 	#if hscriptPos
+-	var curExpr : Expr;
++	public var curExpr : Expr;
+ 	#end
+ 
+ 	public function new() {
+@@ -61,7 +61,7 @@
+ 		initOps();
+ 	}
+ 
+-	private function resetVariables(){
++	public function resetVariables(){
+ 		#if haxe3
+ 		variables = new Map<String,Dynamic>();
+ 		#else
+@@ -87,7 +87,7 @@
+ 		return cast { fileName : "hscript", lineNumber : 0 };
+ 	}
+ 
+-	function initOps() {
++	public function initOps() {
+ 		var me = this;
+ 		#if haxe3
+ 		binops = new Map();
+@@ -128,7 +128,7 @@
+ 		assignOp(">>>=",function(v1,v2) return v1 >>> v2);
+ 	}
+ 
+-	function assign( e1 : Expr, e2 : Expr ) : Dynamic {
++	public function assign( e1 : Expr, e2 : Expr ) : Dynamic {
+ 		var v = expr(e2);
+ 		switch( Tools.expr(e1) ) {
+ 		case EIdent(id):
+@@ -155,12 +155,12 @@
+ 		return v;
+ 	}
+ 
+-	function assignOp( op, fop : Dynamic -> Dynamic -> Dynamic ) {
++	public function assignOp( op, fop : Dynamic -> Dynamic -> Dynamic ) {
+ 		var me = this;
+ 		binops.set(op,function(e1,e2) return me.evalAssignOp(op,fop,e1,e2));
+ 	}
+ 
+-	function evalAssignOp(op,fop,e1,e2) : Dynamic {
++	public function evalAssignOp(op,fop,e1,e2) : Dynamic {
+ 		var v;
+ 		switch( Tools.expr(e1) ) {
+ 		case EIdent(id):
+@@ -191,7 +191,7 @@
+ 		return v;
+ 	}
+ 
+-	function increment( e : Expr, prefix : Bool, delta : Int ) : Dynamic {
++	public function increment( e : Expr, prefix : Bool, delta : Int ) : Dynamic {
+ 		#if hscriptPos
+ 		curExpr = e;
+ 		var e = e.e;
+@@ -254,7 +254,7 @@
+ 		return exprReturn(expr);
+ 	}
+ 
+-	function exprReturn(e) : Dynamic {
++	public function exprReturn(e) : Dynamic {
+ 		try {
+ 			return expr(e);
+ 		} catch( e : Stop ) {
+@@ -270,7 +270,7 @@
+ 		return null;
+ 	}
+ 
+-	function duplicate<T>( h : #if haxe3 Map < String, T > #else Hash<T> #end ) {
++	public function duplicate<T>( h : #if haxe3 Map < String, T > #else Hash<T> #end ) {
+ 		#if haxe3
+ 		var h2 = new Map();
+ 		#else
+@@ -281,20 +281,20 @@
+ 		return h2;
+ 	}
+ 
+-	function restore( old : Int ) {
++	public function restore( old : Int ) {
+ 		while( declared.length > old ) {
+ 			var d = declared.pop();
+ 			locals.set(d.n,d.old);
+ 		}
+ 	}
+ 
+-	inline function error(e : #if hscriptPos ErrorDef #else Error #end, rethrow=false ) : Dynamic {
++	public inline function error(e : #if hscriptPos ErrorDef #else Error #end, rethrow=false ) : Dynamic {
+ 		#if hscriptPos var e = new Error(e, curExpr.pmin, curExpr.pmax, curExpr.origin, curExpr.line); #end
+ 		if( rethrow ) this.rethrow(e) else throw e;
+ 		return null;
+ 	}
+ 
+-	inline function rethrow( e : Dynamic ) {
++	public inline function rethrow( e : Dynamic ) {
+ 		#if hl
+ 		hl.Api.rethrow(e);
+ 		#else
+@@ -302,7 +302,7 @@
+ 		#end
+ 	}
+ 
+-	function resolve( id : String ) : Dynamic {
++	public function resolve( id : String ) : Dynamic {
+ 		var l = locals.get(id);
+ 		if( l != null )
+ 			return l.r;
+@@ -580,7 +580,7 @@
+ 		return null;
+ 	}
+ 
+-	function doWhileLoop(econd,e) {
++	public function doWhileLoop(econd,e) {
+ 		var old = declared.length;
+ 		do {
+ 			try {
+@@ -597,7 +597,7 @@
+ 		restore(old);
+ 	}
+ 
+-	function whileLoop(econd,e) {
++	public function whileLoop(econd,e) {
+ 		var old = declared.length;
+ 		while( expr(econd) == true ) {
+ 			try {
+@@ -613,7 +613,7 @@
+ 		restore(old);
+ 	}
+ 
+-	function makeIterator( v : Dynamic ) : Iterator<Dynamic> {
++	public function makeIterator( v : Dynamic ) : Iterator<Dynamic> {
+ 		#if ((flash && !flash9) || (php && !php7 && haxe_ver < '4.0.0'))
+ 		if ( v.iterator != null ) v = v.iterator();
+ 		#else
+@@ -623,7 +623,7 @@
+ 		return v;
+ 	}
+ 
+-	function forLoop(n,it,e) {
++	public function forLoop(n,it,e) {
+ 		var old = declared.length;
+ 		declared.push({ n : n, old : locals.get(n) });
+ 		var it = makeIterator(expr(it));
+@@ -642,19 +642,19 @@
+ 		restore(old);
+ 	}
+ 
+-	inline function isMap(o:Dynamic):Bool {
++	public inline function isMap(o:Dynamic):Bool {
+ 		return Std.is(o, haxe.Constraints.IMap);
+ 	}
+ 
+-	inline function getMapValue(map:Dynamic, key:Dynamic):Dynamic {
++	public inline function getMapValue(map:Dynamic, key:Dynamic):Dynamic {
+ 		return cast(map, haxe.Constraints.IMap<Dynamic, Dynamic>).get(key);
+ 	}
+ 
+-	inline function setMapValue(map:Dynamic, key:Dynamic, value:Dynamic):Void {
++	public inline function setMapValue(map:Dynamic, key:Dynamic, value:Dynamic):Void {
+ 		cast(map, haxe.Constraints.IMap<Dynamic, Dynamic>).set(key, value);
+ 	}
+ 
+-	function get( o : Dynamic, f : String ) : Dynamic {
++	public function get( o : Dynamic, f : String ) : Dynamic {
+ 		if ( o == null ) error(EInvalidAccess(f));
+ 		return {
+ 			#if php
+@@ -670,21 +670,21 @@
+ 		}
+ 	}
+ 
+-	function set( o : Dynamic, f : String, v : Dynamic ) : Dynamic {
++	public function set( o : Dynamic, f : String, v : Dynamic ) : Dynamic {
+ 		if( o == null ) error(EInvalidAccess(f));
+ 		Reflect.setProperty(o,f,v);
+ 		return v;
+ 	}
+ 
+-	function fcall( o : Dynamic, f : String, args : Array<Dynamic> ) : Dynamic {
++	public function fcall( o : Dynamic, f : String, args : Array<Dynamic> ) : Dynamic {
+ 		return call(o, get(o, f), args);
+ 	}
+ 
+-	function call( o : Dynamic, f : Dynamic, args : Array<Dynamic> ) : Dynamic {
++	public function call( o : Dynamic, f : Dynamic, args : Array<Dynamic> ) : Dynamic {
+ 		return Reflect.callMethod(o,f,args);
+ 	}
+ 
+-	function cnew( cl : String, args : Array<Dynamic> ) : Dynamic {
++	public function cnew( cl : String, args : Array<Dynamic> ) : Dynamic {
+ 		var c = Type.resolveClass(cl);
+ 		if( c == null ) c = resolve(cl);
+ 		return Type.createInstance(c,args);
+diff --git a/hscript/Macro.hx b/hscript/Macro.hx
+--- a/hscript/Macro.hx
++++ b/hscript/Macro.hx
+@@ -28,13 +28,13 @@
+ 
+ class Macro {
+ 
+-	var p : Position;
++	public var p : Position;
+ 	#if haxe3
+-	var binops : Map<String,Binop>;
+-	var unops : Map<String,Unop>;
++	public var binops : Map<String,Binop>;
++	public var unops : Map<String,Unop>;
+ 	#else
+-	var binops : Hash<Binop>;
+-	var unops : Hash<Unop>;
++	public var binops : Hash<Binop>;
++	public var unops : Hash<Unop>;
+ 	#end
+ 
+ 	public function new(pos) {
+@@ -98,20 +98,20 @@
+ 	}
+ 
+ 	#if !haxe3
+-	function isType(v:String) {
++	public function isType(v:String) {
+ 		var c0 = v.charCodeAt(0);
+ 		return c0 >= 'A'.code && c0 <= 'Z'.code;
+ 	}
+ 	#end
+ 
+-	function map < T, R > ( a : Array<T>, f : T -> R ) : Array<R> {
++	public function map < T, R > ( a : Array<T>, f : T -> R ) : Array<R> {
+ 		var b = new Array();
+ 		for( x in a )
+ 			b.push(f(x));
+ 		return b;
+ 	}
+ 
+-	function convertType( t : Expr.CType ) : ComplexType {
++	public function convertType( t : Expr.CType ) : ComplexType {
+ 		return switch( t ) {
+ 		case CTOpt(t): TOptional(convertType(t));
+ 		case CTPath(pack, args):
+diff --git a/hscript/Parser.hx b/hscript/Parser.hx
+--- a/hscript/Parser.hx
++++ b/hscript/Parser.hx
+@@ -84,29 +84,29 @@
+ 	public var resumeErrors : Bool;
+ 
+ 	// implementation
+-	var input : haxe.io.Input;
+-	var char : Int;
+-	var ops : Array<Bool>;
+-	var idents : Array<Bool>;
+-	var uid : Int = 0;
++	public var input : haxe.io.Input;
++	public var char : Int;
++	public var ops : Array<Bool>;
++	public var idents : Array<Bool>;
++	public var uid : Int = 0;
+ 
+ 	#if hscriptPos
+-	var origin : String;
+-	var readPos : Int;
+-	var tokenMin : Int;
+-	var tokenMax : Int;
+-	var oldTokenMin : Int;
+-	var oldTokenMax : Int;
+-	var tokens : List<{ min : Int, max : Int, t : Token }>;
++	public var origin : String;
++	public var readPos : Int;
++	public var tokenMin : Int;
++	public var tokenMax : Int;
++	public var oldTokenMin : Int;
++	public var oldTokenMax : Int;
++	public var tokens : List<{ min : Int, max : Int, t : Token }>;
+ 	#else
+-	static inline var p1 = 0;
+-	static inline var readPos = 0;
+-	static inline var tokenMin = 0;
+-	static inline var tokenMax = 0;
++	public static inline var p1 = 0;
++	public static inline var readPos = 0;
++	public static inline var tokenMin = 0;
++	public static inline var tokenMax = 0;
+ 	#if haxe3
+-	var tokens : haxe.ds.GenericStack<Token>;
++	public var tokens : haxe.ds.GenericStack<Token>;
+ 	#else
+-	var tokens : haxe.FastList<Token>;
++	public var tokens : haxe.FastList<Token>;
+ 	#end
+ 
+ 	#end
+@@ -159,7 +159,7 @@
+ 		error(EInvalidChar(c), readPos-1, readPos-1);
+ 	}
+ 
+-	function initParser( origin ) {
++	public function initParser( origin ) {
+ 		// line=1 - don't reset line : it might be set manualy
+ 		preprocStack = [];
+ 		#if hscriptPos
+@@ -183,7 +183,7 @@
+ 			idents[identChars.charCodeAt(i)] = true;
+ 	}
+ 
+-	public function parseString( s : String, ?origin : String = "hscript" ) {
++	public function parseString( s : String, ?origin : String = "hscript", ?extra : Dynamic ) {
+ 		return parse( new haxe.io.StringInput(s), origin );
+ 	}
+ 
+@@ -200,12 +200,12 @@
+ 		return if( a.length == 1 ) a[0] else mk(EBlock(a),0);
+ 	}
+ 
+-	function unexpected( tk ) : Dynamic {
++	public function unexpected( tk ) : Dynamic {
+ 		error(EUnexpected(tokenString(tk)),tokenMin,tokenMax);
+ 		return null;
+ 	}
+ 
+-	inline function push(tk) {
++	public inline function push(tk) {
+ 		#if hscriptPos
+ 		tokens.push( { t : tk, min : tokenMin, max : tokenMax } );
+ 		tokenMin = oldTokenMin;
+@@ -215,17 +215,17 @@
+ 		#end
+ 	}
+ 
+-	inline function ensure(tk) {
++	public inline function ensure(tk) {
+ 		var t = token();
+ 		if( t != tk ) unexpected(t);
+ 	}
+ 
+-	inline function ensureToken(tk) {
++	public inline function ensureToken(tk) {
+ 		var t = token();
+ 		if( !Type.enumEq(t,tk) ) unexpected(t);
+ 	}
+ 
+-	function maybe(tk) {
++	public function maybe(tk) {
+ 		var t = token();
+ 		if( Type.enumEq(t, tk) )
+ 			return true;
+@@ -233,7 +233,7 @@
+ 		return false;
+ 	}
+ 
+-	function getIdent() {
++	public function getIdent() {
+ 		var tk = token();
+ 		switch( tk ) {
+ 		case TId(id): return id;
+@@ -243,7 +243,7 @@
+ 		}
+ 	}
+ 
+-	inline function expr(e:Expr) {
++	public inline function expr(e:Expr) {
+ 		#if hscriptPos
+ 		return e.e;
+ 		#else
+@@ -251,7 +251,7 @@
+ 		#end
+ 	}
+ 
+-	inline function pmin(e:Expr) {
++	public inline function pmin(e:Expr) {
+ 		#if hscriptPos
+ 		return e.pmin;
+ 		#else
+@@ -259,7 +259,7 @@
+ 		#end
+ 	}
+ 
+-	inline function pmax(e:Expr) {
++	public inline function pmax(e:Expr) {
+ 		#if hscriptPos
+ 		return e.pmax;
+ 		#else
+@@ -267,7 +267,7 @@
+ 		#end
+ 	}
+ 
+-	inline function mk(e,?pmin,?pmax) : Expr {
++	public inline function mk(e,?pmin,?pmax) : Expr {
+ 		#if hscriptPos
+ 		if( e == null ) return null;
+ 		if( pmin == null ) pmin = tokenMin;
+@@ -278,7 +278,7 @@
+ 		#end
+ 	}
+ 
+-	function isBlock(e) {
++	public function isBlock(e) {
+ 		return switch( expr(e) ) {
+ 		case EBlock(_), EObject(_), ESwitch(_): true;
+ 		case EFunction(_,e,_,_): isBlock(e);
+@@ -296,7 +296,7 @@
+ 		}
+ 	}
+ 
+-	function parseFullExpr( exprs : Array<Expr> ) {
++	public function parseFullExpr( exprs : Array<Expr> ) {
+ 		var e = parseExpr();
+ 		exprs.push(e);
+ 
+@@ -316,7 +316,7 @@
+ 		}
+ 	}
+ 
+-	function parseObject(p1) {
++	public function parseObject(p1) {
+ 		// parse object
+ 		var fl = new Array();
+ 		while( true ) {
+@@ -351,7 +351,7 @@
+ 		return parseExprNext(mk(EObject(fl),p1));
+ 	}
+ 
+-	function parseExpr() {
++	public function parseExpr() {
+ 		var tk = token();
+ 		#if hscriptPos
+ 		var p1 = tokenMin;
+@@ -480,7 +480,7 @@
+ 		}
+ 	}
+ 
+-	function parseLambda( args : Array<Argument>, pmin ) {
++	public function parseLambda( args : Array<Argument>, pmin ) {
+ 		while( true ) {
+ 			var id = getIdent();
+ 			var t = maybe(TDoubleDot) ? parseType() : null;
+@@ -500,7 +500,7 @@
+ 		return mk(EFunction(args, mk(EReturn(eret),pmin)), pmin);
+ 	}
+ 
+-	function parseMetaArgs() {
++	public function parseMetaArgs() {
+ 		var tk = token();
+ 		if( tk != TPOpen ) {
+ 			push(tk);
+@@ -524,7 +524,7 @@
+ 		return args;
+ 	}
+ 
+-	function mapCompr( tmp : String, e : Expr ) {
++	public function mapCompr( tmp : String, e : Expr ) {
+ 		var edef = switch( expr(e) ) {
+ 		case EFor(v, it, e2):
+ 			EFor(v, it, mapCompr(tmp, e2));
+@@ -544,7 +544,7 @@
+ 		return mk(edef, pmin(e), pmax(e));
+ 	}
+ 
+-	function makeUnop( op, e ) {
++	public function makeUnop( op, e ) {
+ 		if( e == null && resumeErrors )
+ 			return null;
+ 		return switch( expr(e) ) {
+@@ -554,7 +554,7 @@
+ 		}
+ 	}
+ 
+-	function makeBinop( op, e1, e ) {
++	public function makeBinop( op, e1, e ) {
+ 		if( e == null && resumeErrors )
+ 			return mk(EBinop(op,e1,e),pmin(e1),pmax(e1));
+ 		return switch( expr(e) ) {
+@@ -573,7 +573,7 @@
+ 		}
+ 	}
+ 
+-	function parseStructure(id) {
++	public function parseStructure(id) {
+ 		#if hscriptPos
+ 		var p1 = tokenMin;
+ 		#end
+@@ -760,7 +760,7 @@
+ 		}
+ 	}
+ 
+-	function parseExprNext( e1 : Expr ) {
++	public function parseExprNext( e1 : Expr ) {
+ 		var tk = token();
+ 		switch( tk ) {
+ 		case TOp(op):
+@@ -807,7 +807,7 @@
+ 		}
+ 	}
+ 
+-	function parseFunctionArgs() {
++	public function parseFunctionArgs() {
+ 		var args = new Array();
+ 		var tk = token();
+ 		if( tk != TPClose ) {
+@@ -849,7 +849,7 @@
+ 		return args;
+ 	}
+ 
+-	function parseFunctionDecl() {
++	public function parseFunctionDecl() {
+ 		ensure(TPOpen);
+ 		var args = parseFunctionArgs();
+ 		var ret = null;
+@@ -863,7 +863,7 @@
+ 		return { args : args, ret : ret, body : parseExpr() };
+ 	}
+ 
+-	function parsePath() {
++	public function parsePath() {
+ 		var path = [getIdent()];
+ 		while( true ) {
+ 			var t = token();
+@@ -876,7 +876,7 @@
+ 		return path;
+ 	}
+ 
+-	function parseType() : CType {
++	public function parseType() : CType {
+ 		var t = token();
+ 		switch( t ) {
+ 		case TId(v):
+@@ -998,7 +998,7 @@
+ 		}
+ 	}
+ 
+-	function parseTypeNext( t : CType ) {
++	public function parseTypeNext( t : CType ) {
+ 		var tk = token();
+ 		switch( tk ) {
+ 		case TOp(op):
+@@ -1020,7 +1020,7 @@
+ 		}
+ 	}
+ 
+-	function parseExprList( etk ) {
++	public function parseExprList( etk ) {
+ 		var args = new Array();
+ 		var tk = token();
+ 		if( tk == etk )
+@@ -1057,7 +1057,7 @@
+ 		return decls;
+ 	}
+ 
+-	function parseMetadata() : Metadata {
++	public function parseMetadata() : Metadata {
+ 		var meta = [];
+ 		while( true ) {
+ 			var tk = token();
+@@ -1072,13 +1072,13 @@
+ 		return meta;
+ 	}
+ 
+-	function parseParams() {
++	public function parseParams() {
+ 		if( maybe(TOp("<")) )
+ 			error(EInvalidOp("Unsupported class type parameters"), readPos, readPos);
+ 		return {};
+ 	}
+ 
+-	function parseModuleDecl() : ModuleDecl {
++	public function parseModuleDecl() : ModuleDecl {
+ 		var meta = parseMetadata();
+ 		var ident = getIdent();
+ 		var isPrivate = false, isExtern = false;
+@@ -1171,7 +1171,7 @@
+ 		return null;
+ 	}
+ 
+-	function parseField() : FieldDecl {
++	public function parseField() : FieldDecl {
+ 		var meta = parseMetadata();
+ 		var access = [];
+ 		while( true ) {
+@@ -1245,18 +1245,18 @@
+ 
+ 	// ------------------------ lexing -------------------------------
+ 
+-	inline function incPos() {
++	public inline function incPos() {
+ 		#if hscriptPos
+ 		readPos++;
+ 		#end
+ 	}
+ 
+-	function readChar() {
++	public function readChar() {
+ 		incPos();
+ 		return try input.readByte() catch( e : Dynamic ) 0;
+ 	}
+ 
+-	function readString( until ) {
++	public function readString( until ) {
+ 		var c = 0;
+ 		var b = new haxe.io.BytesOutput();
+ 		var esc = false;
+@@ -1334,7 +1334,7 @@
+ 		return b.getBytes().toString();
+ 	}
+ 
+-	function token() {
++	public function token() {
+ 		#if hscriptPos
+ 		var t = tokens.pop();
+ 		if( t != null ) {
+@@ -1350,7 +1350,7 @@
+ 		return t;
+ 	}
+ 
+-	function _token() {
++	public function _token() {
+ 		#else
+ 		if( !tokens.isEmpty() )
+ 			return tokens.pop();
+@@ -1564,13 +1564,13 @@
+ 		return null;
+ 	}
+ 
+-	function preprocValue( id : String ) : Dynamic {
++	public function preprocValue( id : String ) : Dynamic {
+ 		return preprocesorValues.get(id);
+ 	}
+ 
+-	var preprocStack : Array<{ r : Bool }>;
++	public var preprocStack : Array<{ r : Bool }>;
+ 
+-	function parsePreproCond() {
++	public function parsePreproCond() {
+ 		var tk = token();
+ 		return switch( tk ) {
+ 		case TPOpen:
+@@ -1585,7 +1585,7 @@
+ 		}
+ 	}
+ 
+-	function evalPreproCond( e : Expr ) {
++	public function evalPreproCond( e : Expr ) {
+ 		switch( expr(e) ) {
+ 		case EIdent(id):
+ 			return preprocValue(id) != null;
+@@ -1603,7 +1603,7 @@
+ 		}
+ 	}
+ 
+-	function preprocess( id : String ) : Token {
++	public function preprocess( id : String ) : Token {
+ 		switch( id ) {
+ 		case "if":
+ 			var e = parsePreproCond();
+@@ -1636,7 +1636,7 @@
+ 		}
+ 	}
+ 
+-	function skipTokens() {
++	public function skipTokens() {
+ 		var spos = preprocStack.length - 1;
+ 		var obj = preprocStack[spos];
+ 		var pos = readPos;
+@@ -1651,7 +1651,7 @@
+ 		}
+ 	}
+ 
+-	function tokenComment( op : String, char : Int ) {
++	public function tokenComment( op : String, char : Int ) {
+ 		var c = op.charCodeAt(1);
+ 		var s = input;
+ 		if( c == '/'.code ) { // comment
+@@ -1693,7 +1693,7 @@
+ 		return TOp(op);
+ 	}
+ 
+-	function constString( c ) {
++	public function constString( c ) {
+ 		return switch(c) {
+ 		case CInt(v): Std.string(v);
+ 		case CFloat(f): Std.string(f);
+@@ -1704,7 +1704,7 @@
+ 		}
+ 	}
+ 
+-	function tokenString( t ) {
++	public function tokenString( t ) {
+ 		return switch( t ) {
+ 		case TEof: "<eof>";
+ 		case TConst(c): constString(c);
+diff --git a/hscript/Printer.hx b/hscript/Printer.hx
+--- a/hscript/Printer.hx
++++ b/hscript/Printer.hx
+@@ -24,8 +24,8 @@
+ 
+ class Printer {
+ 
+-	var buf : StringBuf;
+-	var tabs : String;
++	public var buf : StringBuf;
++	public var tabs : String;
+ 
+ 	public function new() {
+ 	}
+@@ -44,9 +44,9 @@
+ 		return buf.toString();
+ 	}
+ 
+-	inline function add<T>(s:T) buf.add(s);
++	public inline function add<T>(s:T) buf.add(s);
+ 
+-	function type( t : CType ) {
++	public function type( t : CType ) {
+ 		switch( t ) {
+ 		case CTOpt(t): 
+ 			add('?');
+@@ -101,14 +101,14 @@
+ 		}
+ 	}
+ 
+-	function addType( t : CType ) {
++	public function addType( t : CType ) {
+ 		if( t != null ) {
+ 			add(" : ");
+ 			type(t);
+ 		}
+ 	}
+ 
+-	function expr( e : Expr ) {
++	public function expr( e : Expr ) {
+ 		if( e == null ) {
+ 			add("??NULL??");
+ 			return;
+diff --git a/script/RunScript.hx b/script/RunScript.hx
+--- a/script/RunScript.hx
++++ b/script/RunScript.hx
+@@ -47,7 +47,7 @@
+ 		executeScript(args.join(" "));
+ 	}
+ 	
+-	static function executeScriptFile(scriptPath:String) {
++	public static function executeScriptFile(scriptPath:String) {
+ 		if (!FileSystem.exists(scriptPath)) {
+ 			error("Specified file [" + scriptPath + "] not found");
+ 		}
+@@ -58,7 +58,7 @@
+ 		executeScript(script);
+ 	}
+ 	
+-	static function executeScript(script:String) {
++	public static function executeScript(script:String) {
+ 		var parser = new hscript.Parser();
+ 		var program = parser.parseString(script);
+ 		var interp = new hscript.Interp();
+@@ -89,7 +89,7 @@
+ 		info(interp.execute(program));		
+ 	}
+ 	
+-	static function printHelp(exit:Bool = true) {
++	public static function printHelp(exit:Bool = true) {
+ 		var hscriptPath = getHaxelibPath("hscript");
+ 		var meta:Dynamic = Json.parse(File.getContent(hscriptPath + "haxelib.json"));
+ 		info('${meta.name} v${meta.version}');
+@@ -124,17 +124,17 @@
+ 			Sys.exit(0);
+ 	}
+ 	
+-	static function info(msg:Dynamic) {
++	public static function info(msg:Dynamic) {
+ 		Sys.stdout().writeString("" + msg + "\n");
+ 	}
+ 	
+-	static function error(msg:Dynamic, exit:Bool = true) {
++	public static function error(msg:Dynamic, exit:Bool = true) {
+ 		Sys.stderr().writeString("Error: " + msg + "!\n");
+ 		if(exit)
+ 			Sys.exit(1);
+ 	}
+ 	
+-	static function getHaxelibPath(libraryName:String):String {
++	public static function getHaxelibPath(libraryName:String):String {
+ 		var proc = new Process("haxelib", ["path", libraryName]);
+ 		var result = "";
+ 		var ex:Dynamic = null;

@@ -1,6 +1,7 @@
+// This file has been completely decompiled.
 package tool;
 
 enum MainMode {
-    Keyboard;
-    Gamepad;
+    MM_Gamepad;
+    MM_Keyboard;
 }

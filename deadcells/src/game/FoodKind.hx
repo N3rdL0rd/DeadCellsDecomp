@@ -1,12 +1,12 @@
-// enum recovered from hlboot.dat via crashlink; param types are Dynamic placeholders.
+// This file has been completely decompiled.
 enum FoodKind {
-	Random;
-	Carnivorous;
-	Vegetarian;
-	Monstrous;
-	Frugivore;
-	Castlevanious;
-	Baguette;
-	HalfLife;
-	Cheese;
+    @opt("rand") Random;
+    @opt("carn") Carnivorous;
+    @opt("vege") Vegetarian;
+    @opt("mons") Monstrous;
+    @opt("frui") Frugivore;
+    @opt("cstl") Castlevanious;
+    @opt("bagu") Baguette;
+    @opt("half") HalfLife;
+    @opt("chee") Cheese;
 }
