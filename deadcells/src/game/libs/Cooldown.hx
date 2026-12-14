@@ -228,6 +228,7 @@ enum __ClosureCtx_20553 {
 
 
 
+@:native("libs._Cooldown.CdInst")
 class CdInst {
     public var k: Int;
     public var frames: Float;

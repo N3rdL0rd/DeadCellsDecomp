@@ -389,6 +389,7 @@ class BipartiteGraph {
     }
 }
 
+@:native("libs.graph._BipartiteGraph.Edge")
 class Edge {
     public var u: Int;
     public var v: Int;

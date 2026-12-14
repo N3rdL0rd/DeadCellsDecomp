@@ -1427,6 +1427,7 @@ enum __ClosureCtx_19653 {
     Ctx(arg0: AsyncHttp, arg1: String);
 }
 
+@:native("libs._AsyncHttp.AsyncHttpWorker")
 class AsyncHttpWorker {
     public var queue: haxe.ds.List<Dynamic>;
     public var actives: haxe.ds.List<AsyncHttp>;

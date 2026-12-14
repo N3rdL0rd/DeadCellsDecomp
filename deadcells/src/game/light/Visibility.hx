@@ -5121,6 +5121,7 @@ class Visibility {
     }
 }
 
+@:native("light._Visibility.IPoint")
 class IPoint extends h2d.col.Point {
     public var index: Int;
 
@@ -5129,6 +5130,7 @@ class IPoint extends h2d.col.Point {
     }
 }
 
+@:native("light._Visibility.Proj")
 class Proj extends IPoint {
     public var wall: Wall;
 
@@ -5137,6 +5139,7 @@ class Proj extends IPoint {
     }
 }
 
+@:native("light._Visibility.Edge")
 class Edge extends IPoint {
     public var next: Edge;
     public var wall: Wall;

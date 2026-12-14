@@ -34,6 +34,7 @@ class Stats extends Process implements hxbit.Serializable {
     }
 }
 
+@:native("_Stats.RunStats")
 class RunStats implements hxbit.Serializable {
     public static var __clid: Int = hxbit.Serializer.registerClass(RunStats);
 

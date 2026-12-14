@@ -578,6 +578,7 @@ class ErrorHandler {
     }
 }
 
+@:native("tool._ErrorHandler.CustomHttp")
 class CustomHttp extends sys.Http {
     public function new(url: String) {
         super(url);

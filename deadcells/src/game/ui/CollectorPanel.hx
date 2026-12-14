@@ -3844,6 +3844,7 @@ class CollectorPanel extends Process {
     }
 }
 
+@:native("ui._CollectorPanel.MetaList")
 class MetaList extends h2d.Flow {
     public static var BATCH_SIZE: Int = 30;
 
@@ -4730,6 +4731,7 @@ class MetaList extends h2d.Flow {
     }
 }
 
+@:native("ui._CollectorPanel.ListItem")
 class ListItem extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var flow: h2d.Flow;
 
@@ -4959,6 +4961,7 @@ class ListEntry extends ListItem {
     }
 }
 
+@:native("ui._CollectorPanel.ListHeader")
 class ListHeader extends ListItem {
     public var group: Int;
     public var text: Text;
@@ -4991,6 +4994,7 @@ class ListHeader extends ListItem {
     }
 }
 
+@:native("ui._CollectorPanel.CellCount")
 class CellCount extends h2d.Flow {
     public var parentFlow: h2d.Flow;
     public var icon: h2d.Bitmap;
@@ -5038,6 +5042,7 @@ class CellCount extends h2d.Flow {
     }
 }
 
+@:native("ui._CollectorPanel.ItemDesc")
 class ItemDesc extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var content: h2d.Flow;
     public var resizeContent: (Void -> Void);

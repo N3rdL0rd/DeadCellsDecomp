@@ -925,6 +925,7 @@ enum __ClosureCtx_23041 {
 }
 
 
+@:native("tool._Cooldown.CdInst")
 class CdInst implements hxbit.Serializable {
     public static var __clid: Int = hxbit.Serializer.registerClass(tool.Cooldown.CdInst);
 

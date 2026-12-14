@@ -5,6 +5,7 @@ package spine.support.utils;
 
 
 
+@:native("spine.support.utils._AnimationStateMap.Entry")
 class Entry_AnimationStateMap<T> {
     public var key: T;
     public var value: Dynamic;

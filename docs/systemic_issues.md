@@ -121,6 +121,28 @@ or vice versa).
 `ArrayObj`; the project exporter should preserve the recovered element type in
 annotations.
 
+## Reconstructed closures (`__ClosureCtx_*`)
+
+**Evidence:** 289 game files contain decompiler-generated `enum
+__ClosureCtx_N { Ctx(...) }` types and 871 `(__anon_N).bind(Ctx(args), _)`
+sites. The original used real lambdas, so Haxe emitted
+`EnumAlloc`/`SetEnumField` for the compiler-generated capture environment; the
+reconstructed explicit enum construction emits `MakeEnum` instead (e.g.
+`Main.loadDailySeed`, `uicore.UIElement.registerUnhandledActionCb`,
+`en.inter.ZDoor.enter`). Rewriting the site back to a real closure also removes
+the extra nullable-closure guard (`JNotNull`/`Null`/`JAlways`) that the
+reconstruction introduces for instance closures.
+
+**Fix (source):** Reconstruct the original lambda and drop the synthetic
+`__ClosureCtx_*` enum/`__anon_*` helper. This is the durable fix and also
+removes a large amount of unreadable generated source.
+
+**Fix (crashlink):** Equivalence signatures can treat
+`MakeEnum` versus `EnumAlloc` + `SetEnumField` as the same enum construction,
+and can ignore generated anonymous closure symbol names (`__anon_*`, `<none>`).
+That would prove many of these functions equivalent without source edits, but
+does not remove the source noise.
+
 ## Expression evaluation order / null-check placement
 
 **Evidence:** `tool.Chain.init` has `NullCheck r11` before a call where the

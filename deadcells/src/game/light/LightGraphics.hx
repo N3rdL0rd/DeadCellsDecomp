@@ -32,6 +32,7 @@ class LightGraphics extends h2d.Drawable {
     }
 }
 
+@:native("light._LightGraphics.LightGraphicsContent")
 class LightGraphicsContent extends hxd.impl.Serializable.Primitive {
     public var tmp: Array<Single>;
     public var index: Array<hl.UI16>;

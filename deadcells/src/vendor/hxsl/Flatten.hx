@@ -1028,6 +1028,7 @@ class Flatten {
     }
 }
 
+@:native("hxsl._Flatten.Alloc")
 class Alloc {
     public var t: hxsl.VecType;
     public var pos: Int;

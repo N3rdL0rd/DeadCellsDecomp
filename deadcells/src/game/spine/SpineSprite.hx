@@ -457,6 +457,7 @@ class SpineSprite extends h2d.Drawable {
     }
 }
 
+@:native("spine._SpineSprite.SpineContent")
 class SpineContent extends hxd.impl.Serializable.Primitive {
     public var vertex: Array<Single>;
     public var index: Array<hl.UI16>;

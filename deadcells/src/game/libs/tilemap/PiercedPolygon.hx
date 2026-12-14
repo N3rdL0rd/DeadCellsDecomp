@@ -773,6 +773,7 @@ class PiercedPolygon {
     }
 }
 
+@:native("libs.tilemap._PiercedPolygon.PiercedPolygonIterator")
 class PiercedPolygonIterator {
     public var p: PiercedPolygon;
     public var i: Int;

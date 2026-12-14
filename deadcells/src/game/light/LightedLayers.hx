@@ -1693,6 +1693,7 @@ class RenderContextExtender {
     }
 }
 
+@:native("light._LightedLayers.DeferredList")
 class DeferredList {
     public var first: DeferredSprite;
     public var last: DeferredSprite;

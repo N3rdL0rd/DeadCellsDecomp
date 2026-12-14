@@ -331,6 +331,7 @@ class Segment {
     }
 }
 
+@:native("libs.tilemap._Segment.Intersection")
 class Intersection {
     public var h: Int;
     public var v: Int;
@@ -341,6 +342,7 @@ class Intersection {
     }
 }
 
+@:native("libs.tilemap._Segment.IntersectionGroup")
 class IntersectionGroup {
     public var hSegs: Array<Segment>;
     public var vSegs: Array<Segment>;
@@ -382,6 +384,7 @@ class IntersectionGroup {
     }
 }
 
+@:native("libs.tilemap._Segment.Neighbors")
 class Neighbors {
     public var vert: Vertex;
     public var up: Neighbors;

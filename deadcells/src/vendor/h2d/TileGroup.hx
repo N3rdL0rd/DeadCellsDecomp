@@ -77,6 +77,7 @@ class TileGroup extends h2d.Drawable {
     }
 }
 
+@:native("h2d._TileGroup.TileLayerContent")
 class TileLayerContent extends hxd.impl.Serializable.Primitive {
     public var tmp: Array<Single>;
     public var xMin: Float;

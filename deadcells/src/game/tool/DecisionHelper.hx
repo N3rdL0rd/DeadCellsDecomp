@@ -237,6 +237,7 @@ enum __ClosureCtx_13649 {
 
 
 
+@:native("tool._DecisionHelper.DecisionElement")
 class DecisionElement {
     public var item: Dynamic;
     public var score: Float;

@@ -916,6 +916,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
     }
 }
 
+@:native("libs.heaps._HParticle.HParticleNode")
 class HParticleNode {
     public var p: HParticle;
     public var prev: HParticleNode;
@@ -944,6 +945,7 @@ class HParticleNode {
 }
 
 
+@:native("libs.heaps._HParticle.HParticleList")
 class HParticleList {
     public var head: HParticleNode;
     public var tail: HParticleNode;

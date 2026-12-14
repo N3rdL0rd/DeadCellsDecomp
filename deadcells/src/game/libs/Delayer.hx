@@ -120,6 +120,7 @@ class Delayer {
     }
 }
 
+@:native("libs._Delayer.Task")
 class Task {
     public var t: Float;
     public var id: String;

@@ -1090,6 +1090,7 @@ class EventQueue {
     }
 }
 
+@:native("spine._AnimationState.TrackEntryPool")
 class TrackEntryPool extends spine.support.utils.Pool {
     public function new(initialCapacity: Int = 64, max: Int = 999999999) {
         super(initialCapacity, max);

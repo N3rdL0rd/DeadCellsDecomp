@@ -551,6 +551,7 @@ class LevelAudio extends Process {
 
 
 
+@:native("level._LevelAudio.Event")
 class Event {
     public static var cleanName: EReg;
 
@@ -610,6 +611,7 @@ class Event {
     }
 }
 
+@:native("level._LevelAudio.Zone")
 class Zone implements ISpatializerManager {
     public var cxMin: Float;
     public var cyMin: Float;
@@ -659,6 +661,7 @@ class Zone implements ISpatializerManager {
     }
 }
 
+@:native("level._LevelAudio.Segment")
 class Segment implements ISpatializerManager {
     public var vertical: Bool;
     public var ref: Float;

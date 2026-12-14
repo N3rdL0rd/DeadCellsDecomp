@@ -37,6 +37,7 @@ class Key {
     }
 }
 
+@:native("spine._Skin.KeyPool")
 class KeyPool extends spine.support.utils.Pool {
     public function new(initialCapacity: Int) {
         super(initialCapacity, 999999999);

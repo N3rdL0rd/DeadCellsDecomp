@@ -851,6 +851,7 @@ class AnimManager {
     }
 }
 
+@:native("libs.heaps.slib._AnimManager.AnimInstance")
 class AnimInstance {
     public var spr: SpriteInterface;
     public var group: String;
@@ -916,6 +917,7 @@ class AnimInstance {
 
 
 
+@:native("libs.heaps.slib._AnimManager.StateAnim")
 class StateAnim {
     public var group: String;
     public var priority: Int;
@@ -934,6 +936,7 @@ class StateAnim {
     }
 }
 
+@:native("libs.heaps.slib._AnimManager.Transition")
 class Transition {
     public var from: String;
     public var to: String;
