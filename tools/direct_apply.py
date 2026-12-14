@@ -17,8 +17,14 @@ to overlap (no network call), so there's nothing threading would buy - and
 serial execution sidesteps the whole class of same-file-concurrent-write bugs
 that tools/agent_pipeline.py had to add per-file locking for.
 
+Acceptance is "byte-identical opcodes OR proven behaviourally equivalent":
+score_function() falls back to crashlink.equivalence, so a candidate that
+compiles to different-but-equivalent bytecode (reordered registers, folded
+constants, flipped branch layout) is kept, not thrown away.
+
 Usage:
     uv run tools/direct_apply.py --limit 500
+    uv run tools/direct_apply.py --retry-deferred   # also retry what the LLM pipeline gave up on
     uv run tools/direct_apply.py --dry-run   # count how many would apply cleanly, no writes
 """
 
@@ -84,7 +90,7 @@ def try_direct_apply(original: Bytecode, orig_idx: SearchIndex, item, dry_run: b
     new_score, _ = score_function(original, orig_func, item.name)
     if new_score != 1.0:
         item.file_path.write_text(original_content)  # only keep PERFECT matches - see module docstring
-        return False, f"compiled but only {new_score:.1%} - leaving for the LLM pipeline"
+        return False, f"compiled but only {new_score:.1%} (not equivalent either) - leaving for the LLM pipeline"
 
     return True, ""
 
@@ -93,6 +99,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--limit", type=int, default=None, help="cap the number of functions to try")
     parser.add_argument("--dry-run", action="store_true", help="count what would apply cleanly, make no writes")
+    parser.add_argument(
+        "--retry-deferred",
+        action="store_true",
+        help="also retry functions the ledger marks 'deferred' (crashlink's decompiler has improved since)",
+    )
     parser.add_argument(
         "--shard-index", type=int, default=None, help="0-based shard id (pair with --shard-count)"
     )
@@ -112,7 +123,8 @@ def main() -> None:
 
     queue = build_queue(original)
     ledger = load_ledger()
-    queue = [i for i in queue if ledger.get(i.name, {}).get("status") not in ("matched", "deferred")]
+    skip_statuses = ("matched",) if args.retry_deferred else ("matched", "deferred")
+    queue = [i for i in queue if ledger.get(i.name, {}).get("status") not in skip_statuses]
     if args.shard_count:
         # zlib.crc32, not the builtin hash() - str hashing is randomized per
         # PYTHONHASHSEED by default, which would assign the same file to
@@ -147,7 +159,7 @@ def main() -> None:
                     "status": "matched",
                     "score": 1.0,
                     "attempts": 0,
-                    "note": "direct crashlink pseudocode apply, no LLM used",
+                    "note": "direct crashlink pseudocode apply (opcode match or proven equivalent), no LLM used",
                     "model": None,
                     "provider": "direct",
                 }

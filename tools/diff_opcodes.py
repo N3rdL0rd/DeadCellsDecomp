@@ -39,6 +39,7 @@ from crashlink.core import (
     tIndex,
 )
 from crashlink.disasm import type_name
+from crashlink.equivalence import equivalent
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINAL_HL = ROOT / "hlboot.dat"
@@ -122,6 +123,17 @@ def score(a_lines: list[str], b_lines: list[str]) -> float:
     return difflib.SequenceMatcher(None, a_lines, b_lines).ratio()
 
 
+def is_equivalent(original: Bytecode, orig_func: Function, recompiled: Bytecode, recomp_func: Function) -> bool:
+    """True when crashlink's behavioural signatures prove the two functions behave
+    the same even though their opcodes differ (see crashlink.equivalence). A
+    False only means 'not proven'. Calls are compared by callee name, so this is
+    relative to the callees themselves being matched/equivalent."""
+    try:
+        return equivalent(original, orig_func, recompiled, recomp_func)
+    except Exception:
+        return False
+
+
 def compare_project(original: Bytecode, recompiled: Bytecode) -> dict:
     orig_idx = SearchIndex.build(original)
     recomp_idx = SearchIndex.build(recompiled)
@@ -137,8 +149,11 @@ def compare_project(original: Bytecode, recompiled: Bytecode) -> dict:
         a = func_asm_lines(original, funcs[0])
         b = func_asm_lines(recompiled, recomp_funcs[0])
         s = score(a, b)
+        status = "matched" if s == 1.0 else "partial"
+        if s < 1.0 and is_equivalent(original, funcs[0], recompiled, recomp_funcs[0]):
+            s, status = 1.0, "equivalent"  # counts as a full match everywhere downstream
         results[name] = {
-            "status": "matched" if s == 1.0 else "partial",
+            "status": status,
             "score": s,
             "orig_ops": len(a),
             "recomp_ops": len(b),
