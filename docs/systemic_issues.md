@@ -1,0 +1,135 @@
+# Systemic decompilation issues
+
+These are recurring causes of non-matching functions found while repairing the
+current build. Each entry names the evidence, the source-level fix, and whether
+crashlink could detect or fix it automatically.
+
+## Static field declaration order
+
+**Evidence:** `$Data` and `$Const` field indices in recompiled code are shifted
+relative to `hlboot.dat` even though the fields and bodies are correct. Example:
+`Field r. global[$Data] 9` original vs `7` recompiled in `$Assets.getItem`,
+`en.Mob.lookAt`, `Power.getModifiedDuration`, and dozens of similar functions.
+Original `$Data` starts `root, loadFrom, loadJson, ...`; the decompiled class
+declares `loadFrom`/`loadJson` last. Original `$Const` interleaves the
+`get_INFINITE` accessor with `_INFINITE` and places `SCALE_FACTORS_CACHES`
+between `scaleMobLifeToTier` and `initCache`.
+
+**Fix:** Restore declaration order to the original field table. Haxe emits
+class fields in declaration order, so moving declarations is enough; bodies do
+not change.
+
+**Automation:** crashlink can read both Obj field tables by name and report the
+first index where they diverge. A `project`/decompiler pass could keep original
+field order and emit declarations in that order. Detecting it is fully
+mechanical; the repair is a source reorder.
+
+## Generic type parameters lost from signatures
+
+**Evidence:** Original `UnsafeCast` where recompiled emits `SafeCast` in about
+800 partial functions. Proven with a minimal Haxe 4.0.5 test: calling a generic
+`f<T:Base>(c:Class<T>):T` and casting the result to a subtype emits
+`UnsafeCast`; calling `f(c:Class<Dynamic>):Base` emits `SafeCast`. The
+decompiled source converted generic signatures to concrete base types, so call
+sites changed opcode.
+
+Concrete examples: `tool.hero.HeroMainSkillsManager.getMainSkill` should be
+`getMainSkill<T:HeroMainSkill>(type:Class<T>):T`; `hxd.res.Loader.loadCache`
+should be `loadCache<T:Resource>(path:String, c:Class<T>):T`.
+
+**Fix:** Restore the type parameter on the callee. Generic erasure normally
+leaves the callee's own bytecode identical, so this can be validated per
+callee rather than per call site.
+
+**Automation:** crashlink's IR has a `Dynamic<T>`/type-parameter recovery pass
+(`recovery/typeargs.py`) and documented `UnsafeCast` meaning. The decompiler
+could preserve a type parameter instead of materialising the erased base type,
+or the project exporter could emit a generic skeleton. A matcher could cluster
+cast-diff call sites by callee and suggest the generic signature.
+
+## Private module types flattened to top-level classes
+
+**Evidence:** Original call targets use `libs._AsyncHttp.AsyncHttpWorker` and
+`libs.heaps._HParticle.$HParticleNode`; recompiled calls use
+`libs.AsyncHttpWorker` and `libs.heaps.$HParticleNode`. Entire inner classes
+such as `level._LevelAudio.Event`, `Zone`, and `Segment` are missing because
+they were emitted as top-level classes or omitted.
+
+**Fix:** Declare secondary types in their module file as private module types so
+Haxe emits the `_Module.Type` name.
+
+**Automation:** crashlink debug type names still contain the `_Module` path.
+A project exporter could place each type in the module implied by its original
+path, rather than creating one file per type.
+
+## Class field and virtual-method order
+
+**Evidence:** `SetField` indices differ between builds while the field names are
+correct (`AnimManager.onEnd`/`onEachLoop` swaps fields 16/17), and `CallMethod`
+slots differ (`MultiTileObject_*` methods use slot 4 original vs 5 recompiled).
+`OldMobSkill` field slots differ by a constant offset in `initSkills`.
+
+**Fix:** Match the original Obj field and proto order in source declarations.
+
+**Automation:** A structural diff of original vs recompiled Obj fields/protos
+would list every shifted slot mechanically. `crashlink project` already walks
+types; it could emit fields in original slot order.
+
+## Optional parameter defaults
+
+**Evidence:** Original passes `Null` where recompiled passes `0.0` or `True`
+(e.g. `en.inter.$Examinable.__constructor__` -> `Interactive.setAffectS`;
+`AnimManager.registerStateAnim` calls in `BonePillar.initGfx`).
+
+**Fix:** Use the original default (`null` for `Null<T>` parameters) or pass the
+omitted optional argument rather than an explicit default.
+
+**Automation:** crashlink can see default materialisation in call packets but
+not the source signature; the project exporter should prefer `= null` for
+`Null<T>` parameters unless the original call site proves otherwise.
+
+## Anonymous closures and closure naming
+
+**Evidence:** Original `StaticClosure <none>` / `InstanceClosure <none>` where
+recompiled has `StaticClosure cine.$BankAtm.__anon_9820`, plus an extra
+null-check/closure construction sequence for instance closures. All functions in
+`cine.$BankAtm.__constructor__`, `en.loot.$Ammo.__constructor__`,
+`libs.$AsyncHttp.__constructor__`, and `tool.$TwitchIrc.__constructor__` differ
+only this way.
+
+**Fix (source):** Match the original closure form (`bind`, method reference, or
+lambda) exactly; avoid an intermediate nullable closure construction.
+
+**Fix (crashlink):** Equivalence signatures should treat anonymous closure
+function names (`__anon_*`, `<none>`) as equivalent when the closure body and
+captured receiver are equivalent. This is a matcher false negative, not a
+game-code difference. Suggested change: in `crashlink/equivalence/build.py`,
+normalise `fIndex` names for anonymous functions to a canonical marker and
+compare closure construction shape rather than the generated symbol name.
+
+## Typed array access and array literal types
+
+**Evidence:** `ArrayDyn.get_length` vs raw `Field 0` (e.g.
+`en.inter.ExitToRichterCastle.richterProgressCheck`), and
+`Type hl.types.ArrayDyn` vs `hl.types.ArrayObj` in constructors. The source
+static array type differs from the original (`Array<Dynamic>` vs a typed array,
+or vice versa).
+
+**Fix:** Annotate the array with the original element type.
+
+**Automation:** crashlink's type recovery already distinguishes `ArrayDyn` and
+`ArrayObj`; the project exporter should preserve the recovered element type in
+annotations.
+
+## Expression evaluation order / null-check placement
+
+**Evidence:** `tool.Chain.init` has `NullCheck r11` before a call where the
+recompiled build emits it after (`CallThis`, then `NullCheck`). Similar single
+`NullCheck` moves appear in `libs.signals.BaseSignal.*`.
+
+**Fix:** Restructure the source expression (usually hoist a field access into a
+local, or inline a temporary) until Haxe schedules the null check identically.
+
+**Automation:** The equivalence signature already ignores pure reordering but
+treats throwing null checks as strict. Relaxing this globally would be unsound;
+the matcher can only report the minimal scheduling difference.

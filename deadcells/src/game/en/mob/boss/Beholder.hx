@@ -5419,7 +5419,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 }
 
-class Anchor {
+private class Anchor {
     public var spr: HSprite;
     public var b: en.mob.boss.Beholder;
     public var pos: Direction;

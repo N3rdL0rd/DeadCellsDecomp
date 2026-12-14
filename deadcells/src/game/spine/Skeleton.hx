@@ -729,7 +729,7 @@ class Skeleton {
         }
     }
 
-    public function getBones(): Array<Dynamic> {
+    public function getBones(): Array<spine.Bone> {
         return this.bones;
     }
 

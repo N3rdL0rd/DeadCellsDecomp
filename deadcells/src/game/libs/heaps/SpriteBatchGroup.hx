@@ -2,11 +2,12 @@
 package libs.heaps;
 
 import libs.heaps.MultiTileObject.MultiTileObject_libs_heaps_slib_HSpriteBatch;
+import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 
 class SpriteBatchGroup extends MultiTileObject_libs_heaps_slib_HSpriteBatch {
-    public function new(libs_: Array<Dynamic>, parent: h2d.Object<Dynamic>) {
-        super(cast libs_, parent);
+    public function new(libs_: Array<SpriteLib>, parent: h2d.Object<Dynamic>) {
+        super(libs_, parent);
     }
 
     public function setHasRotationScale(hasRotationScale: Bool): Void {

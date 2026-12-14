@@ -5496,7 +5496,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 }
 
-class RadiusSword {
+private class RadiusSword {
     public var isHidden: Bool;
     public var spr: HSprite;
     public var be: en.mob.boss.TimeKeeper;

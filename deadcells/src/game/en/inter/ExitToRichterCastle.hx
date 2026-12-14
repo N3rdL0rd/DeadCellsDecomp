@@ -194,7 +194,7 @@ class ExitToRichterCastle extends en.Interactive {
     }
 
     public function richterProgressCheck(): Bool {
-        return cast(this._level.game.user.story.getNpcProgress(NpcId.RichterNpc), Int) >= 2 && (pr.Level.inlineL41(this._level.entitiesByClass, 40569) : Array<Dynamic>).length == 0;
+        return cast(this._level.game.user.story.getNpcProgress(NpcId.RichterNpc), Int) >= 2 && (pr.Level.inlineL41(this._level.entitiesByClass, 40569) : Array<Entity>).length == 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
