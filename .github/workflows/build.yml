@@ -8,10 +8,14 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      have_original: ${{ steps.fetch.outputs.have }}
     env:
       HAXE_STD_PATH: ${{ github.workspace }}/.haxe-4.0.5/std
       HAXELIB_PATH: ${{ github.workspace }}/.haxe405-libs/haxelib
@@ -73,6 +77,20 @@ jobs:
         if: steps.fetch.outputs.have == 'true'
         run: uv run tools/diff_report.py --game-only --output function-diffs.html
 
+      - name: Generate progress site
+        if: steps.fetch.outputs.have == 'true'
+        run: uv run tools/build_site.py
+
+      - name: Configure GitHub Pages
+        if: steps.fetch.outputs.have == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: steps.fetch.outputs.have == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/progress
+
       - name: Upload function diff report
         if: steps.fetch.outputs.have == 'true'
         uses: actions/upload-artifact@v4
@@ -80,3 +98,21 @@ jobs:
           name: function-diffs
           path: function-diffs.html
           retention-days: 30
+
+  deploy-pages:
+    needs: build
+    if: >-
+      needs.build.outputs.have_original == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
