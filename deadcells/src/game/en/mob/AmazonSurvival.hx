@@ -58,7 +58,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     public var sbFx: HSpriteBatch;
     public var chainLeft: en.mob.AmazonSurvival.AmazonSurvivalChain;
     public var chainRight: en.mob.AmazonSurvival.AmazonSurvivalChain;
-    public var animTracks: haxe.ds.StringMap<Dynamic>;
+    public var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
         this.ccTouched = false;
@@ -3003,7 +3003,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             @:privateAccess out6.pos += 4;
         }
-        var animTracks2: haxe.ds.StringMap<Dynamic> = this.animTracks;
+        var animTracks2: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = this.animTracks;
         if (animTracks2 == null) {
             var out7: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {

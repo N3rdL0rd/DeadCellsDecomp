@@ -33,7 +33,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
     public var spriteLevel: pr.Level;
     public var shouldUpdateChain: Bool;
     public var isPlayingWiggleSound: Bool;
-    public var animationTracks: haxe.ds.StringMap<Dynamic>;
+    public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
         this.chainRadius = 6.0;

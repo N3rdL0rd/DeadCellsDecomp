@@ -111,7 +111,7 @@ class Hero extends Entity {
     public var _infos: { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<Dynamic>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; };
     public var sideKicks: Array<Entity>;
     public var lastHeadPos: tool.FPoint;
-    public var animationTracks: haxe.ds.StringMap<Dynamic>;
+    public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
     public var inventory: tool.Inventory;
     public var blueprints: Array<String>;
     public var awake: Bool;

@@ -261,7 +261,7 @@ class OnionSkin extends h2d.Bitmap {
         this.additionnalShaders.push(s);
     }
 
-    public override function addShader(s: hxsl.Shader): hxsl.Shader {
+    public override function addShader<T:hxsl.Shader>(s: T): T {
         return super.addShader(s);
     }
 

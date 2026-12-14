@@ -18,16 +18,13 @@ class HeroMainSkillsManager extends tool.HeroManager {
         }
     }
 
-    public function getBlackBoard(type: Class<Dynamic>): tool.mainSkills.blackboards.MainSkillBlackBoard {
-        var bb: tool.mainSkills.blackboards.MainSkillBlackBoard;
-        var bb: tool.mainSkills.blackboards.MainSkillBlackBoard = null;
-        for (bb_it in this.blackBoards) {
-            bb = bb_it;
+    public function getBlackBoard<T:tool.mainSkills.blackboards.MainSkillBlackBoard>(type: Class<T>): T {
+        for (bb in this.blackBoards) {
             if (Std.is(bb, type)) {
-                return bb;
+                return (cast bb : T);
             }
         }
-        bb = (cast Type.createInstance(type, []) : tool.mainSkills.blackboards.MainSkillBlackBoard);
+        var bb: T = (cast Type.createInstance(type, []) : T);
         this.blackBoards.push(bb);
         return bb;
     }
@@ -121,19 +118,19 @@ class HeroMainSkillsManager extends tool.HeroManager {
         }
     }
 
-    public function getMainSkill(type: Class<Dynamic>): tool.Cooldown.HeroMainSkill {
+    public function getMainSkill<T:tool.Cooldown.HeroMainSkill>(type: Class<T>): T {
         for (skill in this.skills) {
             if (Std.is(skill, type)) {
-                return skill;
+                return (cast skill : T);
             }
         }
         return null;
     }
 
-    public function getEnabledMainSkill(type: Class<Dynamic>): tool.Cooldown.HeroMainSkill {
+    public function getEnabledMainSkill<T:tool.Cooldown.HeroMainSkill>(type: Class<T>): T {
         for (skill in this.skills) {
             if (Std.is(skill, type) && skill.isEnabled()) {
-                return skill;
+                return (cast skill : T);
             }
         }
         return null;

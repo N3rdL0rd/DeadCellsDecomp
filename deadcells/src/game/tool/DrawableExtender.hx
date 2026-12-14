@@ -4,11 +4,11 @@ package tool;
 import shader.GlowKey;
 
 class DrawableExtender {
-    public static function getOrCreateShader_shader_GlowKey(drawableObject: h2d.Drawable, shaderType: Class<Dynamic>): GlowKey {
-        var shader_: GlowKey = (cast drawableObject.getShader(shaderType) : GlowKey);
+    public static function getOrCreateShader_shader_GlowKey<T:GlowKey>(drawableObject: h2d.Drawable, shaderType: Class<T>): T {
+        var shader_: T = (cast drawableObject.getShader(shaderType) : T);
         if (shader_ == null) {
             var glowKey: GlowKey = new GlowKey(cast null);
-            shader_ = glowKey;
+            shader_ = (cast glowKey : T);
             (cast drawableObject.addShader(glowKey) : GlowKey);
         }
         return shader_;

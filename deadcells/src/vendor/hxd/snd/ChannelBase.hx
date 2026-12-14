@@ -17,7 +17,7 @@ class ChannelBase {
         this.priority = 0.0;
     }
 
-    public function getEffect(etype: Class<Dynamic>): hxd.snd.Effect {
+    public function getEffect<T:hxd.snd.Effect>(etype: Class<T>): T {
         var e: hxd.snd.Effect;
         var check: Bool;
         var var2: Int = 0;
@@ -30,7 +30,7 @@ class ChannelBase {
                 e = null;
             }
             if (e != null) {
-                return e;
+                return (cast e : T);
             }
         }
         return null;

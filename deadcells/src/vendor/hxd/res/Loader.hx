@@ -19,13 +19,13 @@ class Loader {
         return new hxd.res.Any(this, this.fs.get(path));
     }
 
-    public function loadCache(path: String, c: Class<Dynamic>): hxd.res.Resource {
-        var res: hxd.res.Resource = (cast this.cache.get(path) : hxd.res.Resource);
+    public function loadCache<T:hxd.res.Resource>(path: String, c: Class<T>): T {
+        var res: T = (cast this.cache.get(path) : T);
         if (res == null) {
             var entry: hxd.fs.FileEntry = this.fs.get(path);
             var old: hxd.res.Loader = hxd.res.Loader.currentInstance;
             hxd.res.Loader.currentInstance = this;
-            res = (cast Type.createInstance(c, [entry]) : hxd.res.Resource);
+            res = (cast Type.createInstance(c, [entry]) : T);
             hxd.res.Loader.currentInstance = old;
             this.cache.set(path, res);
         } else {

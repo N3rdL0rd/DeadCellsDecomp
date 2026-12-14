@@ -3094,7 +3094,7 @@ class Assets {
         }
     }
 
-    public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<Dynamic> {
+    public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> {
         var adat: Dynamic;
         var tmap: haxe.ds.StringMap<Array<Int>>;
         var pdat: Array<Int>;

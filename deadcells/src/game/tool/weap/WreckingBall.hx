@@ -9,7 +9,7 @@ import tool.Cooldown.__ClosureCtx_23287;
 class WreckingBall extends tool.Cooldown.Weapon {
     public var chain: tool.Chain;
     public var touchGroundSfx: hxd.res.Sound;
-    public var animationTracks: haxe.ds.StringMap<Dynamic>;
+    public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
     public var enemiesKilledInOneSwing: Int;
     public var chainedEntity: Entity;
     public var onWorldAmmo: en.bu.WreckingBallHeroAmmo;

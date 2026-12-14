@@ -22,7 +22,7 @@ import ui.icon.Icon;
 
 class HeadSelector extends GridSelector {
     public var heroSpr: HSprite;
-    public var animationTracks: haxe.ds.StringMap<Dynamic>;
+    public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
     public var headContainer: h2d.Object<Dynamic>;
     public var heads: Array<{ var head: tool.HeroHead; var id: String; }>;
     public var userSkin: String;

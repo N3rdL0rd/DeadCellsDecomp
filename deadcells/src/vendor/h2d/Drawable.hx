@@ -77,7 +77,7 @@ class Drawable extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         return m;
     }
 
-    public function getShader(stype: Class<Dynamic>): hxsl.Shader {
+    public function getShader<T:hxsl.Shader>(stype: Class<T>): T {
         var s: hxsl.Shader;
         var next2: hxsl.ShaderList;
         var check: Bool;
@@ -92,14 +92,14 @@ class Drawable extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     s = null;
                 }
                 if (s != null) {
-                    return s;
+                    return (cast s : T);
                 }
             }
         }
         return null;
     }
 
-    public function addShader(s: hxsl.Shader): hxsl.Shader {
+    public function addShader<T:hxsl.Shader>(s: T): T {
         if (s == null) {
             throw "Can't add null shader";
         }

@@ -26,7 +26,7 @@ class SkinSelector extends GridSelector {
     public var group: Null<Int>;
     public var skinContainer: h2d.Object<Dynamic>;
     public var heroHead: tool.HeroHead;
-    public var animationTracks: haxe.ds.StringMap<Dynamic>;
+    public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
     public var skins: Array<{ var id: String; var incompatibleHeads: Array<Dynamic>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; }>;
     public var userSkin: String;
     public var curSkinId: Int;

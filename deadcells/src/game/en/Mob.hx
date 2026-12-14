@@ -110,7 +110,7 @@ class Mob extends Entity {
     public var forceBodyPart: Bool;
     public var useBodyParts: Bool;
     public var minPfSize: Int;
-    public var animationTracks: haxe.ds.StringMap<Dynamic>;
+    public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
     public var particleEmitters: Array<Emitter>;
     public var thawMaxStacks: Int;
     public var thawMinDiminushingFactor: Int;
