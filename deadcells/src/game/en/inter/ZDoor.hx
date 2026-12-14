@@ -1160,7 +1160,9 @@ class ZDoor extends en.Interactive {
     }
 
     public function enter(h: en.Hero): Void {
-        new UseZDoor(h, this, () -> cine.LevelTransition.gotoSub(this.destMap, this.linkId));
+        new UseZDoor(h, this, function() {
+            cine.LevelTransition.gotoSub(this.destMap, this.linkId);
+        });
     }
 
     public override function canBeActivated(by: en.Hero): Bool {

@@ -3,10 +3,6 @@ package uicore;
 
 import libs.misc.Tweenie;
 
-enum __ClosureCtx_24847 {
-    Ctx(arg0: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void), arg1: Bool);
-}
-
 class UIElement {
     public var root: h2d.Object<Dynamic>;
     public var parent: uicore.UIElement;
@@ -255,7 +251,15 @@ class UIElement {
     }
 
     public function registerUnhandledActionCb(action: Int, cb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void), markHandledAfter: Bool): Void {
-        var wrapperCb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void) = (__anon_37935).bind(__ClosureCtx_24847.Ctx(cb, markHandledAfter), _);
+        var wrapperCb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void) = function(actionStatus: { var handled: Bool; var mouse: Bool; var pressed: Bool; }) {
+            if (actionStatus.handled) {
+                return;
+            }
+            cb(actionStatus);
+            if (markHandledAfter) {
+                actionStatus.handled = true;
+            }
+        };
         this.registerActionCb(action, wrapperCb);
     }
 
@@ -285,16 +289,6 @@ class UIElement {
         }
         for (child in this.children) {
             child.handleAction(action, actionStatus);
-        }
-    }
-
-    public static function __anon_37935(cb: __ClosureCtx_24847, markHandledAfter: { var handled: Bool; var mouse: Bool; var pressed: Bool; }): Void {
-        if (markHandledAfter.handled) {
-            return;
-        }
-        (switch (cb) { case __ClosureCtx_24847.Ctx(__param, _): __param; })(markHandledAfter);
-        if ((switch (cb) { case __ClosureCtx_24847.Ctx(_, __param): __param; })) {
-            markHandledAfter.handled = true;
         }
     }
 }

@@ -20,7 +20,9 @@ class PurpleTeleportZDoor extends en.inter.ZDoor {
     }
 
     public override function enter(h: en.Hero): Void {
-        new PurpleTeleport(h, this, () -> PurpleTeleportLevelTransition.gotoSub(this.destMap, this.linkId));
+        new PurpleTeleport(h, this, function() {
+            PurpleTeleportLevelTransition.gotoSub(this.destMap, this.linkId);
+        });
     }
 
     public override function getCLID(): Int {

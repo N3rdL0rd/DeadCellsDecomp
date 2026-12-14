@@ -12,10 +12,6 @@ import libs.misc.Tweenie.Tween;
 import steam.Api;
 import ui.Loading;
 
-enum __ClosureCtx_5534 {
-    Ctx(arg0: (Void -> Void), arg1: (Void -> Void), arg2: Main);
-}
-
 enum __ClosureCtx_5538 {
     Ctx(arg0: ((LaunchMode) -> pr.Game), arg1: LaunchMode);
 }
@@ -138,7 +134,21 @@ class Main extends Process {
     }
 
     public function loadDailySeed(onLoad: (Void -> Void), onFail: (Void -> Void)): Void {
-        tool.ServerApi.getDailySeed((__anon_8355).bind(__ClosureCtx_5534.Ctx(onLoad, onFail, this), _));
+        tool.ServerApi.getDailySeed(function(result: tool.Result) {
+            switch (result) {
+                case Error(s):
+                    this.dailyParam = null;
+                    if (onFail != null) {
+                        onFail();
+                    }
+                case Data(enumParam15):
+                    var d: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = enumParam15;
+                    this.dailyParam = d;
+                    if (onLoad != null) {
+                        onLoad();
+                    }
+            }
+        });
     }
 
     public override function onDispose(): Void {
@@ -645,22 +655,6 @@ class Main extends Process {
     }
 
     public dynamic function onNextLoad(game: pr.Game): Void {
-    }
-
-    public static function __anon_8355(onLoad: __ClosureCtx_5534, onFail: tool.Result): Void {
-        switch (onFail) {
-            case Error(s):
-                (switch (onLoad) { case __ClosureCtx_5534.Ctx(_, _, __param): __param; }).dailyParam = null;
-                if ((switch (onLoad) { case __ClosureCtx_5534.Ctx(_, __param, _): __param; }) != null) {
-                    (switch (onLoad) { case __ClosureCtx_5534.Ctx(_, __param, _): __param; })();
-                }
-            case Data(enumParam15):
-                var d: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = enumParam15;
-                (switch (onLoad) { case __ClosureCtx_5534.Ctx(_, _, __param): __param; }).dailyParam = d;
-                if ((switch (onLoad) { case __ClosureCtx_5534.Ctx(__param, _, _): __param; }) != null) {
-                    (switch (onLoad) { case __ClosureCtx_5534.Ctx(__param, _, _): __param; })();
-                }
-        }
     }
 
     public static function __anon_8359(mode: __ClosureCtx_5542): Process {
