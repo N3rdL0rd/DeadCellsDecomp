@@ -15,6 +15,6 @@ interface SpriteInterface {
     function get_anim(): AnimManager;
     var frame: Int;
     var destroyed: Bool;
-    var animAllocated(get, never): Bool;
+    var animAllocated: Bool;
     var anim(get, never): AnimManager;
 }

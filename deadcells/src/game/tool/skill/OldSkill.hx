@@ -544,34 +544,34 @@ class OldSkill extends Process {
         this.dynOnInterrupt = null;
     }
 
-    public dynamic function onSetCooldown(f: Float): Void {
+    public dynamic function dynOnChargeStart(): Void {
+    }
+
+    public dynamic function dynOnCharging(ratio: Float): Void {
+    }
+
+    public dynamic function dynOnChargeComplete(): Void {
+    }
+
+    public dynamic function dynOnExecute(ratio: Float): Void {
+    }
+
+    public dynamic function dynOnCoolDownComplete(): Void {
+    }
+
+    public dynamic function dynOnAttackAnim(): Void {
+    }
+
+    public dynamic function dynOnFxFrame(): Void {
+    }
+
+    public dynamic function dynOnInterrupt(ratio: Float): Void {
     }
 
     public dynamic function dynHasCooldown(): Bool {
         return true;
     }
 
-    public dynamic function dynOnInterrupt(ratio: Float): Void {
-    }
-
-    public dynamic function dynOnFxFrame(): Void {
-    }
-
-    public dynamic function dynOnAttackAnim(): Void {
-    }
-
-    public dynamic function dynOnCoolDownComplete(): Void {
-    }
-
-    public dynamic function dynOnExecute(ratio: Float): Void {
-    }
-
-    public dynamic function dynOnChargeComplete(): Void {
-    }
-
-    public dynamic function dynOnCharging(ratio: Float): Void {
-    }
-
-    public dynamic function dynOnChargeStart(): Void {
+    public dynamic function onSetCooldown(f: Float): Void {
     }
 }

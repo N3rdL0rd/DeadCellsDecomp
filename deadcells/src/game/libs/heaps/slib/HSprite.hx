@@ -25,8 +25,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
     public var lastPage: Int;
     public var syncOnlyIfVisible: Bool;
 
-    public var animAllocated(get, never): Bool;
-    function get_animAllocated(): Bool { throw "get_animAllocated: inline, not in the bytecode"; }
+    @:extern public var animAllocated: Bool;
     public var anim(get, never): AnimManager;
 
     public function new(l: SpriteLib, g: String, f: Int = 0, parent: h2d.Object<Dynamic>) {

@@ -901,10 +901,10 @@ class AnimInstance {
         this.frames = var43.anim;
     }
 
-    public dynamic function onEachLoop(): Void {
+    public dynamic function onEnd(): Void {
     }
 
-    public dynamic function onEnd(): Void {
+    public dynamic function onEachLoop(): Void {
     }
 }
 

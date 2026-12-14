@@ -19,7 +19,40 @@ class OldMobSkill extends OldSkill {
     public var hasAnnounceFx: Bool;
     public var interruptIfCannotUseAnymore: Bool;
     public var index: Int;
+
+    public dynamic function canUse(): Bool {
+        return true;
+    }
+
+    public dynamic function canUseOn(e: Entity): Bool {
+        return true;
+    }
+
+    public dynamic function getSameSkillLockDuration(chargeF: Float, cooldownF: Float): Float {
+        return (chargeF + cooldownF) * 0.6;
+    }
+
     public var applyOnTouchOtherMobsMethod: Bool;
+
+    public dynamic function dynOnBeforePrepare(): Void {
+    }
+
+    public dynamic function dynNeedFacing(): Bool {
+        return true;
+    }
+
+    public dynamic function dynOnAnnounce(): Void {
+    }
+
+    public dynamic function dynOnChargingArea(area: tool.Area, ratio: Float): Void {
+    }
+
+    public dynamic function dynOnTouchEntity(e: Entity): Void {
+    }
+
+    public dynamic function dynOnTouchOtherMobs(e: Entity): Void {
+    }
+
     public var interruptOnNoTarget: Bool;
 
     public function new(id: String, from: en.Mob) {
@@ -4166,34 +4199,4 @@ class OldMobSkill extends OldSkill {
         return var6 != var11;
     }
 
-    public dynamic function dynOnTouchOtherMobs(e: Entity): Void {
-    }
-
-    public dynamic function dynOnTouchEntity(e: Entity): Void {
-    }
-
-    public dynamic function dynOnChargingArea(area: tool.Area, ratio: Float): Void {
-    }
-
-    public dynamic function dynOnAnnounce(): Void {
-    }
-
-    public dynamic function dynNeedFacing(): Bool {
-        return true;
-    }
-
-    public dynamic function dynOnBeforePrepare(): Void {
-    }
-
-    public dynamic function getSameSkillLockDuration(chargeF: Float, cooldownF: Float): Float {
-        return (chargeF + cooldownF) * 0.6;
-    }
-
-    public dynamic function canUseOn(e: Entity): Bool {
-        return true;
-    }
-
-    public dynamic function canUse(): Bool {
-        return true;
-    }
 }

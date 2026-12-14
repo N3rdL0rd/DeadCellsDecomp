@@ -17,6 +17,11 @@ class MobSkill extends tool.skill.Skill {
     public var canTriggerThroughWalls: Bool;
     public var interruptIfCannotUseAnymore: Bool;
     public var PREVENT_SAME_SKILL_RANGE: Int;
+
+    public dynamic function getSameSkillLockDuration(chargeF: Float, cooldownF: Float): Float {
+        return (chargeF + cooldownF) * 0.6;
+    }
+
     public var interruptOnNoTarget: Bool;
 
     public function new(id: String, ownerMob: en.Mob, autoGetInf: Bool = true) {
@@ -1097,7 +1102,4 @@ class MobSkill extends tool.skill.Skill {
         return var6 != var11;
     }
 
-    public dynamic function getSameSkillLockDuration(chargeF: Float, cooldownF: Float): Float {
-        return (chargeF + cooldownF) * 0.6;
-    }
 }
