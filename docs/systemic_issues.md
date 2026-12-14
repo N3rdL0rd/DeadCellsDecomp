@@ -143,6 +143,52 @@ and can ignore generated anonymous closure symbol names (`__anon_*`, `<none>`).
 That would prove many of these functions equivalent without source edits, but
 does not remove the source noise.
 
+## crashlink matcher false negatives (audit)
+
+These are places where crashlink's behavioural signature rejects code that is
+semantically the same. They are not game-code bugs, but they block credit for
+correct decompilation. Line anchors are for crashlink 0.0.10.
+
+1. **Capture-context enum identity.** `Namer.type` and `_construct`
+   (`crashlink/equivalence/names.py:67-100`, `build.py:995-1003`) include the
+   enum type name. The original capture context has an empty name (string 0);
+   the decompiled one is `__ClosureCtx_N`, so every anonymous closure that takes
+   a context has a different body digest. Canonicalise an empty-name enum or a
+   `__ClosureCtx_\d+` enum to a structural marker (arity only) and the
+   construct name to `Ctx`. Also lower `MakeEnum` to the same lazy
+   `EnumAlloc` + `SetEnumField` effect chain (`build.py:910-913`). Estimated
+   unlock: 900-1500 functions.
+2. **Private module type names.** `pkg._Module.Type` and `pkg.Type` are the same
+   recompiled class. Strip the `_Module` segment in `Namer.type`,
+   `Namer.function`, and `Namer.global_` (`names.py:67-110`), with a guard that
+   `pkg.Type` does not resolve to a different definition in the same image.
+   Estimated unlock: 150-500.
+3. **Array length.** `ArrayDyn.get_length(arr)` and the raw array `length` field
+   (slot 0) are the same operation for known array wrappers. Canonicalise both
+   to one `ArrayLength` load in `build.py:802-850` and `:913-942`; keep
+   `ArraySize` separate. Estimated unlock: 150-400.
+4. **Non-null facts across blocks.** `lift._facts` is per-block, so a fresh
+   `InstanceClosure`/allocation defined in a predecessor loses its non-null fact
+   and an emitted `JNotNull`/`Null`/`JAlways` guard is not folded. Make it a
+   forward dataflow lattice with kill-on-redefinition (`lift.py:153-220`).
+   Estimated unlock: 150-400.
+5. **Decompiler lambda recovery.** `pseudo/closures.py` cannot hoist a captured
+   context when the context parameter is aliased or shared across blocks;
+   `pseudo/render.py:1742-1750` matches only the exact first-parameter name.
+   Track aliases and accept multi-block captures with the existing
+   `_captures_stable` proof, otherwise keep `.bind`. Removes the synthetic
+   `__ClosureCtx_*` source and overlaps item 1.
+
+**Do not relax `SafeCast` vs `UnsafeCast`.** All 809 occurrences are erased
+generic/Dynamic casts where `SafeCast` can throw and `UnsafeCast` cannot
+(`hlc.py:2033-2080`). They must be fixed at the source signature.
+
+**Do not ignore field-index shifts.** crashlink resolves field indices to names,
+so a shift that still names the same field is already proven equivalent; a
+remaining mismatch is a real wrong-field access. A layout report (compare
+`resolve_fields` maps between images) is the useful diagnostic, not a matcher
+relaxation.
+
 ## Expression evaluation order / null-check placement
 
 **Evidence:** `tool.Chain.init` has `NullCheck r11` before a call where the
