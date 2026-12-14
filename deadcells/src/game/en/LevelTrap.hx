@@ -49,9 +49,6 @@ class LevelTrap extends Entity {
     }
 
     public override function setAffectS(x: Int, sec: Float, v: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        if (ignoreResist == null) {
-            false;
-        }
         switch (x) {
             case 8, 23:
         }

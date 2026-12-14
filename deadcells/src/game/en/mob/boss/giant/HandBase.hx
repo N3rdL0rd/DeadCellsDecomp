@@ -1047,9 +1047,6 @@ class HandBase extends en.Mob {
     }
 
     public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
-        if (ignoreResist == null) {
-            false;
-        }
     }
 
     public override function canReceiveAttack(a: tool.atk.AttackData): Bool {

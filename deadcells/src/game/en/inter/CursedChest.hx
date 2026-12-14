@@ -614,7 +614,7 @@ class CursedChest extends en.Interactive {
         }
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ?ignoreResist: Null<Bool>): Void {
         super.bump(dx, dy, ignoreResist);
         this.bdx *= 0.25;
     }

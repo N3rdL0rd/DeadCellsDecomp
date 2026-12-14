@@ -499,7 +499,7 @@ class Skill extends Process {
         }
     }
 
-    public function onTouchOpponents(skillArea: tool.skill.SkillArea, opponents: Array<Entity>): Void {
+    public function onTouchOpponents(skillArea: tool.skill.SkillArea, opponents: Array<Dynamic>): Void {
         this.tryHitEntities(skillArea, opponents);
     }
 

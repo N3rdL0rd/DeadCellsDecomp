@@ -552,9 +552,6 @@ class Throne extends en.Interactive {
     }
 
     public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
-        if (ignoreResist == null) {
-            false;
-        }
     }
 
     public override function globalShieldFx(): Void {
