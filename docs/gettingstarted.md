@@ -5,6 +5,7 @@
 - v35 (`50edff4`) of Dead Cells, plus its `hlboot.dat` bytecode. The Windows version requires extraction with [alivecells](https://github.com/N3rdL0rd/alivecells); other PC platforms include the file in the game directory.
 - Python 3.13 and [uv](https://docs.astral.sh/uv/).
 - [Haxe 4.0.5](https://haxe.org/download/version/4.0.5/). The matching build and patched libraries target this compiler version.
+- The Neko runtime (`libneko.so.2`), required by Haxe 4.0.5's `haxelib` executable when resolving `-lib` dependencies.
 - Git.
 
 ## Setup

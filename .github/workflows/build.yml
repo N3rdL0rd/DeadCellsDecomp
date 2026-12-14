@@ -29,6 +29,11 @@ jobs:
       - name: Install Python dependencies
         run: uv sync --frozen
 
+      - name: Install Neko runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y neko
+
       - name: Install Haxe 4.0.5
         run: |
           mkdir -p .haxe-4.0.5
