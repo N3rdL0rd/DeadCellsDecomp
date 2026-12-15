@@ -627,15 +627,11 @@ class LeechBuff extends PassivePower {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var8: Int = input2.get(inPos2);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
+        var v: Int = __ctx.input.get(__ctx.inPos++);
+        if (v == 128) {
+            v = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this.color = var8;
+        this.color = v;
     }
 }

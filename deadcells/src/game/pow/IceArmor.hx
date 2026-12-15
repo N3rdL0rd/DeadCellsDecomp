@@ -17,7 +17,7 @@ class IceArmor extends Power {
         var item3: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var25: String = "";
+        var var25: String;
         var anim: AnimManager;
         var var102: Float;
         var cd2: tool.Cooldown;
@@ -194,7 +194,7 @@ class IceArmor extends Power {
         var item3: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var34: String = "";
+        var var34: String;
         this.owner.removeAllAffects(90);
         var owner6: Entity = this.owner;
         var owner2: Entity = this.owner;
@@ -587,25 +587,17 @@ class IceArmor extends Power {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var15: Int = input2.get(inPos2);
-        if (var15 == 128) {
-            var15 = __ctx.input.getInt32(__ctx.inPos);
+        var v: Int = __ctx.input.get(__ctx.inPos++);
+        if (v == 128) {
+            v = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var fbits: Int = var15;
-        if (var15 == 0) {
+        var fbits: Int = v;
+        if (v == 0) {
             this.aff = null;
         } else {
             fbits--;
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            var var24: Int = inPos3;
-            __ctx.inPos = inPos3 + 1;
-            var v1: Int = input3.get(inPos3);
+            var v1: Int = __ctx.input.get(__ctx.inPos++);
             if (v1 == 128) {
                 v1 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -613,11 +605,7 @@ class IceArmor extends Power {
             var a: Int = v1;
             var t: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            var var39: Int = inPos4;
-            __ctx.inPos = inPos4 + 1;
-            var uniqId: Int = input4.get(inPos4);
+            var uniqId: Int = __ctx.input.get(__ctx.inPos++);
             if (uniqId == 128) {
                 uniqId = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
