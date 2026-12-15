@@ -6716,16 +6716,9 @@ class Fx extends Process {
         return;
     };
         _onTick();
-        var tw2: Tweenie = this.tw;
-        var var17: (Void -> Dynamic) = () -> v;
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = () -> cast(var17(), Float);
-        }
-        var var19: ((Dynamic) -> Void) = (_setV) -> v = cast(_setV, Float);
-        var20 = var19;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, 1.0, durationS * 1000.0);
+        var18 = () -> v;
+        var20 = (_setV) -> v = cast(_setV, Float);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, var18, var20, null, 1.0, durationS * 1000.0);
         _tween.onUpdate = () -> {
         var var2: Float = Sys.time();
         var var6: Float = t[0];
@@ -7044,17 +7037,19 @@ class Fx extends Process {
     }
 
     public function createMask(color: Int, add: Null<Bool> = true): { var proc: Process; var spr: HSprite; } {
+        var parent: HSprite = null;
+        var smoo: Null<Bool> = null;
         var e: HSprite = new HSprite(Assets.fx, "fxSquareWhite", 0, null);
-        if (null != null) {
-            null.addChild(e);
+        if (parent != null) {
+            parent.addChild(e);
         }
         var ePivot: SpritePivot = e.pivot;
         ePivot.centerFactorX = 0.0;
         ePivot.centerFactorY = 0.0;
         ePivot.usingFactor = true;
         ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (smoo != null) {
+            e.smooth = smoo;
         }
         var eColor: h3d.Vector = e.color;
         var var18: Null<Float> = 1.0;
@@ -9413,12 +9408,11 @@ class Fx extends Process {
         for (i in 0...cast(n, Int)) {
             assetsFxTile = Assets.fxTile;
             var19 = cast assetsFxTile._fxSmokeWhite;
-            p = this.allocBgNormal(assetsFxTile._fxSmokeWhite[Std.random(assetsFxTile._fxSmokeWhite.length)], x + Math.random() * 4.0 * (Std.random(2) * 2 - 1), y - 4.0 - Std.random(3));
+            p = this.allocBgNormal(var19[Std.random(assetsFxTile._fxSmokeWhite.length)], x + Math.random() * 4.0 * (Std.random(2) * 2 - 1), y - 4.0 - Std.random(3));
             p.rotation = Math.random() * 6.28;
             p.dx = Math.random() * 3.0 * (i % 2 == 0 ? -1 : 1);
             p.dy = 0.1 + Math.random() * 0.19999999999999998;
-            var69 = Math.random() * 0.08000000000000002;
-            p.scaleX = p.scaleY = 0.12 + var69;
+            p.scaleX = p.scaleY = 0.12 + Math.random() * 0.08000000000000002;
             p.dr = (0.06 + Math.random() * 0.04000000000000001) * (i % 2 == 0 ? -1 : 1);
             p.frictX = p.frictY = 0.94;
             p.fadeIn(0.2 + Math.random() * 0.09999999999999998, 0.02);
@@ -9973,6 +9967,7 @@ class Fx extends Process {
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -13643,7 +13638,6 @@ class Fx extends Process {
     }
 
     public function playTimeKeeperAttack(e: Entity, id: String, play: Int = 1, innerColor: Null<Int>, outerColor: Null<Int>): HSprite {
-        var var61: Int;
         var fxTimeKeeper: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxTimeKeeper);
         var sprite: HSprite = null;
         if (fxTimeKeeper != null) {
@@ -18193,6 +18187,8 @@ class Fx extends Process {
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
+        var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var rad: ((Float) -> Float) = MLib.toRad;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
@@ -25613,8 +25609,7 @@ class Fx extends Process {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var var14 = assetsFxTile._fxDotWhite;
-            var var15 = assetsFxTile._fxDotWhite;
-            var random2: Int = Std.random(var15.length);
+            var random2: Int = Std.random(var14.length);
             var p: HParticle = this.allocTop(var14[random2], x, y);
             p.setFadeS(0.5 + Math.random() * 0.5, 0.0, 4.0 + Math.random() * 4.0);
             p.colorAnimS(16774308, 5066184, 0.3 + Math.random() * 0.7);
@@ -25880,15 +25875,18 @@ class Fx extends Process {
 
     public function addBrumeEmitter(posX: Float, posY: Float, width: Float, height: Float, front: Bool): Void {
         var var31: Float;
+        var nx: Dynamic = null;
+        var ny: Dynamic = null;
+        var nt: Dynamic = null;
         var e: Emitter = new Emitter("brume", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        if (nx != null) {
+            e.x = cast(nx, Float);
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (ny != null) {
+            e.y = cast(ny, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (nt != null) {
+            e.tickS = cast(nt, Float);
         }
         e.padding = 100;
         this.emitters.push(e);
@@ -25915,16 +25913,18 @@ class Fx extends Process {
         }
         return false;
     };
+        var w: Dynamic = null;
+        var h: Dynamic = null;
         e.x = posX;
         e.y = posY;
-        if (null != null) {
-            e.wid = cast(null, Float);
+        if (w != null) {
+            e.wid = cast(w, Float);
         }
-        if (null != null) {
-            e.hei = cast(null, Float);
+        if (h != null) {
+            e.hei = cast(h, Float);
         }
-        if (null == null && null != null) {
-            e.hei = cast(null, Float);
+        if (h == null && w != null) {
+            e.hei = cast(w, Float);
         }
         e.setSize(width, height);
         e.padding = 500;
@@ -26129,15 +26129,18 @@ class Fx extends Process {
     }
 
     public function addSmogEmitter(posX: Float, posY: Float, width: Float, height: Float, front: Bool, parent: HSpriteBatch, tickS: Float = 0.5): Emitter {
+        var nx: Dynamic = null;
+        var ny: Dynamic = null;
+        var nt: Dynamic = null;
         var e: Emitter = new Emitter("smog", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        if (nx != null) {
+            e.x = cast(nx, Float);
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (ny != null) {
+            e.y = cast(ny, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (nt != null) {
+            e.tickS = cast(nt, Float);
         }
         e.padding = 100;
         this.emitters.push(e);
@@ -26164,16 +26167,18 @@ class Fx extends Process {
         }
         return false;
     };
+        var w: Dynamic = null;
+        var h: Dynamic = null;
         e.x = posX;
         e.y = posY;
-        if (null != null) {
-            e.wid = cast(null, Float);
+        if (w != null) {
+            e.wid = cast(w, Float);
         }
-        if (null != null) {
-            e.hei = cast(null, Float);
+        if (h != null) {
+            e.hei = cast(h, Float);
         }
-        if (null == null && null != null) {
-            e.hei = cast(null, Float);
+        if (h == null && w != null) {
+            e.hei = cast(w, Float);
         }
         e.setSize(width, height);
         e.padding = 500;
@@ -28015,7 +28020,7 @@ class Fx extends Process {
             a = a - 0.8 + 1.6 * i / (n - 1);
             assetsFxTile = Assets.fxTile;
             var22 = cast assetsFxTile._fxLineWhite;
-            p = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x + Math.cos(a) * 5.0, y + Math.sin(a) * 5.0);
+            p = this.allocMid(var22[Std.random(assetsFxTile._fxLineWhite.length)], x + Math.cos(a) * 5.0, y + Math.sin(a) * 5.0);
             pT = p.t;
             width2 = pT.width;
             pT.dx = -Std.int(0.0 * pT.width);
@@ -28050,7 +28055,7 @@ class Fx extends Process {
             a = a - 0.8 + 1.6 * i / (n - 1);
             assetsFxTile = Assets.fxTile;
             var22 = cast assetsFxTile._fxLineWhite;
-            p = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x + Math.cos(a) * 5.0, y + Math.sin(a) * 5.0);
+            p = this.allocMid(var22[Std.random(assetsFxTile._fxLineWhite.length)], x + Math.cos(a) * 5.0, y + Math.sin(a) * 5.0);
             pT = p.t;
             width2 = pT.width;
             pT.dx = -Std.int(0.0 * pT.width);
@@ -37909,9 +37914,9 @@ class Fx extends Process {
         while (i < 4) {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var9: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var var10: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var random2: Int = Std.random(assetsFxTile._fxLineWhite.length);
+            var var9 = assetsFxTile._fxLineWhite;
+            var var10 = assetsFxTile._fxLineWhite;
+            var random2: Int = Std.random(var10.length);
             var p: HParticle = this.allocBg(var9[random2], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
             p.scaleX = 0.5 + Math.random() * 0.25;
             p.a = 0.3 + Math.random() * 0.5;
@@ -38876,7 +38881,7 @@ class Fx extends Process {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var var10: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
             var var11: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var random2: Int = Std.random(assetsFxTile._fxLineWhite.length);
+            var random2: Int = Std.random(var11.length);
             var p: HParticle = this.allocBg(var10[random2], (e.cx + e.xr) * 24.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * 10.0 * (Std.random(2) * 2 - 1));
             p.rotation = 1.57;
             p.fadeIn(0.05 + Math.random() * 0.05, 0.01);
@@ -52312,9 +52317,9 @@ class Fx extends Process {
         while (i < 4) {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var10: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var var11: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var random2: Int = Std.random(assetsFxTile._fxLineWhite.length);
+            var var10 = assetsFxTile._fxLineWhite;
+            var var11 = assetsFxTile._fxLineWhite;
+            var random2: Int = Std.random(var11.length);
             var p: HParticle = this.allocMid(var10[random2], x + 24.0 * ((0.4 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1)), y + Math.random() * 7.199999999999999 * (Std.random(2) * 2 - 1));
             p.setFadeS(0.8 + Math.random() * 0.19999999999999996, 0.0, 0.3 + Math.random() * 0.7);
             p.colorAnimS(c, 16711680, 0.2 + Math.random() * 0.09999999999999998);
@@ -57346,7 +57351,7 @@ class Fx extends Process {
 
     public function hollowKnightFireflies(ry: Float, y: Float, x: Null<Float>, rx: Null<Float>): Void {
         if (x == null) {
-            20.0;
+            x = 20.0;
         }
         if (rx == null) {
             rx = 25.0;
@@ -57360,6 +57365,8 @@ class Fx extends Process {
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
+        var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var rad: ((Float) -> Float) = MLib.toRad;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
@@ -57724,6 +57731,8 @@ class Fx extends Process {
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
+        var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var rad: ((Float) -> Float) = MLib.toRad;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
@@ -59303,6 +59312,8 @@ class Fx extends Process {
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
+        var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var rad: ((Float) -> Float) = MLib.toRad;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
