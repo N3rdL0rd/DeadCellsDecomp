@@ -9913,7 +9913,7 @@ class Fx extends Process {
         var var64: Int = (intense ? 2 : 1);
         while (i < var64) {
             i++;
-            p = fx.pool.alloc(spriteBatchNormal, fxBubble, x + rnd(4.0, wid - 4.0), y + rnd(3.0, hei - 3.0), false, null, null);
+            p = fx.pool.alloc(spriteBatchNormal, fxBubble, x + rnd(4.0, wid - 4.0), y + rnd(3.0, hei - 3.0), (null : Null<Bool>), null, null);
             p.setFadeS(rnd(0.1, 0.2), 0.1, rnd(0.2, 0.3));
             p.scaleX = p.scaleY = rnd(0.4, 1.0);
             p.dx = 0.0;
@@ -9930,7 +9930,7 @@ class Fx extends Process {
         }
         if (intense1) {
             for (i in 0...2) {
-                p = fx.pool.alloc(spriteBatchDisp, fx.getDisplaceTile("dispWaterH" + (i % 2)), x + rnd(20.0, wid - 20.0), y + rnd(10.0, hei - 10.0), false, null, null);
+                p = fx.pool.alloc(spriteBatchDisp, fx.getDisplaceTile("dispWaterH" + (i % 2)), x + rnd(20.0, wid - 20.0), y + rnd(10.0, hei - 10.0), (null : Null<Bool>), null, null);
                 p.setFadeS(rnd(0.2, 0.45), rnd(0.3, 0.5), rnd(0.2, 0.5));
                 p.scaleX = rnd(0.5, 0.8);
                 p.scaleY = rnd(3.0, 5.0);
@@ -9946,7 +9946,7 @@ class Fx extends Process {
                 p.onUpdate = fx._tubeBubble;
             }
         } else {
-            p = fx.pool.alloc(spriteBatchDisp, fx.getDisplaceTile("dispFire"), x + rnd(3.0, wid - 3.0), y + rnd(5.0, hei - 5.0), false, null, null);
+            p = fx.pool.alloc(spriteBatchDisp, fx.getDisplaceTile("dispFire"), x + rnd(3.0, wid - 3.0), y + rnd(5.0, hei - 5.0), (null : Null<Bool>), null, null);
             p.setFadeS(rnd(0.1, 0.25), rnd(0.4, 0.6), rnd(0.4, 0.7));
             p.scaleX = p.scaleY = rnd(0.09, 0.15);
             p.rotation = rnd(0.0, 6.28);
@@ -10000,7 +10000,7 @@ class Fx extends Process {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var p: HParticle = this.pool.alloc(x, fxBubble, spriteBatchNormal + rnd(0.0, wid), hei + rnd(0.0, y), false, null, null);
+        var p: HParticle = this.pool.alloc(x, fxBubble, spriteBatchNormal + rnd(0.0, wid), hei + rnd(0.0, y), (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.06, 0.12), 0.6, rnd(1.0, 1.8));
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.dx = 0.0;
@@ -10047,7 +10047,7 @@ class Fx extends Process {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var blorgDisplace: ((Float, Float, Float) -> Void) = (fx, _x, _y) -> {
-        var p: HParticle = this.pool.alloc(this.bgDisplaceSb, this.getDisplaceTile("dispBlorg"), fx, _x, false, null, null);
+        var p: HParticle = this.pool.alloc(this.bgDisplaceSb, this.getDisplaceTile("dispBlorg"), fx, _x, (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.1, 0.2), rnd(0.4, 0.6), rnd(0.4, 0.7));
         p.setScale(_y);
         p.set_lifeS(rnd(0.5, 1.0));
@@ -13434,7 +13434,7 @@ class Fx extends Process {
         var fxMamaTick: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxMamaTick);
         var p: HParticle = null;
         if (fxMamaTick != null) {
-            p = this.allocExternal(sBatch, this.makeFxTile(fxMamaTick.getTileRandom(id, 0.0, 0.0, null, null), null), x, y);
+            p = this.allocExternal(sBatch, this.makeFxTile(fxMamaTick.getTileRandom(id, (null : Null<Float>), (null : Null<Float>), null, null), null), x, y);
             p.scaleX = cast(scale, Float) * dir;
             p.scaleY = cast(scale, Float);
             p.playAnimAndKill(fxMamaTick, id, speed);
@@ -13447,7 +13447,7 @@ class Fx extends Process {
         var sprLib: SpriteLib = Assets.tryGetAtlas(atlas);
         var p: HParticle = null;
         if (sprLib != null) {
-            var allocExternal2: HParticle = this.allocExternal(sBatch, this.makeFxTile(sprLib.getTileRandom(id, 0.0, 0.0, null, null), null), x, y);
+            var allocExternal2: HParticle = this.allocExternal(sBatch, this.makeFxTile(sprLib.getTileRandom(id, (null : Null<Float>), (null : Null<Float>), null, null), null), x, y);
             p = allocExternal2;
             p.scaleX = scale * dir;
             p.scaleY = scale;
@@ -13596,6 +13596,7 @@ class Fx extends Process {
         if (var9 == null) {
             var9 = 99999;
         }
+        var smoothVar: Null<Bool> = null;
         var p: HSprite = new HSprite(Assets.fxWeapon, id, 0, null);
         if (eSpr != null) {
             eSpr.addChild(p);
@@ -13605,8 +13606,8 @@ class Fx extends Process {
         pPivot.centerFactorY = 0.0;
         pPivot.usingFactor = true;
         pPivot.isUndefined = false;
-        if (null != null) {
-            p.smooth = null;
+        if (smoothVar != null) {
+            p.smooth = smoothVar;
         }
         p.get_anim().play(id, var9, null);
         if (cast(var12, Bool)) {
@@ -13632,13 +13633,11 @@ class Fx extends Process {
         pPivot2.centerFactorY = 0.5;
         pPivot2.usingFactor = true;
         pPivot2.isUndefined = false;
-        if (innerColorOverride != null) {
-            if (outerColorOverride != null) {
-                var87 = cast(outerColorOverride, Int);
-            } else {
-                var87 = cast(innerColorOverride, Int);
-            }
-            (cast p.addShader(new GradientHiLo(var87, cast(innerColorOverride, Int), null)) : GradientHiLo);
+        var hasInner: Bool = innerColorOverride != null;
+        if (hasInner) {
+            var hasOuter: Bool = outerColorOverride != null;
+            var grad: GradientHiLo = new GradientHiLo(hasOuter ? cast(outerColorOverride, Int) : cast(innerColorOverride, Int), cast(innerColorOverride, Int), null);
+            (cast p.addShader(grad) : GradientHiLo);
         }
         return p;
     }
@@ -13657,6 +13656,7 @@ class Fx extends Process {
             if (var12 == null) {
                 var12 = 99999;
             }
+            var smoothVar: Null<Bool> = null;
             var hSprite: HSprite = new HSprite(fxTimeKeeper, id, 0, null);
             if (eSpr != null) {
                 eSpr.addChild(hSprite);
@@ -13666,8 +13666,8 @@ class Fx extends Process {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (smoothVar != null) {
+                hSprite.smooth = smoothVar;
             }
             hSprite.get_anim().play(id, var12, null);
             if (cast(var14, Bool)) {
@@ -13683,13 +13683,11 @@ class Fx extends Process {
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = 0.5;
             }
-            if (innerColor != null) {
-                if (outerColor != null) {
-                    var61 = cast(outerColor, Int);
-                } else {
-                    var61 = cast(innerColor, Int);
-                }
-                (cast hSprite.addShader(new GradientHiLo(var61, cast(innerColor, Int), null)) : GradientHiLo);
+            var hasInner: Bool = innerColor != null;
+            if (hasInner) {
+                var hasOuter: Bool = outerColor != null;
+                var grad: GradientHiLo = new GradientHiLo(hasOuter ? cast(outerColor, Int) : cast(innerColor, Int), cast(innerColor, Int), null);
+                (cast hSprite.addShader(grad) : GradientHiLo);
             }
         }
         return sprite;
@@ -18086,7 +18084,7 @@ class Fx extends Process {
             var var413: Float = cast(var394, Float);
             var var417: Float = Math.random() * (var412 + var413 - var405);
             py = var405 + var417 + fx.viewport.dy * 65.0;
-            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, false, null, null);
+            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, (null : Null<Bool>), null, null);
             p.rotation = 1.884;
             var rbgColorRatio163: Float = 1.0;
             var var430: Float = (cast(16777215, UInt)) >>> 16;
@@ -19082,7 +19080,7 @@ class Fx extends Process {
         var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
         var p: HParticle = null;
         if (fxDooku != null) {
-            var allocExternal2: HParticle = this.allocExternal(sBatch, this.makeFxTile(fxDooku.getTileRandom(id, 0.0, 0.0, null, null), null), x, y);
+            var allocExternal2: HParticle = this.allocExternal(sBatch, this.makeFxTile(fxDooku.getTileRandom(id, (null : Null<Float>), (null : Null<Float>), null, null), null), x, y);
             p = allocExternal2;
             p.scaleX = cast(scale, Float) * dir;
             p.scaleY = cast(scale, Float);
@@ -19642,7 +19640,7 @@ class Fx extends Process {
             i = 0;
             while (i < 8) {
                 i++;
-                p = fx.pool.alloc(fx.bgDisplaceSb, this.getDisplaceTile("dispFireBig"), x + rnd(0.0, 250.0, true), y + rnd(-300.0, 275.0, false), false, null, null);
+                p = fx.pool.alloc(fx.bgDisplaceSb, this.getDisplaceTile("dispFireBig"), x + rnd(0.0, 250.0, true), y + rnd(-300.0, 275.0, false), (null : Null<Bool>), null, null);
                 p.setFadeS(rnd(0.07, 0.09), 0.5, 0.5);
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.02, 0.03, true);
@@ -19829,7 +19827,7 @@ class Fx extends Process {
             p.frictX = p.frictY = rnd(0.8, 0.85);
             p.set_lifeS(rnd(0.1, 0.25));
         }
-        p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFire"), (e1.cx + e1.xr) * 24.0 + rnd(0.0, 5.0), (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + rnd(5.0, -5.0), false, null, null);
+        p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFire"), (e1.cx + e1.xr) * 24.0 + rnd(0.0, 5.0), (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + rnd(5.0, -5.0), (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.1, 0.25), rnd(0.1, 0.2), rnd(0.2, 0.4));
         var r3936016Ratio3: Float = 1.0;
         var var572: Float = (cast(16777215, UInt)) >>> 16;
@@ -19852,7 +19850,7 @@ class Fx extends Process {
         p.moveAng(var683, var678);
         p.frictX = p.frictY = rnd(0.97, 0.99);
         p.set_lifeS(rnd(0.2, 0.4));
-        p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFire"), (e1.cx + e1.xr) * 24.0 + rnd(0.0, 5.0), (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + rnd(5.0, -5.0), false, null, null);
+        p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFire"), (e1.cx + e1.xr) * 24.0 + rnd(0.0, 5.0), (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + rnd(5.0, -5.0), (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.1, 0.25), rnd(0.1, 0.2), rnd(0.2, 0.4));
         var r3936016Ratio4: Float = 1.0;
         var var747: Float = (cast(16777215, UInt)) >>> 16;
@@ -19930,7 +19928,7 @@ class Fx extends Process {
                 case 1: "verticaleflame2/verticalflame2";
                 default: "verticaleflame1/verticalflame1";
             }
-            var p: HParticle = fx.allocExternal(dookuSb, fx.makeFxTile(fxDooku.getTileRandom(randomPick, 0.0, 0.0, null, null), null), pos, arenaMaxY - 13 * GRID);
+            var p: HParticle = fx.allocExternal(dookuSb, fx.makeFxTile(fxDooku.getTileRandom(randomPick, (null : Null<Float>), (null : Null<Float>), null, null), null), pos, arenaMaxY - 13 * GRID);
             var56 = p.scaleX;
             p.scaleX *= irnd(0, 1) * 2 - 1;
             var56 = p.scaleX;
@@ -19968,7 +19966,7 @@ class Fx extends Process {
             i = 0;
             while (i < 10) {
                 i++;
-                p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFireBig"), pos + rnd(0.0, 3 * GRID, true), arenaMaxY - 18 * GRID + rnd(0.0, 25 * GRID, false), false, null, null);
+                p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFireBig"), pos + rnd(0.0, 3 * GRID, true), arenaMaxY - 18 * GRID + rnd(0.0, 25 * GRID, false), (null : Null<Bool>), null, null);
                 p.setFadeS(rnd(0.07, 0.09), 0.5, 0.5);
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.02, 0.03, true);
@@ -27378,13 +27376,12 @@ class Fx extends Process {
         var levelMap: LevelMap = this.level.map;
         var var9: Int = Std.int((p.x + p.dx * this.tmod) / 24.0);
         var var39: Int = Std.int((p.y + p.dy * this.tmod + (cast -5)) / 24.0);
-        if (!(var9 < 0 || var9 >= levelMap.wid || var39 < 0 || var39 >= levelMap.hei || levelMap.collisions[var9 + var39 * levelMap.wid] & 1 != 0)) {
+        var20 = var9 < 0 || var9 >= levelMap.wid || var39 < 0 || var39 >= levelMap.hei || levelMap.collisions[var9 + var39 * levelMap.wid] & 1 != 0;
+        if (!var20) {
             var levelMap2: LevelMap = this.level.map;
             var var59: Int = Std.int((p.x + p.dx * this.tmod) / 24.0);
             var var66: Int = Std.int((p.y + p.dy * this.tmod) / 24.0);
             var20 = var59 < 0 || var59 >= levelMap2.wid || var66 < 0 || var66 >= levelMap2.hei || levelMap2.collisions[var59 + var66 * levelMap2.wid] & 1 != 0;
-        } else {
-            var20 = false;
         }
         if (var20) {
             p.dx *= Math.pow(0.95, this.tmod);
@@ -27406,12 +27403,8 @@ class Fx extends Process {
             var var124: Bool = Math.isNaN(p.data7);
             if (!var124) {
                 p.data7 = Math.NaN;
-                pScaleX = p.scaleX;
-                var131 = (p.data0 - p.scaleX) * 0.7;
-                p.scaleX = pScaleX + var131;
-                pScaleY = p.scaleY;
-                var138 = (p.data1 - p.scaleY) * 0.7;
-                p.scaleY = pScaleY + var138;
+                p.scaleX = p.scaleX + (p.data0 - p.scaleX) * 0.7;
+                p.scaleY = p.scaleY + (p.data1 - p.scaleY) * 0.7;
                 p.ds = p.dsX = p.dsY = 0.0;
                 p.gy = 0.2 + Math.random() * 0.3;
             }
@@ -32425,7 +32418,7 @@ class Fx extends Process {
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("portalRune", 0, (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("portalRune", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
         bmp.blendMode = h2d.BlendMode.Add;
         var bmpTile: h2d.Tile = bmp.tile;
         bmpTile.dx = -Std.int(0.5 * bmpTile.width);
@@ -36808,7 +36801,7 @@ class Fx extends Process {
         if (spriteBatch == null) {
             spriteBatch = this.topDisplaceSb;
         }
-        var p: HParticle = this.pool.alloc(spriteBatch, this.getDisplaceTile("dispWaterV"), 0.0, y, false, null, null);
+        var p: HParticle = this.pool.alloc(spriteBatch, this.getDisplaceTile("dispWaterV"), 0.0, y, (null : Null<Bool>), null, null);
         p.a = 0.1 + Math.random() * 0.1;
         p.scaleY = 2.0 + Math.random();
         p.dy = 8.0 + Math.random() * 2.0;
@@ -36824,7 +36817,7 @@ class Fx extends Process {
             spriteBatch = this.topAddSb;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(spriteBatch, assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], 0.0, y, false, null, null);
+        var p: HParticle = this.pool.alloc(spriteBatch, assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], 0.0, y, (null : Null<Bool>), null, null);
         p.setFadeS(0.04 + Math.random() * 0.019999999999999997, 0.2, 0.3);
         var r10212961Ratio1: Float = 1.0;
         var var44: Float = (cast(16777215, UInt)) >>> 16;
@@ -36848,7 +36841,7 @@ class Fx extends Process {
 
     public function waterShore(sb: HSpriteBatch, e: Emitter): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(sb, assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], e.x + Math.random() * e.wid, e.y, false, null, null);
+        var p: HParticle = this.pool.alloc(sb, assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], e.x + Math.random() * e.wid, e.y, (null : Null<Bool>), null, null);
         var waterColor2: Int = cast(this.waterColor, Int);
         var waterColor2Ratio1: Float = 1.0;
         var var41: Float = (cast(16777215, UInt)) >>> 16;
@@ -36869,7 +36862,7 @@ class Fx extends Process {
         p.userData = e;
         p.onUpdate = this._trackEmitter;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        p = this.pool.alloc(sb, assetsFxTile2._fxFlatWave[Std.random(assetsFxTile2._fxFlatWave.length)], e.x + Math.random() * e.wid, e.y + Math.random() * 2.0, false, null, null);
+        p = this.pool.alloc(sb, assetsFxTile2._fxFlatWave[Std.random(assetsFxTile2._fxFlatWave.length)], e.x + Math.random() * e.wid, e.y + Math.random() * 2.0, (null : Null<Bool>), null, null);
         var waterColor3: Int = cast(this.waterColor, Int);
         var waterColor3Ratio1: Float = 1.0;
         var var149: Float = (cast(16777215, UInt)) >>> 16;
@@ -36901,7 +36894,8 @@ class Fx extends Process {
     public function waterWaveSurface(sb: HSpriteBatch, x: Float, y: Float, z: Float, color: Null<Int>): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocTop(assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], x, y);
-        if (color == null) {
+        var noColor: Bool = color == null;
+        if (noColor) {
             color = this.waterColor;
         }
         var var35: Int = cast(color, Int);
@@ -36939,7 +36933,7 @@ class Fx extends Process {
 
     public function waterWave(sb: HSpriteBatch, x: Float, y: Float, z: Float): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(sb, assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], x, y, false, null, null);
+        var p: HParticle = this.pool.alloc(sb, assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], x, y, (null : Null<Bool>), null, null);
         var waterColor2: Int = cast(this.waterColor, Int);
         var waterColor2Ratio2: Float = 1.0;
         var var18: Float = (cast(16777215, UInt)) >>> 16;
@@ -37050,7 +37044,7 @@ class Fx extends Process {
             var var13: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxSurfaceBubble;
             var var14: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxSurfaceBubble;
             var random2: Int = Std.random(assetsFxTile._fxSurfaceBubble.length);
-            var p: HParticle = pool2.alloc(sb, var13[random2], x, y + Math.random(), false, null, null);
+            var p: HParticle = pool2.alloc(sb, var13[random2], x, y + Math.random(), (null : Null<Bool>), null, null);
             var pT: h2d.Tile = p.t;
             var width2: Int = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);
@@ -37112,7 +37106,7 @@ class Fx extends Process {
 
     public function waterPoolSurfaceWithSpriteBatch(x: Float, y: Float, spriteBatch: HSpriteBatch): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(spriteBatch, assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], x, y, false, null, null);
+        var p: HParticle = this.pool.alloc(spriteBatch, assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], x, y, (null : Null<Bool>), null, null);
         var waterColorLight2: Int = cast(this.waterColorLight, Int);
         var waterColorLight2Ratio2: Float = 1.0;
         var var17: Float = (cast(16777215, UInt)) >>> 16;
@@ -37932,7 +37926,7 @@ class Fx extends Process {
     }
 
     public function dispFire(x: Float, y: Float, back: Bool = false): Void {
-        var p: HParticle = this.pool.alloc(back ? this.bgDisplaceSb : this.topDisplaceSb, this.getDisplaceTile("dispFire"), x, y, false, null, null);
+        var p: HParticle = this.pool.alloc(back ? this.bgDisplaceSb : this.topDisplaceSb, this.getDisplaceTile("dispFire"), x, y, (null : Null<Bool>), null, null);
         p.fadeIn(0.3 + Math.random() * 0.39999999999999997, 0.01);
         p.fadeOutSpeed = 0.01;
         p.rotation = Math.random() * 6.28;
@@ -37944,7 +37938,7 @@ class Fx extends Process {
     }
 
     public function dispSwamp(x: Float, y: Float, sb: h2d.SpriteBatch): Void {
-        var p: HParticle = this.pool.alloc(sb, this.getDisplaceTile("dispFire"), x, y, false, null, null);
+        var p: HParticle = this.pool.alloc(sb, this.getDisplaceTile("dispFire"), x, y, (null : Null<Bool>), null, null);
         var pT: h2d.Tile = p.t;
         pT.dx = -Std.int(0.5 * pT.width);
         pT.dy = -Std.int(pT.height);
@@ -38019,7 +38013,7 @@ class Fx extends Process {
         var i: Int = 0;
         while (i < 10) {
             i++;
-            p = fx.pool.alloc(emberSb, fxDotWhite, px + rnd(3 * GRID, width1 - 3 * GRID), py + rnd(0.0, 2.0, true), false, null, null);
+            p = fx.pool.alloc(emberSb, fxDotWhite, px + rnd(3 * GRID, width1 - 3 * GRID), py + rnd(0.0, 2.0, true), (null : Null<Bool>), null, null);
             var r10435605Ratio383: Float = 1.0;
             var var120: Float = (cast(16777215, UInt)) >>> 16;
             var var126: Float = ((cast(10435605, UInt) >>> 16) - var120) * r10435605Ratio383;
@@ -38041,7 +38035,7 @@ class Fx extends Process {
         i = 0;
         while (i < 4) {
             i++;
-            p = fx.pool.alloc(emberSb, fxFireHalo, px + rnd(0.0, width1), py - height + rnd(0.0, height, true), false, null, null);
+            p = fx.pool.alloc(emberSb, fxFireHalo, px + rnd(0.0, width1), py - height + rnd(0.0, height, true), (null : Null<Bool>), null, null);
             p.setFadeS(rnd(0.6, 1.0), 0.0, rnd(0.05, 0.2));
             p.scaleX = p.scaleY = rnd(0.1, 0.2);
             p.alphaFlicker = 0.1;
@@ -42008,7 +42002,7 @@ class Fx extends Process {
             var hei2: Int = viewport8.hei;
             var var147: Float = viewport8.realY - viewport8.hei * 0.5;
             var var149: Float = Math.random() * viewportHei;
-            p = pool3.alloc(spawnWind, var26, var141, var147 - var149 * (Std.random(2) * 2 - 1), false, null, null);
+            p = pool3.alloc(spawnWind, var26, var141, var147 - var149 * (Std.random(2) * 2 - 1), (null : Null<Bool>), null, null);
             p.rotation = 1.2560000000000002;
             var rspawnDustRatio426: Float = 1.0;
             var var164: Float = (cast(16777215, UInt)) >>> 16;
@@ -42060,8 +42054,8 @@ class Fx extends Process {
         var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
         var deg: ((Float) -> Float) = MLib.toDeg;
         var cos: ((Float) -> Float) = Math.cos;
-        var makeFxTile3: tool.FxTileCache.FxTile = this.makeFxTile(fxLevelWind.getTileRandom("fxWindGust1/fxWindGust1", 0.0, 0.0, null, null), null);
-        var makeFxTile2: tool.FxTileCache.FxTile = this.makeFxTile(fxLevelWind.getTileRandom("fxWindGust2/fxWindGust2", 0.0, 0.0, null, null), null);
+        var makeFxTile3: tool.FxTileCache.FxTile = this.makeFxTile(fxLevelWind.getTileRandom("fxWindGust1/fxWindGust1", (null : Null<Float>), (null : Null<Float>), null, null), null);
+        var makeFxTile2: tool.FxTileCache.FxTile = this.makeFxTile(fxLevelWind.getTileRandom("fxWindGust2/fxWindGust2", (null : Null<Float>), (null : Null<Float>), null, null), null);
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -42098,7 +42092,7 @@ class Fx extends Process {
         var viewport4: Viewport = this.viewport;
         var var83: Float = viewport4.realY + viewport4.hei * 0.5 + cast(var65, Float);
         var var86: Float = var75 + Math.random() * (var83 - var75);
-        var p: HParticle = pool2.alloc(spawnLeaves, var8, var62, var86 + this.viewport.dy * 65.0, false, null, null);
+        var p: HParticle = pool2.alloc(spawnLeaves, var8, var62, var86 + this.viewport.dy * 65.0, (null : Null<Bool>), null, null);
         p.scaleX = rnd(0.05, 0.4);
         p.scaleY = rnd(0.05, 0.3);
         if (rnd(0.0, 1.0) < 0.5) {
@@ -42422,7 +42416,7 @@ class Fx extends Process {
 
     public function godRays(layer: HSpriteBatch, e: Emitter, color: Int, maxAlpha: Float): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(layer, assetsFxTile._fxWhiteRayHD[Std.random(assetsFxTile._fxWhiteRayHD.length)], e.x + Math.random() * e.wid, e.y + Math.random() * e.hei, false, null, null);
+        var p: HParticle = this.pool.alloc(layer, assetsFxTile._fxWhiteRayHD[Std.random(assetsFxTile._fxWhiteRayHD.length)], e.x + Math.random() * e.wid, e.y + Math.random() * e.hei, (null : Null<Bool>), null, null);
         p.setFadeS(maxAlpha + Math.random() * 0.05, 4.8, 4.8);
         p.scaleX = 1.25 + Math.random() * 1.25;
         p.scaleY = 1.3333333333333333 + Math.random() * 0.6666666666666667;
@@ -43309,7 +43303,7 @@ class Fx extends Process {
             if (var324) {
                 continue;
             }
-            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, false, null, null);
+            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, (null : Null<Bool>), null, null);
             p.rotation = 1.884;
             var rbgColorRatio433: Float = 1.0;
             var var332: Float = (cast(16777215, UInt)) >>> 16;
@@ -43426,7 +43420,7 @@ class Fx extends Process {
                     var131 = false;
                 }
                 if (var131) {
-                    p = fx.pool.alloc(spriteBatchNormal, tileCliffDrop, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID, false, null, null);
+                    p = fx.pool.alloc(spriteBatchNormal, tileCliffDrop, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID, (null : Null<Bool>), null, null);
                 } else {
                     p = fx.allocBg(tileCliffDrop, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID);
                 }
@@ -47311,7 +47305,7 @@ class Fx extends Process {
         p.dsFrict = 0.75;
         p.userData = e;
         p.onUpdate = this._trackEntity;
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("redPotionLarge", 0, (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("redPotionLarge", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
         var bmpTile: h2d.Tile = bmp.tile;
         bmpTile.dx = -Std.int(0.5 * bmpTile.width);
         bmpTile.dy = -Std.int(0.5 * bmpTile.height);
@@ -53621,7 +53615,7 @@ class Fx extends Process {
     }
 
     public function bomberFlyingDagger(bomber: en.mob.Bomber, xOffset: Float): HParticle {
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("spectralSwordLong", 0, (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("spectralSwordLong", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
         bmp.blendMode = h2d.BlendMode.Add;
         var bmpTile: h2d.Tile = bmp.tile;
         bmpTile.dx = -Std.int(0.5 * bmpTile.width);
@@ -55926,7 +55920,7 @@ class Fx extends Process {
     }
 
     public function wormGrenadeParry(e: Entity): Void {
-        var t: h2d.Tile = Assets.gameElements.getTile("life", 0, (null : libs.heaps.slib.TileFlipMode));
+        var t: h2d.Tile = Assets.gameElements.getTile("life", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode));
         var bmp: h2d.Bitmap = new h2d.Bitmap(t, this.topNormalSb);
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.5 * t.height);
@@ -55948,7 +55942,7 @@ class Fx extends Process {
     }
 
     public function giantShoryuken(x: Float, y: Float, duration: Float, e: Entity, flip: Bool = false): Void {
-        var t: h2d.Tile = Assets.gameElements.getTile("giantFist", 0, (null : libs.heaps.slib.TileFlipMode));
+        var t: h2d.Tile = Assets.gameElements.getTile("giantFist", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode));
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.0 * t.height);
         var bmp: h2d.Bitmap = new h2d.Bitmap(t, this.bgNormalSb);
@@ -55961,7 +55955,17 @@ class Fx extends Process {
         p.da = 0.0;
         p.userData = bmp;
         var fxHitPlayed: Bool = false;
-        p.onUpdate = (__anon_8167).bind(__ClosureCtx_5442.Ctx(y, p, this), _);
+        p.onUpdate = function(_p: HParticle) {
+            var t: Float;
+            this._linkBmp(p);
+            if (1.0 - p.rLifeF / p.maxLifeF >= 0.25) {
+                t = 1.3333333333333333 * (1.0 - p.rLifeF / p.maxLifeF) - 0.3333333333333333;
+            } else {
+                t = -4.0 * (1.0 - p.rLifeF / p.maxLifeF) + 1.0;
+            }
+            t = t * t * t * t;
+            p.y = y - 200.0 + (Viewport.NATIVE_HEIGHT + 65) * t;
+        };
         p.onKill = function() {
         if (bmp != null && bmp.parent != null) {
             bmp.parent.removeChild(bmp);
@@ -55978,30 +55982,48 @@ class Fx extends Process {
     }
 
     public function librarianPentacle(batch: HSpriteBatch, e: Entity): HParticle {
-        var var15: Float;
-        var var30: Float;
         var sprLib: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxLibrarian);
-        var tile: tool.FxTileCache.FxTile = this.makeFxTile(sprLib.getTileRandom("fxLibrarianPenta", 0.0, 0.0, null, null), null);
-        if (e.spr != null) {
-            var15 = e.spr.x;
-        } else {
-            var15 = (e.cx + e.xr) * 24.0;
-        }
-        if (e.spr != null) {
-            var30 = e.spr.y;
-        } else {
-            var30 = (e.cy + e.yr) * 24.0;
-        }
-        var p: HParticle = this.allocExternal(batch, tile, var15, var30 - e.hei * 0.5);
+        var tile: tool.FxTileCache.FxTile = this.makeFxTile(sprLib.getTileRandom("fxLibrarianPenta", (null : Null<Float>), (null : Null<Float>), null, null), null);
+        var p: HParticle = this.allocExternal(batch, tile, e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0, (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0) - e.hei * 0.5);
         p.playAnimAndStop(sprLib, "fxLibrarianPenta", cast 2);
         p.set_lifeS(99999.0);
-        p.onUpdate = (__anon_8169).bind(__ClosureCtx_5445.Ctx(e, p), _);
+        p.onUpdate = function(_p: HParticle) {
+            var var7: Float;
+            var var26: Float;
+            var var31: Float;
+            if (e != null) {
+                var life2: Int = e.life;
+                if (life2 > 0) {
+                    if (!e.destroyed) {
+                        if (e.spr != null) {
+                            var7 = e.spr.y;
+                        } else {
+                            var7 = (e.cy + e.yr) * 24.0;
+                        }
+                        var26 = var7 - e.hei * 0.5;
+                        if (e.spr != null) {
+                            var31 = e.spr.x;
+                        } else {
+                            var31 = (e.cx + e.xr) * 24.0;
+                        }
+                        p.x = var31;
+                        p.y = var26;
+                    } else {
+                        p.kill();
+                    }
+                } else {
+                    p.kill();
+                }
+            } else {
+                p.kill();
+            }
+        };
         return p;
     }
 
     public function swampRosesPetals(x: Float, y: Float, color: Int, originDy: Null<Float> = -3.0): Void {
         var var34: ((HParticle) -> Void);
-        var p: HParticle = this.allocBgNormal(this.makeFxTile(Assets.fx.getTileRandom("rosesPetals", 0.0, 0.0, null, null), null), x, y);
+        var p: HParticle = this.allocBgNormal(this.makeFxTile(Assets.fx.getTileRandom("rosesPetals", (null : Null<Float>), (null : Null<Float>), null, null), null), x, y);
         var colorRatio12: Float = 1.0;
         var var17: Float = (cast(16777215, UInt)) >>> 16;
         var var24: Float = var17 + ((cast(color, UInt) >>> 16) - var17) * colorRatio12;
@@ -56020,7 +56042,15 @@ class Fx extends Process {
         var yAmp: Float = 20.0 + Math.random() * 15.0;
         var offset: Float = Math.random();
         var angle: Float = Math.random() * 0.25 * (Std.random(2) * 2 - 1) * Math.PI;
-        var var32: ((HParticle) -> Float) = (__anon_8170).bind(__ClosureCtx_5448.Ctx(x, xAmp, yAmp, offset, angle), _);
+        var var32: ((HParticle) -> Float) = function(particle: HParticle): Float {
+            var xo: Float = Math.sin((particle.get_curLifeRatio() * 2.0 + offset) * Math.PI) * xAmp;
+            var yo: Float = Math.sin((particle.get_curLifeRatio() * 4.0 + offset) * Math.PI) * yAmp;
+            var var34: Float = xo * Math.cos(angle);
+            particle.x = x + var34 - yo * Math.sin(angle);
+            particle.rotation = xo / 30.0 * -1.0;
+            particle.a -= 0.003;
+            return particle.a;
+        };
         var34 = var32;
         p.onUpdate = var34;
     }
@@ -56046,7 +56076,16 @@ class Fx extends Process {
         var yAmp: Float = 20.0 + Math.random() * 15.0;
         var offset: Float = Math.random();
         var angle: Float = Math.random() * 0.25 * (Std.random(2) * 2 - 1) * Math.PI;
-        var var32: ((HParticle) -> Float) = (__anon_8172).bind(__ClosureCtx_5452.Ctx(x, y, xAmp, yAmp, offset, angle), _);
+        var var32: ((HParticle) -> Float) = function(particle: HParticle): Float {
+            var xo: Float = Math.sin((particle.get_curLifeRatio() * 2.0 + offset) * Math.PI) * xAmp;
+            var yo: Float = Math.sin((particle.get_curLifeRatio() * 4.0 + offset) * Math.PI) * yAmp;
+            var var35: Float = xo * Math.cos(angle);
+            particle.x = x + var35 - yo * Math.sin(angle);
+            var var42: Float = xo * Math.sin(angle);
+            particle.y = y + var42 + yo * Math.cos(angle);
+            particle.a -= 0.003;
+            return particle.a;
+        };
         var34 = var32;
         p.onUpdate = var34;
     }
@@ -56070,7 +56109,15 @@ class Fx extends Process {
         var yAmp: Float = 4.2 + Math.random() * 0.8999999999999995;
         var offset: Float = Math.random();
         var angle: Float = Math.random() * 0.25 * (Std.random(2) * 2 - 1) * Math.PI;
-        p.onUpdate = (__anon_8173).bind(__ClosureCtx_5452.Ctx(x, y, xAmp, yAmp, offset, angle), _);
+        p.onUpdate = function(particle: HParticle) {
+            var xo: Float = Math.sin((particle.get_curLifeRatio() * 2.0 + offset) * Math.PI) * xAmp;
+            var yo: Float = Math.sin((particle.get_curLifeRatio() * 4.0 + offset) * Math.PI) * yAmp;
+            var var36: Float = xo * Math.cos(angle);
+            particle.x = x + var36 - yo * Math.sin(angle);
+            var var43: Float = xo * Math.sin(angle);
+            particle.y = y + var43 + yo * Math.cos(angle);
+            particle.a = Math.cos((particle.get_curLifeRatio() * 2.0 + 1.0) * Math.PI) / 2.0 + 0.5;
+        };
     }
 
     public function simpleSmoke(x: Float, y: Float, c: Int): Void {
@@ -57592,7 +57639,7 @@ class Fx extends Process {
         var i: Int = 0;
         while (i < 8) {
             i++;
-            p = fx.pool.alloc(spriteBatchDisp, this.getDisplaceTile("dispFire"), x + rnd(0.0, 24.0, true), y - rnd(-range * 0.1, range * 0.4), false, null, null);
+            p = fx.pool.alloc(spriteBatchDisp, this.getDisplaceTile("dispFire"), x + rnd(0.0, 24.0, true), y - rnd(-range * 0.1, range * 0.4), (null : Null<Bool>), null, null);
             p.setFadeS(rnd(0.07, 0.09), 0.4, 0.6);
             p.rotation = rnd(0.0, 2.0 * PI);
             p.dr = rnd(0.02, 0.03, true);
@@ -58191,7 +58238,7 @@ class Fx extends Process {
         for (i in 0...12) {
             a = i * 2 * PI / 12.0;
             d = radius * rnd(0.3, 1.0);
-            p = fx.allocExternal(sBatch, fx.makeFxTile(sprLib.getTileRandom(fxStr, 0.0, 0.0, null, null), null), x, y);
+            p = fx.allocExternal(sBatch, fx.makeFxTile(sprLib.getTileRandom(fxStr, (null : Null<Float>), (null : Null<Float>), null, null), null), x, y);
             p.playAnimLoop(sprLib, fxStr, 1.0);
             p.set_lifeS(rnd(0.15, 0.4));
             p.setFadeS(0.8, 0.0, 0.1);
@@ -59801,7 +59848,7 @@ class Fx extends Process {
         var loop: Null<Bool> = particleConf.animProps.loop;
         var animSpeedMin: Null<Float> = particleConf.animProps.animSpeedMin;
         var animSpeedMax: Null<Float> = particleConf.animProps.animSpeedMax;
-        var fxTile: tool.FxTileCache.FxTile = this.makeFxTile(Assets.fx.getTileRandom(sprName, 0.0, 0.0, null, null), null);
+        var fxTile: tool.FxTileCache.FxTile = this.makeFxTile(Assets.fx.getTileRandom(sprName, (null : Null<Float>), (null : Null<Float>), null, null), null);
         var posMinX: Float = posMin.x;
         var posMaxX: Float = posMax.x;
         if (cast(posXMirror, Bool)) {
