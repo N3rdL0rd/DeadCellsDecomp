@@ -1422,7 +1422,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             } else {
                 var1428 = Math.ffloor(var1422 * 1000.0) / 1000.0;
                 var49 = cd2._getCdObject(314572800);
-                if (var49 == null || var1428 >= var49.frames || !false) {
+                if (var49 == null || !(var1428 < var49.frames) || !false) {
                     if (var1428 <= 0.0) {
                         if (var49 != null) {
                             cd2.cdList.remove(var49);
@@ -1768,7 +1768,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         } else {
             var var30: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(318767104);
-            if (var13 == null || var30 >= var13.frames || !false) {
+            if (var13 == null || !(var30 < var13.frames) || !false) {
                 if (var30 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);
@@ -1812,7 +1812,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         } else {
             var var100: Float = Math.ffloor(var91 * 1000.0) / 1000.0;
             var var103: CdInst = cd3._getCdObject(322961408);
-            if (var103 == null || var100 >= var103.frames || !false) {
+            if (var103 == null || !(var100 < var103.frames) || !false) {
                 if (var100 <= 0.0) {
                     if (var103 != null) {
                         cd3.cdList.remove(var103);

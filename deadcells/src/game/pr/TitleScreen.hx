@@ -1765,7 +1765,7 @@ class TitleScreen extends Pkg_ui_Process {
             var cd2: Cooldown = this.cd;
             var var274: Float = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var var30: CdInst = cd2._getCdObject(54525952);
-            if (var30 == null || var274 >= var30.frames || !false) {
+            if (var30 == null || !(var274 < var30.frames) || !false) {
                 if (var274 <= 0.0) {
                     if (var30 != null) {
                         cd2.cdList.remove(var30);
@@ -1796,7 +1796,7 @@ class TitleScreen extends Pkg_ui_Process {
             var cd3: Cooldown = this.cd;
             var var319: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var322: CdInst = cd3._getCdObject(218103808);
-            if (var322 == null || var319 >= var322.frames || !false) {
+            if (var322 == null || !(var319 < var322.frames) || !false) {
                 if (var319 <= 0.0) {
                     if (var322 != null) {
                         cd3.cdList.remove(var322);
@@ -1914,7 +1914,7 @@ class TitleScreen extends Pkg_ui_Process {
             var cd4: Cooldown = this.cd;
             var var589: Float = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var var592: CdInst = cd4._getCdObject(54525952);
-            if (var592 == null || var589 >= var592.frames || !false) {
+            if (var592 == null || !(var589 < var592.frames) || !false) {
                 if (var589 <= 0.0) {
                     if (var592 != null) {
                         cd4.cdList.remove(var592);
@@ -1945,7 +1945,7 @@ class TitleScreen extends Pkg_ui_Process {
             var cd5: Cooldown = this.cd;
             var var639: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var642: CdInst = cd5._getCdObject(218103808);
-            if (var642 == null || var639 >= var642.frames || !false) {
+            if (var642 == null || !(var639 < var642.frames) || !false) {
                 if (var639 <= 0.0) {
                     if (var642 != null) {
                         cd5.cdList.remove(var642);

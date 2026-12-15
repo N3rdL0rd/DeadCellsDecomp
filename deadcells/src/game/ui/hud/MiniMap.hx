@@ -1087,7 +1087,7 @@ class MiniMap extends Process {
             var cd2: Cooldown = this.cd;
             var var49: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var var14: CdInst = cd2._getCdObject(25165824);
-            if (var14 == null || var49 >= var14.frames || !false) {
+            if (var14 == null || !(var49 < var14.frames) || !false) {
                 if (var49 <= 0.0) {
                     if (var14 != null) {
                         cd2.cdList.remove(var14);
@@ -1194,7 +1194,7 @@ class MiniMap extends Process {
         var cd2: Cooldown = this.cd;
         var var44: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var var18: CdInst = cd2._getCdObject(25165824);
-        if (var18 == null || var44 >= var18.frames || !false) {
+        if (var18 == null || !(var44 < var18.frames) || !false) {
             if (var44 <= 0.0) {
                 if (var18 != null) {
                     cd2.cdList.remove(var18);
@@ -1445,7 +1445,7 @@ class MiniMap extends Process {
         var cd2: Cooldown = this.cd;
         var var47: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var var10: CdInst = cd2._getCdObject(884998144);
-        if (var10 == null || var47 >= var10.frames || !false) {
+        if (var10 == null || !(var47 < var10.frames) || !false) {
             if (var47 <= 0.0) {
                 if (var10 != null) {
                     cd2.cdList.remove(var10);
@@ -2036,7 +2036,7 @@ class MiniMap extends Process {
                 } else {
                     var593 = Math.ffloor(var587 * 1000.0) / 1000.0;
                     var44 = cd2._getCdObject(889192448);
-                    if (var44 == null || var593 >= var44.frames || !false) {
+                    if (var44 == null || !(var593 < var44.frames) || !false) {
                         if (var593 <= 0.0) {
                             if (var44 != null) {
                                 cd2.cdList.remove(var44);
@@ -2121,7 +2121,7 @@ class MiniMap extends Process {
                 } else {
                     var744 = Math.ffloor(var734 * 1000.0) / 1000.0;
                     var747 = cd3._getCdObject(889192448);
-                    if (var747 == null || var744 >= var747.frames || !false) {
+                    if (var747 == null || !(var744 < var747.frames) || !false) {
                         if (var744 <= 0.0) {
                             if (var747 != null) {
                                 cd3.cdList.remove(var747);
@@ -2206,7 +2206,7 @@ class MiniMap extends Process {
                 } else {
                     var902 = Math.ffloor(var892 * 1000.0) / 1000.0;
                     var905 = cd4._getCdObject(889192448);
-                    if (var905 == null || var902 >= var905.frames || !false) {
+                    if (var905 == null || !(var902 < var905.frames) || !false) {
                         if (var902 <= 0.0) {
                             if (var905 != null) {
                                 cd4.cdList.remove(var905);
@@ -2291,7 +2291,7 @@ class MiniMap extends Process {
                 } else {
                     var1060 = Math.ffloor(var1050 * 1000.0) / 1000.0;
                     var1063 = cd5._getCdObject(889192448);
-                    if (var1063 == null || var1060 >= var1063.frames || !false) {
+                    if (var1063 == null || !(var1060 < var1063.frames) || !false) {
                         if (var1060 <= 0.0) {
                             if (var1063 != null) {
                                 cd5.cdList.remove(var1063);
@@ -4797,7 +4797,7 @@ class MiniMap extends Process {
                     if (!cd2.fastCheck.exists(893386752)) {
                         var241 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                         var47 = cd2._getCdObject(893386752);
-                        if (var47 == null || var241 >= var47.frames || !false) {
+                        if (var47 == null || !(var241 < var47.frames) || !false) {
                             if (var241 <= 0.0) {
                                 if (var47 != null) {
                                     cdList2 = cast cd2.cdList;
@@ -4984,7 +4984,7 @@ class MiniMap extends Process {
             if (!cd7.fastCheck.exists(897581056)) {
                 var558 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
                 var561 = cd7._getCdObject(897581056);
-                if (var561 == null || var558 >= var561.frames || !false) {
+                if (var561 == null || !(var558 < var561.frames) || !false) {
                     if (var558 <= 0.0) {
                         if (var561 != null) {
                             cd7.cdList.remove(var561);
@@ -5173,7 +5173,7 @@ class MiniMap extends Process {
                 } else {
                     var936 = Math.ffloor(var927 * 1000.0) / 1000.0;
                     var939 = cd11._getCdObject(901775360);
-                    if (var939 == null || var936 >= var939.frames || !false) {
+                    if (var939 == null || !(var936 < var939.frames) || !false) {
                         if (var936 <= 0.0) {
                             if (var939 != null) {
                                 cd11.cdList.remove(var939);

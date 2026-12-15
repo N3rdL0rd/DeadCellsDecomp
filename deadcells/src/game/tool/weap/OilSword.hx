@@ -102,7 +102,7 @@ class OilSword extends tool.Cooldown.Weapon {
                 var88 = 1329594368 | (this.item.permanentId & 2097151);
                 var98 = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(var88);
-                if (get2 == null || var98 >= get2.frames || !false) {
+                if (get2 == null || !(var98 < get2.frames) || !false) {
                     if (var98 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);

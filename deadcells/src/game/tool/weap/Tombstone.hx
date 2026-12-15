@@ -221,7 +221,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                 mobCd = mob.cd;
                 var100 = Math.ffloor(cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps * 1000.0) / 1000.0;
                 get2 = mobCd.fastCheck.get(1428160512);
-                if (get2 == null || var100 >= get2.frames || !false) {
+                if (get2 == null || !(var100 < get2.frames) || !false) {
                     if (var100 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             mobCd.cdList.remove(get2);
@@ -345,7 +345,7 @@ class Tombstone extends tool.Cooldown.Weapon {
             } else {
                 var84 = Math.ffloor(1.0 * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(1423966208);
-                if (get2 == null || var84 >= get2.frames || !false) {
+                if (get2 == null || !(var84 < get2.frames) || !false) {
                     if (var84 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);

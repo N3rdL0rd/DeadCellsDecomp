@@ -156,7 +156,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
                 eCd = e.cd;
                 var41 = Math.ffloor(cast(this.itemInf.props.duration, Float) * e.cd.baseFps * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(1440743424);
-                if (get2 == null || var41 >= get2.frames || !false) {
+                if (get2 == null || !(var41 < get2.frames) || !false) {
                     if (var41 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);

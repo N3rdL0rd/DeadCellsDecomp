@@ -53,7 +53,7 @@ class CustomSocketConnection {
                 var23 = Math.ffloor(var19 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(822083584);
                 var13 = get2;
-                if (var13 == null || var23 >= var13.frames || !false) {
+                if (var13 == null || !(var23 < var13.frames) || !false) {
                     if (var23 <= 0.0 && var13 != null) {
                         if (var13 != null) {
                             cd2.cdList.remove(var13);

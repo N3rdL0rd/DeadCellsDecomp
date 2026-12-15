@@ -222,7 +222,7 @@ class Console extends h2d.Console {
                 heroCd = pr.Game.ME.hero.cd;
                 var48 = Math.ffloor(99999.0 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
                 get2 = heroCd.fastCheck.get(765460480);
-                if (get2 == null || var48 >= get2.frames || !false) {
+                if (get2 == null || !(var48 < get2.frames) || !false) {
                     if (var48 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             heroCd.cdList.remove(get2);

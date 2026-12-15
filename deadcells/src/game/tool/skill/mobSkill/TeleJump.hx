@@ -132,7 +132,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var175: Float = Math.ffloor(99999.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(73400320);
-            if (get3 == null || var175 >= get3.frames || !false) {
+            if (get3 == null || !(var175 < get3.frames) || !false) {
                 if (var175 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd.cdList.remove(get3);
@@ -598,7 +598,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         var ownerCd3: tool.Cooldown = this.owner.cd;
         var var169: Float = Math.ffloor(this.infos.lockAiAfter * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(65011712);
-        if (get4 == null || var169 >= get4.frames || !false) {
+        if (get4 == null || !(var169 < get4.frames) || !false) {
             if (var169 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     ownerCd3.cdList.remove(get4);

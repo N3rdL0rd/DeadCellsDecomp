@@ -2351,7 +2351,7 @@ class HUD extends Process {
             } else {
                 var151 = Math.ffloor(var146 * 1000.0) / 1000.0;
                 var38 = cd2._getCdObject(725614592);
-                if (var38 == null || var151 >= var38.frames || !false) {
+                if (var38 == null || !(var151 < var38.frames) || !false) {
                     if (var151 <= 0.0) {
                         if (var38 != null) {
                             cd2.cdList.remove(var38);
@@ -2420,7 +2420,7 @@ class HUD extends Process {
             } else {
                 var267 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 var270 = cd3._getCdObject(729808896);
-                if (var270 == null || var267 >= var270.frames || !false) {
+                if (var270 == null || !(var267 < var270.frames) || !false) {
                     if (var267 <= 0.0) {
                         if (var270 != null) {
                             cd3.cdList.remove(var270);

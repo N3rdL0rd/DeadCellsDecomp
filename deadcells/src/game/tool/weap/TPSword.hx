@@ -951,7 +951,7 @@ class TPSword extends tool.Cooldown.Weapon {
         }
         var var53: Float = Math.ffloor(var46 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1325400064);
-        if (get2 == null || var53 >= get2.frames || !false) {
+        if (get2 == null || !(var53 < get2.frames) || !false) {
             if (var53 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1246,7 +1246,7 @@ class TPSword extends tool.Cooldown.Weapon {
         var cd2: Pkg_libs_Cooldown = viewport2.cd;
         var var253: Float = Math.ffloor(viewport2.cd.baseFps * 1000.0) / 1000.0;
         var var46: CdInst = cd2._getCdObject(159383552);
-        if (var46 == null || var253 >= var46.frames || !false) {
+        if (var46 == null || !(var253 < var46.frames) || !false) {
             if (var253 <= 0.0) {
                 if (var46 != null) {
                     cd2.cdList.remove(var46);

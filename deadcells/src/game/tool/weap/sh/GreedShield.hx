@@ -30,7 +30,7 @@ class GreedShield extends tool.weap.BaseShield {
                 sourceCd = sourceAtk.source.cd;
                 var50 = Math.ffloor(10.0 * sourceAtk.source.cd.baseFps * 1000.0) / 1000.0;
                 get2 = sourceCd.fastCheck.get(1495269376);
-                if (get2 == null || var50 >= get2.frames || !false) {
+                if (get2 == null || !(var50 < get2.frames) || !false) {
                     if (var50 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             sourceCd.cdList.remove(get2);
@@ -58,7 +58,7 @@ class GreedShield extends tool.weap.BaseShield {
                 var104 = 1495269376 | (sourceAtk.source.__uid & 2097151);
                 var114 = Math.ffloor(10.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
                 get3 = ownerCd.fastCheck.get(var104);
-                if (get3 == null || var114 >= get3.frames || !false) {
+                if (get3 == null || !(var114 < get3.frames) || !false) {
                     if (var114 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             ownerCd.cdList.remove(get3);

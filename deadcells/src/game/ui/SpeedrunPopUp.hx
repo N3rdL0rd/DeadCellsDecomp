@@ -731,7 +731,7 @@ class SpeedrunPopUp extends Process {
         var destroy2: (Void -> Void) = this.destroy;
         var var69: Float = Math.ffloor(var65 * 1000.0) / 1000.0;
         var var28: CdInst = cd2._getCdObject(268435456);
-        if (var28 == null || var69 >= var28.frames || !false) {
+        if (var28 == null || !(var69 < var28.frames) || !false) {
             if (var69 <= 0.0) {
                 if (var28 != null) {
                     cd2.cdList.remove(var28);

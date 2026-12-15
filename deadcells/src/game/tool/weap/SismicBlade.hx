@@ -222,7 +222,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
             } else {
                 var71 = Math.ffloor(var66 * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(1463812096);
-                if (get2 == null || var71 >= get2.frames || !false) {
+                if (get2 == null || !(var71 < get2.frames) || !false) {
                     if (var71 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);

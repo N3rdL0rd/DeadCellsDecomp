@@ -2280,7 +2280,7 @@ class Cliff extends DynamicBiomeDisp {
             var var76: (Void -> Void) = parallaxFlash2.bind(((Std.int(var360) & 1073741823) : Int) % ((var355 + 1) : Int));
             var var369: Float = Math.ffloor(var351 * 1000.0) / 1000.0;
             var var78: CdInst = cd2._getCdObject(432013312);
-            if (var78 == null || var369 >= var78.frames || !false) {
+            if (var78 == null || !(var369 < var78.frames) || !false) {
                 if (var369 <= 0.0) {
                     if (var78 != null) {
                         cd2.cdList.remove(var78);
@@ -2314,7 +2314,7 @@ class Cliff extends DynamicBiomeDisp {
             var lightningFlash2: (Void -> Void) = this.lightningFlash;
             var var412: Float = Math.ffloor(var406 * 1000.0) / 1000.0;
             var var415: CdInst = cd3._getCdObject(436207616);
-            if (var415 == null || var412 >= var415.frames || !false) {
+            if (var415 == null || !(var412 < var415.frames) || !false) {
                 if (var412 <= 0.0) {
                     if (var415 != null) {
                         cd3.cdList.remove(var415);
@@ -2381,7 +2381,7 @@ class Cliff extends DynamicBiomeDisp {
         var var51: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
         var var52: Float = var51;
         var var14: CdInst = cd2._getCdObject(var42);
-        if (var14 == null || var51 >= var14.frames || !false) {
+        if (var14 == null || !(var51 < var14.frames) || !false) {
             if (var51 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -2635,7 +2635,7 @@ class Cliff extends DynamicBiomeDisp {
         var var71: (Void -> Void) = this.parallaxFlash.bind(nextIndex);
         var var382: Float = Math.ffloor(var377 * 1000.0) / 1000.0;
         var var73: CdInst = cd2._getCdObject(432013312);
-        if (var73 == null || var382 >= var73.frames || !false) {
+        if (var73 == null || !(var382 < var73.frames) || !false) {
             if (var382 <= 0.0) {
                 if (var73 != null) {
                     cd2.cdList.remove(var73);
@@ -3545,7 +3545,7 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             var var36: Float = Math.ffloor(var33 * 1000.0) / 1000.0;
             var var16: CdInst = cd2._getCdObject(var31);
-            if (var16 == null || var36 >= var16.frames || !false) {
+            if (var16 == null || !(var36 < var16.frames) || !false) {
                 if (var36 <= 0.0) {
                     if (var16 != null) {
                         cd2.cdList.remove(var16);
@@ -3684,7 +3684,7 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             var var36: Float = Math.ffloor(var33 * 1000.0) / 1000.0;
             var var16: CdInst = cd2._getCdObject(var31);
-            if (var16 == null || var36 >= var16.frames || !false) {
+            if (var16 == null || !(var36 < var16.frames) || !false) {
                 if (var36 <= 0.0) {
                     if (var16 != null) {
                         cd2.cdList.remove(var16);

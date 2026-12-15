@@ -52,7 +52,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         var var14: Float = Math.ffloor(0.5 * this.owner.cd.baseFps * 1000.0);
         var14 /= 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(69206016);
-        if (get2 == null || var14 >= get2.frames || !false) {
+        if (get2 == null || !(var14 < get2.frames) || !false) {
             if (var14 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -100,7 +100,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var37: Float = Math.ffloor(0.5 * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(69206016);
-        if (get2 == null || var37 >= get2.frames || !false) {
+        if (get2 == null || !(var37 < get2.frames) || !false) {
             if (var37 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -128,7 +128,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var78: Float = Math.ffloor(10.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1264582656);
-        if (get3 == null || var78 >= get3.frames || !false) {
+        if (get3 == null || !(var78 < get3.frames) || !false) {
             if (var78 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     ownerCd2.cdList.remove(get3);
@@ -182,7 +182,7 @@ class KingScepter extends tool.Cooldown.Weapon {
             } else {
                 var49 = Math.ffloor(var10 * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(var45);
-                if (get2 == null || var49 >= get2.frames || !false) {
+                if (get2 == null || !(var49 < get2.frames) || !false) {
                     if (var49 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);
@@ -892,7 +892,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                 } else {
                     var725 = Math.ffloor(var718 * 1000.0) / 1000.0;
                     get2 = ownerCd.fastCheck.get(var714);
-                    if (get2 == null || var725 >= get2.frames || !false) {
+                    if (get2 == null || !(var725 < get2.frames) || !false) {
                         if (var725 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 ownerCd.cdList.remove(get2);
@@ -947,7 +947,7 @@ class KingScepter extends tool.Cooldown.Weapon {
             } else {
                 var58 = Math.ffloor(var9 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1375731712);
-                if (get2 == null || var58 >= get2.frames || !false) {
+                if (get2 == null || !(var58 < get2.frames) || !false) {
                     if (var58 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

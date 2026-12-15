@@ -2923,7 +2923,7 @@ class Lighthouse extends DynamicBiomeDisp {
         } else {
             var var95: Float = Math.ffloor(var87 * 1000.0) / 1000.0;
             var var26: CdInst = cd2._getCdObject(117440512);
-            if (var26 == null || var95 >= var26.frames || !false) {
+            if (var26 == null || !(var95 < var26.frames) || !false) {
                 if (var95 <= 0.0) {
                     if (var26 != null) {
                         cd2.cdList.remove(var26);

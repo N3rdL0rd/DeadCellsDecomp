@@ -889,7 +889,7 @@ class GridSelector extends Process {
                 cd2 = this.cd;
                 var229 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var36 = cd2._getCdObject(159383552);
-                if (var36 == null || var229 >= var36.frames || !false) {
+                if (var36 == null || !(var229 < var36.frames) || !false) {
                     if (var229 <= 0.0) {
                         if (var36 != null) {
                             cd2.cdList.remove(var36);
@@ -922,7 +922,7 @@ class GridSelector extends Process {
             var cd3: Cooldown = this.cd;
             var var276: Float = Math.ffloor((this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * this.cd.baseFps * 1000.0) / 1000.0;
             var var279: CdInst = cd3._getCdObject(54525952);
-            if (var279 == null || var276 >= var279.frames || !false) {
+            if (var279 == null || !(var276 < var279.frames) || !false) {
                 if (var276 <= 0.0) {
                     if (var279 != null) {
                         cd3.cdList.remove(var279);

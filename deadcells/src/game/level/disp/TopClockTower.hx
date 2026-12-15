@@ -755,7 +755,7 @@ class TopClockTower extends BiomeDisp {
             } else {
                 var83 = Math.ffloor(var78 * 1000.0) / 1000.0;
                 var17 = cd2._getCdObject(452984832);
-                if (var17 == null || var83 >= var17.frames || !false) {
+                if (var17 == null || !(var83 < var17.frames) || !false) {
                     if (var83 <= 0.0) {
                         if (var17 != null) {
                             cd2.cdList.remove(var17);
@@ -958,7 +958,7 @@ class TopClockTower extends BiomeDisp {
             } else {
                 var438 = Math.ffloor(var429 * 1000.0) / 1000.0;
                 var440 = cd3._getCdObject(var425);
-                if (var440 == null || var438 >= var440.frames || !false) {
+                if (var440 == null || !(var438 < var440.frames) || !false) {
                     if (var438 <= 0.0) {
                         if (var440 != null) {
                             cd3.cdList.remove(var440);

@@ -520,7 +520,7 @@ class OffHandRanged extends tool.weap.BaseBow {
             }
             var var331: Float = Math.ffloor(var326 * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var222);
-            if (get2 == null || var331 >= get2.frames || !false) {
+            if (get2 == null || !(var331 < get2.frames) || !false) {
                 if (var331 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);

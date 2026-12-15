@@ -6245,7 +6245,7 @@ class BiomeDisp extends LevelDisp {
             } else {
                 var57 = Math.ffloor(var53 * 1000.0) / 1000.0;
                 var17 = cd2._getCdObject(109051904);
-                if (var17 == null || var57 >= var17.frames || !false) {
+                if (var17 == null || !(var57 < var17.frames) || !false) {
                     if (var57 <= 0.0) {
                         if (var17 != null) {
                             cd2.cdList.remove(var17);
@@ -7505,7 +7505,7 @@ class BiomeDisp extends LevelDisp {
                     cd2 = __cx19.cd;
                     var828 = Math.ffloor((0.75 + Math.random() * 0.75) * cd2.baseFps * 1000.0) / 1000.0;
                     var48 = cd3._getCdObject(96468992);
-                    if (var48 == null || var828 >= var48.frames || !false) {
+                    if (var48 == null || !(var828 < var48.frames) || !false) {
                         if (var828 <= 0.0) {
                             if (var48 != null) {
                                 cd3.cdList.remove(var48);
@@ -8398,7 +8398,7 @@ class BiomeDisp extends LevelDisp {
                     cd2 = __cx3.cd;
                     var192 = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps * 1000.0) / 1000.0;
                     var31 = cd3._getCdObject(100663296);
-                    if (var31 == null || var192 >= var31.frames || !false) {
+                    if (var31 == null || !(var192 < var31.frames) || !false) {
                         if (var192 <= 0.0) {
                             if (var31 != null) {
                                 cd3.cdList.remove(var31);

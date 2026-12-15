@@ -270,7 +270,7 @@ class HookChain extends Process {
         var cd5: Pkg_libs_Cooldown = this.cd;
         var var88: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var var90: CdInst = cd5._getCdObject(633339904);
-        if (var90 == null || var88 >= var90.frames || !false) {
+        if (var90 == null || !(var88 < var90.frames) || !false) {
             if (var88 <= 0.0) {
                 if (var90 != null) {
                     cd5.cdList.remove(var90);
@@ -311,7 +311,7 @@ class HookChain extends Process {
         var17 *= cd7.baseFps;
         var var130: Float = Math.ffloor(var17 * 1000.0) / 1000.0;
         var var132: CdInst = cd6._getCdObject(637534208);
-        if (var132 == null || var130 >= var132.frames || !false) {
+        if (var132 == null || !(var130 < var132.frames) || !false) {
             if (var130 <= 0.0) {
                 if (var132 != null) {
                     cd6.cdList.remove(var132);
@@ -501,7 +501,7 @@ class HookChain extends Process {
                 } else {
                     var263 = Math.ffloor(var256 * 1000.0) / 1000.0;
                     var46 = cd2._getCdObject(771751936);
-                    if (var46 == null || var263 >= var46.frames || !false) {
+                    if (var46 == null || !(var263 < var46.frames) || !false) {
                         if (var263 <= 0.0) {
                             if (var46 != null) {
                                 cd2.cdList.remove(var46);
@@ -858,7 +858,7 @@ class HookChain extends Process {
             var cd3: Pkg_libs_Cooldown = this.cd;
             var var274: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
             var var277: CdInst = cd3._getCdObject(637534208);
-            if (var277 == null || var274 >= var277.frames || !false) {
+            if (var277 == null || !(var274 < var277.frames) || !false) {
                 if (var274 <= 0.0) {
                     if (var277 != null) {
                         cd3.cdList.remove(var277);
@@ -905,7 +905,7 @@ class HookChain extends Process {
             } else {
                 var338 = Math.ffloor(var15 * 1000.0) / 1000.0;
                 var341 = cd4._getCdObject(629145600);
-                if (var341 == null || var338 >= var341.frames || !false) {
+                if (var341 == null || !(var338 < var341.frames) || !false) {
                     if (var338 <= 0.0) {
                         if (var341 != null) {
                             cd4.cdList.remove(var341);
@@ -952,7 +952,7 @@ class HookChain extends Process {
             } else {
                 var396 = Math.ffloor(var15 * 1000.0) / 1000.0;
                 var399 = cd5._getCdObject(624951296);
-                if (var399 == null || var396 >= var399.frames || !false) {
+                if (var399 == null || !(var396 < var399.frames) || !false) {
                     if (var396 <= 0.0) {
                         if (var399 != null) {
                             cd5.cdList.remove(var399);
@@ -1005,7 +1005,7 @@ class HookChain extends Process {
             } else {
                 var490 = Math.ffloor(var481 * 1000.0) / 1000.0;
                 var493 = cd6._getCdObject(620756992);
-                if (var493 == null || var490 >= var493.frames || !false) {
+                if (var493 == null || !(var490 < var493.frames) || !false) {
                     if (var490 <= 0.0) {
                         if (var493 != null) {
                             cd6.cdList.remove(var493);
@@ -1142,7 +1142,7 @@ class HookChain extends Process {
                         cd9 = this.cd;
                         var695 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
                         var698 = cd8._getCdObject(637534208);
-                        if (var698 == null || var695 >= var698.frames || !false) {
+                        if (var698 == null || !(var695 < var698.frames) || !false) {
                             if (var695 <= 0.0) {
                                 if (var698 != null) {
                                     cdList4 = cast cd8.cdList;

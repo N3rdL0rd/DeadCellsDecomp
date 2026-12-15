@@ -269,7 +269,7 @@ class HookChainTimeKeeper extends Process {
         var cd2: Pkg_libs_Cooldown = this.cd;
         var var63: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var12: CdInst = cd2._getCdObject(633339904);
-        if (var12 == null || var63 >= var12.frames || !false) {
+        if (var12 == null || !(var63 < var12.frames) || !false) {
             if (var63 <= 0.0) {
                 if (var12 != null) {
                     cd2.cdList.remove(var12);
@@ -565,7 +565,7 @@ class HookChainTimeKeeper extends Process {
                             cd3 = this.cd;
                             var278 = Math.ffloor(0.06 * this.cd.baseFps * 1000.0) / 1000.0;
                             var281 = cd3._getCdObject(637534208);
-                            if (var281 == null || var278 >= var281.frames || !false) {
+                            if (var281 == null || !(var278 < var281.frames) || !false) {
                                 if (var278 <= 0.0) {
                                     if (var281 != null) {
                                         cd3.cdList.remove(var281);
@@ -627,7 +627,7 @@ class HookChainTimeKeeper extends Process {
                     cd4 = this.cd;
                     var412 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
                     var415 = cd4._getCdObject(637534208);
-                    if (var415 == null || var412 >= var415.frames || !false) {
+                    if (var415 == null || !(var412 < var415.frames) || !false) {
                         if (var412 <= 0.0) {
                             if (var415 != null) {
                                 cd4.cdList.remove(var415);
@@ -673,7 +673,7 @@ class HookChainTimeKeeper extends Process {
                         cd5 = this.cd;
                         var531 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                         var534 = cd5._getCdObject(637534208);
-                        if (var534 == null || var531 >= var534.frames || !false) {
+                        if (var534 == null || !(var531 < var534.frames) || !false) {
                             if (var531 <= 0.0) {
                                 if (var534 != null) {
                                     cd5.cdList.remove(var534);
@@ -708,7 +708,7 @@ class HookChainTimeKeeper extends Process {
                         cd6 = this.cd;
                         var586 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                         var589 = cd6._getCdObject(637534208);
-                        if (var589 == null || var586 >= var589.frames || !false) {
+                        if (var589 == null || !(var586 < var589.frames) || !false) {
                             if (var586 <= 0.0) {
                                 if (var589 != null) {
                                     cd6.cdList.remove(var589);
@@ -758,7 +758,7 @@ class HookChainTimeKeeper extends Process {
                 } else {
                     var662 = Math.ffloor(var652 * 1000.0) / 1000.0;
                     var665 = cd8._getCdObject(666894336);
-                    if (var665 == null || var662 >= var665.frames || !false) {
+                    if (var665 == null || !(var662 < var665.frames) || !false) {
                         if (var662 <= 0.0) {
                             if (var665 != null) {
                                 cd8.cdList.remove(var665);
@@ -861,7 +861,7 @@ class HookChainTimeKeeper extends Process {
             var hookedCd3: tool.Cooldown = this.hooked.cd;
             var var855: Float = Math.ffloor(0.1 * this.hooked.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = hookedCd3.fastCheck.get(335544320);
-            if (get4 == null || var855 >= get4.frames || !false) {
+            if (get4 == null || !(var855 < get4.frames) || !false) {
                 if (var855 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         hookedCd3.cdList.remove(get4);
@@ -1028,7 +1028,7 @@ class HookChainTimeKeeper extends Process {
             } else {
                 var321 = Math.ffloor(var314 * 1000.0) / 1000.0;
                 var44 = cd2._getCdObject(771751936);
-                if (var44 == null || var321 >= var44.frames || !false) {
+                if (var44 == null || !(var321 < var44.frames) || !false) {
                     if (var321 <= 0.0) {
                         if (var44 != null) {
                             cd2.cdList.remove(var44);

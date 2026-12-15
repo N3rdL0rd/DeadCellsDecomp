@@ -791,7 +791,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                                 heroCd2 = this.hero.cd;
                                 var269 = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                                 get3 = heroCd2.fastCheck.get(1344274432);
-                                if (get3 == null || var269 >= get3.frames || !false) {
+                                if (get3 == null || !(var269 < get3.frames) || !false) {
                                     if (var269 <= 0.0 && get3 != null) {
                                         if (get3 != null) {
                                             heroCd2.cdList.remove(get3);
@@ -1472,7 +1472,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         var heroCd2: tool.Cooldown = this.hero.cd;
         var var42: Float = Math.ffloor(cast((cast Data.item.byId.get("P_AttackSpeed_Combo") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.duration, Float) * heroCd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1342177280);
-        if (get2 == null || var42 >= get2.frames || !false) {
+        if (get2 == null || !(var42 < get2.frames) || !false) {
             if (var42 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -1502,7 +1502,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             var var70: Int = 1256194048 | (this.hero.dir & 2097151);
             var var80: Float = Math.ffloor(0.1 * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = heroCd3.fastCheck.get(var70);
-            if (get3 == null || var80 >= get3.frames || !false) {
+            if (get3 == null || !(var80 < get3.frames) || !false) {
                 if (var80 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         heroCd3.cdList.remove(get3);
@@ -1522,7 +1522,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             var heroCd4: tool.Cooldown = this.hero.cd;
             var var106: Float = Math.ffloor(this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = heroCd4.fastCheck.get(736100352);
-            if (get4 == null || var106 >= get4.frames || !false) {
+            if (get4 == null || !(var106 < get4.frames) || !false) {
                 if (var106 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         heroCd4.cdList.remove(get4);
@@ -1574,7 +1574,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                     heroCd = this.hero.cd;
                     var43 = Math.ffloor(2.0 * 1000.0) / 1000.0;
                     get2 = heroCd.fastCheck.get(-1853882368);
-                    if (get2 == null || var43 >= get2.frames || !false) {
+                    if (get2 == null || !(var43 < get2.frames) || !false) {
                         if (var43 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 heroCd.cdList.remove(get2);
@@ -1596,7 +1596,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                         heroCd2 = this.hero.cd;
                         var75 = Math.ffloor(2.0 * 1000.0) / 1000.0;
                         get3 = heroCd2.fastCheck.get(-1853882368);
-                        if (get3 == null || var75 >= get3.frames || !false) {
+                        if (get3 == null || !(var75 < get3.frames) || !false) {
                             if (var75 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     heroCd2.cdList.remove(get3);

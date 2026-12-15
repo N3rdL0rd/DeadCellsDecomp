@@ -364,7 +364,7 @@ class Saying extends Process {
                         cd2 = this.cd;
                         var156 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                         var41 = cd2._getCdObject(859832320);
-                        if (var41 == null || var156 >= var41.frames || !false) {
+                        if (var41 == null || !(var156 < var41.frames) || !false) {
                             if (var156 <= 0.0) {
                                 if (var41 != null) {
                                     cd2.cdList.remove(var41);
@@ -398,7 +398,7 @@ class Saying extends Process {
                         cd3 = this.cd;
                         var230 = Math.ffloor((this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
                         var233 = cd3._getCdObject(859832320);
-                        if (var233 == null || var230 >= var233.frames || !false) {
+                        if (var233 == null || !(var230 < var233.frames) || !false) {
                             if (var230 <= 0.0) {
                                 if (var233 != null) {
                                     cd3.cdList.remove(var233);
@@ -432,7 +432,7 @@ class Saying extends Process {
                         cd4 = this.cd;
                         var282 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
                         var285 = cd4._getCdObject(859832320);
-                        if (var285 == null || var282 >= var285.frames || !false) {
+                        if (var285 == null || !(var282 < var285.frames) || !false) {
                             if (var282 <= 0.0) {
                                 if (var285 != null) {
                                     cd4.cdList.remove(var285);
@@ -466,7 +466,7 @@ class Saying extends Process {
                         cd5 = this.cd;
                         var336 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                         var339 = cd5._getCdObject(859832320);
-                        if (var339 == null || var336 >= var339.frames || !false) {
+                        if (var339 == null || !(var336 < var339.frames) || !false) {
                             if (var336 <= 0.0) {
                                 if (var339 != null) {
                                     cd5.cdList.remove(var339);
@@ -525,7 +525,7 @@ class Saying extends Process {
             } else {
                 var31 = Math.ffloor(var28 * 1000.0) / 1000.0;
                 var14 = cd2._getCdObject(817889280);
-                if (var14 == null || var31 >= var14.frames || !false) {
+                if (var14 == null || !(var31 < var14.frames) || !false) {
                     if (var31 <= 0.0) {
                         if (var14 != null) {
                             cd2.cdList.remove(var14);

@@ -3185,7 +3185,7 @@ class PerkSelect extends Process {
                 var55 = Math.ffloor(var51 * 1000.0) / 1000.0;
                 var56 = var55;
                 var20 = cd2._getCdObject(75497472);
-                if (var20 == null || var55 >= var20.frames || !false) {
+                if (var20 == null || !(var55 < var20.frames) || !false) {
                     if (var55 <= 0.0) {
                         if (var20 != null) {
                             cd2.cdList.remove(var20);
@@ -4731,7 +4731,7 @@ class PerkSelect extends Process {
                 cd3 = this.cd;
                 var306 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var309 = cd3._getCdObject(54525952);
-                if (var309 == null || var306 >= var309.frames || !false) {
+                if (var309 == null || !(var306 < var309.frames) || !false) {
                     if (var306 <= 0.0) {
                         if (var309 != null) {
                             cd3.cdList.remove(var309);
@@ -4763,7 +4763,7 @@ class PerkSelect extends Process {
                 cd4 = this.cd;
                 var353 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var356 = cd4._getCdObject(218103808);
-                if (var356 == null || var353 >= var356.frames || !false) {
+                if (var356 == null || !(var353 < var356.frames) || !false) {
                     if (var353 <= 0.0) {
                         if (var356 != null) {
                             cd4.cdList.remove(var356);
@@ -4897,7 +4897,7 @@ class PerkSelect extends Process {
                 cd6 = this.cd;
                 var652 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var655 = cd6._getCdObject(54525952);
-                if (var655 == null || var652 >= var655.frames || !false) {
+                if (var655 == null || !(var652 < var655.frames) || !false) {
                     if (var652 <= 0.0) {
                         if (var655 != null) {
                             cd6.cdList.remove(var655);
@@ -4929,7 +4929,7 @@ class PerkSelect extends Process {
                 cd7 = this.cd;
                 var702 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var705 = cd7._getCdObject(218103808);
-                if (var705 == null || var702 >= var705.frames || !false) {
+                if (var705 == null || !(var702 < var705.frames) || !false) {
                     if (var702 <= 0.0) {
                         if (var705 != null) {
                             cd7.cdList.remove(var705);

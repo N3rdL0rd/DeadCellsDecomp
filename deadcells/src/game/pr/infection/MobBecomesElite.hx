@@ -117,7 +117,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         mobCd = mob.cd;
                         var170 = Math.ffloor(this.infectionDelay * mob.cd.baseFps * 1000.0) / 1000.0;
                         get2 = mobCd.fastCheck.get(1134559232);
-                        if (get2 == null || var170 >= get2.frames || !false) {
+                        if (get2 == null || !(var170 < get2.frames) || !false) {
                             if (var170 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     mobCd.cdList.remove(get2);
@@ -139,7 +139,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         onCompleteSpawnElite2 = this.onCompleteSpawnElite;
                         var196 = Math.ffloor(var191 * 1000.0) / 1000.0;
                         var50 = cd2._getCdObject(742391808);
-                        if (var50 == null || var196 >= var50.frames || !false) {
+                        if (var50 == null || !(var196 < var50.frames) || !false) {
                             if (var196 <= 0.0) {
                                 if (var50 != null) {
                                     cd2.cdList.remove(var50);
@@ -208,7 +208,7 @@ class MobBecomesElite extends pr.InfectionRule {
                 eliteCd = elite.cd;
                 var75 = Math.ffloor(99999.0 * elite.cd.baseFps * 1000.0) / 1000.0;
                 get2 = eliteCd.fastCheck.get(190840832);
-                if (get2 == null || var75 >= get2.frames || !false) {
+                if (get2 == null || !(var75 < get2.frames) || !false) {
                     if (var75 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eliteCd.cdList.remove(get2);
@@ -236,7 +236,7 @@ class MobBecomesElite extends pr.InfectionRule {
         var cd2: Cooldown = this.cd;
         var var105: Float = Math.ffloor(this.generateCDforMobBecomesEliteRule() * this.cd.baseFps * 1000.0) / 1000.0;
         var var46: CdInst = cd2._getCdObject(738197504);
-        if (var46 == null || var105 >= var46.frames || !false) {
+        if (var46 == null || !(var105 < var46.frames) || !false) {
             if (var105 <= 0.0) {
                 if (var46 != null) {
                     cd2.cdList.remove(var46);

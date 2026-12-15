@@ -185,7 +185,7 @@ class LanternRanged extends tool.weap.BaseBow {
         var newSoulCd: tool.Cooldown = newSoul.cd;
         var var96: Float = Math.ffloor(newSoul.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = newSoulCd.fastCheck.get(1438646272);
-        if (get2 == null || var96 >= get2.frames || !false) {
+        if (get2 == null || !(var96 < get2.frames) || !false) {
             if (var96 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     newSoulCd.cdList.remove(get2);
@@ -570,7 +570,7 @@ class LanternRanged extends tool.weap.BaseBow {
         var bulletSoulCd: tool.Cooldown = this.bulletSoul.cd;
         var var91: Float = Math.ffloor(0.5 * this.bulletSoul.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bulletSoulCd.fastCheck.get(1442840576);
-        if (get2 == null || var91 >= get2.frames || !false) {
+        if (get2 == null || !(var91 < get2.frames) || !false) {
             if (var91 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bulletSoulCd.cdList.remove(get2);
@@ -637,7 +637,7 @@ class LanternRanged extends tool.weap.BaseBow {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var287: Float = Math.ffloor(0.5 * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1444937728);
-            if (get3 == null || var287 >= get3.frames || !false) {
+            if (get3 == null || !(var287 < get3.frames) || !false) {
                 if (var287 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd.cdList.remove(get3);
@@ -863,7 +863,7 @@ class LanternRanged extends tool.weap.BaseBow {
                 cd2 = this.souls[i].cd;
                 var128 = Math.ffloor(99999.0 * this.souls[i].cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1438646272);
-                if (get2 == null || var128 >= get2.frames || !false) {
+                if (get2 == null || !(var128 < get2.frames) || !false) {
                     if (var128 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

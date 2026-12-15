@@ -324,7 +324,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             heroCd = this.hero.cd;
                             var452 = Math.ffloor((0.1 + 0.1) * this.hero.cd.baseFps * 1000.0) / 1000.0;
                             get2 = heroCd.fastCheck.get(731906048);
-                            if (get2 == null || var452 >= get2.frames || !false) {
+                            if (get2 == null || !(var452 < get2.frames) || !false) {
                                 if (var452 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         heroCd.cdList.remove(get2);
@@ -352,7 +352,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 heroCd2 = this.hero.cd;
                                 var491 = Math.ffloor(0.2 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                                 get4 = heroCd2.fastCheck.get(729808896);
-                                if (get4 == null || var491 >= get4.frames || !false) {
+                                if (get4 == null || !(var491 < get4.frames) || !false) {
                                     if (var491 <= 0.0 && get4 != null) {
                                         if (get4 != null) {
                                             heroCd2.cdList.remove(get4);
@@ -429,7 +429,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     heroCd4 = this.hero.cd;
                     var630 = Math.ffloor(0.25 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                     get6 = heroCd4.fastCheck.get(725614592);
-                    if (get6 == null || var630 >= get6.frames || !false) {
+                    if (get6 == null || !(var630 < get6.frames) || !false) {
                         if (var630 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 heroCd4.cdList.remove(get6);
@@ -601,7 +601,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var56: Float = Math.ffloor(0.2 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(729808896);
-        if (get2 == null || var56 >= get2.frames || !false) {
+        if (get2 == null || !(var56 < get2.frames) || !false) {
             if (var56 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -3086,7 +3086,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             } else {
                 var112 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var106);
-                if (get2 == null || var112 >= get2.frames || !false) {
+                if (get2 == null || !(var112 < get2.frames) || !false) {
                     if (var112 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

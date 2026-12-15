@@ -36,7 +36,7 @@ class DLCWindow extends h2d.Layers {
         var var11: Float = Math.ffloor(1.0 * 1000.0);
         var11 /= 1000.0;
         var var18: CdInst = screenCd._getCdObject(var8);
-        if (var18 == null || var11 >= var18.frames || !false) {
+        if (var18 == null || !(var11 < var18.frames) || !false) {
             if (var11 <= 0.0) {
                 if (var18 != null) {
                     screenCd.cdList.remove(var18);

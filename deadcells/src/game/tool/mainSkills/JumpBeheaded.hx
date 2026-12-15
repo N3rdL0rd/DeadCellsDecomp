@@ -363,7 +363,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 heroCd = this.hero.cd;
                 var335 = Math.ffloor(0.25 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                 get2 = heroCd.fastCheck.get(736100352);
-                if (get2 == null || var335 >= get2.frames || !false) {
+                if (get2 == null || !(var335 < get2.frames) || !false) {
                     if (var335 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             heroCd.cdList.remove(get2);
@@ -457,7 +457,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 heroCd2 = this.hero.cd;
                 var524 = Math.ffloor(0.35 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                 get3 = heroCd2.fastCheck.get(736100352);
-                if (get3 == null || var524 >= get3.frames || !false) {
+                if (get3 == null || !(var524 < get3.frames) || !false) {
                     if (var524 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             heroCd2.cdList.remove(get3);
@@ -585,7 +585,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 heroCd3 = this.hero.cd;
                 var754 = Math.ffloor(0.4 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                 get4 = heroCd3.fastCheck.get(736100352);
-                if (get4 == null || var754 >= get4.frames || !false) {
+                if (get4 == null || !(var754 < get4.frames) || !false) {
                     if (var754 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             heroCd3.cdList.remove(get4);
@@ -713,7 +713,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 heroCd4 = this.hero.cd;
                 var995 = Math.ffloor(0.4 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                 get5 = heroCd4.fastCheck.get(736100352);
-                if (get5 == null || var995 >= get5.frames || !false) {
+                if (get5 == null || !(var995 < get5.frames) || !false) {
                     if (var995 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             heroCd4.cdList.remove(get5);
@@ -744,7 +744,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var var1040: Int = 1256194048 | (this.hero.dir & 2097151);
             var var1050: Float = Math.ffloor(0.7 * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get7: tool.Cooldown.CdInst = heroCd6.fastCheck.get(var1040);
-            if (get7 == null || var1050 >= get7.frames || !false) {
+            if (get7 == null || !(var1050 < get7.frames) || !false) {
                 if (var1050 <= 0.0 && get7 != null) {
                     if (get7 != null) {
                         heroCd6.cdList.remove(get7);
@@ -771,7 +771,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroCd7: tool.Cooldown = this.hero.cd;
             var var1100: Float = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get8: tool.Cooldown.CdInst = heroCd7.fastCheck.get(1260388352);
-            if (get8 == null || var1100 >= get8.frames || !false) {
+            if (get8 == null || !(var1100 < get8.frames) || !false) {
                 if (var1100 <= 0.0 && get8 != null) {
                     if (get8 != null) {
                         heroCd7.cdList.remove(get8);

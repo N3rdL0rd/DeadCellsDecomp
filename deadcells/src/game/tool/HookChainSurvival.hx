@@ -300,7 +300,7 @@ class HookChainSurvival extends Process {
         var cd6: Pkg_libs_Cooldown = this.cd;
         var var131: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var133: CdInst = cd6._getCdObject(633339904);
-        if (var133 == null || var131 >= var133.frames || !false) {
+        if (var133 == null || !(var131 < var133.frames) || !false) {
             if (var131 <= 0.0) {
                 if (var133 != null) {
                     cd6.cdList.remove(var133);
@@ -341,7 +341,7 @@ class HookChainSurvival extends Process {
         var5 *= cd8.baseFps;
         var var175: Float = Math.ffloor(var5 * 1000.0) / 1000.0;
         var var177: CdInst = cd7._getCdObject(637534208);
-        if (var177 == null || var175 >= var177.frames || !false) {
+        if (var177 == null || !(var175 < var177.frames) || !false) {
             if (var175 <= 0.0) {
                 if (var177 != null) {
                     cd7.cdList.remove(var177);
@@ -558,7 +558,7 @@ class HookChainSurvival extends Process {
             } else {
                 var405 = Math.ffloor(var398 * 1000.0) / 1000.0;
                 var46 = cd2._getCdObject(771751936);
-                if (var46 == null || var405 >= var46.frames || !false) {
+                if (var46 == null || !(var405 < var46.frames) || !false) {
                     if (var405 <= 0.0) {
                         if (var46 != null) {
                             cd2.cdList.remove(var46);
@@ -762,7 +762,7 @@ class HookChainSurvival extends Process {
                     eCd = e.cd;
                     var143 = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
                     get2 = eCd.fastCheck.get(-1690304512);
-                    if (get2 == null || var143 >= get2.frames || !false) {
+                    if (get2 == null || !(var143 < get2.frames) || !false) {
                         if (var143 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 eCd.cdList.remove(get2);
@@ -794,7 +794,7 @@ class HookChainSurvival extends Process {
                     cd3 = this.cd;
                     var184 = Math.ffloor(0.06 * this.cd.baseFps * 1000.0) / 1000.0;
                     var187 = cd3._getCdObject(637534208);
-                    if (var187 == null || var184 >= var187.frames || !false) {
+                    if (var187 == null || !(var184 < var187.frames) || !false) {
                         if (var184 <= 0.0) {
                             if (var187 != null) {
                                 cd3.cdList.remove(var187);
@@ -1030,7 +1030,7 @@ class HookChainSurvival extends Process {
                         cd2 = this.cd;
                         var366 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                         var52 = cd2._getCdObject(637534208);
-                        if (var52 == null || var366 >= var52.frames || !false) {
+                        if (var52 == null || !(var366 < var52.frames) || !false) {
                             if (var366 <= 0.0) {
                                 if (var52 != null) {
                                     cd2.cdList.remove(var52);
@@ -1068,7 +1068,7 @@ class HookChainSurvival extends Process {
                         cd3 = this.cd;
                         var419 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                         var422 = cd3._getCdObject(637534208);
-                        if (var422 == null || var419 >= var422.frames || !false) {
+                        if (var422 == null || !(var419 < var422.frames) || !false) {
                             if (var419 <= 0.0) {
                                 if (var422 != null) {
                                     cd3.cdList.remove(var422);
@@ -1127,7 +1127,7 @@ class HookChainSurvival extends Process {
                     } else {
                         var523 = Math.ffloor(var513 * 1000.0) / 1000.0;
                         var526 = cd5._getCdObject(666894336);
-                        if (var526 == null || var523 >= var526.frames || !false) {
+                        if (var526 == null || !(var523 < var526.frames) || !false) {
                             if (var523 <= 0.0) {
                                 if (var526 != null) {
                                     cd5.cdList.remove(var526);

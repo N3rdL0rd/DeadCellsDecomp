@@ -89,7 +89,7 @@ class PureNail extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var91: Float = Math.ffloor(super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1421869056);
-        if (get2 == null || var91 >= get2.frames || !false) {
+        if (get2 == null || !(var91 < get2.frames) || !false) {
             if (var91 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);

@@ -47,7 +47,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                         cd2 = this.cd;
                         var51 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(744488960);
-                        if (get2 == null || var51 >= get2.frames || !false) {
+                        if (get2 == null || !(var51 < get2.frames) || !false) {
                             if (var51 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -222,7 +222,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var cd3: tool.Cooldown = this.cd;
             var var138: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(746586112);
-            if (get3 == null || var138 >= get3.frames || !false) {
+            if (get3 == null || !(var138 < get3.frames) || !false) {
                 if (var138 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -308,7 +308,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var gCd: tool.Cooldown = g.cd;
             var var245: Float = Math.ffloor(cast(inf.props.duration, Float) * g.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-            if (get4 == null || var245 >= get4.frames || !false) {
+            if (get4 == null || !(var245 < get4.frames) || !false) {
                 if (var245 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         gCd.cdList.remove(get4);
@@ -1431,7 +1431,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         var cd2: tool.Cooldown = this.cd;
         var var83: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(738197504);
-        if (get2 == null || var83 >= get2.frames || !false) {
+        if (get2 == null || !(var83 < get2.frames) || !false) {
             if (var83 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1455,7 +1455,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         } else {
             var var109: Float = Math.ffloor(var102 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(740294656);
-            if (get3 == null || var109 >= get3.frames || !false) {
+            if (get3 == null || !(var109 < get3.frames) || !false) {
                 if (var109 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

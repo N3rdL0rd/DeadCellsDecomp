@@ -43,7 +43,7 @@ class HookWhip extends tool.Cooldown.Weapon {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var51: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1541406720);
-            if (get2 == null || var51 >= get2.frames || !false) {
+            if (get2 == null || !(var51 < get2.frames) || !false) {
                 if (var51 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);

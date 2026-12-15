@@ -74,7 +74,7 @@ class HandHook extends tool.Cooldown.Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var var104: Float = Math.ffloor(cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1398800384);
-            if (get2 == null || var104 >= get2.frames || !false) {
+            if (get2 == null || !(var104 < get2.frames) || !false) {
                 if (var104 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);

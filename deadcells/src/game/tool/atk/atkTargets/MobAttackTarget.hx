@@ -318,7 +318,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             } else {
                 var46 = Math.ffloor(var42 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1914699776);
-                if (get2 == null || var46 >= get2.frames || !false) {
+                if (get2 == null || !(var46 < get2.frames) || !false) {
                     if (var46 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -355,7 +355,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             } else {
                 var109 = Math.ffloor(var100 * 1000.0) / 1000.0;
                 get3 = cd4.fastCheck.get(-1912602624);
-                if (get3 == null || var109 >= get3.frames || !false) {
+                if (get3 == null || !(var109 < get3.frames) || !false) {
                     if (var109 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd4.cdList.remove(get3);
@@ -455,7 +455,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                             } else {
                                 var147 = Math.ffloor(var138 * 1000.0) / 1000.0;
                                 get2 = eCd.fastCheck.get(-1916796928);
-                                if (get2 == null || var147 >= get2.frames || !false) {
+                                if (get2 == null || !(var147 < get2.frames) || !false) {
                                     if (var147 <= 0.0 && get2 != null) {
                                         if (get2 != null) {
                                             eCd.cdList.remove(get2);

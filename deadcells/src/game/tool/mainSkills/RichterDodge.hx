@@ -137,7 +137,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
             } else {
                 var33 = Math.ffloor(2.0 * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(1239416832);
-                if (get3 == null || var33 >= get3.frames || !false) {
+                if (get3 == null || !(var33 < get3.frames) || !false) {
                     if (var33 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -966,7 +966,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -986,7 +986,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var cd3: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(719323136);
-        if (get3 == null || var43 >= get3.frames || !false) {
+        if (get3 == null || !(var43 < get3.frames) || !false) {
             if (var43 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -1022,7 +1022,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var targetCd: tool.Cooldown = target.cd;
         var var20: Float = Math.ffloor(this.cooldown * target.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = targetCd.fastCheck.get(1237319680);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     targetCd.cdList.remove(get2);

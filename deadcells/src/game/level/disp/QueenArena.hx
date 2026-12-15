@@ -50,7 +50,7 @@ class QueenArena extends BiomeDisp {
         var cd2: Cooldown = this.cd;
         var var39: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var21: CdInst = cd2._getCdObject(260046848);
-        if (var21 == null || var39 >= var21.frames || !false) {
+        if (var21 == null || !(var39 < var21.frames) || !false) {
             if (var39 <= 0.0) {
                 if (var21 != null) {
                     cd2.cdList.remove(var21);
@@ -497,7 +497,7 @@ class QueenArena extends BiomeDisp {
         } else {
             var var116: Float = Math.ffloor(var113 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(415236096);
-            if (var13 == null || var116 >= var13.frames || !false) {
+            if (var13 == null || !(var116 < var13.frames) || !false) {
                 if (var116 <= 0.0) {
                     if (var13 != null) {
                         var9 = cd2.cdList.remove(var13);
@@ -745,7 +745,7 @@ class QueenArena extends BiomeDisp {
             var dyn2: Float = cast(this.cometsInf.props.range[1], Float);
             var var320: Float = Math.ffloor((dyn + Math.random() * (dyn2 - dyn)) * cd3.baseFps * 1000.0) / 1000.0;
             var var323: CdInst = cd4._getCdObject(419430400);
-            if (var323 == null || var320 >= var323.frames || !false) {
+            if (var323 == null || !(var320 < var323.frames) || !false) {
                 if (var320 <= 0.0) {
                     if (var323 != null) {
                         cd4.cdList.remove(var323);

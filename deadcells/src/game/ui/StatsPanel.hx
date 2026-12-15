@@ -10575,7 +10575,7 @@ class StatsPanel extends Process {
                 cd2 = this.cd;
                 var300 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var31 = cd2._getCdObject(54525952);
-                if (var31 == null || var300 >= var31.frames || !false) {
+                if (var31 == null || !(var300 < var31.frames) || !false) {
                     if (var300 <= 0.0) {
                         if (var31 != null) {
                             cd2.cdList.remove(var31);
@@ -10607,7 +10607,7 @@ class StatsPanel extends Process {
                 cd3 = this.cd;
                 var345 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var348 = cd3._getCdObject(218103808);
-                if (var348 == null || var345 >= var348.frames || !false) {
+                if (var348 == null || !(var345 < var348.frames) || !false) {
                     if (var345 <= 0.0) {
                         if (var348 != null) {
                             cd3.cdList.remove(var348);
@@ -10722,7 +10722,7 @@ class StatsPanel extends Process {
                 cd4 = this.cd;
                 var612 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var615 = cd4._getCdObject(54525952);
-                if (var615 == null || var612 >= var615.frames || !false) {
+                if (var615 == null || !(var612 < var615.frames) || !false) {
                     if (var612 <= 0.0) {
                         if (var615 != null) {
                             cd4.cdList.remove(var615);
@@ -10754,7 +10754,7 @@ class StatsPanel extends Process {
                 cd5 = this.cd;
                 var662 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var665 = cd5._getCdObject(218103808);
-                if (var665 == null || var662 >= var665.frames || !false) {
+                if (var665 == null || !(var662 < var665.frames) || !false) {
                     if (var662 <= 0.0) {
                         if (var665 != null) {
                             cd5.cdList.remove(var665);

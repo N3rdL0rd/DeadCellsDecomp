@@ -100,7 +100,7 @@ class ScoreTip extends Process {
         var cd2: Cooldown = this.cd;
         var var122: Float = Math.ffloor((cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var var46: CdInst = cd2._getCdObject(8388608);
-        if (var46 == null || var122 >= var46.frames || !false) {
+        if (var46 == null || !(var122 < var46.frames) || !false) {
             if (var122 <= 0.0) {
                 if (var46 != null) {
                     cd2.cdList.remove(var46);

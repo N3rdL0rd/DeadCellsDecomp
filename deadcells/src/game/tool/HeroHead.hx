@@ -969,7 +969,7 @@ class HeroHead implements hxbit.Serializable {
             var heroCd: tool.Cooldown = this.hero.cd;
             var var85: Float = Math.ffloor(this.headModes[this.headModes.length - 1].duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(360710144);
-            if (get3 == null || var85 >= get3.frames || !false) {
+            if (get3 == null || !(var85 < get3.frames) || !false) {
                 if (var85 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         heroCd.cdList.remove(get3);
@@ -1325,7 +1325,7 @@ class HeroHead implements hxbit.Serializable {
         } else {
             var var480: Float = Math.ffloor(var472 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1023410176);
-            if (get2 == null || var480 >= get2.frames || !false) {
+            if (get2 == null || !(var480 < get2.frames) || !false) {
                 if (var480 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1367,7 +1367,7 @@ class HeroHead implements hxbit.Serializable {
         } else {
             var var511: Float = Math.ffloor(var503 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1029701632);
-            if (get3 == null || var511 >= get3.frames || !false) {
+            if (get3 == null || !(var511 < get3.frames) || !false) {
                 if (var511 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -1741,7 +1741,7 @@ class HeroHead implements hxbit.Serializable {
                 var32 = Math.ffloor(var101 * 1000.0);
                 var32 /= 1000.0;
                 get2 = cd2.fastCheck.get(var100);
-                if (get2 == null || var32 >= get2.frames || !false) {
+                if (get2 == null || !(var32 < get2.frames) || !false) {
                     if (var32 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1878,7 +1878,7 @@ class HeroHead implements hxbit.Serializable {
         } else {
             var var123: Float = Math.ffloor(var119 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1027604480);
-            if (get2 == null || var123 >= get2.frames || !false) {
+            if (get2 == null || !(var123 < get2.frames) || !false) {
                 if (var123 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2122,7 +2122,7 @@ class HeroHead implements hxbit.Serializable {
         } else {
             var var126: Float = Math.ffloor(var122 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1027604480);
-            if (get2 == null || var126 >= get2.frames || !false) {
+            if (get2 == null || !(var126 < get2.frames) || !false) {
                 if (var126 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

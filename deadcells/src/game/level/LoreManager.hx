@@ -247,7 +247,7 @@ class LoreManager implements hxbit.Serializable {
         } else {
             var var39: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
             var var14: CdInst = cd2._getCdObject(239075328);
-            if (var14 == null || var39 >= var14.frames || !false) {
+            if (var14 == null || !(var39 < var14.frames) || !false) {
                 if (var39 <= 0.0) {
                     if (var14 != null) {
                         cd2.cdList.remove(var14);
@@ -1317,7 +1317,7 @@ class LoreManager implements hxbit.Serializable {
                 }
                 var45 = Math.ffloor(var19 / e.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var45 >= get3.frames || !false) {
+                if (get3 == null || !(var45 < get3.frames) || !false) {
                     if (var45 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -1429,7 +1429,7 @@ class LoreManager implements hxbit.Serializable {
         var byCd: tool.Cooldown = by.cd;
         var var18: Float = Math.ffloor(0.15 * by.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = byCd.fastCheck.get(538968064);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     byCd.cdList.remove(get2);
@@ -2075,7 +2075,7 @@ class LoreManager implements hxbit.Serializable {
                     cd2 = this.cd;
                     var138 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1749024768);
-                    if (get2 == null || var138 >= get2.frames || !false) {
+                    if (get2 == null || !(var138 < get2.frames) || !false) {
                         if (var138 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -2403,7 +2403,7 @@ class LoreManager implements hxbit.Serializable {
         } else {
             var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
             var var14: CdInst = cd2._getCdObject(239075328);
-            if (var14 == null || var35 >= var14.frames || !false) {
+            if (var14 == null || !(var35 < var14.frames) || !false) {
                 if (var35 <= 0.0) {
                     if (var14 != null) {
                         cd2.cdList.remove(var14);

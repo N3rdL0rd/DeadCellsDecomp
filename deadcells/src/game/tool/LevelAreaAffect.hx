@@ -399,7 +399,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         var var83: Int = 0 | (this.cx + this.cy * this.level.map.wid & 4194303);
         var var91: Float = Math.ffloor(0.1 * this.level.cd.baseFps * 1000.0) / 1000.0;
         var var25: CdInst = levelCd._getCdObject(var83);
-        if (var25 == null || var91 >= var25.frames || !false) {
+        if (var25 == null || !(var91 < var25.frames) || !false) {
             if (var91 <= 0.0) {
                 if (var25 != null) {
                     levelCd.cdList.remove(var25);
@@ -623,7 +623,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                         var26 = Math.ffloor(var13 * 1000.0);
                         var26 /= 1000.0;
                         get2 = eCd.fastCheck.get(350224384);
-                        if (get2 == null || var26 >= get2.frames || !false) {
+                        if (get2 == null || !(var26 < get2.frames) || !false) {
                             if (var26 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     eCd.cdList.remove(get2);
@@ -665,7 +665,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     var22 = Math.ffloor(0.7 * e.cd.baseFps * 1000.0);
                     var22 /= 1000.0;
                     get3 = eCd2.fastCheck.get(var97);
-                    if (get3 == null || var22 >= get3.frames || !false) {
+                    if (get3 == null || !(var22 < get3.frames) || !false) {
                         if (var22 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 eCd2.cdList.remove(get3);
@@ -690,7 +690,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var26 = Math.ffloor(0.7 * e.cd.baseFps * 1000.0);
                 var26 /= 1000.0;
                 var get4: tool.Cooldown.CdInst = eCd3.fastCheck.get(var123);
-                if (get4 == null || var26 >= get4.frames || !false) {
+                if (get4 == null || !(var26 < get4.frames) || !false) {
                     if (var26 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             eCd3.cdList.remove(get4);
@@ -714,7 +714,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var26 = Math.ffloor(0.2 * e.cd.baseFps * 1000.0);
                 var26 /= 1000.0;
                 var get5: tool.Cooldown.CdInst = eCd4.fastCheck.get(var148);
-                if (get5 == null || var26 >= get5.frames || !false) {
+                if (get5 == null || !(var26 < get5.frames) || !false) {
                     if (var26 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             eCd4.cdList.remove(get5);
@@ -739,7 +739,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var var182: Int = 348127232 | (this.a & 2097151);
                 var var189: Float = Math.ffloor(1.4 * e.cd.baseFps * 1000.0) / 1000.0;
                 var get6: tool.Cooldown.CdInst = eCd5.fastCheck.get(var182);
-                if (get6 == null || var189 >= get6.frames || !false) {
+                if (get6 == null || !(var189 < get6.frames) || !false) {
                     if (var189 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             eCd5.cdList.remove(get6);

@@ -1145,7 +1145,7 @@ class UpdatePopUp extends Process {
         var destroy2: (Void -> Void) = this.destroy;
         var var150: Float = Math.ffloor(var146 * 1000.0) / 1000.0;
         var var36: CdInst = cd2._getCdObject(268435456);
-        if (var36 == null || var150 >= var36.frames || !false) {
+        if (var36 == null || !(var150 < var36.frames) || !false) {
             if (var150 <= 0.0) {
                 if (var36 != null) {
                     cd2.cdList.remove(var36);

@@ -111,7 +111,7 @@ class VoteWindowManager extends Process {
                 } else {
                     var58 = Math.ffloor(var54 * 1000.0) / 1000.0;
                     get2 = vCd.fastCheck.get(161480704);
-                    if (get2 == null || var58 >= get2.frames || !false) {
+                    if (get2 == null || !(var58 < get2.frames) || !false) {
                         if (var58 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 vCd.cdList.remove(get2);
@@ -134,7 +134,7 @@ class VoteWindowManager extends Process {
                     vCd2 = v.cd;
                     var83 = Math.ffloor(0.45 * v.cd.baseFps * 1000.0) / 1000.0;
                     get3 = vCd2.fastCheck.get(163577856);
-                    if (get3 == null || var83 >= get3.frames || !false) {
+                    if (get3 == null || !(var83 < get3.frames) || !false) {
                         if (var83 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 vCd2.cdList.remove(get3);

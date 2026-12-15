@@ -1081,7 +1081,7 @@ class Distillery extends BiomeDisp {
             } else {
                 var98 = Math.ffloor(var92 * 1000.0) / 1000.0;
                 var30 = cd2._getCdObject(448790528);
-                if (var30 == null || var98 >= var30.frames || !false) {
+                if (var30 == null || !(var98 < var30.frames) || !false) {
                     if (var98 <= 0.0) {
                         if (var30 != null) {
                             cd2.cdList.remove(var30);

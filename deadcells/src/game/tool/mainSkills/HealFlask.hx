@@ -71,7 +71,7 @@ class HealFlask extends tool.mainSkills.Heal {
             } else {
                 var94 = Math.ffloor(var89 * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(1245708288);
-                if (get3 == null || var94 >= get3.frames || !false) {
+                if (get3 == null || !(var94 < get3.frames) || !false) {
                     if (var94 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -180,7 +180,7 @@ class HealFlask extends tool.mainSkills.Heal {
         } else {
             var var77: Float = Math.ffloor(var70 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1254096896);
-            if (get2 == null || var77 >= get2.frames || !false) {
+            if (get2 == null || !(var77 < get2.frames) || !false) {
                 if (var77 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -223,7 +223,7 @@ class HealFlask extends tool.mainSkills.Heal {
             } else {
                 var43 = Math.ffloor(var37 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1249902592);
-                if (get2 == null || var43 >= get2.frames || !false) {
+                if (get2 == null || !(var43 < get2.frames) || !false) {
                     if (var43 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

@@ -380,7 +380,7 @@ class MassGrave1 extends LoreManager {
         } else {
             var var33: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(417333248);
-            if (get2 == null || var33 >= get2.frames || !false) {
+            if (get2 == null || !(var33 < get2.frames) || !false) {
                 if (var33 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -425,7 +425,7 @@ class MassGrave1 extends LoreManager {
         } else {
             var var102: Float = Math.ffloor(var94 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(849346560);
-            if (get3 == null || var102 >= get3.frames || !false) {
+            if (get3 == null || !(var102 < get3.frames) || !false) {
                 if (var102 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

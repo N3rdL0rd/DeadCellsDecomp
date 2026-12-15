@@ -80,7 +80,7 @@ class ForgeUnderground extends Process {
         var var35: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
         var35 /= 1000.0;
         var var38: CdInst = cd2._getCdObject(33554432);
-        if (var38 == null || var35 >= var38.frames || !false) {
+        if (var38 == null || !(var35 < var38.frames) || !false) {
             if (var35 <= 0.0) {
                 if (var38 != null) {
                     cd2.cdList.remove(var38);
@@ -1086,7 +1086,7 @@ class ForgeUnderground extends Process {
                 var50 = Math.ffloor(var46 * 1000.0) / 1000.0;
                 var51 = var50;
                 var28 = cd2._getCdObject(75497472);
-                if (var28 == null || var50 >= var28.frames || !false) {
+                if (var28 == null || !(var50 < var28.frames) || !false) {
                     if (var50 <= 0.0) {
                         if (var28 != null) {
                             cd2.cdList.remove(var28);
@@ -1675,7 +1675,7 @@ class ForgeUnderground extends Process {
                     cd3 = this.cd;
                     var358 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                     var361 = cd3._getCdObject(54525952);
-                    if (var361 == null || var358 >= var361.frames || !false) {
+                    if (var361 == null || !(var358 < var361.frames) || !false) {
                         if (var358 <= 0.0) {
                             if (var361 != null) {
                                 cd3.cdList.remove(var361);
@@ -1707,7 +1707,7 @@ class ForgeUnderground extends Process {
                     cd4 = this.cd;
                     var405 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                     var408 = cd4._getCdObject(218103808);
-                    if (var408 == null || var405 >= var408.frames || !false) {
+                    if (var408 == null || !(var405 < var408.frames) || !false) {
                         if (var405 <= 0.0) {
                             if (var408 != null) {
                                 cd4.cdList.remove(var408);
@@ -1850,7 +1850,7 @@ class ForgeUnderground extends Process {
                     cd6 = this.cd;
                     var720 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                     var723 = cd6._getCdObject(54525952);
-                    if (var723 == null || var720 >= var723.frames || !false) {
+                    if (var723 == null || !(var720 < var723.frames) || !false) {
                         if (var720 <= 0.0) {
                             if (var723 != null) {
                                 cd6.cdList.remove(var723);
@@ -1882,7 +1882,7 @@ class ForgeUnderground extends Process {
                     cd7 = this.cd;
                     var770 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                     var773 = cd7._getCdObject(218103808);
-                    if (var773 == null || var770 >= var773.frames || !false) {
+                    if (var773 == null || !(var770 < var773.frames) || !false) {
                         if (var770 <= 0.0) {
                             if (var773 != null) {
                                 cd7.cdList.remove(var773);

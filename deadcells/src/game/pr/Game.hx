@@ -692,7 +692,7 @@ class Game extends Process implements hxbit.Serializable {
                     heroCd = this.hero.cd;
                     var101 = Math.ffloor(10.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                     get2 = heroCd.fastCheck.get(819986432);
-                    if (get2 == null || var101 >= get2.frames || !false) {
+                    if (get2 == null || !(var101 < get2.frames) || !false) {
                         if (var101 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 heroCd.cdList.remove(get2);
@@ -836,7 +836,7 @@ class Game extends Process implements hxbit.Serializable {
                 } else {
                     var91 = Math.ffloor(var86 * 1000.0) / 1000.0;
                     var14 = cd2._getCdObject(255852544);
-                    if (var14 == null || var91 >= var14.frames || !false) {
+                    if (var14 == null || !(var91 < var14.frames) || !false) {
                         if (var91 <= 0.0) {
                             if (var14 != null) {
                                 cd2.cdList.remove(var14);
@@ -903,7 +903,7 @@ class Game extends Process implements hxbit.Serializable {
                             fastCheck2 = gCd.fastCheck;
                             get2 = gCd.fastCheck.get(369098752);
                             var47 = get2;
-                            if (var47 == null || var173 >= var47.frames || !false) {
+                            if (var47 == null || !(var173 < var47.frames) || !false) {
                                 if (var173 <= 0.0 && var47 != null) {
                                     if (var47 != null) {
                                         gCd.cdList.remove(var47);
@@ -1903,7 +1903,7 @@ class Game extends Process implements hxbit.Serializable {
                     cd3 = this.cd;
                     var357 = Math.ffloor((cast 20) * this.cd.baseFps * 1000.0) / 1000.0;
                     var359 = cd3._getCdObject(251658240);
-                    if (var359 == null || var357 >= var359.frames || !false) {
+                    if (var359 == null || !(var357 < var359.frames) || !false) {
                         if (var357 <= 0.0) {
                             if (var359 != null) {
                                 cd3.cdList.remove(var359);
@@ -1988,7 +1988,7 @@ class Game extends Process implements hxbit.Serializable {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var84: Float = Math.ffloor((max - (max - min) * this.twitchParallelSubscribers / Std.int(cast 6)) * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(826277888);
-        if (get3 == null || var84 >= get3.frames || !false) {
+        if (get3 == null || !(var84 < get3.frames) || !false) {
             if (var84 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     heroCd.cdList.remove(get3);
@@ -2015,7 +2015,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         var var123: Float = Math.ffloor((var110 / this.hero.cd.baseFps + 10.0) * heroCd3.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = heroCd2.fastCheck.get(824180736);
-        if (get5 == null || var123 >= get5.frames || !false) {
+        if (get5 == null || !(var123 < get5.frames) || !false) {
             if (var123 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     heroCd2.cdList.remove(get5);
@@ -3235,7 +3235,7 @@ class Game extends Process implements hxbit.Serializable {
                 cd3 = this.cd;
                 var1186 = Math.ffloor(0.65 * this.cd.baseFps * 1000.0) / 1000.0;
                 var1188 = cd3._getCdObject(247463936);
-                if (var1188 == null || var1186 >= var1188.frames || !false) {
+                if (var1188 == null || !(var1186 < var1188.frames) || !false) {
                     if (var1186 <= 0.0) {
                         if (var1188 != null) {
                             cd3.cdList.remove(var1188);
@@ -3713,7 +3713,7 @@ class Game extends Process implements hxbit.Serializable {
                     petMobCd = petMob.cd;
                     var36 = Math.ffloor(savedState.buffed * petMob.cd.baseFps * 1000.0) / 1000.0;
                     get2 = petMobCd.fastCheck.get(230686720);
-                    if (get2 == null || var36 >= get2.frames || !false) {
+                    if (get2 == null || !(var36 < get2.frames) || !false) {
                         if (var36 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 petMobCd.cdList.remove(get2);
@@ -3735,7 +3735,7 @@ class Game extends Process implements hxbit.Serializable {
                     petCd = pet.cd;
                     var61 = Math.ffloor(savedState.buffed * pet.cd.baseFps * 1000.0) / 1000.0;
                     get3 = petCd.fastCheck.get(230686720);
-                    if (get3 == null || var61 >= get3.frames || !false) {
+                    if (get3 == null || !(var61 < get3.frames) || !false) {
                         if (var61 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 petCd.cdList.remove(get3);
@@ -4436,7 +4436,7 @@ class Game extends Process implements hxbit.Serializable {
         var cd2: Cooldown = this.cd;
         var var41: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var17: CdInst = cd2._getCdObject(88080384);
-        if (var17 == null || var41 >= var17.frames || !false) {
+        if (var17 == null || !(var41 < var17.frames) || !false) {
             if (var41 <= 0.0) {
                 if (var17 != null) {
                     cd2.cdList.remove(var17);
@@ -4612,7 +4612,7 @@ class Game extends Process implements hxbit.Serializable {
             var cd2: Cooldown = this.cd;
             var var88: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
             var var22: CdInst = cd2._getCdObject(88080384);
-            if (var22 == null || var88 >= var22.frames || !false) {
+            if (var22 == null || !(var88 < var22.frames) || !false) {
                 if (var88 <= 0.0) {
                     if (var22 != null) {
                         cd2.cdList.remove(var22);

@@ -136,7 +136,7 @@ class LineSelector extends Process {
         var cd2: Cooldown = this.cd;
         var var193: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var var74: CdInst = cd2._getCdObject(25165824);
-        if (var74 == null || var193 >= var74.frames || !false) {
+        if (var74 == null || !(var193 < var74.frames) || !false) {
             if (var193 <= 0.0) {
                 if (var74 != null) {
                     cd2.cdList.remove(var74);
@@ -703,7 +703,7 @@ class LineSelector extends Process {
             var cd2: Cooldown = this.cd;
             var var256: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var var36: CdInst = cd2._getCdObject(25165824);
-            if (var36 == null || var256 >= var36.frames || !false) {
+            if (var36 == null || !(var256 < var36.frames) || !false) {
                 if (var256 <= 0.0) {
                     if (var36 != null) {
                         cd2.cdList.remove(var36);
@@ -735,7 +735,7 @@ class LineSelector extends Process {
             var cd3: Cooldown = this.cd;
             var var303: Float = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var var306: CdInst = cd3._getCdObject(54525952);
-            if (var306 == null || var303 >= var306.frames || !false) {
+            if (var306 == null || !(var303 < var306.frames) || !false) {
                 if (var303 <= 0.0) {
                     if (var306 != null) {
                         cd3.cdList.remove(var306);
@@ -767,7 +767,7 @@ class LineSelector extends Process {
             var cd4: Cooldown = this.cd;
             var var353: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var356: CdInst = cd4._getCdObject(218103808);
-            if (var356 == null || var353 >= var356.frames || !false) {
+            if (var356 == null || !(var353 < var356.frames) || !false) {
                 if (var353 <= 0.0) {
                     if (var356 != null) {
                         cd4.cdList.remove(var356);
@@ -883,7 +883,7 @@ class LineSelector extends Process {
             var cd5: Cooldown = this.cd;
             var var627: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var var630: CdInst = cd5._getCdObject(25165824);
-            if (var630 == null || var627 >= var630.frames || !false) {
+            if (var630 == null || !(var627 < var630.frames) || !false) {
                 if (var627 <= 0.0) {
                     if (var630 != null) {
                         cd5.cdList.remove(var630);
@@ -915,7 +915,7 @@ class LineSelector extends Process {
             var cd6: Cooldown = this.cd;
             var var681: Float = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var var684: CdInst = cd6._getCdObject(54525952);
-            if (var684 == null || var681 >= var684.frames || !false) {
+            if (var684 == null || !(var681 < var684.frames) || !false) {
                 if (var681 <= 0.0) {
                     if (var684 != null) {
                         cd6.cdList.remove(var684);
@@ -947,7 +947,7 @@ class LineSelector extends Process {
             var cd7: Cooldown = this.cd;
             var var731: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var734: CdInst = cd7._getCdObject(218103808);
-            if (var734 == null || var731 >= var734.frames || !false) {
+            if (var734 == null || !(var731 < var734.frames) || !false) {
                 if (var731 <= 0.0) {
                     if (var734 != null) {
                         cd7.cdList.remove(var734);

@@ -198,7 +198,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         var cd2: Pkg_libs_Cooldown = viewport2.cd;
         var var248: Float = Math.ffloor(0.5 * viewport2.cd.baseFps * 1000.0) / 1000.0;
         var var64: CdInst = cd2._getCdObject(226492416);
-        if (var64 == null || var248 >= var64.frames || !false) {
+        if (var64 == null || !(var248 < var64.frames) || !false) {
             if (var248 <= 0.0) {
                 if (var64 != null) {
                     cd2.cdList.remove(var64);
@@ -240,7 +240,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var327: Float = Math.ffloor(0.2 * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1449132032);
-        if (get2 == null || var327 >= get2.frames || !false) {
+        if (get2 == null || !(var327 < get2.frames) || !false) {
             if (var327 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -322,7 +322,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             var bCd: tool.Cooldown = b.cd;
             var var109: Float = Math.ffloor(99999.0 * b.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(1512046592);
-            if (get2 == null || var109 >= get2.frames || !false) {
+            if (get2 == null || !(var109 < get2.frames) || !false) {
                 if (var109 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         bCd.cdList.remove(get2);

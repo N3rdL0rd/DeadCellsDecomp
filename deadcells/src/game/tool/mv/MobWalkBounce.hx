@@ -37,7 +37,7 @@ class MobWalkBounce extends tool.mv.MobWalk {
                 parentCd = this.parent.cd;
                 var47 = Math.ffloor((15 + Std.random(3)) * 1000.0) / 1000.0;
                 get2 = parentCd.fastCheck.get(-1537212416);
-                if (get2 == null || var47 >= get2.frames || !false) {
+                if (get2 == null || !(var47 < get2.frames) || !false) {
                     if (var47 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             parentCd.cdList.remove(get2);
@@ -63,7 +63,7 @@ class MobWalkBounce extends tool.mv.MobWalk {
                     parentCd2 = this.parent.cd;
                     var97 = Math.ffloor(cast(this.inf.props.delay, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
                     get3 = parentCd2.fastCheck.get(1736441856);
-                    if (get3 == null || var97 >= get3.frames || !false) {
+                    if (get3 == null || !(var97 < get3.frames) || !false) {
                         if (var97 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 parentCd2.cdList.remove(get3);
@@ -83,7 +83,7 @@ class MobWalkBounce extends tool.mv.MobWalk {
                     parentCd3 = this.parent.cd;
                     var128 = Math.ffloor(99999.0 * this.parent.cd.baseFps * 1000.0) / 1000.0;
                     get4 = parentCd3.fastCheck.get(715128832);
-                    if (get4 == null || var128 >= get4.frames || !false) {
+                    if (get4 == null || !(var128 < get4.frames) || !false) {
                         if (var128 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 parentCd3.cdList.remove(get4);

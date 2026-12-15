@@ -436,7 +436,7 @@ class DefaultPause extends Pause {
         var cd2: Cooldown = this.cd;
         var var302: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var var23: CdInst = cd2._getCdObject(33554432);
-        if (var23 == null || var302 >= var23.frames || !false) {
+        if (var23 == null || !(var302 < var23.frames) || !false) {
             if (var302 <= 0.0) {
                 if (var23 != null) {
                     cd2.cdList.remove(var23);
@@ -4280,7 +4280,7 @@ class DefaultPause extends Pause {
                 cd2 = this.cd;
                 var500 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var60 = cd2._getCdObject(54525952);
-                if (var60 == null || var500 >= var60.frames || !false) {
+                if (var60 == null || !(var500 < var60.frames) || !false) {
                     if (var500 <= 0.0) {
                         if (var60 != null) {
                             cd2.cdList.remove(var60);
@@ -4312,7 +4312,7 @@ class DefaultPause extends Pause {
                 cd3 = this.cd;
                 var546 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var549 = cd3._getCdObject(218103808);
-                if (var549 == null || var546 >= var549.frames || !false) {
+                if (var549 == null || !(var546 < var549.frames) || !false) {
                     if (var546 <= 0.0) {
                         if (var549 != null) {
                             cd3.cdList.remove(var549);
@@ -4485,7 +4485,7 @@ class DefaultPause extends Pause {
                 cd4 = this.cd;
                 var997 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var1000 = cd4._getCdObject(54525952);
-                if (var1000 == null || var997 >= var1000.frames || !false) {
+                if (var1000 == null || !(var997 < var1000.frames) || !false) {
                     if (var997 <= 0.0) {
                         if (var1000 != null) {
                             cd4.cdList.remove(var1000);
@@ -4517,7 +4517,7 @@ class DefaultPause extends Pause {
                 cd5 = this.cd;
                 var1047 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var1050 = cd5._getCdObject(218103808);
-                if (var1050 == null || var1047 >= var1050.frames || !false) {
+                if (var1050 == null || !(var1047 < var1050.frames) || !false) {
                     if (var1047 <= 0.0) {
                         if (var1050 != null) {
                             cd5.cdList.remove(var1050);
@@ -5883,7 +5883,7 @@ class DefaultPause extends Pause {
                         cd7 = this.cd;
                         var3450 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                         var3453 = cd7._getCdObject(33554432);
-                        if (var3453 == null || var3450 >= var3453.frames || !false) {
+                        if (var3453 == null || !(var3450 < var3453.frames) || !false) {
                             if (var3450 <= 0.0) {
                                 if (var3453 != null) {
                                     cd7.cdList.remove(var3453);
@@ -6003,7 +6003,7 @@ class DefaultPause extends Pause {
                         cd8 = this.cd;
                         var3606 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                         var3609 = cd8._getCdObject(33554432);
-                        if (var3609 == null || var3606 >= var3609.frames || !false) {
+                        if (var3609 == null || !(var3606 < var3609.frames) || !false) {
                             if (var3606 <= 0.0) {
                                 if (var3609 != null) {
                                     cd8.cdList.remove(var3609);

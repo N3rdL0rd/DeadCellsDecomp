@@ -75,7 +75,7 @@ class ForgeLegendary extends Process {
         var var34: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
         var34 /= 1000.0;
         var var38: CdInst = cd2._getCdObject(33554432);
-        if (var38 == null || var34 >= var38.frames || !false) {
+        if (var38 == null || !(var34 < var38.frames) || !false) {
             if (var34 <= 0.0) {
                 if (var38 != null) {
                     cd2.cdList.remove(var38);
@@ -1099,7 +1099,7 @@ class ForgeLegendary extends Process {
             var var25: Float = Math.ffloor(var91 * 1000.0);
             var25 /= 1000.0;
             var var27: CdInst = cd2._getCdObject(50331648);
-            if (var27 == null || var25 >= var27.frames || !false) {
+            if (var27 == null || !(var25 < var27.frames) || !false) {
                 if (var25 <= 0.0) {
                     if (var27 != null) {
                         cd2.cdList.remove(var27);
@@ -1275,7 +1275,7 @@ class ForgeLegendary extends Process {
             } else {
                 var186 = Math.ffloor(var179 * 1000.0) / 1000.0;
                 var188 = cd3._getCdObject(71303168);
-                if (var188 == null || var186 >= var188.frames || !false) {
+                if (var188 == null || !(var186 < var188.frames) || !false) {
                     if (var186 <= 0.0) {
                         if (var188 != null) {
                             cd3.cdList.remove(var188);
@@ -1344,7 +1344,7 @@ class ForgeLegendary extends Process {
         }
         var var44: Float = Math.ffloor(var36 * cd2.baseFps * 1000.0) / 1000.0;
         var var17: CdInst = cd3._getCdObject(494927872);
-        if (var17 == null || var44 >= var17.frames || !false) {
+        if (var17 == null || !(var44 < var17.frames) || !false) {
             if (var44 <= 0.0) {
                 if (var17 != null) {
                     cd3.cdList.remove(var17);
@@ -1376,7 +1376,7 @@ class ForgeLegendary extends Process {
         var cd4: Cooldown = this.cd;
         var var85: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var var88: CdInst = cd4._getCdObject(499122176);
-        if (var88 == null || var85 >= var88.frames || !false) {
+        if (var88 == null || !(var85 < var88.frames) || !false) {
             if (var85 <= 0.0) {
                 if (var88 != null) {
                     cd4.cdList.remove(var88);
@@ -1448,7 +1448,7 @@ class ForgeLegendary extends Process {
                         var60 = Math.ffloor(var56 * 1000.0) / 1000.0;
                         var61 = var60;
                         var22 = cd2._getCdObject(75497472);
-                        if (var22 == null || var60 >= var22.frames || !false) {
+                        if (var22 == null || !(var60 < var22.frames) || !false) {
                             if (var60 <= 0.0) {
                                 if (var22 != null) {
                                     cd2.cdList.remove(var22);
@@ -1487,7 +1487,7 @@ class ForgeLegendary extends Process {
                     } else {
                         var114 = Math.ffloor(var106 * 1000.0) / 1000.0;
                         var117 = cd3._getCdObject(79691776);
-                        if (var117 == null || var114 >= var117.frames || !false) {
+                        if (var117 == null || !(var114 < var117.frames) || !false) {
                             if (var114 <= 0.0) {
                                 if (var117 != null) {
                                     cd3.cdList.remove(var117);
@@ -1889,7 +1889,7 @@ class ForgeLegendary extends Process {
                 cd3 = this.cd;
                 var317 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var320 = cd3._getCdObject(54525952);
-                if (var320 == null || var317 >= var320.frames || !false) {
+                if (var320 == null || !(var317 < var320.frames) || !false) {
                     if (var317 <= 0.0) {
                         if (var320 != null) {
                             cd3.cdList.remove(var320);
@@ -1921,7 +1921,7 @@ class ForgeLegendary extends Process {
                 cd4 = this.cd;
                 var364 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var367 = cd4._getCdObject(218103808);
-                if (var367 == null || var364 >= var367.frames || !false) {
+                if (var367 == null || !(var364 < var367.frames) || !false) {
                     if (var364 <= 0.0) {
                         if (var367 != null) {
                             cd4.cdList.remove(var367);
@@ -2055,7 +2055,7 @@ class ForgeLegendary extends Process {
                 cd6 = this.cd;
                 var661 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var664 = cd6._getCdObject(54525952);
-                if (var664 == null || var661 >= var664.frames || !false) {
+                if (var664 == null || !(var661 < var664.frames) || !false) {
                     if (var661 <= 0.0) {
                         if (var664 != null) {
                             cd6.cdList.remove(var664);
@@ -2087,7 +2087,7 @@ class ForgeLegendary extends Process {
                 cd7 = this.cd;
                 var711 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var714 = cd7._getCdObject(218103808);
-                if (var714 == null || var711 >= var714.frames || !false) {
+                if (var714 == null || !(var711 < var714.frames) || !false) {
                     if (var711 <= 0.0) {
                         if (var714 != null) {
                             cd7.cdList.remove(var714);

@@ -557,7 +557,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         var cd2: tool.Cooldown = this.cd;
         var var31: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1354760192);
-        if (get2 == null || var31 >= get2.frames || !false) {
+        if (get2 == null || !(var31 < get2.frames) || !false) {
             if (var31 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

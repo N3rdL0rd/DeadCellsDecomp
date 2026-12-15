@@ -392,7 +392,7 @@ class DookuArena extends DynamicBiomeDisp {
             var cd2: Cooldown = this.cd;
             var var53: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var var18: CdInst = cd2._getCdObject(658505728);
-            if (var18 == null || var53 >= var18.frames || !false) {
+            if (var18 == null || !(var53 < var18.frames) || !false) {
                 if (var53 <= 0.0) {
                     if (var18 != null) {
                         cd2.cdList.remove(var18);
@@ -782,7 +782,7 @@ class DookuArena extends DynamicBiomeDisp {
         var var47: Float = Math.ffloor(var43 * 1000.0) / 1000.0;
         var var48: Float = var47;
         var var13: CdInst = cd2._getCdObject(var38);
-        if (var13 == null || var47 >= var13.frames || !false) {
+        if (var13 == null || !(var47 < var13.frames) || !false) {
             if (var47 <= 0.0) {
                 if (var13 != null) {
                     cd2.cdList.remove(var13);
@@ -1017,7 +1017,7 @@ class DookuArena extends DynamicBiomeDisp {
         var cd2: Cooldown = this.cd;
         var var46: Float = Math.ffloor(forS * this.cd.baseFps * 1000.0) / 1000.0;
         var var10: CdInst = cd2._getCdObject(650117120);
-        if (var10 == null || var46 >= var10.frames || !false) {
+        if (var10 == null || !(var46 < var10.frames) || !false) {
             if (var46 <= 0.0) {
                 if (var10 != null) {
                     cd2.cdList.remove(var10);

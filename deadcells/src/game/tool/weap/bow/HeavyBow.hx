@@ -374,7 +374,7 @@ class HeavyBow extends tool.weap.BaseBow {
                     cd3 = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd;
                     var171 = Math.ffloor(0.5 * (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(188743680);
-                    if (get3 == null || var171 >= get3.frames || !false) {
+                    if (get3 == null || !(var171 < get3.frames) || !false) {
                         if (var171 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -402,7 +402,7 @@ class HeavyBow extends tool.weap.BaseBow {
             var attachedEntityCd: tool.Cooldown = attachedEntity.cd;
             var var217: Float = Math.ffloor(0.5 * attachedEntity.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = attachedEntityCd.fastCheck.get(188743680);
-            if (get4 == null || var217 >= get4.frames || !false) {
+            if (get4 == null || !(var217 < get4.frames) || !false) {
                 if (var217 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         attachedEntityCd.cdList.remove(get4);
@@ -475,7 +475,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 cd2 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd;
                 var114 = Math.ffloor((switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(713031680);
-                if (get2 == null || var114 >= get2.frames || !false) {
+                if (get2 == null || !(var114 < get2.frames) || !false) {
                     if (var114 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -521,7 +521,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 cd3 = (switch (b) { case __ClosureCtx_23393.Ctx(__param, _, _, _): __param; }).cd;
                 var198 = Math.ffloor(attachTimer * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1396703232);
-                if (get3 == null || var198 >= get3.frames || !false) {
+                if (get3 == null || !(var198 < get3.frames) || !false) {
                     if (var198 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             var31 = cd3.cdList.remove(get3);

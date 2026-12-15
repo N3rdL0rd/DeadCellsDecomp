@@ -574,7 +574,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         } else {
             var var108: Float = Math.ffloor(var105 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1285554176);
-            if (get2 == null || var108 >= get2.frames || !false) {
+            if (get2 == null || !(var108 < get2.frames) || !false) {
                 if (var108 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -1732,7 +1732,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         } else {
             var var1481: Float = Math.ffloor(var1472 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(1289748480);
-            if (get3 == null || var1481 >= get3.frames || !false) {
+            if (get3 == null || !(var1481 < get3.frames) || !false) {
                 if (var1481 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd3.cdList.remove(get3);
@@ -1798,7 +1798,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         } else {
             var var1587: Float = Math.ffloor(var1578 * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = ownerCd5.fastCheck.get(1291845632);
-            if (get4 == null || var1587 >= get4.frames || !false) {
+            if (get4 == null || !(var1587 < get4.frames) || !false) {
                 if (var1587 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         ownerCd5.cdList.remove(get4);
@@ -1885,7 +1885,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 var34 = Math.ffloor(var68 * 1000.0);
                 var34 /= 1000.0;
                 get2 = ownerCd.fastCheck.get(var65);
-                if (get2 == null || var34 >= get2.frames || !false) {
+                if (get2 == null || !(var34 < get2.frames) || !false) {
                     if (var34 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);

@@ -124,7 +124,7 @@ class Katana extends tool.Cooldown.Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var var143: Float = Math.ffloor(cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1038090240);
-            if (get2 == null || var143 >= get2.frames || !false) {
+            if (get2 == null || !(var143 < get2.frames) || !false) {
                 if (var143 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -1127,7 +1127,7 @@ class Katana extends tool.Cooldown.Weapon {
             var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
             var var33: Float = Math.ffloor(super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(524288000);
-            if (var13 == null || var33 >= var13.frames || !false) {
+            if (var13 == null || !(var33 < var13.frames) || !false) {
                 if (var33 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);

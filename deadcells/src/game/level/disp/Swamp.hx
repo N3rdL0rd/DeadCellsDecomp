@@ -750,7 +750,7 @@ class Swamp extends BiomeDisp {
             var cd2: Cooldown = this.cd;
             var var39: Float = Math.ffloor(Math.POSITIVE_INFINITY * this.cd.baseFps * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(675282944);
-            if (var13 == null || var39 >= var13.frames || !false) {
+            if (var13 == null || !(var39 < var13.frames) || !false) {
                 if (var39 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);
@@ -979,7 +979,7 @@ class Swamp extends BiomeDisp {
         } else {
             var var271: Float = Math.ffloor(var263 * 1000.0) / 1000.0;
             var var39: CdInst = cd2._getCdObject(679477248);
-            if (var39 == null || var271 >= var39.frames || !false) {
+            if (var39 == null || !(var271 < var39.frames) || !false) {
                 if (var271 <= 0.0) {
                     if (var39 != null) {
                         cd2.cdList.remove(var39);
@@ -1165,7 +1165,7 @@ class Swamp extends BiomeDisp {
         } else {
             var var81: Float = Math.ffloor(var77 * 1000.0) / 1000.0;
             var var14: CdInst = cd2._getCdObject(683671552);
-            if (var14 == null || var81 >= var14.frames || !false) {
+            if (var14 == null || !(var81 < var14.frames) || !false) {
                 if (var81 <= 0.0) {
                     if (var14 != null) {
                         cd2.cdList.remove(var14);
@@ -1240,7 +1240,7 @@ class Swamp extends BiomeDisp {
         } else {
             var var229: Float = Math.ffloor(var220 * 1000.0) / 1000.0;
             var var232: CdInst = cd3._getCdObject(687865856);
-            if (var232 == null || var229 >= var232.frames || !false) {
+            if (var232 == null || !(var229 < var232.frames) || !false) {
                 if (var229 <= 0.0) {
                     if (var232 != null) {
                         cd3.cdList.remove(var232);
@@ -1314,7 +1314,7 @@ class Swamp extends BiomeDisp {
         } else {
             var var340: Float = Math.ffloor(var330 * 1000.0) / 1000.0;
             var var343: CdInst = cd4._getCdObject(692060160);
-            if (var343 == null || var340 >= var343.frames || !false) {
+            if (var343 == null || !(var340 < var343.frames) || !false) {
                 if (var340 <= 0.0) {
                     if (var343 != null) {
                         cd4.cdList.remove(var343);
@@ -1395,7 +1395,7 @@ class Swamp extends BiomeDisp {
         } else {
             var var508: Float = Math.ffloor(var498 * 1000.0) / 1000.0;
             var var511: CdInst = cd5._getCdObject(696254464);
-            if (var511 == null || var508 >= var511.frames || !false) {
+            if (var511 == null || !(var508 < var511.frames) || !false) {
                 if (var508 <= 0.0) {
                     if (var511 != null) {
                         cd5.cdList.remove(var511);

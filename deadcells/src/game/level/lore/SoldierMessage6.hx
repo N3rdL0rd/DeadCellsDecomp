@@ -34,7 +34,7 @@ class SoldierMessage6 extends LoreManager {
         } else {
             var var27: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(849346560);
-            if (get2 == null || var27 >= get2.frames || !false) {
+            if (get2 == null || !(var27 < get2.frames) || !false) {
                 if (var27 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

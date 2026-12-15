@@ -210,7 +210,7 @@ class SkulBone extends tool.Cooldown.Weapon {
                     ownerCd2 = this.owner.cd;
                     var65 = Math.ffloor(cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
                     get2 = ownerCd.fastCheck.get(var55);
-                    if (get2 == null || var65 >= get2.frames || !false) {
+                    if (get2 == null || !(var65 < get2.frames) || !false) {
                         if (var65 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 ownerCd.cdList.remove(get2);
@@ -231,7 +231,7 @@ class SkulBone extends tool.Cooldown.Weapon {
                     var86 = 390070272 | (this.item.permanentId & 2097151);
                     var94 = Math.ffloor(this.owner.cd.baseFps * 1000.0) / 1000.0;
                     get3 = ownerCd3.fastCheck.get(var86);
-                    if (get3 == null || var94 >= get3.frames || !false) {
+                    if (get3 == null || !(var94 < get3.frames) || !false) {
                         if (var94 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 ownerCd3.cdList.remove(get3);

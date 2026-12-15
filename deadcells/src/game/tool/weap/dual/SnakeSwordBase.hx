@@ -86,7 +86,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         var var23: Int = 1310720000 | (super.get_cycle() & 2097151);
         var var29: Float = Math.ffloor(99999.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var23);
-        if (get2 == null || var29 >= get2.frames || !false) {
+        if (get2 == null || !(var29 < get2.frames) || !false) {
             if (var29 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -106,7 +106,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var51: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1312817152);
-        if (get3 == null || var51 >= get3.frames || !false) {
+        if (get3 == null || !(var51 < get3.frames) || !false) {
             if (var51 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     ownerCd2.cdList.remove(get3);
@@ -175,7 +175,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         var cd2: tool.Cooldown = this.cd;
         var var59: Float = Math.ffloor(critDuration * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1350565888);
-        if (get2 == null || var59 >= get2.frames || !false) {
+        if (get2 == null || !(var59 < get2.frames) || !false) {
             if (var59 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -62,7 +62,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
                     e1Cd = e1.cd;
                     var85 = Math.ffloor(0.1 * e1.cd.baseFps * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(1528823808);
-                    if (get2 == null || var85 >= get2.frames || !false) {
+                    if (get2 == null || !(var85 < get2.frames) || !false) {
                         if (var85 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);

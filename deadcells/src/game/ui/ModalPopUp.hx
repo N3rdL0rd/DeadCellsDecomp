@@ -34,7 +34,7 @@ class ModalPopUp extends Process {
         var cd2: Cooldown = this.cd;
         var var59: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
         var var22: CdInst = cd2._getCdObject(33554432);
-        if (var22 == null || var59 >= var22.frames || !false) {
+        if (var22 == null || !(var59 < var22.frames) || !false) {
             if (var59 <= 0.0) {
                 if (var22 != null) {
                     cd2.cdList.remove(var22);

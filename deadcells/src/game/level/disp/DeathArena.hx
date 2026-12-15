@@ -602,7 +602,7 @@ class DeathArena extends BiomeDisp {
         } else {
             var var113: Float = Math.ffloor(var106 * 1000.0) / 1000.0;
             var var39: CdInst = cd2._getCdObject(394264576);
-            if (var39 == null || var113 >= var39.frames || !false) {
+            if (var39 == null || !(var113 < var39.frames) || !false) {
                 if (var113 <= 0.0) {
                     if (var39 != null) {
                         cd2.cdList.remove(var39);
@@ -659,7 +659,7 @@ class DeathArena extends BiomeDisp {
             var177 = var55;
             var var182: Float = Math.ffloor(var176 * 1000.0) / 1000.0;
             var var185: CdInst = cd3._getCdObject(398458880);
-            if (var185 == null || var182 >= var185.frames || !false) {
+            if (var185 == null || !(var182 < var185.frames) || !false) {
                 if (var182 <= 0.0) {
                     if (var185 != null) {
                         cd3.cdList.remove(var185);
@@ -703,7 +703,7 @@ class DeathArena extends BiomeDisp {
         } else {
             var var271: Float = Math.ffloor(var262 * 1000.0) / 1000.0;
             var var274: CdInst = cd5._getCdObject(402653184);
-            if (var274 == null || var271 >= var274.frames || !false) {
+            if (var274 == null || !(var271 < var274.frames) || !false) {
                 if (var271 <= 0.0) {
                     if (var274 != null) {
                         cd5.cdList.remove(var274);
@@ -760,7 +760,7 @@ class DeathArena extends BiomeDisp {
             var352 = var351;
             var var357: Float = Math.ffloor(var350 * 1000.0) / 1000.0;
             var var360: CdInst = cd4._getCdObject(406847488);
-            if (var360 == null || var357 >= var360.frames || !false) {
+            if (var360 == null || !(var357 < var360.frames) || !false) {
                 if (var357 <= 0.0) {
                     if (var360 != null) {
                         cd4.cdList.remove(var360);

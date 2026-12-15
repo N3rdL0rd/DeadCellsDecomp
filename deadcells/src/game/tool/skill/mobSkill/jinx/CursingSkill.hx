@@ -28,7 +28,7 @@ class CursingSkill extends tool.skill.MobSkill {
                 } else {
                     var50 = Math.ffloor(1.0 * 1000.0) / 1000.0;
                     var26 = cd2._getCdObject(222298112);
-                    if (var26 == null || var50 >= var26.frames || !false) {
+                    if (var26 == null || !(var50 < var26.frames) || !false) {
                         if (var50 <= 0.0) {
                             if (var26 != null) {
                                 cd2.cdList.remove(var26);

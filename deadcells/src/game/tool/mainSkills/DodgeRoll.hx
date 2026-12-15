@@ -316,7 +316,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                         var43 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0);
                         var43 /= 1000.0;
                         var63 = var326.fastCheck.get(1264582656);
-                        if (var63 == null || var43 >= var63.frames || !false) {
+                        if (var63 == null || !(var43 < var63.frames) || !false) {
                             if (var43 <= 0.0 && var63 != null) {
                                 if (var63 != null) {
                                     var326.cdList.remove(var63);
@@ -520,7 +520,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                             var651 = this.hero.cd;
                             var661 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                             var665 = var651.fastCheck.get(1264582656);
-                            if (var665 == null || var661 >= var665.frames || !false) {
+                            if (var665 == null || !(var661 < var665.frames) || !false) {
                                 if (var661 <= 0.0 && var665 != null) {
                                     if (var665 != null) {
                                         var651.cdList.remove(var665);
@@ -732,7 +732,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                         var43 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0);
                         var43 /= 1000.0;
                         var63 = var326.fastCheck.get(1264582656);
-                        if (var63 == null || var43 >= var63.frames || !false) {
+                        if (var63 == null || !(var43 < var63.frames) || !false) {
                             if (var43 <= 0.0 && var63 != null) {
                                 if (var63 != null) {
                                     var326.cdList.remove(var63);
@@ -937,7 +937,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                             var651 = this.hero.cd;
                             var661 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                             var665 = var651.fastCheck.get(1264582656);
-                            if (var665 == null || var661 >= var665.frames || !false) {
+                            if (var665 == null || !(var661 < var665.frames) || !false) {
                                 if (var661 <= 0.0 && var665 != null) {
                                     if (var665 != null) {
                                         var651.cdList.remove(var665);
@@ -1123,7 +1123,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             } else {
                 var31 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1266679808);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1479,7 +1479,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 cd4 = hero12.cd;
                 var456 = Math.ffloor(cast(var416, Float) * hero12.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(494927872);
-                if (get4 == null || var456 >= get4.frames || !false) {
+                if (get4 == null || !(var456 < get4.frames) || !false) {
                     if (var456 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -1544,7 +1544,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var cd8: tool.Cooldown = this.cd;
         var var549: Float = Math.ffloor(this.duration * this.getNoDodgeCancelRatio() * this.cd.baseFps * 1000.0) / 1000.0;
         var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(1262485504);
-        if (get8 == null || var549 >= get8.frames || !false) {
+        if (get8 == null || !(var549 < get8.frames) || !false) {
             if (var549 <= 0.0 && get8 != null) {
                 if (get8 != null) {
                     cd8.cdList.remove(get8);
@@ -2016,7 +2016,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2036,7 +2036,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var cd3: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(719323136);
-        if (get3 == null || var43 >= get3.frames || !false) {
+        if (get3 == null || !(var43 < get3.frames) || !false) {
             if (var43 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -2061,7 +2061,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var targetCd: tool.Cooldown = target.cd;
         var var20: Float = Math.ffloor(this.cooldown * target.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = targetCd.fastCheck.get(1237319680);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     targetCd.cdList.remove(get2);

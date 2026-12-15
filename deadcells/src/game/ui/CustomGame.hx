@@ -2998,7 +2998,7 @@ class CustomGame extends Process {
             var cd2: Cooldown = this.cd;
             var var262: Float = Math.ffloor((this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd2.baseFps * 1000.0) / 1000.0;
             var var31: CdInst = cd3._getCdObject(272629760);
-            if (var31 == null || var262 >= var31.frames || !false) {
+            if (var31 == null || !(var262 < var31.frames) || !false) {
                 if (var262 <= 0.0) {
                     if (var31 != null) {
                         cd3.cdList.remove(var31);
@@ -3030,7 +3030,7 @@ class CustomGame extends Process {
             var cd4: Cooldown = this.cd;
             var var308: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var311: CdInst = cd4._getCdObject(276824064);
-            if (var311 == null || var308 >= var311.frames || !false) {
+            if (var311 == null || !(var308 < var311.frames) || !false) {
                 if (var308 <= 0.0) {
                     if (var311 != null) {
                         cd4.cdList.remove(var311);
@@ -3149,7 +3149,7 @@ class CustomGame extends Process {
             var cd6: Cooldown = this.cd;
             var var594: Float = Math.ffloor((this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd6.baseFps * 1000.0) / 1000.0;
             var var597: CdInst = cd5._getCdObject(272629760);
-            if (var597 == null || var594 >= var597.frames || !false) {
+            if (var597 == null || !(var594 < var597.frames) || !false) {
                 if (var594 <= 0.0) {
                     if (var597 != null) {
                         cd5.cdList.remove(var597);
@@ -3181,7 +3181,7 @@ class CustomGame extends Process {
             var cd7: Cooldown = this.cd;
             var var646: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var649: CdInst = cd7._getCdObject(276824064);
-            if (var649 == null || var646 >= var649.frames || !false) {
+            if (var649 == null || !(var646 < var649.frames) || !false) {
                 if (var646 <= 0.0) {
                     if (var649 != null) {
                         cd7.cdList.remove(var649);
@@ -5368,7 +5368,7 @@ class CustomGame extends Process {
                 cd2 = this.cd;
                 var271 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var38 = cd2._getCdObject(54525952);
-                if (var38 == null || var271 >= var38.frames || !false) {
+                if (var38 == null || !(var271 < var38.frames) || !false) {
                     if (var271 <= 0.0) {
                         if (var38 != null) {
                             cd2.cdList.remove(var38);
@@ -5400,7 +5400,7 @@ class CustomGame extends Process {
                 cd3 = this.cd;
                 var316 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var319 = cd3._getCdObject(218103808);
-                if (var319 == null || var316 >= var319.frames || !false) {
+                if (var319 == null || !(var316 < var319.frames) || !false) {
                     if (var316 <= 0.0) {
                         if (var319 != null) {
                             cd3.cdList.remove(var319);
@@ -5516,7 +5516,7 @@ class CustomGame extends Process {
                 cd4 = this.cd;
                 var594 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var597 = cd4._getCdObject(54525952);
-                if (var597 == null || var594 >= var597.frames || !false) {
+                if (var597 == null || !(var594 < var597.frames) || !false) {
                     if (var594 <= 0.0) {
                         if (var597 != null) {
                             cd4.cdList.remove(var597);
@@ -5548,7 +5548,7 @@ class CustomGame extends Process {
                 cd5 = this.cd;
                 var644 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var647 = cd5._getCdObject(218103808);
-                if (var647 == null || var644 >= var647.frames || !false) {
+                if (var647 == null || !(var644 < var647.frames) || !false) {
                     if (var644 <= 0.0) {
                         if (var647 != null) {
                             cd5.cdList.remove(var647);

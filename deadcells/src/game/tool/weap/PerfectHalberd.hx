@@ -184,7 +184,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
                 ownerCd = this.owner.cd;
                 var171 = Math.ffloor(almostPerfectDelay * this.owner.cd.baseFps * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(1293942784);
-                if (get2 == null || var171 >= get2.frames || !false) {
+                if (get2 == null || !(var171 < get2.frames) || !false) {
                     if (var171 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);
@@ -242,7 +242,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var23: Float = Math.ffloor(cast(this.itemInf.props.lock, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1296039936);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);

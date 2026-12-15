@@ -155,7 +155,7 @@ class UIManager extends Process {
                 cd2 = this.cd;
                 var263 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var30 = cd2._getCdObject(54525952);
-                if (var30 == null || var263 >= var30.frames || !false) {
+                if (var30 == null || !(var263 < var30.frames) || !false) {
                     if (var263 <= 0.0) {
                         if (var30 != null) {
                             cd2.cdList.remove(var30);

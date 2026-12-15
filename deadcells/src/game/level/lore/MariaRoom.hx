@@ -63,7 +63,7 @@ class MariaRoom extends LoreManager {
                 var91 = Math.ffloor(0.5 * catEntity.cd.baseFps * 1000.0) / 1000.0;
                 fastCheck2 = catEntityCd.fastCheck;
                 get2 = catEntityCd.fastCheck.get(490733568);
-                if (get2 == null || var91 >= get2.frames || !false) {
+                if (get2 == null || !(var91 < get2.frames) || !false) {
                     if (var91 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             catEntityCd.cdList.remove(get2);

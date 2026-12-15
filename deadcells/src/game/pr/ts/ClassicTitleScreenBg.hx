@@ -59,7 +59,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var cd2: Cooldown = this.cd;
         var var55: Float = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var var22: CdInst = cd2._getCdObject(264241152);
-        if (var22 == null || var55 >= var22.frames || !false) {
+        if (var22 == null || !(var55 < var22.frames) || !false) {
             if (var55 <= 0.0) {
                 if (var22 != null) {
                     cd2.cdList.remove(var22);
@@ -425,7 +425,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var cd2: Cooldown = this.cd;
             var var59: Float = Math.ffloor((8.0 + Math.random() * 7.0) * this.cd.baseFps * 1000.0) / 1000.0;
             var var11: CdInst = cd2._getCdObject(264241152);
-            if (var11 == null || var59 >= var11.frames || !false) {
+            if (var11 == null || !(var59 < var11.frames) || !false) {
                 if (var59 <= 0.0) {
                     if (var11 != null) {
                         cd2.cdList.remove(var11);
@@ -1024,7 +1024,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var cd2: Cooldown = this.cd;
         var var57: Float = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
         var var12: CdInst = cd2._getCdObject(327155712);
-        if (var12 == null || var57 >= var12.frames || !false) {
+        if (var12 == null || !(var57 < var12.frames) || !false) {
             if (var57 <= 0.0) {
                 if (var12 != null) {
                     cd2.cdList.remove(var12);
@@ -1558,7 +1558,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         } else {
             var var26: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(318767104);
-            if (var13 == null || var26 >= var13.frames || !false) {
+            if (var13 == null || !(var26 < var13.frames) || !false) {
                 if (var26 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);

@@ -535,7 +535,7 @@ class TierSelectFree extends TierSelect {
                 cd2 = this.cd;
                 var142 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var31 = cd2._getCdObject(54525952);
-                if (var31 == null || var142 >= var31.frames || !false) {
+                if (var31 == null || !(var142 < var31.frames) || !false) {
                     if (var142 <= 0.0) {
                         if (var31 != null) {
                             cd2.cdList.remove(var31);
@@ -567,7 +567,7 @@ class TierSelectFree extends TierSelect {
                 cd3 = this.cd;
                 var188 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var191 = cd3._getCdObject(218103808);
-                if (var191 == null || var188 >= var191.frames || !false) {
+                if (var191 == null || !(var188 < var191.frames) || !false) {
                     if (var188 <= 0.0) {
                         if (var191 != null) {
                             cd3.cdList.remove(var191);
@@ -640,7 +640,7 @@ class TierSelectFree extends TierSelect {
                 cd4 = this.cd;
                 var353 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var356 = cd4._getCdObject(54525952);
-                if (var356 == null || var353 >= var356.frames || !false) {
+                if (var356 == null || !(var353 < var356.frames) || !false) {
                     if (var353 <= 0.0) {
                         if (var356 != null) {
                             cd4.cdList.remove(var356);
@@ -672,7 +672,7 @@ class TierSelectFree extends TierSelect {
                 cd5 = this.cd;
                 var403 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var406 = cd5._getCdObject(218103808);
-                if (var406 == null || var403 >= var406.frames || !false) {
+                if (var406 == null || !(var403 < var406.frames) || !false) {
                     if (var403 <= 0.0) {
                         if (var406 != null) {
                             cd5.cdList.remove(var406);

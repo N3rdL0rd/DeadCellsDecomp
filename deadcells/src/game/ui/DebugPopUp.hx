@@ -194,7 +194,7 @@ class DebugPopUp extends Window {
         var cd2: Cooldown = this.cd;
         var var234: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
         var var69: CdInst = cd2._getCdObject(746586112);
-        if (var69 == null || var234 >= var69.frames || !false) {
+        if (var69 == null || !(var234 < var69.frames) || !false) {
             if (var234 <= 0.0) {
                 if (var69 != null) {
                     cd2.cdList.remove(var69);
@@ -658,7 +658,7 @@ class DebugPopUp extends Window {
                 cd2 = this.cd;
                 var169 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var28 = cd2._getCdObject(54525952);
-                if (var28 == null || var169 >= var28.frames || !false) {
+                if (var28 == null || !(var169 < var28.frames) || !false) {
                     if (var169 <= 0.0) {
                         if (var28 != null) {
                             cd2.cdList.remove(var28);
@@ -690,7 +690,7 @@ class DebugPopUp extends Window {
                 cd3 = this.cd;
                 var213 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var216 = cd3._getCdObject(218103808);
-                if (var216 == null || var213 >= var216.frames || !false) {
+                if (var216 == null || !(var213 < var216.frames) || !false) {
                     if (var213 <= 0.0) {
                         if (var216 != null) {
                             cd3.cdList.remove(var216);
@@ -763,7 +763,7 @@ class DebugPopUp extends Window {
                 cd4 = this.cd;
                 var372 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var375 = cd4._getCdObject(54525952);
-                if (var375 == null || var372 >= var375.frames || !false) {
+                if (var375 == null || !(var372 < var375.frames) || !false) {
                     if (var372 <= 0.0) {
                         if (var375 != null) {
                             cd4.cdList.remove(var375);
@@ -795,7 +795,7 @@ class DebugPopUp extends Window {
                 cd5 = this.cd;
                 var422 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var425 = cd5._getCdObject(218103808);
-                if (var425 == null || var422 >= var425.frames || !false) {
+                if (var425 == null || !(var422 < var425.frames) || !false) {
                     if (var422 <= 0.0) {
                         if (var425 != null) {
                             cd5.cdList.remove(var425);
@@ -1203,7 +1203,7 @@ class DebugPopUp extends Window {
                 cd7 = this.cd;
                 var1287 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var1290 = cd7._getCdObject(54525952);
-                if (var1290 == null || var1287 >= var1290.frames || !false) {
+                if (var1290 == null || !(var1287 < var1290.frames) || !false) {
                     if (var1287 <= 0.0) {
                         if (var1290 != null) {
                             cd7.cdList.remove(var1290);
@@ -1235,7 +1235,7 @@ class DebugPopUp extends Window {
                 cd8 = this.cd;
                 var1337 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var1340 = cd8._getCdObject(218103808);
-                if (var1340 == null || var1337 >= var1340.frames || !false) {
+                if (var1340 == null || !(var1337 < var1340.frames) || !false) {
                     if (var1337 <= 0.0) {
                         if (var1340 != null) {
                             cd8.cdList.remove(var1340);
@@ -1308,7 +1308,7 @@ class DebugPopUp extends Window {
                 cd9 = this.cd;
                 var1492 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var1495 = cd9._getCdObject(54525952);
-                if (var1495 == null || var1492 >= var1495.frames || !false) {
+                if (var1495 == null || !(var1492 < var1495.frames) || !false) {
                     if (var1492 <= 0.0) {
                         if (var1495 != null) {
                             cd9.cdList.remove(var1495);
@@ -1340,7 +1340,7 @@ class DebugPopUp extends Window {
                 cd10 = this.cd;
                 var1542 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var1545 = cd10._getCdObject(218103808);
-                if (var1545 == null || var1542 >= var1545.frames || !false) {
+                if (var1545 == null || !(var1542 < var1545.frames) || !false) {
                     if (var1542 <= 0.0) {
                         if (var1545 != null) {
                             cd10.cdList.remove(var1545);

@@ -349,7 +349,7 @@ class TextInput extends Process {
         var destroy2: (Void -> Void) = this.destroy;
         var var64: Float = Math.ffloor(var60 * 1000.0) / 1000.0;
         var var27: CdInst = cd2._getCdObject(268435456);
-        if (var27 == null || var64 >= var27.frames || !false) {
+        if (var27 == null || !(var64 < var27.frames) || !false) {
             if (var64 <= 0.0) {
                 if (var27 != null) {
                     cd2.cdList.remove(var27);

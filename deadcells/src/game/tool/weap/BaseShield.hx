@@ -224,7 +224,7 @@ class BaseShield extends tool.Cooldown.Weapon {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var23: Float = Math.ffloor(0.6 * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1348468736);
-            if (get2 == null || var23 >= get2.frames || !false) {
+            if (get2 == null || !(var23 < get2.frames) || !false) {
                 if (var23 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);

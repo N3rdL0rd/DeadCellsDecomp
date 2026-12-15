@@ -529,7 +529,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                             heroCd = this.hero.cd;
                             var451 = Math.ffloor((0.1 + 0.1) * this.hero.cd.baseFps * 1000.0) / 1000.0;
                             get2 = heroCd.fastCheck.get(731906048);
-                            if (get2 == null || var451 >= get2.frames || !false) {
+                            if (get2 == null || !(var451 < get2.frames) || !false) {
                                 if (var451 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         heroCd.cdList.remove(get2);
@@ -614,7 +614,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     heroCd3 = this.hero.cd;
                     var599 = Math.ffloor(0.25 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                     get5 = heroCd3.fastCheck.get(725614592);
-                    if (get5 == null || var599 >= get5.frames || !false) {
+                    if (get5 == null || !(var599 < get5.frames) || !false) {
                         if (var599 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 heroCd3.cdList.remove(get5);
@@ -792,7 +792,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var20: Float = Math.ffloor(0.2 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(729808896);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -836,7 +836,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             var cd2: tool.Cooldown = this.cd;
             var var45: Float = Math.ffloor(this.holdNormalJumpLock * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1174405120);
-            if (get2 == null || var45 >= get2.frames || !false) {
+            if (get2 == null || !(var45 < get2.frames) || !false) {
                 if (var45 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

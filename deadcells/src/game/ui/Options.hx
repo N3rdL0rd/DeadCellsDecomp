@@ -1283,7 +1283,7 @@ class Options extends OptionsBase {
         var cd2: Cooldown = this.cd;
         var var119: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var48: CdInst = cd2._getCdObject(306184192);
-        if (var48 == null || var119 >= var48.frames || !false) {
+        if (var48 == null || !(var119 < var48.frames) || !false) {
             if (var119 <= 0.0) {
                 if (var48 != null) {
                     cd2.cdList.remove(var48);

@@ -30,7 +30,7 @@ class MoreMobs extends pr.InfectionRule {
         var cd2: Cooldown = this.cd;
         var var24: Float = Math.ffloor(this.generateCDforMoreMobsRule() * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = cd2._getCdObject(734003200);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     cd2.cdList.remove(var8);
@@ -103,7 +103,7 @@ class MoreMobs extends pr.InfectionRule {
                 cd2 = this.cd;
                 var84 = Math.ffloor(this.generateCDforMoreMobsRule() * this.cd.baseFps * 1000.0) / 1000.0;
                 var28 = cd2._getCdObject(734003200);
-                if (var28 == null || var84 >= var28.frames || !false) {
+                if (var28 == null || !(var84 < var28.frames) || !false) {
                     if (var84 <= 0.0) {
                         if (var28 != null) {
                             cd2.cdList.remove(var28);
@@ -469,7 +469,7 @@ class MoreMobs extends pr.InfectionRule {
             var mobCd: tool.Cooldown = mob.cd;
             var var65: Float = Math.ffloor(1.5 * mob.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = mobCd.fastCheck.get(505413632);
-            if (get2 == null || var65 >= get2.frames || !false) {
+            if (get2 == null || !(var65 < get2.frames) || !false) {
                 if (var65 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         mobCd.cdList.remove(get2);
@@ -489,7 +489,7 @@ class MoreMobs extends pr.InfectionRule {
             var mobCd2: tool.Cooldown = mob.cd;
             var var88: Float = Math.ffloor(mob.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = mobCd2.fastCheck.get(262144000);
-            if (get3 == null || var88 >= get3.frames || !false) {
+            if (get3 == null || !(var88 < get3.frames) || !false) {
                 if (var88 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         mobCd2.cdList.remove(get3);
@@ -509,7 +509,7 @@ class MoreMobs extends pr.InfectionRule {
             var mobCd3: tool.Cooldown = mob.cd;
             var var117: Float = Math.ffloor(99999.0 * mob.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = mobCd3.fastCheck.get(322961408);
-            if (get4 == null || var117 >= get4.frames || !false) {
+            if (get4 == null || !(var117 < get4.frames) || !false) {
                 if (var117 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         mobCd3.cdList.remove(get4);
@@ -547,7 +547,7 @@ class MoreMobs extends pr.InfectionRule {
                         }
                         var188 = Math.ffloor(var176 / mob.cd.baseFps * 0.7 * mobCd5.baseFps * 1000.0) / 1000.0;
                         get6 = mobCd4.fastCheck.get(226492416);
-                        if (get6 == null || var188 >= get6.frames || !false) {
+                        if (get6 == null || !(var188 < get6.frames) || !false) {
                             if (var188 <= 0.0 && get6 != null) {
                                 if (get6 != null) {
                                     mobCd4.cdList.remove(get6);

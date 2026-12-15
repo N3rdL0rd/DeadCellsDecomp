@@ -1071,7 +1071,7 @@ class IceShards extends tool.Cooldown.Weapon {
                     fastCheck2 = e1Cd2.fastCheck;
                     get2 = e1Cd2.fastCheck.get(1509949440);
                     var96 = get2;
-                    if (var96 == null || var27 >= var96.frames || !false) {
+                    if (var96 == null || !(var27 < var96.frames) || !false) {
                         if (var27 <= 0.0 && var96 != null) {
                             if (var96 != null) {
                                 cdList2 = e1Cd2.cdList;

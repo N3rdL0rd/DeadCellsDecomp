@@ -101,7 +101,7 @@ class HoldShield extends tool.weap.BaseShield {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var52: Float = Math.ffloor(cast(inf.props.castTime, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1482686464);
-        if (get3 == null || var52 >= get3.frames || !false) {
+        if (get3 == null || !(var52 < get3.frames) || !false) {
             if (var52 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     ownerCd2.cdList.remove(get3);
@@ -142,7 +142,7 @@ class HoldShield extends tool.weap.BaseShield {
             } else {
                 var38 = Math.ffloor(var33 * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(1484783616);
-                if (get2 == null || var38 >= get2.frames || !false) {
+                if (get2 == null || !(var38 < get2.frames) || !false) {
                     if (var38 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);
@@ -288,7 +288,7 @@ class HoldShield extends tool.weap.BaseShield {
             } else {
                 var68 = Math.ffloor(var62 * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(1486880768);
-                if (get2 == null || var68 >= get2.frames || !false) {
+                if (get2 == null || !(var68 < get2.frames) || !false) {
                     if (var68 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);
@@ -358,7 +358,7 @@ class HoldShield extends tool.weap.BaseShield {
                 } else {
                     var131 = Math.ffloor(var122 * 1000.0) / 1000.0;
                     get3 = ownerCd2.fastCheck.get(1480589312);
-                    if (get3 == null || var131 >= get3.frames || !false) {
+                    if (get3 == null || !(var131 < get3.frames) || !false) {
                         if (var131 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 ownerCd2.cdList.remove(get3);
@@ -390,7 +390,7 @@ class HoldShield extends tool.weap.BaseShield {
                 ownerCd3 = this.owner.cd;
                 var173 = Math.ffloor(cast(inf.props.lock, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
                 get4 = ownerCd3.fastCheck.get(1488977920);
-                if (get4 == null || var173 >= get4.frames || !false) {
+                if (get4 == null || !(var173 < get4.frames) || !false) {
                     if (var173 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             ownerCd3.cdList.remove(get4);
@@ -418,7 +418,7 @@ class HoldShield extends tool.weap.BaseShield {
                     } else {
                         var216 = Math.ffloor(var209 * 1000.0) / 1000.0;
                         get5 = ownerCd4.fastCheck.get(1491075072);
-                        if (get5 == null || var216 >= get5.frames || !false) {
+                        if (get5 == null || !(var216 < get5.frames) || !false) {
                             if (var216 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     ownerCd4.cdList.remove(get5);

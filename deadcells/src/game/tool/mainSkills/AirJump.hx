@@ -345,7 +345,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
             var cd2: tool.Cooldown = this.cd;
             var var43: Float = Math.ffloor(this.holdDoubleJumpLock * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1174405120);
-            if (get2 == null || var43 >= get2.frames || !false) {
+            if (get2 == null || !(var43 < get2.frames) || !false) {
                 if (var43 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

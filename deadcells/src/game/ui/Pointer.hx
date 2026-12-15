@@ -273,7 +273,7 @@ class Pointer extends Process {
         } else {
             var var260: Float = Math.ffloor(var253 * 1000.0) / 1000.0;
             var var37: CdInst = cd2._getCdObject(188743680);
-            if (var37 == null || var260 >= var37.frames || !false) {
+            if (var37 == null || !(var260 < var37.frames) || !false) {
                 if (var260 <= 0.0) {
                     if (var37 != null) {
                         cd2.cdList.remove(var37);

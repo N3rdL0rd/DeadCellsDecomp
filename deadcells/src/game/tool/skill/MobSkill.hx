@@ -861,7 +861,7 @@ class MobSkill extends tool.skill.Skill {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var32: Float = Math.ffloor((cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(329252864);
-            if (get2 == null || var32 >= get2.frames || !false) {
+            if (get2 == null || !(var32 < get2.frames) || !false) {
                 if (var32 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -1050,7 +1050,7 @@ class MobSkill extends tool.skill.Skill {
             }
             var var41: Float = Math.ffloor((var32 + 0.2) * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(580911104);
-            if (get2 == null || var41 >= get2.frames || !false) {
+            if (get2 == null || !(var41 < get2.frames) || !false) {
                 if (var41 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);

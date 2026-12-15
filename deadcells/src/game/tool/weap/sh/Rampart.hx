@@ -59,7 +59,7 @@ class Rampart extends tool.weap.BaseShield {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var53: Float = Math.ffloor(cast(d, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1497366528);
-            if (get2 == null || var53 >= get2.frames || !false) {
+            if (get2 == null || !(var53 < get2.frames) || !false) {
                 if (var53 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -114,7 +114,7 @@ class Rampart extends tool.weap.BaseShield {
             }
             var var104: Float = Math.ffloor((cast(d, Float) - cast(item3._itemData.props.duration2, Float)) * ownerCd3.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1499463680);
-            if (get3 == null || var104 >= get3.frames || !false) {
+            if (get3 == null || !(var104 < get3.frames) || !false) {
                 if (var104 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd2.cdList.remove(get3);
@@ -210,7 +210,7 @@ class Rampart extends tool.weap.BaseShield {
             }
             var var46: Float = Math.ffloor(cast(item2._itemData.props.duration2, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1501560832);
-            if (get2 == null || var46 >= get2.frames || !false) {
+            if (get2 == null || !(var46 < get2.frames) || !false) {
                 if (var46 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -286,7 +286,7 @@ class Rampart extends tool.weap.BaseShield {
             } else {
                 var54 = Math.ffloor(var48 * 1000.0) / 1000.0;
                 get2 = ownerCd2.fastCheck.get(1503657984);
-                if (get2 == null || var54 >= get2.frames || !false) {
+                if (get2 == null || !(var54 < get2.frames) || !false) {
                     if (var54 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd2.cdList.remove(get2);

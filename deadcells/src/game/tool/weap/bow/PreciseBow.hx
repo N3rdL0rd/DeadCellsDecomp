@@ -40,7 +40,7 @@ class PreciseBow extends tool.weap.BaseBow {
             } else {
                 var47 = Math.ffloor(var44 * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(1533018112);
-                if (get2 == null || var47 >= get2.frames || !false) {
+                if (get2 == null || !(var47 < get2.frames) || !false) {
                     if (var47 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);
@@ -109,7 +109,7 @@ class PreciseBow extends tool.weap.BaseBow {
                 } else {
                     var158 = Math.ffloor(var149 * 1000.0) / 1000.0;
                     get3 = ownerCd2.fastCheck.get(1535115264);
-                    if (get3 == null || var158 >= get3.frames || !false) {
+                    if (get3 == null || !(var158 < get3.frames) || !false) {
                         if (var158 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 ownerCd2.cdList.remove(get3);

@@ -40,7 +40,7 @@ class SaveWindow extends h2d.Layers {
         var var15: (Void -> Void) = (__anon_37516).bind(__ClosureCtx_24281.Ctx(save, inter, this));
         var var112: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
         var var18: CdInst = saveCd._getCdObject(var7);
-        if (var18 == null || var112 >= var18.frames || !false) {
+        if (var18 == null || !(var112 < var18.frames) || !false) {
             if (var112 <= 0.0) {
                 if (var18 != null) {
                     saveCd.cdList.remove(var18);

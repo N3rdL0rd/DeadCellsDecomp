@@ -553,7 +553,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 cd2 = this.parent.cd;
                 var229 = Math.ffloor(1.0 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1778384896);
-                if (get2 == null || var229 >= get2.frames || !false) {
+                if (get2 == null || !(var229 < get2.frames) || !false) {
                     if (var229 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -583,7 +583,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 } else {
                     var285 = Math.ffloor(var277 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(var270);
-                    if (get3 == null || var285 >= get3.frames || !false) {
+                    if (get3 == null || !(var285 < get3.frames) || !false) {
                         if (var285 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -718,7 +718,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var cd4: tool.Cooldown = this.parent.cd;
             var var554: Float = Math.ffloor(cast(inf1.props.effectCD, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1774190592);
-            if (get4 == null || var554 >= get4.frames || !false) {
+            if (get4 == null || !(var554 < get4.frames) || !false) {
                 if (var554 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -776,7 +776,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 cd5 = this.parent.cd;
                 var672 = Math.ffloor(cast(a.props.coolDown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd5.fastCheck.get(-1772093440);
-                if (get5 == null || var672 >= get5.frames || !false) {
+                if (get5 == null || !(var672 < get5.frames) || !false) {
                     if (var672 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd5.cdList.remove(get5);
@@ -837,7 +837,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 cd6 = this.parent.cd;
                 var805 = Math.ffloor(cast(a.props.coolDown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
                 get6 = cd6.fastCheck.get(-1769996288);
-                if (get6 == null || var805 >= get6.frames || !false) {
+                if (get6 == null || !(var805 < get6.frames) || !false) {
                     if (var805 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);
@@ -894,7 +894,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 cd7 = this.parent.cd;
                 var915 = Math.ffloor(cast(a.props.coolDown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
                 get7 = cd7.fastCheck.get(-1772093440);
-                if (get7 == null || var915 >= get7.frames || !false) {
+                if (get7 == null || !(var915 < get7.frames) || !false) {
                     if (var915 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd7.cdList.remove(get7);
@@ -917,7 +917,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var cd8: tool.Cooldown = this.parent.cd;
             var var954: Float = Math.ffloor(this.parent.cd.baseFps * 1000.0) / 1000.0;
             var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(1090519040);
-            if (get8 == null || var954 >= get8.frames || !false) {
+            if (get8 == null || !(var954 < get8.frames) || !false) {
                 if (var954 <= 0.0 && get8 != null) {
                     if (get8 != null) {
                         cd8.cdList.remove(get8);
@@ -984,7 +984,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var cd9: tool.Cooldown = this.parent.cd;
             var var1128: Float = Math.ffloor(cast(inf1.props.cooldown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
             var get9: tool.Cooldown.CdInst = cd9.fastCheck.get(-1767899136);
-            if (get9 == null || var1128 >= get9.frames || !false) {
+            if (get9 == null || !(var1128 < get9.frames) || !false) {
                 if (var1128 <= 0.0 && get9 != null) {
                     if (get9 != null) {
                         cd9.cdList.remove(get9);
@@ -1077,7 +1077,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 targetCd = target.cd;
                 var91 = Math.ffloor(cast(inf.props.effectCD, Float) * target.cd.baseFps * 1000.0) / 1000.0;
                 get2 = targetCd.fastCheck.get(-1765801984);
-                if (get2 == null || var91 >= get2.frames || !false) {
+                if (get2 == null || !(var91 < get2.frames) || !false) {
                     if (var91 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             targetCd.cdList.remove(get2);
@@ -1178,7 +1178,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 targetCd2 = target.cd;
                 var302 = Math.ffloor(99999.0 * target.cd.baseFps * 1000.0) / 1000.0;
                 get3 = targetCd2.fastCheck.get(-1763704832);
-                if (get3 == null || var302 >= get3.frames || !false) {
+                if (get3 == null || !(var302 < get3.frames) || !false) {
                     if (var302 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             targetCd2.cdList.remove(get3);

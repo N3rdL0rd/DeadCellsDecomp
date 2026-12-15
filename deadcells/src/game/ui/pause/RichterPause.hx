@@ -69,7 +69,7 @@ class RichterPause extends Pause {
         var cd2: Cooldown = this.cd;
         var var116: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var var20: CdInst = cd2._getCdObject(33554432);
-        if (var20 == null || var116 >= var20.frames || !false) {
+        if (var20 == null || !(var116 < var20.frames) || !false) {
             if (var116 <= 0.0) {
                 if (var20 != null) {
                     cd2.cdList.remove(var20);
@@ -1452,7 +1452,7 @@ class RichterPause extends Pause {
                 cd2 = this.cd;
                 var475 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var60 = cd2._getCdObject(54525952);
-                if (var60 == null || var475 >= var60.frames || !false) {
+                if (var60 == null || !(var475 < var60.frames) || !false) {
                     if (var475 <= 0.0) {
                         if (var60 != null) {
                             cd2.cdList.remove(var60);
@@ -1484,7 +1484,7 @@ class RichterPause extends Pause {
                 cd3 = this.cd;
                 var521 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var524 = cd3._getCdObject(218103808);
-                if (var524 == null || var521 >= var524.frames || !false) {
+                if (var524 == null || !(var521 < var524.frames) || !false) {
                     if (var521 <= 0.0) {
                         if (var524 != null) {
                             cd3.cdList.remove(var524);
@@ -1657,7 +1657,7 @@ class RichterPause extends Pause {
                 cd4 = this.cd;
                 var972 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                 var975 = cd4._getCdObject(54525952);
-                if (var975 == null || var972 >= var975.frames || !false) {
+                if (var975 == null || !(var972 < var975.frames) || !false) {
                     if (var972 <= 0.0) {
                         if (var975 != null) {
                             cd4.cdList.remove(var975);
@@ -1689,7 +1689,7 @@ class RichterPause extends Pause {
                 cd5 = this.cd;
                 var1022 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var1025 = cd5._getCdObject(218103808);
-                if (var1025 == null || var1022 >= var1025.frames || !false) {
+                if (var1025 == null || !(var1022 < var1025.frames) || !false) {
                     if (var1022 <= 0.0) {
                         if (var1025 != null) {
                             cd5.cdList.remove(var1025);

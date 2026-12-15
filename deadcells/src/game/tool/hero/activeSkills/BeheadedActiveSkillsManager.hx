@@ -175,7 +175,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     } else {
                         var85 = Math.ffloor(var80 * 1000.0) / 1000.0;
                         get3 = heroCd.fastCheck.get(var76);
-                        if (get3 == null || var85 >= get3.frames || !false) {
+                        if (get3 == null || !(var85 < get3.frames) || !false) {
                             if (var85 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     heroCd.cdList.remove(get3);
@@ -602,7 +602,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             var gCd: tool.Cooldown = g.cd;
             var var72: Float = Math.ffloor(99999.0 * g.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(973078528);
-            if (get2 == null || var72 >= get2.frames || !false) {
+            if (get2 == null || !(var72 < get2.frames) || !false) {
                 if (var72 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         gCd.cdList.remove(get2);
@@ -811,7 +811,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             var gCd2: tool.Cooldown = g.cd;
             var var214: Float = Math.ffloor(cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps * 1000.0) / 1000.0;
             var get8: tool.Cooldown.CdInst = gCd2.fastCheck.get(369098752);
-            if (get8 == null || var214 >= get8.frames || !false) {
+            if (get8 == null || !(var214 < get8.frames) || !false) {
                 if (var214 <= 0.0 && get8 != null) {
                     if (get8 != null) {
                         gCd2.cdList.remove(get8);
@@ -1696,7 +1696,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             var heroCd: tool.Cooldown = this.hero.cd;
             var var110: Float = Math.ffloor((cast 2) * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1826619392);
-            if (get2 == null || var110 >= get2.frames || !false) {
+            if (get2 == null || !(var110 < get2.frames) || !false) {
                 if (var110 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);

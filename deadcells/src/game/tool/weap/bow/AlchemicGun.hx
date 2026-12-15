@@ -851,7 +851,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         } else {
             var var58: Float = Math.ffloor(var53 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1526726656);
-            if (get2 == null || var58 >= get2.frames || !false) {
+            if (get2 == null || !(var58 < get2.frames) || !false) {
                 if (var58 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

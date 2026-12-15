@@ -102,7 +102,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             } else {
                 var94 = Math.ffloor(var88 * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(1245708288);
-                if (get3 == null || var94 >= get3.frames || !false) {
+                if (get3 == null || !(var94 < get3.frames) || !false) {
                     if (var94 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -184,7 +184,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             } else {
                 var31 = Math.ffloor(var27 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1249902592);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -221,7 +221,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             } else {
                 var77 = Math.ffloor(var68 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1251999744);
-                if (get3 == null || var77 >= get3.frames || !false) {
+                if (get3 == null || !(var77 < get3.frames) || !false) {
                     if (var77 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

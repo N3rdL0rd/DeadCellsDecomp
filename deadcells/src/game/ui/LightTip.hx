@@ -82,7 +82,7 @@ class LightTip extends Process {
         var cd2: Cooldown = this.cd;
         var var24: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var var9: CdInst = cd2._getCdObject(8388608);
-        if (var9 == null || var24 >= var9.frames || !false) {
+        if (var9 == null || !(var24 < var9.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var9 != null) {
                     cd2.cdList.remove(var9);

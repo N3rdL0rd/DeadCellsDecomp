@@ -173,7 +173,7 @@ class Lightning extends tool.Cooldown.Weapon {
         } else {
             var var156: Float = Math.ffloor(var153 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1281359872);
-            if (get2 == null || var156 >= get2.frames || !false) {
+            if (get2 == null || !(var156 < get2.frames) || !false) {
                 if (var156 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -284,7 +284,7 @@ class Lightning extends tool.Cooldown.Weapon {
                     eCd = e.cd;
                     var294 = Math.ffloor((d1 + 0.2) * e.cd.baseFps * 1000.0) / 1000.0;
                     get3 = eCd.fastCheck.get(1283457024);
-                    if (get3 == null || var294 >= get3.frames || !false) {
+                    if (get3 == null || !(var294 < get3.frames) || !false) {
                         if (var294 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 eCd.cdList.remove(get3);

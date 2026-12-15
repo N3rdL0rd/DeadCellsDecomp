@@ -672,7 +672,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                 } else {
                     var94 = Math.ffloor(var90 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1761607680);
-                    if (get2 == null || var94 >= get2.frames || !false) {
+                    if (get2 == null || !(var94 < get2.frames) || !false) {
                         if (var94 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

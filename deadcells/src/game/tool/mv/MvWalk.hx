@@ -739,7 +739,7 @@ class MvWalk extends tool.AutoMove {
             var parentCd: tool.Cooldown = this.parent.cd;
             var var29: Float = Math.ffloor((15 + Std.random(3)) * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = parentCd.fastCheck.get(-1537212416);
-            if (get2 == null || var29 >= get2.frames || !false) {
+            if (get2 == null || !(var29 < get2.frames) || !false) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         parentCd.cdList.remove(get2);

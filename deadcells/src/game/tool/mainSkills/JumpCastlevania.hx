@@ -373,7 +373,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         var cd2: tool.Cooldown = this.cd;
         var var290: Float = Math.ffloor(0.85 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var290 >= get2.frames || !false) {
+        if (get2 == null || !(var290 < get2.frames) || !false) {
             if (var290 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -395,7 +395,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             var heroCd: tool.Cooldown = this.hero.cd;
             var var321: Float = Math.ffloor(0.85 * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(1231028224);
-            if (get3 == null || var321 >= get3.frames || !false) {
+            if (get3 == null || !(var321 < get3.frames) || !false) {
                 if (var321 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         heroCd.cdList.remove(get3);
@@ -415,7 +415,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             var heroCd2: tool.Cooldown = this.hero.cd;
             var var352: Float = Math.ffloor(0.85 * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = heroCd2.fastCheck.get(1233125376);
-            if (get4 == null || var352 >= get4.frames || !false) {
+            if (get4 == null || !(var352 < get4.frames) || !false) {
                 if (var352 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         heroCd2.cdList.remove(get4);
@@ -546,7 +546,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                 heroCd3 = this.hero.cd;
                 var143 = Math.ffloor(0.2 * this.hero.cd.baseFps * 1000.0) / 1000.0;
                 get5 = heroCd3.fastCheck.get(1233125376);
-                if (get5 == null || var143 >= get5.frames || !false) {
+                if (get5 == null || !(var143 < get5.frames) || !false) {
                     if (var143 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             heroCd3.cdList.remove(get5);

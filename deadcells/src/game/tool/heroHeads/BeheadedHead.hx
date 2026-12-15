@@ -132,7 +132,7 @@ class BeheadedHead extends tool.HeroHead {
                 cd2 = this.cd;
                 var97 = Math.ffloor((3.0 + Math.random() * 12.0) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1558183936);
-                if (get2 == null || var97 >= get2.frames || !false) {
+                if (get2 == null || !(var97 < get2.frames) || !false) {
                     if (var97 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -230,7 +230,7 @@ class BeheadedHead extends tool.HeroHead {
         } else {
             var var134: Float = Math.ffloor(var130 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1027604480);
-            if (get2 == null || var134 >= get2.frames || !false) {
+            if (get2 == null || !(var134 < get2.frames) || !false) {
                 if (var134 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         var25 = cd2.cdList.remove(get2);

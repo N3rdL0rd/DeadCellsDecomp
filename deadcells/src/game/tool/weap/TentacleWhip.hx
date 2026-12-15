@@ -272,7 +272,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var146: Float = Math.ffloor((super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter) * ownerCd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1231028224);
-        if (get2 == null || var146 >= get2.frames || !false) {
+        if (get2 == null || !(var146 < get2.frames) || !false) {
             if (var146 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -335,7 +335,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var var75: Float = Math.ffloor(cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(var66);
-            if (get3 == null || var75 >= get3.frames || !false) {
+            if (get3 == null || !(var75 < get3.frames) || !false) {
                 if (var75 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd3.cdList.remove(get3);
@@ -1300,7 +1300,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 } else {
                     var49 = Math.ffloor(var44 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(1457520640);
-                    if (get2 == null || var49 >= get2.frames || !false) {
+                    if (get2 == null || !(var49 < get2.frames) || !false) {
                         if (var49 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -1487,7 +1487,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var var52: Int = 1455423488 | (this.item.permanentId & 2097151);
             var var64: Float = Math.ffloor(cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(var52);
-            if (get3 == null || var64 >= get3.frames || !false) {
+            if (get3 == null || !(var64 < get3.frames) || !false) {
                 if (var64 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd2.cdList.remove(get3);
@@ -1599,7 +1599,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var var137: Int = 1241513984 | (this.item.permanentId & 2097151);
         var var145: Float = Math.ffloor(t * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var137);
-        if (get2 == null || var145 >= get2.frames || !false) {
+        if (get2 == null || !(var145 < get2.frames) || !false) {
             if (var145 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);

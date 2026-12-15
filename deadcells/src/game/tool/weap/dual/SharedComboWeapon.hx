@@ -63,7 +63,7 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var20: Float = Math.ffloor((cast 1) * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1451229184);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);

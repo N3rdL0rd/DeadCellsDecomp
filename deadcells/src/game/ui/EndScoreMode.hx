@@ -600,7 +600,7 @@ class EndScoreMode extends Process {
                         cd2 = this.cd;
                         var145 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                         var39 = cd2._getCdObject(645922816);
-                        if (var39 == null || var145 >= var39.frames || !false) {
+                        if (var39 == null || !(var145 < var39.frames) || !false) {
                             if (var145 <= 0.0) {
                                 if (var39 != null) {
                                     cd2.cdList.remove(var39);
@@ -685,7 +685,7 @@ class EndScoreMode extends Process {
                             cd3 = this.cd;
                             var289 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                             var292 = cd3._getCdObject(645922816);
-                            if (var292 == null || var289 >= var292.frames || !false) {
+                            if (var292 == null || !(var289 < var292.frames) || !false) {
                                 if (var289 <= 0.0) {
                                     if (var292 != null) {
                                         cd3.cdList.remove(var292);

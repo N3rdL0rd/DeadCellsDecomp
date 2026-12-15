@@ -59,7 +59,7 @@ class Trident extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var24: Float = Math.ffloor(cast(super.get_curSkillInf().props.aoeDuration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1413480448);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -108,7 +108,7 @@ class Trident extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var72: Float = Math.ffloor(cast(chainInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1411383296);
-        if (get2 == null || var72 >= get2.frames || !false) {
+        if (get2 == null || !(var72 < get2.frames) || !false) {
             if (var72 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -128,7 +128,7 @@ class Trident extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var110: Float = Math.ffloor((cast(chainInf.props.duration, Float) + cast(chainInf.props.duration2, Float)) * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1409286144);
-        if (get3 == null || var110 >= get3.frames || !false) {
+        if (get3 == null || !(var110 < get3.frames) || !false) {
             if (var110 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     ownerCd2.cdList.remove(get3);
@@ -764,7 +764,7 @@ class Trident extends tool.Cooldown.Weapon {
                     var947 = Math.ffloor(var939 * 1000.0) / 1000.0;
                     fastCheck3 = e1Cd.fastCheck;
                     get2 = e1Cd.fastCheck.get(1415577600);
-                    if (get2 == null || var947 >= get2.frames || !false) {
+                    if (get2 == null || !(var947 < get2.frames) || !false) {
                         if (var947 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cdList2 = cast e1Cd.cdList;
@@ -896,7 +896,7 @@ class Trident extends tool.Cooldown.Weapon {
                             var1158 = Math.ffloor(var1149 * 1000.0) / 1000.0;
                             fastCheck6 = cd2.fastCheck;
                             get3 = cd2.fastCheck.get(1417674752);
-                            if (get3 == null || var1158 >= get3.frames || !false) {
+                            if (get3 == null || !(var1158 < get3.frames) || !false) {
                                 if (var1158 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cdList3 = cast cd2.cdList;

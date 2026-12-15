@@ -237,7 +237,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             } else {
                 var56 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = atkCd.fastCheck.get(1524629504);
-                if (get2 == null || var56 >= get2.frames || !false) {
+                if (get2 == null || !(var56 < get2.frames) || !false) {
                     if (var56 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             atkCd.cdList.remove(get2);

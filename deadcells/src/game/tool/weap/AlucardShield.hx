@@ -259,7 +259,7 @@ class AlucardShield extends tool.weap.BaseShield {
         }
         var var218: Float = Math.ffloor(var210 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1325400064);
-        if (get2 == null || var218 >= get2.frames || !false) {
+        if (get2 == null || !(var218 < get2.frames) || !false) {
             if (var218 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -303,7 +303,7 @@ class AlucardShield extends tool.weap.BaseShield {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var25: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1346371584);
-        if (get2 == null || var25 >= get2.frames || !false) {
+        if (get2 == null || !(var25 < get2.frames) || !false) {
             if (var25 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);

@@ -158,7 +158,7 @@ class Window extends Process {
         } else {
             var var42: Float = Math.ffloor(var39 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(750780416);
-            if (var13 == null || var42 >= var13.frames || !false) {
+            if (var13 == null || !(var42 < var13.frames) || !false) {
                 if (var42 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);

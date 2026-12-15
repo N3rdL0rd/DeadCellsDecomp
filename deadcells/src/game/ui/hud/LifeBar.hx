@@ -1121,7 +1121,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             } else {
                 var45 = Math.ffloor(var41 * 1000.0) / 1000.0;
                 var15 = cd2._getCdObject(721420288);
-                if (var15 == null || var45 >= var15.frames || !false) {
+                if (var15 == null || !(var45 < var15.frames) || !false) {
                     if (var45 <= 0.0) {
                         if (var15 != null) {
                             cd2.cdList.remove(var15);

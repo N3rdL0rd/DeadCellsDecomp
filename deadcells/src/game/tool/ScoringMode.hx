@@ -93,7 +93,7 @@ class ScoringMode {
         var gameCd: Cooldown = this.game.cd;
         var var46: Float = Math.ffloor(3.0 * this.game.cd.baseFps * 1000.0) / 1000.0;
         var var27: CdInst = gameCd._getCdObject(125829120);
-        if (var27 == null || var46 >= var27.frames || !false) {
+        if (var27 == null || !(var46 < var27.frames) || !false) {
             if (var46 <= 0.0) {
                 if (var27 != null) {
                     gameCd.cdList.remove(var27);
@@ -148,7 +148,7 @@ class ScoringMode {
             } else {
                 var34 = Math.ffloor(var30 * 1000.0) / 1000.0;
                 var15 = gameCd._getCdObject(125829120);
-                if (var15 == null || var34 >= var15.frames || !false) {
+                if (var15 == null || !(var34 < var15.frames) || !false) {
                     if (var34 <= 0.0) {
                         if (var15 != null) {
                             gameCd.cdList.remove(var15);

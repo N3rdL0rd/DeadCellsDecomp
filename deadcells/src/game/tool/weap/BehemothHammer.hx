@@ -87,7 +87,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
         var var33: Float = Math.ffloor(super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps * 1000.0) / 1000.0;
         var var12: CdInst = cd2._getCdObject(524288000);
-        if (var12 == null || var33 >= var12.frames || !false) {
+        if (var12 == null || !(var33 < var12.frames) || !false) {
             if (var33 <= 0.0) {
                 if (var12 != null) {
                     cd2.cdList.remove(var12);
@@ -304,7 +304,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             } else {
                 var247 = Math.ffloor(var240 * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(1459617792);
-                if (get3 == null || var247 >= get3.frames || !false) {
+                if (get3 == null || !(var247 < get3.frames) || !false) {
                     if (var247 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -368,7 +368,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 } else {
                     var114 = Math.ffloor(var108 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(1461714944);
-                    if (get2 == null || var114 >= get2.frames || !false) {
+                    if (get2 == null || !(var114 < get2.frames) || !false) {
                         if (var114 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);

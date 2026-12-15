@@ -1416,7 +1416,7 @@ class HeroMainSkill implements hxbit.Serializable {
         var cd3: tool.Cooldown = this.cd;
         var var36: Float = Math.ffloor(this.cooldown * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(723517440);
-        if (get4 == null || var36 >= get4.frames || !false) {
+        if (get4 == null || !(var36 < get4.frames) || !false) {
             if (var36 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd3.cdList.remove(get4);
@@ -1442,7 +1442,7 @@ class HeroMainSkill implements hxbit.Serializable {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(this.duration * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1462,7 +1462,7 @@ class HeroMainSkill implements hxbit.Serializable {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var42: Float = Math.ffloor(this.duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(719323136);
-        if (get3 == null || var42 >= get3.frames || !false) {
+        if (get3 == null || !(var42 < get3.frames) || !false) {
             if (var42 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     heroCd.cdList.remove(get3);
@@ -1501,7 +1501,7 @@ class HeroMainSkill implements hxbit.Serializable {
         var cd3: tool.Cooldown = this.cd;
         var var35: Float = Math.ffloor(this.cooldown * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(723517440);
-        if (get4 == null || var35 >= get4.frames || !false) {
+        if (get4 == null || !(var35 < get4.frames) || !false) {
             if (var35 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd3.cdList.remove(get4);
@@ -3903,7 +3903,7 @@ class TwitchVote implements hxbit.Serializable {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(429916160);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3927,7 +3927,7 @@ class TwitchVote implements hxbit.Serializable {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(159383552);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -4442,7 +4442,7 @@ class TwitchVote implements hxbit.Serializable {
         } else {
             var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(434110464);
-            if (get2 == null || var22 >= get2.frames || !false) {
+            if (get2 == null || !(var22 < get2.frames) || !false) {
                 if (var22 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -4476,7 +4476,7 @@ class TwitchVote implements hxbit.Serializable {
         } else {
             var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(432013312);
-            if (get2 == null || var22 >= get2.frames || !false) {
+            if (get2 == null || !(var22 < get2.frames) || !false) {
                 if (var22 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -4597,7 +4597,7 @@ class TwitchVote implements hxbit.Serializable {
         } else {
             var var26: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1782579200);
-            if (get2 == null || var26 >= get2.frames || !false) {
+            if (get2 == null || !(var26 < get2.frames) || !false) {
                 if (var26 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -4736,7 +4736,7 @@ class TwitchVote implements hxbit.Serializable {
             } else {
                 var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(438304768);
-                if (get2 == null || var40 >= get2.frames || !false) {
+                if (get2 == null || !(var40 < get2.frames) || !false) {
                     if (var40 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -4770,7 +4770,7 @@ class TwitchVote implements hxbit.Serializable {
             } else {
                 var75 = Math.ffloor(var66 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(434110464);
-                if (get3 == null || var75 >= get3.frames || !false) {
+                if (get3 == null || !(var75 < get3.frames) || !false) {
                     if (var75 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -7189,7 +7189,7 @@ class Weapon {
             }
             var var334: Float = Math.ffloor(var329 * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var224);
-            if (get2 == null || var334 >= get2.frames || !false) {
+            if (get2 == null || !(var334 < get2.frames) || !false) {
                 if (var334 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -7311,7 +7311,7 @@ class Weapon {
         }
         var var33: Float = Math.ffloor(var28 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(358612992);
-        if (get2 == null || var33 >= get2.frames || !false) {
+        if (get2 == null || !(var33 < get2.frames) || !false) {
             if (var33 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -7411,7 +7411,7 @@ class Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var var47: Float = Math.ffloor(cast(this.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var40);
-            if (get2 == null || var47 >= get2.frames || !false) {
+            if (get2 == null || !(var47 < get2.frames) || !false) {
                 if (var47 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -7432,7 +7432,7 @@ class Weapon {
             var var68: Int = 390070272 | (this.item.permanentId & 2097151);
             var var76: Float = Math.ffloor(this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(var68);
-            if (get3 == null || var76 >= get3.frames || !false) {
+            if (get3 == null || !(var76 < get3.frames) || !false) {
                 if (var76 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd3.cdList.remove(get3);
@@ -9654,7 +9654,7 @@ class Weapon {
                     ownerCd = this.owner.cd;
                     var64 = Math.ffloor(4.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
                     get2 = ownerCd.fastCheck.get(1103101952);
-                    if (get2 == null || var64 >= get2.frames || !false) {
+                    if (get2 == null || !(var64 < get2.frames) || !false) {
                         if (var64 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 ownerCd.cdList.remove(get2);
@@ -9695,7 +9695,7 @@ class Weapon {
                     ownerCd2 = this.owner.cd;
                     var117 = Math.ffloor(4.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
                     get3 = ownerCd2.fastCheck.get(1103101952);
-                    if (get3 == null || var117 >= get3.frames || !false) {
+                    if (get3 == null || !(var117 < get3.frames) || !false) {
                         if (var117 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 ownerCd2.cdList.remove(get3);
@@ -11070,7 +11070,7 @@ class Weapon {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var113: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(373293056);
-            if (get2 == null || var113 >= get2.frames || !false) {
+            if (get2 == null || !(var113 < get2.frames) || !false) {
                 if (var113 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -11706,7 +11706,7 @@ class Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var var838: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(379584512);
-            if (get3 == null || var838 >= get3.frames || !false) {
+            if (get3 == null || !(var838 < get3.frames) || !false) {
                 if (var838 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd2.cdList.remove(get3);
@@ -12343,7 +12343,7 @@ class Weapon {
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var var1642: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(381681664);
-            if (get4 == null || var1642 >= get4.frames || !false) {
+            if (get4 == null || !(var1642 < get4.frames) || !false) {
                 if (var1642 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         ownerCd3.cdList.remove(get4);
@@ -12980,7 +12980,7 @@ class Weapon {
             } else {
                 var2444 = Math.ffloor(var2435 * 1000.0) / 1000.0;
                 get5 = ownerCd4.fastCheck.get(385875968);
-                if (get5 == null || var2444 >= get5.frames || !false) {
+                if (get5 == null || !(var2444 < get5.frames) || !false) {
                     if (var2444 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             ownerCd4.cdList.remove(get5);
@@ -13162,7 +13162,7 @@ class Weapon {
         var cd2: tool.Cooldown = this.cd;
         var var75: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1522532352);
-        if (get2 == null || var75 >= get2.frames || !false) {
+        if (get2 == null || !(var75 < get2.frames) || !false) {
             if (var75 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -13764,7 +13764,7 @@ class Weapon {
             }
             var var247: Float = Math.ffloor(var242 * ownerCd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(var136);
-            if (get2 == null || var247 >= get2.frames || !false) {
+            if (get2 == null || !(var247 < get2.frames) || !false) {
                 if (var247 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd2.cdList.remove(get2);
@@ -13888,7 +13888,7 @@ class Weapon {
         }
         var var28: Float = Math.ffloor(var9 * ownerCd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var20);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -14174,7 +14174,7 @@ class ScarfSegment {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var26: Float = Math.ffloor(0.4 * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(807403520);
-        if (get2 == null || var26 >= get2.frames || !false) {
+        if (get2 == null || !(var26 < get2.frames) || !false) {
             if (var26 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);

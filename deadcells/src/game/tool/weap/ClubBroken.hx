@@ -160,7 +160,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             }
             var var49: Float = Math.ffloor(var15 / this.owner.cd.baseFps * ownerCd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(var32);
-            if (get3 == null || var49 >= get3.frames || !false) {
+            if (get3 == null || !(var49 < get3.frames) || !false) {
                 if (var49 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd2.cdList.remove(get3);

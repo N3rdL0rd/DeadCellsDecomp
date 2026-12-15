@@ -450,7 +450,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         heroCd = this.hero.cd;
                         var94 = Math.ffloor(duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
                         get2 = heroCd.fastCheck.get(-2006974464);
-                        if (get2 == null || var94 >= get2.frames || !false) {
+                        if (get2 == null || !(var94 < get2.frames) || !false) {
                             if (var94 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     heroCd.cdList.remove(get2);
@@ -475,7 +475,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         heroCd2 = this.hero.cd;
                         var143 = Math.ffloor(cast(inf.props.duration, Float) * this.hero.cd.baseFps * 1000.0) / 1000.0;
                         get3 = heroCd2.fastCheck.get(-2009071616);
-                        if (get3 == null || var143 >= get3.frames || !false) {
+                        if (get3 == null || !(var143 < get3.frames) || !false) {
                             if (var143 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     heroCd2.cdList.remove(get3);
@@ -504,7 +504,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         heroCd3 = this.hero.cd;
                         var204 = Math.ffloor(duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
                         get4 = heroCd3.fastCheck.get(0);
-                        if (get4 == null || var204 >= get4.frames || !false) {
+                        if (get4 == null || !(var204 < get4.frames) || !false) {
                             if (var204 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     heroCd3.cdList.remove(get4);
@@ -551,7 +551,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         } else {
                             var37 = Math.ffloor(var31 * 1000.0) / 1000.0;
                             get2 = heroCd.fastCheck.get(-2004877312);
-                            if (get2 == null || var37 >= get2.frames || !false) {
+                            if (get2 == null || !(var37 < get2.frames) || !false) {
                                 if (var37 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         heroCd.cdList.remove(get2);
@@ -612,7 +612,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 heroCd = this.hero.cd;
                 var55 = Math.ffloor(cast(inf.props.duration2, Float) * this.hero.cd.baseFps * 1000.0) / 1000.0;
                 get2 = heroCd.fastCheck.get(-2013265920);
-                if (get2 == null || var55 >= get2.frames || !false) {
+                if (get2 == null || !(var55 < get2.frames) || !false) {
                     if (var55 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             heroCd.cdList.remove(get2);

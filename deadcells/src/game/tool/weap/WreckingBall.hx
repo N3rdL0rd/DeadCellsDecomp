@@ -339,7 +339,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
             var cd2: tool.Cooldown = this.cd;
             var var159: Float = Math.ffloor(cast(super.get_curSkillInf().props.limit, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1394606080);
-            if (get2 == null || var159 >= get2.frames || !false) {
+            if (get2 == null || !(var159 < get2.frames) || !false) {
                 if (var159 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -414,7 +414,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
                 eCd = e.cd;
                 var44 = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(1392508928);
-                if (get2 == null || var44 >= get2.frames || !false) {
+                if (get2 == null || !(var44 < get2.frames) || !false) {
                     if (var44 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);

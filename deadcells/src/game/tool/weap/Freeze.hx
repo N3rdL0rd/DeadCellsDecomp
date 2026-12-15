@@ -92,7 +92,7 @@ class Freeze extends tool.Cooldown.Weapon {
                     e1Cd = e1.cd;
                     var163 = Math.ffloor(18.0 * e1.cd.baseFps * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(1465909248);
-                    if (get2 == null || var163 >= get2.frames || !false) {
+                    if (get2 == null || !(var163 < get2.frames) || !false) {
                         if (var163 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);

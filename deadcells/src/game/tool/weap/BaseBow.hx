@@ -110,7 +110,7 @@ class BaseBow extends tool.Cooldown.Weapon {
                     } else {
                         var135 = Math.ffloor(var130 * 1000.0) / 1000.0;
                         var34 = var29.fastCheck.get(1277165568);
-                        if (var34 == null || var135 >= var34.frames || !false) {
+                        if (var34 == null || !(var135 < var34.frames) || !false) {
                             if (var135 <= 0.0 && var34 != null) {
                                 if (var34 != null) {
                                     var29.cdList.remove(var34);
@@ -224,7 +224,7 @@ class BaseBow extends tool.Cooldown.Weapon {
                 } else {
                     var135 = Math.ffloor(var130 * 1000.0) / 1000.0;
                     var34 = var29.fastCheck.get(1277165568);
-                    if (var34 == null || var135 >= var34.frames || !false) {
+                    if (var34 == null || !(var135 < var34.frames) || !false) {
                         if (var135 <= 0.0 && var34 != null) {
                             if (var34 != null) {
                                 var29.cdList.remove(var34);
@@ -620,7 +620,7 @@ class BaseBow extends tool.Cooldown.Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var var29: Float = Math.ffloor(super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1279262720);
-            if (get2 == null || var29 >= get2.frames || !false) {
+            if (get2 == null || !(var29 < get2.frames) || !false) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);

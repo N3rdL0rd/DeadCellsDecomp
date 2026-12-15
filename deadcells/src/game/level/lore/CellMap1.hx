@@ -73,7 +73,7 @@ class CellMap1 extends LoreManager {
         } else {
             var var32: Float = Math.ffloor(var29 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(417333248);
-            if (get2 == null || var32 >= get2.frames || !false) {
+            if (get2 == null || !(var32 < get2.frames) || !false) {
                 if (var32 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -118,7 +118,7 @@ class CellMap1 extends LoreManager {
         } else {
             var var97: Float = Math.ffloor(var89 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(849346560);
-            if (get3 == null || var97 >= get3.frames || !false) {
+            if (get3 == null || !(var97 < get3.frames) || !false) {
                 if (var97 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

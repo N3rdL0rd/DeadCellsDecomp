@@ -1604,7 +1604,7 @@ class OptionsBase extends Process {
             var cd2: Cooldown = this.cd;
             var var31: Float = Math.ffloor(99999.0 * 1000.0) / 1000.0;
             var var11: CdInst = cd2._getCdObject(285212672);
-            if (var11 == null || var31 >= var11.frames || !false) {
+            if (var11 == null || !(var31 < var11.frames) || !false) {
                 if (var31 <= 0.0) {
                     if (var11 != null) {
                         cd2.cdList.remove(var11);
@@ -1650,7 +1650,7 @@ class OptionsBase extends Process {
             var cd3: Cooldown = this.cd;
             var var104: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
             var var107: CdInst = cd3._getCdObject(293601280);
-            if (var107 == null || var104 >= var107.frames || !false) {
+            if (var107 == null || !(var104 < var107.frames) || !false) {
                 if (var104 <= 0.0) {
                     if (var107 != null) {
                         cd3.cdList.remove(var107);
@@ -1710,7 +1710,7 @@ class OptionsBase extends Process {
                     cd2 = this.cd;
                     var73 = Math.ffloor(5.0 * 1000.0) / 1000.0;
                     var25 = cd2._getCdObject(285212672);
-                    if (var25 == null || var73 >= var25.frames || !false) {
+                    if (var25 == null || !(var73 < var25.frames) || !false) {
                         if (var73 <= 0.0) {
                             if (var25 != null) {
                                 cd2.cdList.remove(var25);
@@ -1785,7 +1785,7 @@ class OptionsBase extends Process {
                 cd3 = this.cd;
                 var197 = Math.ffloor(5.0 * 1000.0) / 1000.0;
                 var200 = cd3._getCdObject(285212672);
-                if (var200 == null || var197 >= var200.frames || !false) {
+                if (var200 == null || !(var197 < var200.frames) || !false) {
                     if (var197 <= 0.0) {
                         if (var200 != null) {
                             cd3.cdList.remove(var200);
@@ -1936,7 +1936,7 @@ class OptionsBase extends Process {
             var cd2: Cooldown = this.cd;
             var var33: Float = Math.ffloor(99999.0 * 1000.0) / 1000.0;
             var var11: CdInst = cd2._getCdObject(285212672);
-            if (var11 == null || var33 >= var11.frames || !false) {
+            if (var11 == null || !(var33 < var11.frames) || !false) {
                 if (var33 <= 0.0) {
                     if (var11 != null) {
                         cd2.cdList.remove(var11);
@@ -1982,7 +1982,7 @@ class OptionsBase extends Process {
             var cd3: Cooldown = this.cd;
             var var110: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
             var var113: CdInst = cd3._getCdObject(293601280);
-            if (var113 == null || var110 >= var113.frames || !false) {
+            if (var113 == null || !(var110 < var113.frames) || !false) {
                 if (var110 <= 0.0) {
                     if (var113 != null) {
                         cd3.cdList.remove(var113);
@@ -2174,7 +2174,7 @@ class OptionsBase extends Process {
                         cd2 = this.cd;
                         var320 = Math.ffloor(5.0 * 1000.0) / 1000.0;
                         var52 = cd2._getCdObject(285212672);
-                        if (var52 == null || var320 >= var52.frames || !false) {
+                        if (var52 == null || !(var320 < var52.frames) || !false) {
                             if (var320 <= 0.0) {
                                 if (var52 != null) {
                                     cd2.cdList.remove(var52);
@@ -2247,7 +2247,7 @@ class OptionsBase extends Process {
                     cd3 = this.cd;
                     var449 = Math.ffloor(5.0 * 1000.0) / 1000.0;
                     var452 = cd3._getCdObject(285212672);
-                    if (var452 == null || var449 >= var452.frames || !false) {
+                    if (var452 == null || !(var449 < var452.frames) || !false) {
                         if (var449 <= 0.0) {
                             if (var452 != null) {
                                 cd3.cdList.remove(var452);
@@ -2595,7 +2595,7 @@ class OptionsBase extends Process {
             var cd2: Cooldown = this.cd;
             var var175: Float = Math.ffloor((this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd2.baseFps * 1000.0) / 1000.0;
             var var29: CdInst = cd3._getCdObject(297795584);
-            if (var29 == null || var175 >= var29.frames || !false) {
+            if (var29 == null || !(var175 < var29.frames) || !false) {
                 if (var175 <= 0.0) {
                     if (var29 != null) {
                         cd3.cdList.remove(var29);
@@ -2627,7 +2627,7 @@ class OptionsBase extends Process {
             var cd4: Cooldown = this.cd;
             var var221: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var224: CdInst = cd4._getCdObject(301989888);
-            if (var224 == null || var221 >= var224.frames || !false) {
+            if (var224 == null || !(var221 < var224.frames) || !false) {
                 if (var221 <= 0.0) {
                     if (var224 != null) {
                         cd4.cdList.remove(var224);
@@ -2703,7 +2703,7 @@ class OptionsBase extends Process {
             var cd6: Cooldown = this.cd;
             var var393: Float = Math.ffloor((this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd6.baseFps * 1000.0) / 1000.0;
             var var396: CdInst = cd5._getCdObject(297795584);
-            if (var396 == null || var393 >= var396.frames || !false) {
+            if (var396 == null || !(var393 < var396.frames) || !false) {
                 if (var393 <= 0.0) {
                     if (var396 != null) {
                         cd5.cdList.remove(var396);
@@ -2735,7 +2735,7 @@ class OptionsBase extends Process {
             var cd7: Cooldown = this.cd;
             var var445: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var448: CdInst = cd7._getCdObject(301989888);
-            if (var448 == null || var445 >= var448.frames || !false) {
+            if (var448 == null || !(var445 < var448.frames) || !false) {
                 if (var445 <= 0.0) {
                     if (var448 != null) {
                         cd7.cdList.remove(var448);
@@ -3920,7 +3920,7 @@ class OptionsBase extends Process {
                     cd2 = this.cd;
                     var263 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                     var34 = cd2._getCdObject(54525952);
-                    if (var34 == null || var263 >= var34.frames || !false) {
+                    if (var34 == null || !(var263 < var34.frames) || !false) {
                         if (var263 <= 0.0) {
                             if (var34 != null) {
                                 cd2.cdList.remove(var34);
@@ -3952,7 +3952,7 @@ class OptionsBase extends Process {
                     cd3 = this.cd;
                     var309 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                     var312 = cd3._getCdObject(218103808);
-                    if (var312 == null || var309 >= var312.frames || !false) {
+                    if (var312 == null || !(var309 < var312.frames) || !false) {
                         if (var309 <= 0.0) {
                             if (var312 != null) {
                                 cd3.cdList.remove(var312);
@@ -4073,7 +4073,7 @@ class OptionsBase extends Process {
                     cd4 = this.cd;
                     var583 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                     var586 = cd4._getCdObject(54525952);
-                    if (var586 == null || var583 >= var586.frames || !false) {
+                    if (var586 == null || !(var583 < var586.frames) || !false) {
                         if (var583 <= 0.0) {
                             if (var586 != null) {
                                 cd4.cdList.remove(var586);
@@ -4105,7 +4105,7 @@ class OptionsBase extends Process {
                     cd5 = this.cd;
                     var633 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                     var636 = cd5._getCdObject(218103808);
-                    if (var636 == null || var633 >= var636.frames || !false) {
+                    if (var636 == null || !(var633 < var636.frames) || !false) {
                         if (var633 <= 0.0) {
                             if (var636 != null) {
                                 cd5.cdList.remove(var636);
@@ -4574,7 +4574,7 @@ class OptionsBase extends Process {
         } else {
             var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
             var var15: CdInst = cd2._getCdObject(289406976);
-            if (var15 == null || var31 >= var15.frames || !false) {
+            if (var15 == null || !(var31 < var15.frames) || !false) {
                 if (var31 <= 0.0) {
                     if (var15 != null) {
                         cd2.cdList.remove(var15);

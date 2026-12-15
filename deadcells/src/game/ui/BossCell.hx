@@ -458,7 +458,7 @@ class BossCell extends Pkg_libs_Process {
         } else {
             var var167: Float = Math.ffloor(var160 * 1000.0) / 1000.0;
             var var28: CdInst = cd2._getCdObject(209715200);
-            if (var28 == null || var167 >= var28.frames || !false) {
+            if (var28 == null || !(var167 < var28.frames) || !false) {
                 if (var167 <= 0.0) {
                     if (var28 != null) {
                         cd2.cdList.remove(var28);

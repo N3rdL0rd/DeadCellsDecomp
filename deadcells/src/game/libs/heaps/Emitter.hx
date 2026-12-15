@@ -80,7 +80,7 @@ class Emitter {
         var cd2: Cooldown = this.cd;
         var var24: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var var9: CdInst = cd2._getCdObject(767557632);
-        if (var9 == null || var24 >= var9.frames || !false) {
+        if (var9 == null || !(var24 < var9.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var9 != null) {
                     cd2.cdList.remove(var9);
@@ -167,7 +167,7 @@ class Emitter {
             } else {
                 var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
                 var18 = cd2._getCdObject(763363328);
-                if (var18 == null || var40 >= var18.frames || !false) {
+                if (var18 == null || !(var40 < var18.frames) || !false) {
                     if (var40 <= 0.0) {
                         if (var18 != null) {
                             cd2.cdList.remove(var18);

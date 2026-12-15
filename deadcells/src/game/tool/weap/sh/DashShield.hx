@@ -1996,7 +1996,7 @@ class DashShield extends tool.weap.BaseShield {
                         fastCheck3 = ownerCd2.fastCheck;
                         get2 = ownerCd2.fastCheck.get(var1460);
                         var88 = get2;
-                        if (var88 == null || var1472 >= var88.frames || !false) {
+                        if (var88 == null || !(var1472 < var88.frames) || !false) {
                             if (var1472 <= 0.0 && var88 != null) {
                                 if (var88 != null) {
                                     cdList2 = cast ownerCd2.cdList;

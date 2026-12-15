@@ -505,7 +505,7 @@ class ReplaceItemWithDual extends Process {
         var cd2: Cooldown = this.cd;
         var var68: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = cd2._getCdObject(33554432);
-        if (var8 == null || var68 >= var8.frames || !false) {
+        if (var8 == null || !(var68 < var8.frames) || !false) {
             if (var68 <= 0.0) {
                 if (var8 != null) {
                     cd2.cdList.remove(var8);
@@ -710,7 +710,7 @@ class ReplaceItemWithDual extends Process {
         var cd2: Cooldown = this.cd;
         var var69: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = cd2._getCdObject(33554432);
-        if (var8 == null || var69 >= var8.frames || !false) {
+        if (var8 == null || !(var69 < var8.frames) || !false) {
             if (var69 <= 0.0) {
                 if (var8 != null) {
                     cd2.cdList.remove(var8);
@@ -1092,7 +1092,7 @@ class ReplaceItemWithDual extends Process {
         var cd2: Cooldown = this.cd;
         var var47: Float = Math.ffloor(ReplaceItemWithDual.tArrow * this.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(197132288);
-        if (var11 == null || var47 >= var11.frames || !false) {
+        if (var11 == null || !(var47 < var11.frames) || !false) {
             if (var47 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -1205,7 +1205,7 @@ class ReplaceItemWithDual extends Process {
         } else {
             var var29: Float = Math.ffloor(var26 * 1000.0) / 1000.0;
             var var14: CdInst = cd2._getCdObject(201326592);
-            if (var14 == null || var29 >= var14.frames || !false) {
+            if (var14 == null || !(var29 < var14.frames) || !false) {
                 if (var29 <= 0.0) {
                     if (var14 != null) {
                         cd2.cdList.remove(var14);

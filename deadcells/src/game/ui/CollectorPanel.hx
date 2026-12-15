@@ -2135,7 +2135,7 @@ class CollectorPanel extends Process {
             var var30: Float = Math.ffloor(var82 * 1000.0);
             var30 /= 1000.0;
             var var32: CdInst = cd2._getCdObject(50331648);
-            if (var32 == null || var30 >= var32.frames || !false) {
+            if (var32 == null || !(var30 < var32.frames) || !false) {
                 if (var30 <= 0.0) {
                     if (var32 != null) {
                         cd2.cdList.remove(var32);
@@ -2400,7 +2400,7 @@ class CollectorPanel extends Process {
         }
         var var44: Float = Math.ffloor(var36 * cd2.baseFps * 1000.0) / 1000.0;
         var var17: CdInst = cd3._getCdObject(62914560);
-        if (var17 == null || var44 >= var17.frames || !false) {
+        if (var17 == null || !(var44 < var17.frames) || !false) {
             if (var44 <= 0.0) {
                 if (var17 != null) {
                     cd3.cdList.remove(var17);
@@ -2432,7 +2432,7 @@ class CollectorPanel extends Process {
         var cd4: Cooldown = this.cd;
         var var85: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var var88: CdInst = cd4._getCdObject(67108864);
-        if (var88 == null || var85 >= var88.frames || !false) {
+        if (var88 == null || !(var85 < var88.frames) || !false) {
             if (var85 <= 0.0) {
                 if (var88 != null) {
                     cd4.cdList.remove(var88);
@@ -2587,7 +2587,7 @@ class CollectorPanel extends Process {
                     } else {
                         var48 = Math.ffloor(var44 * 1000.0) / 1000.0;
                         var19 = cd2._getCdObject(71303168);
-                        if (var19 == null || var48 >= var19.frames || !false) {
+                        if (var19 == null || !(var48 < var19.frames) || !false) {
                             if (var48 <= 0.0) {
                                 if (var19 != null) {
                                     cd2.cdList.remove(var19);
@@ -2682,7 +2682,7 @@ class CollectorPanel extends Process {
                         var111 = Math.ffloor(var105 * 1000.0) / 1000.0;
                         var112 = var111;
                         var114 = cd3._getCdObject(75497472);
-                        if (var114 == null || var111 >= var114.frames || !false) {
+                        if (var114 == null || !(var111 < var114.frames) || !false) {
                             if (var111 <= 0.0) {
                                 if (var114 != null) {
                                     cd3.cdList.remove(var114);
@@ -2749,7 +2749,7 @@ class CollectorPanel extends Process {
                     } else {
                         var207 = Math.ffloor(var197 * 1000.0) / 1000.0;
                         var210 = cd4._getCdObject(79691776);
-                        if (var210 == null || var207 >= var210.frames || !false) {
+                        if (var210 == null || !(var207 < var210.frames) || !false) {
                             if (var207 <= 0.0) {
                                 if (var210 != null) {
                                     cd4.cdList.remove(var210);
@@ -3187,7 +3187,7 @@ class CollectorPanel extends Process {
                     cd3 = this.cd;
                     var398 = Math.ffloor((this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                     var401 = cd3._getCdObject(54525952);
-                    if (var401 == null || var398 >= var401.frames || !false) {
+                    if (var401 == null || !(var398 < var401.frames) || !false) {
                         if (var398 <= 0.0) {
                             if (var401 != null) {
                                 cd3.cdList.remove(var401);
@@ -3219,7 +3219,7 @@ class CollectorPanel extends Process {
                     cd4 = this.cd;
                     var445 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                     var448 = cd4._getCdObject(58720256);
-                    if (var448 == null || var445 >= var448.frames || !false) {
+                    if (var448 == null || !(var445 < var448.frames) || !false) {
                         if (var445 <= 0.0) {
                             if (var448 != null) {
                                 cd4.cdList.remove(var448);
@@ -3379,7 +3379,7 @@ class CollectorPanel extends Process {
                     cd6 = this.cd;
                     var768 = Math.ffloor((this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                     var771 = cd6._getCdObject(54525952);
-                    if (var771 == null || var768 >= var771.frames || !false) {
+                    if (var771 == null || !(var768 < var771.frames) || !false) {
                         if (var768 <= 0.0) {
                             if (var771 != null) {
                                 cd6.cdList.remove(var771);
@@ -3411,7 +3411,7 @@ class CollectorPanel extends Process {
                     cd7 = this.cd;
                     var818 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                     var821 = cd7._getCdObject(58720256);
-                    if (var821 == null || var818 >= var821.frames || !false) {
+                    if (var821 == null || !(var818 < var821.frames) || !false) {
                         if (var818 <= 0.0) {
                             if (var821 != null) {
                                 cd7.cdList.remove(var821);

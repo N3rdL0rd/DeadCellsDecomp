@@ -199,7 +199,7 @@ class Infection extends Process {
             }
             var var24: Float = Math.ffloor(var8 * mob.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = mobCd.fastCheck.get(109051904);
-            if (get2 == null || var24 >= get2.frames || !false) {
+            if (get2 == null || !(var24 < get2.frames) || !false) {
                 if (var24 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         mobCd.cdList.remove(get2);

@@ -54,7 +54,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         var cd2: tool.Cooldown = this.cd;
         var var30: Float = Math.ffloor(30.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(436207616);
-        if (get2 == null || var30 >= get2.frames || !false) {
+        if (get2 == null || !(var30 < get2.frames) || !false) {
             if (var30 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -103,7 +103,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         } else {
             var var40: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(440401920);
-            if (get2 == null || var40 >= get2.frames || !false) {
+            if (get2 == null || !(var40 < get2.frames) || !false) {
                 if (var40 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

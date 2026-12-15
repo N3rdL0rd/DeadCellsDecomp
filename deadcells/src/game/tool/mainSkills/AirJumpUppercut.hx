@@ -55,7 +55,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                             } else {
                                 var49 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                                 get2 = cd2.fastCheck.get(1228931072);
-                                if (get2 == null || var49 >= get2.frames || !false) {
+                                if (get2 == null || !(var49 < get2.frames) || !false) {
                                     if (var49 <= 0.0 && get2 != null) {
                                         if (get2 != null) {
                                             cd2.cdList.remove(get2);
@@ -508,7 +508,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         var cd2: tool.Cooldown = this.cd;
         var var506: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var506 >= get2.frames || !false) {
+        if (get2 == null || !(var506 < get2.frames) || !false) {
             if (var506 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -529,7 +529,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var534: Float = Math.ffloor(0.6 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(1231028224);
-        if (get3 == null || var534 >= get3.frames || !false) {
+        if (get3 == null || !(var534 < get3.frames) || !false) {
             if (var534 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     heroCd.cdList.remove(get3);
@@ -549,7 +549,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         var heroCd2: tool.Cooldown = this.hero.cd;
         var var565: Float = Math.ffloor(0.6 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = heroCd2.fastCheck.get(1233125376);
-        if (get4 == null || var565 >= get4.frames || !false) {
+        if (get4 == null || !(var565 < get4.frames) || !false) {
             if (var565 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     heroCd2.cdList.remove(get4);
@@ -583,7 +583,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             var cd3: tool.Cooldown = this.cd;
             var var628: Float = Math.ffloor(this.holdDoubleJumpLock * this.cd.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd3.fastCheck.get(1174405120);
-            if (get5 == null || var628 >= get5.frames || !false) {
+            if (get5 == null || !(var628 < get5.frames) || !false) {
                 if (var628 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd3.cdList.remove(get5);

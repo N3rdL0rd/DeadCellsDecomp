@@ -973,7 +973,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                     var26 = Math.ffloor(var73 * 1000.0);
                     var26 /= 1000.0;
                     get2 = parentCd.fastCheck.get(-1923088384);
-                    if (get2 == null || var26 >= get2.frames || !false) {
+                    if (get2 == null || !(var26 < get2.frames) || !false) {
                         if (var26 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 parentCd.cdList.remove(get2);
@@ -1013,7 +1013,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                     var27 = Math.ffloor(var128 * 1000.0);
                     var27 /= 1000.0;
                     get3 = parentCd3.fastCheck.get(-1920991232);
-                    if (get3 == null || var27 >= get3.frames || !false) {
+                    if (get3 == null || !(var27 < get3.frames) || !false) {
                         if (var27 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 parentCd3.cdList.remove(get3);
@@ -1053,7 +1053,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                     var32 = Math.ffloor(var188 * 1000.0);
                     var32 /= 1000.0;
                     get4 = parentCd5.fastCheck.get(-1918894080);
-                    if (get4 == null || var32 >= get4.frames || !false) {
+                    if (get4 == null || !(var32 < get4.frames) || !false) {
                         if (var32 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 parentCd5.cdList.remove(get4);
@@ -1093,7 +1093,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                     var34 = Math.ffloor(var248 * 1000.0);
                     var34 /= 1000.0;
                     get5 = parentCd7.fastCheck.get(-1920991232);
-                    if (get5 == null || var34 >= get5.frames || !false) {
+                    if (get5 == null || !(var34 < get5.frames) || !false) {
                         if (var34 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 parentCd7.cdList.remove(get5);

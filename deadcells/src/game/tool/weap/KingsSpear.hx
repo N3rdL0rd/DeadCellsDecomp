@@ -119,7 +119,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var60: Float = Math.ffloor(cast(inf.props.duration2, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1545601024);
-            if (get2 == null || var60 >= get2.frames || !false) {
+            if (get2 == null || !(var60 < get2.frames) || !false) {
                 if (var60 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -145,7 +145,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
                 ownerCd2 = this.owner.cd;
                 var97 = Math.ffloor(cast(inf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
                 get3 = ownerCd2.fastCheck.get(1543503872);
-                if (get3 == null || var97 >= get3.frames || !false) {
+                if (get3 == null || !(var97 < get3.frames) || !false) {
                     if (var97 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             ownerCd2.cdList.remove(get3);
