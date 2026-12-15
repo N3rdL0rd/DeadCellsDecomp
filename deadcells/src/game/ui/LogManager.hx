@@ -512,7 +512,7 @@ class LogManager extends Process {
         var tf: Text = new Text(line, true, null);
         tf.set_text(title);
         tf.set_textColor(cast(c, Int));
-        line.onBeforeReflow = (__anon_37032).bind(__ClosureCtx_24101.Ctx(line, bmp, tf, this));
+        line.onBeforeReflow = () -> __anon_37032(__ClosureCtx_24101.Ctx(line, bmp, tf, this));
         var line1: h2d.Flow = new h2d.Flow(fb);
         line1.set_verticalAlign(h2d.FlowAlign.Middle);
         line1.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
@@ -984,8 +984,8 @@ class LogManager extends Process {
         var tf1: Text = new Text(fDesc, true, null);
         tf1.set_text(str);
         tf1.set_textColor(cast(c, Int));
-        fb.onBeforeReflow = (__anon_37048).bind(__ClosureCtx_24101.Ctx(fb, bmp, tf1, this));
-        fb.onAfterReflow = (__anon_37049).bind(__ClosureCtx_24109.Ctx(fb, box, bmp, this));
+        fb.onBeforeReflow = () -> __anon_37048(__ClosureCtx_24101.Ctx(fb, bmp, tf1, this));
+        fb.onAfterReflow = () -> __anon_37049(__ClosureCtx_24109.Ctx(fb, box, bmp, this));
         var var97: Float = 0.66 * (1.5 + str.length * 0.09);
         var outerWidth: Int = fb.get_outerWidth();
         fb.posChanged = true;
@@ -1123,7 +1123,7 @@ class LogManager extends Process {
         var tf: Text = new Text(line, true, null);
         tf.set_text(title);
         tf.set_textColor(cast(c, Int));
-        line.onBeforeReflow = (__anon_37058).bind(__ClosureCtx_24101.Ctx(line, bmp, tf, this));
+        line.onBeforeReflow = () -> __anon_37058(__ClosureCtx_24101.Ctx(line, bmp, tf, this));
         var tf1: Text = new Text(fb, true, null);
         tf1.set_text(str);
         tf1.set_textColor(12898011);

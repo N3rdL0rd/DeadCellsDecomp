@@ -17566,7 +17566,7 @@ class Fx extends Process {
         var s: Float = Sys.time();
         var mid: Float = s + dur * 0.66;
         var end: Float = mid + dur * 0.34;
-        super.createChildProcess((__anon_7597).bind(__ClosureCtx_5281.Ctx(e, scaleX, e2, s, mid, end, this), _), (__anon_7598).bind(__ClosureCtx_5283.Ctx(e, e2), _), null);
+        super.createChildProcess((__lam0: Process) -> __anon_7597(__ClosureCtx_5281.Ctx(e, scaleX, e2, s, mid, end, this), __lam0), (__lam0: Process) -> __anon_7598(__ClosureCtx_5283.Ctx(e, e2), __lam0), null);
     }
 
     public function entityTeleport(fromX: Float, fromY: Float, toX: Float, toY: Float, color: Int, botLayer: Bool = false, circleFx: Bool = true, opaque: Bool = false): Void {
@@ -18221,7 +18221,7 @@ class Fx extends Process {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var offset: Int = 90;
-        var createSlice: ((Float, Float, Float, Float) -> Void) = (__anon_7606).bind(__ClosureCtx_5290.Ctx(this, fxTile, dir, posY), _, _, _, _);
+        var createSlice: ((Float, Float, Float, Float) -> Void) = (__lam0: Float, __lam1: Float, __lam2: Float, __lam3: Float) -> __anon_7606(__ClosureCtx_5290.Ctx(this, fxTile, dir, posY), __lam0, __lam1, __lam2, __lam3);
         createSlice(0.785375, -offset, -offset, 0.0);
         createSlice(2.356125, offset, -offset, 0.0);
     }
@@ -39792,14 +39792,14 @@ class Fx extends Process {
         p.fadeOutSpeed = p.a * 0.2;
         var var103: Main = Main.ME;
         p.scaleX = p.scaleY = var103.options.attackAnnounceScale;
-        p.onUpdate = (__anon_8093).bind(__ClosureCtx_5378.Ctx(viewport, padding), _);
+        p.onUpdate = (__lam0: HParticle) -> __anon_8093(__ClosureCtx_5378.Ctx(viewport, padding), __lam0);
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var arrow: HParticle = this.allocTopNormal(assetsFxTile2._SimpleArrow[Std.random(assetsFxTile2._SimpleArrow.length)], posX + var84 * 5.0, posY + var86 * 5.0);
         arrow.scaleX = arrow.scaleY = 0.75;
         arrow.frictX = arrow.frictY = 0.78;
         arrow.set_lifeS(0.32);
         arrow.fadeOutSpeed = p.a * 0.2;
-        arrow.onUpdate = (__anon_8094).bind(__ClosureCtx_5380.Ctx(padding, left, right, up, down, centerX, centerY, p), _);
+        arrow.onUpdate = (__lam0: HParticle) -> __anon_8094(__ClosureCtx_5380.Ctx(padding, left, right, up, down, centerX, centerY, p), __lam0);
     }
 
     public function warnSpecialSkill(e: Entity): Void {
@@ -53628,7 +53628,7 @@ class Fx extends Process {
         p.da = 0.05;
         p.userData = bmp;
         var t: Array<Float> = [0.0];
-        p.onUpdate = (__anon_8164).bind(__ClosureCtx_5435.Ctx(bomber, xOffset, p, t, this), _);
+        p.onUpdate = (__lam0: HParticle) -> __anon_8164(__ClosureCtx_5435.Ctx(bomber, xOffset, p, t, this), __lam0);
         p.onKill = bmp.remove;
         return p;
     }
@@ -58827,7 +58827,7 @@ class Fx extends Process {
         var isOpening: Array<Dynamic> = [false];
         var isStaying: Array<Dynamic> = [false];
         var isClosing: Array<Dynamic> = [false];
-        var onUpdate: ((Process) -> Void) = (__anon_8198).bind(__ClosureCtx_5463.Ctx(x, wid, openDur, closeDur, e, targetScaleX, s, openedTime, stayedTime, closedTime, isOpening, isStaying, isClosing, this), _);
+        var onUpdate: ((Process) -> Void) = (__lam0: Process) -> __anon_8198(__ClosureCtx_5463.Ctx(x, wid, openDur, closeDur, e, targetScaleX, s, openedTime, stayedTime, closedTime, isOpening, isStaying, isClosing, this), __lam0);
         var onDispose: ((Process) -> Void) = function(p: Process) {
         if (e != null && e.parent != null) {
             e.parent.removeChild(e);
@@ -59025,7 +59025,7 @@ class Fx extends Process {
         if (deltaT > 1.0) {
             return;
         }
-        var getInbetweenPos: ((Int, Int) -> { var x: Float; var y: Float; }) = (__anon_8208).bind(__ClosureCtx_5470.Ctx(lerp, x, y, oldX, oldY), _, _);
+        var getInbetweenPos: ((Int, Int) -> { var x: Float; var y: Float; }) = (__lam0: Int, __lam1: Int) -> __anon_8208(__ClosureCtx_5470.Ctx(lerp, x, y, oldX, oldY), __lam0, __lam1);
         var p: HParticle = fx.allocTop(assetsFxTile._laserBeam[Std.random(assetsFxTile._laserBeam.length)], oldX, oldY);
         var pT: h2d.Tile = p.t;
         pT.dx = -Std.int(0.0 * pT.width);

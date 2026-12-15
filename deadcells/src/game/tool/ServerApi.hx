@@ -151,7 +151,7 @@ class ServerApi {
             h.setParameter("pfId", "");
             h.request(true);
         } else {
-            tool.ServerApi.getPfUser((__anon_35073).bind(__ClosureCtx_21489.Ctx(params, userRequired, onData, h), _, _));
+            tool.ServerApi.getPfUser((__lam0: String, __lam1: String) -> __anon_35073(__ClosureCtx_21489.Ctx(params, userRequired, onData, h), __lam0, __lam1));
         }
     }
 
@@ -161,7 +161,7 @@ class ServerApi {
             return;
         }
         var ticket: Array<{ var toHex(default, never): (Void -> String); }> = [null];
-        var authTicket: { var toHex(default, never): (Void -> String); } = Api.getAuthTicket((__anon_35069).bind(__ClosureCtx_21484.Ctx(onResult, ticket), _));
+        var authTicket: { var toHex(default, never): (Void -> String); } = Api.getAuthTicket((__lam0: Bool) -> __anon_35069(__ClosureCtx_21484.Ctx(onResult, ticket), __lam0));
         ticket[0] = authTicket;
     }
 

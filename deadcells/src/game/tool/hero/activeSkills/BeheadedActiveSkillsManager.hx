@@ -806,7 +806,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             g.dy = -0.1;
         }
     };
-        g.onTrigger = (__anon_35977).bind(__ClosureCtx_22037.Ctx(id, i, infos, g, this));
+        g.onTrigger = () -> __anon_35977(__ClosureCtx_22037.Ctx(id, i, infos, g, this));
         if (infos.commonProps.deployTimer != null) {
             var gCd2: tool.Cooldown = g.cd;
             var var214: Float = Math.ffloor(cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps * 1000.0) / 1000.0;

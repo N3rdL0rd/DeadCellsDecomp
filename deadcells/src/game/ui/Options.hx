@@ -584,7 +584,7 @@ class Options extends OptionsBase {
             for (f in available_fonts) {
                 var213.push(Lang.getFontName(f));
             }
-            super.addListWidget(var209, null, (__anon_37186).bind(__ClosureCtx_24168.Ctx(this, available_fonts), _), index, available_fontsLength2, var213, this.scrollerFlow).needResize = true;
+            super.addListWidget(var209, null, (__lam0: Int) -> __anon_37186(__ClosureCtx_24168.Ctx(this, available_fonts), __lam0), index, available_fontsLength2, var213, this.scrollerFlow).needResize = true;
         }
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
@@ -1517,7 +1517,7 @@ class Options extends OptionsBase {
         f.set_minWidth(var785);
         f.set_horizontalAlign(h2d.FlowAlign.Middle);
         f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 10.0));
-        var createWidgetLogo: ((String, String, String) -> Void) = (__anon_37278).bind(__ClosureCtx_24180.Ctx(f, this), _, _, _);
+        var createWidgetLogo: ((String, String, String) -> Void) = (__lam0: String, __lam1: String, __lam2: String) -> __anon_37278(__ClosureCtx_24180.Ctx(f, this), __lam0, __lam1, __lam2);
         createWidgetLogo(GetText.inlineL113(Lang.t, "Motion Twin sur Facebook", null), "logoFacebook", "https://www.facebook.com/motiontwin");
         createWidgetLogo(GetText.inlineL113(Lang.t, "Motion Twin sur Twitter", null), "logoTwitter", "https://twitter.com/motiontwin");
         f.reflow();
@@ -2684,7 +2684,7 @@ class Options extends OptionsBase {
         var var141: Int = Std.int((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).get_pixelScale() * rawTileWidth2);
         ow.getProperties(text1).minWidth = var141;
         ow.interactive.onClick = (__anon_37282).bind(f, _);
-        ow.interactive.onOver = (__anon_37283).bind(__ClosureCtx_24182.Ctx((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), ow), _);
+        ow.interactive.onOver = (__lam0: hxd.Event) -> __anon_37283(__ClosureCtx_24182.Ctx((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), ow), __lam0);
         var owInteractive: h2d.Interactive = ow.interactive;
         owInteractive.posChanged = true;
         owInteractive.x = 0.0;

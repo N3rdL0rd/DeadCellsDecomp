@@ -330,7 +330,7 @@ class GameInfos extends Process {
         }
         return;
     };
-        this.fBlueprint.onBeforeReflow = (__anon_36959).bind(__ClosureCtx_24013.Ctx(this, bpText, line, fBp, noneText));
+        this.fBlueprint.onBeforeReflow = () -> __anon_36959(__ClosureCtx_24013.Ctx(this, bpText, line, fBp, noneText));
         if (pr.Game.ME.user.br_hasAny()) {
             this.fBossCell = FlowBox.createBoxMain(null, 5, 0, 0);
             this.fBossCell.box.alpha = 0.1;

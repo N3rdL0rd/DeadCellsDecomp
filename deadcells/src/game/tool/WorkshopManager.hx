@@ -58,7 +58,7 @@ class WorkshopManager {
         Sys.print("Loading items...");
         var q: Query = Query.userList(this.user, 0, 0, 1, this.appId, this.appId, 1);
         q.set_returnKeyValueTags(true);
-        q.send((__anon_35923).bind(__ClosureCtx_21820.Ctx(q, this), _));
+        q.send((__lam0: Bool) -> __anon_35923(__ClosureCtx_21820.Ctx(q, this), __lam0));
     }
 
     public function getItemMenu(item: Item): Void {
@@ -169,8 +169,8 @@ class WorkshopManager {
                 return;
             }
         }
-        var updateItemContent: ((Item) -> Void) = (__anon_35929).bind(__ClosureCtx_21829.Ctx(path, dat, this), _);
-        var updateItem: ((Item) -> Void) = (__anon_35932).bind(__ClosureCtx_21836.Ctx(r, path, dat, updateItemContent, this), _);
+        var updateItemContent: ((Item) -> Void) = (__lam0: Item) -> __anon_35929(__ClosureCtx_21829.Ctx(path, dat, this), __lam0);
+        var updateItem: ((Item) -> Void) = (__lam0: Item) -> __anon_35932(__ClosureCtx_21836.Ctx(r, path, dat, updateItemContent, this), __lam0);
         if (item == null) {
             if (dat.category == "language") {
                 Sys.print("You are about to create a new language mod, with language code: " + dat.lang.code + "? Warning this code cannot be changed later!");
@@ -344,7 +344,7 @@ class WorkshopManager {
             Sys.exit(1);
         }
         Sys.println("ok.");
-        var var9: (Void -> Void) = (__anon_35931).bind(__ClosureCtx_21825.Ctx((switch (path) { case __ClosureCtx_21829.Ctx(_, _, __param): __param; }).getItemMenu, dat));
+        var var9: (Void -> Void) = () -> __anon_35931(__ClosureCtx_21825.Ctx((switch (path) { case __ClosureCtx_21829.Ctx(_, _, __param): __param; }).getItemMenu, dat));
         (switch (path) { case __ClosureCtx_21829.Ctx(_, _, __param): __param; }).goto(var9);
         if (success) {
             Sys.println("--------");
@@ -387,7 +387,7 @@ class WorkshopManager {
                 filesContent = new haxe.ds.StringMap<Dynamic>();
                 fileTree = new haxe.ds.StringMap<Array<Dynamic>>();
                 tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);
-                tool.mod.CDBManager.instance.parseOverloadedCDB((__anon_35933).bind(__ClosureCtx_21832.Ctx(warn, filesContent), _, _, _), null, filesContent);
+                tool.mod.CDBManager.instance.parseOverloadedCDB((__lam0: String, __lam1: hxd.fmt.pak.FileSystem.PakEntry, __lam2: String) -> __anon_35933(__ClosureCtx_21832.Ctx(warn, filesContent), __lam0, __lam1, __lam2), null, filesContent);
                 if (tool.mod.CDBManager.instance.linesIgnored.length > 0) {
                     text = "This mod temper the DLC value of some CDB entries: ";
                     for (line in tool.mod.CDBManager.instance.linesIgnored) {
@@ -552,7 +552,7 @@ class LangMod {
         srcTags.push(t);
         return "";
     });
-            tool.WorkshopManager.LangMod.REG_TAG.map(str, (__anon_35948).bind(__ClosureCtx_21853.Ctx(warnings, isCJK, str, srcTags), _));
+            tool.WorkshopManager.LangMod.REG_TAG.map(str, (__lam0: EReg) -> __anon_35948(__ClosureCtx_21853.Ctx(warnings, isCJK, str, srcTags), __lam0));
             for (t in srcTags) {
                 if (t.substr(0, 3) == "img") {
                     warnings.push('Missing image "${t.substr(4, null)}" in $str.');

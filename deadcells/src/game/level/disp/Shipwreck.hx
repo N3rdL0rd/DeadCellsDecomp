@@ -667,7 +667,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     }
                     e.padding = 50;
                     e.tickS = 0.5;
-                    e.onUpdate = (__anon_33292).bind(__ClosureCtx_18831.Ctx(this.level.fx.blorgDisplace, cx * 24, cy * 24, frame, withGlow));
+                    e.onUpdate = () -> __anon_33292(__ClosureCtx_18831.Ctx(this.level.fx.blorgDisplace, cx * 24, cy * 24, frame, withGlow));
                 }
             }
         }

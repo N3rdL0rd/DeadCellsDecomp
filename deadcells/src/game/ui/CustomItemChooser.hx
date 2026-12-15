@@ -3845,7 +3845,7 @@ class CustomItemChooser extends Process {
                 }
                 item = { f: f, ii: ii, cx: cx, cy: cy };
                 this.items.push(item);
-                f.onBeforeReflow = (__anon_36763).bind(__ClosureCtx_23891.Ctx(this, bmp));
+                f.onBeforeReflow = () -> __anon_36763(__ClosureCtx_23891.Ctx(this, bmp));
                 inter = new h2d.Interactive(24.0, 24.0, bmp, null);
                 var49 = (this_) -> {
         if (this.curSkillSelected == null) {

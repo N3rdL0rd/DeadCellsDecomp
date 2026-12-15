@@ -73,14 +73,14 @@ class HydraSpell extends tool.Cooldown.Weapon {
         b.init();
         if (super.get_cycle() == 6) {
             b.spr.get_anim().play("shamanicIncenseProjectileEnd", null, null).loop(null);
-            b.doExtraTail = (__anon_36196).bind(__ClosureCtx_22903.Ctx(this.doTail, b));
+            b.doExtraTail = () -> __anon_36196(__ClosureCtx_22903.Ctx(this.doTail, b));
         } else {
             if (super.get_curSkillInf().canCrit) {
                 b.spr.get_anim().play("shamanicIncenseProjectileCrit", null, null).loop(null);
-                b.doExtraTail = (__anon_36197).bind(__ClosureCtx_22903.Ctx(this.doTail, b));
+                b.doExtraTail = () -> __anon_36197(__ClosureCtx_22903.Ctx(this.doTail, b));
             } else {
                 b.spr.get_anim().play("shamanicIncenseProjectile", null, null).loop(null);
-                b.doExtraTail = (__anon_36198).bind(__ClosureCtx_22903.Ctx(this.doTail, b));
+                b.doExtraTail = () -> __anon_36198(__ClosureCtx_22903.Ctx(this.doTail, b));
             }
         }
         b.shootFromWeapon(this);

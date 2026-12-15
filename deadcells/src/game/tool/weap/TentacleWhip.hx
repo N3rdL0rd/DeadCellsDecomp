@@ -190,9 +190,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var arg0Chain3: tool.HookChain = this.chain;
         this.lastGrapX = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
     };
-        this.chain.onHook = (__anon_36269).bind(__ClosureCtx_23173.Ctx(cinf, this), _);
-        this.chain.onReachWall = (__anon_36271).bind(__ClosureCtx_23173.Ctx(cinf, this));
-        this.chain.onReachNothing = (__anon_36273).bind(__ClosureCtx_23173.Ctx(cinf, this));
+        this.chain.onHook = (__lam0: Entity) -> __anon_36269(__ClosureCtx_23173.Ctx(cinf, this), __lam0);
+        this.chain.onReachWall = () -> __anon_36271(__ClosureCtx_23173.Ctx(cinf, this));
+        this.chain.onReachNothing = () -> __anon_36273(__ClosureCtx_23173.Ctx(cinf, this));
         this.chain.onRetractStart = this.chain.onReachNothing;
         this.chain.onRetractComplete = function(_arg: Bool) {
         if (this.chain != null) {
@@ -419,7 +419,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         spr3.posChanged = true;
         spr3.y = (owner2.cy + owner2.yr) * 24.0;
         if (this.spr.lib.pages.length > 1 && nrmShader != null) {
-            this.spr.onFrameChange = (__anon_36278).bind(__ClosureCtx_23181.Ctx(nrmShader, this));
+            this.spr.onFrameChange = () -> __anon_36278(__ClosureCtx_23181.Ctx(nrmShader, this));
             this.spr.onFrameChange();
         }
     }

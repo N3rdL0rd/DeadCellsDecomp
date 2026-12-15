@@ -110,7 +110,7 @@ class FireBall extends tool.Cooldown.Weapon {
         }
         return;
     };
-        b.onBlock = (__anon_36187).bind(__ClosureCtx_22831.Ctx(b, c, this), _);
+        b.onBlock = (__lam0: Bool) -> __anon_36187(__ClosureCtx_22831.Ctx(b, c, this), __lam0);
         var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
         b.sprScaleX = b.sprScaleY = cast(propsScale, Float);
         this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 15297046);
@@ -169,7 +169,7 @@ class FireBall extends tool.Cooldown.Weapon {
             } else {
                 var34 = Std.int(cast(cycleInf.props.range, Float));
             }
-            Bresenham.iterateDisc(cx, cy, var34, (__anon_36188).bind(__ClosureCtx_22834.Ctx(cycleInf, cx, cy, this), _, _));
+            Bresenham.iterateDisc(cx, cy, var34, (__lam0: Int, __lam1: Int) -> __anon_36188(__ClosureCtx_22834.Ctx(cycleInf, cx, cy, this), __lam0, __lam1));
         }
     }
 

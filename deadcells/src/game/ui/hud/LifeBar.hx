@@ -834,7 +834,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 }
             }
         }
-        this.fInfection.onBeforeReflow = (__anon_37739).bind(__ClosureCtx_24504.Ctx(infectionValue, max, tierCount, isAlwaysShown, steps, beActiveStep, beBackground, activeStepRatio, this));
+        this.fInfection.onBeforeReflow = () -> __anon_37739(__ClosureCtx_24504.Ctx(infectionValue, max, tierCount, isAlwaysShown, steps, beActiveStep, beBackground, activeStepRatio, this));
         this.fInfection.reflow();
         this.updateSize();
     }

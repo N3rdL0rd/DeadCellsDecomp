@@ -41,7 +41,7 @@ class CDBManager {
                 this.parseOverloadedCDB(function(_subDirName: String, _entry: hxd.fmt.pak.FileSystem.PakEntry, _additionalData: String): Bool {
         filesContent.set(_subDirName + _entry.name, { content: _entry.getBytes().toString(), additionalData: _additionalData });
         return true;
-    }, (__anon_35997).bind(__ClosureCtx_22254.Ctx(filesContent, fileTree), _, _), filesContent);
+    }, (__lam0: String, __lam1: hxd.fmt.pak.FileSystem.PakEntry) -> __anon_35997(__ClosureCtx_22254.Ctx(filesContent, fileTree), __lam0, __lam1), filesContent);
                 jsonStr = this.collapse(filesContent, fileTree);
             } catch (var15:Dynamic) {
                 tool.ErrorHandler.reportError(var15);
@@ -348,7 +348,7 @@ class CDBManager {
                     if (groupID != -1 && !findOccurence(name)) {
                         bFound = [false];
                         bExistedInMaster = originalSeparatorList.indexOf(sep1.name, null) != -1;
-                        removeDuplicates = (__anon_36002).bind(__ClosureCtx_17362.Ctx(separatorList, bFound), _);
+                        removeDuplicates = (__lam0: tool.mod.CDBManager.CDBSeparator) -> __anon_36002(__ClosureCtx_17362.Ctx(separatorList, bFound), __lam0);
                         if (bExistedInMaster) {
                             removeDuplicates(sep1);
                             separatorList.push(sep1);
@@ -407,7 +407,7 @@ class CDBManager {
                         props = jsonObj;
                     } else {
                         line = jsonObj;
-                        getGroupIDForName = (__anon_36004).bind(__ClosureCtx_7272.Ctx(separatorList, invalidatedGroupID), _);
+                        getGroupIDForName = (__lam0: String) -> __anon_36004(__ClosureCtx_7272.Ctx(separatorList, invalidatedGroupID), __lam0);
                         field2 = Reflect.field(jsonObj, "__separator_group_Name");
                         if (field2 == null) {
                             var189 = null;

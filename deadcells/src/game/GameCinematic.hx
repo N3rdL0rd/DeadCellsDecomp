@@ -361,7 +361,7 @@ class GameCinematic extends Process {
         var _tween: Tween = Tweenie.inlineL357(tw2, var17, var19, cast 0, 1.0, totalDurationS * 1000.0);
         var var26: (Void -> Void) = () -> cb(0.0);
         var var27: (Void -> Void) = () -> cb(1.0);
-        _tween.start(var26).updateT((__anon_8282).bind(__ClosureCtx_5491.Ctx(cb, freqS, last), _)).end(var27);
+        _tween.start(var26).updateT((__lam0: Float) -> __anon_8282(__ClosureCtx_5491.Ctx(cb, freqS, last), __lam0)).end(var27);
     }
 
     public function heroWalkUntilEntity(h: en.Hero, e: Entity, distPx: Float = 0.0, timeLimitS: Float = 2.0, onEnd: (Void -> Void)): Void {
@@ -452,7 +452,7 @@ class GameCinematic extends Process {
         }
         e.dir = var29;
         var frames: Array<Float> = [0.0];
-        super.createChildProcess((__anon_8300).bind(__ClosureCtx_5497.Ctx(e, spd, walking, timeLimitS, px1, frames), _), (__anon_8301).bind(__ClosureCtx_5499.Ctx(e, dir, onEnd, px1, this), _), null);
+        super.createChildProcess((__lam0: Process) -> __anon_8300(__ClosureCtx_5497.Ctx(e, spd, walking, timeLimitS, px1, frames), __lam0), (__lam0: Process) -> __anon_8301(__ClosureCtx_5499.Ctx(e, dir, onEnd, px1, this), __lam0), null);
     }
 
     public function heroPlayAnim(h: en.Hero, animId: String): Void {

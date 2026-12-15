@@ -142,10 +142,10 @@ class HeavyBow extends tool.weap.BaseBow {
         var var157: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor2, 1.2, 5.0 * var157, 0.35);
         var attachedEntity: Array<en.Mob> = [null];
-        var onSecondHit: ((Entity, ?Null<Bool>) -> Void) = (__anon_36332).bind(__ClosureCtx_23391.Ctx(b, attachedEntity, this), _, _);
+        var onSecondHit: ((Entity, ?Null<Bool>) -> Void) = (__lam0: Entity, __lam1: Bool = false) -> __anon_36332(__ClosureCtx_23391.Ctx(b, attachedEntity, this), __lam0, __lam1);
         b.pierceCount += 99999;
         b.switchToMagicOnPierce = false;
-        b.onBulletHit = (__anon_36333).bind(__ClosureCtx_23393.Ctx(b, attachedEntity, onSecondHit, this), _, _);
+        b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36333(__ClosureCtx_23393.Ctx(b, attachedEntity, onSecondHit, this), __lam0, __lam1);
         b.onReachMaxDist = () -> {
         var var30: en.Mob;
         var cd2: tool.Cooldown;
@@ -241,7 +241,7 @@ class HeavyBow extends tool.weap.BaseBow {
         }
         return;
     };
-        b.onBlock = (__anon_36337).bind(__ClosureCtx_23398.Ctx(attachedEntity, onSecondHit), _);
+        b.onBlock = (__lam0: Bool) -> __anon_36337(__ClosureCtx_23398.Ctx(attachedEntity, onSecondHit), __lam0);
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

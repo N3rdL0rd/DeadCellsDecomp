@@ -1064,7 +1064,7 @@ class BossSelector extends GridSelector {
             Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
             return;
         }
-        new Confirmation(this, GetText.inlineL113(Lang.t, "U34_CONFIRM_BR_CUSTOM", null), (__anon_37870).bind(__ClosureCtx_24732.Ctx(choosedBosses, this)), __anon_37873, null, null, null);
+        new Confirmation(this, GetText.inlineL113(Lang.t, "U34_CONFIRM_BR_CUSTOM", null), () -> __anon_37870(__ClosureCtx_24732.Ctx(choosedBosses, this)), __anon_37873, null, null, null);
     }
 
     public override function getTitleText(): String {

@@ -565,7 +565,7 @@ class Console extends h2d.Console {
             }
         }
         var maxLife: Int = 100;
-        var testTiers: ((Int, Int, Int) -> Void) = (__anon_36579).bind(__ClosureCtx_23782.Ctx(this, maxLife), _, _, _);
+        var testTiers: ((Int, Int, Int) -> Void) = (__lam0: Int, __lam1: Int, __lam2: Int) -> __anon_36579(__ClosureCtx_23782.Ctx(this, maxLife), __lam0, __lam1, __lam2);
         testTiers(15, 9, 4);
         testTiers(13, 8, 7);
         testTiers(20, 5, 3);

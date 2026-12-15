@@ -73,7 +73,7 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
         var var80: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(cast(c, Int), 1.2 * cast(var74, Float), 5.0 * var80, 0.35);
         b.beforeHit = (e, a) -> a.setTag(2, e.affects[89].length > 0 || e.affects[90].length > 0);
-        b.onBulletHit = (__anon_36166).bind(__ClosureCtx_22738.Ctx(inf, b, this), _, _);
+        b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36166(__ClosureCtx_22738.Ctx(inf, b, this), __lam0, __lam1);
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
         return false;

@@ -461,7 +461,7 @@ class OptionsBase extends Process {
                 } else {
                     var352 = this.curWidgetId;
                 }
-                var353 = (__anon_36402).bind(__ClosureCtx_23611.Ctx(select2, var352));
+                var353 = () -> __anon_36402(__ClosureCtx_23611.Ctx(select2, var352));
                 this.delayer.addF(null, var353, 1.0);
             } else {
                 var356 = this.curSection;
@@ -1861,7 +1861,7 @@ class OptionsBase extends Process {
         fName.set_minWidth(fName.set_maxWidth(Std.int(wMax * 0.25)));
         var text: Text = Assets.makeText(str, null, true, fName);
         var subs: Array<{ var f: h2d.Flow; var icon: ControlIcon; }> = ([] : Array<{ var f: h2d.Flow; var icon: ControlIcon; }>);
-        var createSub: ((Null<Int>) -> Void) = (__anon_36437).bind(__ClosureCtx_23645.Ctx(ow, wMax, subs, this), _);
+        var createSub: ((Null<Int>) -> Void) = (__lam0: Null<Int>) -> __anon_36437(__ClosureCtx_23645.Ctx(ow, wMax, subs, this), __lam0);
         var controller3: tool.Controller = Boot.ME.controller;
         if (null == null) {
             var25 = controller3.get_bindings();
@@ -2947,8 +2947,8 @@ class OptionsBase extends Process {
     };
         var mouseIsDown: Array<Dynamic> = [false];
         optionWidget.interactive.propagateEvents = true;
-        optionWidget.interactive.onMove = (__anon_36447).bind(__ClosureCtx_23660.Ctx(minValue, maxValue, paddingLeft, v, optionWidget, box, updatePos, this, mouseIsDown), _);
-        optionWidget.interactive.onPush = (__anon_36448).bind(__ClosureCtx_23662.Ctx(minValue, maxValue, paddingLeft, v, box, updatePos, mouseIsDown), _);
+        optionWidget.interactive.onMove = (__lam0: hxd.Event) -> __anon_36447(__ClosureCtx_23660.Ctx(minValue, maxValue, paddingLeft, v, optionWidget, box, updatePos, this, mouseIsDown), __lam0);
+        optionWidget.interactive.onPush = (__lam0: hxd.Event) -> __anon_36448(__ClosureCtx_23662.Ctx(minValue, maxValue, paddingLeft, v, box, updatePos, mouseIsDown), __lam0);
         optionWidget.interactive.onRelease = optionWidget.interactive.onOut = (e) -> mouseIsDown[0] = false;
         var var132: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * ((v[0] - minValue) / (maxValue - minValue));
         var var145: Float = box.y + (box.hei + Std.int(box.padV * box.get_pixelScale()) * 2 >> 1);
@@ -3088,9 +3088,9 @@ class OptionsBase extends Process {
         return;
     };
         var SLIDERS_OFFSET_X: Int = Std.int(this.get_pixelScale() * 40.0);
-        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_HUE", null), (__anon_36451).bind(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), _), colorHSV.h, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
-        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_SAT", null), (__anon_36452).bind(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), _), colorHSV.s, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
-        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_VAL", null), (__anon_36453).bind(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), _), colorHSV.l, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
+        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_HUE", null), (__lam0: Float) -> __anon_36451(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.h, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
+        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_SAT", null), (__lam0: Float) -> __anon_36452(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.s, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
+        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_VAL", null), (__lam0: Float) -> __anon_36453(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.l, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
         var hSg: h2d.TileGroup.ScaleGrid = hueSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
         if (hSg != null) {
             var colorHueSlider: ColorHueSlider = new ColorHueSlider(colorHSV, hSg.width, step);
@@ -3321,7 +3321,7 @@ class OptionsBase extends Process {
         Main.ME.options.apply();
         return;
     };
-        var nextEntry: ((Bool) -> Void) = (__anon_36462).bind(__ClosureCtx_23679.Ctx(entryCount, i, this, updateEntry), _);
+        var nextEntry: ((Bool) -> Void) = (__lam0: Bool) -> __anon_36462(__ClosureCtx_23679.Ctx(entryCount, i, this, updateEntry), __lam0);
         optionWidget.onUpdate = () -> {
         var var78: Int;
         var var86: Bool;
@@ -3608,7 +3608,7 @@ class OptionsBase extends Process {
         return;
     };
         optionWidget.interactive.propagateEvents = true;
-        optionWidget.interactive.onPush = (__anon_36464).bind(__ClosureCtx_23683.Ctx(flowName, flowState, this, updateEntry, nextEntry), _);
+        optionWidget.interactive.onPush = (__lam0: hxd.Event) -> __anon_36464(__ClosureCtx_23683.Ctx(flowName, flowState, this, updateEntry, nextEntry), __lam0);
         optionWidget.interactive.onMove = (this_) -> {
         var indexOf2: Int;
         if (!this.cd.fastCheck.exists(285212672)) {

@@ -21,7 +21,7 @@ class SliceSprite {
         var var51: Float = Math.random() * 0.4;
         var randConst: Float = var50 * (-0.1 + var51);
         var randXMul: Float = 0.4 + Math.random() * 0.6;
-        var isUnderSliceLine: ((Int, Int) -> Bool) = (__anon_35079).bind(__ClosureCtx_6601.Ctx(randConst, randXMul), _, _);
+        var isUnderSliceLine: ((Int, Int) -> Bool) = (__lam0: Int, __lam1: Int) -> __anon_35079(__ClosureCtx_6601.Ctx(randConst, randXMul), __lam0, __lam1);
         var i: Int = 0;
         while (i < sliceCount) {
             i++;

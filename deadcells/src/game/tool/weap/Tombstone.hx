@@ -297,7 +297,7 @@ class Tombstone extends tool.Cooldown.Weapon {
     };
             var15 = var14;
             skill.dynOnChargeStart = var15;
-            skill.dynOnCharging = (__anon_36288).bind(__ClosureCtx_23226.Ctx(chainInf, skill, bumped, this), _);
+            skill.dynOnCharging = (__lam0: Float) -> __anon_36288(__ClosureCtx_23226.Ctx(chainInf, skill, bumped, this), __lam0);
         }
     }
 

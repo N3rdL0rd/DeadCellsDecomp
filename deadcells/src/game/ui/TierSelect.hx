@@ -2562,7 +2562,7 @@ class TierInfo {
         var scaledLife: Array<Int> = ([] : Array<Int>);
         var lifeDelta: Array<Int> = ([] : Array<Int>);
         var lifeDeltaPct: Array<Float> = ([] : Array<Float>);
-        var calculateScale: ((Int, Int, Int, Int) -> Void) = (__anon_37607).bind(__ClosureCtx_24352.Ctx(baseLife, scaleFactor, totalScale, scaledLife, lifeDelta, lifeDeltaPct, this), _, _, _, _);
+        var calculateScale: ((Int, Int, Int, Int) -> Void) = (__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Int) -> __anon_37607(__ClosureCtx_24352.Ctx(baseLife, scaleFactor, totalScale, scaledLife, lifeDelta, lifeDeltaPct, this), __lam0, __lam1, __lam2, __lam3);
         var tier2: String = this.tier;
         switch (tier2) {
             case "Brutality":
@@ -3089,7 +3089,7 @@ class TierSelect extends Process {
                 break;
             }
         }
-        this.fTier.onBeforeReflow = (__anon_37610).bind(__ClosureCtx_24360.Ctx(hasBr, hasTa, hasSu, this));
+        this.fTier.onBeforeReflow = () -> __anon_37610(__ClosureCtx_24360.Ctx(hasBr, hasTa, hasSu, this));
         this.curTierId = 0;
         this.firstOnResize();
         var fb3: FlowBox = this.fb;

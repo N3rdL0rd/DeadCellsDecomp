@@ -58,7 +58,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var shouldRoot: Bool = cast(rootDuration[0], Float) > 0.0;
         var baseSpeed: Null<Float> = this.itemInf.props.speed;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.onHit = (__anon_36345).bind(__ClosureCtx_23431.Ctx(rootDuration, shouldRoot, atk, this), _, _);
+        atk.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_36345(__ClosureCtx_23431.Ctx(rootDuration, shouldRoot, atk, this), __lam0, __lam1);
         while (i < cast(n, Int)) {
             if (!super.consumeAmmo()) {
                 break;

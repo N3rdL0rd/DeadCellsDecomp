@@ -249,7 +249,7 @@ class Distillery extends BiomeDisp {
             }
             e.padding = Std.int(width + 50.0);
             e.tickS = 0.2;
-            e.onUpdate = (__anon_32902).bind(__ClosureCtx_18515.Ctx(this.level.fx.distilleryArche, this.sbDisplaceFx, this.sbEmberFx, e.x, e.y, width, startTile.height));
+            e.onUpdate = () -> __anon_32902(__ClosureCtx_18515.Ctx(this.level.fx.distilleryArche, this.sbDisplaceFx, this.sbEmberFx, e.x, e.y, width, startTile.height));
             return;
         }
         var var306: Int = r.x + r.wid;

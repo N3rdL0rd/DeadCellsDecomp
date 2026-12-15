@@ -255,9 +255,9 @@ class GridSelector extends Process {
         }
         var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = { f: f, i: i, cx: cx, cy: cy, isLocked: isLocked, sectionIdx: sectionIdx };
         this.entries.push(entry);
-        f.onBeforeReflow = (__anon_37848).bind(__ClosureCtx_24652.Ctx(bmp, this));
+        f.onBeforeReflow = () -> __anon_37848(__ClosureCtx_24652.Ctx(bmp, this));
         var inter: h2d.Interactive = new h2d.Interactive(this.get_entryWid(), this.get_entryHei(), bmp, null);
-        inter.onMove = (__anon_37849).bind(__ClosureCtx_24654.Ctx(entry, this), _);
+        inter.onMove = (__lam0: hxd.Event) -> __anon_37849(__ClosureCtx_24654.Ctx(entry, this), __lam0);
         inter.onClick = (e) -> this.onValidate();
         return entry;
     }
@@ -278,7 +278,7 @@ class GridSelector extends Process {
         var dy1: Array<Int> = [dy];
         var newX: Array<Int> = [this.curX];
         var newY: Array<Int> = [this.curY];
-        var computeMovement: ((Int, Int, Int, ?Null<Bool>) -> Int) = (__anon_37851).bind(__ClosureCtx_24660.Ctx(dy1, wrapAround, newX, newY, this), _, _, _, _);
+        var computeMovement: ((Int, Int, Int, ?Null<Bool>) -> Int) = (__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Bool = false) -> __anon_37851(__ClosureCtx_24660.Ctx(dy1, wrapAround, newX, newY, this), __lam0, __lam1, __lam2, __lam3);
         if (dx != 0) {
             newX[0] = computeMovement(this.curX, dx, this.get_wid());
         }

@@ -317,7 +317,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         b.removeAllLights(true);
         var var90: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(cast(c, Int), 1.2 * cast(var84, Float), 5.0 * var90, 0.35);
-        b.onBulletHit = (__anon_36285).bind(__ClosureCtx_23214.Ctx(inf, b, this), _, _);
+        b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36285(__ClosureCtx_23214.Ctx(inf, b, this), __lam0, __lam1);
         if (this.cd.fastCheck.exists(1522532352)) {
             var bCd: tool.Cooldown = b.cd;
             var var109: Float = Math.ffloor(99999.0 * b.cd.baseFps * 1000.0) / 1000.0;

@@ -58,7 +58,7 @@ class TierInfoFree extends TierInfo {
         var scaleFactor: Float = 1.15;
         var totalScale: Array<Float> = ([] : Array<Float>);
         var scaledLife: Array<Int> = ([] : Array<Int>);
-        var calculateScale: ((Int) -> Void) = (__anon_37639).bind(__ClosureCtx_24375.Ctx(scaleFactor, totalScale, scaledLife, this), _);
+        var calculateScale: ((Int) -> Void) = (__lam0: Int) -> __anon_37639(__ClosureCtx_24375.Ctx(scaleFactor, totalScale, scaledLife, this), __lam0);
         var tier2: String = this.tier;
         switch (tier2) {
             case "Brutality":

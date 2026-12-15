@@ -1853,8 +1853,8 @@ class HUD extends Process {
         _tween1 = tw6.create_(var328, var330, cast 0, 1.0, TType.TEaseIn, 200.0);
         _tween1.delayMs(50.0);
         this.heroLifeBar.freeze();
-        _tween.onUpdate = (__anon_37006).bind(__ClosureCtx_24049.Ctx(item, icon, targetSkill, _tween, this));
-        _tween.onEnd = (__anon_37007).bind(__ClosureCtx_24051.Ctx(item, icon, targetSkill, this));
+        _tween.onUpdate = () -> __anon_37006(__ClosureCtx_24049.Ctx(item, icon, targetSkill, _tween, this));
+        _tween.onEnd = () -> __anon_37007(__ClosureCtx_24051.Ctx(item, icon, targetSkill, this));
     }
 
     public function toggleVisibilityLeftUI(b: Bool): Void {

@@ -1992,7 +1992,7 @@ class CollectorPanel extends Process {
         var c1: Int = 7490464;
         var pad: Int = Std.int(this.get_pixelScale() * 10.0);
         var n: Int = 150;
-        var finalizeBorder: ((HParticle) -> Void) = (__anon_36508).bind(__ClosureCtx_23726.Ctx(c0, c1, this), _);
+        var finalizeBorder: ((HParticle) -> Void) = (__lam0: HParticle) -> __anon_36508(__ClosureCtx_23726.Ctx(c0, c1, this), __lam0);
         for (i in 0...n) {
             fxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
             metaListListFlow = this.metaList.listFlow;
@@ -2239,7 +2239,7 @@ class CollectorPanel extends Process {
             if (done) {
                 this.controller.manualLock = true;
             }
-            _tween.onEnd = (__anon_36519).bind(__ClosureCtx_23733.Ctx(entry, itemData, done, sb, icon, this));
+            _tween.onEnd = () -> __anon_36519(__ClosureCtx_23733.Ctx(entry, itemData, done, sb, icon, this));
         }
         return (done ? 2 : 1);
     }
@@ -2326,7 +2326,7 @@ class CollectorPanel extends Process {
         }
         pad = 10.0 * this.get_pixelScale();
         n = 150;
-        var finalizeBorder: ((HParticle) -> Void) = (__anon_36520).bind(__ClosureCtx_23726.Ctx(c0, c1, this), _);
+        var finalizeBorder: ((HParticle) -> Void) = (__lam0: HParticle) -> __anon_36520(__ClosureCtx_23726.Ctx(c0, c1, this), __lam0);
         for (i1 in 0...n) {
             fxTile3 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
             p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i1 / (n - 1), r.y, false, null, null);

@@ -986,7 +986,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         }
         return;
     };
-        b.onBlock = (__anon_36321).bind(__ClosureCtx_23352.Ctx(b, this), _);
+        b.onBlock = (__lam0: Bool) -> __anon_36321(__ClosureCtx_23352.Ctx(b, this), __lam0);
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

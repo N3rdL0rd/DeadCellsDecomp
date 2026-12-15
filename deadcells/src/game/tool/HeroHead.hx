@@ -625,7 +625,7 @@ class HeroHead implements hxbit.Serializable {
             case 2: () -> this.hero.dx != 0.0 || this.hero.bdx != 0.0;
             default: () -> true;
         }
-        return (__anon_34895).bind(__ClosureCtx_21270.Ctx(funcMode, funcState));
+        return () -> __anon_34895(__ClosureCtx_21270.Ctx(funcMode, funcState));
     };
         var getStateAnimPrio: ((Int, Int) -> Int) = __anon_34896;
         var atlas: SpriteLib = Assets.fx;
@@ -815,7 +815,7 @@ class HeroHead implements hxbit.Serializable {
             if (normalTexture != null) {
                 nrmShader = new NormalMap(normalTexture);
                 (cast spr.addShader(nrmShader) : NormalMap);
-                spr.onPageChange = (__anon_34897).bind(__ClosureCtx_21273.Ctx(spr, nrmShader));
+                spr.onPageChange = () -> __anon_34897(__ClosureCtx_21273.Ctx(spr, nrmShader));
             }
             for (anim in (cast props.anims : Array<{ var mode: Int; var states: Array<Dynamic>; var transitions: Array<Dynamic>; }>)) {
                 for (state in (cast anim.states : Array<{ var animId: String; var animSpd: Float; var state: Int; }>)) {

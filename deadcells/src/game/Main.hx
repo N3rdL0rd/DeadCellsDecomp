@@ -249,7 +249,7 @@ class Main extends Process {
             if (trainingMode) {
                 this.transition(null, this.getGame.bind(mode), tpause, fadeOutS, dispData);
             } else {
-                this.transition(null, (__anon_8359).bind(__ClosureCtx_5542.Ctx(mode, tpause, fadeOutS, this)), true, null, null);
+                this.transition(null, () -> __anon_8359(__ClosureCtx_5542.Ctx(mode, tpause, fadeOutS, this)), true, null, null);
             }
         }
     }
@@ -390,7 +390,7 @@ class Main extends Process {
             var var19: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
             var20 = var19;
             var _tween: Tween = tw2.create_(var18, var20, cast 0, 1.0, TType.TEaseIn, cast((fadeOutS != null ? fadeOutS : delay), Float) * 1000.0);
-            _tween.end((__anon_8380).bind(__ClosureCtx_5554.Ctx(next, this)));
+            _tween.end(() -> __anon_8380(__ClosureCtx_5554.Ctx(next, this)));
         } else {
             if (this.prepareAssets) {
                 Assets.init();
@@ -680,7 +680,7 @@ class Main extends Process {
         }, (switch (mode) { case __ClosureCtx_5542.Ctx(_, __param, _, _): __param; }), (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, __param, _): __param; }), null);
         } else {
             if (canLaunch) {
-                var18 = (__anon_8373).bind(__ClosureCtx_5538.Ctx((switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).getGame, (switch (mode) { case __ClosureCtx_5542.Ctx(__param, _, _, _): __param; })));
+                var18 = () -> __anon_8373(__ClosureCtx_5538.Ctx((switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).getGame, (switch (mode) { case __ClosureCtx_5542.Ctx(__param, _, _, _): __param; })));
                 (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).transition(null, var18, (switch (mode) { case __ClosureCtx_5542.Ctx(_, __param, _, _): __param; }), (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, __param, _): __param; }), null);
             } else {
                 (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).transition(null, __anon_8374, true, null, null);

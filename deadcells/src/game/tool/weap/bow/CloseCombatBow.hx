@@ -105,7 +105,7 @@ class CloseCombatBow extends tool.weap.BaseBow {
         b.removeAllLights(true);
         var var141: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor2, 1.2, 5.0 * var141, 0.35);
-        b.beforeHit = (__anon_36315).bind(__ClosureCtx_23332.Ctx(atk, b), _, _);
+        b.beforeHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36315(__ClosureCtx_23332.Ctx(atk, b), __lam0, __lam1);
         b.onBulletHit = (e, a) -> atk.removeTag(2);
         if (bulletsOut != null) {
             bulletsOut.push(b);

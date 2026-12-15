@@ -98,7 +98,7 @@ class Confirmation extends Process {
         this.clYes = new ControlLabel(var55, var134, null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
-        this.clYes.interactive.onClick = (__anon_36545).bind(__ClosureCtx_23768.Ctx(onValidate, this), _);
+        this.clYes.interactive.onClick = (__lam0: hxd.Event) -> __anon_36545(__ClosureCtx_23768.Ctx(onValidate, this), __lam0);
         this.fControl.addChild(this.clYes);
         if (onCancel != null) {
             var var155: Array<Int> = [16];

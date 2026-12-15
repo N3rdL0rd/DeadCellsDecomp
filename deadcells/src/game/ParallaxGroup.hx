@@ -192,7 +192,7 @@ class ParallaxGroup extends h2d.TileGroup {
         ideck.shuffle();
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Array<Null<Float>> = [from];
-        var addParallax: ((Int, Float) -> Null<Float>) = (__anon_8443).bind(__ClosureCtx_5685.Ctx(tiles, y, onAdd, scale, dx, curX, this), _, _);
+        var addParallax: ((Int, Float) -> Null<Float>) = (__lam0: Int, __lam1: Float) -> __anon_8443(__ClosureCtx_5685.Ctx(tiles, y, onAdd, scale, dx, curX, this), __lam0, __lam1);
         while (true) {
             var var59: Float = curWid;
             if (!(var59 < targetWid)) {
@@ -253,7 +253,7 @@ class ParallaxGroup extends h2d.TileGroup {
         ideck.shuffle();
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Array<Null<Float>> = [from];
-        var addParallax: ((Int, Float) -> Null<Float>) = (__anon_8444).bind(__ClosureCtx_5689.Ctx(tiles, x1, onAdd, xOffset, scale, dy, curY, this), _, _);
+        var addParallax: ((Int, Float) -> Null<Float>) = (__lam0: Int, __lam1: Float) -> __anon_8444(__ClosureCtx_5689.Ctx(tiles, x1, onAdd, xOffset, scale, dy, curY, this), __lam0, __lam1);
         while (true) {
             var var68: Float = curHei;
             if (!(var68 < targetHei)) {
@@ -313,7 +313,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var randomAdditionalTileIndex: Array<Int> = [-1];
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Array<Null<Float>> = [from];
-        var addParallax: ((Int, Int, Int) -> Float) = (__anon_8445).bind(__ClosureCtx_5692.Ctx(tiles, y, onAdd, randomAdditionalTile, scale, curWid, randomAdditionalTileIndex, dx, curX, this), _, _, _);
+        var addParallax: ((Int, Int, Int) -> Float) = (__lam0: Int, __lam1: Int, __lam2: Int) -> __anon_8445(__ClosureCtx_5692.Ctx(tiles, y, onAdd, randomAdditionalTile, scale, curWid, randomAdditionalTileIndex, dx, curX, this), __lam0, __lam1, __lam2);
         var fakeCurX: Null<Float> = curX[0];
         while (true) {
             if (dx > 0) {
@@ -379,7 +379,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var addedParallaxes: Array<{ var space: Int; var ti: Int; }> = ([] : Array<{ var space: Int; var ti: Int; }>);
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Array<Null<Float>> = [from];
-        var addParallax: ((Int, Int) -> Int) = (__anon_8446).bind(__ClosureCtx_5698.Ctx(cast tiles, x, onAdd, scale, curHeight, dy, curY, this), _, _);
+        var addParallax: ((Int, Int) -> Int) = (__lam0: Int, __lam1: Int) -> __anon_8446(__ClosureCtx_5698.Ctx(cast tiles, x, onAdd, scale, curHeight, dy, curY, this), __lam0, __lam1);
         while (true) {
             if (!(curHeight[0] < totalHeight)) {
                 break;

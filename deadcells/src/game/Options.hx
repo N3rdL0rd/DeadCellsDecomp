@@ -708,7 +708,7 @@ class Options {
     };
         setObjectFields[0] = var40;
         var o: Options = new Options();
-        var readFile: ((String) -> Void) = (__anon_8398).bind(__ClosureCtx_5566.Ctx(setObjectFields, o), _);
+        var readFile: ((String) -> Void) = (__lam0: String) -> __anon_8398(__ClosureCtx_5566.Ctx(setObjectFields, o), __lam0);
         if (tool.File.exists(Options.FILE)) {
             readFile(Options.FILE);
             if (tool.File.exists(Options.LEGACY_FILE)) {
@@ -1997,7 +1997,7 @@ class Options {
     }
 
     public function ctrlBind(act: Int, padKeyA: Null<Int>, padKeyB: Null<Int>, padKeyC: Null<Int>, keyA: Null<Int>, keyB: Null<Int>, keyC: Null<Int>): Void {
-        var getConfKeys: ((Dynamic, Dynamic, { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> Void) = (__anon_8407).bind(__ClosureCtx_5587.Ctx(act, padKeyA, padKeyB, padKeyC), _, _, _);
+        var getConfKeys: ((Dynamic, Dynamic, { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> Void) = (__lam0: Dynamic, __lam1: Dynamic, __lam2: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> __anon_8407(__ClosureCtx_5587.Ctx(act, padKeyA, padKeyB, padKeyC), __lam0, __lam1, __lam2);
         var binding_normal: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; } = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
         getConfKeys(this.gamepad_normal, this.keyboard_normal, binding_normal);
         Boot.ME.controller.bind(act, binding_normal.padKeyA, binding_normal.padKeyB, binding_normal.padKeyC, binding_normal.first, binding_normal.second, binding_normal.third, true);

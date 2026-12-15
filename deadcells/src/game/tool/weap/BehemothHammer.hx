@@ -47,8 +47,8 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         this.preloadFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].preloadFx, 0.0, null, null, null);
         this.preloadFxF = 0;
     };
-            skill.dynOnCharging = (__anon_36161).bind(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), _);
-            skill.dynOnInterrupt = (__anon_36162).bind(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), _);
+            skill.dynOnCharging = (__lam0: Float) -> __anon_36161(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0);
+            skill.dynOnInterrupt = (__lam0: Float) -> __anon_36162(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0);
         }
     }
 
@@ -428,7 +428,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 curSkillInf = super.get_curSkillInf();
                 props2 = curSkillInf.props;
                 if (cast(curSkillInf.props.range, Float) < var357) {
-                    this.owner.delayer.addS(null, (__anon_36164).bind(__ClosureCtx_12071.Ctx(shockWaveHit, (cx + 0.5) * 24.0, (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24)), (d - 1) * 0.05);
+                    this.owner.delayer.addS(null, () -> __anon_36164(__ClosureCtx_12071.Ctx(shockWaveHit, (cx + 0.5) * 24.0, (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24)), (d - 1) * 0.05);
                 }
             }
         }

@@ -558,7 +558,7 @@ class ForgeUnderground extends Process {
         this.onValidate();
         return;
     };
-        rerollFlow.interactive.onMove = (__anon_36927).bind(__ClosureCtx_23992.Ctx(this, choiceReroll), _);
+        rerollFlow.interactive.onMove = (__lam0: hxd.Event) -> __anon_36927(__ClosureCtx_23992.Ctx(this, choiceReroll), __lam0);
         rerollFlow.onBeforeReflow = () -> {
         var var25: String;
         var var71: Int;
@@ -662,7 +662,7 @@ class ForgeUnderground extends Process {
         this.onValidate();
         return;
     };
-        refineFlow.interactive.onMove = (__anon_36933).bind(__ClosureCtx_23992.Ctx(this, choiceRefine), _);
+        refineFlow.interactive.onMove = (__lam0: hxd.Event) -> __anon_36933(__ClosureCtx_23992.Ctx(this, choiceRefine), __lam0);
         refineFlow.onBeforeReflow = () -> {
         var choicesFlow2: Int;
         var affixesLength: Int;

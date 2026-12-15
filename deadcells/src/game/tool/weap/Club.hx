@@ -77,7 +77,7 @@ class Club extends tool.Cooldown.Weapon {
         this.requireRelease = true;
         return;
     };
-            skill.dynOnCharging = (__anon_36170).bind(__ClosureCtx_22773.Ctx(chainInf, skill, this), _);
+            skill.dynOnCharging = (__lam0: Float) -> __anon_36170(__ClosureCtx_22773.Ctx(chainInf, skill, this), __lam0);
             skill.dynOnInterrupt = (this_) -> {
         var nextAttackSpeed: Null<Float>;
         if (this_ < 1.0) {
@@ -352,7 +352,7 @@ class Club extends tool.Cooldown.Weapon {
                 }
             }
             if (var50) {
-                this.owner._level.delayer.addS(null, (__anon_36172).bind(__ClosureCtx_22777.Ctx(this, var319, cy)), 0.0);
+                this.owner._level.delayer.addS(null, () -> __anon_36172(__ClosureCtx_22777.Ctx(this, var319, cy)), 0.0);
             }
             var var345: Int = this.owner.cx + this.owner.dir;
             cy = this.owner.cy;
@@ -374,7 +374,7 @@ class Club extends tool.Cooldown.Weapon {
                 }
             }
             if (var356) {
-                this.owner._level.delayer.addS(null, (__anon_36173).bind(__ClosureCtx_22777.Ctx(this, var345, cy)), 0.05);
+                this.owner._level.delayer.addS(null, () -> __anon_36173(__ClosureCtx_22777.Ctx(this, var345, cy)), 0.05);
             }
             var var381: Int = this.owner.cx + this.owner.dir * 2;
             cy = this.owner.cy;

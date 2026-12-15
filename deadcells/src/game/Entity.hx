@@ -4991,8 +4991,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var20 = var19;
         var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, 0.0, cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
-        _tween.onUpdate = (__anon_6874).bind(__ClosureCtx_5117.Ctx(c, spr, blinkPow, _tween, this));
-        _tween.onEnd = (__anon_6875).bind(__ClosureCtx_5119.Ctx(spr, this));
+        _tween.onUpdate = () -> __anon_6874(__ClosureCtx_5117.Ctx(c, spr, blinkPow, _tween, this));
+        _tween.onEnd = () -> __anon_6875(__ClosureCtx_5119.Ctx(spr, this));
     }
 
     public function globalShieldFx(): Void {

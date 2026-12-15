@@ -1126,7 +1126,7 @@ class LightningRod extends Power {
         var range: Null<Float> = var216.props.range;
         th.filterUntargetables();
         th.filterOutIf((e) -> e.cd.fastCheck.exists(-1952448512 | (this.item.permanentId & 2097151)));
-        th.filterOutIf((__anon_33986).bind(__ClosureCtx_20234.Ctx(var23, area, range, this), _));
+        th.filterOutIf((__lam0: Entity) -> __anon_33986(__ClosureCtx_20234.Ctx(var23, area, range, this), __lam0));
         var var35: Array<Entity> = ([] : Array<Entity>);
         for (var42 in th.currents) {
             if (!var42.out) {

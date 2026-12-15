@@ -1311,7 +1311,7 @@ class ReplaceItemWithDual extends Process {
         circleRight.x = arrowRightX;
         circleRight.posChanged = true;
         circleRight.y = arrowRightY;
-        this.createChildProcess((__anon_37456).bind(__ClosureCtx_24252.Ctx(this, circleLeft, circleRight), _), (__anon_37457).bind(__ClosureCtx_24242.Ctx(circleLeft, circleRight), _), null);
+        this.createChildProcess((__lam0: Pkg_libs_Process) -> __anon_37456(__ClosureCtx_24252.Ctx(this, circleLeft, circleRight), __lam0), (__lam0: Pkg_libs_Process) -> __anon_37457(__ClosureCtx_24242.Ctx(circleLeft, circleRight), __lam0), null);
     }, i * 0.15);
         }
     }

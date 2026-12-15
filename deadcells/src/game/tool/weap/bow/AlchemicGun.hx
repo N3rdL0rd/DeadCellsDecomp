@@ -969,7 +969,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         }
         return;
     };
-        b.onBlock = (__anon_36311).bind(__ClosureCtx_23316.Ctx(b, this), _);
+        b.onBlock = (__lam0: Bool) -> __anon_36311(__ClosureCtx_23316.Ctx(b, this), __lam0);
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

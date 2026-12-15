@@ -1674,7 +1674,7 @@ class CustomGame extends Process {
                         }
                         gPModeDesc = Lang.getGPModeDesc(e);
                         cgData5 = this.cgData;
-                        this.createToggleWidget(gPModeDesc, null, this.cgData.gpIsEnabled(e), (__anon_36662).bind(__ClosureCtx_23816.Ctx(this, e), _)).disableAchievement();
+                        this.createToggleWidget(gPModeDesc, null, this.cgData.gpIsEnabled(e), (__lam0: Bool) -> __anon_36662(__ClosureCtx_23816.Ctx(this, e), __lam0)).disableAchievement();
                     }
                 } else {
                     if (this.curPage == CGPage.CGBindings) {
@@ -1878,7 +1878,7 @@ class CustomGame extends Process {
         return;
     };
         if (slotCustom != null) {
-            cgw.onUpdate = (__anon_36689).bind(__ClosureCtx_23828.Ctx(pr_, slotCustom, this));
+            cgw.onUpdate = () -> __anon_36689(__ClosureCtx_23828.Ctx(pr_, slotCustom, this));
         }
         if (pr_ != null && this.cgData.getPreset() == pr_) {
             this.curWidgetId = this.widgets.indexOf(cgw, null);
@@ -2105,7 +2105,7 @@ class CustomGame extends Process {
             tileWidth = bitmap.tile.width;
             tile3 = bitmap.tile;
             inter = new h2d.Interactive(tileWidth, bitmap.tile.height, bitmap, null);
-            inter.onClick = (__anon_36698).bind(__ClosureCtx_23835.Ctx(userMetaValue, onUpdateValue, cgw, curNum, nums, bitmap, this), _);
+            inter.onClick = (__lam0: hxd.Event) -> __anon_36698(__ClosureCtx_23835.Ctx(userMetaValue, onUpdateValue, cgw, curNum, nums, bitmap, this), __lam0);
             if (i == 0) {
                 iconFlow.addSpacing(Std.int(this.get_pixelScale() * 10.0));
             }
@@ -2423,7 +2423,7 @@ class CustomGame extends Process {
         this.select(indexOf2);
         return;
     };
-        cgw.getGlobalY = (__anon_36702).bind(__ClosureCtx_23843.Ctx(cgw, bmp), _);
+        cgw.getGlobalY = (__lam0: h2d.Object<Dynamic>) -> __anon_36702(__ClosureCtx_23843.Ctx(cgw, bmp), __lam0);
         return cgw;
     }
 
@@ -3308,8 +3308,8 @@ class CustomGame extends Process {
         return;
     };
         var mouseIsDown: Array<Dynamic> = [false];
-        inter.onMove = (__anon_36709).bind(__ClosureCtx_23859.Ctx(min, max, step, v, updatePos, mouseIsDown), _);
-        inter.onPush = (__anon_36710).bind(__ClosureCtx_23859.Ctx(min, max, step, v, updatePos, mouseIsDown), _);
+        inter.onMove = (__lam0: hxd.Event) -> __anon_36709(__ClosureCtx_23859.Ctx(min, max, step, v, updatePos, mouseIsDown), __lam0);
+        inter.onPush = (__lam0: hxd.Event) -> __anon_36710(__ClosureCtx_23859.Ctx(min, max, step, v, updatePos, mouseIsDown), __lam0);
         inter.onRelease = inter.onOut = (e) -> mouseIsDown[0] = false;
         cgw.reflow();
         updatePos();
@@ -3560,7 +3560,7 @@ class CustomGame extends Process {
         bmp.scaleX = pixelScale;
         bmp.posChanged = true;
         bmp.scaleY = pixelScale;
-        cgw.onBeforeReflow = (__anon_36731).bind(__ClosureCtx_23870.Ctx(id, isLocked, bmp, this));
+        cgw.onBeforeReflow = () -> __anon_36731(__ClosureCtx_23870.Ctx(id, isLocked, bmp, this));
         cgw.set_enableInteractive(false);
         cgw.reflow();
         return cgw;
@@ -3704,7 +3704,7 @@ class CustomGame extends Process {
             nText.set_text(valueText.charAt(i));
             nums.push(nText);
             inter = new h2d.Interactive(nText.maxWidthWanted, nText.get_textHeight(), nText, null);
-            inter.onClick = (__anon_36732).bind(__ClosureCtx_23873.Ctx(cgw, nums, curNum, sel, upArrow, downArrow, nText, this), _);
+            inter.onClick = (__lam0: hxd.Event) -> __anon_36732(__ClosureCtx_23873.Ctx(cgw, nums, curNum, sel, upArrow, downArrow, nText, this), __lam0);
         }
         var getNum: (Void -> Int) = function(): Int {
         var out: String = "";

@@ -76,7 +76,7 @@ class Scissor extends tool.Cooldown.Weapon {
                 eMob = (cast e1 : en.Mob);
                 if (super.canHit(e1, null) && e1.life > 0) {
                     delayer2 = this.delayer;
-                    var30 = (__anon_36253).bind(__ClosureCtx_23091.Ctx(e1, eMob, this));
+                    var30 = () -> __anon_36253(__ClosureCtx_23091.Ctx(e1, eMob, this));
                     itemInfProps = this.itemInf.props;
                     duration4 = itemInfProps.duration;
                     duration5 = cast(itemInfProps.duration, Float);

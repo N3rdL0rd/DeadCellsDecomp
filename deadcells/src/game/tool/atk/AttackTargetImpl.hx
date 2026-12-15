@@ -1162,7 +1162,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             }
             if (this.parent._level != null && atk.hasAffix("PoisonCloudOnHit")) {
                 inf = Data.affix.byId.get("PoisonCloudOnHit");
-                Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (__anon_35950).bind(__ClosureCtx_21884.Ctx(atk, inf, this), _, _));
+                Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (__lam0: Int, __lam1: Int) -> __anon_35950(__ClosureCtx_21884.Ctx(atk, inf, this), __lam0, __lam1));
             }
             if (atk.hasAffix("AmmoRetrieval")) {
                 en.loot.Ammo.dropFromEntity(this.parent, null, true);

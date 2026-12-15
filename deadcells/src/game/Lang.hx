@@ -1169,7 +1169,7 @@ class Lang {
         var str2: String;
         var t: GetText = new GetText();
         var __get: Array<((String) -> Void)> = [null];
-        var var27: ((String) -> Void) = (__anon_8338).bind(__ClosureCtx_5521.Ctx(t, __get), _);
+        var var27: ((String) -> Void) = (__lam0: String) -> __anon_8338(__ClosureCtx_5521.Ctx(t, __get), __lam0);
         __get[0] = var27;
         try {
             __get[0](lg);
