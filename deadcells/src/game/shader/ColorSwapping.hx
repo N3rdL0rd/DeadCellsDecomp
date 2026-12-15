@@ -7,7 +7,7 @@ class ColorSwapping extends hxsl.Shader {
 
     public var MAX_COLORS_COUNT__: Int;
     public var colorsCount__: Int;
-    public var sources__: Array<Dynamic>;
+    public var sources__: Array<h3d.Vector>;
     public var targets__: Array<h3d.Vector>;
 
     public function new(colorsData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }>) {
@@ -25,7 +25,7 @@ class ColorSwapping extends hxsl.Shader {
         var colorDataSource: Int;
         var colorDataTarget: Int;
         var colorDataSource2: Int;
-        var sources__2: Array<Dynamic>;
+        var sources__2: Array<h3d.Vector>;
         var var22: Float;
         var var25: Float;
         var var27: Float;
@@ -97,9 +97,8 @@ class ColorSwapping extends hxsl.Shader {
                 return this.sources__;
             case 3:
                 return this.targets__;
-            default:
-                return null;
         }
+        return null;
     }
 
     public override function getParamFloatValue(index: Int): Float {

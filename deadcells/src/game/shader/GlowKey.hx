@@ -391,7 +391,7 @@ class GlowKey extends hxsl.Shader {
             this.colorsCount__ = 0;
             return;
         }
-        if (GlowKey.MAX_COUNT < glowDatas.length) {
+        if (glowDatas.length > GlowKey.MAX_COUNT) {
             tool.log.LogUtils.logError("Trying to set too many colors data. Keeping only the " + GlowKey.MAX_COUNT + " first.", cast { fileName: "src/shader/GlowKey.hx", lineNumber: 101, className: "shader.GlowKey", methodName: "setGlowDatas" });
             var slice2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = glowDatas.slice(0, GlowKey.MAX_COUNT);
             glowDatas = slice2;
