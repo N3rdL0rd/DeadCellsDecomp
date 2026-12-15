@@ -130,7 +130,7 @@ class FrostBow extends tool.weap.BaseBow {
         b.createLight(c, 1.2 * cast(var170, Float), 5.0 * var177, 0.35);
         b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36324(__ClosureCtx_23366.Ctx(b, this), __lam0, __lam1);
         b.onBlock = (__lam0: Bool) -> __anon_36326(__ClosureCtx_23366.Ctx(b, this), __lam0);
-        b.doExtraTail = this.doTail.bind(b);
+        b.doExtraTail = () -> this.doTail(b);
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

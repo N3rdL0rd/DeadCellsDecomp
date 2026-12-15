@@ -118,13 +118,13 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         if (var20 == null) {
             var21 = null;
         } else {
-            var21 = (__anon_6276).bind(var20);
+            var21 = () -> __anon_6276(var20);
         }
         var var22: ((Dynamic) -> Void) = (_setV) -> ghost.set_sprAlpha(cast(_setV, Float));
         if (var22 == null) {
             var23 = null;
         } else {
-            var23 = (__anon_6278).bind(var22, _);
+            var23 = (__lam0: Float) -> __anon_6278(var22, __lam0);
         }
         var _tween: Tween = Tweenie.inlineL357(ghostTw, var21, var23, cast 0, 0.85, 300.0);
         return;
