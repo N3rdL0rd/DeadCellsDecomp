@@ -12,7 +12,7 @@ class TmxObject extends tiled.TmxBaseObject {
     public var flipX: Bool;
     public var flipY: Bool;
     public var shape: tiled.TmxShape;
-    public var points: Array<Dynamic>;
+    public var points: Array<{ var x: Float; var y: Float; }>;
 
     public function new() {
         super();

@@ -3134,7 +3134,7 @@ class Assets {
     }
 
     public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object<Dynamic>): Text {
-        var t: Text = new Text(p, big, null, 1.0, null, null);
+        var t: Text = new Text(p, big, null, null, null, null);
         t.set_textColor(cast(col, Int));
         t.set_text((str != null ? str : Lang.t.untranslated("")));
         return t;
@@ -3362,7 +3362,10 @@ class Assets {
             hxsl.CacheFile.USE_RESOURCE = true;
         }
         var c: hxsl.CacheFile = new hxsl.CacheFile(allowCompile, recompileRT);
-        c.onNewShader = __anon_6036;
+        c.onNewShader = function(r: hxsl.RuntimeShader): Void {
+            var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
+            Assets.onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
+        };
         c.onMissingShader = function(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
         var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromShaderList(shaders);
         Assets.onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
@@ -3724,10 +3727,6 @@ class Assets {
         new ui.Console();
     }
 
-    public static function __anon_6036(r: hxsl.RuntimeShader): Void {
-        var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
-        Assets.onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
-    }
 }
 
 class AssetsLibManager {

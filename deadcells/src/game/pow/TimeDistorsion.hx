@@ -53,7 +53,8 @@ class TimeDistorsion extends Power {
         }
         super.setDurationS(cast(item2._itemData.props.duration, Float));
         Audio.ME.fadeTimeDistortEffect(1.0);
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_timedist_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var lAudio = this.owner._level.lAudio;
+        lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_timedist_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function shouldChangeLevelWithHero(): Bool {

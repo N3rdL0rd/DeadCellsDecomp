@@ -44,10 +44,9 @@ class FlashLight {
             if (!e.active) {
                 return e;
             }
-            if (oldest != null && oldest.createTime <= e.createTime) {
-                continue;
+            if (oldest == null || oldest.createTime > e.createTime) {
+                oldest = e;
             }
-            oldest = e;
         }
         return oldest;
     }

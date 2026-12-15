@@ -244,7 +244,9 @@ class Boot extends hxd.App {
         }
         this.speed = spd;
         this.delayer.cancelById("slowMo");
-        this.delayer.addS("slowMo", () -> this.speed = 1.0, durationS);
+        this.delayer.addS("slowMo", function(): Void {
+            this.speed = 1.0;
+        }, durationS);
     }
 
     public function slowMoTweenie(durationStart: Float, durationSlow: Float, durationEnd: Float, spd: Float, easeStart: TType, easeEnd: TType): Void {

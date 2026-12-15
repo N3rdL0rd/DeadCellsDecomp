@@ -16,7 +16,7 @@ typedef DifficultyInfo = {
     var goldRatio: Float;
     @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; };
     @:optional var id: String;
-    @:optional var levelSettings: Array<Dynamic>;
+    @:optional var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; @:optional var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>;
     var levelsWithCursedMobsCap: Int;
     var maxUpLevelForStartItems: Int;
     @:optional var minAmuletLevel: Null<Int>;

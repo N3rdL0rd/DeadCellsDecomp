@@ -3793,33 +3793,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getHighestAffectValue(x: Int): Float {
-        var eVal: Float;
-        var var10: Float;
         var v: Float = 0.0;
         for (e in (cast this.affects[x] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
-            eVal = e.val;
-            if (eVal < v) {
-                var10 = v;
-            } else {
-                var10 = eVal;
-            }
-            v = var10;
+            v = e.val < v ? v : e.val;
         }
         return v;
     }
 
     public function getHighestAffectDurationF(x: Int): Float {
-        var eT: Float;
-        var var10: Float;
         var v: Float = 0.0;
         for (e in (cast this.affects[x] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
-            eT = e.t;
-            if (eT < v) {
-                var10 = v;
-            } else {
-                var10 = eT;
-            }
-            v = var10;
+            v = e.t < v ? v : e.t;
         }
         return v;
     }
@@ -3827,15 +3811,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function getShortestAffect(x: Null<Int>, xArray: Array<Dynamic>): { var a: Int; var t: Float; var uniqId: Int; var val: Float; } {
         var ret: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = null;
         var list: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast (xArray != null ? xArray : this.affects[cast(x, Int)]);
-        var varArr12_3830 = list;
-        var varI12_3830: Int = 0;
-        while (true) {
-            if (varI12_3830 >= varArr12_3830.length) break;
-            var e = varArr12_3830[varI12_3830++];
-            if (ret != null && !(e.t < ret.t)) {
-                continue;
+        for (e in list) {
+            if (ret == null || e.t < ret.t) {
+                ret = e;
             }
-            ret = e;
         }
         return ret;
     }
@@ -3863,7 +3842,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return null;
     }
 
-    public function getAllAffects(): Array<Dynamic> {
+    public function getAllAffects(): Array<Array<Affect>> {
         return this.affects;
     }
 

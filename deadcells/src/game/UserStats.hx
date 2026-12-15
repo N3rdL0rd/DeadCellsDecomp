@@ -608,13 +608,13 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function checkGreaterQuantityGold(): Void {
-        if (pr.Game.ME != null && this.greaterQuantityGold < pr.Game.ME.data.money) {
+        if (pr.Game.ME != null && pr.Game.ME.data.money > this.greaterQuantityGold) {
             this.greaterQuantityGold = pr.Game.ME.data.money;
         }
     }
 
     public function checkGreaterQuantityCell(): Void {
-        if (pr.Game.ME != null && this.greaterQuantityCell < pr.Game.ME.hero.cells) {
+        if (pr.Game.ME != null && pr.Game.ME.hero.cells > this.greaterQuantityCell) {
             this.greaterQuantityCell = pr.Game.ME.hero.cells;
         }
     }
