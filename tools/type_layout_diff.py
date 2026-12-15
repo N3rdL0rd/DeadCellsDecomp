@@ -110,7 +110,7 @@ def main() -> None:
             }
         )
 
-    rows.sort(key=lambda r: (r["shifted_fields"] + r["shifted_protos"], r["class"]), reverse=False)
+    rows.sort(key=lambda r: (r["shifted_fields"] + r["shifted_protos"], r["class"]), reverse=True)
     reordered = [r for r in rows if r["fields"] == "reordered" or r["protos"] == "reordered"]
     content = [r for r in rows if r["fields"] == "content" or r["protos"] == "content"]
     print(f"{len(rows)} differing layouts: {len(reordered)} pure reorders, {len(content)} member-content changes")
