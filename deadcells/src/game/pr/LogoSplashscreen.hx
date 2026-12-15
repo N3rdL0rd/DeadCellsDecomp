@@ -6,9 +6,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_20480 {
-    Ctx(arg0: Float, arg1: pr.LogoSplashscreen);
-}
 
 class LogoSplashscreen extends Process {
     public static var BG: Int = 1184281;
@@ -23,7 +20,6 @@ class LogoSplashscreen extends Process {
     public var delay: Float;
     public var heightOffset: Int;
     public var tween: Tween;
-    public var frame: Int;
 
     public function new(delay: Float = 1.4) {
         this.frame = 0;
@@ -126,7 +122,33 @@ class LogoSplashscreen extends Process {
         var var7: ((Dynamic) -> Void) = (_setV) -> this.logoMT.alpha = cast(_setV, Float);
         var8 = var7;
         var _tween: Tween = tw2.create_(var6, var8, cast 1, 0.0, TType.TEaseOut, 500.0);
-        this.tween = _tween.end((__anon_34262).bind(__ClosureCtx_20480.Ctx(tweenDuration, this)));
+        this.tween = _tween.end(function(): Void {
+
+        var var6: (Void -> Float);
+        var var8: ((Float) -> Void);
+        this.onResize();
+        var tw2: Tweenie = this.tw;
+        var var5: (Void -> Dynamic) = () -> this.logoEvilEmpire.alpha;
+        if (var5 == null) {
+            var6 = null;
+        } else {
+            var6 = () -> cast(var5(), Float);
+        }
+        var var7: ((Dynamic) -> Void) = (this_) -> this.logoEvilEmpire.alpha = cast(this_, Float);
+        var8 = var7;
+        var _tween: Tween = tw2.create_(var6, var8, cast 0, 1.0, TType.TEaseIn, 500.0);
+        this.tween = _tween.end(function() {
+        this.secondLogo = true;
+        this.delayer.addS(null, function() {
+        if (this.ready) {
+            this.next(null);
+        } else {
+            this.nextWhenReady = true;
+        }
+        }, this.delay + tweenDuration);
+    });
+    
+        });
     }
 
     public function displaySecondLogoInstant(): Void {
@@ -232,29 +254,6 @@ class LogoSplashscreen extends Process {
     public dynamic function nextProcess(): Void {
     }
 
-    public static function __anon_34262(tweenDuration: __ClosureCtx_20480): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).onResize();
-        var tw2: Tweenie = (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).tw;
-        var var5: (Void -> Dynamic) = () -> (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).logoEvilEmpire.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (this_) -> (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).logoEvilEmpire.alpha = cast(this_, Float);
-        var8 = var7;
-        var _tween: Tween = tw2.create_(var6, var8, cast 0, 1.0, TType.TEaseIn, 500.0);
-        (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).tween = _tween.end(function() {
-        (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).secondLogo = true;
-        (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).delayer.addS(null, function() {
-        if ((switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).ready) {
-            (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).next(null);
-        } else {
-            (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).nextWhenReady = true;
-        }
-        }, (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(_, __param): __param; }).delay + (switch (tweenDuration) { case __ClosureCtx_20480.Ctx(__param, _): __param; }));
-    });
-    }
+    public var frame: Int;
+
 }

@@ -533,7 +533,11 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 var199 = 4 + Std.random(5);
                 while (i < var199) {
                     i++;
-                    this.delayer.addS(null, (__anon_34496).bind(__ClosureCtx_20547.Ctx(this.addCrow, x + Math.random() * 50.0, y + Math.random() * 100.0 * (Std.random(2) * 2 - 1), Math.random() * 0.1)), Math.random() * 0.3);
+                    this.delayer.addS(null, function(): Void {
+
+        this.addCrow(1380379, x + Math.random() * 50.0, y + Math.random() * 100.0 * (Std.random(2) * 2 - 1), -1, 0.2, Math.random() * 0.1, false);
+    
+        }, Math.random() * 0.3);
                 }
             } else {
                 x = 256.0 + Math.random() * 294.0;
@@ -544,7 +548,11 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 var239 = 4 + Std.random(5);
                 while (i < var239) {
                     i++;
-                    this.delayer.addS(null, (__anon_34497).bind(__ClosureCtx_20550.Ctx(this.addCrow, x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), y + Math.random() * 30.0 * (Std.random(2) * 2 - 1), var5, vy)), Math.random() * 0.3);
+                    this.delayer.addS(null, function(): Void {
+
+        this.addCrow(5446174, x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), y + Math.random() * 30.0 * (Std.random(2) * 2 - 1), var5, vy, 0.4, true);
+    
+        }, Math.random() * 0.3);
                 }
             }
         }
@@ -763,7 +771,85 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var var127: Float = Math.random() * 2.0;
         var dx: Float = dir * (5.0 + var127) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
-        super.createChildProcess((__anon_34498).bind(__ClosureCtx_20553.Ctx(spdMul, e, dx, dy, this), _), function(p: Process) {
+        super.createChildProcess(function(e_p: Process): Void {
+
+        var frameData2: FrameData;
+        var realX2: Float;
+        var realY2: Float;
+        var realWid2: Float;
+        var realHei2: Float;
+        var var25: h2d.col.IPoint;
+        var rawTileWidth: Float;
+        var rawTileHeight: Float;
+        var var33: Bool;
+        var var2: HSprite = e;
+        var alpha2: Float = var2.alpha;
+        var var36: Float = (1.0 - e.alpha) * 0.04;
+        var2.alpha = alpha2 + var36 * this.tmod;
+        var var40: HSprite = e;
+        var var57: Float = var40.x + spdMul[0] * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+        var40.posChanged = true;
+        var40.x = var57;
+        var var58: HSprite = e;
+        var var82: Float = var58.y + spdMul[0] * dy * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+        var58.posChanged = true;
+        var58.y = var82;
+        var var84: HSprite = e;
+        var var96: Float = var84.y + 0.5 * Math.cos(this.ftime * 0.2) * this.tmod;
+        var84.posChanged = true;
+        var84.y = var96;
+        var var98: Array<Float> = spdMul;
+        var var104: Float = var98[0];
+        var var106: Float = spdMul[0];
+        var var112: ClassicTitleScreenBg = this;
+        var98[0] = var104 + (1.0 - var106) * 0.025 * var112.tmod;
+        var x2: Float = e.x;
+        if (!(-20.0 >= x2)) {
+            var x3: Float = e.x;
+            var bg2: HSprite = this.bg;
+            if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
+                frameData2 = bg2.frameData;
+                bg2.rawTile.setPosition(frameData2.x, frameData2.y);
+                bg2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                realX2 = frameData2.realX;
+                realY2 = frameData2.realY;
+                realWid2 = frameData2.realWid;
+                realHei2 = frameData2.realHei;
+                var25 = new h2d.col.IPoint();
+                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                    var25.x = -Std.int(bg2.pivot.coordX + realX2);
+                    var25.y = -Std.int(bg2.pivot.coordY + realY2);
+                } else {
+                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                        var25.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
+                        var25.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
+                    }
+                }
+            } else {
+                rawTileWidth = bg2.rawTile.width;
+                rawTileHeight = bg2.rawTile.height;
+                var25 = new h2d.col.IPoint();
+                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                    var25.x = -Std.int(bg2.pivot.coordX);
+                    var25.y = -Std.int(bg2.pivot.coordY);
+                } else {
+                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                        var25.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
+                        var25.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
+                    }
+                }
+            }
+            bg2.rawTile.dx = var25.x;
+            bg2.rawTile.dy = var25.y;
+            var33 = x3 >= bg2.rawTile.width + 20.0;
+        } else {
+            var33 = true;
+        }
+        if (var33) {
+            e_p.destroyed = true;
+        }
+    
+        }, function(p: Process) {
         if (e != null && e.parent != null) {
             e.parent.removeChild(e);
         }
@@ -1507,89 +1593,6 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         }
     }
 
-    public static function __anon_34496(f: __ClosureCtx_20547): Void {
-        (switch (f) { case __ClosureCtx_20547.Ctx(__param, _, _, _): __param; })(1380379, (switch (f) { case __ClosureCtx_20547.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_20547.Ctx(_, _, __param, _): __param; }), -1, 0.2, (switch (f) { case __ClosureCtx_20547.Ctx(_, _, _, __param): __param; }), false);
-    }
 
-    public static function __anon_34497(f: __ClosureCtx_20550): Void {
-        (switch (f) { case __ClosureCtx_20550.Ctx(__param, _, _, _, _): __param; })(5446174, (switch (f) { case __ClosureCtx_20550.Ctx(_, __param, _, _, _): __param; }), (switch (f) { case __ClosureCtx_20550.Ctx(_, _, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_20550.Ctx(_, _, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_20550.Ctx(_, _, _, _, __param): __param; }), 0.4, true);
-    }
 
-    public static function __anon_34498(spdMul: __ClosureCtx_20553, e: Process): Void {
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var25: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var33: Bool;
-        var var2: HSprite = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, __param, _, _, _): __param; });
-        var alpha2: Float = var2.alpha;
-        var var36: Float = (1.0 - (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, __param, _, _, _): __param; }).alpha) * 0.04;
-        var2.alpha = alpha2 + var36 * (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).tmod;
-        var var40: HSprite = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, __param, _, _, _): __param; });
-        var var57: Float = var40.x + (switch (spdMul) { case __ClosureCtx_20553.Ctx(__param, _, _, _, _): __param; })[0] * (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, __param, _, _): __param; }) * (0.9 + 0.1 * Math.cos((switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).ftime * 0.03)) * (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).tmod;
-        var40.posChanged = true;
-        var40.x = var57;
-        var var58: HSprite = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, __param, _, _, _): __param; });
-        var var82: Float = var58.y + (switch (spdMul) { case __ClosureCtx_20553.Ctx(__param, _, _, _, _): __param; })[0] * (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, __param, _): __param; }) * (0.9 + 0.1 * Math.cos((switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).ftime * 0.03)) * (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).tmod;
-        var58.posChanged = true;
-        var58.y = var82;
-        var var84: HSprite = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, __param, _, _, _): __param; });
-        var var96: Float = var84.y + 0.5 * Math.cos((switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).ftime * 0.2) * (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).tmod;
-        var84.posChanged = true;
-        var84.y = var96;
-        var var98: Array<Float> = (switch (spdMul) { case __ClosureCtx_20553.Ctx(__param, _, _, _, _): __param; });
-        var var104: Float = var98[0];
-        var var106: Float = (switch (spdMul) { case __ClosureCtx_20553.Ctx(__param, _, _, _, _): __param; })[0];
-        var var112: ClassicTitleScreenBg = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; });
-        var98[0] = var104 + (1.0 - var106) * 0.025 * var112.tmod;
-        var x2: Float = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, __param, _, _, _): __param; }).x;
-        if (!(-20.0 >= x2)) {
-            var x3: Float = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, __param, _, _, _): __param; }).x;
-            var bg2: HSprite = (switch (spdMul) { case __ClosureCtx_20553.Ctx(_, _, _, _, __param): __param; }).bg;
-            if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
-                frameData2 = bg2.frameData;
-                bg2.rawTile.setPosition(frameData2.x, frameData2.y);
-                bg2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                realX2 = frameData2.realX;
-                realY2 = frameData2.realY;
-                realWid2 = frameData2.realWid;
-                realHei2 = frameData2.realHei;
-                var25 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
-                    var25.x = -Std.int(bg2.pivot.coordX + realX2);
-                    var25.y = -Std.int(bg2.pivot.coordY + realY2);
-                } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
-                        var25.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
-                        var25.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
-                    }
-                }
-            } else {
-                rawTileWidth = bg2.rawTile.width;
-                rawTileHeight = bg2.rawTile.height;
-                var25 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
-                    var25.x = -Std.int(bg2.pivot.coordX);
-                    var25.y = -Std.int(bg2.pivot.coordY);
-                } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
-                        var25.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
-                        var25.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
-                    }
-                }
-            }
-            bg2.rawTile.dx = var25.x;
-            bg2.rawTile.dy = var25.y;
-            var33 = x3 >= bg2.rawTile.width + 20.0;
-        } else {
-            var33 = true;
-        }
-        if (var33) {
-            e.destroyed = true;
-        }
-    }
 }

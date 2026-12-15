@@ -86,8 +86,13 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                 throw "nope, should be disp.AncientTemple";
             }
             this.lvl.cm.__beginNewQueue();
-            this.lvl.cm.__add(__anon_34064, 1000, null);
-            this.lvl.cm.__add(() -> this.isOpened = true, 0, null);
+            this.lvl.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+            this.lvl.cm.__add(function(): Void {
+        this.isOpened = true;
+    }, 0, null);
             this.lvl.cm.__add(function() {
         var var2: Null<Float> = 0.5;
         var var4: Null<Float> = 0.25;
@@ -99,11 +104,22 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         }
         this.lvl.fx.customMask(16744448, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
     }, 0, null);
-            this.lvl.cm.__add(() -> this.lvl.viewport.shakeS(0.0, 1.0, 5.5), 0, null);
-            this.lvl.cm.__add(() -> disp.switchColors(this.isOpened), 0, null);
-            this.lvl.cm.__add(() -> this.lvl.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-            this.lvl.cm.__add(__anon_34070, 5500, null);
-            this.lvl.cm.__add(() -> Audio.ME.playMusic(tool.MusicManager.get("templecutpart2", null), null), 0, null);
+            this.lvl.cm.__add(function(): Void {
+        this.lvl.viewport.shakeS(0.0, 1.0, 5.5);
+    }, 0, null);
+            this.lvl.cm.__add(function(): Void {
+        disp.switchColors(this.isOpened);
+    }, 0, null);
+            this.lvl.cm.__add(function(): Void {
+        this.lvl.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+            this.lvl.cm.__add(function(): Void {
+
+    
+        }, 5500, null);
+            this.lvl.cm.__add(function(): Void {
+        Audio.ME.playMusic(tool.MusicManager.get("templecutpart2", null), null);
+    }, 0, null);
             for (atd in (cast pr.Level.inlineL41(this.lvl.entitiesByClass, 9227) : Array<en.inter.door.ATDoor>)) {
                 atd.toggle();
             }
@@ -187,9 +203,5 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         this.isOpened = input2.get(inPos2) != 0;
     }
 
-    public static function __anon_34064(): Void {
-    }
 
-    public static function __anon_34070(): Void {
-    }
 }

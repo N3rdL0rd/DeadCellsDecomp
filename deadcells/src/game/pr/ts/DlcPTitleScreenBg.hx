@@ -1561,8 +1561,16 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         if (this.gameOverVersion) {
             count = 3000;
             this.createBatPack(x, y, Std.int((cast 3000) * 0.1));
-            this.delayer.addS(null, (__anon_34500).bind(__ClosureCtx_8229.Ctx(this.createBatPack, x, y, Std.int(count * 0.3))), 0.4);
-            this.delayer.addS(null, (__anon_34501).bind(__ClosureCtx_8229.Ctx(this.createBatPack, x, y, Std.int(count * 0.6))), 0.8);
+            this.delayer.addS(null, function(): Void {
+
+        this.createBatPack(x, y, Std.int(count * 0.3));
+    
+        }, 0.4);
+            this.delayer.addS(null, function(): Void {
+
+        this.createBatPack(x, y, Std.int(count * 0.6));
+    
+        }, 0.8);
         } else {
             count = 3 + Std.random(4);
             this.createBatPack(x, y, count);
@@ -1711,7 +1719,33 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var var128: Float = Math.random() * 2.0;
         var dx: Float = dir * (5.0 + var128) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
-        super.createChildProcess((__anon_34502).bind(__ClosureCtx_20564.Ctx(spdMul, e, dx, dy, this), _), function(p: Process) {
+        super.createChildProcess(function(e_p: Process): Void {
+
+        var var2: HSprite = e;
+        var var32: Float = var2.x + spdMul[0] * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+        var2.posChanged = true;
+        var2.x = var32;
+        if (!this.gameOverVersion) {
+            var var35: HSprite = e;
+            var var59: Float = var35.y + spdMul[0] * dy * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+            var35.posChanged = true;
+            var35.y = var59;
+        }
+        var var61: HSprite = e;
+        var var73: Float = var61.y + 0.5 * Math.cos(this.ftime * 0.2) * this.tmod;
+        var61.posChanged = true;
+        var61.y = var73;
+        var var75: Array<Float> = spdMul;
+        var var81: Float = var75[0];
+        var var83: Float = spdMul[0];
+        var var89: DlcPTitleScreenBg = this;
+        var75[0] = var81 + (1.0 - var83) * 0.025 * var89.tmod;
+        var x2: Float = e.x;
+        if (x2 <= -20.0) {
+            e_p.destroyed = true;
+        }
+    
+        }, function(p: Process) {
         if (e != null && e.parent != null) {
             e.parent.removeChild(e);
         }
@@ -2418,37 +2452,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
     }
 
-    public static function __anon_34500(f: __ClosureCtx_8229): Void {
-        (switch (f) { case __ClosureCtx_8229.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_8229.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, _, __param): __param; }));
-    }
 
-    public static function __anon_34501(f: __ClosureCtx_8229): Void {
-        (switch (f) { case __ClosureCtx_8229.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_8229.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, _, __param): __param; }));
-    }
 
-    public static function __anon_34502(spdMul: __ClosureCtx_20564, e: Process): Void {
-        var var2: HSprite = (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, __param, _, _, _): __param; });
-        var var32: Float = var2.x + (switch (spdMul) { case __ClosureCtx_20564.Ctx(__param, _, _, _, _): __param; })[0] * (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, __param, _, _): __param; }) * (0.9 + 0.1 * Math.cos((switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; }).ftime * 0.03)) * (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; }).tmod;
-        var2.posChanged = true;
-        var2.x = var32;
-        if (!(switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; }).gameOverVersion) {
-            var var35: HSprite = (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, __param, _, _, _): __param; });
-            var var59: Float = var35.y + (switch (spdMul) { case __ClosureCtx_20564.Ctx(__param, _, _, _, _): __param; })[0] * (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, __param, _): __param; }) * (0.9 + 0.1 * Math.cos((switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; }).ftime * 0.03)) * (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; }).tmod;
-            var35.posChanged = true;
-            var35.y = var59;
-        }
-        var var61: HSprite = (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, __param, _, _, _): __param; });
-        var var73: Float = var61.y + 0.5 * Math.cos((switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; }).ftime * 0.2) * (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; }).tmod;
-        var61.posChanged = true;
-        var61.y = var73;
-        var var75: Array<Float> = (switch (spdMul) { case __ClosureCtx_20564.Ctx(__param, _, _, _, _): __param; });
-        var var81: Float = var75[0];
-        var var83: Float = (switch (spdMul) { case __ClosureCtx_20564.Ctx(__param, _, _, _, _): __param; })[0];
-        var var89: DlcPTitleScreenBg = (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, _, _, _, __param): __param; });
-        var75[0] = var81 + (1.0 - var83) * 0.025 * var89.tmod;
-        var x2: Float = (switch (spdMul) { case __ClosureCtx_20564.Ctx(_, __param, _, _, _): __param; }).x;
-        if (x2 <= -20.0) {
-            e.destroyed = true;
-        }
-    }
 }

@@ -166,7 +166,15 @@ class TitleScreen extends Pkg_ui_Process {
             p.text(GetText.inlineL113(Lang.t, "Vous pouvez jouer sur une nouvelle sauvegarde ou relancer le jeu après avoir vérifié vos paramètres.", null), null);
         } else {
             if (wasEnabled == false && cloudEnabled && tool.File.canTransfer()) {
-                new Confirmation(null, GetText.inlineL113(Lang.t, "Steam Cloud est maintenant activé, mais votre précédente sauvegarde a été effectuée en local.\nSouhaitez-vous continuer avec Steam Cloud ?", null), __anon_34271, () -> Cloud.enable(false), null, null, null);
+                new Confirmation(null, GetText.inlineL113(Lang.t, "Steam Cloud est maintenant activé, mais votre précédente sauvegarde a été effectuée en local.\nSouhaitez-vous continuer avec Steam Cloud ?", null), function(): Void {
+
+        tool.File.saveSteamCloudStatus();
+        new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), () -> tool.File.transferLocalToCloud(), function(): Void {
+
+    
+        }, null, null, null);
+    
+        }, () -> Cloud.enable(false), null, null, null);
             }
         }
         if (Sys.args().indexOf("--customGameEditor", null) != -1) {
@@ -398,13 +406,17 @@ class TitleScreen extends Pkg_ui_Process {
         var slotName: String = GetText.inlineL113(Lang.t, "Slot ::index::", { _index: cast(Main.ME.options.curSlot, Int) + 1 });
         this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde : ::name::", { _name: slotName }), this.saveMenu, null, null);
         if (Main.canOpenURL()) {
-            this.addMenu(GetText.inlineL113(Lang.t, "Notes de mise à jour", null), () -> Main.openURL("https://dead-cells.com/patchnotes/" + Main.GAME_VERSION), null, null);
+            this.addMenu(GetText.inlineL113(Lang.t, "Notes de mise à jour", null), function() {
+                Main.openURL("https://dead-cells.com/patchnotes/" + Main.GAME_VERSION);
+            }, null, null);
         }
         if (tool.DLC.canShowStore()) {
             var addonText: String = GetText.inlineL113(Lang.t, "Contenu additionnel || PC terminology for DLC", null);
             this.addMenu(addonText, () -> this.showDLCs(), null, null, 16768512);
         }
-        this.addMenu(GetText.inlineL113(Lang.t, "Quitter le jeu", null), () -> Boot.exit(), null, null);
+        this.addMenu(GetText.inlineL113(Lang.t, "Quitter le jeu", null), function() {
+            Boot.exit();
+        }, null, null);
         this.news.onMove = function() {
         if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer)) {
             this.selectNews(true);
@@ -501,7 +513,11 @@ class TitleScreen extends Pkg_ui_Process {
             }
             this.addMenu(var99, var100, var105, null);
             var customIsEnabled: Bool = this.user != null && this.user.canPlayCustomGame();
-            var var112: (Void -> Void) = (__anon_34307).bind(this.customModeMenu);
+            var var112: (Void -> Void) = function(): Void {
+
+        (this.customModeMenu)(false);
+    
+        };
             var var117: String = GetText.inlineL113(Lang.t, "Mode personnalisé", null);
             if (customIsEnabled) {
                 var118 = null;
@@ -535,7 +551,10 @@ class TitleScreen extends Pkg_ui_Process {
             }
             this.addMenu(GetText.inlineL113(Lang.t, "Défi Quotidien", null), () -> this.close(() -> Main.ME.launchGame(LaunchMode.NewScoringGame, false, 0.8)), help, scoreEnabled);
         } else {
-            this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde inaccessible", null), __anon_34311, GetText.inlineL113(Lang.t, "Cette sauvegarde nécessite une version plus récente du jeu.", null), null);
+            this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde inaccessible", null), function(): Void {
+
+    
+        }, GetText.inlineL113(Lang.t, "Cette sauvegarde nécessite une version plus récente du jeu.", null), null);
         }
         if (this.menuItems.length > 0) {
             this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
@@ -664,7 +683,10 @@ class TitleScreen extends Pkg_ui_Process {
 
     public function confirmNewGame(custom: Bool): Void {
         var var4: (Void -> Void) = this.startNewGame.bind(custom);
-        new Confirmation(this, ((GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)), var4, __anon_34469, null, null, null);
+        new Confirmation(this, ((GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)), var4, function(): Void {
+
+    
+        }, null, null, null);
     }
 
     public function addMenu(str: String, cb: (Void -> Void), help: String, isEnable: Null<Bool> = true, color: Int = 16777215): { var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; } {
@@ -2434,21 +2456,8 @@ class TitleScreen extends Pkg_ui_Process {
         this.padWarning.alpha = 0.85 + var383;
     }
 
-    public static function __anon_34271(): Void {
-        tool.File.saveSteamCloudStatus();
-        new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), () -> tool.File.transferLocalToCloud(), __anon_34275, null, null, null);
-    }
 
-    public static function __anon_34275(): Void {
-    }
 
-    public static function __anon_34307(f: ((Bool) -> Void)): Void {
-        f(false);
-    }
 
-    public static function __anon_34311(): Void {
-    }
 
-    public static function __anon_34469(): Void {
-    }
 }

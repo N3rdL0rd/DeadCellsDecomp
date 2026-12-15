@@ -98,9 +98,6 @@ import steam.Api;
 import ui.Process as Pkg_ui_Process;
 import ui.hud.MiniMap;
 
-enum __ClosureCtx_20461 {
-    Ctx(arg0: Bool, arg1: Array<Dynamic>, arg2: ((Bool, Float, Bool, Array<Dynamic>) -> Void));
-}
 
 @entitiesByClassUsed(40423, 26113, 63942, 35936, 43084, 62401, 40893, 6950, 14796, 6565, 40219, 17578, 40487, 53828, 50208, 65130, 34100, 35699, 24919, 31357, 13045, 28900, 40139, 17725, 55332, 36422, 43653, 8361, 13170, 8735, 8914, 15555, 42996, 60101, 53100, 29468, 43454, 59993, 39194, 23316, 33887, 11511, 47958, 35982, 16616, 13726, 64573, 46303, 31246, 62075, 35335, 57687, 12691, 47246, 7928, 44161, 25270, 34558, 14634, 33982, 36676, 18300, 12619, 34212, 41524, 20797, 52880, 17814, 38651, 31269, 56619, 38199, 4391, 22462, 16132, 19444, 29422, 5471, 4550, 58390, 60887, 60619, 48490, 59846, 50608, 63310, 38784, 21542, 8961, 24790, 40569, 47065, 19054, 54831, 40602, 37380, 51661, 60421, 32011, 29730, 20446, 24519, 44218, 64804, 13827, 19859, 12534, 63440, 64105, 30847, 28307, 9227, 54511, 3929, 35915, 35400, 34542, 5789, 33156, 18328, 51492, 7136, 56485, 1386, 11020, 46206, 29558, 32699, 26073, 65409, 55878, 48324, 3848, 23651, 63211, 4310, 35861, 45184, 43511, 31900, 56343, 151, 52764, 43886, 14369, 46930, 21201, 56468, 37908, 60264, 56837, 9440, 47407, 35390, 776, 51275, 6498, 53571, 63654, 30924, 24137, 47871, 9101, 53044, 27191, 53248, 22099, 32866, 28006, 55333, 35093, 1036, 10295, 51765, 27854, 21430, 42100, 44356, 63924, 31092, 54953, 36249, 33199, 8566, 23410, 12895, 23388, 37167, 14325, 3370, 940, 39940, 41031, 44837, 58953, 56728, 584, 16736, 39158, 52045, 6106, 48197, 25094, 11059, 32068, 37352, 35645, 41441, 47977, 17969, 60929, 45246, 27931, 8781, 40955, 15413, 23126, 19478, 51893, 36999, 31366, 62480, 1428, 26020, 30318, 38538) class Level extends Process implements hxbit.Serializable {
     public static var ENTITIES_CLIDS: Array<Int>;
@@ -122,7 +119,7 @@ enum __ClosureCtx_20461 {
     public var critters: Array<Critter>;
     public var splatters: Array<Splatter>;
     public var nbTeleportOpened: Int;
-    public var entitiesByClass: haxe.ds.IntMap<Array<Dynamic>>;
+    public var entitiesByClass: haxe.ds.IntMap<Array<Entity>>;
     public var entityLights: Array<tool.EntityLight>;
     public var loreManagers: Array<LoreManager>;
     public var areaAffects: Array<tool.LevelAreaAffect>;
@@ -175,6 +172,8 @@ enum __ClosureCtx_20461 {
     public var freezeIdCooldown: Int;
     public var newViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
     public var isCursed: Bool;
+    public dynamic function onMusicInitialized(): Void {
+    }
     public var isBlur: Bool;
     public var listCurrentQuadElements: Array<Entity>;
     public var oldMouseX: Float;
@@ -1389,7 +1388,7 @@ enum __ClosureCtx_20461 {
         if (this.viewport == null) {
             this.viewport = new Viewport(this);
         }
-        this.entitiesByClass = new haxe.ds.IntMap<Array<Dynamic>>();
+        this.entitiesByClass = new haxe.ds.IntMap<Array<Entity>>();
         if (pr.Level.ENTITIES_CLIDS == null) {
             var m: Array<Dynamic> = (haxe.rtti.Meta.getType(pr.Level) : Dynamic).entitiesByClassUsed;
             var var188: Array<Int> = ([] : Array<Int>);
@@ -2123,19 +2122,12 @@ enum __ClosureCtx_20461 {
     }
 
     public function loadReverb(): Void {
-        var var9: Float;
         if (this.map.biome.reverbKind == null) {
             Audio.ME.setReverb(null);
         } else {
             var preset: hxd.snd.effect.ReverbPreset = this.getReverbPreset(cast(this.map.biome.reverbKind, Int));
             Audio.ME.setReverb(preset);
-            var var17: Audio = Audio.ME;
-            if (this.map.biome.reverbMix != null) {
-                var9 = cast(this.map.biome.reverbMix, Float);
-            } else {
-                var9 = 0.5;
-            }
-            var17.set_reverbMix(var9);
+            Audio.ME.set_reverbMix(this.map.biome.reverbMix != null ? cast(this.map.biome.reverbMix, Float) : 0.5);
         }
     }
 
@@ -2298,7 +2290,7 @@ enum __ClosureCtx_20461 {
             this.savedEntities.push(e);
         }
         for (clid in e.getEntityCLIDS()) {
-            a = cast this.entitiesByClass.get(clid);
+            a = this.entitiesByClass.get(clid);
             if (a != null) {
                 a.push(e);
             }
@@ -2306,7 +2298,7 @@ enum __ClosureCtx_20461 {
     }
 
     public function unregisterEntity(e: Entity): Void {
-        var a: Array<Dynamic>;
+        var a: Array<Entity>;
         if (e._level != this) {
             throw "Entity not registered on this level";
         }
@@ -2404,7 +2396,7 @@ enum __ClosureCtx_20461 {
     public function afterBossRushEnd(failed: Bool): Void {
         var gcm: UnlockBRDoor;
         if (!failed) {
-            var npc: en.inter.npc.BossRushNPC = (pr.Level.inlineL41(this.entitiesByClass, 40602) : Array<Dynamic>)[0];
+            var npc: en.inter.npc.BossRushNPC = (pr.Level.inlineL41(this.entitiesByClass, 40602) : Array<en.inter.npc.BossRushNPC>)[0];
             if (npc != null) {
                 this.game.hero.setPosPixel((npc.cx + npc.xr) * 24.0 - 96.0, (npc.cy + npc.yr) * 24.0 - npc.hei * 0.5);
                 this.viewport.jumpToTarget();
@@ -2416,7 +2408,9 @@ enum __ClosureCtx_20461 {
             if (data.newGameMode != null) {
                 gcm = new UnlockBRDoor(this.game.hero, cast(data.newGameMode, Int));
                 if (data.unlockCustomMode) {
-                    gcm.onDisposeCb = () -> new UnlockCustomBRDoor(this.game.hero);
+                    gcm.onDisposeCb = function() {
+                        new UnlockCustomBRDoor(this.game.hero);
+                    };
                 }
             } else {
                 if (data.unlockCustomMode) {
@@ -2547,7 +2541,7 @@ enum __ClosureCtx_20461 {
                     boss2.onDirChange(-1);
                 }
                 boss2.dir = -1;
-                cm = (pr.Level.inlineL41(this.entitiesByClass, 53044) : Array<Dynamic>)[0];
+                cm = (pr.Level.inlineL41(this.entitiesByClass, 53044) : Array<en.inter.CureMachine>)[0];
                 this.boss.setPosCase(cm.cx - 8, cm.cy, null, null);
             }
         }
@@ -4327,10 +4321,33 @@ enum __ClosureCtx_20461 {
             duration = 99999.0;
         }
         new hl.NativeArray<Entity>(0);
+        var isAffected = function(var0: Entity, var1: Array<Dynamic>): Bool {
+        for (var4 in var1) {
+            if ((Std.is(var0, var4) ? var0 : null) != null) {
+                return true;
+            }
+        }
+        return false;
+    };
+        var applyFreeze = function(var0: Bool, var1: Float, var2: Bool, var3: Array<Dynamic>): Void {
+        for (var7 in (cast var3 : Array<Entity>)) {
+            if (var0) {
+                if (var2 && var7.spr != null) {
+                    var7.spr.get_anim().suspendForF(60.0 * var1);
+                }
+                var7.isFreeze = true;
+            } else {
+                if (var2 && var7.spr != null) {
+                    var7.spr.get_anim().suspendForF(0.0);
+                }
+                var7.isFreeze = false;
+            }
+        }
+    };
         if (affectedTypes != null) {
             var19 = ([] : Array<Entity>);
             for (var23 in this.entities) {
-                if (__anon_34252(var23, cast affectedTypes)) {
+                if (isAffected(var23, cast affectedTypes)) {
                     var19.push(var23);
                 }
             }
@@ -4339,7 +4356,7 @@ enum __ClosureCtx_20461 {
             if (ignoredTypes != null) {
                 var19 = ([] : Array<Entity>);
                 for (var53 in this.entities) {
-                    if (!__anon_34252(var53, cast ignoredTypes)) {
+                    if (!isAffected(var53, cast ignoredTypes)) {
                         var19.push(var53);
                     }
                 }
@@ -4349,12 +4366,16 @@ enum __ClosureCtx_20461 {
                 var45 = var19;
             }
         }
-        __anon_34253(true, duration, freezeAnim, var19);
+        applyFreeze(true, duration, freezeAnim, var19);
         if (duration > 0.0 && duration < 99999.0) {
             var cd2: Cooldown = this.cd;
             var var65: Int = 612368384 | (this.freezeIdCooldown & 4194303);
             var var67: Float = duration * this.cd.baseFps;
-            var var28: (Void -> Void) = (__anon_34254).bind(__ClosureCtx_20461.Ctx(freezeAnim, var19, cast __anon_34253));
+            var var28: (Void -> Void) = function(): Void {
+
+        cast applyFreeze(false, 0.0, freezeAnim, cast var19);
+    
+        };
             var var71: Float = Math.ffloor(var67 * 1000.0) / 1000.0;
             var var31: CdInst = cd2._getCdObject(var65);
             if (var31 == null || var71 >= var31.frames || !false) {
@@ -4375,7 +4396,7 @@ enum __ClosureCtx_20461 {
                 }
                 if (var28 != null) {
                     if (var71 <= 0.0) {
-                        __anon_34253(false, 0.0, freezeAnim, var45);
+                        applyFreeze(false, 0.0, freezeAnim, var45);
                     } else {
                         var89 = cd2._getCdObject(var65);
                         if (var89 == null) {
@@ -11476,39 +11497,12 @@ enum __ClosureCtx_20461 {
         this.isCursed = input20.get(inPos20) != 0;
     }
 
-    public dynamic function onMusicInitialized(): Void {
-    }
+
 
     public static inline function inlineL41(v0: haxe.ds.IntMap<Dynamic>, v1: Int): Dynamic {
         return v0.get(v1);
     }
 
-    public static function __anon_34252(var0: Entity, var1: Array<Dynamic>): Bool {
-        for (var4 in var1) {
-            if ((Std.is(var0, var4) ? var0 : null) != null) {
-                return true;
-            }
-        }
-        return false;
-    }
 
-    public static function __anon_34253(var0: Bool, var1: Float, var2: Bool, var3: Array<Dynamic>): Void {
-        for (var7 in (cast var3 : Array<Entity>)) {
-            if (var0) {
-                if (var2 && var7.spr != null) {
-                    var7.spr.get_anim().suspendForF(60.0 * var1);
-                }
-                var7.isFreeze = true;
-            } else {
-                if (var2 && var7.spr != null) {
-                    var7.spr.get_anim().suspendForF(0.0);
-                }
-                var7.isFreeze = false;
-            }
-        }
-    }
 
-    public static function __anon_34254(affectAnim: __ClosureCtx_20461): Void {
-        (switch (affectAnim) { case __ClosureCtx_20461.Ctx(_, _, __param): __param; })(false, 0.0, (switch (affectAnim) { case __ClosureCtx_20461.Ctx(__param, _, _): __param; }), cast (switch (affectAnim) { case __ClosureCtx_20461.Ctx(_, __param, _): __param; }));
-    }
 }

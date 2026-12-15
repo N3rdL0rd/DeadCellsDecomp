@@ -7,7 +7,6 @@ import libs.Process;
 
 class ModEventManager extends Process {
     public static var instance: pr.ModEventManager;
-    public static var p_Instance: pr.ModEventManager;
 
     public var onHeroEnteredExitRoom: tool.mod.Event;
     public var onHeroDies: tool.mod.Event;
@@ -27,6 +26,8 @@ class ModEventManager extends Process {
         }
         return pr.ModEventManager.p_Instance;
     }
+
+    public static var p_Instance: pr.ModEventManager;
 
     public function heroDies(): Void {
         this.onHeroDies.invoke(null);
