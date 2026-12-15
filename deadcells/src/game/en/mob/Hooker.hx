@@ -240,7 +240,9 @@ class Hooker extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnAttackAnim = () -> this.spr.get_anim().play("atk", null, null);
+        atk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("atk", null, null);
+        };
         atk.dynOnExecute = (__lam0: Float) -> __anon_28070(__ClosureCtx_13202.Ctx(atk, this), __lam0);
         atk.dynOnTouchEntity = (this_) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -259,7 +261,9 @@ class Hooker extends en.Mob {
         atk1.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> this.spr.get_anim().play("kick", null, null);
+        atk1.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("kick", null, null);
+        };
         atk1.dynOnExecute = (_arg) -> atk1.playReleaseSfx(null, null, false, 0.0, null);
         atk1.dynOnTouchEntity = (inf) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
@@ -286,7 +290,9 @@ class Hooker extends en.Mob {
         atk2.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk2.dynOnAttackAnim = () -> this.spr.get_anim().play("hook", null, null).stopOnLastFrame();
+        atk2.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("hook", null, null).stopOnLastFrame();
+        };
         atk2.dynOnExecute = (inf) -> {
         var power2: Dynamic = inf2.power;
         var var25: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);

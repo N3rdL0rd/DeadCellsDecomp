@@ -616,7 +616,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.resetAction();
         this.pushScarf(-this.dir * 2);
     };
-        atk2.dynOnTouchEntity = (inf) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
+        atk2.dynOnTouchEntity = function(inf): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
+        };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccStomp1");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
@@ -639,7 +641,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
     };
-        atk3.dynOnTouchEntity = (inf) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
+        atk3.dynOnTouchEntity = function(inf): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
+        };
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccStomp2");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.dynOnChargeStart = () -> {
@@ -1178,7 +1182,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk11.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk11.dynOnAttackAnim = () -> this.spr.get_anim().play(inf12.execAnim, null, null);
+        atk11.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play(inf12.execAnim, null, null);
+        };
         atk11.dynOnExecute = (inf) -> {
         var n: Null<Int>;
         var var95: en.mob.boss.KingsHand;

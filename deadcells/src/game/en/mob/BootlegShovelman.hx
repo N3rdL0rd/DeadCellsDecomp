@@ -224,7 +224,9 @@ class BootlegShovelman extends en.mob.BootlegBase {
         fx2.playWeaponFx(this, "fxShovelA", var16, null, null, null);
         return;
     };
-        atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(this_): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        };
         this.repelSkillInf = super.getOldSkillInfos("repel");
         this.repelSkill = super.createOldSkill("repel", null);
         this.repelSkill.useSoundsFromMob(this.repelSkillInf);

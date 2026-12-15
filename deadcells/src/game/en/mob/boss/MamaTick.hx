@@ -7014,7 +7014,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var2.announce();
     };
-        atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(this_): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        };
         atk.dynOnInterrupt = (_arg) -> this.onInterrupt();
     }
 

@@ -355,7 +355,9 @@ class Shield extends en.Mob {
         }
         return false;
     };
-        atk.dynOnAttackAnim = () -> this.spr.get_anim().play("atk", null, null);
+        atk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("atk", null, null);
+        };
         atk.dynOnChargeComplete = () -> {
         var var4: LevelMap;
         var var46: LevelMap;

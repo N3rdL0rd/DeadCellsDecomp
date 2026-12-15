@@ -290,7 +290,9 @@ class SewerTtcl extends en.Mob {
         this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         return;
     };
-        this.strokeAtk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        this.strokeAtk.dynOnTouchEntity = function(this_): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        };
         this.strokeAtk.dynOnInterrupt = function(_arg: Float) {
         var var25: Float;
         if (this.isStrokeAttk) {

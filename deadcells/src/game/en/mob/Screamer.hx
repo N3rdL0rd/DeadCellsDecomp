@@ -428,7 +428,9 @@ class Screamer extends en.Mob {
         atk2.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk2.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk2.getCastSpeed(), null);
+        atk2.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk2.getCastSpeed(), null);
+        };
         atk2.dynOnTouchEntity = (inf) -> {
         var var12: Int;
         var var22: Float;

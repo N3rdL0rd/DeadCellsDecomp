@@ -139,7 +139,8 @@ class ShopMimic extends en.Mob {
 
     public function setAllAffectResist(v: Float): Void {
         var var2: Int = 0;
-        while (var2 < Entity.maxAffects) {
+        var maxAffects: Int = Entity.maxAffects;
+        while (var2 < maxAffects) {
             var i: Int = var2;
             var2++;
             this.affectResists[i] = v;

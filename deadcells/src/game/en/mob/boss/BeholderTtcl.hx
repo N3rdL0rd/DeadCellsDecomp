@@ -612,7 +612,9 @@ class BeholderTtcl extends en.Mob {
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = () -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.strokeAtk.dynOnExecute = (__lam0: Float) -> __anon_29050(__ClosureCtx_14508.Ctx(inf, this), __lam0);
-        this.strokeAtk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        this.strokeAtk.dynOnTouchEntity = function(this_): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        };
         this.strokeAtk.dynOnInterrupt = function(_arg: Float) {
         var var12: (Void -> Float);
         var var14: ((Float) -> Void);

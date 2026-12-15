@@ -293,7 +293,9 @@ class Scorpio extends en.Mob {
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> atk.playChargeSfx(null, null, false, 0.0, null);
         atk.dynOnAttackAnim = () -> __anon_28625(__ClosureCtx_13935.Ctx(atk, this));
-        atk.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + 22 * this.dir, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+        atk.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + 22 * this.dir, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+        };
         atk.dynOnTouchEntity = (this_) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         if (a.isSuccess()) {

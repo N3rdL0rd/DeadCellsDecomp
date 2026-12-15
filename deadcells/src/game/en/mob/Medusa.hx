@@ -795,7 +795,9 @@ class Medusa extends en.mob.Boss {
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf3.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk3.getCastSpeed());
         return;
     };
-        atk3.dynOnTouchEntity = (inf) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
+        atk3.dynOnTouchEntity = function(inf): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
+        };
         this.tailWhipAtk = atk3;
     }
 

@@ -285,7 +285,8 @@ class DoomBringer extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var curseSkill: CursingSkill = new CursingSkill("melee", this);
-        curseSkill.executeSignal.add((r) -> this.curseAtkSpeech(), null, null, null);
+        var curseCb: Float -> Void = (r) -> this.curseAtkSpeech();
+        curseSkill.executeSignal.add(curseCb, null, null, null);
         var stunSkill: tool.skill.Skill = super.getSkill("stun");
         stunSkill.executeSignal.add(function(r: Float) {
         var cdInst: tool.Cooldown.CdInst;

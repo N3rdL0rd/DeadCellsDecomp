@@ -2954,7 +2954,9 @@ class JavelinSnake extends en.Mob {
         atk1.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk1.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("FxSerpentAtkA/FxSerpentAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), false);
+        atk1.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("FxSerpentAtkA/FxSerpentAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), false);
+        };
         atk1.dynOnExecute = (inf) -> {
         var var40: Float;
         var var46: Float;
@@ -3062,7 +3064,9 @@ class JavelinSnake extends en.Mob {
         }
         return;
     };
-        atk2.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("FxSerpentAtkB/FxSerpentAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), false);
+        atk2.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("FxSerpentAtkB/FxSerpentAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), false);
+        };
         atk2.dynOnTouchEntity = (inf) -> {
         var var14: hl.Ref<Float>;
         var var15: Float;
@@ -3115,7 +3119,9 @@ class JavelinSnake extends en.Mob {
         return;
     };
         atk3.dynOnExecute = (_arg) -> atk3.playReleaseSfx(null, null, false, 0.0, null);
-        atk3.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("FxSerpentAtkC/FxSerpentAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), false);
+        atk3.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("FxSerpentAtkC/FxSerpentAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), false);
+        };
         atk3.dynOnTouchEntity = (inf) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
         tool.atk.AttackUtils.hit(a, inf);

@@ -405,7 +405,9 @@ class Earthquaker extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+        atk.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+        };
         atk.dynOnAttackAnim = () -> {
         var var66: Float;
         var var72: Float;
@@ -1066,7 +1068,9 @@ class Earthquaker extends en.Mob {
         atk1.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk1.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxEarthQuakerAtkB/fxEarthQuakerAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+        atk1.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkB/fxEarthQuakerAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+        };
         atk1.dynOnAttackAnim = () -> {
         var var66: Float;
         var var72: Float;
@@ -1743,7 +1747,9 @@ class Earthquaker extends en.Mob {
         atk2.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk2.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
+        atk2.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
+        };
         atk2.dynOnAttackAnim = () -> {
         var var66: Float;
         var var72: Float;
@@ -2482,7 +2488,9 @@ class Earthquaker extends en.Mob {
         }
         return;
     };
-        atk3.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxEarthQuakerAtkC/fxEarthQuakerAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
+        atk3.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxEarthQuakerAtkC/fxEarthQuakerAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
+        };
         atk3.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {

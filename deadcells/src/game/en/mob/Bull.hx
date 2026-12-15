@@ -323,7 +323,9 @@ class Bull extends en.Mob {
         }
         return;
     };
-        atk.dynOnChargeStart = () -> this.spr.get_anim().play("atkLoadB", null, null).loop(null);
+        atk.dynOnChargeStart = function(): Void {
+            this.spr.get_anim().play("atkLoadB", null, null).loop(null);
+        };
     }
 
     public function interruptCharge(): Void {

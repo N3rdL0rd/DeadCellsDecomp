@@ -232,7 +232,9 @@ class AggressiveZombie extends en.Mob {
         atk.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+        atk.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+        };
         atk.dynOnExecute = (this_) -> {
         var var46: Float;
         var var52: Float;
@@ -902,7 +904,9 @@ class AggressiveZombie extends en.Mob {
         atk1.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk1.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxAgressiveZombieAtkB/fxAgressiveZombieAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+        atk1.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkB/fxAgressiveZombieAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+        };
         atk1.dynOnExecute = (inf) -> {
         var var46: Float;
         var var52: Float;
@@ -1572,7 +1576,9 @@ class AggressiveZombie extends en.Mob {
         atk2.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk2.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", (this.cx + this.xr) * 24.0 + this.dir * 20, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
+        atk2.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkA/fxAgressiveZombieAtkA", (this.cx + this.xr) * 24.0 + this.dir * 20, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
+        };
         atk2.dynOnExecute = (inf) -> {
         var var46: Float;
         var var52: Float;
@@ -2246,7 +2252,9 @@ class AggressiveZombie extends en.Mob {
         atk3.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk3.dynOnChargeComplete = () -> this._level.fx.playEnmAnim("fxAgressiveZombieAtkC/fxAgressiveZombieAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
+        atk3.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("fxAgressiveZombieAtkC/fxAgressiveZombieAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
+        };
         atk3.dynOnExecute = (inf) -> {
         var var55: Float;
         var var61: Float;

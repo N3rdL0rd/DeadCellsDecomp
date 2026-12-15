@@ -578,7 +578,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     };
         this.levelUpRadiusAttk.dynOnCharging = (r) -> this._level.fx.chargeArea(this.levelUpRadiusArea, r, 1370595);
-        this.levelUpRadiusAttk.dynOnAttackAnim = () -> this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
+        this.levelUpRadiusAttk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
+        };
         this.levelUpRadiusAttk.dynOnExecute = function(r: Float) {
         var cdInst: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
@@ -1308,7 +1310,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.smokeBombAttk.useSoundsFromMob(inf3);
         this.smokeBombAttk.dynOnChargeStart = () -> this.move.stop();
         this.smokeBombAttk.dynOnCharging = (r) -> this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595);
-        this.smokeBombAttk.dynOnAttackAnim = () -> this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
+        this.smokeBombAttk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
+        };
         this.smokeBombAttk.dynOnExecute = (inf) -> {
         var nemesisTarget2: Entity;
         var walkY2: Float;

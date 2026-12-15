@@ -420,7 +420,9 @@ class PirateChief extends en.Mob {
         }
         return;
     };
-        this.bashAtk.dynOnAttackAnim = () -> this.spr.get_anim().play("bash", null, null).stopOnLastFrame();
+        this.bashAtk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("bash", null, null).stopOnLastFrame();
+        };
         this.bashAtk.dynOnExecute = (this_) -> {
         var bashAtk2: OldSkill;
         var var33: Float;
@@ -484,7 +486,9 @@ class PirateChief extends en.Mob {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         this.bombAtk.playChargeSfx(null, null, false, 0.0, null);
     };
-        this.bombAtk.dynOnAttackAnim = () -> this.spr.get_anim().play("atk", null, null);
+        this.bombAtk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("atk", null, null);
+        };
         this.bombAtk.dynOnExecute = (inf) -> {
         this.bump(-this.dir * 0.2, 0.0, null);
         this._level.viewport.shakeS(0.4, 0.0, 0.25);

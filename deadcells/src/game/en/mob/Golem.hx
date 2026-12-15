@@ -303,7 +303,9 @@ class Golem extends en.Mob {
         stunGroundAttack.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-            stunGroundAttack.dynOnAttackAnim = () -> this.spr.get_anim().play("smash", null, null);
+            stunGroundAttack.dynOnAttackAnim = function(): Void {
+                this.spr.get_anim().play("smash", null, null);
+            };
             stunGroundAttack.dynOnExecute = (inf) -> {
         var var6: LevelMap;
         var var47: en.mob.Golem;

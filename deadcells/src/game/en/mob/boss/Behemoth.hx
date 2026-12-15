@@ -489,13 +489,17 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().play("behemothAtkLoadA", null, null).loop(null);
         return;
     };
-        atk.dynOnAttackAnim = () -> this.spr.get_anim().play("behemothAtkA", null, null);
+        atk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("behemothAtkA", null, null);
+        };
         atk.dynOnChargeComplete = () -> {
         atk.playReleaseSfx(null, null, false, 0.0, null);
         this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkA", (this.cx + this.xr) * 24.0 + this.dir * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, this.dir, 1.5, atk.getCastSpeed(), null);
         return;
     };
-        atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(this_): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        };
         if (this.bossLevel < 2) {
             return;
         }
@@ -536,7 +540,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-            atk1.dynOnAttackAnim = () -> this.spr.get_anim().play("behemothCast", null, null);
+            atk1.dynOnAttackAnim = function(): Void {
+                this.spr.get_anim().play("behemothCast", null, null);
+            };
             atk1.dynOnCharging = function(r: Float) {
         this._level.fx.chargeCaster(this, r, 16711680);
         this._level.fx.chargeExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 16711680);
@@ -557,7 +563,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().play("behemothAtkLoadB", null, null).loop(null);
         return;
     };
-        atk4.dynOnAttackAnim = () -> this.spr.get_anim().play("behemothAtkB", null, null);
+        atk4.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("behemothAtkB", null, null);
+        };
         var shockDir: Array<Int> = [0];
         var shockWaveHit: ((Float, Float) -> Void) = (inf, x) -> {
         var e: tool.Team.TeamIterator;

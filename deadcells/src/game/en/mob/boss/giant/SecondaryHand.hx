@@ -31,15 +31,9 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var arm2: en.mob.boss.giant.Arm = this.arm;
-        var armAngleLeft: Float = this.arm.angleLeft;
-        arm2.angleLeft = -armAngleLeft;
-        var arm3: en.mob.boss.giant.Arm = this.arm;
-        var armAngleMid: Float = this.arm.angleMid;
-        arm3.angleMid = -armAngleMid;
-        var arm4: en.mob.boss.giant.Arm = this.arm;
-        var armAngleRight: Float = this.arm.angleRight;
-        arm4.angleRight = -armAngleRight;
+        this.arm.angleLeft = -this.arm.angleLeft;
+        this.arm.angleMid = -this.arm.angleMid;
+        this.arm.angleRight = -this.arm.angleRight;
     }
 
     public override function initGridPatterns(): Void {

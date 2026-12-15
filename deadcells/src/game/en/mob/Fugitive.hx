@@ -693,7 +693,9 @@ class Fugitive extends en.Mob {
         this._level.fx.playEnmAnim("fxFugitiveAtk/fxFugitiveAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
         return;
     };
-        atk1.dynOnTouchEntity = (inf) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+        atk1.dynOnTouchEntity = function(inf): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+        };
     }
 
     public function onChargeEnd(): Void {
