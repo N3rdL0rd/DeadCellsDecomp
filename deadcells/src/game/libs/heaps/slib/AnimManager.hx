@@ -96,7 +96,7 @@ class AnimManager {
             var var26: AnimInstance = this.stack[0];
             var frames2: Array<Int> = var26.frames;
             if (var26.reverse) {
-                var32 = var26.frames.length - 1 - var26.animCursor;
+                var32 = frames2.length - 1 - var26.animCursor;
             } else {
                 var32 = var26.animCursor;
             }
@@ -415,16 +415,9 @@ class AnimManager {
     }
 
     public function stopWithoutStateAnims(k: String, frame: Null<Int>): Void {
-        var var6: Int;
         this.stack = ([] : Array<AnimInstance>);
         if (k != null) {
-            var spr2: SpriteInterface = this.spr;
-            if (frame != null) {
-                var6 = cast(frame, Int);
-            } else {
-                var6 = 0;
-            }
-            spr2.set(null, k, var6);
+            this.spr.set(null, k, frame != null ? cast(frame, Int) : 0);
         } else {
             if (frame != null) {
                 this.spr.setFrame(cast(frame, Int));
@@ -452,7 +445,6 @@ class AnimManager {
     }
 
     public function registerTransition(from: String, to: String, animId: String, spd: Null<Float> = 1.0, reverse: Null<Bool> = false, cond: (Void -> Bool)): Void {
-        var var17: (Void -> Bool);
         for (t in this.transitions) {
             if (t.from == from && t.to == to) {
                 t.anim = animId;
@@ -460,12 +452,7 @@ class AnimManager {
                 return;
             }
         }
-        if (cond == null) {
-            var17 = this.alwaysTrue;
-        } else {
-            var17 = cond;
-        }
-        var transition: Transition = new Transition(from, to, animId, var17);
+        var transition: Transition = new Transition(from, to, animId, cond == null ? this.alwaysTrue : cond);
         transition.spd = cast(spd, Float);
         transition.reverse = cast(reverse, Bool);
         this.transitions.push(transition);

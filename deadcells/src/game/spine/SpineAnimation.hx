@@ -5,13 +5,7 @@ class SpineAnimation extends spine.SpineSprite {
     public var state: spine.AnimationState;
 
     public function new(skeletonData: spine.SkeletonData, stateData: spine.AnimationStateData, parent: h2d.Object<Dynamic>) {
-        var var5: spine.AnimationStateData;
-        if (stateData == null) {
-            var5 = new spine.AnimationStateData(skeletonData);
-        } else {
-            var5 = stateData;
-        }
-        this.state = new spine.AnimationState(var5);
+        this.state = new spine.AnimationState(stateData == null ? new spine.AnimationStateData(skeletonData) : stateData);
         super(skeletonData, parent);
         this.advanceTime(0.0);
     }

@@ -518,12 +518,12 @@ class HtmlText extends h2d.Text {
         }
     }
 
-    public dynamic function loadFont(name: String): h2d.Font {
-        return this.font;
-    }
-
     public dynamic function loadImage(url: String): h2d.Tile {
         return null;
+    }
+
+    public dynamic function loadFont(name: String): h2d.Font {
+        return this.font;
     }
 
     public static function __anon_30510(r: EReg): String {

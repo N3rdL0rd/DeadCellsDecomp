@@ -207,24 +207,23 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
     }
 
     public function setFrame(f: Int): Void {
-        var var9: LibGroup;
-        var var14: FrameData;
         var old: Int = this.frame;
         this.frame = f;
         if (!this.destroyed && this.lib != null && this.groupName != null) {
             var prev: FrameData = this.frameData;
             var lib2: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
-            var frame2: Int = this.frame;
+            var var9: LibGroup;
             if (groupName2 == null) {
                 var9 = lib2.currentGroup;
             } else {
                 var9 = lib2.groups.get(groupName2);
             }
+            var var14: FrameData;
             if (var9 == null) {
                 var14 = null;
             } else {
-                var14 = var9.frames[frame2];
+                var14 = var9.frames[this.frame];
             }
             this.frameData = var14;
             if (this.frameData == null) {

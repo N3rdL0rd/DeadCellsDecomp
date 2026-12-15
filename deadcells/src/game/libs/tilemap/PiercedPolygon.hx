@@ -788,13 +788,11 @@ class PiercedPolygonIterator {
     }
 
     public function next(): Polygon {
-        var t: Int = this.i;
-        this.i = t + 1;
+        var t: Int = this.i++;
         if (t == 0) {
             return this.p.shape;
         }
         var pHoles: Array<Polygon> = cast this.p.holes;
-        t -= 1;
-        return pHoles[t];
+        return pHoles[t - 1];
     }
 }

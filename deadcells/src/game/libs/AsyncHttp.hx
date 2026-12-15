@@ -1389,18 +1389,18 @@ enum __ClosureCtx_19653 {
 
 @:native("libs._AsyncHttp.AsyncHttpWorker")
 class AsyncHttpWorker {
-    public var queue: haxe.ds.List<Dynamic>;
+    public var queue: haxe.ds.List<AsyncHttp>;
     public var actives: haxe.ds.List<AsyncHttp>;
     public var waitRead: Array<sys.net.Socket>;
     public var waitWrite: Array<sys.net.Socket>;
-    public var callbacks: haxe.ds.List<Dynamic>;
+    public var callbacks: haxe.ds.List<Void -> Void>;
 
     public function new() {
-        this.queue = new haxe.ds.List<Dynamic>();
+        this.queue = new haxe.ds.List<AsyncHttp>();
         this.actives = new haxe.ds.List<AsyncHttp>();
         this.waitRead = ([] : Array<sys.net.Socket>);
         this.waitWrite = ([] : Array<sys.net.Socket>);
-        this.callbacks = new haxe.ds.List<Dynamic>();
+        this.callbacks = new haxe.ds.List<Void -> Void>();
         haxe.MainLoop.add(this.mainUpdate);
     }
 
@@ -1415,9 +1415,8 @@ class AsyncHttpWorker {
     }
 
     public function runCallbacks(): Void {
-        var cb: (Void -> Void);
         while (true) {
-            cb = this.callbacks.pop();
+            var cb: (Void -> Void) = this.callbacks.pop();
             if (cb == null) {
                 break;
             }
@@ -1478,20 +1477,16 @@ class AsyncHttpWorker {
     }
 
     public function startNewRequests(): Void {
-        var req: AsyncHttp;
         while (true) {
-            var pop2: Dynamic = this.queue.pop();
-            req = pop2;
+            var req: AsyncHttp = this.queue.pop();
             if (req == null) {
                 break;
             }
             try {
                 req.doStart();
                 this.actives.add(req);
-                continue;
             } catch (pop2:Dynamic) {
                 this.onError(req, HttpError.ProtocolError(Std.string(pop2)));
-                continue;
             }
         }
     }
@@ -1542,13 +1537,12 @@ class AsyncHttpWorker {
     }
 
     public function onComplete(req: AsyncHttp): Void {
-        var k1: String;
         this.closeReq(req);
         if (req.status == 301 || req.status == 302) {
             var redirect: String = null;
             var k: { function hasNext(): Bool; function next(): String; } = req.responseHeaders.keys();
             while (k.hasNext()) {
-                k1 = k.next();
+                var k1: String = k.next();
                 if (k1.toLowerCase() == "location") {
                     redirect = req.responseHeaders.get(k1);
                     break;
@@ -1563,7 +1557,11 @@ class AsyncHttpWorker {
                 return;
             }
             redirect = req.resolveUrl(redirect);
-            this.callbacks.add((__anon_33623).bind(__ClosureCtx_19653.Ctx(req, redirect)));
+            this.callbacks.add(function() {
+        if (!req.cancelled) {
+            req.onRedirect(redirect);
+        }
+    });
         }
         if (cast(req.status, Int) >= 200 && cast(req.status, Int) < 400) {
             this.callbacks.add(function() {

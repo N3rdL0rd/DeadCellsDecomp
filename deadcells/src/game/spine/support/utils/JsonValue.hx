@@ -197,7 +197,7 @@ class JsonDynamic implements spine.support.utils.JsonValue {
 }
 
 class JsonChild implements spine.support.utils.JsonValue {
-    public var keys: std.Array<Dynamic>;
+    public var keys: std.Array<String>;
     public var data: std.Array<Dynamic>;
     public var index: Int;
 
@@ -206,7 +206,7 @@ class JsonChild implements spine.support.utils.JsonValue {
     public var name(get, never): String;
     public var child(get, never): CrashlinkStructs.Rec14778;
 
-    public function new(data: std.Array<Dynamic>, index: Int, keys: std.Array<Dynamic>) {
+    public function new(data: std.Array<Dynamic>, index: Int, keys: std.Array<String>) {
         this.data = data;
         this.index = index;
         this.keys = keys;
@@ -330,13 +330,14 @@ class JsonChild implements spine.support.utils.JsonValue {
     public function get_name(): String {
         var var12: String;
         if (this.keys != null) {
-            return this.keys[this.index];
-        }
-        var name2: Dynamic = (this.data[this.index] : Dynamic).name;
-        if (name2 == null) {
-            var12 = null;
+            var12 = this.keys[this.index];
         } else {
-            var12 = Std.string(name2);
+            var name2: Dynamic = (this.data[this.index] : Dynamic).name;
+            if (name2 == null) {
+                var12 = null;
+            } else {
+                var12 = Std.string(name2);
+            }
         }
         return var12;
     }

@@ -1486,10 +1486,7 @@ class LightedLayers extends h2d.Layers {
     }
 
     public function releaseRenderTarget(t: h3d.mat.Texture): Void {
-        var rtFree2: Array<h3d.mat.Texture> = cast this.rtFree;
-        var rtFreeIdx2: Int = this.rtFreeIdx;
-        this.rtFreeIdx = rtFreeIdx2 + 1;
-        rtFree2[rtFreeIdx2] = t;
+        this.rtFree[this.rtFreeIdx++] = t;
     }
 
     public function saveRenderTarget(rt: h3d.mat.Texture, name: String): Void {

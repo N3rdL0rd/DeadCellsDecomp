@@ -2,7 +2,7 @@
 package spine.support.graphics;
 
 class TextureAtlas {
-    public var pages: Array<Dynamic>;
+    public var pages: Array<AtlasPage>;
     public var regions: Array<spine.support.graphics.TextureAtlas.AtlasRegion>;
     public var textureLoader: spine.support.graphics.TextureLoader;
 
@@ -345,9 +345,7 @@ class Reader {
             if (comma == -1) {
                 break;
             }
-            var substr2: String = line.substr(lastMatch, comma - lastMatch);
-            var trim2: String = this.trim(substr2);
-            tuple[i] = trim2;
+            tuple[i] = this.trim(line.substr(lastMatch, comma - lastMatch));
             lastMatch = comma + 1;
             i++;
         }

@@ -49,10 +49,9 @@ class VarSecure {
 
     public function updateDummies(): Void {
         var dummies2: Array<Dynamic>;
-        var length2: Int = this.dummies.length;
-        for (i in 0...length2) {
+        for (i in 0...this.dummies.length) {
             dummies2 = this.dummies;
-            dummies2[i] = (dummies2[i] + this.key1 + i);
+            dummies2[i] = dummies2[i] + (this.key1 + i);
         }
     }
 }

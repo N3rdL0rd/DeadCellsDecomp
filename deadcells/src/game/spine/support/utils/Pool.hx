@@ -27,10 +27,8 @@ class Pool {
 
     public function reset(object: Dynamic): Void {
         if (Std.is(object, spine.support.utils.Poolable)) {
-            if (!Std.is(object, spine.support.utils.Poolable) && object != null) {
-                throw "Cast error";
-            }
-            (cast object : { function reset(): Void; }).reset();
+            var poolable: Dynamic = object;
+            cast(poolable, spine.support.utils.Poolable).reset();
         }
     }
 

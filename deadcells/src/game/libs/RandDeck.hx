@@ -52,8 +52,7 @@ class RandDeck {
 
     public function remove(v: Dynamic): Bool {
         var index: Int = -1;
-        var size2: Int = this.size;
-        for (i in 0...size2) {
+        for (i in 0...this.size) {
             if (this.a[i] == v) {
                 index = i;
                 break;
@@ -62,9 +61,7 @@ class RandDeck {
         if (index < 0) {
             return false;
         }
-        var var13: Int = this.size - 1;
-        this.size = var13;
-        if (index != var13) {
+        if (index != --this.size) {
             this.a[index] = this.a[this.size];
         }
         if (this.cur == this.size) {
@@ -97,9 +94,7 @@ class RandDeck {
             return cast null;
         }
         var v: Dynamic = this.a[this.cur];
-        var var8: Int = this.cur + 1;
-        this.cur = var8;
-        if (var8 == this.size) {
+        if (++this.cur == this.size) {
             this.shuffle();
         }
         return cast v;
