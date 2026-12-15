@@ -4086,7 +4086,7 @@ class BiomeDisp extends LevelDisp {
         return holeGrid[tx + ty * r.wid];
     }
 
-    public function createHoleGrid(r: Room, rGrid: Array<Dynamic>): Array<Dynamic> {
+    public function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
         return rGrid;
     }
 
@@ -4111,11 +4111,11 @@ class BiomeDisp extends LevelDisp {
             return;
         }
         var var43: Int = r.wid * r.hei;
-        var var16: Array<Null<Bool>> = [];
+        var var16: Array<Bool> = [];
         if (var43 > 0) {
             var16[var43 - 1] = cast(null, Bool);
         }
-        var rgrid: Array<Null<Bool>> = var16;
+        var rgrid: Array<Bool> = var16;
         var rHei: Int = r.hei;
         for (y in 0...rHei) {
             rWid = r.wid;
@@ -4145,7 +4145,7 @@ class BiomeDisp extends LevelDisp {
                 rgrid[var86] = var33;
             }
         }
-        var holeGrid: Array<Dynamic> = this.createHoleGrid(r, rgrid);
+        var holeGrid: Array<Bool> = this.createHoleGrid(r, rgrid);
         var b: Bool = false;
         for (p in rgrid) {
             if (p) {
@@ -4163,7 +4163,7 @@ class BiomeDisp extends LevelDisp {
         for (cy in r.y...var96) {
             var100 = r.x + r.wid;
             for (cx in r.x...var100) {
-                if (!this.isHole(r, cx, cy, cast holeGrid)) {
+                if (!this.isHole(r, cx, cy, holeGrid)) {
                     continue;
                 }
                 lmap4 = this.lmap;
@@ -4191,7 +4191,7 @@ class BiomeDisp extends LevelDisp {
             this.addHoleBackground(r, xmin, xmax, ymin, ymax);
         }
         if (stamps) {
-            this.drawHoleStamps(r, cast holeGrid);
+            this.drawHoleStamps(r, holeGrid);
         }
     }
 
@@ -6386,9 +6386,9 @@ class BiomeDisp extends LevelDisp {
         if (d > 0.0 && z.hasGround && z.flags & 2097152 == 0) {
             this._addFloorJunk(z, d);
         }
-        d = this.lmap.biome.wallJunkDensity;
-        if (d > 0.0 && z.flags & 8 != 0) {
-            this._addWallJunk(z, d);
+        var d2: Float = this.lmap.biome.wallJunkDensity;
+        if (d2 > 0.0 && z.flags & 8 != 0) {
+            this._addWallJunk(z, d2);
         }
     }
 

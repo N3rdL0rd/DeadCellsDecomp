@@ -646,7 +646,8 @@ class LevelStruct {
         var r: RoomNode = this.createNode("MultiTreasure", null, null, null).addGenData({ timedMultiTreasure: true });
         r.set_parent(timedTreasure);
         if (this.lInfos.group != 1) {
-            this.createNode("Teleport", null, null, null).set_parent(r);
+            var teleport: RoomNode = this.createNode("Teleport", null, null, null);
+            teleport.set_parent(r);
         }
         return door;
     }
@@ -796,10 +797,7 @@ class LevelStruct {
     }
 
     public function canGenerateThisLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }): Bool {
-        if (lore.rarity != 4 && this.user.story.wasLoreRoomGeneratedRecently(lore.room) || lore.onlyUseOnce && this.user.story.hasEverVisitedLoreRoom(lore.room) || lore.requiredLore != null && !this.user.story.hasEverVisitedLoreRoom(lore.requiredLore)) {
-            return false;
-        }
-        return lore.rarity == 4 || (lore : Data.LoreRoom).requiredMeta == null || this.user.itemMeta.hasPermanentItem(lore.requiredMeta);
+        return !(lore.rarity != 4 && this.user.story.wasLoreRoomGeneratedRecently(lore.room) || lore.onlyUseOnce && this.user.story.hasEverVisitedLoreRoom(lore.room) || lore.requiredLore != null && !this.user.story.hasEverVisitedLoreRoom(lore.requiredLore)) && (lore.rarity == 4 || (lore : Data.LoreRoom).requiredMeta == null || this.user.itemMeta.hasPermanentItem(lore.requiredMeta));
     }
 
     public function pickRandomLoreRoom(a: Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>): { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; } {

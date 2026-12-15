@@ -2051,11 +2051,11 @@ class Shipwreck extends DynamicBiomeDisp {
             return;
         }
         var var39: Int = rect.wid * rect.hei;
-        var var15: Array<Null<Bool>> = [];
+        var var15: Array<Bool> = [];
         if (var39 > 0) {
             var15[var39 - 1] = cast(null, Bool);
         }
-        var rgrid: Array<Null<Bool>> = var15;
+        var rgrid: Array<Bool> = var15;
         var rectHei: Int = rect.hei;
         for (y in 0...rectHei) {
             rectWid = rect.wid;
@@ -2085,7 +2085,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 rgrid[var81] = var33;
             }
         }
-        var holeGrid: Array<Dynamic> = this.createHoleGridWithBounds(r, rect, rgrid);
+        var holeGrid: Array<Bool> = this.createHoleGridWithBounds(r, rect, rgrid);
         var b: Bool = false;
         for (p in rgrid) {
             if (p) {
@@ -2103,7 +2103,7 @@ class Shipwreck extends DynamicBiomeDisp {
         for (cy in r.y...var91) {
             var95 = r.x + rect.wid;
             for (cx in r.x...var95) {
-                if (!super.isHole(r, cx, cy, cast holeGrid)) {
+                if (!super.isHole(r, cx, cy, holeGrid)) {
                     continue;
                 }
                 lmap4 = this.lmap;
@@ -2131,16 +2131,18 @@ class Shipwreck extends DynamicBiomeDisp {
             this.addHoleBackground(r, xmin, xmax, ymin, ymax);
         }
         if (stamps) {
-            super.drawHoleStamps(r, cast holeGrid);
+            super.drawHoleStamps(r, holeGrid);
         }
     }
 
-    public override function createHoleGrid(r: Room, rGrid: Array<Dynamic>): Array<Dynamic> {
-        return this.holeGen.build(r.wid, r.hei, (r.flags.value & 32 != 0 ? 0.01 : 0.02), 5, this.level.map.seed + r.id, cast rGrid);
+    public override function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
+        var nholes: Int = 5;
+        return this.holeGen.build(r.wid, r.hei, (r.flags.value & 32 != 0 ? 0.01 : 0.02), nholes, this.level.map.seed + r.id, rGrid);
     }
 
-    public function createHoleGridWithBounds(r: Room, rect: Rectangle, rGrid: Array<Null<Bool>>): Array<Dynamic> {
-        return this.holeGen.build(rect.wid, rect.hei, (r.flags.value & 32 != 0 ? 0.01 : 0.02), 5, this.level.map.seed + r.id, rGrid);
+    public function createHoleGridWithBounds(r: Room, rect: Rectangle, rGrid: Array<Bool>): Array<Bool> {
+        var nholes: Int = 5;
+        return this.holeGen.build(rect.wid, rect.hei, (r.flags.value & 32 != 0 ? 0.01 : 0.02), nholes, this.level.map.seed + r.id, rGrid);
     }
 
     public override function addHoleBackground(r: Room, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {

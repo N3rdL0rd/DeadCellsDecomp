@@ -1936,8 +1936,7 @@ class LoreManager implements hxbit.Serializable {
                 drops.push(LootType.MoneyGold(stack));
                 v -= stack;
             } else {
-                var var26: LootType = LootType.MoneyGold(v);
-                drops.push(var26);
+                drops.push(LootType.MoneyGold(v));
                 v = 0;
             }
         }

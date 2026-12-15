@@ -220,23 +220,18 @@ class Sewer extends BiomeDisp {
         }
     }
 
-    public override function createHoleGrid(r: Room, rgrid: Array<Dynamic>): Array<Dynamic> {
-        var rWid: Int;
-        var var10: Int;
-        var rHei: Int = r.hei;
-        for (y in 0...rHei) {
-            rWid = r.wid;
-            for (x in 0...rWid) {
-                var10 = x + y * r.wid;
-                rgrid[var10] = false;
+    public override function createHoleGrid(r: Room, rgrid: Array<Bool>): Array<Bool> {
+        for (y in 0...r.hei) {
+            for (x in 0...r.wid) {
+                rgrid[x + y * r.wid] = false;
             }
         }
         var dp: { var cx: Int; var cy: Int; var dp: DecoPlatform; var hei: Int; var wid: Int; } = this.arDPforParalax.shift();
-        this.createAlcoveHole(r, dp.dp, dp.wid, dp.hei, dp.cx, dp.cy, cast rgrid);
+        this.createAlcoveHole(r, dp.dp, dp.wid, dp.hei, dp.cx, dp.cy, rgrid);
         return rgrid;
     }
 
-    public function createAlcoveHole(r: Room, dp: DecoPlatform, wid: Int, hei: Int, cx: Int, cy: Int, rgrid: Array<Dynamic>): Void {
+    public function createAlcoveHole(r: Room, dp: DecoPlatform, wid: Int, hei: Int, cx: Int, cy: Int, rgrid: Array<Bool>): Void {
         var var51: Int;
         var var65: Int;
         var decoGrid2: Array<Int>;

@@ -1313,27 +1313,15 @@ class DookuCastle extends BiomeDisp {
         }
     }
 
-    public override function createHoleGrid(r: Room, rGrid: Array<Dynamic>): Array<Dynamic> {
-        var rWid: Int;
-        var lmap2: LevelMap;
-        var var22: Int;
-        var var23: Int;
-        var var13: Int;
-        var var31: Int;
-        var rHei: Int = r.hei;
-        for (y in 0...rHei) {
-            rWid = r.wid;
-            for (x in 0...rWid) {
-                lmap2 = this.lmap;
-                var22 = r.x + x;
-                var23 = r.y + y;
-                var13 = x + y * r.wid;
-                if (var22 >= 0 && var22 < lmap2.wid && var23 >= 0 && var23 < lmap2.hei) {
-                    var31 = lmap2.decoGrid[var22 + var23 * lmap2.wid];
-                } else {
-                    var31 = 0;
-                }
-                rGrid[var13] = var31 & 32 == 0;
+    public override function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
+        for (y in 0...r.hei) {
+            for (x in 0...r.wid) {
+                var lmap2: LevelMap = this.lmap;
+                var cx: Int = r.x + x;
+                var cy: Int = r.y + y;
+                var idx: Int = x + y * r.wid;
+                var v: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0;
+                rGrid[idx] = v & 32 == 0;
             }
         }
         return rGrid;

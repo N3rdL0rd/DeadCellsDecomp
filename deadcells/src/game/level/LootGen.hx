@@ -148,19 +148,15 @@ class LootGen {
     }
 
     public static function getLargeHealingKind(): String {
-        var kind: FoodKind;
         if (Main.ME == null) {
             return "LargeVeggie";
         }
-        if (Main.ME.options.get_foodKindEnum() == FoodKind.Random) {
-            kind = level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)];
-        } else {
-            kind = Main.ME.options.get_foodKindEnum();
-        }
+        var kind: FoodKind = Main.ME.options.get_foodKindEnum() == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.get_foodKindEnum();
         switch (kind) {
             case Random:
                 throw "Random is not a true kind of food.";
             case Carnivorous:
+                return "LargeVeggie";
             case Vegetarian:
                 return "LargeVeggie";
             case Monstrous:
@@ -175,14 +171,12 @@ class LootGen {
                 return "LargeHalfLife";
             case Cheese:
                 return "LargeCheese";
-            default:
-                return null;
         }
-        return "LargeMeat";
+        return null;
     }
 
     public static function isDualWeapon(item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }): Bool {
-        var tags: Array<{ var tag: String; }> = cast item.tags;
+        var tags: Array<{ var tag: String; }> = untyped item.tags;
         for (tag in tags) {
             if (tag.tag == "DualWeaponBase" || tag.tag == "DualWeaponOffhand") {
                 return true;
@@ -192,19 +186,15 @@ class LootGen {
     }
 
     public static function getSmallHealingKind(): String {
-        var kind: FoodKind;
         if (Main.ME == null) {
             return "SmallVeggie";
         }
-        if (Main.ME.options.get_foodKindEnum() == FoodKind.Random) {
-            kind = level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)];
-        } else {
-            kind = Main.ME.options.get_foodKindEnum();
-        }
+        var kind: FoodKind = Main.ME.options.get_foodKindEnum() == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.get_foodKindEnum();
         switch (kind) {
             case Random:
                 throw "Random is not a true kind of food.";
             case Carnivorous:
+                return "SmallVeggie";
             case Vegetarian:
                 return "SmallVeggie";
             case Monstrous:
@@ -219,10 +209,8 @@ class LootGen {
                 return "SmallHalfLife";
             case Cheese:
                 return "SmallCheese";
-            default:
-                return null;
         }
-        return "SmallMeat";
+        return null;
     }
 
     public function getLevelInfos(): { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } {
@@ -249,7 +237,8 @@ class LootGen {
         if (this.lInfos.group != 4) {
             return false;
         }
-        for (t in e.tags) {
+        var tags: Array<{ var tag: String; }> = untyped e.tags;
+        for (t in tags) {
             if (t.tag == "DontDropInDailies") {
                 return false;
             }

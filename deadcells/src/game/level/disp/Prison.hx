@@ -411,9 +411,9 @@ class Prison extends BiomeDisp {
         super.createHoles(r, stamps, forceHoles, addBackground);
     }
 
-    public override function createHoleGrid(r: Room, rGrid: Array<Dynamic>): Array<Dynamic> {
+    public override function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
         var nholes: Int = (this.biome == "PrisonDepths" ? 8 : 5);
-        return this.holeGen.build(r.wid, r.hei, 0.02, nholes, this.level.map.seed + r.id, cast rGrid);
+        return this.holeGen.build(r.wid, r.hei, 0.02, nholes, this.level.map.seed + r.id, rGrid);
     }
 
     public override function decorateZone(z: DecoZone): Void {

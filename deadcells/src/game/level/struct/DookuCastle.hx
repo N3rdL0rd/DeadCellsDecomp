@@ -364,7 +364,7 @@ class DookuCastle extends level.LevelStruct {
         if (parents.length == 0) {
             return;
         }
-        (cast (ArrayStd.shuffle((cast parents : Array<Dynamic>), null)) : Array<RoomNode>);
+        var shuffled: Array<RoomNode> = cast ArrayStd.shuffle(parents, null);
         var parent: RoomNode = parents.pop();
         super.createNode(null, lore.room, null, null).addAfter(parent, null);
     }

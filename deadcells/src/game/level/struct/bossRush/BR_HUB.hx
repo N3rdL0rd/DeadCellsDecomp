@@ -132,14 +132,14 @@ class BR_HUB extends level.LevelStruct {
     }
 
     public function shouldHaveInterBoss(): Bool {
-        if (pr.Game.ME.bossRush.currentStage > 0 && tool.bossRush.BossRushMode.LAST_STAGE >= pr.Game.ME.bossRush.currentStage) {
+        if (pr.Game.ME.bossRush.currentStage > 0 && pr.Game.ME.bossRush.currentStage <= tool.bossRush.BossRushMode.LAST_STAGE) {
             return !pr.Game.ME.bossRush.isOver();
         }
         return false;
     }
 
     public function shouldHavePerkNpc(): Bool {
-        if (pr.Game.ME.bossRush.currentStage >= 0 && tool.bossRush.BossRushMode.LAST_STAGE >= pr.Game.ME.bossRush.currentStage) {
+        if (pr.Game.ME.bossRush.currentStage >= 0 && pr.Game.ME.bossRush.currentStage <= tool.bossRush.BossRushMode.LAST_STAGE) {
             return !pr.Game.ME.bossRush.isOver();
         }
         return false;

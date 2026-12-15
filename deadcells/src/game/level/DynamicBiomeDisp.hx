@@ -665,7 +665,7 @@ class DynamicBiomeDisp extends BiomeDisp {
         }
         this.mainCamFogConf = this.loadCamFogConf(this.mainBiome);
         this.otherCamFogConf = this.loadCamFogConf(this.otherBiome);
-        if (0.0 < this.mainCamFogConf.topAlpha || 0.0 < this.mainCamFogConf.botAlpha || 0.0 < this.otherCamFogConf.topAlpha || 0.0 < this.otherCamFogConf.botAlpha) {
+        if (this.mainCamFogConf.topAlpha > 0.0 || this.mainCamFogConf.botAlpha > 0.0 || this.otherCamFogConf.topAlpha > 0.0 || this.otherCamFogConf.botAlpha > 0.0) {
             this.camFog = new h2d.Graphics(null);
             this.camFog.beginFill(16777215);
             this.camFog.drawRect(0.0, 0.0, this.lmap.wid * 24, this.lmap.hei * 24);

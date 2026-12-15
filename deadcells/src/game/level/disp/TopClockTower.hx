@@ -592,27 +592,17 @@ class TopClockTower extends BiomeDisp {
         this.angccFixed = 3.14;
     }
 
-    public override function createHoleGrid(r: Room, rGrid: Array<Dynamic>): Array<Dynamic> {
-        var rWid: Int;
-        var var10: Int;
-        var var32: Int;
-        var var35: Int;
-        var rHei: Int = r.hei;
-        for (y in 0...rHei) {
-            rWid = r.wid;
-            for (x in 0...rWid) {
-                var10 = x + y * r.wid;
-                rGrid[var10] = false;
+    public override function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
+        for (y in 0...r.hei) {
+            for (x in 0...r.wid) {
+                rGrid[x + y * r.wid] = false;
             }
         }
         if (r.rType == "Boss") {
             var lc: Marker = r.getMarker("CustomDeco", "clock");
-            var var27: Int = this.clockY + 3;
-            for (y in this.clockY - 9...var27) {
-                var32 = lc.cx + 10;
-                for (x in lc.cx - 9...var32) {
-                    var35 = x + y * r.wid;
-                    rGrid[var35] = true;
+            for (y in this.clockY - 9...this.clockY + 3) {
+                for (x in lc.cx - 9...lc.cx + 10) {
+                    rGrid[x + y * r.wid] = true;
                 }
             }
         }

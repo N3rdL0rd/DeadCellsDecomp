@@ -531,8 +531,7 @@ class LevelAudio extends Process {
         var currentChannel: hxd.snd.Channel = hxd.snd.Manager.get().channels;
         var count: Int = 0;
         while (currentChannel != null) {
-            var currentChannelChannelGroup: hxd.snd.ChannelGroup = currentChannel.channelGroup;
-            if (chan.priority < currentChannel.channelGroup.priority && !currentChannel.pause && !currentChannel.mute) {
+            if (currentChannel.channelGroup.priority > chan.priority && !currentChannel.pause && !currentChannel.mute) {
                 count++;
             }
             currentChannel = currentChannel.next;
@@ -628,36 +627,16 @@ class Zone implements ISpatializerManager {
     }
 
     public function update(listener: h3d.Vector): Void {
-        var var8: Float;
-        var var11: Float;
         var listenerX: Float = listener.x;
         var cxMin2: Float = this.cxMin;
         var cxMax2: Float = this.cxMax;
         var spacePosition: h3d.Vector = this.space.position;
-        if (listenerX < cxMin2) {
-            var8 = cxMin2;
-        } else {
-            if (cxMax2 < listenerX) {
-                var8 = cxMax2;
-            } else {
-                var8 = listenerX;
-            }
-        }
-        spacePosition.x = var8;
+        spacePosition.x = listenerX < cxMin2 ? cxMin2 : (cxMax2 < listenerX ? cxMax2 : listenerX);
         var listenerY: Float = listener.y;
         var cyMin2: Float = this.cyMin;
         var cyMax2: Float = this.cyMax;
         var spacePosition2: h3d.Vector = this.space.position;
-        if (listenerY < cyMin2) {
-            var11 = cyMin2;
-        } else {
-            if (cyMax2 < listenerY) {
-                var11 = cyMax2;
-            } else {
-                var11 = listenerY;
-            }
-        }
-        spacePosition2.y = var11;
+        spacePosition2.y = listenerY < cyMin2 ? cyMin2 : (cyMax2 < listenerY ? cyMax2 : listenerY);
     }
 }
 
@@ -676,19 +655,19 @@ class Segment implements ISpatializerManager {
         if (this.vertical) {
             this.space.position.y = listener.y;
             this.space.position.x = this.ref;
-            if (this.from != null && this.space.position.y < cast(this.from, Float)) {
+            if (this.from != null && this.space.position.y < this.from) {
                 this.space.position.y = cast(this.from, Float);
             }
-            if (this.to != null && cast(this.to, Float) < this.space.position.y) {
+            if (this.to != null && this.space.position.y > this.to) {
                 this.space.position.y = cast(this.to, Float);
             }
         } else {
             this.space.position.x = listener.x;
             this.space.position.y = this.ref;
-            if (this.from != null && this.space.position.x < cast(this.from, Float)) {
+            if (this.from != null && this.space.position.x < this.from) {
                 this.space.position.x = cast(this.from, Float);
             }
-            if (this.to != null && cast(this.to, Float) < this.space.position.x) {
+            if (this.to != null && this.space.position.x > this.to) {
                 this.space.position.x = cast(this.to, Float);
             }
         }
