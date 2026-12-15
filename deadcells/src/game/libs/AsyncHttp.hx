@@ -8,6 +8,14 @@ class AsyncHttp {
     public static var DEFAULT_IDLE_TIMEOUT: Float = 0.0;
     public static var DEFAULT_TIMEOUT: Float = 0.0;
     public static var WORKER: AsyncHttpWorker;
+
+    public static function getWorker(): AsyncHttpWorker {
+        if (AsyncHttp.WORKER == null) {
+            AsyncHttp.WORKER = new AsyncHttpWorker();
+        }
+        return AsyncHttp.WORKER;
+    }
+
     public static var CHUNK_RE: EReg = new EReg("^([0-9A-Fa-f]+)[ ]*\r\n", "m");
     public static var REG_ABSOLUTE: EReg = new EReg("^([a-z]+:)//", "i");
 
@@ -62,12 +70,6 @@ class AsyncHttp {
         this.idleTimeout = AsyncHttp.DEFAULT_IDLE_TIMEOUT;
     }
 
-    public static function getWorker(): AsyncHttpWorker {
-        if (AsyncHttp.WORKER == null) {
-            AsyncHttp.WORKER = new AsyncHttpWorker();
-        }
-        return AsyncHttp.WORKER;
-    }
 
     public function setParameter(param: String, value: String): AsyncHttp {
         var var9: ((Dynamic) -> Bool);
@@ -922,7 +924,6 @@ class AsyncHttp {
     }
 
     public function doConnect(host: sys.net.Host): Void {
-        var string2: String = null;
         try {
             this.sock.connect(host, this.port);
         } catch (var8:haxe.io.Error) {
@@ -931,8 +932,7 @@ class AsyncHttp {
                 return;
             }
         } catch (var2:Dynamic) {
-            string2 = Std.string(var2);
-            if (string2 != "Blocking") {
+            if (Std.string(var2) != "Blocking") {
                 AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var2)));
                 return;
             }
@@ -1023,11 +1023,6 @@ class AsyncHttp {
     }
 
     public function doRead(): Void {
-        var dat: haxe.io.Bytes = cast null;
-        var cencoding2: String = null;
-        var read2: { var data: haxe.io.Bytes; var file: String; } = null;
-        var var28: haxe.io.Error = cast null;
-        var var29: haxe.io.Error = cast null;
         var var86: Int;
         this.lastActive = Sys.time();
         try {
@@ -1050,15 +1045,14 @@ class AsyncHttp {
                 if ((@:privateAccess this.output.b.pos) == 0) {
                     this.responseData = haxe.io.Bytes.alloc(0);
                 } else {
-                    dat = this.output.getBytes();
+                    var dat = this.output.getBytes();
                     AsyncHttp.WORKER.onProgress(this, true, dat.length, dat.length, true);
-                    cencoding2 = this.cencoding;
-                    if (cencoding2 != null) {
-                        switch (cencoding2) {
+                    if (this.cencoding != null) {
+                        switch (this.cencoding) {
                             case "deflate":
                                 dat = haxe.zip.Uncompress.run(dat, null);
                             case "gzip":
-                                read2 = (new Reader(new haxe.io.BytesInput(dat, 0, dat.length))).read();
+                                var read2 = (new Reader(new haxe.io.BytesInput(dat, 0, dat.length))).read();
                                 dat = read2.data;
                             default:
                                 throw "Invalid transfert encoding";
@@ -1229,7 +1223,7 @@ class AsyncHttp {
     }
 
     public function readData(): Bool {
-        var len: Int = 0;
+        var len: Int;
         var sockInput: haxe.io.Input;
         var buf2: haxe.io.Bytes;
         var var39: Int;
@@ -1372,20 +1366,20 @@ class AsyncHttp {
         this.closed = true;
     }
 
-    public dynamic function onProgress(read: Bool, doneSize: Int, totalSize: Int): Void {
+    public dynamic function onData(data: haxe.io.Bytes): Void {
+    }
+
+    public dynamic function onRedirect(url: String): Void {
+    }
+
+    public dynamic function onStatus(status: Int): Void {
     }
 
     public dynamic function onError(e: HttpError): Void {
         throw e;
     }
 
-    public dynamic function onStatus(status: Int): Void {
-    }
-
-    public dynamic function onRedirect(url: String): Void {
-    }
-
-    public dynamic function onData(data: haxe.io.Bytes): Void {
+    public dynamic function onProgress(read: Bool, doneSize: Int, totalSize: Int): Void {
     }
 }
 

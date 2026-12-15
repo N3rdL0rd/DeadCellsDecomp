@@ -482,7 +482,6 @@ class AnimManager {
     }
 
     public function registerStateAnim(group: String, priority: Int, spd: Null<Float> = 1.0, condition: (Void -> Bool), loop: Bool = true, onEnd: (Void -> Void) = null): Void {
-        var var15: ((Dynamic, Dynamic) -> Int);
         if (condition == null) {
             condition = () -> true;
         }
@@ -492,13 +491,7 @@ class AnimManager {
         s.spd = cast(spd, Float);
         s.loop = loop;
         this.stateAnims.push(s);
-        var stateAnims2: Array<StateAnim> = cast this.stateAnims;
-        if (((a, b) -> -Reflect.compare(a.priority, b.priority)) == null) {
-            var15 = null;
-        } else {
-            var15 = (a, b) -> -Reflect.compare(a.priority, b.priority);
-        }
-        stateAnims2.sort(var15);
+        this.stateAnims.sort((a, b) -> -Reflect.compare(a.priority, b.priority));
         this.applyStateAnims();
     }
 

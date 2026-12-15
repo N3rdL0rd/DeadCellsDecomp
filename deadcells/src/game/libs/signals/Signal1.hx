@@ -12,22 +12,18 @@ class Signal1 extends BaseSignal {
     }
 
     public function dispatch<T>(value1: T): Void {
-        var var6: ((Dynamic, Dynamic) -> Int);
         if (this.requiresSort) {
-            var callbacks2: Array<CrashlinkStructs.Rec149> = cast this.callbacks;
-            var sortCallbacks2: ((CrashlinkStructs.Rec149, CrashlinkStructs.Rec149) -> Int) = this.sortCallbacks;
-            var6 = sortCallbacks2;
-            callbacks2.sort(var6);
+            this.callbacks.sort(this.sortCallbacks);
             this.requiresSort = false;
         }
         this.value = value1;
         var var8: Int = 0;
         while (var8 < this.callbacks.length) {
             var var11: CrashlinkStructs.Rec149 = this.callbacks[var8];
-            if (var11.repeat >= 0 && var11.repeat < var11.callCount) {
-                var11.remove = true;
-            } else {
+            if (var11.repeat < 0 || var11.callCount <= var11.repeat) {
                 this.toTrigger.push(var11);
+            } else {
+                var11.remove = true;
             }
             var11.callCount++;
             var8++;
@@ -39,8 +35,7 @@ class Signal1 extends BaseSignal {
             }
             var36--;
         }
-        var toTriggerLength: Int = this.toTrigger.length;
-        for (var16 in 0...toTriggerLength) {
+        for (var16 in 0...this.toTrigger.length) {
             if (this.toTrigger[var16] != null) {
                 this.toTrigger[var16].dispatchMethod(this.toTrigger[var16].callback, this.toTrigger[var16]);
             }

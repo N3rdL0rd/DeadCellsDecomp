@@ -2,6 +2,12 @@
 package libs.heaps;
 
 class MemoryManagerExtender {
+    public static function getTexturesCount(mem: h3d.impl.ManagedBuffer.MemoryManager): Int {
+        if (mem.textures != null) {
+            return mem.textures.length;
+        }
+        return 0;
+    }
     public static function getTextureMemoryUsed(mem: h3d.impl.ManagedBuffer.MemoryManager): Int {
         var usedMemory: Int = 0;
         for (texture in mem.textures) {
@@ -10,10 +16,4 @@ class MemoryManagerExtender {
         return usedMemory;
     }
 
-    public static function getTexturesCount(mem: h3d.impl.ManagedBuffer.MemoryManager): Int {
-        if (mem.textures != null) {
-            return mem.textures.length;
-        }
-        return 0;
-    }
 }

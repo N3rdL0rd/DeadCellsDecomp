@@ -2,53 +2,6 @@
 package libs.misc;
 
 class Bresenham {
-    public static function iterateDisc(x0: Int, y0: Int, radius: Int, cb: ((Int, Int) -> Void)): Void {
-        var x: Int = radius;
-        var y: Int = 0;
-        var radiusError: Int = 1 - radius;
-        while (x >= y) {
-            var var8: Int = y + y0;
-            var var13: Int = x + x0 + 1;
-            for (var14 in -x + x0...var13) {
-                cb(var14, var8);
-            }
-            if ((radius <= 1 || x != y && y != 0) && radiusError >= 0) {
-                var var18: Int = x + y0;
-                var var23: Int = y + x0 + 1;
-                for (var24 in -y + x0...var23) {
-                    cb(var24, var18);
-                }
-            }
-            if (y != 0) {
-                var var27: Int = -y + y0;
-                var var32: Int = x + x0 + 1;
-                for (var33 in -x + x0...var32) {
-                    cb(var33, var27);
-                }
-            }
-            if ((radius <= 1 || x != y && y != 0) && radiusError >= 0) {
-                var var38: Int = -x + y0;
-                var var43: Int = y + x0 + 1;
-                for (var44 in -y + x0...var43) {
-                    cb(var44, var38);
-                }
-            }
-            y++;
-            if (radiusError < 0) {
-                radiusError += 2 * y + 1;
-            } else {
-                x--;
-                radiusError += 2 * (y - x + 1);
-            }
-        }
-    }
-
-    public static function getDisc(x0: Int, y0: Int, radius: Int): Array<h2d.col.IPoint> {
-        var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
-        libs.misc.Bresenham.iterateDisc(x0, y0, radius, (x, y) -> pts.push(new h2d.col.IPoint(x, y)));
-        return pts;
-    }
-
     public static function getFatLine(x0: Int, y0: Int, x1: Int, y1: Int, respectOrder: Null<Bool> = false): Array<{ var x: Int; var y: Int; }> {
         var tmp: Int;
         var deltay: Int;
@@ -131,4 +84,51 @@ class Bresenham {
         }
         return pts;
     }
+    public static function getDisc(x0: Int, y0: Int, radius: Int): Array<h2d.col.IPoint> {
+        var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
+        libs.misc.Bresenham.iterateDisc(x0, y0, radius, (x, y) -> pts.push(new h2d.col.IPoint(x, y)));
+        return pts;
+    }
+
+    public static function iterateDisc(x0: Int, y0: Int, radius: Int, cb: ((Int, Int) -> Void)): Void {
+        var x: Int = radius;
+        var y: Int = 0;
+        var radiusError: Int = 1 - radius;
+        while (x >= y) {
+            var var8: Int = y + y0;
+            var var13: Int = x + x0 + 1;
+            for (var14 in -x + x0...var13) {
+                cb(var14, var8);
+            }
+            if ((radius <= 1 || x != y && y != 0) && radiusError >= 0) {
+                var var18: Int = x + y0;
+                var var23: Int = y + x0 + 1;
+                for (var24 in -y + x0...var23) {
+                    cb(var24, var18);
+                }
+            }
+            if (y != 0) {
+                var var27: Int = -y + y0;
+                var var32: Int = x + x0 + 1;
+                for (var33 in -x + x0...var32) {
+                    cb(var33, var27);
+                }
+            }
+            if ((radius <= 1 || x != y && y != 0) && radiusError >= 0) {
+                var var38: Int = -x + y0;
+                var var43: Int = y + x0 + 1;
+                for (var44 in -y + x0...var43) {
+                    cb(var44, var38);
+                }
+            }
+            y++;
+            if (radiusError < 0) {
+                radiusError += 2 * y + 1;
+            } else {
+                x--;
+                radiusError += 2 * (y - x + 1);
+            }
+        }
+    }
+
 }

@@ -305,23 +305,23 @@ class Tween {
         return this.done;
     }
 
-    public dynamic function interpolate(v: Float): Float {
-        return v;
-    }
-
-    public dynamic function chainedEvent(): Void {
-    }
-
-    public dynamic function onStart(): Void {
-    }
-
-    public dynamic function onEnd(): Void {
+    public dynamic function onUpdate(): Void {
     }
 
     public dynamic function onUpdateT(t: Float): Void {
     }
 
-    public dynamic function onUpdate(): Void {
+    public dynamic function onEnd(): Void {
+    }
+
+    public dynamic function onStart(): Void {
+    }
+
+    public dynamic function chainedEvent(): Void {
+    }
+
+    public dynamic function interpolate(v: Float): Float {
+        return v;
     }
 
     public static function __anon_33652(step: Float): Float {

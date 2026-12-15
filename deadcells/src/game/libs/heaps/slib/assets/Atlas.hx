@@ -10,15 +10,30 @@ class Atlas {
     public static var CACHE_ANIMS: Array<Array<Int>> = [];
     public static var LOADING_TICK_FUN: (Void -> Void);
     public static var MULTI_ATLAS: Array<String> = [];
+    public static function ltick(): Void {
+        if (Atlas.LOADING_TICK_FUN != null) {
+            Atlas.LOADING_TICK_FUN();
+        }
+    }
     public static var reloading: haxe.ds.StringMap<Dynamic> = new haxe.ds.StringMap();
 
-    public static function isAMultiAtlas(atlasName: String): Bool {
-        for (atlas in Atlas.MULTI_ATLAS) {
-            if (StringTools.startsWith(atlasName, atlas)) {
-                return true;
+    public static function load(atlasPath: String, onReload: (Void -> Void), notZeroBaseds: Array<String>, properties: Array<Dynamic>): SpriteLib {
+        var notZeroMap: haxe.ds.StringMap<Bool> = new haxe.ds.StringMap<Bool>();
+        if (notZeroBaseds != null) {
+            for (id in notZeroBaseds) {
+                notZeroMap.set(id, true);
             }
         }
-        return false;
+        var propertiesMap: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
+        if (properties != null) {
+            var propertiesLength: Int = properties.length;
+            for (i in 0...propertiesLength) {
+                propertiesMap.set(properties[i], properties.length - 1 - i);
+            }
+        }
+        var atlas: hxd.res.Atlas = (cast hxd.Res.load(atlasPath).to(hxd.res.Atlas) : hxd.res.Atlas);
+        var lib: SpriteLib = Atlas.convertToSlib(atlas, notZeroMap, propertiesMap, atlasPath);
+        return lib;
     }
 
     public static function convertToSlib(atlas: hxd.res.Atlas, notZeroBaseds: haxe.ds.StringMap<Dynamic>, properties: haxe.ds.StringMap<Int>, atlasName: String): SpriteLib {
@@ -214,28 +229,13 @@ class Atlas {
         return lib;
     }
 
-    public static function load(atlasPath: String, onReload: (Void -> Void), notZeroBaseds: Array<String>, properties: Array<Dynamic>): SpriteLib {
-        var notZeroMap: haxe.ds.StringMap<Bool> = new haxe.ds.StringMap<Bool>();
-        if (notZeroBaseds != null) {
-            for (id in notZeroBaseds) {
-                notZeroMap.set(id, true);
+    public static function isAMultiAtlas(atlasName: String): Bool {
+        for (atlas in Atlas.MULTI_ATLAS) {
+            if (StringTools.startsWith(atlasName, atlas)) {
+                return true;
             }
         }
-        var propertiesMap: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
-        if (properties != null) {
-            var propertiesLength: Int = properties.length;
-            for (i in 0...propertiesLength) {
-                propertiesMap.set(properties[i], properties.length - 1 - i);
-            }
-        }
-        var atlas: hxd.res.Atlas = (cast hxd.Res.load(atlasPath).to(hxd.res.Atlas) : hxd.res.Atlas);
-        var lib: SpriteLib = Atlas.convertToSlib(atlas, notZeroMap, propertiesMap, atlasPath);
-        return lib;
+        return false;
     }
 
-    public static function ltick(): Void {
-        if (Atlas.LOADING_TICK_FUN != null) {
-            Atlas.LOADING_TICK_FUN();
-        }
-    }
 }

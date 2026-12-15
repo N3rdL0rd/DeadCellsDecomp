@@ -45,7 +45,7 @@ class RandList {
                 return this;
             }
         }
-        this.drawList.push(cast { proba: proba, value: elem });
+        this.drawList.push({ proba: proba, value: elem });
         this.totalProba += cast(proba, Int);
         return this;
     }

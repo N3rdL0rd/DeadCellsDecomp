@@ -4,7 +4,7 @@ package libs.misc;
 class Cinematic {
     public var turbo: Bool;
     public var onAllComplete: (Void -> Void);
-    public var queues: Array<Dynamic>;
+    public var queues: Array<Array<{ var f: (Void -> Void); var s: String; var t: Float; }>>;
     public var curQueue: Array<{ var f: (Void -> Void); var s: String; var t: Float; }>;
     public var persistSignals: haxe.ds.StringMap<Bool>;
     public var fps: Int;

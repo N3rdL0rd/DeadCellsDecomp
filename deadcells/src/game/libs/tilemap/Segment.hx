@@ -33,66 +33,125 @@ class Segment {
         }
     }
 
-    public static function getRectangle(neighbors: haxe.ds.ObjectMap<Dynamic,Neighbors>, start: Neighbors): Rectangle {
-        var valid: Bool = true;
-        var v: Neighbors = start.right;
-        var xmax: Int = 0;
-        var ymax: Int = 0;
-        while (valid) {
-            xmax = v.vert.x;
-            if (v.down != null) {
-                var vDown: Neighbors = v.down;
-                v = v.down;
-                break;
-            }
-            if (v.right != null) {
-                v = v.right;
+    public static function xMinSort(s1: Segment, s2: Segment): Int {
+        return s1.a.x - s2.a.x;
+    }
+
+    public static function yMinSort(s1: Segment, s2: Segment): Int {
+        return s1.a.y - s2.a.y;
+    }
+
+    public static function hvSplit(segments: Array<Segment>, hSegs: Array<Segment>, vSegs: Array<Segment>): Void {
+        var var7: Array<Segment>;
+        for (s in segments) {
+            if (s.a.y == s.b.y) {
+                var7 = hSegs;
             } else {
-                valid = false;
+                var7 = vSegs;
             }
+            var7.push(s);
         }
-        while (valid) {
-            ymax = v.vert.y;
-            if (v.left != null) {
-                var vLeft: Neighbors = v.left;
-                v = v.left;
-                break;
-            }
-            if (v.down != null) {
-                v = v.down;
-            } else {
-                valid = false;
-            }
-        }
-        while (valid) {
-            if (v.up != null) {
-                var vUp: Neighbors = v.up;
-                v = v.up;
-                break;
-            }
-            if (v.left != null) {
-                v = v.left;
-            } else {
-                valid = false;
-            }
-        }
-        while (valid) {
-            if (v.right != null) {
-                if (v != start) {
-                    valid = false;
+    }
+
+    public static function getIntersectionGroups(segments: Array<Segment>): Array<IntersectionGroup> {
+        var group: IntersectionGroup;
+        var others: Array<Segment>;
+        var var7: Array<Segment>;
+        var hSegs: Array<Segment> = new Array();
+        var vSegs: Array<Segment> = new Array();
+        var groups: Array<IntersectionGroup> = new Array();
+        Segment.hvSplit(segments, hSegs, vSegs);
+        while (hSegs.length > 0) {
+            var var10: hl.NativeArray<Segment> = new hl.NativeArray<Segment>(1);
+            var10[0] = hSegs[0];
+            var stack: Array<Segment> = cast hl.types.ArrayObj.alloc(var10);
+            group = new IntersectionGroup();
+            while (stack.length > 0) {
+                var s: Segment = stack.shift();
+                if (s.a.y == s.b.y) {
+                    others = vSegs;
+                } else {
+                    others = hSegs;
                 }
-                break;
+                var last: Int = stack.length;
+                if (s.a.y == s.b.y) {
+                    var7 = hSegs;
+                } else {
+                    var7 = vSegs;
+                }
+                var7.remove(s);
+                for (o in others) {
+                    if (s.intersects(o)) {
+                        group.addIntersection(s, o);
+                        stack.push(o);
+                    }
+                }
             }
-            if (v.up != null) {
-                v = v.up;
-            } else {
-                valid = false;
+            if (group.intersections.length > 0) {
+                groups.push(group);
             }
         }
-        if (!valid) {
-            return null;
+        return groups;
+    }
+
+    public static function getMaximumIndependentSet(segments: Array<Segment>): Array<Segment> {
+        var lSegs: Array<Segment>;
+        var rSegs: Array<Segment>;
+        var tmp: Array<Segment>;
+        var lSegsLength: Int;
+        var rSegsLength: Int;
+        var graph: BipartiteGraph;
+        var set: Array<Array<Int>>;
+        var groups: Array<IntersectionGroup> = Segment.getIntersectionGroups(segments);
+        if (groups.length == 0) {
+            return segments;
         }
-        return new Rectangle(start.vert.x, start.vert.y, xmax - start.vert.x, ymax - start.vert.y);
+        var result: Array<Segment> = new Array();
+        var map: haxe.ds.ObjectMap<Dynamic,Bool> = new haxe.ds.ObjectMap<Dynamic,Bool>();
+        var g: IntersectionGroup = null;
+        for (g_it in groups) {
+            g = g_it;
+            var s: Segment = null;
+            for (s_it in g.hSegs) {
+                s = s_it;
+                map.set(s, true);
+            }
+            for (s in g.vSegs) {
+                map.set(s, true);
+            }
+        }
+        for (s in segments) {
+            if (!map.exists(s)) {
+                result.push(s);
+            }
+        }
+        for (g in groups) {
+            lSegs = cast g.hSegs;
+            rSegs = cast g.vSegs;
+            if (rSegs.length < lSegs.length) {
+                tmp = lSegs;
+                lSegs = rSegs;
+                rSegs = tmp;
+            }
+            lSegsLength = lSegs.length;
+            rSegsLength = rSegs.length;
+            graph = new BipartiteGraph(lSegsLength, rSegs.length);
+            for (inter in g.intersections) {
+                if (lSegs == g.hSegs) {
+                    graph.addEdge(inter.h, inter.v);
+                } else {
+                    graph.addEdge(inter.v, inter.h);
+                }
+            }
+            set = graph.maximumIndependentSet();
+            for (vi in set[0]) {
+                result.push(lSegs[vi]);
+            }
+            for (hi in set[1]) {
+                result.push(rSegs[hi]);
+            }
+        }
+        return result;
     }
 
     public static function toRectangles(segments: Array<Segment>): Array<Rectangle> {
@@ -177,125 +236,66 @@ class Segment {
         return rects;
     }
 
-    public static function getMaximumIndependentSet(segments: Array<Segment>): Array<Segment> {
-        var lSegs: Array<Segment>;
-        var rSegs: Array<Segment>;
-        var tmp: Array<Segment>;
-        var lSegsLength: Int;
-        var rSegsLength: Int;
-        var graph: BipartiteGraph;
-        var set: Array<Array<Int>>;
-        var groups: Array<IntersectionGroup> = Segment.getIntersectionGroups(segments);
-        if (groups.length == 0) {
-            return segments;
-        }
-        var result: Array<Segment> = new Array();
-        var map: haxe.ds.ObjectMap<Dynamic,Bool> = new haxe.ds.ObjectMap<Dynamic,Bool>();
-        var g: IntersectionGroup = null;
-        for (g_it in groups) {
-            g = g_it;
-            var s: Segment = null;
-            for (s_it in g.hSegs) {
-                s = s_it;
-                map.set(s, true);
+    public static function getRectangle(neighbors: haxe.ds.ObjectMap<Dynamic,Neighbors>, start: Neighbors): Rectangle {
+        var valid: Bool = true;
+        var v: Neighbors = start.right;
+        var xmax: Int = 0;
+        var ymax: Int = 0;
+        while (valid) {
+            xmax = v.vert.x;
+            if (v.down != null) {
+                var vDown: Neighbors = v.down;
+                v = v.down;
+                break;
             }
-            for (s in g.vSegs) {
-                map.set(s, true);
-            }
-        }
-        for (s in segments) {
-            if (!map.exists(s)) {
-                result.push(s);
-            }
-        }
-        for (g in groups) {
-            lSegs = cast g.hSegs;
-            rSegs = cast g.vSegs;
-            if (rSegs.length < lSegs.length) {
-                tmp = lSegs;
-                lSegs = rSegs;
-                rSegs = tmp;
-            }
-            lSegsLength = lSegs.length;
-            rSegsLength = rSegs.length;
-            graph = new BipartiteGraph(lSegsLength, rSegs.length);
-            for (inter in g.intersections) {
-                if (lSegs == g.hSegs) {
-                    graph.addEdge(inter.h, inter.v);
-                } else {
-                    graph.addEdge(inter.v, inter.h);
-                }
-            }
-            set = graph.maximumIndependentSet();
-            for (vi in set[0]) {
-                result.push(lSegs[vi]);
-            }
-            for (hi in set[1]) {
-                result.push(rSegs[hi]);
-            }
-        }
-        return result;
-    }
-
-    public static function getIntersectionGroups(segments: Array<Segment>): Array<IntersectionGroup> {
-        var group: IntersectionGroup;
-        var others: Array<Segment>;
-        var var7: Array<Segment>;
-        var hSegs: Array<Segment> = new Array();
-        var vSegs: Array<Segment> = new Array();
-        var groups: Array<IntersectionGroup> = new Array();
-        Segment.hvSplit(segments, hSegs, vSegs);
-        while (hSegs.length > 0) {
-            var var10: hl.NativeArray<Segment> = new hl.NativeArray<Segment>(1);
-            var10[0] = hSegs[0];
-            var stack: Array<Segment> = cast hl.types.ArrayObj.alloc(var10);
-            group = new IntersectionGroup();
-            while (stack.length > 0) {
-                var s: Segment = stack.shift();
-                if (s.a.y == s.b.y) {
-                    others = vSegs;
-                } else {
-                    others = hSegs;
-                }
-                var last: Int = stack.length;
-                if (s.a.y == s.b.y) {
-                    var7 = hSegs;
-                } else {
-                    var7 = vSegs;
-                }
-                var7.remove(s);
-                for (o in others) {
-                    if (s.intersects(o)) {
-                        group.addIntersection(s, o);
-                        stack.push(o);
-                    }
-                }
-            }
-            if (group.intersections.length > 0) {
-                groups.push(group);
-            }
-        }
-        return groups;
-    }
-
-    public static function hvSplit(segments: Array<Segment>, hSegs: Array<Segment>, vSegs: Array<Segment>): Void {
-        var var7: Array<Segment>;
-        for (s in segments) {
-            if (s.a.y == s.b.y) {
-                var7 = hSegs;
+            if (v.right != null) {
+                v = v.right;
             } else {
-                var7 = vSegs;
+                valid = false;
             }
-            var7.push(s);
         }
-    }
-
-    public static function yMinSort(s1: Segment, s2: Segment): Int {
-        return s1.a.y - s2.a.y;
-    }
-
-    public static function xMinSort(s1: Segment, s2: Segment): Int {
-        return s1.a.x - s2.a.x;
+        while (valid) {
+            ymax = v.vert.y;
+            if (v.left != null) {
+                var vLeft: Neighbors = v.left;
+                v = v.left;
+                break;
+            }
+            if (v.down != null) {
+                v = v.down;
+            } else {
+                valid = false;
+            }
+        }
+        while (valid) {
+            if (v.up != null) {
+                var vUp: Neighbors = v.up;
+                v = v.up;
+                break;
+            }
+            if (v.left != null) {
+                v = v.left;
+            } else {
+                valid = false;
+            }
+        }
+        while (valid) {
+            if (v.right != null) {
+                if (v != start) {
+                    valid = false;
+                }
+                break;
+            }
+            if (v.up != null) {
+                v = v.up;
+            } else {
+                valid = false;
+            }
+        }
+        if (!valid) {
+            return null;
+        }
+        return new Rectangle(start.vert.x, start.vert.y, xmax - start.vert.x, ymax - start.vert.y);
     }
 
     public function swapVertices(): Void {
@@ -309,13 +309,13 @@ class Segment {
             if (this.a.y != s.a.y) {
                 return false;
             }
-            return s.b.x >= this.a.x && this.b.x >= s.a.x;
+            return this.a.x <= s.b.x && this.b.x >= s.a.x;
         }
         if (this.a.x == this.b.x && s.a.x == s.b.x) {
             if (this.a.x != s.a.x) {
                 return false;
             }
-            return s.b.y >= this.a.y && this.b.y >= s.a.y;
+            return this.a.y <= s.b.y && this.b.y >= s.a.y;
         }
         var s1: Segment = this;
         var s2: Segment = s;
@@ -324,10 +324,7 @@ class Segment {
             s2 = this;
             s1 = s;
         }
-        if (s1.a.x >= s2.a.x && s2.b.x >= s1.a.x && s2.a.y >= s1.a.y && s1.b.y >= s2.a.y) {
-            return true;
-        }
-        return false;
+        return s1.a.x >= s2.a.x && s2.b.x >= s1.a.x && s2.a.y >= s1.a.y && s1.b.y >= s2.a.y;
     }
 }
 

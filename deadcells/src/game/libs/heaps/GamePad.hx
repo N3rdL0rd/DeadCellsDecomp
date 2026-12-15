@@ -36,6 +36,19 @@ class GamePad {
         this.lastActivity = Sys.time();
     }
 
+    public static function onDevice(p: hxd.Pad): Void {
+        for (i in libs.heaps.GamePad.ALL) {
+            if (i.device == null) {
+                i.enableDevice(p);
+                return;
+            }
+        }
+        libs.heaps.GamePad.AVAILABLE_DEVICES.push(p);
+        p.onDisconnect = function() {
+            libs.heaps.GamePad.AVAILABLE_DEVICES.remove(p);
+        };
+    }
+
     public static function update(): Void {
         var hasToggle: Bool;
         var var12: Int;
@@ -185,17 +198,6 @@ class GamePad {
         }
     }
 
-    public static function onDevice(p: hxd.Pad): Void {
-        for (i in libs.heaps.GamePad.ALL) {
-            if (i.device == null) {
-                i.enableDevice(p);
-                return;
-            }
-        }
-        libs.heaps.GamePad.AVAILABLE_DEVICES.push(p);
-        p.onDisconnect = () -> libs.heaps.GamePad.AVAILABLE_DEVICES.remove(p);
-    }
-
     public function enableDevice(p: hxd.Pad): Void {
         if (this.device == null) {
             libs.heaps.GamePad.AVAILABLE_DEVICES.remove(p);
@@ -228,9 +230,9 @@ class GamePad {
         return var5 == 1;
     }
 
+    public dynamic function onEnable(pad: libs.heaps.GamePad): Void {
+    }
     public dynamic function onDisable(pad: libs.heaps.GamePad): Void {
     }
 
-    public dynamic function onEnable(pad: libs.heaps.GamePad): Void {
-    }
 }

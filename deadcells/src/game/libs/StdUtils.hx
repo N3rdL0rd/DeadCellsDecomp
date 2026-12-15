@@ -2,12 +2,6 @@
 package libs;
 
 class ArrayStd {
-    public static function getRandom<T>(ar: Array<T>, rnd: ((Int) -> Int)): Dynamic {
-        var random: ((Int) -> Int) = (rnd != null ? rnd : Std.random);
-        var id: Int = random(ar.length);
-        return ar[id];
-    }
-
     public static function shuffle<T>(ar: Array<T>, rand: ((Int) -> Int)): Array<Dynamic> {
         var rnd: ((Int) -> Int) = (rand != null ? rand : Std.random);
         var size: Int = ar.length;
@@ -24,4 +18,10 @@ class ArrayStd {
         }
         return ar;
     }
+    public static function getRandom<T>(ar: Array<T>, rnd: ((Int) -> Int)): Dynamic {
+        var random: ((Int) -> Int) = (rnd != null ? rnd : Std.random);
+        var id: Int = random(ar.length);
+        return ar[id];
+    }
+
 }

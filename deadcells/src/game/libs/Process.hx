@@ -35,59 +35,53 @@ class Process {
         }
     }
 
-    public static function _dispose(p: Process): Void {
-        for (p2 in p.children) {
-            p2.destroyed = true;
+    public static function updateAll(tmod: Float, rendering: Null<Bool> = true): Void {
+        var p: Process = null;
+        for (p_it in Process.ROOTS) {
+            p = p_it;
+            Process._update(p, tmod, rendering);
         }
-        Process._checkDestroyeds(p.children);
-        p.delayer.destroy();
-        p.cd.destroy();
-        p.tw.destroy();
-        if (p.parent != null) {
-            p.parent.children.remove(p);
-        } else {
-            Process.ROOTS.remove(p);
-        }
-        if (p.root != null) {
-            var pRoot: h2d.Layers = p.root;
-            if (pRoot != null && pRoot.parent != null) {
-                pRoot.parent.removeChild(pRoot);
+        for (p in Process.ROOTS) {
+            if (!p.paused && !p.destroyed) {
+                p.postUpdate();
+                if (!p.destroyed) {
+                    for (var13 in p.children) {
+                        if (!var13.paused && !var13.destroyed) {
+                            var13.postUpdate();
+                            if (!var13.destroyed) {
+                                for (var16 in (cast var13.children : Array<Process>)) {
+                                    Process._postUpdate(var16);
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
-        p.onDispose();
-        if (p.onDisposeCb != null) {
-            p.onDisposeCb();
-        }
-        p.parent = null;
-        p.children = null;
-        p.delayer = null;
-        p.cd = null;
-        p.tw = null;
-        p.root = null;
+        Process._checkDestroyeds(Process.ROOTS);
     }
 
-    public static function _checkDestroyeds(plist: Array<Process>): Void {
-        var p: Process;
-        var i: Int = 0;
-        while (i < plist.length) {
-            p = plist[i];
-            if (p.destroyed) {
-                Process._dispose(p);
-            } else {
-                Process._checkDestroyeds(p.children);
-                i++;
+    public static function resizeAll(): Void {
+        for (p in Process.ROOTS) {
+            if (!p.destroyed) {
+                p.onResize();
+                for (var11 in p.children) {
+                    if (!var11.destroyed) {
+                        var11.onResize();
+                        for (var14 in (cast var11.children : Array<Process>)) {
+                            Process._resize(var14);
+                        }
+                    }
+                }
             }
         }
     }
 
-    public static function _postUpdate(p: Process): Void {
-        if (p.paused || p.destroyed) {
-            return;
-        }
-        p.postUpdate();
+    public static function _resize(p: Process): Void {
         if (!p.destroyed) {
-            for (c in p.children) {
-                Process._postUpdate(c);
+            p.onResize();
+            for (p2 in p.children) {
+                Process._resize(p2);
             }
         }
     }
@@ -117,55 +111,61 @@ class Process {
         }
     }
 
-    public static function _resize(p: Process): Void {
+    public static function _postUpdate(p: Process): Void {
+        if (p.paused || p.destroyed) {
+            return;
+        }
+        p.postUpdate();
         if (!p.destroyed) {
-            p.onResize();
-            for (p2 in p.children) {
-                Process._resize(p2);
+            for (c in p.children) {
+                Process._postUpdate(c);
             }
         }
     }
 
-    public static function resizeAll(): Void {
-        for (p in Process.ROOTS) {
-            if (!p.destroyed) {
-                p.onResize();
-                for (var11 in p.children) {
-                    if (!var11.destroyed) {
-                        var11.onResize();
-                        for (var14 in (cast var11.children : Array<Process>)) {
-                            Process._resize(var14);
-                        }
-                    }
-                }
+    public static function _checkDestroyeds(plist: Array<Process>): Void {
+        var p: Process;
+        var i: Int = 0;
+        while (i < plist.length) {
+            p = plist[i];
+            if (p.destroyed) {
+                Process._dispose(p);
+            } else {
+                Process._checkDestroyeds(p.children);
+                i++;
             }
         }
     }
 
-    public static function updateAll(tmod: Float, rendering: Null<Bool> = true): Void {
-        var p: Process = null;
-        for (p_it in Process.ROOTS) {
-            p = p_it;
-            Process._update(p, tmod, rendering);
+    public static function _dispose(p: Process): Void {
+        for (p2 in p.children) {
+            p2.destroyed = true;
         }
-        for (p in Process.ROOTS) {
-            if (!p.paused && !p.destroyed) {
-                p.postUpdate();
-                if (!p.destroyed) {
-                    for (var13 in p.children) {
-                        if (!var13.paused && !var13.destroyed) {
-                            var13.postUpdate();
-                            if (!var13.destroyed) {
-                                for (var16 in (cast var13.children : Array<Process>)) {
-                                    Process._postUpdate(var16);
-                                }
-                            }
-                        }
-                    }
-                }
+        Process._checkDestroyeds(p.children);
+        p.delayer.destroy();
+        p.cd.destroy();
+        p.tw.destroy();
+        if (p.parent != null) {
+            p.parent.children.remove(p);
+        } else {
+            Process.ROOTS.remove(p);
+        }
+        if (p.root != null) {
+            var pRoot: h2d.Layers = p.root;
+            if (pRoot != null && pRoot.parent != null) {
+                pRoot.parent.removeChild(pRoot);
             }
         }
-        Process._checkDestroyeds(Process.ROOTS);
+        p.onDispose();
+        if (p.onDisposeCb != null) {
+            p.onDisposeCb();
+        }
+        p.parent = null;
+        p.children = null;
+        p.delayer = null;
+        p.cd = null;
+        p.tw = null;
+        p.root = null;
     }
 
     public function init(): Void {
@@ -276,9 +276,9 @@ class Process {
         return (@:privateAccess this.toString().bytes);
     }
 
+    public dynamic function onUpdateCb(): Void {
+    }
     public dynamic function onDisposeCb(): Void {
     }
 
-    public dynamic function onUpdateCb(): Void {
-    }
 }

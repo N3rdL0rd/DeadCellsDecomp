@@ -68,9 +68,9 @@ import cine.EDBR_Maria;
     public var baseFps: Float;
 
     public function new(fps: Float) {
-        if (Cooldown.INDEXES == null && (cast ((haxe.rtti.Meta.getType(Cooldown) : Dynamic).indexes) : Array<Dynamic>) != null) {
+        if (Cooldown.INDEXES == null && haxe.rtti.Meta.getType(Cooldown).indexes != null) {
             var var16: Array<String> = ([] : Array<String>);
-            for (str in (cast (haxe.rtti.Meta.getType(Cooldown) : Dynamic).indexes : Array<Dynamic>)) {
+            for (str in (cast haxe.rtti.Meta.getType(Cooldown).indexes : Array<Dynamic>)) {
                 var16.push(Std.string(str));
             }
             Cooldown.INDEXES = var16;

@@ -21,11 +21,11 @@ class Vertex {
         }
     }
 
+    public static function xSort(v1: libs.tilemap.Vertex, v2: libs.tilemap.Vertex): Int {
+        return v1.x - v2.x;
+    }
     public static function ySort(v1: libs.tilemap.Vertex, v2: libs.tilemap.Vertex): Int {
         return v1.y - v2.y;
     }
 
-    public static function xSort(v1: libs.tilemap.Vertex, v2: libs.tilemap.Vertex): Int {
-        return v1.x - v2.x;
-    }
 }

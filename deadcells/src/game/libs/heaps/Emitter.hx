@@ -209,15 +209,15 @@ class Emitter {
         }
     }
 
-    public dynamic function onDispose(): Void {
+    public dynamic function onActivate(): Void {
+    }
+    public dynamic function onDeactivate(): Void {
     }
 
     public dynamic function onUpdate(): Void {
     }
 
-    public dynamic function onDeactivate(): Void {
+    public dynamic function onDispose(): Void {
     }
 
-    public dynamic function onActivate(): Void {
-    }
 }

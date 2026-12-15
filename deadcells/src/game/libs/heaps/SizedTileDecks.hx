@@ -7,25 +7,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 
 abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array<SizedTileDeck> {
-    public function getBestFit(wid: Int, hei: Int): { var hei: Int; var tile: h2d.Tile; var wid: Int; } {
-        var score: Int;
-        var bestScore: Float = Math.POSITIVE_INFINITY;
-        var bestDeck: SizedTileDeck = null;
-        for (d in this) {
-            if (wid >= d.wid && hei >= d.hei) {
-                score = wid - d.wid + (hei - d.hei);
-                if (score < bestScore) {
-                    bestScore = score;
-                    bestDeck = d;
-                }
-            }
-        }
-        if (bestDeck == null) {
-            return null;
-        }
-        return { tile: bestDeck.pop(), wid: bestDeck.wid, hei: bestDeck.hei };
-    }
-
     public static function fromGroup(slib: SpriteLib, k: String, px: Null<Float>, py: Null<Float>, rnd: ((Int) -> Int)): Array<SizedTileDeck> {
         var group: LibGroup;
         var fd: FrameData;
@@ -66,6 +47,25 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
         }
         return decks;
     }
+    public function getBestFit(wid: Int, hei: Int): { var hei: Int; var tile: h2d.Tile; var wid: Int; } {
+        var score: Int;
+        var bestScore: Float = Math.POSITIVE_INFINITY;
+        var bestDeck: SizedTileDeck = null;
+        for (d in this) {
+            if (wid >= d.wid && hei >= d.hei) {
+                score = wid - d.wid + (hei - d.hei);
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestDeck = d;
+                }
+            }
+        }
+        if (bestDeck == null) {
+            return null;
+        }
+        return { tile: bestDeck.pop(), wid: bestDeck.wid, hei: bestDeck.hei };
+    }
+
 }
 
 class SizedTileDeck extends RandDeck {

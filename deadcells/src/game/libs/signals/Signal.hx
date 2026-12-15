@@ -12,19 +12,16 @@ class Signal extends libs.signals.Signal.BaseSignal {
             return;
         }
         if (this.requiresSort) {
-            var callbacks2: Array<CrashlinkStructs.Rec149> = cast this.callbacks;
-            var sortCallbacks2: ((CrashlinkStructs.Rec149, CrashlinkStructs.Rec149) -> Int) = this.sortCallbacks;
-            var6 = sortCallbacks2;
-            callbacks2.sort(var6);
+            this.callbacks.sort(this.sortCallbacks);
             this.requiresSort = false;
         }
         var var7: Int = 0;
         while (var7 < this.callbacks.length) {
             var var10: CrashlinkStructs.Rec149 = this.callbacks[var7];
-            if (var10.repeat >= 0 && var10.repeat < var10.callCount) {
-                var10.remove = true;
-            } else {
+            if (var10.repeat < 0 || var10.callCount <= var10.repeat) {
                 this.toTrigger.push(var10);
+            } else {
+                var10.remove = true;
             }
             var10.callCount++;
             var7++;
@@ -36,8 +33,7 @@ class Signal extends libs.signals.Signal.BaseSignal {
             }
             var36--;
         }
-        var toTriggerLength: Int = this.toTrigger.length;
-        for (var15 in 0...toTriggerLength) {
+        for (var15 in 0...this.toTrigger.length) {
             if (this.toTrigger[var15] != null) {
                 this.toTrigger[var15].dispatchMethod(this.toTrigger[var15].callback, this.toTrigger[var15]);
             }
@@ -84,39 +80,33 @@ class BaseSignal {
     }
 
     public function sortPriority(): Void {
-        var var5: ((Dynamic, Dynamic) -> Int);
         if (this.requiresSort) {
-            var callbacks2: Array<CrashlinkStructs.Rec149> = cast this.callbacks;
-            var sortCallbacks2: ((CrashlinkStructs.Rec149, CrashlinkStructs.Rec149) -> Int) = this.sortCallbacks;
-            var5 = sortCallbacks2;
-            callbacks2.sort(var5);
+            this.callbacks.sort(this.sortCallbacks);
             this.requiresSort = false;
         }
     }
 
     public function dispatchCallbacks(): Void {
-        var callbackData: CrashlinkStructs.Rec149;
         var i: Int = 0;
         while (i < this.callbacks.length) {
-            callbackData = this.callbacks[i];
-            if (callbackData.repeat >= 0 && callbackData.repeat < callbackData.callCount) {
-                callbackData.remove = true;
-            } else {
+            var callbackData: CrashlinkStructs.Rec149 = this.callbacks[i];
+            if (callbackData.repeat < 0 || callbackData.callCount <= callbackData.repeat) {
                 this.toTrigger.push(callbackData);
+            } else {
+                callbackData.remove = true;
             }
             callbackData.callCount++;
             i++;
         }
         var j: Int = this.callbacks.length - 1;
         while (j >= 0) {
-            callbackData = this.callbacks[j];
+            var callbackData: CrashlinkStructs.Rec149 = this.callbacks[j];
             if (callbackData.remove == true) {
                 this.callbacks.splice(j, 1);
             }
             j--;
         }
-        var toTriggerLength: Int = this.toTrigger.length;
-        for (l in 0...toTriggerLength) {
+        for (l in 0...this.toTrigger.length) {
             if (this.toTrigger[l] != null) {
                 this.toTrigger[l].dispatchMethod(this.toTrigger[l].callback, this.toTrigger[l]);
             }
@@ -141,7 +131,6 @@ class BaseSignal {
     }
 
     public function dispatchCheck(callback: (Void -> Void), callbackData: CrashlinkStructs.Rec149): Void {
-        var var7: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
         try {
             this.dispatchCallback(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -149,13 +138,10 @@ class BaseSignal {
                 return;
             }
         }
-        var dispatchCallback2: (((Void -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCallback;
-        var7 = dispatchCallback2;
-        callbackData.dispatchMethod = var7;
+        callbackData.dispatchMethod = this.dispatchCallback;
     }
 
     public function dispatchCheck1(callback: ((Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
-        var var7: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
         try {
             this.dispatchCallback1(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -163,13 +149,10 @@ class BaseSignal {
                 return;
             }
         }
-        var dispatchCallback12: ((((Dynamic) -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCallback1;
-        var7 = dispatchCallback12;
-        callbackData.dispatchMethod = var7;
+        callbackData.dispatchMethod = this.dispatchCallback1;
     }
 
     public function dispatchCheck2(callback: ((Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
-        var var7: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
         try {
             this.dispatchCallback2(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -177,13 +160,10 @@ class BaseSignal {
                 return;
             }
         }
-        var dispatchCallback22: ((((Dynamic, Dynamic) -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCallback2;
-        var7 = dispatchCallback22;
-        callbackData.dispatchMethod = var7;
+        callbackData.dispatchMethod = this.dispatchCallback2;
     }
 
     public function dispatchCheck3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
-        var var7: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
         try {
             this.dispatchCallback3(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -191,13 +171,11 @@ class BaseSignal {
                 return;
             }
         }
-        var dispatchCallback32: ((((Dynamic, Dynamic, Dynamic) -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCallback3;
-        var7 = dispatchCallback32;
-        callbackData.dispatchMethod = var7;
+        callbackData.dispatchMethod = this.dispatchCallback3;
     }
 
     public function sortCallbacks(s1: CrashlinkStructs.Rec149, s2: CrashlinkStructs.Rec149): Int {
-        if (s2.priority < s1.priority) {
+        if (s1.priority > s2.priority) {
             return -1;
         }
         return (s1.priority < s2.priority ? 1 : 0);
@@ -212,37 +190,20 @@ class BaseSignal {
     }
 
     public function add(callback: Dynamic, fireOnce: Null<Bool> = false, priority: Null<Int> = 0, fireOnAdd: Null<Bool>): libs.signals.Signal.BaseSignal {
-        var var15: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
-        var var28: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
-        var var31: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
-        var var34: ((Dynamic, CrashlinkStructs.Rec149) -> Void);
         var numParams: Int = this.getNumParams(callback);
         var repeat: Int = -1;
         if (fireOnce == true) {
             repeat = 0;
         }
         this.currentCallback = cast { params: numParams, callback: callback, callCount: 0, repeat: repeat, priority: priority, remove: false };
-        switch (numParams) {
-            case 0:
-                var currentCallback2: CrashlinkStructs.Rec149 = this.currentCallback;
-                var dispatchCheck4: (((Void -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCheck;
-                var15 = dispatchCheck4;
-                currentCallback2.dispatchMethod = var15;
-            case 1:
-                var currentCallback3: CrashlinkStructs.Rec149 = this.currentCallback;
-                var dispatchCheck12: ((((Dynamic) -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCheck1;
-                var28 = dispatchCheck12;
-                currentCallback3.dispatchMethod = var28;
-            case 2:
-                var currentCallback4: CrashlinkStructs.Rec149 = this.currentCallback;
-                var dispatchCheck22: ((((Dynamic, Dynamic) -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCheck2;
-                var31 = dispatchCheck22;
-                currentCallback4.dispatchMethod = var31;
-            case 3:
-                var currentCallback5: CrashlinkStructs.Rec149 = this.currentCallback;
-                var dispatchCheck32: ((((Dynamic, Dynamic, Dynamic) -> Void), CrashlinkStructs.Rec149) -> Void) = this.dispatchCheck3;
-                var34 = dispatchCheck32;
-                currentCallback5.dispatchMethod = var34;
+        if (numParams == 0) {
+            this.currentCallback.dispatchMethod = this.dispatchCheck;
+        } else if (numParams == 1) {
+            this.currentCallback.dispatchMethod = this.dispatchCheck1;
+        } else if (numParams == 2) {
+            this.currentCallback.dispatchMethod = this.dispatchCheck2;
+        } else if (numParams == 3) {
+            this.currentCallback.dispatchMethod = this.dispatchCheck3;
         }
         this.callbacks.push(this.currentCallback);
         if (priority != 0) {
@@ -279,8 +240,7 @@ class BaseSignal {
         if (this.currentCallback == null) {
             return;
         }
-        var currentCallback2: CrashlinkStructs.Rec149 = this.currentCallback;
-        currentCallback2.callCount++;
+        this.currentCallback.callCount++;
         this.currentCallback.dispatchMethod(this.currentCallback.callback, this.currentCallback);
     }
 

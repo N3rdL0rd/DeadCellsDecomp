@@ -36,26 +36,22 @@ class Polygon {
         return sum < 0.0;
     }
 
-    public function getEdges(): Array<Dynamic> {
-        var edgeCache2: Array<Segment>;
-        var segment: Segment;
+    public function getEdges(): Array<Segment> {
         if (this.edgeCache != null) {
             return this.edgeCache;
         }
         this.edgeCache = new Array();
         var a: Vertex = this.vertices[this.vertices.length - 1];
         for (b in this.vertices) {
-            edgeCache2 = cast this.edgeCache;
-            segment = new Segment(a, b);
-            edgeCache2.push(segment);
+            this.edgeCache.push(new Segment(a, b));
             a = b;
         }
         return this.edgeCache;
     }
 
     public function inclusionScore(other: Polygon): Int {
+        var edges: Array<Segment> = other.getEdges();
         var inter: RayIntersection;
-        var edges: Array<Dynamic> = other.getEdges();
         var ray: Ray = new Ray(this.vertices[0].x, this.vertices[0].y);
         var dirs: Array<Int> = [0, 1, 2, 3];
         var score: Int = 0;
@@ -77,7 +73,7 @@ class Polygon {
                     throw "wrong direction";
             }
             ray.dir = d;
-            inter = ray.rayCast(cast edges);
+            inter = ray.rayCast(edges);
             if (inter == null) {
                 return -1;
             }
