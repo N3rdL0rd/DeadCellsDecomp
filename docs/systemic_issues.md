@@ -192,6 +192,37 @@ remaining mismatch is a real wrong-field access. A layout report (compare
 `resolve_fields` maps between images) is the useful diagnostic, not a matcher
 relaxation.
 
+## Haxe-version codegen gaps (4.0.5 vs shipped build)
+
+Several remaining mismatches cannot be reached from Haxe 4.0.5 source because the
+shipped bytecode shows a newer compiler's lowering:
+
+- `Std.is(x, T)` in the original compiles directly to `hl.BaseType.check(T, x)`;
+  4.0.5 emits a call to `Std.is` instead. The `(cast T : hl.BaseType).check(x)`
+  workaround adds an extra `NullCheck`. This blocks many callee bodies and
+  `Std.is`-heavy functions.
+- `Array<Dynamic>` literals in the original avoid `hl.types.$ArrayDyn.alloc`;
+  4.0.5 emits the extra allocation in some contexts (`Tilemap Parser` ctor,
+  many empty-array casts).
+- Unsigned float conversion: original emits `ToUFloat` for `(x : UInt)`
+  channel arithmetic in some `Color`/`Fx` paths; 4.0.5 sometimes emits
+  `ToSFloat` depending on the expression shape.
+- Omitted optional arguments in the original often compile to bare `Null`
+  placeholders; 4.0.5 materializes the default (`Float`/`Bool` + `Ref`) unless
+  the callee parameter itself is `Null<T>` without a concrete default. Adding
+  `Null<...>` defaults can regress the callee (`SpriteLib.getTile` is verified
+  to regress when its `Int=0`/`Float=0.0` params are made nullable).
+- Literal-null guard blocks (`if (null != null)`) are folded away by 4.0.5 but
+  survive in the original. They can be reproduced with a null-initialized typed
+  local (`var x: T = null; if (x != null) ...`), which is why the bulk UI
+  rewrite restored hundreds of constructors.
+- Composite-assignment codegen (`this.f op= expr`) uses `Field/SetField r0` in
+  the original; decompiled temp-local forms emit `GetThis/SetThis`. Reconstruct
+  the compound assignment / inline temp.
+
+These are matched by source-shape reconstruction where possible and by patching
+the toolchain/std only when the source form cannot express it.
+
 ## Expression evaluation order / null-check placement
 
 **Evidence:** `tool.Chain.init` has `NullCheck r11` before a call where the
