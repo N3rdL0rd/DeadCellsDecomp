@@ -604,7 +604,7 @@ class Skill extends h2d.Layers {
             super.addChildAt(this.maxAmmoBox, Skill.DP_AMMO);
         }
         if (this.maxAmmoText == null) {
-            this.maxAmmoText = new Text(null, null, null, null, null, null);
+            this.maxAmmoText = new Text(null, null, null);
             super.addChildAt(this.maxAmmoText, Skill.DP_AMMO);
         }
         this.maxAmmoText.set_text(Std.string(i.getMaxAmmo()));
@@ -2949,7 +2949,7 @@ class Skill extends h2d.Layers {
             this.cptFlow.set_borderWidth(10);
             this.cptFlow.set_horizontalAlign(h2d.FlowAlign.Left);
             this.cptFlow.set_verticalAlign(h2d.FlowAlign.Top);
-            this.cptTxt = new Text(this.cptFlow, true, null, null, null, null);
+            this.cptTxt = new Text(this.cptFlow, true, null);
             super.addChildAt(this.cptFlow, Skill.DP_BTN);
             this.onResize();
         }
@@ -3210,7 +3210,8 @@ class Skill extends h2d.Layers {
             this.onSkillReady();
         }
         if (!this.ii.hasTag("NoCooldownReadySfx")) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_cooldown.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audio: Audio = Audio.ME;
+            audio.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_cooldown.wav", hxd.res.Sound) : hxd.res.Sound), null);
         }
     }
 

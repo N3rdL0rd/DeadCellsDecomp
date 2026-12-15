@@ -355,10 +355,7 @@ class LifeBar {
             if (s >= (var19 < 0.0 ? -var19 : var19)) {
                 this.lastMax.scaleX = this.bar.scaleX;
             } else {
-                lastMax2 = this.lastMax;
-                scaleX2 = lastMax2.scaleX;
-                var9 = (this.lastMax.scaleX < this.bar.scaleX ? 1 : -1);
-                lastMax2.scaleX = scaleX2 + s * var9;
+                this.lastMax.scaleX = this.lastMax.scaleX + s * (this.lastMax.scaleX < this.bar.scaleX ? 1 : -1);
             }
         }
     }

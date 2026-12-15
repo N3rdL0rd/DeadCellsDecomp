@@ -82,6 +82,7 @@ class BossSelector extends GridSelector {
         var text: Text = Assets.makeText(sectionName, 9147597, true, f);
         f.set_isVertical(true);
         f.set_verticalAlign(h2d.FlowAlign.Top);
+        var smooth: Null<Bool> = null;
         var separator: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (f != null) {
             f.addChild(separator);
@@ -91,8 +92,8 @@ class BossSelector extends GridSelector {
         separatorPivot.centerFactorY = 0.0;
         separatorPivot.usingFactor = true;
         separatorPivot.isUndefined = false;
-        if (null != null) {
-            separator.smooth = null;
+        if (smooth != null) {
+            separator.smooth = smooth;
         }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {

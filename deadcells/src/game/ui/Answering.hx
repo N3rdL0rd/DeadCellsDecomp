@@ -57,65 +57,25 @@ class Answering extends Process {
     }
 
     public function selectYes(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var var26: (Void -> Float);
-        var var28: ((Float) -> Void);
         this.lBox.select();
         this.rBox.unselect();
         this.sel = this.lBox;
         var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.flow.getProperties(this.rBox.root).offsetY;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 200.0);
+        var _tween: Tween = tw2.create_(() -> cast this.flow.getProperties(this.rBox.root).offsetY, (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
         var tw3: Tweenie = this.tw;
         var var24: Float = 3.0 * this.get_pixelScale();
-        var var25: (Void -> Dynamic) = () -> this.flow.getProperties(this.lBox.root).offsetY;
-        if (var25 == null) {
-            var26 = null;
-        } else {
-            var26 = () -> cast(var25(), Float);
-        }
-        var var27: ((Dynamic) -> Void) = (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int);
-        var28 = var27;
-        _tween = Tweenie.inlineL357(tw3, var26, var28, null, -Std.int(var24), 200.0);
+        _tween = tw3.create_(() -> cast this.flow.getProperties(this.lBox.root).offsetY, (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, -Std.int(var24), null, 200.0);
     }
 
     public function selectNo(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var var26: (Void -> Float);
-        var var28: ((Float) -> Void);
         this.rBox.select();
         this.lBox.unselect();
         this.sel = this.rBox;
         var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.flow.getProperties(this.lBox.root).offsetY;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 200.0);
+        var _tween: Tween = tw2.create_(() -> cast this.flow.getProperties(this.lBox.root).offsetY, (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
         var tw3: Tweenie = this.tw;
         var var24: Float = 3.0 * this.get_pixelScale();
-        var var25: (Void -> Dynamic) = () -> this.flow.getProperties(this.rBox.root).offsetY;
-        if (var25 == null) {
-            var26 = null;
-        } else {
-            var26 = () -> cast(var25(), Float);
-        }
-        var var27: ((Dynamic) -> Void) = (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int);
-        var28 = var27;
-        _tween = Tweenie.inlineL357(tw3, var26, var28, null, -Std.int(var24), 200.0);
+        _tween = tw3.create_(() -> cast this.flow.getProperties(this.rBox.root).offsetY, (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, -Std.int(var24), null, 200.0);
     }
 
     public function hasSelection(): Bool {
@@ -158,7 +118,7 @@ class AnswerBox extends Process {
         this.selColor = Color.capInt(3622255, 1.0, 0.65);
         this.bgColor = this.offColor;
         this.callback = cb;
-        this.tf = new Text(null, null, null, null, null, null);
+        this.tf = new Text(null, null, null);
         this.tf.set_text(str);
         this.root.addChildAt(this.tf, 1);
         var var18: Null<Int> = 0;

@@ -241,20 +241,22 @@ class BossRushStatueSelector extends GridSelector {
         var sectionIndex: Int = this.getSectionIndex(i);
         if (sectionIndex >= 0) {
             var itemIndex: Int = i - this.sections[sectionIndex].firstIndex;
-            var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(this.sectionsIconName[sectionIndex] + "" + itemIndex, 0, (null : libs.heaps.slib.TileFlipMode)), null);
+            var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(this.sectionsIconName[sectionIndex] + ("" + itemIndex), 0, 0.0, 0.0, (null : libs.heaps.slib.TileFlipMode)), null);
             layer.addChildAt(bitmap, 1);
         }
+        var bgParent: h2d.Object<Dynamic> = null;
+        var smooth: Null<Bool> = null;
         var bg: HSprite = new HSprite(Assets.ui, "iconBRStatueBack", 0, null);
-        if (null != null) {
-            null.addChild(bg);
+        if (bgParent != null) {
+            bgParent.addChild(bg);
         }
         var bgPivot: SpritePivot = bg.pivot;
         bgPivot.centerFactorX = 0.0;
         bgPivot.centerFactorY = 0.0;
         bgPivot.usingFactor = true;
         bgPivot.isUndefined = false;
-        if (null != null) {
-            bg.smooth = null;
+        if (smooth != null) {
+            bg.smooth = smooth;
         }
         bg.name = "bg";
         layer.addChildAt(bg, 0);

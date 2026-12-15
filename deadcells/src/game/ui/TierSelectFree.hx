@@ -30,7 +30,7 @@ class TierInfoFree extends TierInfo {
         this.tierSelectFree = tierSelectFree;
         this.brutIncrease = this.tactIncrease = this.survIncrease = 0;
         super(parent, hero, wid, hei, ii, mainTier);
-        this.statCountText = new Text(this.fName, false, true, null, null, null);
+        this.statCountText = new Text(this.fName, false, true);
         this.statCountText.set_text(Lang.t.untranslated("00"));
         var var29: Int = Std.int(super.get_pixelScale() * 10.0);
         this.fName.getProperties(this.statCountText).paddingLeft = var29;

@@ -160,7 +160,7 @@ class GameInfos extends Process {
             noneText.y = var142 >> 1;
         }
         for (gp in pr.Game.ME.gameplayMods) {
-            text = new Text(this.fGameplayMod, false, null, null, null, null);
+            text = new Text(this.fGameplayMod, false, null);
             var161 = Std.int(this.get_pixelScale() * 2.0);
             this.fGameplayMod.getProperties(text).paddingLeft = var161;
             text.maxWidthWanted = cast(this.fGameplayMod.maxWidth, Int);

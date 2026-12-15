@@ -217,7 +217,8 @@ class TextInput extends Process {
     }
 
     public function cancel(): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio: Audio = Audio.ME;
+        audio.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.close();
     }
 

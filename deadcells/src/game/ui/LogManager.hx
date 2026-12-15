@@ -129,7 +129,7 @@ class LogManager extends Process {
             box.smooth = null;
         }
         fb.getProperties(box).set_isAbsolute(true);
-        var tf: Text = new Text(fb, true, null, null, null, null);
+        var tf: Text = new Text(fb, true, null);
         tf.name = "text";
         tf.set_text(str);
         tf.set_textColor(cast(c, Int));
@@ -507,7 +507,7 @@ class LogManager extends Process {
         } else {
             bmp = null;
         }
-        var tf: Text = new Text(line, true, null, null, null, null);
+        var tf: Text = new Text(line, true, null);
         tf.set_text(title);
         tf.set_textColor(cast(c, Int));
         line.onBeforeReflow = (__anon_37032).bind(__ClosureCtx_24101.Ctx(line, bmp, tf, this));
@@ -857,7 +857,7 @@ class LogManager extends Process {
         var var79: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         f.posChanged = true;
         f.rotation = var79;
-        var t: Text = new Text(f, true, true, null, null, null);
+        var t: Text = new Text(f, true, true);
         t.set_text(str);
         t.set_textColor(c);
         t.onResize();
@@ -868,7 +868,7 @@ class LogManager extends Process {
         var var104: Float = -Std.int(t.get_textHeight() * t.scaleY) * 0.5;
         t.posChanged = true;
         t.y = var104;
-        var u: Text = new Text(f, null, null, null, null, null);
+        var u: Text = new Text(f, null, null);
         u.set_text(user);
         u.set_textColor(7443643);
         u.onResize();
@@ -974,11 +974,11 @@ class LogManager extends Process {
         var fDesc: h2d.Flow = new h2d.Flow(fb);
         fDesc.set_isVertical(true);
         if (title != null) {
-            var tf: Text = new Text(fDesc, null, null, null, null, null);
+            var tf: Text = new Text(fDesc, null, null);
             tf.set_text(title);
             tf.set_textColor(16762368);
         }
-        var tf1: Text = new Text(fDesc, true, null, null, null, null);
+        var tf1: Text = new Text(fDesc, true, null);
         tf1.set_text(str);
         tf1.set_textColor(cast(c, Int));
         fb.onBeforeReflow = (__anon_37048).bind(__ClosureCtx_24101.Ctx(fb, bmp, tf1, this));
@@ -1116,11 +1116,11 @@ class LogManager extends Process {
         } else {
             bmp = null;
         }
-        var tf: Text = new Text(line, true, null, null, null, null);
+        var tf: Text = new Text(line, true, null);
         tf.set_text(title);
         tf.set_textColor(cast(c, Int));
         line.onBeforeReflow = (__anon_37058).bind(__ClosureCtx_24101.Ctx(line, bmp, tf, this));
-        var tf1: Text = new Text(fb, true, null, null, null, null);
+        var tf1: Text = new Text(fb, true, null);
         tf1.set_text(str);
         tf1.set_textColor(12898011);
         fb.onBeforeReflow = () -> {
@@ -1479,10 +1479,10 @@ class LogManager extends Process {
         outline.scaleY = 2.0;
         var fText: h2d.Flow = new h2d.Flow(fb);
         fText.set_isVertical(true);
-        var tfTitle: Text = new Text(fText, true, null, null, null, null);
+        var tfTitle: Text = new Text(fText, true, null);
         tfTitle.set_text(GetText.inlineL113(Lang.t, "Haut fait : ::title::", { _title: title }));
         tfTitle.set_textColor(16760576);
-        var tfDesc: Text = new Text(fText, null, null, null, null, null);
+        var tfDesc: Text = new Text(fText, null, null);
         tfDesc.set_text(desc);
         tfDesc.set_textColor(12898011);
         fb.onBeforeReflow = () -> {
@@ -1905,7 +1905,7 @@ class LogManager extends Process {
             box.smooth = null;
         }
         fb.getProperties(box).set_isAbsolute(true);
-        var title: Text = new Text(fb, true, null, null, null, null);
+        var title: Text = new Text(fb, true, null);
         title.set_textColor(16767232);
         title.set_text(GetText.inlineL113(Lang.t, "U35_HEAD_UNLOCKLOG_TITLE", null));
         title.set_textColor(55807);
@@ -1949,10 +1949,10 @@ class LogManager extends Process {
         var bmp: Icon = Icon.createItemIcon(headKind, itemFlow);
         var itemTextFlow: h2d.Flow = new h2d.Flow(itemFlow);
         itemTextFlow.set_isVertical(true);
-        var tf: Text = new Text(itemTextFlow, true, null, null, null, null);
+        var tf: Text = new Text(itemTextFlow, true, null);
         tf.set_textColor(16777156);
         tf.set_text(ItemTools.getBlueprintLocalizedName(itemInfos));
-        var gpDesc: Text = new Text(itemTextFlow, null, null, null, null, null);
+        var gpDesc: Text = new Text(itemTextFlow, null, null);
         gpDesc.set_textColor(16777156);
         gpDesc.set_text(item.getGameplayDesc(null));
         itemTextFlow.onBeforeReflow = () -> {
@@ -2353,7 +2353,7 @@ class LogManager extends Process {
         }
         var box: HSprite = hSprite;
         fb.getProperties(box).set_isAbsolute(true);
-        var title: Text = new Text(fb, true, null, null, null, null);
+        var title: Text = new Text(fb, true, null);
         title.set_textColor(16767232);
         if (isScoring) {
             var step: Null<Int> = null;
@@ -2387,7 +2387,7 @@ class LogManager extends Process {
         var l: h2d.Flow = new h2d.Flow(fb);
         l.set_verticalAlign(h2d.FlowAlign.Middle);
         var bmp: Icon = Icon.createItemIcon(k, l);
-        var tf: Text = new Text(l, true, null, null, null, null);
+        var tf: Text = new Text(l, true, null);
         tf.set_textColor(16777156);
         tf.set_text(ItemTools.getBlueprintLocalizedName(Data.item.byId.get(k)));
         l.onBeforeReflow = () -> {

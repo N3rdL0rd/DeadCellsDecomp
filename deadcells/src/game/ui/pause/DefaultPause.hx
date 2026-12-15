@@ -1263,7 +1263,7 @@ class DefaultPause extends Pause {
             this.backpackTextFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
             this.backpackTextFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
             this.backpackTextFlow.set_borderHeight(Std.int(this.get_pixelScale() * 5.0));
-            this.backpackName = new Text(this.backpackTextFlow, true, null, null, null, null);
+            this.backpackName = new Text(this.backpackTextFlow, true, null);
             var mainTier: String = null;
             if (item != null) {
                 hero2 = pr.Game.ME.hero;

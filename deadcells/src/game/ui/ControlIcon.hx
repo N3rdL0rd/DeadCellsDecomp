@@ -268,7 +268,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     icon.drawCircle(w * 0.5, w * 0.5, w * 0.5);
                     icon.beginFill(16777215, 0.1);
                     icon.drawCircle(w * 0.3, w * 0.3, w * 0.25);
-                    tf = new Text(this, null, null, null, null, null);
+                    tf = new Text(this, null, null);
                     if (padKeyA == null) {
                         var34 = "?";
                     } else {

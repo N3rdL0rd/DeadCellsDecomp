@@ -105,7 +105,10 @@ class UIElement {
             this.onSelect(mode);
             return true;
         }
-        return this.trySelectChildren(mode);
+        if (this.trySelectChildren(mode)) {
+            return true;
+        }
+        return false;
     }
 
     public function unselect(): Bool {

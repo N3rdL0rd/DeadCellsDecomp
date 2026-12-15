@@ -1020,7 +1020,7 @@ class PerkSelect extends Process {
                     var23 = enumParam1739;
             }
             var icon: Icon = Icon.createItemIcon(var23, fbPerk);
-            var tName: Text = new Text(fbPerk, true, null, null, null, null);
+            var tName: Text = new Text(fbPerk, true, null);
             var var24: String = "Legendary";
             if (ii.hasAffix("Legendary")) {
                 langT = Lang.t;

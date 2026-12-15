@@ -48,10 +48,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function setControlLabel(): Void {
-        var var3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var3[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var3[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var3));
+        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: null }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: null }]);
     }
 
     public override function pauseGame(): Void {

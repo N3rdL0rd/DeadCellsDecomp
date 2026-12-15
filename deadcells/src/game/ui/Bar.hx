@@ -155,7 +155,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         }
         this.secondary = hSprite6;
         this.wrapperBar.addChild(this.secondary);
-        this.text = new Text(this.wrapperBar, null, null, null, null, null);
+        this.text = new Text(this.wrapperBar, null, null);
         var var171: Null<Int> = 0;
         var var173: Null<Float> = 0.5;
         var var61: Null<Float> = 0.5;

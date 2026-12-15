@@ -33,13 +33,13 @@ class FreeWeaponSelector extends TieredItemSelector {
     }
 
     public override function setControlLabel(): Void {
-        var var3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-        var3[0] = cast { acts: [20], label: Lang.t.get("U34_CHANGE_WEAPON_QUALITY", null), cond: null };
-        var3[1] = cast { acts: [21], label: Lang.t.get("U34_CHANGE_WEAPON_COLORLESS", null), cond: null };
-        var3[2] = cast { acts: [22, 23], label: Lang.t.get("U34_CHANGE_WEAPON_LEVEL", null), cond: null };
-        var3[3] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var3[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var3));
+        super.createControlLabel([
+            cast { acts: [20], label: Lang.t.get("U34_CHANGE_WEAPON_QUALITY", null), cond: null },
+            cast { acts: [21], label: Lang.t.get("U34_CHANGE_WEAPON_COLORLESS", null), cond: null },
+            cast { acts: [22, 23], label: Lang.t.get("U34_CHANGE_WEAPON_LEVEL", null), cond: null },
+            cast { acts: [14], label: Lang.t.get("Valider", null), cond: null },
+            cast { acts: [16], label: Lang.t.get("Retour", null), cond: null }
+        ]);
     }
 
     public override function controlsUpdate(): Bool {
@@ -271,7 +271,8 @@ class FreeWeaponSelector extends TieredItemSelector {
     }
 
     public function onUpdateWeaponProperties(): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+        var audio: Audio = Audio.ME;
+        audio.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         super.updateRightFlow();
     }
 

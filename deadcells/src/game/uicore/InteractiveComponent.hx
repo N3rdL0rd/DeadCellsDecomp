@@ -33,7 +33,6 @@ class InteractiveComponent {
     }
 
     public function resizeMouseInteractive(): Void {
-        var var8: hxd.Cursor;
         if (this.interactive == null) {
             return;
         }
@@ -46,13 +45,7 @@ class InteractiveComponent {
         interactive3.y = bounds.yMin;
         this.interactive.width = bounds.xMax - bounds.xMin;
         this.interactive.height = bounds.yMax - bounds.yMin;
-        var interactive4: h2d.Interactive = this.interactive;
-        if (this.actionSignals.validateSignal.get_hasListeners()) {
-            var8 = hxd.Cursor.Button;
-        } else {
-            var8 = hxd.Cursor.Default;
-        }
-        interactive4.set_cursor(var8);
+        this.interactive.set_cursor(this.actionSignals.validateSignal.get_hasListeners() ? hxd.Cursor.Button : hxd.Cursor.Default);
     }
 
     public function getActionSignal(action: Int): Signal1 {

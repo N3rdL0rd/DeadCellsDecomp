@@ -263,8 +263,6 @@ class VoteWindowManager extends Process {
 
     public override function onResize(): Void {
         var var44: Float;
-        var var49: (Void -> Float);
-        var var23: ((Float) -> Void);
         super.onResize();
         var game: pr.Game = pr.Game.ME;
         if (game == null || game.destroyed || this.destroyed) {
@@ -279,19 +277,13 @@ class VoteWindowManager extends Process {
         } else {
             var44 = Std.int(this.get_pixelScale());
         }
-        var var21: (Void -> Dynamic) = () -> this.root.y;
-        if (var21 == null) {
-            var49 = null;
-        } else {
-            var49 = () -> cast(var21(), Float);
-        }
-        var var22: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Root: h2d.Layers = this.root;
-        arg0Root.posChanged = true;
-        arg0Root.y = cast(_setV, Float);
-    };
-        var23 = var22;
-        var _tween: Tween = tw2.create_(var49, var23, null, var44, TType.TEaseIn, 300.0);
+        var getter1: (Void -> Dynamic) = () -> cast this.root.y;
+        var setter1: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            var arg0Root: h2d.Layers = this.root;
+            arg0Root.posChanged = true;
+            arg0Root.y = cast(_setV, Float);
+        };
+        var _tween: Tween = tw2.create_(getter1, setter1, null, var44, TType.TEaseIn, 300.0);
         this.onVoteChange();
     }
 }

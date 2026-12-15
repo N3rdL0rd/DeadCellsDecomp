@@ -75,7 +75,7 @@ class CustomItemManager extends Process {
         blackBGColor.w = (var34 >>> 24) / 255.0;
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.85;
-        this.title = new Text(null, false, true, null, null, null);
+        this.title = new Text(null, false, true);
         var title2: Text = this.title;
         if (group != null) {
             var96 = Lang.getGroupName(cast(group, Int), true);
@@ -188,7 +188,7 @@ class CustomItemManager extends Process {
                     statusIcon.scaleY = pixelScale;
                     var24 = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(statusIcon).minWidth = var24;
-                    text = new Text(f, false, null, null, null, null);
+                    text = new Text(f, false, null);
                     text.set_text(GetText.inlineL113(Lang.t, "Nécessite d'être débloqué auprès du Collecteur", null));
                     text.maxWidthWanted = Std.int(this.fbItems.x) >> 1;
                     text.onResize();
@@ -201,7 +201,7 @@ class CustomItemManager extends Process {
                     bmp.scaleX = arg0PixelScale;
                     bmp.posChanged = true;
                     bmp.scaleY = arg0PixelScale;
-                    text = new Text(f, false, null, null, null, null);
+                    text = new Text(f, false, null);
                     text.set_text(GetText.inlineL113(Lang.t, "Disponible", null));
                 case 2:
                     bmp = Icon.createItemIcon(this.items[0].id, f);
@@ -213,7 +213,7 @@ class CustomItemManager extends Process {
                     bmp.alpha = 0.2;
                     var110 = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(bmp).minWidth = var110;
-                    text = new Text(f, false, null, null, null, null);
+                    text = new Text(f, false, null);
                     text.set_text(GetText.inlineL113(Lang.t, "Pas disponible", null));
             }
         }

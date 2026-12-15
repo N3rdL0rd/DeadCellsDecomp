@@ -121,7 +121,7 @@ class WorldMap {
     }
 
     public function get_levelLinks(): Array<Dynamic> {
-        return this.curLevel.game.user.userStats.biomesTransitions;
+        return untyped this.curLevel.game.user.userStats.biomesTransitions;
     }
 
     public function getCurrentPath(): Array<String> {
@@ -334,7 +334,7 @@ class WorldMap {
         if (object.x < curVpX + this.get_columnGap() + this.get_baseX()) {
             return Std.int(object.x - this.get_columnGap() - this.get_baseX());
         }
-        if (curVpX + containerWidth - this.get_columnGap() - this.get_baseX() < object.x) {
+        if (object.x > curVpX + containerWidth - this.get_columnGap() - this.get_baseX()) {
             return Std.int(object.x + this.get_bannerWidth() + this.get_columnGap() + this.get_baseX() - containerWidth);
         }
         return Std.int(curVpX);

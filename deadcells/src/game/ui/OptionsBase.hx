@@ -145,7 +145,7 @@ class OptionsBase extends Process {
         this.selection.alpha = 0.0;
         this.root.addChildAt(this.selection, 1);
         var pressTxt: String = GetText.inlineL113(Lang.t, "Appuyez sur un bouton. || XBox terminology", null);
-        this.pressText = new Text(null, true, null, null, null, null);
+        this.pressText = new Text(null, true, null);
         this.pressText.set_text(pressTxt);
         this.pressText.set_visible(false);
         this.root.addChildAt(this.pressText, 5);
@@ -159,19 +159,22 @@ class OptionsBase extends Process {
         if (Main.ME.options.lstickFunction == 2) {
             var iterator2: { function hasNext(): Bool; function next(): Int; } = (cast OptionsBase.LSTICK_PAD_KEYS : { function iterator(): { function hasNext(): Bool; function next(): Int; }; }).iterator();
             while (iterator2.hasNext()) {
-                keys.push(iterator2.next());
+                var k: Int = iterator2.next();
+                keys.push(k);
             }
         }
         if (Main.ME.options.rstickFunction == 2) {
             var iterator3: { function hasNext(): Bool; function next(): Int; } = (cast OptionsBase.RSTICK_PAD_KEYS : { function iterator(): { function hasNext(): Bool; function next(): Int; }; }).iterator();
             while (iterator3.hasNext()) {
-                keys.push(iterator3.next());
+                var k: Int = iterator3.next();
+                keys.push(k);
             }
         }
         if (Main.ME.options.dpadFunction == 2) {
             var iterator4: { function hasNext(): Bool; function next(): Int; } = (cast OptionsBase.DPAD_PAD_KEYS : { function iterator(): { function hasNext(): Bool; function next(): Int; }; }).iterator();
             while (iterator4.hasNext()) {
-                keys.push(iterator4.next());
+                var k: Int = iterator4.next();
+                keys.push(k);
             }
         }
         return keys;

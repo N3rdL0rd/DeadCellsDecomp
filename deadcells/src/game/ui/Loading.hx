@@ -69,15 +69,8 @@ class Loading extends h2d.Layers {
     }
 
     public function setColor(col: Null<Int>): Void {
-        var var4: Int;
         this.bgMask.clear();
-        var bgMask2: h2d.Graphics = this.bgMask;
-        if (col != null) {
-            var4 = cast(col, Int);
-        } else {
-            var4 = 0;
-        }
-        bgMask2.beginFill(var4);
+        this.bgMask.beginFill(col != null ? cast(col, Int) : 0);
         this.bgMask.drawRect(0.0, 0.0, 1.0, 1.0);
     }
 
@@ -136,7 +129,7 @@ class Loading extends h2d.Layers {
         this.lvlFlow.set_isVertical(true);
         this.lines = ([] : Array<h2d.Graphics>);
         this.lvlTexts = ([] : Array<Text>);
-        this.lvlName = new Text(this.lvlFlow, false, true, null, null, null);
+        this.lvlName = new Text(this.lvlFlow, false, true);
         this.lvlName.set_text(Lang.t.get(level_.name, null).toUpperCase());
         this.lvlName.set_textAlign(h2d.Align.Center);
         this.addLine();
@@ -149,7 +142,7 @@ class Loading extends h2d.Layers {
             descText = texts[Std.random(texts.length)];
         }
         if (descText != null) {
-            this.lvlDesc = new Text(this.lvlFlow, true, false, null, null, null);
+            this.lvlDesc = new Text(this.lvlFlow, true, false);
             this.lvlDesc.set_text(Lang.t.get(descText, null));
             var lvlDesc2: Text = this.lvlDesc;
             if (level_.props.loadingDescColor == null) {
@@ -161,12 +154,12 @@ class Loading extends h2d.Layers {
         }
         this.subFlow = new h2d.Flow(this.lvlFlow);
         if (data.gameTimeS != null) {
-            var timeText: Text = new Text(this.subFlow, true, false, null, null, null);
+            var timeText: Text = new Text(this.subFlow, true, false);
             timeText.set_text(GetText.inlineL113(Lang.t, "Temps actuel : ::time::", { _time: Lang.ftime(cast(data.gameTimeS, Float), false, Main.ME.options.displayMilliseconds) }));
             this.lvlTexts.push(timeText);
         }
         if (data.bossRuneActivated != null && cast(data.bossRuneActivated, Int) > 0 && cast(data.bossRuneActivated, Int) < (cast (Data.difficulty.all)).length) {
-            var runeText: Text = new Text(this.subFlow, true, false, null, null, null);
+            var runeText: Text = new Text(this.subFlow, true, false);
             runeText.set_text(Lang.t.get((cast (Data.difficulty.all))[cast(data.bossRuneActivated, Int)].name, null));
             this.subFlow.getProperties(runeText).horizontalAlign = h2d.FlowAlign.Right;
             this.lvlTexts.push(runeText);

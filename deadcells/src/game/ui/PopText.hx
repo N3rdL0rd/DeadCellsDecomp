@@ -29,7 +29,7 @@ class PopText extends Process {
         super.createRootInLayers(this.level.root, Const.ROOT_DP_CTX_UI);
         this.startIGX = this.tracked.get_headX();
         this.startIGY = this.tracked.get_headY();
-        this.text = new Text(this.root, true, null, null, null, null);
+        this.text = new Text(this.root, true, null);
         this.text.set_textAlign(h2d.Align.Center);
         this.text.set_text(str);
         this.text.set_textColor(col);

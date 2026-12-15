@@ -456,7 +456,7 @@ class TierInfo {
         iconWeapon.scaleX = pixelScale;
         iconWeapon.posChanged = true;
         iconWeapon.scaleY = pixelScale;
-        var nameText: Text = new Text(this.fName, true, null, null, null, null);
+        var nameText: Text = new Text(this.fName, true, null);
         var tier3: String = this.tier;
         var var34: String = "Legendary";
         if (ii.hasAffix("Legendary")) {
@@ -2273,12 +2273,12 @@ class TierInfo {
         scroll3.scaleX = pixelScale3;
         scroll3.posChanged = true;
         scroll3.scaleY = pixelScale3;
-        this.mainInfo = new Text(this.wrapper, true, null, null, null, null);
+        this.mainInfo = new Text(this.wrapper, true, null);
         var mainInfo3: Text = this.mainInfo;
         mainInfo3.maxWidthWanted = wid - Std.int(this.get_pixelScale() * 6.0);
         mainInfo3.onResize();
         this.mainInfo.set_textColor(16777215);
-        this.descInfo = new Text(this.wrapper, true, null, null, null, null);
+        this.descInfo = new Text(this.wrapper, true, null);
         var descInfo2: Text = this.descInfo;
         descInfo2.maxWidthWanted = wid - Std.int(this.get_pixelScale() * 6.0);
         descInfo2.onResize();
@@ -2576,8 +2576,6 @@ class TierInfo {
     }
 
     public function setSelected(tw: Tweenie, selected: Bool, instant: Bool = false): Void {
-        var var19: (Void -> Float);
-        var var21: ((Float) -> Void);
         var wrapperAlpha: Float = (selected ? 1.0 : 0.55);
         if (instant) {
             this.wrapper.alpha = wrapperAlpha;
@@ -2586,15 +2584,9 @@ class TierInfo {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var18: (Void -> Dynamic) = () -> this.wrapper.alpha;
-            if (var18 == null) {
-                var19 = null;
-            } else {
-                var19 = () -> cast(var18(), Float);
-            }
-            var var20: ((Dynamic) -> Void) = (_setV) -> this.wrapper.alpha = cast(_setV, Float);
-            var21 = var20;
-            var _tween: Tween = Tweenie.inlineL357(tw, var19, var21, null, wrapperAlpha, cast(v02, Float) * 1000.0);
+            var getter1: (Void -> Dynamic) = () -> cast this.wrapper.alpha;
+            var setter1: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.wrapper.alpha = cast(_setV, Float); };
+            var _tween: Tween = tw.create_(getter1, setter1,  null, wrapperAlpha, null, cast(v02, Float) * 1000.0);
         }
     }
 

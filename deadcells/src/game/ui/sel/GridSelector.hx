@@ -62,7 +62,7 @@ class GridSelector extends Process {
         var var3: Int = Std.int(this.get_pixelScale() * 8.0);
         var3 = mainFlow2.set_verticalSpacing(var3);
         mainFlow3.set_horizontalSpacing(var3);
-        this.title = new Text(null, false, true, null, null, null);
+        this.title = new Text(null, false, true);
         this.title.set_text(this.getTitleText());
         this.title.set_textAlign(h2d.Align.Center);
         this.root.addChildAt(this.title, 1);
@@ -150,10 +150,7 @@ class GridSelector extends Process {
     }
 
     public function setControlLabel(): Void {
-        var var3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var3[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var3[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var3));
+        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: null }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: null }]);
     }
 
     public function getTitleText(): String {
@@ -231,7 +228,7 @@ class GridSelector extends Process {
     }
 
     public function createNewSectionText(f: h2d.Flow, sectionName: String): Text {
-        var text: Text = new Text(f, null, null, null, null, null);
+        var text: Text = new Text(f, null, null);
         text.set_text(sectionName);
         f.onBeforeReflow = () -> {
         var pixelScale: Float = this.get_pixelScale();

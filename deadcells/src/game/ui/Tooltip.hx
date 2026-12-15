@@ -45,8 +45,6 @@ class Tooltip extends Window {
     }
 
     public function hide(instant: Bool = false): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
         if (this.destroyed || !this.visible) {
             return;
         }
@@ -55,7 +53,9 @@ class Tooltip extends Window {
             this.root.set_visible((this.visible = false));
             super.pause();
         } else {
-            var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.root.alpha, (_setV) -> this.root.alpha = cast(_setV, Float), cast 1, 0.0, cast 300);
+            var getter1: (Void -> Dynamic) = () -> cast this.root.alpha;
+            var setter1: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.root.alpha = cast(_setV, Float); };
+            var _tween: Tween = this.tw.create_(getter1, setter1,  cast 1, 0.0, null, cast 300);
             var t: Tween = _tween;
             _tween.onEnd = function() {
         this.root.set_visible((this.visible = false));

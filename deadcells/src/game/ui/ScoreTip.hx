@@ -46,7 +46,7 @@ class ScoreTip extends Process {
         var5 = f2.set_verticalSpacing(var5);
         this.distance = 8.0 + Math.random() * 4.0;
         this.offY = 40.0;
-        this.text = new Text(this.f, true, null, null, null, null);
+        this.text = new Text(this.f, true, null);
         var text2: Text = this.text;
         if (cast(isTop, Bool)) {
             var langT: GetText = Lang.t;

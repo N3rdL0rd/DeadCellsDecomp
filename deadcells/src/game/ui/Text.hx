@@ -117,11 +117,7 @@ class Text extends h2d.HtmlText {
     public var background: HSprite;
     public var canHaveBackground: Bool;
 
-    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Null<Float>, imageVerticalAlign: ImageVerticalAlign, customFont: { var chars: String; var font: String; }) {
-        var customScale2: Float = (customScale == null ? 1.0 : customScale);
-        if (imageVerticalAlign == null) {
-            imageVerticalAlign = ImageVerticalAlign.Bottom;
-        }
+    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Null<Float> = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
         this.canHaveBackground = true;
         this.highResFont = false;
         super(null, p);
@@ -129,7 +125,7 @@ class Text extends h2d.HtmlText {
         this.maxWidthWanted = -1.0;
         this.onResize();
         this.isMedieval = cast(isMedieval, Bool);
-        this.customScale = customScale2;
+        this.customScale = cast(customScale, Float);
         this.imageVerticalAlign = imageVerticalAlign;
         this.customFont = customFont;
         if (Text.COLORS == null) {
