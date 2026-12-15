@@ -286,7 +286,7 @@ class Bull extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.infCharge);
         atk.addFrontRect(50.0, 3.0, null, null, null);
         atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
-        atk.dynOnExecute = (this_) -> {
+        atk.dynOnExecute = function(this_) {
         var cdInst: tool.Cooldown.CdInst;
         var play2: AnimManager = this.spr.get_anim().play("atkB", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {

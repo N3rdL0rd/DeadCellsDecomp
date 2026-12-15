@@ -2618,7 +2618,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         schema.fieldsNames.push("earlyDashPhase");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("targetWallPos");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "x", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PInt }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "x", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PInt }]));
         schema.fieldsNames.push("walking");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("wallSide");
@@ -2626,7 +2626,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         schema.fieldsNames.push("spotInBossRoom");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
         schema.fieldsNames.push("brutalBossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "dashChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "dashSpeedMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "dashChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "dashSpeedMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonBrutal.__clid);
         return schema;
     }

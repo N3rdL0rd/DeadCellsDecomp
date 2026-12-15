@@ -3235,7 +3235,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         schema.fieldsNames.push("jumpData");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
         schema.fieldsNames.push("survivalBossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "ccChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "ccChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.fieldsNames.push("animTracks");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PString : Dynamic), (hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PString : Dynamic), (hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PInt : Dynamic)) : Dynamic)) : Dynamic)));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonSurvival.__clid);

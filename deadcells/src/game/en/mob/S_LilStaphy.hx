@@ -172,13 +172,12 @@ class S_LilStaphy extends en.pet.PetMob {
             }
             return headY + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this._infos.props.bounceFrequence, Float) * 3.0);
         }
-        if (!super.hasSkillCharging() && !super.aiLocked()) {
-            headY2 = super.get_headY();
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-        } else {
+        if (super.hasSkillCharging() || super.aiLocked()) {
             return super.get_headY();
+        }
+        headY2 = super.get_headY();
+        if (this._infos == null) {
+            this._infos = Data.mob.byId.get(this.type);
         }
         var propsBounceMagnitude2: Null<Float> = this._infos.props.bounceMagnitude;
         var t3: Float = this.t;

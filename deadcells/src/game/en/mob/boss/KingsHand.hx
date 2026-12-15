@@ -5176,7 +5176,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("shieldChargeCpt");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "chargeChainAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "hasShockers", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "stompChain", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "stompChainNumber", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "tougherElitePhase", opt: false, type: hxbit.PropTypeDesc.PBool }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "chargeChainAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "hasShockers", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "stompChain", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "stompChainNumber", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "tougherElitePhase", opt: false, type: hxbit.PropTypeDesc.PBool }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.KingsHand.__clid);
         return schema;
     }

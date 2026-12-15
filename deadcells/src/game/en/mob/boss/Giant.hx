@@ -4563,7 +4563,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("forcedNextAttack");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.giant.GHAction"));
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "idleTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "onLevelUpLockTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "idleTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "onLevelUpLockTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Giant.__clid);
         return schema;
     }

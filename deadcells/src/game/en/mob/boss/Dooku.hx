@@ -1821,7 +1821,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atk.dynOnChargeComplete = () -> atk.playReleaseSfx(null, null, false, 0.0, null);
         atk.dynOnExecute = (__lam0: Float) -> __anon_29256(__ClosureCtx_14651.Ctx(comboAttack, inf, this), __lam0);
-        atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(this_: Entity): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        };
         atk.dynOnInterrupt = (__lam0: Float) -> __anon_29258(__ClosureCtx_14653.Ctx(inf, this), __lam0);
         return atk;
     }
@@ -3318,7 +3320,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("forcedNextAttack");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.DookuAction"));
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "batSpeedMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "fireBallAdditionalDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "lockMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallCd", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallSpeed", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "projectileTags", opt: false, type: hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PInt : Dynamic)) }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "batSpeedMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "fireBallAdditionalDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "lockMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallCd", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallSpeed", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "projectileTags", opt: false, type: hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PInt : Dynamic)) }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Dooku.__clid);
         return schema;
     }

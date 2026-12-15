@@ -1723,7 +1723,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("shouldScream");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "bossRushClone", opt: false, type: hxbit.PropTypeDesc.PSerializable("en.mob.boss.Behemoth") }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "bossRushClone", opt: false, type: hxbit.PropTypeDesc.PSerializable("en.mob.boss.Behemoth") }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Behemoth.__clid);
         return schema;
     }

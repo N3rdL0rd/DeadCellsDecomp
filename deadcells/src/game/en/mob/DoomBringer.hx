@@ -269,12 +269,12 @@ class DoomBringer extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
+        var var90_src = ["land"];
         var var29: Array<String> = ["idle", "walk"];
         var var85: Null<Float> = 0.5;
         if (var85 == null) {
             var85 = 1.0;
         }
-        var var90_src = ["land"];
         for (var90 in var90_src) {
             for (var94 in var29) {
                 anim.registerTransition(var90, var94, "rise", var85, false, null);

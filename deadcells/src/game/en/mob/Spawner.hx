@@ -166,7 +166,7 @@ class Spawner extends en.Mob {
         }
         this._level.fx.customMask(4817699, cast(var7, Float), 0.04, cast(var8, Float), cast(var8, Float) * 1.5, null);
         var fx2: Fx = this._level.fx;
-        var var49: Float = this.cx + this.xr;
+        var var49: Float = (this.cx + this.xr) * 24.0;
         var var61: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -175,10 +175,12 @@ class Spawner extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        fx2.solidExplosion(var49 * 24.0, var61, cast(flesh12, Int), cast(this._infos.flesh2, Int));
+        fx2.solidExplosion(var49, var61, cast(flesh12, Int), cast(this._infos.flesh2, Int));
         this._level.fx.slimeGroundSpread((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16088594, 10634812, 40.0);
         Splatter.explosion(this);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_spawner_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var lAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        lAudio.playEventAt((cast loader.loadCache("sfx/enm/enm_spawner_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onPlatformParse(): Void {

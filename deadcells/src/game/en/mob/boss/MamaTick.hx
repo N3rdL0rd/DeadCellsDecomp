@@ -8525,7 +8525,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "furiesOnEveryPhase", opt: false, type: hxbit.PropTypeDesc.PBool }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "furiesOnEveryPhase", opt: false, type: hxbit.PropTypeDesc.PBool }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.MamaTick.__clid);
         return schema;
     }

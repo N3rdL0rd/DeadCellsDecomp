@@ -2334,7 +2334,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("playingDeathAnim");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "modifiersEnabled", opt: false, type: hxbit.PropTypeDesc.PBool }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "modifiersEnabled", opt: false, type: hxbit.PropTypeDesc.PBool }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonBase.__clid);
         return schema;
     }

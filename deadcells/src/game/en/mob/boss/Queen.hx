@@ -11717,9 +11717,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("attackDealtMemory");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "dodged", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "gotAway", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "hit", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "miss", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "parried", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "rolledAcross", opt: false, type: hxbit.PropTypeDesc.PInt }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "dodged", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "gotAway", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "hit", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "miss", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "parried", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "rolledAcross", opt: false, type: hxbit.PropTypeDesc.PInt }]));
         schema.fieldsNames.push("attackReceivedMemory");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "fall", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "grenade", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "melee", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "other", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "pet", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "ranged", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "turret", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "zone", opt: false, type: hxbit.PropTypeDesc.PInt }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "fall", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "grenade", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "melee", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "other", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "pet", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "ranged", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "turret", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "zone", opt: false, type: hxbit.PropTypeDesc.PInt }]));
         schema.fieldsNames.push("initialAttackDone");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("nbQuickStrike");
@@ -11737,7 +11737,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("eyeDir");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "invincibilityOnSlicePhase", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "sliceDamageMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "sliceOnEverySwordHit", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "slicePhaseCdMul", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "invincibilityOnSlicePhase", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "sliceDamageMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "sliceOnEverySwordHit", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "slicePhaseCdMul", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.fieldsNames.push("isAntiShieldCombo");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("isInPlaceForCutScreen");

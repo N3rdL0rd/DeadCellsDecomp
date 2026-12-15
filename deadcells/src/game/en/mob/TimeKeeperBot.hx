@@ -926,7 +926,9 @@ class TimeKeeperBot extends en.Mob {
         if (!super.isUnconscious()) {
             this.spr.get_anim().play("slashStart", null, null).stopOnLastFrame();
             this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 96.0, 15132390, null);
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_grenade_flash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+            var lAudio = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            lAudio.playEventAt((cast loader.loadCache("sfx/active/active_grenade_flash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
         }
         this.wasStunned = false;
         this.prepareDashAttk();

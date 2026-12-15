@@ -61,7 +61,7 @@ class Librarian extends en.Mob {
             this.sbFx.blendMode = h2d.BlendMode.Add;
             this.sbFx.hasRotationScale = true;
             this._level.scroller.addChildAt(this.sbFx, Const.DP_FOREGROUND_FX);
-            this.fxLaserBeam = new HSprite(fxLibrarian, "fxLaserLoad", 0, null);
+            this.fxLaserBeam = new HSprite(fxLibrarian, "fxLaserLoad", (null : Null<Int>), null);
             var fxLaserBeamPivot: SpritePivot = this.fxLaserBeam.pivot;
             fxLaserBeamPivot.centerFactorX = 0.5;
             fxLaserBeamPivot.centerFactorY = 0.5;

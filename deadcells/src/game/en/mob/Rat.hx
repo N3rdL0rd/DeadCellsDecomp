@@ -207,6 +207,7 @@ class Rat extends en.Mob {
                 anim2.registerTransition(var108, var112, "idleLoadAtk", 1.0, false, null);
             }
         }
+        anim2 = this.spr.get_anim();
         anim2.registerTransition("atk", "idle", "atkLoadIdle", null, null, null);
     }
 

@@ -8350,7 +8350,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("initialTimer");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "moreSeeds", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "sicklesOnEveryAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnPitcher", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnSpiker", opt: false, type: hxbit.PropTypeDesc.PBool }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "moreSeeds", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "sicklesOnEveryAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnPitcher", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnSpiker", opt: false, type: hxbit.PropTypeDesc.PBool }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.GardenerBoss.__clid);
         return schema;
     }

@@ -4824,7 +4824,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("isBeaten");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "cdMod", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "heal", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "lockMod", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "cdMod", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "heal", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "lockMod", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.TimeKeeper.__clid);
         return schema;
     }

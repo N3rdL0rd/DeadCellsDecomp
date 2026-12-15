@@ -424,11 +424,12 @@ class SpikedSatyr extends en.Mob {
             return;
         }
         if (turnBack) {
-            var var25: Int = (this.dir * -1 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var25) {
-                this.onDirChange(var25);
+            var self = this;
+            var var25: Int = (self.dir * -1 >= 0 ? 1 : -1);
+            if (self.onDirChange != null && self.dir != var25) {
+                self.onDirChange(var25);
             }
-            this.dir = var25;
+            self.dir = var25;
         }
         var cd2: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(595591168);

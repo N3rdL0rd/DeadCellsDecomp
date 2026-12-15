@@ -54,7 +54,9 @@ class Worm extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> __anon_28924(__ClosureCtx_14377.Ctx(atk, this));
-        atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(this_: Entity): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        };
     }
 
     public override function getMovePauseMul(): Float {

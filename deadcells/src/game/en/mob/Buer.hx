@@ -55,7 +55,7 @@ class Buer extends en.Mob {
         this.spr.get_anim().registerStateAnim("Walk", 0, null, null);
         var fxBuer: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxBuer);
         if (fxBuer != null) {
-            this.backFx = new HSprite(fxBuer, "fxBuerIdle", 0, null);
+            this.backFx = new HSprite(fxBuer, "fxBuerIdle", (null : Null<Int>), null);
             var backFxPivot: SpritePivot = this.backFx.pivot;
             backFxPivot.centerFactorX = 0.5;
             backFxPivot.centerFactorY = 0.5;
@@ -726,11 +726,12 @@ class Buer extends en.Mob {
         super.lockAiS(inf.lockAiAfter);
         super.setAffectS(63, 2.0);
         if (turnBack) {
-            var var41: Int = (this.dir * -1 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var41) {
-                this.onDirChange(var41);
+            var self = this;
+            var var41: Int = (self.dir * -1 >= 0 ? 1 : -1);
+            if (self.onDirChange != null && self.dir != var41) {
+                self.onDirChange(var41);
             }
-            this.dir = var41;
+            self.dir = var41;
         }
         this.trailPointId = 0;
     }
@@ -751,11 +752,12 @@ class Buer extends en.Mob {
         super.lockAiS(inf.lockAiAfter);
         super.setAffectS(63, 3.0);
         if (turnBack) {
-            var var44: Int = (this.dir * -1 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var44) {
-                this.onDirChange(var44);
+            var self = this;
+            var var44: Int = (self.dir * -1 >= 0 ? 1 : -1);
+            if (self.onDirChange != null && self.dir != var44) {
+                self.onDirChange(var44);
             }
-            this.dir = var44;
+            self.dir = var44;
         }
         if (this.affects[96].length > 0) {
             super.removeAffects(super.getAffect(96, null));

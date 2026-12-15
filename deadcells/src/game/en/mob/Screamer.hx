@@ -1402,7 +1402,7 @@ class Screamer extends en.Mob {
         schema.fieldsNames.push("isAwake");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("visitedPoint");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "cy", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "radius", opt: false, type: hxbit.PropTypeDesc.PFloat }])) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "cy", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "radius", opt: false, type: hxbit.PropTypeDesc.PFloat }]) : Dynamic)));
         schema.fieldsNames.push("us");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.UpgradeShrine"));
         schema.fieldsNames.push("swords");

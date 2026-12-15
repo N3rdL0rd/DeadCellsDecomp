@@ -1082,7 +1082,6 @@ class KingsFinger extends en.Mob {
         var var53: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
-        var var71: Bool;
         super.postUpdate();
         if (this.affects[96].length > 0) {
             if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
@@ -1099,7 +1098,7 @@ class KingsFinger extends en.Mob {
             } else {
                 var53 = Math.ffloor(var47 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1876951040);
-                if (get2 == null || var53 >= get2.frames || !false) {
+                if (get2 == null || !(var53 < get2.frames) || !false) {
                     if (var53 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1118,11 +1117,11 @@ class KingsFinger extends en.Mob {
                 }
                 var16 = false;
             }
-            var71 = !var16;
+            var16 = !var16;
         } else {
-            var71 = false;
+            var16 = false;
         }
-        if (var71) {
+        if (var16) {
             this._level.fx.khSparkTrail(this);
         }
     }

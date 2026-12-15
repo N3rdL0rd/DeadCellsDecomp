@@ -5213,7 +5213,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         schema.fieldsNames.push("jumpData");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
         schema.fieldsNames.push("tacticBossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "airShootArrowCount", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "shootChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "shootChargeTriggerDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "airShootArrowCount", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "shootChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "shootChargeTriggerDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonTactic.__clid);
         return schema;
     }
