@@ -52,14 +52,14 @@ class Transition extends level.LevelStruct {
                         }
                     }
                     if (!var28) {
-                        n.addGenData(cast { broken: true });
-                        n.addGenData(cast { flaskRefill: true });
+                        n.addGenData({ broken: true });
+                        n.addGenData({ flaskRefill: true });
                     }
                 case 2:
-                    n.addGenData(cast { broken: true });
-                    n.addGenData(cast { flaskRefill: true });
+                    n.addGenData({ broken: true });
+                    n.addGenData({ flaskRefill: true });
                 case 3:
-                    n.addGenData(cast { broken: true });
+                    n.addGenData({ broken: true });
                     var74 = 5;
                     lInfosFlagsProps2 = this.lInfos.flagsProps;
                     if (var74 != null) {
@@ -80,10 +80,10 @@ class Transition extends level.LevelStruct {
                         }
                     }
                     if (var87) {
-                        n.addGenData(cast { flaskRefill: true });
+                        n.addGenData({ flaskRefill: true });
                     }
                 case 4:
-                    n.addGenData(cast { broken: true });
+                    n.addGenData({ broken: true });
             }
         }
     }

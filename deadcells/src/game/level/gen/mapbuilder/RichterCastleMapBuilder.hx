@@ -33,7 +33,7 @@ class RichterCastleMapBuilder extends MapBuilder {
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
         if (rn.subTeleportTo != null) {
-            rn.addGenData(cast { subTeleportTo: rn.subTeleportTo.id });
+            rn.addGenData({ subTeleportTo: rn.subTeleportTo.id });
         }
         rd.genData = rn.genData;
         rd.x = rn.x;

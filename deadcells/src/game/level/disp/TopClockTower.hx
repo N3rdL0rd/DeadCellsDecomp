@@ -669,7 +669,7 @@ class TopClockTower extends BiomeDisp {
         cloudBmp.set_tileWrap(true);
         this.level.scroller.addChildAt(cloudBmp, Const.DP_BACKGROUND);
         var cloudX: Array<Float> = [0.0];
-        super.createChildProcess((__anon_33389).bind(__ClosureCtx_18936.Ctx(cloudBmp, cloudX, this), _), null, null);
+        super.createChildProcess((function(__a0: Process): Void { __anon_33389(cloudBmp, cloudX, this, __a0); }), null, null);
         var var55: Null<Int> = 0;
         var var108: Null<Float> = 0.5;
         var var110: Null<Float> = 0.5;
@@ -1064,12 +1064,12 @@ class TopClockTower extends BiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
 
-    public static function __anon_33389(cloudBmp: __ClosureCtx_18936, cloudX: Process): Void {
-        var var14: Float = Math.cos((switch (cloudBmp) { case __ClosureCtx_18936.Ctx(_, _, __param): __param; }).ftime / 100.0);
-        (switch (cloudBmp) { case __ClosureCtx_18936.Ctx(__param, _, _): __param; }).posChanged = true;
-        (switch (cloudBmp) { case __ClosureCtx_18936.Ctx(__param, _, _): __param; }).y = var14 * 10.0;
-        var var8: Array<Float> = (switch (cloudBmp) { case __ClosureCtx_18936.Ctx(_, __param, _): __param; });
+    public static function __anon_33389(cloudBmp: h2d.Bitmap, __cx1: Array<Float>, __cx2: TopClockTower, cloudX: Process): Void {
+        var var14: Float = Math.cos(__cx2.ftime / 100.0);
+        cloudBmp.posChanged = true;
+        cloudBmp.y = var14 * 10.0;
+        var var8: Array<Float> = __cx1;
         var8[0] = var8[0] + 0.4;
-        (switch (cloudBmp) { case __ClosureCtx_18936.Ctx(__param, _, _): __param; }).tile.setPosition(Std.int((switch (cloudBmp) { case __ClosureCtx_18936.Ctx(_, __param, _): __param; })[0]), 0);
+        cloudBmp.tile.setPosition(Std.int(__cx1[0]), 0);
     }
 }

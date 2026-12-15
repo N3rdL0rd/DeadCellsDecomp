@@ -230,7 +230,7 @@ class Cemetery extends level.LevelStruct {
             super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick((cast outs : Array<Dynamic>)), null);
         }
         super.createRunicZDoor(null, super.createNode("MultiTreasure", null, null, null), 1, null, null, null, dungeon);
-        super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Heals }), 2, null, null, null, dungeon);
+        super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 2, null, null, null, dungeon);
         super.createRunicZDoor(null, super.createNode("CellTreasure", null, null, null), 3, null, null, null, dungeon);
         super.createRunicZDoor(null, super.createNode("MultiTreasure", null, null, null), 4, null, 0, null, dungeon);
         if (!this.user.itemMeta.hasRevealedItem("P_EasierCurse")) {
@@ -248,7 +248,7 @@ class Cemetery extends level.LevelStruct {
         var var37: RoomNode;
         var nChildren: Array<RoomNode>;
         var n: RoomNode = super.createNode("Corridor", null, 43, null);
-        n.addGenData(cast { specificBiome: "CemeteryInt" });
+        n.addGenData({ specificBiome: "CemeteryInt" });
         var i: Int = 0;
         while (i < combatRooms) {
             i++;
@@ -306,7 +306,7 @@ class Cemetery extends level.LevelStruct {
             if (keyRoom.genData != null) {
                 keyRoom.genData.itemInWall = "CemSecretKey";
             } else {
-                keyRoom.addGenData(cast { itemInWall: "CemSecretKey" });
+                keyRoom.addGenData({ itemInWall: "CemSecretKey" });
             }
         }
     }

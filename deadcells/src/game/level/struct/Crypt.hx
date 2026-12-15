@@ -33,9 +33,9 @@ class Crypt extends level.LevelStruct {
         this.branches = ["exit"];
         super.createNode("MultiTreasure", null, null, null).branchBetween("start", "exit", null, null).addToList(null, cast this.branches);
         var shopTypes: Array<MerchantType> = [MerchantType.Weapons, MerchantType.Actives];
-        super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
         var branchBetween2: RoomNode = super.createNode("WallJumpGate", null, null, null).branchBetween("start", "exit", null, null);
-        super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).set_parent(branchBetween2);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).set_parent(branchBetween2);
         var exit: RoomNode = super.getId("exit");
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;

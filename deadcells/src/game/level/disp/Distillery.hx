@@ -172,7 +172,7 @@ class Distillery extends BiomeDisp {
             var ymax: Int = r.y + 10;
             var subFrames: Array<Int> = [1, 2, 2, 1, 2];
             var frontFrame: Array<Int> = [-1];
-            var addScroller: ((Int, Int) -> Void) = (__anon_32900).bind(__ClosureCtx_18513.Ctx(ymin, ymax, subFrames, frontFrame, this), _, _);
+            var addScroller: ((Int, Int) -> Void) = (function(__a0: Int, __a1: Int): Void { __anon_32900(ymin, ymax, subFrames, frontFrame, this, __a0, __a1); });
             var setFlags: Int = 262160;
             super.addPixelTile(this.groupBackWallProps, startTile, x, y, setFlags, null, null, null, null, null);
             super.addPixelTile(this.groupArchesAdd, startLight, x, y, null, null, null, null, null, null);
@@ -455,7 +455,7 @@ class Distillery extends BiomeDisp {
                 }
                 perlin = new hxd.Perlin();
                 threshold = 0.65;
-                addBottles = (__anon_32907).bind(__ClosureCtx_18525.Ctx(rect, perlin, threshold, this), _);
+                addBottles = (function(__a0: Bool): Void { __anon_32907(rect, perlin, threshold, this, __a0); });
                 addBottles(true);
                 addBottles(false);
             }
@@ -750,7 +750,14 @@ class Distillery extends BiomeDisp {
                 }
                 e.padding = tile.width + 50;
                 e.tickS = 0.2;
-                e.onUpdate = (__anon_32910).bind(__ClosureCtx_18515.Ctx(this.level.fx.distilleryArche, this.sbDisplaceFx, this.sbEmberFx, e.x, e.y, tile.width, tile.height));
+                var __cap0: ((h2d.SpriteBatch, h2d.SpriteBatch, Float, Float, Float, Float) -> Void) = this.level.fx.distilleryArche;
+                var __cap1: h2d.SpriteBatch = this.sbDisplaceFx;
+                var __cap2: h2d.SpriteBatch = this.sbEmberFx;
+                var __cap3: Float = e.x;
+                var __cap4: Float = e.y;
+                var __cap5: Float = tile.width;
+                var __cap6: Float = tile.height;
+                e.onUpdate = (function(): Void { __anon_32910(__cap0, __cap1, __cap2, __cap3, __cap4, __cap5, __cap6); });
             }
         }
     }
@@ -892,7 +899,10 @@ class Distillery extends BiomeDisp {
         }
         e.padding = 20;
         e.tickS = 0.5;
-        e.onUpdate = (__anon_32912).bind(__ClosureCtx_9109.Ctx(fx.torchFlame, e.x, e.y));
+        var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
+        var __cap1: Float = e.x;
+        var __cap2: Float = e.y;
+        e.onUpdate = (function(): Void { __anon_32912(__cap0, __cap1, __cap2); });
         this.lightPoints.push(new tool.CPoint(Std.int(px), Std.int(py)));
         if (!flamesOnly) {
             var tile: h2d.Tile = this.level.slib.getTile("lamp1", 0, 0.5, 0.77, null);
@@ -901,7 +911,7 @@ class Distillery extends BiomeDisp {
     }
 
     public function archParallaxCallback(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
-        var addToScroller: ((String, Int, Float, ?Null<Int>) -> h2d.Bitmap) = (__anon_32913).bind(__ClosureCtx_18536.Ctx(xmin, xmax, ymin, ymax, this), _, _, _, _);
+        var addToScroller: ((String, Int, Float, ?Null<Int>) -> h2d.Bitmap) = (function(__a0: String, __a1: Int, __a2: Float, ?__a3: Int): h2d.Bitmap { return __anon_32913(xmin, xmax, ymin, ymax, this, __a0, __a1, __a2, __a3); });
         var addFogToScroller: ((Int, Float) -> h2d.Bitmap) = (index, speedX) -> addToScroller("scroller/distillery/fog", index, speedX);
         var addArchToScroller: ((Int, Float, ?Null<Int>) -> h2d.Bitmap) = function(index: Int, speedX: Float, frame: Int = -1): h2d.Bitmap {
         var var7: Int = frame;
@@ -1395,7 +1405,7 @@ class Distillery extends BiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
 
-    public static function __anon_32900(ymin: __ClosureCtx_18513, ymax: Int, subFrames: Int): Void {
+    public static function __anon_32900(ymin: Int, __cx1: Int, __cx2: Array<Int>, __cx3: Array<Int>, __cx4: Distillery, ymax: Int, subFrames: Int): Void {
         var subFrame: Int;
         var var43: Array<Int>;
         var rng2: Rand;
@@ -1406,19 +1416,19 @@ class Distillery extends BiomeDisp {
         var bg: h2d.Bitmap;
         for (i in 0...5) {
             if (i == 4) {
-                subFrame = (((switch (ymin) { case __ClosureCtx_18513.Ctx(_, _, _, __param, _): __param; })[0] + 1) : Int) % ((switch (ymin) { case __ClosureCtx_18513.Ctx(_, _, __param, _, _): __param; })[i] : Int);
-                var43 = (switch (ymin) { case __ClosureCtx_18513.Ctx(_, _, _, __param, _): __param; });
+                subFrame = ((__cx3[0] + 1) : Int) % (__cx2[i] : Int);
+                var43 = __cx3;
                 var43[0] = subFrame;
             } else {
-                rng2 = (switch (ymin) { case __ClosureCtx_18513.Ctx(_, _, _, _, __param): __param; }).rng;
+                rng2 = __cx4.rng;
                 var51 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var51;
-                subFrame = ((Std.int(var51) & 1073741823) : Int) % (((switch (ymin) { case __ClosureCtx_18513.Ctx(_, _, __param, _, _): __param; })[i] - 1 + 1) : Int);
+                subFrame = ((Std.int(var51) & 1073741823) : Int) % ((__cx2[i] - 1 + 1) : Int);
             }
             frame = 6 - i;
             xSpeed = 0.6 + 0.35 * (i / 4.0);
             tile = hxd.Res.load('scroller/distillery/corridorArches_${frame}_$subFrame.png').toImage().toTile();
-            bg = (switch (ymin) { case __ClosureCtx_18513.Ctx(_, _, _, _, __param): __param; }).addBgScroller(ymax, subFrames, (switch (ymin) { case __ClosureCtx_18513.Ctx(__param, _, _, _, _): __param; }), (switch (ymin) { case __ClosureCtx_18513.Ctx(_, __param, _, _, _): __param; }), tile, xSpeed, 1.0, true, null, null);
+            bg = __cx4.addBgScroller(ymax, subFrames, ymin, __cx1, tile, xSpeed, 1.0, true, null, null);
             bg.blendMode = h2d.BlendMode.Alpha;
         }
     }
@@ -1443,7 +1453,7 @@ class Distillery extends BiomeDisp {
         return h;
     }
 
-    public static function __anon_32907(rect: __ClosureCtx_18525, perlin: Bool): Void {
+    public static function __anon_32907(rect: Rectangle, __cx1: hxd.Perlin, __cx2: Float, __cx3: Distillery, perlin: Bool): Void {
         var var10: hxd.Perlin;
         var var13: Distillery;
         var level2: pr.Level;
@@ -1466,36 +1476,36 @@ class Distillery extends BiomeDisp {
         var seed3: Float;
         var var81: Float;
         var height: Int;
-        var var32: Int = Math.floor((switch (rect) { case __ClosureCtx_18525.Ctx(__param, _, _, _): __param; }).wid / 2.0);
+        var var32: Int = Math.floor(rect.wid / 2.0);
         for (dx in 0...var32) {
-            var10 = (switch (rect) { case __ClosureCtx_18525.Ctx(_, __param, _, _): __param; });
-            var13 = (switch (rect) { case __ClosureCtx_18525.Ctx(_, _, _, __param): __param; });
+            var10 = __cx1;
+            var13 = __cx3;
             level2 = var13.level;
             mapSeed = var13.level.map.seed;
-            var33 = (switch (rect) { case __ClosureCtx_18525.Ctx(__param, _, _, _): __param; });
+            var33 = rect;
             x2 = var33.x;
             p = (var10.perlin(mapSeed, (var33.x + dx) * 0.3, 0.0, 4) + 1.0) * 0.5;
-            if (p >= (switch (rect) { case __ClosureCtx_18525.Ctx(_, _, __param, _): __param; })) {
+            if (p >= __cx2) {
                 continue;
             }
-            x3 = (switch (rect) { case __ClosureCtx_18525.Ctx(__param, _, _, _): __param; }).x;
-            rng2 = (switch (rect) { case __ClosureCtx_18525.Ctx(_, _, _, __param): __param; }).rng;
+            x3 = rect.x;
+            rng2 = __cx3.rng;
             seed2 = rng2.seed;
             var53 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var53;
             px = Std.int((x3 + dx * 2 + 2.0 * (0.2 + ((Std.int(var53) & 1073741823) : Int) % 10007 / 10007.0 * 0.6000000000000001)) * 24.0);
-            var68 = (switch (rect) { case __ClosureCtx_18525.Ctx(__param, _, _, _): __param; });
+            var68 = rect;
             y2 = var68.y;
             py = var68.y * 24;
-            rng3 = (switch (rect) { case __ClosureCtx_18525.Ctx(_, _, _, __param): __param; }).rng;
-            var71 = (switch (rect) { case __ClosureCtx_18525.Ctx(__param, _, _, _): __param; });
+            rng3 = __cx3.rng;
+            var71 = rect;
             hei2 = var71.hei;
             var74 = var71.hei * 24;
             seed3 = rng3.seed;
             var81 = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var81;
             height = Std.int(48.0 + ((Std.int(var81) & 1073741823) : Int) % 10007 / 10007.0 * (var74 * 0.5 - 48.0));
-            (switch (rect) { case __ClosureCtx_18525.Ctx(_, _, _, __param): __param; }).addSuspendedBottle(px, py, height, perlin);
+            __cx3.addSuspendedBottle(px, py, height, perlin);
         }
     }
 
@@ -1509,22 +1519,22 @@ class Distillery extends BiomeDisp {
         return var39[0];
     }
 
-    public static function __anon_32910(f: __ClosureCtx_18515): Void {
-        (switch (f) { case __ClosureCtx_18515.Ctx(__param, _, _, _, _, _, _): __param; })((switch (f) { case __ClosureCtx_18515.Ctx(_, __param, _, _, _, _, _): __param; }), (switch (f) { case __ClosureCtx_18515.Ctx(_, _, __param, _, _, _, _): __param; }), (switch (f) { case __ClosureCtx_18515.Ctx(_, _, _, __param, _, _, _): __param; }), (switch (f) { case __ClosureCtx_18515.Ctx(_, _, _, _, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_18515.Ctx(_, _, _, _, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_18515.Ctx(_, _, _, _, _, _, __param): __param; }));
+    public static function __anon_32910(f: ((h2d.SpriteBatch, h2d.SpriteBatch, Float, Float, Float, Float) -> Void), __cx1: h2d.SpriteBatch, __cx2: h2d.SpriteBatch, __cx3: Float, __cx4: Float, __cx5: Float, __cx6: Float): Void {
+        f(__cx1, __cx2, __cx3, __cx4, __cx5, __cx6);
     }
 
-    public static function __anon_32912(f: __ClosureCtx_9109): Void {
-        (switch (f) { case __ClosureCtx_9109.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_9109.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_9109.Ctx(_, _, __param): __param; }), 255);
+    public static function __anon_32912(f: ((Float, Float, Int) -> Void), __cx1: Float, __cx2: Float): Void {
+        f(__cx1, __cx2, 255);
     }
 
-    public static function __anon_32913(xmin: __ClosureCtx_18536, xmax: String, ymin: Int, ymax: Float, this_: Int = -1): h2d.Bitmap {
-        var archHeight: Int = ((switch (xmin) { case __ClosureCtx_18536.Ctx(_, _, _, __param, _): __param; }) - (switch (xmin) { case __ClosureCtx_18536.Ctx(_, _, __param, _, _): __param; })) * 24;
+    public static function __anon_32913(xmin: Int, __cx1: Int, __cx2: Int, __cx3: Int, __cx4: Distillery, xmax: String, ymin: Int, ymax: Float, this_: Int): h2d.Bitmap {
+        var archHeight: Int = (__cx3 - __cx2) * 24;
         var delta: Int = Std.int(((512 - archHeight) : Int) / 2);
         var filename: String = xmax + ymin + "_" + delta;
         if (this_ >= 0) {
             filename = filename + "_" + this_;
         }
         var tile: h2d.Tile = hxd.Res.load(filename + ".png").toImage().toTile();
-        return (switch (xmin) { case __ClosureCtx_18536.Ctx(_, _, _, _, __param): __param; }).addBgScroller((switch (xmin) { case __ClosureCtx_18536.Ctx(__param, _, _, _, _): __param; }), (switch (xmin) { case __ClosureCtx_18536.Ctx(_, __param, _, _, _): __param; }), (switch (xmin) { case __ClosureCtx_18536.Ctx(_, _, __param, _, _): __param; }), (switch (xmin) { case __ClosureCtx_18536.Ctx(_, _, _, __param, _): __param; }), tile, ymax, 1.0, true, null, null);
+        return __cx4.addBgScroller(xmin, __cx1, __cx2, __cx3, tile, ymax, 1.0, true, null, null);
     }
 }

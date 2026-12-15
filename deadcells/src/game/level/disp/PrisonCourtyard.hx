@@ -353,7 +353,7 @@ class PrisonCourtyard extends BiomeDisp {
             horizonY2 = var54_it;
             topTiles.push(this.level.slib.getTile("bg/bgNearDTile", horizonY2, 0.0, 1.0, null));
         }
-        p1.hfill(botTiles, this.horizonY, null, null, 1.0, this.rng.random, (__anon_33120).bind(__ClosureCtx_18735.Ctx(p1, botTiles, topTiles, this), _, _, _));
+        p1.hfill(botTiles, this.horizonY, null, null, 1.0, this.rng.random, (function(__a0: Float, __a1: Float, __a2: Int): Void { __anon_33120(p1, botTiles, topTiles, this, __a0, __a1, __a2); }));
         var p2: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.65, 1.0);
         p2.blendMode = h2d.BlendMode.Alpha;
         var p2Color: h3d.Vector = p2.color;
@@ -540,31 +540,25 @@ class PrisonCourtyard extends BiomeDisp {
     public override function reloadRenderConf(): Void {
         var cbColor: h3d.Vector;
         var cloudColor2: h3d.Vector;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
                 cbColor = cb.color;
                 cloudColor2 = this.cloudColor;
-                x2 = cloudColor2.x;
                 cbColor.x = cloudColor2.x;
-                y2 = cloudColor2.y;
                 cbColor.y = cloudColor2.y;
-                z2 = cloudColor2.z;
                 cbColor.z = cloudColor2.z;
                 cbColor.w = cloudColor2.w;
             }
         }
     }
 
-    public static function __anon_33120(p: __ClosureCtx_18735, botTiles: Float, topTiles: Float, this_: Int): Void {
-        var bounds2: h2d.col.Bounds = (switch (p) { case __ClosureCtx_18735.Ctx(__param, _, _, _): __param; }).bounds;
-        var var36: Float = (switch (p) { case __ClosureCtx_18735.Ctx(__param, _, _, _): __param; }).vhei / (bounds2.yMax - bounds2.yMin);
-        var var37: ParallaxGroup = (switch (p) { case __ClosureCtx_18735.Ctx(__param, _, _, _): __param; });
+    public static function __anon_33120(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: Array<Dynamic>, __cx3: PrisonCourtyard, botTiles: Float, topTiles: Float, this_: Int): Void {
+        var bounds2: h2d.col.Bounds = p.bounds;
+        var var36: Float = p.vhei / (bounds2.yMax - bounds2.yMin);
+        var var37: ParallaxGroup = p;
         var var12: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-        var12[0] = (switch (p) { case __ClosureCtx_18735.Ctx(_, _, __param, _): __param; })[this_];
-        var37.vfill(cast hl.types.ArrayObj.alloc(var12), botTiles, topTiles - (switch (p) { case __ClosureCtx_18735.Ctx(_, __param, _, _): __param; })[this_].height * ((1.0 - var36) * (switch (p) { case __ClosureCtx_18735.Ctx(__param, _, _, _): __param; }).scrollY + var36), (switch (p) { case __ClosureCtx_18735.Ctx(_, _, _, __param): __param; }).lmap.bounds.yMin, null, (switch (p) { case __ClosureCtx_18735.Ctx(_, _, _, __param): __param; }).rng.random, null);
+        var12[0] = __cx2[this_];
+        var37.vfill(cast hl.types.ArrayObj.alloc(var12), botTiles, topTiles - __cx1[this_].height * ((1.0 - var36) * p.scrollY + var36), __cx3.lmap.bounds.yMin, null, __cx3.rng.random, null);
     }
 }

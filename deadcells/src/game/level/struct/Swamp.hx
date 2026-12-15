@@ -355,7 +355,7 @@ class Swamp extends level.LevelStruct {
                 branchRooms.push(var7);
             }
         }
-        var runicDoor: RoomNode = super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Heals }), 2, null, null, null, [this.rng.arraySplice((cast branchRooms : Array<Dynamic>))]);
+        var runicDoor: RoomNode = super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 2, null, null, null, [this.rng.arraySplice((cast branchRooms : Array<Dynamic>))]);
         if (runicDoor.parent.group == 73) {
             var parentUid: String = runicDoor.parent.uid;
             switch (parentUid) {

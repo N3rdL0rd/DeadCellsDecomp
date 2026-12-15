@@ -15,8 +15,8 @@ class Throne extends level.LevelStruct {
     public override function buildMainRooms(): RoomNode {
         var addFlag2: RoomNode = super.createNode(null, "BossKingsHandEntrance", null, "start").addFlag(RoomFlag.Outside);
         super.createNode(null, "BossKingsHandArena", null, "boss").addFlag(RoomFlag.Outside).set_parent(addFlag2);
-        var n: RoomNode = super.createNode(null, "BossKingsHandThrone", null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(5) }).addFlag(RoomFlag.Outside);
-        var start: RoomNode = super.createNode(null, "GenericZDoor_LR", null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(5) });
+        var n: RoomNode = super.createNode(null, "BossKingsHandThrone", null, null).addGenData({ zDoorType: ZDoorType.BossRune(5) }).addFlag(RoomFlag.Outside);
+        var start: RoomNode = super.createNode(null, "GenericZDoor_LR", null, null).addGenData({ zDoorType: ZDoorType.BossRune(5) });
         super.createExit("T_Astrolab", "Exit_LR", null, null).set_parent(start);
         n.addZChild(start, ZDoorContentClue.CExit);
         n.set_parent(this.nodes.get("boss"));

@@ -980,19 +980,13 @@ class ClockTower extends BiomeDisp {
     public override function reloadRenderConf(): Void {
         var fColor: h3d.Vector;
         var cloudColor2: h3d.Vector;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
         super.reloadRenderConf();
         if (this.fogs != null) {
             for (f in this.fogs) {
                 fColor = f.color;
                 cloudColor2 = this.cloudColor;
-                x2 = cloudColor2.x;
                 fColor.x = cloudColor2.x;
-                y2 = cloudColor2.y;
                 fColor.y = cloudColor2.y;
-                z2 = cloudColor2.z;
                 fColor.z = cloudColor2.z;
                 fColor.w = cloudColor2.w;
             }

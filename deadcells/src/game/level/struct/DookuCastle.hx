@@ -134,7 +134,7 @@ class DookuCastle extends level.LevelStruct {
             }
         }
         this.createRunicZDoor(119, super.createNode(this.bcDoor1Type, null, null, null), 1, null, 0, null, rooms);
-        this.createRunicZDoor(119, super.createNode(this.bcDoor2Type, null, null, null).addGenData(cast { forcedMerchantType: this.bcDoor2Shop }), 2, null, 0, null, rooms);
+        this.createRunicZDoor(119, super.createNode(this.bcDoor2Type, null, null, null).addGenData({ forcedMerchantType: this.bcDoor2Shop }), 2, null, 0, null, rooms);
         this.createRunicZDoor(119, super.createNode(this.bcDoor4Type, null, null, null), 4, null, 0, null, rooms);
     }
 
@@ -239,8 +239,8 @@ class DookuCastle extends level.LevelStruct {
     }
 
     public function createUpsideDownRoom(uid: String): RoomNode {
-        var rn: RoomNode = super.createNode(null, "UpsideDownRoom", null, uid).addGenData(cast { zDoorType: ZDoorType.PurpleTeleport });
-        var rnBis: RoomNode = super.createNode(null, "UpsideDownRoomBis", null, uid + "UpsideDown").addGenData(cast { zDoorType: ZDoorType.PurpleTeleport });
+        var rn: RoomNode = super.createNode(null, "UpsideDownRoom", null, uid).addGenData({ zDoorType: ZDoorType.PurpleTeleport });
+        var rnBis: RoomNode = super.createNode(null, "UpsideDownRoomBis", null, uid + "UpsideDown").addGenData({ zDoorType: ZDoorType.PurpleTeleport });
         if (this.user != null && this.user.story != null && this.user.story.getNpcProgress(NpcId.RichterNpc) == 1) {
             rnBis.npcs.push(NpcId.RichterNpc);
         }
@@ -364,7 +364,7 @@ class DookuCastle extends level.LevelStruct {
         if (parents.length == 0) {
             return;
         }
-        (cast (ArrayStd.shuffle((cast parents : Array<Dynamic>), null)));
+        (cast (ArrayStd.shuffle((cast parents : Array<Dynamic>), null)) : Array<RoomNode>);
         var parent: RoomNode = parents.pop();
         super.createNode(null, lore.room, null, null).addAfter(parent, null);
     }

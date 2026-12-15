@@ -973,7 +973,7 @@ class PrisonRoof extends BiomeDisp {
                 y = var727 + var730.height;
                 var734 = y;
                 rng2 = this.rng;
-                p2.hfill(topTiles, var734, (xmin : Float), (xmax : Float), null, this.rng.random, (__anon_33144).bind(__ClosureCtx_18747.Ctx(p2, botTiles, this), _, _, _));
+                p2.hfill(topTiles, var734, (xmin : Float), (xmax : Float), null, this.rng.random, (function(__a0: Float, __a1: Float, __a2: Int): Void { __anon_33144(p2, botTiles, this, __a0, __a1, __a2); }));
             }
         }
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
@@ -1575,19 +1575,13 @@ class PrisonRoof extends BiomeDisp {
     public override function reloadRenderConf(): Void {
         var cbColor: h3d.Vector;
         var cloudColor2: h3d.Vector;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
                 cbColor = cb.color;
                 cloudColor2 = this.cloudColor;
-                x2 = cloudColor2.x;
                 cbColor.x = cloudColor2.x;
-                y2 = cloudColor2.y;
                 cbColor.y = cloudColor2.y;
-                z2 = cloudColor2.z;
                 cbColor.z = cloudColor2.z;
                 cbColor.w = cloudColor2.w;
             }
@@ -1614,7 +1608,7 @@ class PrisonRoof extends BiomeDisp {
         }
     }
 
-    public static function __anon_33144(p: __ClosureCtx_18747, botTiles: Float, this_: Float, x: Int): Void {
-        (switch (p) { case __ClosureCtx_18747.Ctx(__param, _, _): __param; }).vfill(cast (switch (p) { case __ClosureCtx_18747.Ctx(_, __param, _): __param; }), botTiles, this_, null, null, (switch (p) { case __ClosureCtx_18747.Ctx(_, _, __param): __param; }).rng.random, null);
+    public static function __anon_33144(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: PrisonRoof, botTiles: Float, this_: Float, x: Int): Void {
+        p.vfill(cast __cx1, botTiles, this_, null, null, __cx2.rng.random, null);
     }
 }

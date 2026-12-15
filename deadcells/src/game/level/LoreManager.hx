@@ -182,7 +182,7 @@ class LoreManager implements hxbit.Serializable {
             eInfId2 = eInf.id;
             switch (eInfId2) {
                 case "candle":
-                    e.onUpdate = (__anon_32460).bind(__ClosureCtx_18120.Ctx(x, y, this));
+                    e.onUpdate = (function(): Void { __anon_32460(x, y, this); });
                 case "cuveBubble":
                     width1 = 65;
                     height1 = 104;
@@ -192,9 +192,9 @@ class LoreManager implements hxbit.Serializable {
                         offsetX = eInf.wid;
                     }
                     offsetY = eInf.hei;
-                    e.onUpdate = (__anon_32461).bind(__ClosureCtx_18122.Ctx(e, this, width1, height1, offsetX, offsetY));
+                    e.onUpdate = (function(): Void { __anon_32461(e, this, width1, height1, offsetX, offsetY); });
                 case "fire":
-                    e.onUpdate = (__anon_32462).bind(__ClosureCtx_18120.Ctx(x, y, this));
+                    e.onUpdate = (function(): Void { __anon_32462(x, y, this); });
                 case "flies":
                     e.onUpdate = () -> {
         var var5: Float;
@@ -1217,7 +1217,7 @@ class LoreManager implements hxbit.Serializable {
         this.gc.cm.__beginNewQueue();
         this.gc.cm.__add(() -> this.get_viewport().track(e, null), 0, null);
         if (by.cx != standX) {
-            this.gc.cm.__add((__anon_32501).bind(__ClosureCtx_18144.Ctx(by, standX, this)), 0, null);
+            this.gc.cm.__add((function(): Void { __anon_32501(by, standX, this); }), 0, null);
             this.gc.cm.__add(__anon_32502, 0, "");
         } else {
             this.gc.cm.__add(() -> by.xr = 0.5, 0, null);
@@ -1398,10 +1398,10 @@ class LoreManager implements hxbit.Serializable {
                     }
                     this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null), 600, null), 0, null);
                     this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 600, null), 0, null);
-                    this.gc.cm.__add((__anon_32533).bind(__ClosureCtx_18168.Ctx(by, this)), 0, null);
+                    this.gc.cm.__add((function(): Void { __anon_32533(by, this); }), 0, null);
                     this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null), 850, null), 0, null);
                     this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 850, null), 0, null);
-                    this.gc.cm.__add((__anon_32539).bind(__ClosureCtx_18168.Ctx(by, this)), 0, null);
+                    this.gc.cm.__add((function(): Void { __anon_32539(by, this); }), 0, null);
                 case LE_DisableCdbLine:
                     this.gc.cm.__add(() -> this.removeEventLine(eid, event), 0, null);
                 case LE_DestroyExaminable:
@@ -2389,15 +2389,15 @@ class LoreManager implements hxbit.Serializable {
         this.allEvents = var18;
     }
 
-    public static function __anon_32460(x: __ClosureCtx_18120): Void {
-        (switch (x) { case __ClosureCtx_18120.Ctx(_, _, __param): __param; }).get_fx().candleFire((switch (x) { case __ClosureCtx_18120.Ctx(__param, _, _): __param; }), (switch (x) { case __ClosureCtx_18120.Ctx(_, __param, _): __param; }));
+    public static function __anon_32460(x: Float, __cx1: Float, __cx2: LoreManager): Void {
+        __cx2.get_fx().candleFire(x, __cx1);
     }
 
-    public static function __anon_32461(e: __ClosureCtx_18122): Void {
+    public static function __anon_32461(e: Emitter, __cx1: LoreManager, __cx2: Int, __cx3: Int, __cx4: Null<Float>, __cx5: Null<Float>): Void {
         var var10: Bool;
         var var54: CdInst;
-        var cd2: Cooldown = (switch (e) { case __ClosureCtx_18122.Ctx(__param, _, _, _, _, _): __param; }).cd;
-        var var32: Float = 0.03 * (switch (e) { case __ClosureCtx_18122.Ctx(__param, _, _, _, _, _): __param; }).cd.baseFps;
+        var cd2: Cooldown = e.cd;
+        var var32: Float = 0.03 * e.cd.baseFps;
         if (cd2.fastCheck.exists(239075328)) {
             var10 = true;
         } else {
@@ -2434,16 +2434,16 @@ class LoreManager implements hxbit.Serializable {
             var10 = false;
         }
         if (!var10) {
-            (switch (e) { case __ClosureCtx_18122.Ctx(_, __param, _, _, _, _): __param; }).get_fx().cliffCuveBubble((switch (e) { case __ClosureCtx_18122.Ctx(__param, _, _, _, _, _): __param; }).x + cast((switch (e) { case __ClosureCtx_18122.Ctx(_, _, _, _, __param, _): __param; }), Float), (switch (e) { case __ClosureCtx_18122.Ctx(__param, _, _, _, _, _): __param; }).y + cast((switch (e) { case __ClosureCtx_18122.Ctx(_, _, _, _, _, __param): __param; }), Float), (switch (e) { case __ClosureCtx_18122.Ctx(_, _, __param, _, _, _): __param; }), (switch (e) { case __ClosureCtx_18122.Ctx(_, _, _, __param, _, _): __param; }), true, (switch (e) { case __ClosureCtx_18122.Ctx(_, __param, _, _, _, _): __param; }).get_fx().bgAddSb, (switch (e) { case __ClosureCtx_18122.Ctx(_, __param, _, _, _, _): __param; }).get_fx().bgDisplaceSb);
+            __cx1.get_fx().cliffCuveBubble(e.x + cast(__cx4, Float), e.y + cast(__cx5, Float), __cx2, __cx3, true, __cx1.get_fx().bgAddSb, __cx1.get_fx().bgDisplaceSb);
         }
     }
 
-    public static function __anon_32462(x: __ClosureCtx_18120): Void {
-        (switch (x) { case __ClosureCtx_18120.Ctx(_, _, __param): __param; }).get_fx().groundFire((switch (x) { case __ClosureCtx_18120.Ctx(__param, _, _): __param; }), (switch (x) { case __ClosureCtx_18120.Ctx(_, __param, _): __param; }));
+    public static function __anon_32462(x: Float, __cx1: Float, __cx2: LoreManager): Void {
+        __cx2.get_fx().groundFire(x, __cx1);
     }
 
-    public static function __anon_32501(by: __ClosureCtx_18144): Void {
-        (switch (by) { case __ClosureCtx_18144.Ctx(_, _, __param): __param; }).gc.heroWalkUntil((switch (by) { case __ClosureCtx_18144.Ctx(__param, _, _): __param; }), (cast((switch (by) { case __ClosureCtx_18144.Ctx(_, __param, _): __param; }), Int) + 0.5) * 24.0, null, 2.0, null);
+    public static function __anon_32501(by: en.Hero, __cx1: Null<Int>, __cx2: LoreManager): Void {
+        __cx2.gc.heroWalkUntil(by, (cast(__cx1, Int) + 0.5) * 24.0, null, 2.0, null);
     }
 
     public static function __anon_32502(): Void {
@@ -2455,12 +2455,12 @@ class LoreManager implements hxbit.Serializable {
     public static function __anon_32517(): Void {
     }
 
-    public static function __anon_32533(by: __ClosureCtx_18168): Void {
-        (switch (by) { case __ClosureCtx_18168.Ctx(_, __param): __param; }).gc.cm.__addParallel(() -> (switch (by) { case __ClosureCtx_18168.Ctx(_, __param): __param; }).get_fx().knockDoor(((switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).cx + (switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).cy + (switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).dir), 600, null);
+    public static function __anon_32533(by: en.Hero, __cx1: LoreManager): Void {
+        __cx1.gc.cm.__addParallel(() -> __cx1.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 600, null);
     }
 
-    public static function __anon_32539(by: __ClosureCtx_18168): Void {
-        (switch (by) { case __ClosureCtx_18168.Ctx(_, __param): __param; }).gc.cm.__addParallel(() -> (switch (by) { case __ClosureCtx_18168.Ctx(_, __param): __param; }).get_fx().knockDoor(((switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).cx + (switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).cy + (switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_18168.Ctx(__param, _): __param; }).dir), 850, null);
+    public static function __anon_32539(by: en.Hero, __cx1: LoreManager): Void {
+        __cx1.gc.cm.__addParallel(() -> __cx1.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 850, null);
     }
 
     public static function __anon_32545(f: ((String) -> Void)): Void {

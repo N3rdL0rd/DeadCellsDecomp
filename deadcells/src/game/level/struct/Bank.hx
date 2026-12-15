@@ -249,7 +249,7 @@ class Bank extends level.LevelStruct {
         if (shopRand < 0.33) {
             super.createNode("ShopMimic", null, null, "shopFloor1").addBefore(null, "floor1End");
             super.createNode("Shop", null, null, "shopFloor2").branchBetween("startFloor2", "floor2End", null, "crossFloor2Shop");
-            var addGenData2: RoomNode = super.createNode("Shop", null, null, "shopFloor3").addGenData(cast { forcedMerchantType: MerchantType.Heals });
+            var addGenData2: RoomNode = super.createNode("Shop", null, null, "shopFloor3").addGenData({ forcedMerchantType: MerchantType.Heals });
             var rng9: Rand = this.rng;
             var var612: Array<RoomNode> = ([] : Array<RoomNode>);
             for (var616 in this.all) {
@@ -262,7 +262,7 @@ class Bank extends level.LevelStruct {
             if (shopRand < 0.66) {
                 super.createNode("Shop", null, null, "shopFloor1").addBefore(null, "floor1End");
                 super.createNode("ShopMimic", null, null, "shopFloor2").branchBetween("startFloor2", "floor2End", null, "crossFloor2Shop");
-                addGenData3 = super.createNode("Shop", null, null, "shopFloor3").addGenData(cast { forcedMerchantType: MerchantType.Heals });
+                addGenData3 = super.createNode("Shop", null, null, "shopFloor3").addGenData({ forcedMerchantType: MerchantType.Heals });
                 rng24 = this.rng;
                 var666 = ([] : Array<RoomNode>);
                 for (var671 in this.all) {
@@ -274,7 +274,7 @@ class Bank extends level.LevelStruct {
             } else {
                 super.createNode("Shop", null, null, "shopFloor1").addBefore(null, "floor1End");
                 super.createNode("Shop", null, null, "shopFloor2").branchBetween("startFloor2", "floor2End", null, "crossFloor2Shop");
-                addGenData4 = super.createNode("ShopMimic", null, null, "shopFloor3").addGenData(cast { forcedMerchantType: MerchantType.Heals });
+                addGenData4 = super.createNode("ShopMimic", null, null, "shopFloor3").addGenData({ forcedMerchantType: MerchantType.Heals });
                 rng25 = this.rng;
                 var722 = ([] : Array<RoomNode>);
                 for (var727 in this.all) {

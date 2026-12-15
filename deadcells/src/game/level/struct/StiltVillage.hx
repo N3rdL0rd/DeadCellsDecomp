@@ -81,7 +81,7 @@ class StiltVillage extends level.LevelStruct {
         }
         this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 2, super.createNode("MultiTreasure", null, null, null), ZDoorContentClue.CTreasure);
         this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 0, super.createNode("Shop", null, null, null), ZDoorContentClue.CShop);
-        this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 0, super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Heals }), ZDoorContentClue.CShop);
+        this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 0, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), ZDoorContentClue.CShop);
         for (node in super.createCursedChestNodes(0.1)) {
             zRoom = this.rng.arraySplice((cast allZDoors : Array<Dynamic>));
             if (zRoom != null) {
@@ -150,7 +150,7 @@ class StiltVillage extends level.LevelStruct {
             var21 = 33;
         }
         n = super.createNode("Corridor", null, var21, null);
-        n.addGenData(cast { specificBiome: "StiltVillageInt" });
+        n.addGenData({ specificBiome: "StiltVillageInt" });
         bn.addZChild(n, clue);
         while (combatRooms > 0) {
             var createNode2: RoomNode = super.createNode("Combat", null, 32, null);

@@ -864,19 +864,13 @@ class StiltVillage extends BiomeDisp {
     public override function reloadRenderConf(): Void {
         var cbColor: h3d.Vector;
         var cloudColor2: h3d.Vector;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
                 cbColor = cb.color;
                 cloudColor2 = this.cloudColor;
-                x2 = cloudColor2.x;
                 cbColor.x = cloudColor2.x;
-                y2 = cloudColor2.y;
                 cbColor.y = cloudColor2.y;
-                z2 = cloudColor2.z;
                 cbColor.z = cloudColor2.z;
                 cbColor.w = cloudColor2.w;
             }

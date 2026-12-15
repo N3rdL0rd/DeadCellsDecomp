@@ -2200,7 +2200,7 @@ class Greenhouse extends DynamicBiomeDisp {
         var rx: Float = 0.0;
         var ry: Float = 1.0;
         var getRootName: ((String) -> String) = __anon_33037;
-        var loadFromFolder: ((String) -> RandDeck) = (__anon_33038).bind(__ClosureCtx_18660.Ctx(groups, rx, ry, getRootName, this), _);
+        var loadFromFolder: ((String) -> RandDeck) = (function(__a0: String): RandDeck { return __anon_33038(groups, rx, ry, getRootName, this, __a0); });
         var frequentRatio: Float = 0.5;
         var commonRatio: Float = 0.3;
         var rareRatio: Float = 0.2;
@@ -2229,7 +2229,7 @@ class Greenhouse extends DynamicBiomeDisp {
     }
 
     public override function addJunk(z: DecoZone): Void {
-        if (this.horizonCY >= z.ymin) {
+        if (z.ymin <= this.horizonCY) {
             if (z.hasGround && z.flags & 2097152 == 0) {
                 this.addJunkInFloorZone(z, this.mainBiome.floorJunkDensity, this.surfaceDeck);
             }
@@ -2374,7 +2374,7 @@ class Greenhouse extends DynamicBiomeDisp {
         return groupName;
     }
 
-    public static function __anon_33038(groups: __ClosureCtx_18660, rx: String): RandDeck {
+    public static function __anon_33038(groups: haxe.ds.StringMap<Dynamic>, __cx1: Float, __cx2: Float, __cx3: ((String) -> String), __cx4: Greenhouse, rx: String): RandDeck {
         var indexOf2: Int;
         var var21: Bool;
         var framesLength4: Int;
@@ -2390,14 +2390,14 @@ class Greenhouse extends DynamicBiomeDisp {
         var var111: FrameData;
         var framesLength3: Int;
         var var140: FrameData;
-        var ret: RandDeck = new RandDeck((switch (groups) { case __ClosureCtx_18660.Ctx(_, _, _, _, __param): __param; }).rng.random);
+        var ret: RandDeck = new RandDeck(__cx4.rng.random);
         var groupLoaded: Array<String> = ([] : Array<String>);
-        var k: { function hasNext(): Bool; function next(): String; } = (switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).keys();
+        var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
             var k1: String = k.next();
             indexOf2 = k1.indexOf(rx, null);
             if (indexOf2 == 0) {
-                var var16: String = (switch (groups) { case __ClosureCtx_18660.Ctx(_, _, _, __param, _): __param; })(k1);
+                var var16: String = __cx3(k1);
                 k1 = var16;
                 var21 = groupLoaded.indexOf(var16, null) == -1;
             } else {
@@ -2405,8 +2405,8 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             if (var21) {
                 var maxFrames: Int = 0;
-                if ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).exists(k1)) {
-                    framesLength4 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1) : LibGroup).frames.length;
+                if (groups.exists(k1)) {
+                    framesLength4 = (groups.get(k1) : LibGroup).frames.length;
                     if (framesLength4 < maxFrames) {
                         var25 = maxFrames;
                     } else {
@@ -2414,8 +2414,8 @@ class Greenhouse extends DynamicBiomeDisp {
                     }
                     maxFrames = var25;
                 }
-                if ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).exists(k1 + "_alpha")) {
-                    framesLength5 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1 + "_alpha") : LibGroup).frames.length;
+                if (groups.exists(k1 + "_alpha")) {
+                    framesLength5 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
                     if (framesLength5 < maxFrames) {
                         var63 = maxFrames;
                     } else {
@@ -2423,8 +2423,8 @@ class Greenhouse extends DynamicBiomeDisp {
                     }
                     maxFrames = var63;
                 }
-                if ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).exists(k1 + "_BG")) {
-                    framesLength6 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1 + "_BG") : LibGroup).frames.length;
+                if (groups.exists(k1 + "_BG")) {
+                    framesLength6 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
                     if (framesLength6 < maxFrames) {
                         var75 = maxFrames;
                     } else {
@@ -2434,30 +2434,30 @@ class Greenhouse extends DynamicBiomeDisp {
                 }
                 for (i in 0...maxFrames) {
                     d = { foreground: null, alpha: null, background: null };
-                    if ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).exists(k1)) {
-                        framesLength = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1) : LibGroup).frames.length;
+                    if (groups.exists(k1)) {
+                        framesLength = (groups.get(k1) : LibGroup).frames.length;
                         if (i < framesLength) {
-                            var31 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1) : LibGroup).frames[i];
+                            var31 = (groups.get(k1) : LibGroup).frames[i];
                             if (var31 != null) {
-                                d.foreground = (switch (groups) { case __ClosureCtx_18660.Ctx(_, _, _, _, __param): __param; }).level.slib.getTile(k1, i, (switch (groups) { case __ClosureCtx_18660.Ctx(_, __param, _, _, _): __param; }), (switch (groups) { case __ClosureCtx_18660.Ctx(_, _, __param, _, _): __param; }), null);
+                                d.foreground = __cx4.level.slib.getTile(k1, i, __cx1, __cx2, null);
                             }
                         }
                     }
-                    if ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).exists(k1 + "_alpha")) {
-                        framesLength2 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1 + "_alpha") : LibGroup).frames.length;
+                    if (groups.exists(k1 + "_alpha")) {
+                        framesLength2 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
                         if (i < framesLength2) {
-                            var111 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1 + "_alpha") : LibGroup).frames[i];
+                            var111 = (groups.get(k1 + "_alpha") : LibGroup).frames[i];
                             if (var111 != null) {
-                                d.alpha = (switch (groups) { case __ClosureCtx_18660.Ctx(_, _, _, _, __param): __param; }).level.slib.getTile(k1 + "_alpha", i, (switch (groups) { case __ClosureCtx_18660.Ctx(_, __param, _, _, _): __param; }), (switch (groups) { case __ClosureCtx_18660.Ctx(_, _, __param, _, _): __param; }), null);
+                                d.alpha = __cx4.level.slib.getTile(k1 + "_alpha", i, __cx1, __cx2, null);
                             }
                         }
                     }
-                    if ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).exists(k1 + "_BG")) {
-                        framesLength3 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1 + "_BG") : LibGroup).frames.length;
+                    if (groups.exists(k1 + "_BG")) {
+                        framesLength3 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
                         if (i < framesLength3) {
-                            var140 = ((switch (groups) { case __ClosureCtx_18660.Ctx(__param, _, _, _, _): __param; }).get(k1 + "_BG") : LibGroup).frames[i];
+                            var140 = (groups.get(k1 + "_BG") : LibGroup).frames[i];
                             if (var140 != null) {
-                                d.background = (switch (groups) { case __ClosureCtx_18660.Ctx(_, _, _, _, __param): __param; }).level.slib.getTile(k1 + "_BG", i, (switch (groups) { case __ClosureCtx_18660.Ctx(_, __param, _, _, _): __param; }), (switch (groups) { case __ClosureCtx_18660.Ctx(_, _, __param, _, _): __param; }), null);
+                                d.background = __cx4.level.slib.getTile(k1 + "_BG", i, __cx1, __cx2, null);
                             }
                         }
                     }

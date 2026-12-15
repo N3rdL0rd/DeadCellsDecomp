@@ -15,7 +15,7 @@ import level.ZDoorContentClue;
 import level.ZDoorType;
 
 class Room implements hxbit.Serializable {
-    public static var sanctuaryTypes: Array<Dynamic> = ["Shop", "TubeEntrance", "SpecialPauseGameTime"];
+    public static var sanctuaryTypes: Array<String> = ["Shop", "TubeEntrance", "SpecialPauseGameTime"];
     public static var __clid: Int = hxbit.Serializer.registerClass(Room);
 
     public var id: Int;
@@ -3032,8 +3032,7 @@ class Room implements hxbit.Serializable {
         }
         this.rTemplate = v0;
         var input6: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
+        var inPos7: Int = __ctx.inPos++;
         this.revealed = input6.get(inPos7) != 0;
         var input7: haxe.io.Bytes = __ctx.input;
         var inPos8: Int = __ctx.inPos;
@@ -3279,8 +3278,7 @@ class Room implements hxbit.Serializable {
             this.exitColor = var431;
         }
         var input24: haxe.io.Bytes = __ctx.input;
-        var inPos27: Int = __ctx.inPos;
-        __ctx.inPos = inPos27 + 1;
+        var inPos27: Int = __ctx.inPos++;
         this.isZChild = input24.get(inPos27) != 0;
         var input25: haxe.io.Bytes = __ctx.input;
         var inPos28: Int = __ctx.inPos;

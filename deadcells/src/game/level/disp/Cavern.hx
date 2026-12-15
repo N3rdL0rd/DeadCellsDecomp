@@ -1154,11 +1154,11 @@ class Cavern extends BiomeDisp {
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds3.xMax - lmapBounds3.xMin) * 0.5, (lmapBounds4.yMax - lmapBounds4.yMin) * 0.66);
         l = p1.createLayer(0, 0.4, 0.4);
-        l.hfill(tilesA, this.lmap.bounds.yMin, null, null, null, this.rng.random, (__anon_32779).bind(__ClosureCtx_18412.Ctx(this, tilesA, l), _, _));
+        l.hfill(tilesA, this.lmap.bounds.yMin, null, null, null, this.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void { __anon_32779(this, tilesA, l, __a0, __a1); }));
         var l1: ParallaxLayer = p1.createLayer(0, 0.7, 0.7);
-        l1.hfill(tilesB, this.lmap.bounds.yMin, null, null, null, this.rng.random, (__anon_32780).bind(__ClosureCtx_18412.Ctx(this, tilesB, l1), _, _));
+        l1.hfill(tilesB, this.lmap.bounds.yMin, null, null, null, this.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void { __anon_32780(this, tilesB, l1, __a0, __a1); }));
         var l2: ParallaxLayer = p1.createLayer(0, 0.9, 0.9);
-        l2.hfill(tilesC, this.lmap.bounds.yMin, null, null, null, this.rng.random, (__anon_32781).bind(__ClosureCtx_18412.Ctx(this, tilesC, l2), _, _));
+        l2.hfill(tilesC, this.lmap.bounds.yMin, null, null, null, this.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void { __anon_32781(this, tilesC, l2, __a0, __a1); }));
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var e1: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom("bg/" + "linearGradientAlpha", 0.0, 0.0, this.rng.random, null), p);
         e1.posChanged = true;
@@ -1239,15 +1239,15 @@ class Cavern extends BiomeDisp {
         e.blendMode = h2d.BlendMode.Add;
     }
 
-    public static function __anon_32779(arg0: __ClosureCtx_18412, tilesA: ParallaxElement, l: Int): Void {
-        (switch (arg0) { case __ClosureCtx_18412.Ctx(_, _, __param): __param; }).vfill(cast (switch (arg0) { case __ClosureCtx_18412.Ctx(_, __param, _): __param; }), tilesA.px, tilesA.py, null, null, (switch (arg0) { case __ClosureCtx_18412.Ctx(__param, _, _): __param; }).rng.random, null);
+    public static function __anon_32779(arg0: Cavern, __cx1: Array<Dynamic>, __cx2: ParallaxLayer, tilesA: ParallaxElement, l: Int): Void {
+        __cx2.vfill(cast __cx1, tilesA.px, tilesA.py, null, null, arg0.rng.random, null);
     }
 
-    public static function __anon_32780(arg0: __ClosureCtx_18412, tilesB: ParallaxElement, l: Int): Void {
-        (switch (arg0) { case __ClosureCtx_18412.Ctx(_, _, __param): __param; }).vfill(cast (switch (arg0) { case __ClosureCtx_18412.Ctx(_, __param, _): __param; }), tilesB.px, tilesB.py, null, null, (switch (arg0) { case __ClosureCtx_18412.Ctx(__param, _, _): __param; }).rng.random, null);
+    public static function __anon_32780(arg0: Cavern, __cx1: Array<Dynamic>, __cx2: ParallaxLayer, tilesB: ParallaxElement, l: Int): Void {
+        __cx2.vfill(cast __cx1, tilesB.px, tilesB.py, null, null, arg0.rng.random, null);
     }
 
-    public static function __anon_32781(arg0: __ClosureCtx_18412, tilesC: ParallaxElement, l: Int): Void {
-        (switch (arg0) { case __ClosureCtx_18412.Ctx(_, _, __param): __param; }).vfill(cast (switch (arg0) { case __ClosureCtx_18412.Ctx(_, __param, _): __param; }), tilesC.px, tilesC.py, null, null, (switch (arg0) { case __ClosureCtx_18412.Ctx(__param, _, _): __param; }).rng.random, null);
+    public static function __anon_32781(arg0: Cavern, __cx1: Array<Dynamic>, __cx2: ParallaxLayer, tilesC: ParallaxElement, l: Int): Void {
+        __cx2.vfill(cast __cx1, tilesC.px, tilesC.py, null, null, arg0.rng.random, null);
     }
 }

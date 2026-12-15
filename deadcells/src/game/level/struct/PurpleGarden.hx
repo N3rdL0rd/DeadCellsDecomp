@@ -140,8 +140,7 @@ class PurpleGarden extends level.LevelStruct {
         bridge.addZChild(zStart, null);
         var id2: RoomNode = overBridge.struct.getId(zEnd.uid);
         var overBridgeStruct: level.LevelStruct = overBridge.struct;
-        var zLinkId2: Int = overBridgeStruct.zLinkId;
-        overBridgeStruct.zLinkId = zLinkId2 + 1;
+        var zLinkId2: Int = overBridgeStruct.zLinkId++;
         overBridge.zLinks.push(cast { id: zLinkId2, dest: id2, doorId: null, contentClue: null });
         id2.zLinks.push(cast { id: zLinkId2, dest: overBridge, doorId: null, contentClue: null });
     }
@@ -200,7 +199,7 @@ class PurpleGarden extends level.LevelStruct {
         var towerNode: RoomNode = this.rng.arraySplice((cast towerNodes : Array<Dynamic>));
         var powerShop: RoomNode = super.createNode("Shop", null, null, "powerShop").branchTo(towerNode, null);
         var node: RoomNode = powerShop;
-        powerShop.addGenData(cast { forcedMerchantType: MerchantType.Actives });
+        powerShop.addGenData({ forcedMerchantType: MerchantType.Actives });
         super.createNode("Teleport", null, null, null).addAfter(powerShop, null);
         node = super.createNode("Combat", null, null, null).addBefore(powerShop, null);
         node = super.createNode("Combat", null, null, null).addBefore(node, null);
@@ -212,14 +211,14 @@ class PurpleGarden extends level.LevelStruct {
         var towerNode: RoomNode = this.rng.arraySplice((cast towerNodes : Array<Dynamic>));
         var node: RoomNode = super.createNode("WallJumpGate", null, null, null).branchTo(towerNode, null);
         super.createNode("Teleport", null, null, null).addBefore(node, null);
-        var shop: RoomNode = super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Weapons }).addAfter(node, null);
+        var shop: RoomNode = super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).addAfter(node, null);
         super.createNode("Teleport", null, null, "wallJumpGateShopTp").addAfter(shop, null);
     }
 
     public function powerBuildingMerchant(secondPlateauNodes: Array<RoomNode>): Void {
         var building: RoomNode = this.rng.arraySplice((cast secondPlateauNodes : Array<Dynamic>));
         var node: RoomNode = super.createNode("Combat", null, 115, null).branchTo(building, null).setConstraint(LinkConstraint.DownOnly);
-        var merchant: RoomNode = super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Actives });
+        var merchant: RoomNode = super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives });
         var door: RoomNode = super.createRunicZDoor(null, merchant, 2, null, null, null, null).addAfter(node, null);
         super.createNode("Teleport", null, null, null).addAfter(door, null);
     }

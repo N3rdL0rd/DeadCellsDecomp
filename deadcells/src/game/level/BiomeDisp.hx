@@ -166,7 +166,7 @@ class BiomeDisp extends LevelDisp {
             }
             var group1: String = group.next();
             var frames: Array<FrameData> = cast (groups.get(group1) : LibGroup).frames;
-            var addToJunkDeck: ((Array<Dynamic>, String, ?Null<Bool>) -> Bool) = (__anon_31577).bind(__ClosureCtx_17604.Ctx(group1, frames, this), _, _, _);
+            var addToJunkDeck: ((Array<Dynamic>, String, ?Null<Bool>) -> Bool) = (function(__a0: Array<Dynamic>, __a1: String, ?__a2: Bool): Bool { return __anon_31577(group1, frames, this, __a0, __a1, __a2); });
             var mapKeyValueIterator: { function hasNext(): Bool; function next(): { var key: String; var value: Array<Dynamic>; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(types);
             do {
                 var18 = mapKeyValueIterator.hasNext();
@@ -3719,7 +3719,11 @@ class BiomeDisp extends LevelDisp {
             }
             e.padding = 50;
             e.tickS = 0.3;
-            e.onUpdate = (__anon_31596).bind(__ClosureCtx_8229.Ctx(fx.torchFlame, e.x, e.y, this.fxTorchEmitterColor));
+            var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
+            var __cap1: Float = e.x;
+            var __cap2: Float = e.y;
+            var __cap3: Int = this.fxTorchEmitterColor;
+            e.onUpdate = (function(): Void { __anon_31596(__cap0, __cap1, __cap2, __cap3); });
         }
         var lmap5: LevelMap = this.lmap;
         var var70: DecoFlag = DecoFlag.WallUsed;
@@ -3927,7 +3931,10 @@ class BiomeDisp extends LevelDisp {
         }
         e.padding = 50;
         e.tickS = 0.3;
-        e.onUpdate = (__anon_31598).bind(__ClosureCtx_9109.Ctx(fx.torchFlame, e.x, e.y));
+        var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
+        var __cap1: Float = e.x;
+        var __cap2: Float = e.y;
+        e.onUpdate = (function(): Void { __anon_31598(__cap0, __cap1, __cap2); });
         this.lightPoints.push(new tool.CPoint(px, py));
     }
 
@@ -4018,7 +4025,10 @@ class BiomeDisp extends LevelDisp {
             }
             e.padding = 50;
             e.tickS = 0.3;
-            e.onUpdate = (__anon_31600).bind(__ClosureCtx_9109.Ctx(fx.torchFlame, e.x, e.y));
+            var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
+            var __cap1: Float = e.x;
+            var __cap2: Float = e.y;
+            e.onUpdate = (function(): Void { __anon_31600(__cap0, __cap1, __cap2); });
             this.lightPoints.push(new tool.CPoint(px, py));
         }
     }
@@ -5566,7 +5576,7 @@ class BiomeDisp extends LevelDisp {
                                 speedDown = cast hl.types.ArrayBase.allocF64(var620, 1);
                                 sfxAscendingDone = [false];
                                 if (this.level.game.user.br_getDifficulty() > 0) {
-                                    cp = super.createChildProcess((__anon_31609).bind(__ClosureCtx_17670.Ctx(lightPart, px, py, cells, junks, hammerBot, hammerTop, light2, isAscending, stopBot, ceil, hei, offsetY, lightHammer, speedDt, speedUpDt, speedUp, speedDown, sfxAscendingDone, this), _), null, null);
+                                    cp = super.createChildProcess((function(__a0: Process): Void { __anon_31609(lightPart, px, py, cells, junks, hammerBot, hammerTop, light2, isAscending, stopBot, ceil, hei, offsetY, lightHammer, speedDt, speedUpDt, speedUp, speedDown, sfxAscendingDone, this, __a0); }), null, null);
                                 }
                                 var628 = 0.5;
                                 var629 = cast 1;
@@ -5701,7 +5711,7 @@ class BiomeDisp extends LevelDisp {
                                     speedDt = 0.001;
                                     sfxInDone = [false];
                                     sfxOutDone = [false];
-                                    cp = super.createChildProcess((__anon_31614).bind(__ClosureCtx_17676.Ctx(lightPart, px, py, this, hSprite, lightHoven1, lightHoven2, bellow, topBellow, isAscending1, speedUp1, speedDown1, speedDt, sfxInDone, sfxOutDone), _), null, null);
+                                    cp = super.createChildProcess((function(__a0: Process): Void { __anon_31614(lightPart, px, py, this, hSprite, lightHoven1, lightHoven2, bellow, topBellow, isAscending1, speedUp1, speedDown1, speedDt, sfxInDone, sfxOutDone, __a0); }), null, null);
                                 }
                                 var799 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                                 var799[0] = cast { inner: 16721408 };
@@ -5888,7 +5898,7 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 l = super.addLight(cells[0].hs.x, cells[1].hs.y, 1043692, 0.0, 2.0, null, null);
                                 this.applyLightConf(l, "FoundryCell");
-                                cp = super.createChildProcess((__anon_31615).bind(__ClosureCtx_17678.Ctx(cells, cellsContainer), _), null, null);
+                                cp = super.createChildProcess((function(__a0: Process): Void { __anon_31615(cells, cellsContainer, __a0); }), null, null);
                                 this.level.scroller.addChildAt(cellsContainer, Const.DP_ROOM_BACK_DECO);
                                 this.level.scroller.addChildAt(sprLight, Const.DP_ROOM_BACK_DECO);
                                 this.level.scroller.addChildAt(super.addDecoLight((r.x + m.cx + 5) * 24, (r.y + m.cy + 8) * 24, "Foundry"), Const.DP_ROOM_MAIN_BACK);
@@ -6449,7 +6459,7 @@ class BiomeDisp extends LevelDisp {
         var var92: Int = z.ymax * 24;
         var ranges: Array<{ var xmax: Int; var xmin: Int; }> = ([] : Array<{ var xmax: Int; var xmin: Int; }>);
         for (e in entries) {
-            tile = super.addPixelTile(this.floorJunkTileGroup, e.entry.tile, e.px, var92, this.junkDecoFlags, 524288, null, (__anon_31616).bind(__ClosureCtx_17685.Ctx(var92, ranges, e, this), _, _, _, _, _, _, _, _), null, null);
+            tile = super.addPixelTile(this.floorJunkTileGroup, e.entry.tile, e.px, var92, this.junkDecoFlags, 524288, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void { __anon_31616(var92, ranges, e, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }), null, null);
         }
         for (r in ranges) {
             rXmax = r.xmax;
@@ -6540,7 +6550,7 @@ class BiomeDisp extends LevelDisp {
             for (i in 0...pointsLength) {
                 p = points[i];
                 e = tiles[i];
-                t = super.addPixelTile(this.groupBackWallProps, e.tile, p.x, p.y, setFlags, abortFlags, reqFlags, (__anon_31618).bind(__ClosureCtx_17690.Ctx(deck, p, e, this), _, _, _, _, _, _, _, _), null, null);
+                t = super.addPixelTile(this.groupBackWallProps, e.tile, p.x, p.y, setFlags, abortFlags, reqFlags, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void { __anon_31618(deck, p, e, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }), null, null);
                 continue;
             }
         } catch (pop2:Dynamic) {
@@ -6561,7 +6571,7 @@ class BiomeDisp extends LevelDisp {
         var0(var1);
     }
 
-    public static function __anon_31577(group: __ClosureCtx_17604, frames: Array<Dynamic>, this_: String, decks: Bool = false): Bool {
+    public static function __anon_31577(group: String, __cx1: Array<Dynamic>, __cx2: BiomeDisp, frames: Array<Dynamic>, this_: String, decks: Bool): Bool {
         var var56: Array<Dynamic>;
         var length2: Int;
         var tile: h2d.Tile;
@@ -6569,18 +6579,18 @@ class BiomeDisp extends LevelDisp {
         var levelSlib: SpriteLib;
         var var61: String;
         var get2: LibGroup;
-        if ((switch (group) { case __ClosureCtx_17604.Ctx(__param, _, _): __param; }).indexOf(this_, null) < 0) {
+        if (group.indexOf(this_, null) < 0) {
             return false;
         }
-        if ((switch (group) { case __ClosureCtx_17604.Ctx(__param, _, _): __param; }).indexOf("_noblood", null) >= 0) {
+        if (group.indexOf("_noblood", null) >= 0) {
             return false;
         }
         var isWall: Bool = this_.indexOf("wall", null) == 0;
         var rx: Float = (isWall ? 0.5 : 0.0);
         var ry: Float = (isWall ? 0.0 : 1.0);
-        var length3: Int = (switch (group) { case __ClosureCtx_17604.Ctx(_, __param, _): __param; }).length;
+        var length3: Int = __cx1.length;
         for (i in 0...length3) {
-            var56 = (switch (group) { case __ClosureCtx_17604.Ctx(_, __param, _): __param; });
+            var56 = __cx1;
             length2 = var56.length;
             if (var56[i] == null) {
                 continue;
@@ -6589,8 +6599,8 @@ class BiomeDisp extends LevelDisp {
             if (Main.ME != null && Main.ME.options.noBlood == false) {
                 var63 = false;
             } else {
-                levelSlib = (switch (group) { case __ClosureCtx_17604.Ctx(_, _, __param): __param; }).level.slib;
-                var61 = (switch (group) { case __ClosureCtx_17604.Ctx(__param, _, _): __param; }) + "_noblood";
+                levelSlib = __cx2.level.slib;
+                var61 = group + "_noblood";
                 if (var61 != null && i >= 0 && levelSlib.groups.exists(var61)) {
                     get2 = levelSlib.groups.get(var61);
                     var63 = i < get2.frames.length && get2.frames[i] != null;
@@ -6599,12 +6609,12 @@ class BiomeDisp extends LevelDisp {
                 }
             }
             if (var63) {
-                tile = (switch (group) { case __ClosureCtx_17604.Ctx(_, _, __param): __param; }).level.slib.getTile((switch (group) { case __ClosureCtx_17604.Ctx(__param, _, _): __param; }) + "_noblood", i, rx, ry, null);
+                tile = __cx2.level.slib.getTile(group + "_noblood", i, rx, ry, null);
             } else {
-                tile = (switch (group) { case __ClosureCtx_17604.Ctx(_, _, __param): __param; }).level.slib.getTile((switch (group) { case __ClosureCtx_17604.Ctx(__param, _, _): __param; }), i, rx, ry, null);
+                tile = __cx2.level.slib.getTile(group, i, rx, ry, null);
             }
             for (deck in (cast frames : Array<RandDeck>)) {
-                deck.push({ tile: tile, name: (switch (group) { case __ClosureCtx_17604.Ctx(__param, _, _): __param; }), once: decks, id: i });
+                deck.push({ tile: tile, name: group, once: decks, id: i });
             }
         }
         return true;
@@ -6617,19 +6627,19 @@ class BiomeDisp extends LevelDisp {
         return a.cy - b.cy;
     }
 
-    public static function __anon_31596(f: __ClosureCtx_8229): Void {
-        (switch (f) { case __ClosureCtx_8229.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_8229.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, _, __param): __param; }));
+    public static function __anon_31596(f: ((Float, Float, Int) -> Void), __cx1: Float, __cx2: Float, __cx3: Int): Void {
+        f(__cx1, __cx2, __cx3);
     }
 
-    public static function __anon_31598(f: __ClosureCtx_9109): Void {
-        (switch (f) { case __ClosureCtx_9109.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_9109.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_9109.Ctx(_, _, __param): __param; }), 16731392);
+    public static function __anon_31598(f: ((Float, Float, Int) -> Void), __cx1: Float, __cx2: Float): Void {
+        f(__cx1, __cx2, 16731392);
     }
 
-    public static function __anon_31600(f: __ClosureCtx_9109): Void {
-        (switch (f) { case __ClosureCtx_9109.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_9109.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_9109.Ctx(_, _, __param): __param; }), 16731392);
+    public static function __anon_31600(f: ((Float, Float, Int) -> Void), __cx1: Float, __cx2: Float): Void {
+        f(__cx1, __cx2, 16731392);
     }
 
-    public static function __anon_31609(lightPart: __ClosureCtx_17670, px: Process): Void {
+    public static function __anon_31609(lightPart: Int, __cx1: Int, __cx2: Int, __cx3: Array<Dynamic>, __cx4: Array<Dynamic>, __cx5: HSprite, __cx6: HSprite, __cx7: HSprite, __cx8: Array<Dynamic>, __cx9: Array<Dynamic>, __cx10: Int, __cx11: Int, __cx12: Int, __cx13: PointLight, __cx14: Float, __cx15: Float, __cx16: Array<Float>, __cx17: Array<Float>, __cx18: Array<Dynamic>, __cx19: BiomeDisp, px: Process): Void {
         var var75: Array<Dynamic>;
         var var77: Bool;
         var var80: Array<Dynamic>;
@@ -6847,652 +6857,652 @@ class BiomeDisp extends LevelDisp {
         var var1476: Float;
         var var1477: BiomeDisp;
         var hsY: Float;
-        if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).cd.fastCheck.exists(96468992)) {
-            var var8: Array<Dynamic> = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; });
+        if (!__cx19.cd.fastCheck.exists(96468992)) {
+            var var8: Array<Dynamic> = __cx8;
             if ((0 : UInt) < (var8.length : UInt) && cast(var8[0], Bool)) {
-                var75 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _): __param; });
+                var75 = __cx18;
                 var77 = (0 : UInt) < (var75.length : UInt) && cast(var75[0], Bool);
                 if (!var77) {
-                    var80 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _): __param; });
+                    var80 = __cx18;
                     var80[0] = true;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_piston_up.wav", hxd.res.Sound) : hxd.res.Sound), (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).x, (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y, 0.5, null, null);
+                    __cx19.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_piston_up.wav", hxd.res.Sound) : hxd.res.Sound), __cx5.x, __cx5.y, 0.5, null, null);
                 }
-                var88 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
-                var95 = var88.y - (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _): __param; })[0] * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).tmod;
+                var88 = __cx6;
+                var95 = var88.y - __cx16[0] * __cx19.tmod;
                 var88.posChanged = true;
                 var88.y = var95;
-                y2 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y;
-                if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                    if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                frameData2 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData2.x, frameData2.y);
-                                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData2.wid, frameData2.hei);
+                y2 = __cx6.y;
+                if (!__cx6.destroyed) {
+                    if (__cx6.lib != null) {
+                        if (__cx6.groupName != null) {
+                            if (__cx6.frameData != null) {
+                                frameData2 = __cx6.frameData;
+                                __cx6.rawTile.setPosition(frameData2.x, frameData2.y);
+                                __cx6.rawTile.setSize(frameData2.wid, frameData2.hei);
                                 realX2 = frameData2.realX;
                                 realY2 = frameData2.realY;
                                 realWid2 = frameData2.realWid;
                                 realHei2 = frameData2.realHei;
                                 var33 = new h2d.col.IPoint();
-                                pivot2 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                pivot2 = __cx6.pivot;
                                 if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                                    var33.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX2);
-                                    var33.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY2);
+                                    var33.x = -Std.int(__cx6.pivot.coordX + realX2);
+                                    var33.y = -Std.int(__cx6.pivot.coordY + realY2);
                                 } else {
-                                    pivot3 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot3 = __cx6.pivot;
                                     if (!pivot3.isUndefined && pivot3.usingFactor) {
-                                        var33.x = -Std.int(realWid2 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX2);
-                                        var33.y = -Std.int(realHei2 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY2);
+                                        var33.x = -Std.int(realWid2 * __cx6.pivot.centerFactorX + realX2);
+                                        var33.y = -Std.int(realHei2 * __cx6.pivot.centerFactorY + realY2);
                                     }
                                 }
                             } else {
-                                var149 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var153 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var149 = __cx6.rawTile.width;
+                                var153 = __cx6.rawTile.height;
                                 var33 = new h2d.col.IPoint();
-                                var157 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var157 = __cx6.pivot;
                                 if (!var157.isUndefined && !var157.usingFactor) {
-                                    var33.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                    var33.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var33.x = -Std.int(__cx6.pivot.coordX);
+                                    var33.y = -Std.int(__cx6.pivot.coordY);
                                 } else {
-                                    var171 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var171 = __cx6.pivot;
                                     if (!var171.isUndefined && var171.usingFactor) {
-                                        var33.x = -Std.int(var149 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                        var33.y = -Std.int(var153 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var33.x = -Std.int(var149 * __cx6.pivot.centerFactorX);
+                                        var33.y = -Std.int(var153 * __cx6.pivot.centerFactorY);
                                     }
                                 }
                             }
                         } else {
-                            var149 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var153 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var149 = __cx6.rawTile.width;
+                            var153 = __cx6.rawTile.height;
                             var33 = new h2d.col.IPoint();
-                            var157 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var157 = __cx6.pivot;
                             if (!var157.isUndefined && !var157.usingFactor) {
-                                var33.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                var33.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var33.x = -Std.int(__cx6.pivot.coordX);
+                                var33.y = -Std.int(__cx6.pivot.coordY);
                             } else {
-                                var171 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var171 = __cx6.pivot;
                                 if (!var171.isUndefined && var171.usingFactor) {
-                                    var33.x = -Std.int(var149 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                    var33.y = -Std.int(var153 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var33.x = -Std.int(var149 * __cx6.pivot.centerFactorX);
+                                    var33.y = -Std.int(var153 * __cx6.pivot.centerFactorY);
                                 }
                             }
                         }
                     } else {
-                        var149 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var153 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var149 = __cx6.rawTile.width;
+                        var153 = __cx6.rawTile.height;
                         var33 = new h2d.col.IPoint();
-                        var157 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var157 = __cx6.pivot;
                         if (!var157.isUndefined && !var157.usingFactor) {
-                            var33.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                            var33.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var33.x = -Std.int(__cx6.pivot.coordX);
+                            var33.y = -Std.int(__cx6.pivot.coordY);
                         } else {
-                            var171 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var171 = __cx6.pivot;
                             if (!var171.isUndefined && var171.usingFactor) {
-                                var33.x = -Std.int(var149 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                var33.y = -Std.int(var153 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var33.x = -Std.int(var149 * __cx6.pivot.centerFactorX);
+                                var33.y = -Std.int(var153 * __cx6.pivot.centerFactorY);
                             }
                         }
                     }
                 } else {
-                    var149 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                    var153 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                    var149 = __cx6.rawTile.width;
+                    var153 = __cx6.rawTile.height;
                     var33 = new h2d.col.IPoint();
-                    var157 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                    var157 = __cx6.pivot;
                     if (!var157.isUndefined && !var157.usingFactor) {
-                        var33.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                        var33.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                        var33.x = -Std.int(__cx6.pivot.coordX);
+                        var33.y = -Std.int(__cx6.pivot.coordY);
                     } else {
-                        var171 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var171 = __cx6.pivot;
                         if (!var171.isUndefined && var171.usingFactor) {
-                            var33.x = -Std.int(var149 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                            var33.y = -Std.int(var153 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                            var33.x = -Std.int(var149 * __cx6.pivot.centerFactorX);
+                            var33.y = -Std.int(var153 * __cx6.pivot.centerFactorY);
                         }
                     }
                 }
-                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var33.x;
-                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var33.y;
-                if (y2 + (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height < (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y) {
-                    var199 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; });
+                __cx6.rawTile.dx = var33.x;
+                __cx6.rawTile.dy = var33.y;
+                if (y2 + __cx6.rawTile.height < __cx5.y) {
+                    var199 = __cx9;
                     var199[0] = false;
                 }
-                var204 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; });
+                var204 = __cx9;
                 if (!((0 : UInt) < (var204.length : UInt) && cast(var204[0], Bool))) {
-                    y3 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y;
-                    if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                    frameData3 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData3.x, frameData3.y);
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData3.wid, frameData3.hei);
+                    y3 = __cx6.y;
+                    if (!__cx6.destroyed) {
+                        if (__cx6.lib != null) {
+                            if (__cx6.groupName != null) {
+                                if (__cx6.frameData != null) {
+                                    frameData3 = __cx6.frameData;
+                                    __cx6.rawTile.setPosition(frameData3.x, frameData3.y);
+                                    __cx6.rawTile.setSize(frameData3.wid, frameData3.hei);
                                     realX3 = frameData3.realX;
                                     realY3 = frameData3.realY;
                                     realWid3 = frameData3.realWid;
                                     realHei3 = frameData3.realHei;
                                     var235 = new h2d.col.IPoint();
-                                    pivot4 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot4 = __cx6.pivot;
                                     if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                                        var235.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX3);
-                                        var235.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY3);
+                                        var235.x = -Std.int(__cx6.pivot.coordX + realX3);
+                                        var235.y = -Std.int(__cx6.pivot.coordY + realY3);
                                     } else {
-                                        pivot5 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        pivot5 = __cx6.pivot;
                                         if (!pivot5.isUndefined && pivot5.usingFactor) {
-                                            var235.x = -Std.int(realWid3 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX3);
-                                            var235.y = -Std.int(realHei3 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY3);
+                                            var235.x = -Std.int(realWid3 * __cx6.pivot.centerFactorX + realX3);
+                                            var235.y = -Std.int(realHei3 * __cx6.pivot.centerFactorY + realY3);
                                         }
                                     }
                                 } else {
-                                    var274 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var278 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var274 = __cx6.rawTile.width;
+                                    var278 = __cx6.rawTile.height;
                                     var235 = new h2d.col.IPoint();
-                                    var282 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var282 = __cx6.pivot;
                                     if (!var282.isUndefined && !var282.usingFactor) {
-                                        var235.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                        var235.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var235.x = -Std.int(__cx6.pivot.coordX);
+                                        var235.y = -Std.int(__cx6.pivot.coordY);
                                     } else {
-                                        var296 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var296 = __cx6.pivot;
                                         if (!var296.isUndefined && var296.usingFactor) {
-                                            var235.x = -Std.int(var274 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                            var235.y = -Std.int(var278 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var235.x = -Std.int(var274 * __cx6.pivot.centerFactorX);
+                                            var235.y = -Std.int(var278 * __cx6.pivot.centerFactorY);
                                         }
                                     }
                                 }
                             } else {
-                                var274 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var278 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var274 = __cx6.rawTile.width;
+                                var278 = __cx6.rawTile.height;
                                 var235 = new h2d.col.IPoint();
-                                var282 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var282 = __cx6.pivot;
                                 if (!var282.isUndefined && !var282.usingFactor) {
-                                    var235.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                    var235.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var235.x = -Std.int(__cx6.pivot.coordX);
+                                    var235.y = -Std.int(__cx6.pivot.coordY);
                                 } else {
-                                    var296 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var296 = __cx6.pivot;
                                     if (!var296.isUndefined && var296.usingFactor) {
-                                        var235.x = -Std.int(var274 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                        var235.y = -Std.int(var278 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var235.x = -Std.int(var274 * __cx6.pivot.centerFactorX);
+                                        var235.y = -Std.int(var278 * __cx6.pivot.centerFactorY);
                                     }
                                 }
                             }
                         } else {
-                            var274 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var278 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var274 = __cx6.rawTile.width;
+                            var278 = __cx6.rawTile.height;
                             var235 = new h2d.col.IPoint();
-                            var282 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var282 = __cx6.pivot;
                             if (!var282.isUndefined && !var282.usingFactor) {
-                                var235.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                var235.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var235.x = -Std.int(__cx6.pivot.coordX);
+                                var235.y = -Std.int(__cx6.pivot.coordY);
                             } else {
-                                var296 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var296 = __cx6.pivot;
                                 if (!var296.isUndefined && var296.usingFactor) {
-                                    var235.x = -Std.int(var274 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                    var235.y = -Std.int(var278 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var235.x = -Std.int(var274 * __cx6.pivot.centerFactorX);
+                                    var235.y = -Std.int(var278 * __cx6.pivot.centerFactorY);
                                 }
                             }
                         }
                     } else {
-                        var274 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var278 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var274 = __cx6.rawTile.width;
+                        var278 = __cx6.rawTile.height;
                         var235 = new h2d.col.IPoint();
-                        var282 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var282 = __cx6.pivot;
                         if (!var282.isUndefined && !var282.usingFactor) {
-                            var235.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                            var235.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var235.x = -Std.int(__cx6.pivot.coordX);
+                            var235.y = -Std.int(__cx6.pivot.coordY);
                         } else {
-                            var296 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var296 = __cx6.pivot;
                             if (!var296.isUndefined && var296.usingFactor) {
-                                var235.x = -Std.int(var274 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                var235.y = -Std.int(var278 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var235.x = -Std.int(var274 * __cx6.pivot.centerFactorX);
+                                var235.y = -Std.int(var278 * __cx6.pivot.centerFactorY);
                             }
                         }
                     }
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var235.x;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var235.y;
-                    var321 = y3 + (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).posChanged = true;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y = var321;
+                    __cx6.rawTile.dx = var235.x;
+                    __cx6.rawTile.dy = var235.y;
+                    var321 = y3 + __cx6.rawTile.height;
+                    __cx5.posChanged = true;
+                    __cx5.y = var321;
                 }
-                var327 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _): __param; })[0];
+                var327 = __cx16[0];
                 if (var327 < 0.0) {
-                    var330 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _): __param; });
+                    var330 = __cx17;
                     var330[0] = 0.0;
-                    var334 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _): __param; });
+                    var334 = __cx18;
                     var334[0] = false;
-                    var339 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                    var339 = __cx8;
                     var339[0] = false;
                 }
-                var344 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _): __param; });
+                var344 = __cx16;
                 var347 = var344[0];
-                var348 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _): __param; });
-                var349 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; });
+                var348 = __cx15;
+                var349 = __cx19;
                 var344[0] = var347 - var348 * var349.tmod;
             } else {
-                var353 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                var353 = __cx6;
                 y4 = var353.y;
-                var355 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; });
+                var355 = __cx9;
                 if ((0 : UInt) < (var355.length : UInt) && cast(var355[0], Bool)) {
                     var360 = 2.0;
                 } else {
-                    var360 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _): __param; })[0];
+                    var360 = __cx17[0];
                 }
-                var367 = y4 + var360 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).tmod;
+                var367 = y4 + var360 * __cx19.tmod;
                 var353.posChanged = true;
                 var353.y = var367;
-                y5 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y;
-                if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                    if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                frameData4 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData4.x, frameData4.y);
-                                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData4.wid, frameData4.hei);
+                y5 = __cx6.y;
+                if (!__cx6.destroyed) {
+                    if (__cx6.lib != null) {
+                        if (__cx6.groupName != null) {
+                            if (__cx6.frameData != null) {
+                                frameData4 = __cx6.frameData;
+                                __cx6.rawTile.setPosition(frameData4.x, frameData4.y);
+                                __cx6.rawTile.setSize(frameData4.wid, frameData4.hei);
                                 realX4 = frameData4.realX;
                                 realY4 = frameData4.realY;
                                 realWid4 = frameData4.realWid;
                                 realHei4 = frameData4.realHei;
                                 var395 = new h2d.col.IPoint();
-                                pivot6 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                pivot6 = __cx6.pivot;
                                 if (!pivot6.isUndefined && !pivot6.usingFactor) {
-                                    var395.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX4);
-                                    var395.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY4);
+                                    var395.x = -Std.int(__cx6.pivot.coordX + realX4);
+                                    var395.y = -Std.int(__cx6.pivot.coordY + realY4);
                                 } else {
-                                    pivot7 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot7 = __cx6.pivot;
                                     if (!pivot7.isUndefined && pivot7.usingFactor) {
-                                        var395.x = -Std.int(realWid4 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX4);
-                                        var395.y = -Std.int(realHei4 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY4);
+                                        var395.x = -Std.int(realWid4 * __cx6.pivot.centerFactorX + realX4);
+                                        var395.y = -Std.int(realHei4 * __cx6.pivot.centerFactorY + realY4);
                                     }
                                 }
                             } else {
-                                var435 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var439 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var435 = __cx6.rawTile.width;
+                                var439 = __cx6.rawTile.height;
                                 var395 = new h2d.col.IPoint();
-                                var443 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var443 = __cx6.pivot;
                                 if (!var443.isUndefined && !var443.usingFactor) {
-                                    var395.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                    var395.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var395.x = -Std.int(__cx6.pivot.coordX);
+                                    var395.y = -Std.int(__cx6.pivot.coordY);
                                 } else {
-                                    var457 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var457 = __cx6.pivot;
                                     if (!var457.isUndefined && var457.usingFactor) {
-                                        var395.x = -Std.int(var435 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                        var395.y = -Std.int(var439 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var395.x = -Std.int(var435 * __cx6.pivot.centerFactorX);
+                                        var395.y = -Std.int(var439 * __cx6.pivot.centerFactorY);
                                     }
                                 }
                             }
                         } else {
-                            var435 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var439 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var435 = __cx6.rawTile.width;
+                            var439 = __cx6.rawTile.height;
                             var395 = new h2d.col.IPoint();
-                            var443 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var443 = __cx6.pivot;
                             if (!var443.isUndefined && !var443.usingFactor) {
-                                var395.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                var395.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var395.x = -Std.int(__cx6.pivot.coordX);
+                                var395.y = -Std.int(__cx6.pivot.coordY);
                             } else {
-                                var457 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var457 = __cx6.pivot;
                                 if (!var457.isUndefined && var457.usingFactor) {
-                                    var395.x = -Std.int(var435 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                    var395.y = -Std.int(var439 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var395.x = -Std.int(var435 * __cx6.pivot.centerFactorX);
+                                    var395.y = -Std.int(var439 * __cx6.pivot.centerFactorY);
                                 }
                             }
                         }
                     } else {
-                        var435 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var439 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var435 = __cx6.rawTile.width;
+                        var439 = __cx6.rawTile.height;
                         var395 = new h2d.col.IPoint();
-                        var443 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var443 = __cx6.pivot;
                         if (!var443.isUndefined && !var443.usingFactor) {
-                            var395.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                            var395.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var395.x = -Std.int(__cx6.pivot.coordX);
+                            var395.y = -Std.int(__cx6.pivot.coordY);
                         } else {
-                            var457 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var457 = __cx6.pivot;
                             if (!var457.isUndefined && var457.usingFactor) {
-                                var395.x = -Std.int(var435 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                var395.y = -Std.int(var439 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var395.x = -Std.int(var435 * __cx6.pivot.centerFactorX);
+                                var395.y = -Std.int(var439 * __cx6.pivot.centerFactorY);
                             }
                         }
                     }
                 } else {
-                    var435 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                    var439 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                    var435 = __cx6.rawTile.width;
+                    var439 = __cx6.rawTile.height;
                     var395 = new h2d.col.IPoint();
-                    var443 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                    var443 = __cx6.pivot;
                     if (!var443.isUndefined && !var443.usingFactor) {
-                        var395.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                        var395.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                        var395.x = -Std.int(__cx6.pivot.coordX);
+                        var395.y = -Std.int(__cx6.pivot.coordY);
                     } else {
-                        var457 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var457 = __cx6.pivot;
                         if (!var457.isUndefined && var457.usingFactor) {
-                            var395.x = -Std.int(var435 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                            var395.y = -Std.int(var439 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                            var395.x = -Std.int(var435 * __cx6.pivot.centerFactorX);
+                            var395.y = -Std.int(var439 * __cx6.pivot.centerFactorY);
                         }
                     }
                 }
-                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var395.x;
-                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var395.y;
-                var482 = y5 + (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                var484 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }) + (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; });
-                if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                    if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                frameData5 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData5.x, frameData5.y);
-                                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData5.wid, frameData5.hei);
+                __cx6.rawTile.dx = var395.x;
+                __cx6.rawTile.dy = var395.y;
+                var482 = y5 + __cx6.rawTile.height;
+                var484 = __cx10 + __cx11;
+                if (!__cx5.destroyed) {
+                    if (__cx5.lib != null) {
+                        if (__cx5.groupName != null) {
+                            if (__cx5.frameData != null) {
+                                frameData5 = __cx5.frameData;
+                                __cx5.rawTile.setPosition(frameData5.x, frameData5.y);
+                                __cx5.rawTile.setSize(frameData5.wid, frameData5.hei);
                                 realX5 = frameData5.realX;
                                 realY5 = frameData5.realY;
                                 realWid5 = frameData5.realWid;
                                 realHei5 = frameData5.realHei;
                                 var504 = new h2d.col.IPoint();
-                                pivot8 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                pivot8 = __cx5.pivot;
                                 if (!pivot8.isUndefined && !pivot8.usingFactor) {
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX5);
+                                    var9 = Std.int(__cx5.pivot.coordX + realX5);
                                     var9 = -var9;
                                     var504.x = var9;
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY5);
+                                    var9 = Std.int(__cx5.pivot.coordY + realY5);
                                     var9 = -var9;
                                     var504.y = var9;
                                 } else {
-                                    pivot9 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot9 = __cx5.pivot;
                                     if (!pivot9.isUndefined && pivot9.usingFactor) {
-                                        var9 = Std.int(realWid5 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX5);
+                                        var9 = Std.int(realWid5 * __cx5.pivot.centerFactorX + realX5);
                                         var9 = -var9;
                                         var504.x = var9;
-                                        var9 = Std.int(realHei5 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY5);
+                                        var9 = Std.int(realHei5 * __cx5.pivot.centerFactorY + realY5);
                                         var9 = -var9;
                                         var504.y = var9;
                                     }
                                 }
                             } else {
-                                var535 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var538 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var535 = __cx5.rawTile.width;
+                                var538 = __cx5.rawTile.height;
                                 var504 = new h2d.col.IPoint();
-                                var542 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var542 = __cx5.pivot;
                                 if (!var542.isUndefined && !var542.usingFactor) {
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                    var9 = Std.int(__cx5.pivot.coordX);
                                     var9 = -var9;
                                     var504.x = var9;
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var9 = Std.int(__cx5.pivot.coordY);
                                     var9 = -var9;
                                     var504.y = var9;
                                 } else {
-                                    var552 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var552 = __cx5.pivot;
                                     if (!var552.isUndefined && var552.usingFactor) {
-                                        var9 = Std.int(var535 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                        var9 = Std.int(var535 * __cx5.pivot.centerFactorX);
                                         var9 = -var9;
                                         var504.x = var9;
-                                        var9 = Std.int(var538 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var9 = Std.int(var538 * __cx5.pivot.centerFactorY);
                                         var9 = -var9;
                                         var504.y = var9;
                                     }
                                 }
                             }
                         } else {
-                            var535 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var538 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var535 = __cx5.rawTile.width;
+                            var538 = __cx5.rawTile.height;
                             var504 = new h2d.col.IPoint();
-                            var542 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var542 = __cx5.pivot;
                             if (!var542.isUndefined && !var542.usingFactor) {
-                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                var9 = Std.int(__cx5.pivot.coordX);
                                 var9 = -var9;
                                 var504.x = var9;
-                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var9 = Std.int(__cx5.pivot.coordY);
                                 var9 = -var9;
                                 var504.y = var9;
                             } else {
-                                var552 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var552 = __cx5.pivot;
                                 if (!var552.isUndefined && var552.usingFactor) {
-                                    var9 = Std.int(var535 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                    var9 = Std.int(var535 * __cx5.pivot.centerFactorX);
                                     var9 = -var9;
                                     var504.x = var9;
-                                    var9 = Std.int(var538 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var9 = Std.int(var538 * __cx5.pivot.centerFactorY);
                                     var9 = -var9;
                                     var504.y = var9;
                                 }
                             }
                         }
                     } else {
-                        var535 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var538 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var535 = __cx5.rawTile.width;
+                        var538 = __cx5.rawTile.height;
                         var504 = new h2d.col.IPoint();
-                        var542 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var542 = __cx5.pivot;
                         if (!var542.isUndefined && !var542.usingFactor) {
-                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                            var9 = Std.int(__cx5.pivot.coordX);
                             var9 = -var9;
                             var504.x = var9;
-                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var9 = Std.int(__cx5.pivot.coordY);
                             var9 = -var9;
                             var504.y = var9;
                         } else {
-                            var552 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var552 = __cx5.pivot;
                             if (!var552.isUndefined && var552.usingFactor) {
-                                var9 = Std.int(var535 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                var9 = Std.int(var535 * __cx5.pivot.centerFactorX);
                                 var9 = -var9;
                                 var504.x = var9;
-                                var9 = Std.int(var538 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var9 = Std.int(var538 * __cx5.pivot.centerFactorY);
                                 var9 = -var9;
                                 var504.y = var9;
                             }
                         }
                     }
                 } else {
-                    var535 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                    var538 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                    var535 = __cx5.rawTile.width;
+                    var538 = __cx5.rawTile.height;
                     var504 = new h2d.col.IPoint();
-                    var542 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                    var542 = __cx5.pivot;
                     if (!var542.isUndefined && !var542.usingFactor) {
-                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                        var9 = Std.int(__cx5.pivot.coordX);
                         var9 = -var9;
                         var504.x = var9;
-                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                        var9 = Std.int(__cx5.pivot.coordY);
                         var9 = -var9;
                         var504.y = var9;
                     } else {
-                        var552 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var552 = __cx5.pivot;
                         if (!var552.isUndefined && var552.usingFactor) {
-                            var9 = Std.int(var535 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                            var9 = Std.int(var535 * __cx5.pivot.centerFactorX);
                             var9 = -var9;
                             var504.x = var9;
-                            var9 = Std.int(var538 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                            var9 = Std.int(var538 * __cx5.pivot.centerFactorY);
                             var9 = -var9;
                             var504.y = var9;
                         }
                     }
                 }
-                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var504.x;
-                (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var504.y;
-                var9 = var484 - (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                var9 += (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; });
+                __cx5.rawTile.dx = var504.x;
+                __cx5.rawTile.dy = var504.y;
+                var9 = var484 - __cx5.rawTile.height;
+                var9 += __cx12;
                 var571 = var9;
                 if (var482 >= var571) {
-                    var572 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _): __param; });
+                    var572 = __cx16;
                     var572[0] = 3.0;
-                    var578 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                    var578 = __cx8;
                     var578[0] = true;
-                    var9 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; });
-                    var9 += (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; });
-                    if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                    frameData6 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData6.x, frameData6.y);
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData6.wid, frameData6.hei);
+                    var9 = __cx10;
+                    var9 += __cx11;
+                    if (!__cx6.destroyed) {
+                        if (__cx6.lib != null) {
+                            if (__cx6.groupName != null) {
+                                if (__cx6.frameData != null) {
+                                    frameData6 = __cx6.frameData;
+                                    __cx6.rawTile.setPosition(frameData6.x, frameData6.y);
+                                    __cx6.rawTile.setSize(frameData6.wid, frameData6.hei);
                                     realX6 = frameData6.realX;
                                     realY6 = frameData6.realY;
                                     realWid6 = frameData6.realWid;
                                     realHei6 = frameData6.realHei;
                                     var609 = new h2d.col.IPoint();
-                                    pivot10 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot10 = __cx6.pivot;
                                     if (!pivot10.isUndefined && !pivot10.usingFactor) {
-                                        var609.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX6);
-                                        var609.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY6);
+                                        var609.x = -Std.int(__cx6.pivot.coordX + realX6);
+                                        var609.y = -Std.int(__cx6.pivot.coordY + realY6);
                                     } else {
-                                        pivot11 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        pivot11 = __cx6.pivot;
                                         if (!pivot11.isUndefined && pivot11.usingFactor) {
-                                            var609.x = -Std.int(realWid6 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX6);
-                                            var609.y = -Std.int(realHei6 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY6);
+                                            var609.x = -Std.int(realWid6 * __cx6.pivot.centerFactorX + realX6);
+                                            var609.y = -Std.int(realHei6 * __cx6.pivot.centerFactorY + realY6);
                                         }
                                     }
                                 } else {
-                                    var649 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var653 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var649 = __cx6.rawTile.width;
+                                    var653 = __cx6.rawTile.height;
                                     var609 = new h2d.col.IPoint();
-                                    var657 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var657 = __cx6.pivot;
                                     if (!var657.isUndefined && !var657.usingFactor) {
-                                        var609.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                        var609.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var609.x = -Std.int(__cx6.pivot.coordX);
+                                        var609.y = -Std.int(__cx6.pivot.coordY);
                                     } else {
-                                        var671 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var671 = __cx6.pivot;
                                         if (!var671.isUndefined && var671.usingFactor) {
-                                            var609.x = -Std.int(var649 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                            var609.y = -Std.int(var653 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var609.x = -Std.int(var649 * __cx6.pivot.centerFactorX);
+                                            var609.y = -Std.int(var653 * __cx6.pivot.centerFactorY);
                                         }
                                     }
                                 }
                             } else {
-                                var649 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var653 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var649 = __cx6.rawTile.width;
+                                var653 = __cx6.rawTile.height;
                                 var609 = new h2d.col.IPoint();
-                                var657 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var657 = __cx6.pivot;
                                 if (!var657.isUndefined && !var657.usingFactor) {
-                                    var609.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                    var609.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var609.x = -Std.int(__cx6.pivot.coordX);
+                                    var609.y = -Std.int(__cx6.pivot.coordY);
                                 } else {
-                                    var671 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var671 = __cx6.pivot;
                                     if (!var671.isUndefined && var671.usingFactor) {
-                                        var609.x = -Std.int(var649 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                        var609.y = -Std.int(var653 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var609.x = -Std.int(var649 * __cx6.pivot.centerFactorX);
+                                        var609.y = -Std.int(var653 * __cx6.pivot.centerFactorY);
                                     }
                                 }
                             }
                         } else {
-                            var649 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var653 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var649 = __cx6.rawTile.width;
+                            var653 = __cx6.rawTile.height;
                             var609 = new h2d.col.IPoint();
-                            var657 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var657 = __cx6.pivot;
                             if (!var657.isUndefined && !var657.usingFactor) {
-                                var609.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                var609.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var609.x = -Std.int(__cx6.pivot.coordX);
+                                var609.y = -Std.int(__cx6.pivot.coordY);
                             } else {
-                                var671 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var671 = __cx6.pivot;
                                 if (!var671.isUndefined && var671.usingFactor) {
-                                    var609.x = -Std.int(var649 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                    var609.y = -Std.int(var653 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var609.x = -Std.int(var649 * __cx6.pivot.centerFactorX);
+                                    var609.y = -Std.int(var653 * __cx6.pivot.centerFactorY);
                                 }
                             }
                         }
                     } else {
-                        var649 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var653 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var649 = __cx6.rawTile.width;
+                        var653 = __cx6.rawTile.height;
                         var609 = new h2d.col.IPoint();
-                        var657 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var657 = __cx6.pivot;
                         if (!var657.isUndefined && !var657.usingFactor) {
-                            var609.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                            var609.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var609.x = -Std.int(__cx6.pivot.coordX);
+                            var609.y = -Std.int(__cx6.pivot.coordY);
                         } else {
-                            var671 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var671 = __cx6.pivot;
                             if (!var671.isUndefined && var671.usingFactor) {
-                                var609.x = -Std.int(var649 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                var609.y = -Std.int(var653 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var609.x = -Std.int(var649 * __cx6.pivot.centerFactorX);
+                                var609.y = -Std.int(var653 * __cx6.pivot.centerFactorY);
                             }
                         }
                     }
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var609.x;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var609.y;
-                    var695 = var9 - (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                    if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                    frameData7 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData7.x, frameData7.y);
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData7.wid, frameData7.hei);
+                    __cx6.rawTile.dx = var609.x;
+                    __cx6.rawTile.dy = var609.y;
+                    var695 = var9 - __cx6.rawTile.height;
+                    if (!__cx5.destroyed) {
+                        if (__cx5.lib != null) {
+                            if (__cx5.groupName != null) {
+                                if (__cx5.frameData != null) {
+                                    frameData7 = __cx5.frameData;
+                                    __cx5.rawTile.setPosition(frameData7.x, frameData7.y);
+                                    __cx5.rawTile.setSize(frameData7.wid, frameData7.hei);
                                     realX7 = frameData7.realX;
                                     realY7 = frameData7.realY;
                                     realWid7 = frameData7.realWid;
                                     realHei7 = frameData7.realHei;
                                     var721 = new h2d.col.IPoint();
-                                    pivot12 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot12 = __cx5.pivot;
                                     if (!pivot12.isUndefined && !pivot12.usingFactor) {
-                                        var721.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX7);
-                                        var721.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY7);
+                                        var721.x = -Std.int(__cx5.pivot.coordX + realX7);
+                                        var721.y = -Std.int(__cx5.pivot.coordY + realY7);
                                     } else {
-                                        pivot13 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        pivot13 = __cx5.pivot;
                                         if (!pivot13.isUndefined && pivot13.usingFactor) {
-                                            var721.x = -Std.int(realWid7 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX7);
-                                            var721.y = -Std.int(realHei7 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY7);
+                                            var721.x = -Std.int(realWid7 * __cx5.pivot.centerFactorX + realX7);
+                                            var721.y = -Std.int(realHei7 * __cx5.pivot.centerFactorY + realY7);
                                         }
                                     }
                                 } else {
-                                    var761 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var765 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var761 = __cx5.rawTile.width;
+                                    var765 = __cx5.rawTile.height;
                                     var721 = new h2d.col.IPoint();
-                                    var769 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var769 = __cx5.pivot;
                                     if (!var769.isUndefined && !var769.usingFactor) {
-                                        var721.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                        var721.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var721.x = -Std.int(__cx5.pivot.coordX);
+                                        var721.y = -Std.int(__cx5.pivot.coordY);
                                     } else {
-                                        var783 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var783 = __cx5.pivot;
                                         if (!var783.isUndefined && var783.usingFactor) {
-                                            var721.x = -Std.int(var761 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                            var721.y = -Std.int(var765 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var721.x = -Std.int(var761 * __cx5.pivot.centerFactorX);
+                                            var721.y = -Std.int(var765 * __cx5.pivot.centerFactorY);
                                         }
                                     }
                                 }
                             } else {
-                                var761 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var765 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var761 = __cx5.rawTile.width;
+                                var765 = __cx5.rawTile.height;
                                 var721 = new h2d.col.IPoint();
-                                var769 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var769 = __cx5.pivot;
                                 if (!var769.isUndefined && !var769.usingFactor) {
-                                    var721.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                    var721.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var721.x = -Std.int(__cx5.pivot.coordX);
+                                    var721.y = -Std.int(__cx5.pivot.coordY);
                                 } else {
-                                    var783 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var783 = __cx5.pivot;
                                     if (!var783.isUndefined && var783.usingFactor) {
-                                        var721.x = -Std.int(var761 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                        var721.y = -Std.int(var765 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var721.x = -Std.int(var761 * __cx5.pivot.centerFactorX);
+                                        var721.y = -Std.int(var765 * __cx5.pivot.centerFactorY);
                                     }
                                 }
                             }
                         } else {
-                            var761 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var765 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var761 = __cx5.rawTile.width;
+                            var765 = __cx5.rawTile.height;
                             var721 = new h2d.col.IPoint();
-                            var769 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var769 = __cx5.pivot;
                             if (!var769.isUndefined && !var769.usingFactor) {
-                                var721.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                var721.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var721.x = -Std.int(__cx5.pivot.coordX);
+                                var721.y = -Std.int(__cx5.pivot.coordY);
                             } else {
-                                var783 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var783 = __cx5.pivot;
                                 if (!var783.isUndefined && var783.usingFactor) {
-                                    var721.x = -Std.int(var761 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                    var721.y = -Std.int(var765 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var721.x = -Std.int(var761 * __cx5.pivot.centerFactorX);
+                                    var721.y = -Std.int(var765 * __cx5.pivot.centerFactorY);
                                 }
                             }
                         }
                     } else {
-                        var761 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var765 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var761 = __cx5.rawTile.width;
+                        var765 = __cx5.rawTile.height;
                         var721 = new h2d.col.IPoint();
-                        var769 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var769 = __cx5.pivot;
                         if (!var769.isUndefined && !var769.usingFactor) {
-                            var721.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                            var721.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var721.x = -Std.int(__cx5.pivot.coordX);
+                            var721.y = -Std.int(__cx5.pivot.coordY);
                         } else {
-                            var783 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var783 = __cx5.pivot;
                             if (!var783.isUndefined && var783.usingFactor) {
-                                var721.x = -Std.int(var761 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                var721.y = -Std.int(var765 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var721.x = -Std.int(var761 * __cx5.pivot.centerFactorX);
+                                var721.y = -Std.int(var765 * __cx5.pivot.centerFactorY);
                             }
                         }
                     }
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var721.x;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var721.y;
-                    var807 = var695 - (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                    var808 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; });
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).posChanged = true;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y = var807 + var808;
-                    cd3 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).cd;
-                    cd2 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).cd;
+                    __cx5.rawTile.dx = var721.x;
+                    __cx5.rawTile.dy = var721.y;
+                    var807 = var695 - __cx5.rawTile.height;
+                    var808 = __cx12;
+                    __cx6.posChanged = true;
+                    __cx6.y = var807 + var808;
+                    cd3 = __cx19.cd;
+                    cd2 = __cx19.cd;
                     var828 = Math.ffloor((0.75 + Math.random() * 0.75) * cd2.baseFps * 1000.0) / 1000.0;
                     var48 = cd3._getCdObject(96468992);
                     if (var48 == null || var828 >= var48.frames || !false) {
@@ -7524,397 +7534,397 @@ class BiomeDisp extends LevelDisp {
                         }
                     }
                 }
-                var858 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; })[0];
+                var858 = __cx9[0];
                 if (!var858) {
-                    y6 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y;
-                    if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                    frameData8 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData8.x, frameData8.y);
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData8.wid, frameData8.hei);
+                    y6 = __cx6.y;
+                    if (!__cx6.destroyed) {
+                        if (__cx6.lib != null) {
+                            if (__cx6.groupName != null) {
+                                if (__cx6.frameData != null) {
+                                    frameData8 = __cx6.frameData;
+                                    __cx6.rawTile.setPosition(frameData8.x, frameData8.y);
+                                    __cx6.rawTile.setSize(frameData8.wid, frameData8.hei);
                                     realX8 = frameData8.realX;
                                     realY8 = frameData8.realY;
                                     realWid8 = frameData8.realWid;
                                     realHei8 = frameData8.realHei;
                                     var883 = new h2d.col.IPoint();
-                                    pivot14 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot14 = __cx6.pivot;
                                     if (!pivot14.isUndefined && !pivot14.usingFactor) {
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX8);
+                                        var9 = Std.int(__cx6.pivot.coordX + realX8);
                                         var9 = -var9;
                                         var883.x = var9;
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY8);
+                                        var9 = Std.int(__cx6.pivot.coordY + realY8);
                                         var9 = -var9;
                                         var883.y = var9;
                                     } else {
-                                        pivot15 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        pivot15 = __cx6.pivot;
                                         if (!pivot15.isUndefined && pivot15.usingFactor) {
-                                            var9 = Std.int(realWid8 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX8);
+                                            var9 = Std.int(realWid8 * __cx6.pivot.centerFactorX + realX8);
                                             var9 = -var9;
                                             var883.x = var9;
-                                            var9 = Std.int(realHei8 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY8);
+                                            var9 = Std.int(realHei8 * __cx6.pivot.centerFactorY + realY8);
                                             var9 = -var9;
                                             var883.y = var9;
                                         }
                                     }
                                 } else {
-                                    var913 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var916 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var913 = __cx6.rawTile.width;
+                                    var916 = __cx6.rawTile.height;
                                     var883 = new h2d.col.IPoint();
-                                    var920 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var920 = __cx6.pivot;
                                     if (!var920.isUndefined && !var920.usingFactor) {
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                        var9 = Std.int(__cx6.pivot.coordX);
                                         var9 = -var9;
                                         var883.x = var9;
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var9 = Std.int(__cx6.pivot.coordY);
                                         var9 = -var9;
                                         var883.y = var9;
                                     } else {
-                                        var930 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var930 = __cx6.pivot;
                                         if (!var930.isUndefined && var930.usingFactor) {
-                                            var9 = Std.int(var913 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                            var9 = Std.int(var913 * __cx6.pivot.centerFactorX);
                                             var9 = -var9;
                                             var883.x = var9;
-                                            var9 = Std.int(var916 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var9 = Std.int(var916 * __cx6.pivot.centerFactorY);
                                             var9 = -var9;
                                             var883.y = var9;
                                         }
                                     }
                                 }
                             } else {
-                                var913 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var916 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var913 = __cx6.rawTile.width;
+                                var916 = __cx6.rawTile.height;
                                 var883 = new h2d.col.IPoint();
-                                var920 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var920 = __cx6.pivot;
                                 if (!var920.isUndefined && !var920.usingFactor) {
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                    var9 = Std.int(__cx6.pivot.coordX);
                                     var9 = -var9;
                                     var883.x = var9;
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var9 = Std.int(__cx6.pivot.coordY);
                                     var9 = -var9;
                                     var883.y = var9;
                                 } else {
-                                    var930 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var930 = __cx6.pivot;
                                     if (!var930.isUndefined && var930.usingFactor) {
-                                        var9 = Std.int(var913 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                        var9 = Std.int(var913 * __cx6.pivot.centerFactorX);
                                         var9 = -var9;
                                         var883.x = var9;
-                                        var9 = Std.int(var916 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var9 = Std.int(var916 * __cx6.pivot.centerFactorY);
                                         var9 = -var9;
                                         var883.y = var9;
                                     }
                                 }
                             }
                         } else {
-                            var913 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var916 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var913 = __cx6.rawTile.width;
+                            var916 = __cx6.rawTile.height;
                             var883 = new h2d.col.IPoint();
-                            var920 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var920 = __cx6.pivot;
                             if (!var920.isUndefined && !var920.usingFactor) {
-                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                var9 = Std.int(__cx6.pivot.coordX);
                                 var9 = -var9;
                                 var883.x = var9;
-                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var9 = Std.int(__cx6.pivot.coordY);
                                 var9 = -var9;
                                 var883.y = var9;
                             } else {
-                                var930 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var930 = __cx6.pivot;
                                 if (!var930.isUndefined && var930.usingFactor) {
-                                    var9 = Std.int(var913 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                    var9 = Std.int(var913 * __cx6.pivot.centerFactorX);
                                     var9 = -var9;
                                     var883.x = var9;
-                                    var9 = Std.int(var916 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var9 = Std.int(var916 * __cx6.pivot.centerFactorY);
                                     var9 = -var9;
                                     var883.y = var9;
                                 }
                             }
                         }
                     } else {
-                        var913 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var916 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var913 = __cx6.rawTile.width;
+                        var916 = __cx6.rawTile.height;
                         var883 = new h2d.col.IPoint();
-                        var920 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var920 = __cx6.pivot;
                         if (!var920.isUndefined && !var920.usingFactor) {
-                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                            var9 = Std.int(__cx6.pivot.coordX);
                             var9 = -var9;
                             var883.x = var9;
-                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var9 = Std.int(__cx6.pivot.coordY);
                             var9 = -var9;
                             var883.y = var9;
                         } else {
-                            var930 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var930 = __cx6.pivot;
                             if (!var930.isUndefined && var930.usingFactor) {
-                                var9 = Std.int(var913 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                var9 = Std.int(var913 * __cx6.pivot.centerFactorX);
                                 var9 = -var9;
                                 var883.x = var9;
-                                var9 = Std.int(var916 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var9 = Std.int(var916 * __cx6.pivot.centerFactorY);
                                 var9 = -var9;
                                 var883.y = var9;
                             }
                         }
                     }
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var883.x;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var883.y;
-                    var948 = y6 + (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).posChanged = true;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y = var948;
-                    y7 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y;
-                    if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                    frameData9 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData9.x, frameData9.y);
-                                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData9.wid, frameData9.hei);
+                    __cx6.rawTile.dx = var883.x;
+                    __cx6.rawTile.dy = var883.y;
+                    var948 = y6 + __cx6.rawTile.height;
+                    __cx5.posChanged = true;
+                    __cx5.y = var948;
+                    y7 = __cx5.y;
+                    if (!__cx5.destroyed) {
+                        if (__cx5.lib != null) {
+                            if (__cx5.groupName != null) {
+                                if (__cx5.frameData != null) {
+                                    frameData9 = __cx5.frameData;
+                                    __cx5.rawTile.setPosition(frameData9.x, frameData9.y);
+                                    __cx5.rawTile.setSize(frameData9.wid, frameData9.hei);
                                     realX9 = frameData9.realX;
                                     realY9 = frameData9.realY;
                                     realWid9 = frameData9.realWid;
                                     realHei9 = frameData9.realHei;
                                     var974 = new h2d.col.IPoint();
-                                    pivot16 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    pivot16 = __cx5.pivot;
                                     if (!pivot16.isUndefined && !pivot16.usingFactor) {
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX9);
+                                        var9 = Std.int(__cx5.pivot.coordX + realX9);
                                         var9 = -var9;
                                         var974.x = var9;
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY9);
+                                        var9 = Std.int(__cx5.pivot.coordY + realY9);
                                         var9 = -var9;
                                         var974.y = var9;
                                     } else {
-                                        pivot17 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        pivot17 = __cx5.pivot;
                                         if (!pivot17.isUndefined && pivot17.usingFactor) {
-                                            var9 = Std.int(realWid9 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX9);
+                                            var9 = Std.int(realWid9 * __cx5.pivot.centerFactorX + realX9);
                                             var9 = -var9;
                                             var974.x = var9;
-                                            var9 = Std.int(realHei9 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY9);
+                                            var9 = Std.int(realHei9 * __cx5.pivot.centerFactorY + realY9);
                                             var9 = -var9;
                                             var974.y = var9;
                                         }
                                     }
                                 } else {
-                                    var1005 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var1008 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var1005 = __cx5.rawTile.width;
+                                    var1008 = __cx5.rawTile.height;
                                     var974 = new h2d.col.IPoint();
-                                    var1012 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1012 = __cx5.pivot;
                                     if (!var1012.isUndefined && !var1012.usingFactor) {
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                        var9 = Std.int(__cx5.pivot.coordX);
                                         var9 = -var9;
                                         var974.x = var9;
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var9 = Std.int(__cx5.pivot.coordY);
                                         var9 = -var9;
                                         var974.y = var9;
                                     } else {
-                                        var1022 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var1022 = __cx5.pivot;
                                         if (!var1022.isUndefined && var1022.usingFactor) {
-                                            var9 = Std.int(var1005 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                            var9 = Std.int(var1005 * __cx5.pivot.centerFactorX);
                                             var9 = -var9;
                                             var974.x = var9;
-                                            var9 = Std.int(var1008 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var9 = Std.int(var1008 * __cx5.pivot.centerFactorY);
                                             var9 = -var9;
                                             var974.y = var9;
                                         }
                                     }
                                 }
                             } else {
-                                var1005 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var1008 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var1005 = __cx5.rawTile.width;
+                                var1008 = __cx5.rawTile.height;
                                 var974 = new h2d.col.IPoint();
-                                var1012 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var1012 = __cx5.pivot;
                                 if (!var1012.isUndefined && !var1012.usingFactor) {
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                    var9 = Std.int(__cx5.pivot.coordX);
                                     var9 = -var9;
                                     var974.x = var9;
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var9 = Std.int(__cx5.pivot.coordY);
                                     var9 = -var9;
                                     var974.y = var9;
                                 } else {
-                                    var1022 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1022 = __cx5.pivot;
                                     if (!var1022.isUndefined && var1022.usingFactor) {
-                                        var9 = Std.int(var1005 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                        var9 = Std.int(var1005 * __cx5.pivot.centerFactorX);
                                         var9 = -var9;
                                         var974.x = var9;
-                                        var9 = Std.int(var1008 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var9 = Std.int(var1008 * __cx5.pivot.centerFactorY);
                                         var9 = -var9;
                                         var974.y = var9;
                                     }
                                 }
                             }
                         } else {
-                            var1005 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var1008 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var1005 = __cx5.rawTile.width;
+                            var1008 = __cx5.rawTile.height;
                             var974 = new h2d.col.IPoint();
-                            var1012 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var1012 = __cx5.pivot;
                             if (!var1012.isUndefined && !var1012.usingFactor) {
-                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                var9 = Std.int(__cx5.pivot.coordX);
                                 var9 = -var9;
                                 var974.x = var9;
-                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var9 = Std.int(__cx5.pivot.coordY);
                                 var9 = -var9;
                                 var974.y = var9;
                             } else {
-                                var1022 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var1022 = __cx5.pivot;
                                 if (!var1022.isUndefined && var1022.usingFactor) {
-                                    var9 = Std.int(var1005 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                    var9 = Std.int(var1005 * __cx5.pivot.centerFactorX);
                                     var9 = -var9;
                                     var974.x = var9;
-                                    var9 = Std.int(var1008 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var9 = Std.int(var1008 * __cx5.pivot.centerFactorY);
                                     var9 = -var9;
                                     var974.y = var9;
                                 }
                             }
                         }
                     } else {
-                        var1005 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var1008 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var1005 = __cx5.rawTile.width;
+                        var1008 = __cx5.rawTile.height;
                         var974 = new h2d.col.IPoint();
-                        var1012 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                        var1012 = __cx5.pivot;
                         if (!var1012.isUndefined && !var1012.usingFactor) {
-                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                            var9 = Std.int(__cx5.pivot.coordX);
                             var9 = -var9;
                             var974.x = var9;
-                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var9 = Std.int(__cx5.pivot.coordY);
                             var9 = -var9;
                             var974.y = var9;
                         } else {
-                            var1022 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var1022 = __cx5.pivot;
                             if (!var1022.isUndefined && var1022.usingFactor) {
-                                var9 = Std.int(var1005 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                var9 = Std.int(var1005 * __cx5.pivot.centerFactorX);
                                 var9 = -var9;
                                 var974.x = var9;
-                                var9 = Std.int(var1008 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var9 = Std.int(var1008 * __cx5.pivot.centerFactorY);
                                 var9 = -var9;
                                 var974.y = var9;
                             }
                         }
                     }
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var974.x;
-                    (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var974.y;
-                    var1040 = y7 + (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                    var9 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; });
-                    var9 += (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; });
+                    __cx5.rawTile.dx = var974.x;
+                    __cx5.rawTile.dy = var974.y;
+                    var1040 = y7 + __cx5.rawTile.height;
+                    var9 = __cx10;
+                    var9 += __cx11;
                     var1042 = var9;
                     if (var1040 >= var1042) {
-                        var1043 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; });
+                        var1043 = __cx9;
                         var1043[0] = true;
-                        var9 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; });
-                        var9 += (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; });
-                        if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                            if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                    if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                        frameData10 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                        (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData10.x, frameData10.y);
-                                        (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData10.wid, frameData10.hei);
+                        var9 = __cx10;
+                        var9 += __cx11;
+                        if (!__cx5.destroyed) {
+                            if (__cx5.lib != null) {
+                                if (__cx5.groupName != null) {
+                                    if (__cx5.frameData != null) {
+                                        frameData10 = __cx5.frameData;
+                                        __cx5.rawTile.setPosition(frameData10.x, frameData10.y);
+                                        __cx5.rawTile.setSize(frameData10.wid, frameData10.hei);
                                         realX10 = frameData10.realX;
                                         realY10 = frameData10.realY;
                                         realWid10 = frameData10.realWid;
                                         realHei10 = frameData10.realHei;
                                         var1075 = new h2d.col.IPoint();
-                                        pivot18 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        pivot18 = __cx5.pivot;
                                         if (!pivot18.isUndefined && !pivot18.usingFactor) {
-                                            var1075.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX10);
-                                            var1075.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY10);
+                                            var1075.x = -Std.int(__cx5.pivot.coordX + realX10);
+                                            var1075.y = -Std.int(__cx5.pivot.coordY + realY10);
                                         } else {
-                                            pivot19 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            pivot19 = __cx5.pivot;
                                             if (!pivot19.isUndefined && pivot19.usingFactor) {
-                                                var1075.x = -Std.int(realWid10 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX10);
-                                                var1075.y = -Std.int(realHei10 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY10);
+                                                var1075.x = -Std.int(realWid10 * __cx5.pivot.centerFactorX + realX10);
+                                                var1075.y = -Std.int(realHei10 * __cx5.pivot.centerFactorY + realY10);
                                             }
                                         }
                                     } else {
-                                        var1115 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                        var1119 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                        var1115 = __cx5.rawTile.width;
+                                        var1119 = __cx5.rawTile.height;
                                         var1075 = new h2d.col.IPoint();
-                                        var1123 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var1123 = __cx5.pivot;
                                         if (!var1123.isUndefined && !var1123.usingFactor) {
-                                            var1075.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                            var1075.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                            var1075.x = -Std.int(__cx5.pivot.coordX);
+                                            var1075.y = -Std.int(__cx5.pivot.coordY);
                                         } else {
-                                            var1137 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            var1137 = __cx5.pivot;
                                             if (!var1137.isUndefined && var1137.usingFactor) {
-                                                var1075.x = -Std.int(var1115 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                                var1075.y = -Std.int(var1119 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                                var1075.x = -Std.int(var1115 * __cx5.pivot.centerFactorX);
+                                                var1075.y = -Std.int(var1119 * __cx5.pivot.centerFactorY);
                                             }
                                         }
                                     }
                                 } else {
-                                    var1115 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var1119 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var1115 = __cx5.rawTile.width;
+                                    var1119 = __cx5.rawTile.height;
                                     var1075 = new h2d.col.IPoint();
-                                    var1123 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1123 = __cx5.pivot;
                                     if (!var1123.isUndefined && !var1123.usingFactor) {
-                                        var1075.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                        var1075.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var1075.x = -Std.int(__cx5.pivot.coordX);
+                                        var1075.y = -Std.int(__cx5.pivot.coordY);
                                     } else {
-                                        var1137 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var1137 = __cx5.pivot;
                                         if (!var1137.isUndefined && var1137.usingFactor) {
-                                            var1075.x = -Std.int(var1115 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                            var1075.y = -Std.int(var1119 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var1075.x = -Std.int(var1115 * __cx5.pivot.centerFactorX);
+                                            var1075.y = -Std.int(var1119 * __cx5.pivot.centerFactorY);
                                         }
                                     }
                                 }
                             } else {
-                                var1115 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var1119 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var1115 = __cx5.rawTile.width;
+                                var1119 = __cx5.rawTile.height;
                                 var1075 = new h2d.col.IPoint();
-                                var1123 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var1123 = __cx5.pivot;
                                 if (!var1123.isUndefined && !var1123.usingFactor) {
-                                    var1075.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                    var1075.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var1075.x = -Std.int(__cx5.pivot.coordX);
+                                    var1075.y = -Std.int(__cx5.pivot.coordY);
                                 } else {
-                                    var1137 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1137 = __cx5.pivot;
                                     if (!var1137.isUndefined && var1137.usingFactor) {
-                                        var1075.x = -Std.int(var1115 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                        var1075.y = -Std.int(var1119 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var1075.x = -Std.int(var1115 * __cx5.pivot.centerFactorX);
+                                        var1075.y = -Std.int(var1119 * __cx5.pivot.centerFactorY);
                                     }
                                 }
                             }
                         } else {
-                            var1115 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var1119 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var1115 = __cx5.rawTile.width;
+                            var1119 = __cx5.rawTile.height;
                             var1075 = new h2d.col.IPoint();
-                            var1123 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                            var1123 = __cx5.pivot;
                             if (!var1123.isUndefined && !var1123.usingFactor) {
-                                var1075.x = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
-                                var1075.y = -Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var1075.x = -Std.int(__cx5.pivot.coordX);
+                                var1075.y = -Std.int(__cx5.pivot.coordY);
                             } else {
-                                var1137 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var1137 = __cx5.pivot;
                                 if (!var1137.isUndefined && var1137.usingFactor) {
-                                    var1075.x = -Std.int(var1115 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
-                                    var1075.y = -Std.int(var1119 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var1075.x = -Std.int(var1115 * __cx5.pivot.centerFactorX);
+                                    var1075.y = -Std.int(var1119 * __cx5.pivot.centerFactorY);
                                 }
                             }
                         }
-                        (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var1075.x;
-                        (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var1075.y;
-                        rawTileHeight = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
-                        (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).posChanged = true;
-                        (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y = var9 - rawTileHeight;
+                        __cx5.rawTile.dx = var1075.x;
+                        __cx5.rawTile.dy = var1075.y;
+                        rawTileHeight = __cx5.rawTile.height;
+                        __cx5.posChanged = true;
+                        __cx5.y = var9 - rawTileHeight;
                         dur = 1.0 + Math.random();
                         pxTw = px.tw;
-                        var55 = () -> (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).alpha;
+                        var55 = () -> __cx7.alpha;
                         if (var55 == null) {
                             var56 = null;
                         } else {
                             var56 = () -> cast(var55(), Float);
                         }
-                        var57 = (px) -> (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).alpha = cast(px, Float);
+                        var57 = (px) -> __cx7.alpha = cast(px, Float);
                         var58 = var57;
                         _tween = Tweenie.inlineL357(pxTw, var56, var58, cast 1, 0.0, dur * 1000.0);
                         pxTw2 = px.tw;
-                        var1175 = () -> (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _): __param; }).shader.intensity__;
+                        var1175 = () -> __cx13.shader.intensity__;
                         if (var1175 == null) {
                             var1176 = null;
                         } else {
                             var1176 = () -> cast(var1175(), Float);
                         }
-                        var1177 = (px) -> (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _): __param; }).shader.intensity__ = cast(px, Float);
+                        var1177 = (px) -> __cx13.shader.intensity__ = cast(px, Float);
                         var1178 = var1177;
                         _tween = Tweenie.inlineL357(pxTw2, var1176, var1178, 1.5, 0.0, dur * 1000.0);
-                        levelViewport = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).level.viewport;
-                        var1191 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }) - levelViewport.x;
+                        levelViewport = __cx19.level.viewport;
+                        var1191 = __cx1 - levelViewport.x;
                         if (((levelViewport.wid >> 1) + 300 : Float) >= (var1191 < 0.0 ? -var1191 : var1191)) {
-                            var1199 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }) - levelViewport.y;
+                            var1199 = __cx2 - levelViewport.y;
                             var64 = (var1199 < 0.0 ? -var1199 : var1199) <= ((levelViewport.hei >> 1) + 300 : Float);
                         } else {
                             var64 = false;
@@ -7922,11 +7932,11 @@ class BiomeDisp extends LevelDisp {
                         if (var64) {
                             var9 = 0;
                             while (true) {
-                                var1205 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                                var1205 = __cx4;
                                 if (var9 >= var1205.length) {
                                     break;
                                 }
-                                var1207 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                                var1207 = __cx4;
                                 if ((var9 : UInt) >= (var1207.length : UInt)) {
                                     junk = null;
                                 } else {
@@ -7953,11 +7963,11 @@ class BiomeDisp extends LevelDisp {
                             }
                             var9 = 0;
                             while (true) {
-                                var1248 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                                var1248 = __cx3;
                                 if (var9 >= var1248.length) {
                                     break;
                                 }
-                                var1250 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                                var1250 = __cx3;
                                 if ((var9 : UInt) >= (var1250.length : UInt)) {
                                     cell = null;
                                 } else {
@@ -7967,293 +7977,293 @@ class BiomeDisp extends LevelDisp {
                                 var9++;
                                 cell.dy = -(1.5 + Math.random()) * cell.mult;
                             }
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).level.viewport.shakeS(0.0, 0.2, 1.0);
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).level.viewport.bumpAng(1.57, 0.66);
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound) : hxd.res.Sound), (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).x, (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).y, 0.5, null, null);
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).level.fx.blacksmithDrop();
-                            levelFx = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; }).level.fx;
-                            x2 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).x;
-                            if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                                    if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                            frameData11 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData11.x, frameData11.y);
-                                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData11.wid, frameData11.hei);
+                            __cx19.level.viewport.shakeS(0.0, 0.2, 1.0);
+                            __cx19.level.viewport.bumpAng(1.57, 0.66);
+                            __cx19.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound) : hxd.res.Sound), __cx5.x, __cx5.y, 0.5, null, null);
+                            __cx19.level.fx.blacksmithDrop();
+                            levelFx = __cx19.level.fx;
+                            x2 = __cx5.x;
+                            if (!__cx5.destroyed) {
+                                if (__cx5.lib != null) {
+                                    if (__cx5.groupName != null) {
+                                        if (__cx5.frameData != null) {
+                                            frameData11 = __cx5.frameData;
+                                            __cx5.rawTile.setPosition(frameData11.x, frameData11.y);
+                                            __cx5.rawTile.setSize(frameData11.wid, frameData11.hei);
                                             realX11 = frameData11.realX;
                                             realY11 = frameData11.realY;
                                             realWid11 = frameData11.realWid;
                                             realHei11 = frameData11.realHei;
                                             var1315 = new h2d.col.IPoint();
-                                            pivot20 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            pivot20 = __cx5.pivot;
                                             if (!pivot20.isUndefined && !pivot20.usingFactor) {
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX11);
+                                                var9 = Std.int(__cx5.pivot.coordX + realX11);
                                                 var9 = -var9;
                                                 var1315.x = var9;
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY11);
+                                                var9 = Std.int(__cx5.pivot.coordY + realY11);
                                                 var9 = -var9;
                                                 var1315.y = var9;
                                             } else {
-                                                pivot21 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                                pivot21 = __cx5.pivot;
                                                 if (!pivot21.isUndefined && pivot21.usingFactor) {
-                                                    var9 = Std.int(realWid11 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX11);
+                                                    var9 = Std.int(realWid11 * __cx5.pivot.centerFactorX + realX11);
                                                     var9 = -var9;
                                                     var1315.x = var9;
-                                                    var9 = Std.int(realHei11 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY11);
+                                                    var9 = Std.int(realHei11 * __cx5.pivot.centerFactorY + realY11);
                                                     var9 = -var9;
                                                     var1315.y = var9;
                                                 }
                                             }
                                         } else {
-                                            var1343 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                            var1346 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                            var1343 = __cx5.rawTile.width;
+                                            var1346 = __cx5.rawTile.height;
                                             var1315 = new h2d.col.IPoint();
-                                            var1350 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            var1350 = __cx5.pivot;
                                             if (!var1350.isUndefined && !var1350.usingFactor) {
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                                var9 = Std.int(__cx5.pivot.coordX);
                                                 var9 = -var9;
                                                 var1315.x = var9;
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                                var9 = Std.int(__cx5.pivot.coordY);
                                                 var9 = -var9;
                                                 var1315.y = var9;
                                             } else {
-                                                var1360 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                                var1360 = __cx5.pivot;
                                                 if (!var1360.isUndefined && var1360.usingFactor) {
-                                                    var9 = Std.int(var1343 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                                    var9 = Std.int(var1343 * __cx5.pivot.centerFactorX);
                                                     var9 = -var9;
                                                     var1315.x = var9;
-                                                    var9 = Std.int(var1346 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                                    var9 = Std.int(var1346 * __cx5.pivot.centerFactorY);
                                                     var9 = -var9;
                                                     var1315.y = var9;
                                                 }
                                             }
                                         }
                                     } else {
-                                        var1343 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                        var1346 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                        var1343 = __cx5.rawTile.width;
+                                        var1346 = __cx5.rawTile.height;
                                         var1315 = new h2d.col.IPoint();
-                                        var1350 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var1350 = __cx5.pivot;
                                         if (!var1350.isUndefined && !var1350.usingFactor) {
-                                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                            var9 = Std.int(__cx5.pivot.coordX);
                                             var9 = -var9;
                                             var1315.x = var9;
-                                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                            var9 = Std.int(__cx5.pivot.coordY);
                                             var9 = -var9;
                                             var1315.y = var9;
                                         } else {
-                                            var1360 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            var1360 = __cx5.pivot;
                                             if (!var1360.isUndefined && var1360.usingFactor) {
-                                                var9 = Std.int(var1343 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                                var9 = Std.int(var1343 * __cx5.pivot.centerFactorX);
                                                 var9 = -var9;
                                                 var1315.x = var9;
-                                                var9 = Std.int(var1346 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                                var9 = Std.int(var1346 * __cx5.pivot.centerFactorY);
                                                 var9 = -var9;
                                                 var1315.y = var9;
                                             }
                                         }
                                     }
                                 } else {
-                                    var1343 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var1346 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var1343 = __cx5.rawTile.width;
+                                    var1346 = __cx5.rawTile.height;
                                     var1315 = new h2d.col.IPoint();
-                                    var1350 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1350 = __cx5.pivot;
                                     if (!var1350.isUndefined && !var1350.usingFactor) {
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                        var9 = Std.int(__cx5.pivot.coordX);
                                         var9 = -var9;
                                         var1315.x = var9;
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var9 = Std.int(__cx5.pivot.coordY);
                                         var9 = -var9;
                                         var1315.y = var9;
                                     } else {
-                                        var1360 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var1360 = __cx5.pivot;
                                         if (!var1360.isUndefined && var1360.usingFactor) {
-                                            var9 = Std.int(var1343 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                            var9 = Std.int(var1343 * __cx5.pivot.centerFactorX);
                                             var9 = -var9;
                                             var1315.x = var9;
-                                            var9 = Std.int(var1346 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var9 = Std.int(var1346 * __cx5.pivot.centerFactorY);
                                             var9 = -var9;
                                             var1315.y = var9;
                                         }
                                     }
                                 }
                             } else {
-                                var1343 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var1346 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var1343 = __cx5.rawTile.width;
+                                var1346 = __cx5.rawTile.height;
                                 var1315 = new h2d.col.IPoint();
-                                var1350 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var1350 = __cx5.pivot;
                                 if (!var1350.isUndefined && !var1350.usingFactor) {
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                    var9 = Std.int(__cx5.pivot.coordX);
                                     var9 = -var9;
                                     var1315.x = var9;
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var9 = Std.int(__cx5.pivot.coordY);
                                     var9 = -var9;
                                     var1315.y = var9;
                                 } else {
-                                    var1360 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1360 = __cx5.pivot;
                                     if (!var1360.isUndefined && var1360.usingFactor) {
-                                        var9 = Std.int(var1343 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                        var9 = Std.int(var1343 * __cx5.pivot.centerFactorX);
                                         var9 = -var9;
                                         var1315.x = var9;
-                                        var9 = Std.int(var1346 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var9 = Std.int(var1346 * __cx5.pivot.centerFactorY);
                                         var9 = -var9;
                                         var1315.y = var9;
                                     }
                                 }
                             }
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var1315.x;
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var1315.y;
-                            var1379 = x2 - ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width >> 1);
-                            x3 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).x;
-                            if (!(switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).destroyed) {
-                                if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).lib != null) {
-                                    if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                                        if ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                                            frameData12 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).frameData;
-                                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData12.x, frameData12.y);
-                                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData12.wid, frameData12.hei);
+                            __cx5.rawTile.dx = var1315.x;
+                            __cx5.rawTile.dy = var1315.y;
+                            var1379 = x2 - (__cx5.rawTile.width >> 1);
+                            x3 = __cx5.x;
+                            if (!__cx5.destroyed) {
+                                if (__cx5.lib != null) {
+                                    if (__cx5.groupName != null) {
+                                        if (__cx5.frameData != null) {
+                                            frameData12 = __cx5.frameData;
+                                            __cx5.rawTile.setPosition(frameData12.x, frameData12.y);
+                                            __cx5.rawTile.setSize(frameData12.wid, frameData12.hei);
                                             realX12 = frameData12.realX;
                                             realY12 = frameData12.realY;
                                             realWid12 = frameData12.realWid;
                                             realHei12 = frameData12.realHei;
                                             var1402 = new h2d.col.IPoint();
-                                            pivot22 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            pivot22 = __cx5.pivot;
                                             if (!pivot22.isUndefined && !pivot22.usingFactor) {
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX12);
+                                                var9 = Std.int(__cx5.pivot.coordX + realX12);
                                                 var9 = -var9;
                                                 var1402.x = var9;
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY12);
+                                                var9 = Std.int(__cx5.pivot.coordY + realY12);
                                                 var9 = -var9;
                                                 var1402.y = var9;
                                             } else {
-                                                pivot23 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                                pivot23 = __cx5.pivot;
                                                 if (!pivot23.isUndefined && pivot23.usingFactor) {
-                                                    var9 = Std.int(realWid12 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX12);
+                                                    var9 = Std.int(realWid12 * __cx5.pivot.centerFactorX + realX12);
                                                     var9 = -var9;
                                                     var1402.x = var9;
-                                                    var9 = Std.int(realHei12 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY12);
+                                                    var9 = Std.int(realHei12 * __cx5.pivot.centerFactorY + realY12);
                                                     var9 = -var9;
                                                     var1402.y = var9;
                                                 }
                                             }
                                         } else {
-                                            var1431 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                            var1434 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                            var1431 = __cx5.rawTile.width;
+                                            var1434 = __cx5.rawTile.height;
                                             var1402 = new h2d.col.IPoint();
-                                            var1438 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            var1438 = __cx5.pivot;
                                             if (!var1438.isUndefined && !var1438.usingFactor) {
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                                var9 = Std.int(__cx5.pivot.coordX);
                                                 var9 = -var9;
                                                 var1402.x = var9;
-                                                var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                                var9 = Std.int(__cx5.pivot.coordY);
                                                 var9 = -var9;
                                                 var1402.y = var9;
                                             } else {
-                                                var1448 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                                var1448 = __cx5.pivot;
                                                 if (!var1448.isUndefined && var1448.usingFactor) {
-                                                    var9 = Std.int(var1431 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                                    var9 = Std.int(var1431 * __cx5.pivot.centerFactorX);
                                                     var9 = -var9;
                                                     var1402.x = var9;
-                                                    var9 = Std.int(var1434 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                                    var9 = Std.int(var1434 * __cx5.pivot.centerFactorY);
                                                     var9 = -var9;
                                                     var1402.y = var9;
                                                 }
                                             }
                                         }
                                     } else {
-                                        var1431 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                        var1434 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                        var1431 = __cx5.rawTile.width;
+                                        var1434 = __cx5.rawTile.height;
                                         var1402 = new h2d.col.IPoint();
-                                        var1438 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var1438 = __cx5.pivot;
                                         if (!var1438.isUndefined && !var1438.usingFactor) {
-                                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                            var9 = Std.int(__cx5.pivot.coordX);
                                             var9 = -var9;
                                             var1402.x = var9;
-                                            var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                            var9 = Std.int(__cx5.pivot.coordY);
                                             var9 = -var9;
                                             var1402.y = var9;
                                         } else {
-                                            var1448 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                            var1448 = __cx5.pivot;
                                             if (!var1448.isUndefined && var1448.usingFactor) {
-                                                var9 = Std.int(var1431 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                                var9 = Std.int(var1431 * __cx5.pivot.centerFactorX);
                                                 var9 = -var9;
                                                 var1402.x = var9;
-                                                var9 = Std.int(var1434 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                                var9 = Std.int(var1434 * __cx5.pivot.centerFactorY);
                                                 var9 = -var9;
                                                 var1402.y = var9;
                                             }
                                         }
                                     }
                                 } else {
-                                    var1431 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                    var1434 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                    var1431 = __cx5.rawTile.width;
+                                    var1434 = __cx5.rawTile.height;
                                     var1402 = new h2d.col.IPoint();
-                                    var1438 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1438 = __cx5.pivot;
                                     if (!var1438.isUndefined && !var1438.usingFactor) {
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                        var9 = Std.int(__cx5.pivot.coordX);
                                         var9 = -var9;
                                         var1402.x = var9;
-                                        var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                        var9 = Std.int(__cx5.pivot.coordY);
                                         var9 = -var9;
                                         var1402.y = var9;
                                     } else {
-                                        var1448 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                        var1448 = __cx5.pivot;
                                         if (!var1448.isUndefined && var1448.usingFactor) {
-                                            var9 = Std.int(var1431 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                            var9 = Std.int(var1431 * __cx5.pivot.centerFactorX);
                                             var9 = -var9;
                                             var1402.x = var9;
-                                            var9 = Std.int(var1434 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                            var9 = Std.int(var1434 * __cx5.pivot.centerFactorY);
                                             var9 = -var9;
                                             var1402.y = var9;
                                         }
                                     }
                                 }
                             } else {
-                                var1431 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                                var1434 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                                var1431 = __cx5.rawTile.width;
+                                var1434 = __cx5.rawTile.height;
                                 var1402 = new h2d.col.IPoint();
-                                var1438 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                var1438 = __cx5.pivot;
                                 if (!var1438.isUndefined && !var1438.usingFactor) {
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                    var9 = Std.int(__cx5.pivot.coordX);
                                     var9 = -var9;
                                     var1402.x = var9;
-                                    var9 = Std.int((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                    var9 = Std.int(__cx5.pivot.coordY);
                                     var9 = -var9;
                                     var1402.y = var9;
                                 } else {
-                                    var1448 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot;
+                                    var1448 = __cx5.pivot;
                                     if (!var1448.isUndefined && var1448.usingFactor) {
-                                        var9 = Std.int(var1431 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                        var9 = Std.int(var1431 * __cx5.pivot.centerFactorX);
                                         var9 = -var9;
                                         var1402.x = var9;
-                                        var9 = Std.int(var1434 * (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                        var9 = Std.int(var1434 * __cx5.pivot.centerFactorY);
                                         var9 = -var9;
                                         var1402.y = var9;
                                     }
                                 }
                             }
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dx = var1402.x;
-                            (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.dy = var1402.y;
-                            var1467 = x3 + ((switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }).rawTile.width >> 1);
-                            var9 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; });
-                            var9 += (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; });
-                            levelFx.forgeHammerHit(var1379, var1467, var9, (switch (lightPart) { case __ClosureCtx_17670.Ctx(__param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }));
+                            __cx5.rawTile.dx = var1402.x;
+                            __cx5.rawTile.dy = var1402.y;
+                            var1467 = x3 + (__cx5.rawTile.width >> 1);
+                            var9 = __cx10;
+                            var9 += __cx11;
+                            levelFx.forgeHammerHit(var1379, var1467, var9, lightPart);
                         }
                     }
                 }
-                var1470 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _): __param; });
+                var1470 = __cx17;
                 var1475 = var1470[0];
-                var1476 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, __param, _, _, _, _, _): __param; });
-                var1477 = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; });
+                var1476 = __cx14;
+                var1477 = __cx19;
                 var1470[0] = var1475 + var1476 * var1477.tmod;
             }
         }
         var var1481: Int = 0;
         while (true) {
-            var var1482: Array<Dynamic> = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
+            var var1482: Array<Dynamic> = __cx4;
             if (var1481 >= var1482.length) {
                 break;
             }
-            var var1484: Array<Dynamic> = (switch (lightPart) { case __ClosureCtx_17670.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; });
+            var var1484: Array<Dynamic> = __cx4;
             if ((var1481 : UInt) >= (var1484.length : UInt)) {
                 junk = null;
             } else {
@@ -8290,7 +8300,7 @@ class BiomeDisp extends LevelDisp {
         }
     }
 
-    public static function __anon_31614(lightPart: __ClosureCtx_17676, px: Process): Void {
+    public static function __anon_31614(lightPart: Int, __cx1: Int, __cx2: Int, __cx3: BiomeDisp, __cx4: HSprite, __cx5: PointLight, __cx6: PointLight, __cx7: HSprite, __cx8: HSprite, __cx9: Array<Dynamic>, __cx10: Array<Float>, __cx11: Array<Float>, __cx12: Float, __cx13: Array<Dynamic>, __cx14: Array<Dynamic>, px: Process): Void {
         var var59: Bool;
         var var62: Array<Dynamic>;
         var var70: HSprite;
@@ -8336,56 +8346,56 @@ class BiomeDisp extends LevelDisp {
         var var322: Float;
         var var326: SpritePivot;
         var var336: SpritePivot;
-        var cdFastCheck: haxe.ds.IntMap<Dynamic> = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).cd.fastCheck;
+        var cdFastCheck: haxe.ds.IntMap<Dynamic> = __cx3.cd.fastCheck;
         if (!cdFastCheck.exists(100663296)) {
-            var var56: Bool = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _): __param; })[0];
+            var var56: Bool = __cx9[0];
             if (var56) {
-                var59 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, __param, _): __param; })[0];
+                var59 = __cx13[0];
                 if (!var59) {
-                    var62 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, __param, _): __param; });
+                    var62 = __cx13;
                     var62[0] = true;
-                    (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_bellows_in.wav", hxd.res.Sound) : hxd.res.Sound), (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).x, (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).y, 0.25, null, null);
+                    __cx3.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_bellows_in.wav", hxd.res.Sound) : hxd.res.Sound), __cx7.x, __cx7.y, 0.25, null, null);
                 }
-                var70 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; });
-                var79 = var70.scaleY + (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _): __param; })[0] * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).tmod;
+                var70 = __cx7;
+                var79 = var70.scaleY + __cx10[0] * __cx3.tmod;
                 var70.posChanged = true;
                 var70.scaleY = var79;
-                var83 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _): __param; })[0];
+                var83 = __cx10[0];
                 if (var83 < 0.0) {
-                    var88 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, __param, _): __param; });
+                    var88 = __cx13;
                     var88[0] = false;
-                    var93 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _): __param; });
+                    var93 = __cx9;
                     var93[0] = false;
-                    var98 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _): __param; });
+                    var98 = __cx11;
                     var98[0] = 0.0;
                 }
-                var104 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _): __param; });
+                var104 = __cx10;
                 var109 = var104[0];
-                var111 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                var111 = __cx3;
                 var104[0] = var109 - 0.0005 * var111.tmod;
             } else {
-                var117 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; })[0];
+                var117 = __cx14[0];
                 if (!var117) {
-                    var120 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; });
+                    var120 = __cx14;
                     var120[0] = true;
-                    (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_bellows_out.wav", hxd.res.Sound) : hxd.res.Sound), (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).x, (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).y, 0.25, null, null);
+                    __cx3.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_bellows_out.wav", hxd.res.Sound) : hxd.res.Sound), __cx7.x, __cx7.y, 0.25, null, null);
                 }
-                var142 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; });
-                var153 = var142.scaleY - (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _): __param; })[0] * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).tmod;
+                var142 = __cx7;
+                var153 = var142.scaleY - __cx11[0] * __cx3.tmod;
                 var142.posChanged = true;
                 var142.scaleY = var153;
-                scaleY2 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).scaleY;
+                scaleY2 = __cx7.scaleY;
                 if (scaleY2 <= 0.2) {
-                    var158 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, _, _, __param): __param; });
+                    var158 = __cx14;
                     var158[0] = false;
-                    var163 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _, _): __param; });
+                    var163 = __cx9;
                     var163[0] = true;
-                    (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).posChanged = true;
-                    (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).scaleY = 0.2;
-                    var172 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, __param, _, _, _, _): __param; });
+                    __cx7.posChanged = true;
+                    __cx7.scaleY = 0.2;
+                    var172 = __cx10;
                     var172[0] = 0.03;
-                    cd3 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).cd;
-                    cd2 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).cd;
+                    cd3 = __cx3.cd;
+                    cd2 = __cx3.cd;
                     var192 = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps * 1000.0) / 1000.0;
                     var31 = cd3._getCdObject(100663296);
                     if (var31 == null || var192 >= var31.frames || !false) {
@@ -8417,175 +8427,175 @@ class BiomeDisp extends LevelDisp {
                         }
                     }
                 }
-                levelViewport = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).level.viewport;
-                var223 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, __param, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }) - levelViewport.x;
+                levelViewport = __cx3.level.viewport;
+                var223 = __cx1 - levelViewport.x;
                 if (((levelViewport.wid >> 1) + 300 : Float) >= (var223 < 0.0 ? -var223 : var223)) {
-                    var231 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, __param, _, _, _, _, _, _, _, _, _, _, _, _): __param; }) - levelViewport.y;
+                    var231 = __cx2 - levelViewport.y;
                     var37 = (var231 < 0.0 ? -var231 : var231) <= ((levelViewport.hei >> 1) + 300 : Float);
                 } else {
                     var37 = false;
                 }
                 if (var37) {
-                    (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).level.fx.forgeHoverPuff((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).x, (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).y, 12.0, (switch (lightPart) { case __ClosureCtx_17676.Ctx(__param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }), 1);
-                    (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }).level.fx.forgeHoverPuff((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; }).x, (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; }).y, 7.199999999999999, (switch (lightPart) { case __ClosureCtx_17676.Ctx(__param, _, _, _, _, _, _, _, _, _, _, _, _, _, _): __param; }), 2);
+                    __cx3.level.fx.forgeHoverPuff(__cx5.x, __cx5.y, 12.0, lightPart, 1);
+                    __cx3.level.fx.forgeHoverPuff(__cx6.x, __cx6.y, 7.199999999999999, lightPart, 2);
                 }
-                var252 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, __param, _, _, _): __param; });
+                var252 = __cx11;
                 var257 = var252[0];
-                var258 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, _, _, _, _, __param, _, _): __param; });
-                var259 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; });
+                var258 = __cx12;
+                var259 = __cx3;
                 var252[0] = var257 + var258 * var259.tmod;
             }
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; }).alpha = 1.2 - (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).scaleY * 0.75;
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).shader.intensity__ = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; }).alpha;
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; }).shader.intensity__ = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; }).alpha;
-            var x2: Float = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).x;
-            var y2: Float = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).y;
-            var scaleY3: Float = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).scaleY;
-            if (!(switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).destroyed) {
-                if ((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).lib != null) {
-                    if ((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).groupName != null) {
-                        if ((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).frameData != null) {
-                            frameData2 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).frameData;
-                            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.setPosition(frameData2.x, frameData2.y);
-                            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.setSize(frameData2.wid, frameData2.hei);
+            __cx4.alpha = 1.2 - __cx7.scaleY * 0.75;
+            __cx5.shader.intensity__ = __cx4.alpha;
+            __cx6.shader.intensity__ = __cx4.alpha;
+            var x2: Float = __cx7.x;
+            var y2: Float = __cx7.y;
+            var scaleY3: Float = __cx7.scaleY;
+            if (!__cx7.destroyed) {
+                if (__cx7.lib != null) {
+                    if (__cx7.groupName != null) {
+                        if (__cx7.frameData != null) {
+                            frameData2 = __cx7.frameData;
+                            __cx7.rawTile.setPosition(frameData2.x, frameData2.y);
+                            __cx7.rawTile.setSize(frameData2.wid, frameData2.hei);
                             realX2 = frameData2.realX;
                             realY2 = frameData2.realY;
                             realWid2 = frameData2.realWid;
                             realHei2 = frameData2.realHei;
                             var48 = new h2d.col.IPoint();
-                            pivot2 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                            pivot2 = __cx7.pivot;
                             if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                                var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordX + realX2);
+                                var7 = Std.int(__cx7.pivot.coordX + realX2);
                                 var7 = -var7;
                                 var48.x = var7;
-                                var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordY + realY2);
+                                var7 = Std.int(__cx7.pivot.coordY + realY2);
                                 var7 = -var7;
                                 var48.y = var7;
                             } else {
-                                pivot3 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                                pivot3 = __cx7.pivot;
                                 if (!pivot3.isUndefined && pivot3.usingFactor) {
-                                    var7 = Std.int(realWid2 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX + realX2);
+                                    var7 = Std.int(realWid2 * __cx7.pivot.centerFactorX + realX2);
                                     var7 = -var7;
                                     var48.x = var7;
-                                    var7 = Std.int(realHei2 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY + realY2);
+                                    var7 = Std.int(realHei2 * __cx7.pivot.centerFactorY + realY2);
                                     var7 = -var7;
                                     var48.y = var7;
                                 }
                             }
                         } else {
-                            var319 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                            var322 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                            var319 = __cx7.rawTile.width;
+                            var322 = __cx7.rawTile.height;
                             var48 = new h2d.col.IPoint();
-                            var326 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                            var326 = __cx7.pivot;
                             if (!var326.isUndefined && !var326.usingFactor) {
-                                var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                                var7 = Std.int(__cx7.pivot.coordX);
                                 var7 = -var7;
                                 var48.x = var7;
-                                var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                                var7 = Std.int(__cx7.pivot.coordY);
                                 var7 = -var7;
                                 var48.y = var7;
                             } else {
-                                var336 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                                var336 = __cx7.pivot;
                                 if (!var336.isUndefined && var336.usingFactor) {
-                                    var7 = Std.int(var319 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                    var7 = Std.int(var319 * __cx7.pivot.centerFactorX);
                                     var7 = -var7;
                                     var48.x = var7;
-                                    var7 = Std.int(var322 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                    var7 = Std.int(var322 * __cx7.pivot.centerFactorY);
                                     var7 = -var7;
                                     var48.y = var7;
                                 }
                             }
                         }
                     } else {
-                        var319 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                        var322 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                        var319 = __cx7.rawTile.width;
+                        var322 = __cx7.rawTile.height;
                         var48 = new h2d.col.IPoint();
-                        var326 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                        var326 = __cx7.pivot;
                         if (!var326.isUndefined && !var326.usingFactor) {
-                            var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                            var7 = Std.int(__cx7.pivot.coordX);
                             var7 = -var7;
                             var48.x = var7;
-                            var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                            var7 = Std.int(__cx7.pivot.coordY);
                             var7 = -var7;
                             var48.y = var7;
                         } else {
-                            var336 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                            var336 = __cx7.pivot;
                             if (!var336.isUndefined && var336.usingFactor) {
-                                var7 = Std.int(var319 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                                var7 = Std.int(var319 * __cx7.pivot.centerFactorX);
                                 var7 = -var7;
                                 var48.x = var7;
-                                var7 = Std.int(var322 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                                var7 = Std.int(var322 * __cx7.pivot.centerFactorY);
                                 var7 = -var7;
                                 var48.y = var7;
                             }
                         }
                     }
                 } else {
-                    var319 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                    var322 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                    var319 = __cx7.rawTile.width;
+                    var322 = __cx7.rawTile.height;
                     var48 = new h2d.col.IPoint();
-                    var326 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                    var326 = __cx7.pivot;
                     if (!var326.isUndefined && !var326.usingFactor) {
-                        var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                        var7 = Std.int(__cx7.pivot.coordX);
                         var7 = -var7;
                         var48.x = var7;
-                        var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                        var7 = Std.int(__cx7.pivot.coordY);
                         var7 = -var7;
                         var48.y = var7;
                     } else {
-                        var336 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                        var336 = __cx7.pivot;
                         if (!var336.isUndefined && var336.usingFactor) {
-                            var7 = Std.int(var319 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                            var7 = Std.int(var319 * __cx7.pivot.centerFactorX);
                             var7 = -var7;
                             var48.x = var7;
-                            var7 = Std.int(var322 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                            var7 = Std.int(var322 * __cx7.pivot.centerFactorY);
                             var7 = -var7;
                             var48.y = var7;
                         }
                     }
                 }
             } else {
-                var319 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.width;
-                var322 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.height;
+                var319 = __cx7.rawTile.width;
+                var322 = __cx7.rawTile.height;
                 var48 = new h2d.col.IPoint();
-                var326 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                var326 = __cx7.pivot;
                 if (!var326.isUndefined && !var326.usingFactor) {
-                    var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordX);
+                    var7 = Std.int(__cx7.pivot.coordX);
                     var7 = -var7;
                     var48.x = var7;
-                    var7 = Std.int((switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.coordY);
+                    var7 = Std.int(__cx7.pivot.coordY);
                     var7 = -var7;
                     var48.y = var7;
                 } else {
-                    var336 = (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot;
+                    var336 = __cx7.pivot;
                     if (!var336.isUndefined && var336.usingFactor) {
-                        var7 = Std.int(var319 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorX);
+                        var7 = Std.int(var319 * __cx7.pivot.centerFactorX);
                         var7 = -var7;
                         var48.x = var7;
-                        var7 = Std.int(var322 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).pivot.centerFactorY);
+                        var7 = Std.int(var322 * __cx7.pivot.centerFactorY);
                         var7 = -var7;
                         var48.y = var7;
                     }
                 }
             }
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.dx = var48.x;
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.dy = var48.y;
-            var var355: Float = y2 - scaleY3 * (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, __param, _, _, _, _, _, _, _): __param; }).rawTile.height;
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, __param, _, _, _, _, _, _): __param; }).posChanged = true;
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, __param, _, _, _, _, _, _): __param; }).x = x2;
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, __param, _, _, _, _, _, _): __param; }).posChanged = true;
-            (switch (lightPart) { case __ClosureCtx_17676.Ctx(_, _, _, _, _, _, _, _, __param, _, _, _, _, _, _): __param; }).y = var355;
+            __cx7.rawTile.dx = var48.x;
+            __cx7.rawTile.dy = var48.y;
+            var var355: Float = y2 - scaleY3 * __cx7.rawTile.height;
+            __cx8.posChanged = true;
+            __cx8.x = x2;
+            __cx8.posChanged = true;
+            __cx8.y = var355;
         }
     }
 
-    public static function __anon_31615(cells: __ClosureCtx_17678, cellsContainer: Process): Void {
+    public static function __anon_31615(cells: Array<Dynamic>, __cx1: HSprite, cellsContainer: Process): Void {
         var var2: Int = 0;
         while (true) {
-            var length2: Int = (switch (cells) { case __ClosureCtx_17678.Ctx(__param, _): __param; }).length;
+            var length2: Int = cells.length;
             if (var2 >= length2) {
                 break;
             }
-            var c: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; } = (switch (cells) { case __ClosureCtx_17678.Ctx(__param, _): __param; })[var2];
+            var c: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; } = cells[var2];
             var2++;
             var cHs: HSprite = c.hs;
             var cScale: Float = c.scale;
@@ -8610,7 +8620,7 @@ class BiomeDisp extends LevelDisp {
             }
             var cHs4: HSprite = c.hs;
             var cellsContainerFtime: Float = cellsContainer.ftime;
-            var x2: Float = (switch (cells) { case __ClosureCtx_17678.Ctx(_, __param): __param; }).x;
+            var x2: Float = __cx1.x;
             var var51: Float = Math.cos(Std.int(cellsContainerFtime) / c.speedX);
             var var53: Float = var51 * c.rangeX;
             cHs4.posChanged = true;
@@ -8618,15 +8628,15 @@ class BiomeDisp extends LevelDisp {
         }
     }
 
-    public static function __anon_31616(py: __ClosureCtx_17685, ranges: Int, e: Int, this_: Int, xmin: Int, xmax: Float, ymin: Float, ymax: Float, pxmin: Float): Void {
-        (switch (py) { case __ClosureCtx_17685.Ctx(_, __param, _, _): __param; }).push({ xmin: ranges, xmax: e });
-        (switch (py) { case __ClosureCtx_17685.Ctx(_, _, _, __param): __param; }).onAddFloorJunk((switch (py) { case __ClosureCtx_17685.Ctx(_, _, __param, _): __param; }).entry, (switch (py) { case __ClosureCtx_17685.Ctx(_, _, __param, _): __param; }).px, (switch (py) { case __ClosureCtx_17685.Ctx(__param, _, _, _): __param; }), ranges, e, this_, xmin);
+    public static function __anon_31616(py: Int, __cx1: Array<Dynamic>, __cx2: { var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }; var px: Int; }, __cx3: BiomeDisp, ranges: Int, e: Int, this_: Int, xmin: Int, xmax: Float, ymin: Float, ymax: Float, pxmin: Float): Void {
+        __cx1.push({ xmin: ranges, xmax: e });
+        __cx3.onAddFloorJunk(__cx2.entry, __cx2.px, py, ranges, e, this_, xmin);
     }
 
-    public static function __anon_31618(deck: __ClosureCtx_17690, p: Int, e: Int, this_: Int, xmin: Int, xmax: Float, ymin: Float, ymax: Float, pxmin: Float): Void {
-        (switch (deck) { case __ClosureCtx_17690.Ctx(_, _, _, __param): __param; }).onAddWallJunk((switch (deck) { case __ClosureCtx_17690.Ctx(_, _, __param, _): __param; }), (switch (deck) { case __ClosureCtx_17690.Ctx(_, __param, _, _): __param; }).x, (switch (deck) { case __ClosureCtx_17690.Ctx(_, __param, _, _): __param; }).y, p, e, this_, xmin);
-        if ((switch (deck) { case __ClosureCtx_17690.Ctx(_, _, __param, _): __param; }).once) {
-            (switch (deck) { case __ClosureCtx_17690.Ctx(__param, _, _, _): __param; }).remove((switch (deck) { case __ClosureCtx_17690.Ctx(_, _, __param, _): __param; }));
+    public static function __anon_31618(deck: RandDeck, __cx1: h2d.col.Point, __cx2: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, __cx3: BiomeDisp, p: Int, e: Int, this_: Int, xmin: Int, xmax: Float, ymin: Float, ymax: Float, pxmin: Float): Void {
+        __cx3.onAddWallJunk(__cx2, __cx1.x, __cx1.y, p, e, this_, xmin);
+        if (__cx2.once) {
+            deck.remove(__cx2);
         }
     }
 }

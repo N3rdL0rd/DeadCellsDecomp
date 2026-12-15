@@ -88,7 +88,10 @@ class ArenaEntrance extends LoreManager {
         if (custId == "trevorcabinet" && (pr.Game.ME.user.itemMeta.hasRevealedItem("Trevor") || pr.Game.ME.user.itemMeta.hasUnlockedItem("Trevor"))) {
             return false;
         }
-        return !(custId == "syphastatue" && (pr.Game.ME.user.itemMeta.hasRevealedItem("Sypha") || pr.Game.ME.user.itemMeta.hasUnlockedItem("Sypha")));
+        if (custId == "syphastatue" && (pr.Game.ME.user.itemMeta.hasRevealedItem("Sypha") || pr.Game.ME.user.itemMeta.hasUnlockedItem("Sypha"))) {
+            return false;
+        }
+        return true;
     }
 
     public override function getCLID(): Int {

@@ -151,11 +151,11 @@ class PrisonRoof extends level.LevelStruct {
         super.createNode("Combat", null, null, null).set_parent(createNode2);
     }
 
-    public override function buildTriggeredDoors(cRooms: Array<Dynamic>): Void {
+    public override function buildTriggeredDoors(cRooms: Array<RoomNode>): Void {
         var var15: Bool;
-        super.buildTriggeredDoors(cast cRooms);
+        super.buildTriggeredDoors(cRooms);
         var cRooms1: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in (cast cRooms : Array<RoomNode>)) {
+        for (var10 in cRooms) {
             if (var10.flags & 8 == 0 && var10.flags & 16 == 0) {
                 cRooms1.push(var10);
             }
@@ -256,7 +256,7 @@ class PrisonRoof extends level.LevelStruct {
                 branchRooms.push(var135);
             }
         }
-        super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Heals }), 2, null, null, null, branchRooms);
+        super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 2, null, null, null, branchRooms);
         if (!this.user.itemMeta.hasRevealedItem("P_EasierCurse")) {
             var sRooms: Array<RoomNode> = ([] : Array<RoomNode>);
             for (var169 in this.all) {

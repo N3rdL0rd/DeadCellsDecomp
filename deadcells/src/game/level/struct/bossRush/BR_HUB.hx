@@ -28,10 +28,10 @@ class BR_HUB extends level.LevelStruct {
                 node = var12;
             }
             if (this.shouldHaveInterBoss()) {
-                node = super.createNode("MultiTreasure", null, null, null).addGenData(cast { brLegendaryMultiTreasure: game.bossRush.shouldHaveLegMultiTreasure() }).addAfter(node, null);
+                node = super.createNode("MultiTreasure", null, null, null).addGenData({ brLegendaryMultiTreasure: game.bossRush.shouldHaveLegMultiTreasure() }).addAfter(node, null);
                 node = super.createNode(null, "BR_ShopCorridor", null, null).addAfter(node, null);
-                super.createNode(null, "BR_ShopTop", null, "shop1").addGenData(cast { forcedMerchantType: MerchantType.Weapons }).branchTo(node, null);
-                super.createNode(null, "BR_ShopBot", null, "shop2").addGenData(cast { forcedMerchantType: MerchantType.Actives }).branchTo(node, null);
+                super.createNode(null, "BR_ShopTop", null, "shop1").addGenData({ forcedMerchantType: MerchantType.Weapons }).branchTo(node, null);
+                super.createNode(null, "BR_ShopBot", null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchTo(node, null);
                 node = super.createNode("SmallBlacksmith", null, null, "blackSmith").branchTo(node, null);
                 var12 = super.createNode("Healing", null, null, null).addAfter(node, null);
                 node = var12;
@@ -86,14 +86,14 @@ class BR_HUB extends level.LevelStruct {
                         }
                     }
                     if (!var28) {
-                        n.addGenData(cast { broken: true });
-                        n.addGenData(cast { flaskRefill: true });
+                        n.addGenData({ broken: true });
+                        n.addGenData({ flaskRefill: true });
                     }
                 case 2:
-                    n.addGenData(cast { broken: true });
-                    n.addGenData(cast { flaskRefill: true });
+                    n.addGenData({ broken: true });
+                    n.addGenData({ flaskRefill: true });
                 case 3:
-                    n.addGenData(cast { broken: true });
+                    n.addGenData({ broken: true });
                     var74 = 5;
                     lInfosFlagsProps2 = this.lInfos.flagsProps;
                     if (var74 != null) {
@@ -114,10 +114,10 @@ class BR_HUB extends level.LevelStruct {
                         }
                     }
                     if (var87) {
-                        n.addGenData(cast { flaskRefill: true });
+                        n.addGenData({ flaskRefill: true });
                     }
                 case 4:
-                    n.addGenData(cast { broken: true });
+                    n.addGenData({ broken: true });
             }
         }
     }

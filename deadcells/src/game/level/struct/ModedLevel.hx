@@ -36,9 +36,9 @@ class ModedLevel extends level.LevelStruct {
         }
     }
 
-    public override function buildTriggeredDoors(_combatRooms: Array<Dynamic>): Void {
-        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildTriggeredDoors(cast _combatRooms)) {
-            super.buildTriggeredDoors(cast _combatRooms);
+    public override function buildTriggeredDoors(_combatRooms: Array<RoomNode>): Void {
+        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildTriggeredDoors(_combatRooms)) {
+            super.buildTriggeredDoors(_combatRooms);
         }
     }
 

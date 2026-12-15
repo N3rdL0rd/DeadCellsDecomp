@@ -169,16 +169,16 @@ class PrisonStart extends level.LevelStruct {
         var var63: Null<Int>;
         var createNodePrisonHUB: ((String, String, Null<Int>, String) -> RoomNode) = function(type: String, templateId: String, group: Null<Int>, id: String): RoomNode {
         var node: RoomNode = this.createNode(type, templateId, group, id);
-        node.addGenData(cast { forcePauseTimer: true });
+        node.addGenData({ forcePauseTimer: true });
         node.addFlag(RoomFlag.NoLoot);
         return node;
     };
         var entrance: RoomNode = createNodePrisonHUB(null, "PZEntrance", null, null);
         super.getId("start").addZChild(entrance, null);
         var skinningDoor: RoomNode = createNodePrisonHUB(null, "PZTailor", null, null).addAfter(entrance, null);
-        var d: RoomNode = createNodePrisonHUB(null, "GenericZDoor_LongLR", null, null).addGenData(cast { zDoorType: ZDoorType.Conditional, specificBiome: "SkinningBiome" });
+        var d: RoomNode = createNodePrisonHUB(null, "GenericZDoor_LongLR", null, null).addGenData({ zDoorType: ZDoorType.Conditional, specificBiome: "SkinningBiome" });
         createNodePrisonHUB(null, "SkinningRoom", null, null).addAfter(d, null);
-        skinningDoor.addGenData(cast { zDoorType: ZDoorType.Conditional }).addZChild(d, null);
+        skinningDoor.addGenData({ zDoorType: ZDoorType.Conditional }).addZChild(d, null);
         var trainingDoor: RoomNode = createNodePrisonHUB(null, "PZTraining", null, null).addAfter(skinningDoor, null);
         var userStory: tool.StoryManager = this.user.story;
         if (userStory.counters.exists("BRUnlockPopUp")) {
@@ -188,13 +188,13 @@ class PrisonStart extends level.LevelStruct {
         }
         if (var63 == 1 || pr.Game.ME != null && cast(pr.Game.ME.getBiomeVisitCount("Throne"), Int) > 0 || cast(pr.Game.ME.getBiomeVisitCount("QueenArena"), Int) > 0) {
             var bossRushDoor: RoomNode = createNodePrisonHUB(null, "PZBossRush", null, null).addAfter(trainingDoor, null);
-            var bossRushEntrance: RoomNode = createNodePrisonHUB(null, "BossRushEntrance", null, null).addGenData(cast { zDoorType: ZDoorType.Conditional, specificBiome: "BossRushZone" });
+            var bossRushEntrance: RoomNode = createNodePrisonHUB(null, "BossRushEntrance", null, null).addGenData({ zDoorType: ZDoorType.Conditional, specificBiome: "BossRushZone" });
             var node: RoomNode = createNodePrisonHUB(null, "BossRushStatue", null, null).addAfter(bossRushEntrance, null);
             node = createNodePrisonHUB(null, "BossRushDoorSS", null, null).addAfter(node, null);
             node = createNodePrisonHUB(null, "BossRushDoorSH", null, null).addAfter(node, null);
             node = createNodePrisonHUB(null, "BossRushDoorLS", null, null).addAfter(node, null);
             node = createNodePrisonHUB(null, "BossRushDoorLH", null, null).addAfter(node, null);
-            bossRushDoor.addGenData(cast { zDoorType: ZDoorType.Conditional }).addZChild(bossRushEntrance, null);
+            bossRushDoor.addGenData({ zDoorType: ZDoorType.Conditional }).addZChild(bossRushEntrance, null);
             var subTp: RoomNode = createNodePrisonHUB(null, "PZReturn", null, null).addAfter(bossRushDoor, null);
         }
     }
@@ -224,9 +224,9 @@ class PrisonStart extends level.LevelStruct {
         super.createNode("Combat", null, 15, null).addBefore(null, "eSewer");
     }
 
-    public override function buildTriggeredDoors(cRooms: Array<Dynamic>): Void {
+    public override function buildTriggeredDoors(cRooms: Array<RoomNode>): Void {
         var var8: Bool;
-        super.buildTriggeredDoors(cast cRooms);
+        super.buildTriggeredDoors(cRooms);
         if (cRooms.length > 0) {
             var rng2: Rand = this.rng;
             var var14: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -351,21 +351,21 @@ class PrisonStart extends level.LevelStruct {
         }
         if (this.user.itemMeta.hasUnlockedItem("PokebombUnlock") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked("PokebombUnlock"))) {
             var minRoom: String = (this.nodes.exists("monster") ? "monster" : "start");
-            var branchBetween2: RoomNode = super.createNode(null, "SpecializedShopEntrance", null, null).addGenData(cast { forcePauseTimer: true }).branchBetween(minRoom, (["eCourt", "eSewer"] : Array<String>), 1, null);
-            var addGenData2: RoomNode = super.createNode(null, "SpecializedShopPoke", null, null).addGenData(cast { forcePauseTimer: true });
+            var branchBetween2: RoomNode = super.createNode(null, "SpecializedShopEntrance", null, null).addGenData({ forcePauseTimer: true }).branchBetween(minRoom, (["eCourt", "eSewer"] : Array<String>), 1, null);
+            var addGenData2: RoomNode = super.createNode(null, "SpecializedShopPoke", null, null).addGenData({ forcePauseTimer: true });
             addGenData2.set_parent(branchBetween2);
-            var addGenData3: RoomNode = super.createNode(null, "SpecializedShopMap", null, null).addGenData(cast { forcePauseTimer: true });
+            var addGenData3: RoomNode = super.createNode(null, "SpecializedShopMap", null, null).addGenData({ forcePauseTimer: true });
             addGenData3.set_parent(addGenData2);
             var r: RoomNode = addGenData3;
             if (!this.user.itemMeta.hasRevealedItem("PrisonerGold")) {
-                addGenData4 = super.createNode(null, "SpecializedShopSkin", null, null).addGenData(cast { forcePauseTimer: true });
+                addGenData4 = super.createNode(null, "SpecializedShopSkin", null, null).addGenData({ forcePauseTimer: true });
                 addGenData4.set_parent(addGenData3);
                 r = addGenData4;
             }
-            super.createNode("Teleport", null, null, "specShopTeleport").addGenData(cast { forcePauseTimer: true }).set_parent(r);
+            super.createNode("Teleport", null, null, "specShopTeleport").addGenData({ forcePauseTimer: true }).set_parent(r);
         }
         if (this.user.itemMeta.hasUnlockedItem("ArmoryUnlock") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked("ArmoryUnlock"))) {
-            super.createNode(null, "PrisonArmory", null, "armory").addAfter(null, "start").addGenData(cast { forcePauseTimer: true });
+            super.createNode(null, "PrisonArmory", null, "armory").addAfter(null, "start").addGenData({ forcePauseTimer: true });
         }
     }
 

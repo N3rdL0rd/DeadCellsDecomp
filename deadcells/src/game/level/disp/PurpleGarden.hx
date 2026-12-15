@@ -401,7 +401,7 @@ class PurpleGarden extends BiomeDisp {
     public override function parallaxHFill(p: ParallaxGroup, tiles: Array<Dynamic>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
         var newOnAdd: ((Float, Float, Int) -> Void) = onAdd;
         if (inf.name == "PGarden_FrontTower") {
-            newOnAdd = (__anon_33177).bind(__ClosureCtx_18764.Ctx(p, inf, onAdd, this), _, _, _);
+            newOnAdd = (function(__a0: Float, __a1: Float, __a2: Int): Void { __anon_33177(p, inf, onAdd, this, __a0, __a1, __a2); });
         }
         super.parallaxHFill(p, cast tiles, inf, rng, newOnAdd, y, null);
     }
@@ -559,7 +559,7 @@ class PurpleGarden extends BiomeDisp {
         var width: Int = xmax - xmin + 1;
         var margin: Int = 2;
         var padding: Int = 4;
-        this.fillHorizontalCentered(width, margin, padding, xmin, ymax, 0.5, 1.0, 0.9, ["columnTileBase"], setFlags, abortFlags, requiredFlags, group, (__anon_33178).bind(__ClosureCtx_18768.Ctx(ymin, setFlags, abortFlags, group, this), _, _, _, _, _));
+        this.fillHorizontalCentered(width, margin, padding, xmin, ymax, 0.5, 1.0, 0.9, ["columnTileBase"], setFlags, abortFlags, requiredFlags, group, (function(__a0: String, __a1: Int, __a2: Int, __a3: Int, __a4: Int): Void { __anon_33178(ymin, setFlags, abortFlags, group, this, __a0, __a1, __a2, __a3, __a4); }));
     }
 
     public function addAlcoves(z: DecoZone): Void {
@@ -1261,52 +1261,52 @@ class PurpleGarden extends BiomeDisp {
         }
     }
 
-    public static function __anon_33177(p: __ClosureCtx_18764, inf: Float, onAdd: Float, this_: Int): Void {
-        if ((switch (p) { case __ClosureCtx_18764.Ctx(_, _, __param, _): __param; }) != null) {
-            (switch (p) { case __ClosureCtx_18764.Ctx(_, _, __param, _): __param; })(inf, onAdd, this_);
+    public static function __anon_33177(p: ParallaxGroup, __cx1: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, __cx2: ((Float, Float, Int) -> Void), __cx3: PurpleGarden, inf: Float, onAdd: Float, this_: Int): Void {
+        if (__cx2 != null) {
+            __cx2(inf, onAdd, this_);
         }
-        var bounds2: h2d.col.Bounds = (switch (p) { case __ClosureCtx_18764.Ctx(__param, _, _, _): __param; }).bounds;
+        var bounds2: h2d.col.Bounds = p.bounds;
         var hei: Float = bounds2.yMax - bounds2.yMin - onAdd;
-        (switch (p) { case __ClosureCtx_18764.Ctx(_, _, _, __param): __param; }).placeTower(inf, onAdd, hei, (switch (p) { case __ClosureCtx_18764.Ctx(_, __param, _, _): __param; }).pivotX, (switch (p) { case __ClosureCtx_18764.Ctx(_, __param, _, _): __param; }).pivotY, (switch (p) { case __ClosureCtx_18764.Ctx(__param, _, _, _): __param; }));
+        __cx3.placeTower(inf, onAdd, hei, __cx1.pivotX, __cx1.pivotY, p);
     }
 
-    public static function __anon_33178(ymin: __ClosureCtx_18768, setFlags: String, abortFlags: Int, group: Int, this_: Int, _arg: Int): Void {
+    public static function __anon_33178(ymin: Int, __cx1: Int, __cx2: Int, __cx3: StaticGeometryGroup, __cx4: PurpleGarden, setFlags: String, abortFlags: Int, group: Int, this_: Int, _arg: Int): Void {
         var tileHeight: Int;
         var var70: Int;
-        var tileTop: h2d.Tile = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, __param, _): __param; }).getTile("columnTileTop", 0, 0.5, 1.0, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
+        var tileTop: h2d.Tile = __cx3.getTile("columnTileTop", 0, 0.5, 1.0, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
         var curPixY: Int = group - _arg;
         var nTry: Int = 0;
         while (true) {
             var var23: Int = curPixY - tileTop.height;
-            if ((switch (ymin) { case __ClosureCtx_18768.Ctx(__param, _, _, _, _): __param; }) * 24 >= var23) {
+            if (ymin * 24 >= var23) {
                 break;
             }
             if (nTry >= 100) {
                 break;
             }
-            var var55: StaticGeometryGroup = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, __param, _): __param; });
-            var var31: PurpleGarden = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, _, __param): __param; });
+            var var55: StaticGeometryGroup = __cx3;
+            var var31: PurpleGarden = __cx4;
             var rng2: Rand = var31.rng;
             var tile: h2d.Tile = var55.getTileRandom("columnTile", 0.5, 1.0, var31.rng.random, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
             nTry++;
             tileHeight = tile.height;
             var70 = curPixY - tileTop.height;
-            if (var70 - (switch (ymin) { case __ClosureCtx_18768.Ctx(__param, _, _, _, _): __param; }) * 24 >= tileHeight) {
-                var var74: PurpleGarden = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, _, __param): __param; });
-                var var75: StaticGeometryGroup = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, __param, _): __param; });
+            if (var70 - ymin * 24 >= tileHeight) {
+                var var74: PurpleGarden = __cx4;
+                var var75: StaticGeometryGroup = __cx3;
                 var var35: Float = abortFlags;
                 var var36: Float = curPixY;
-                var74.addPixelTile(var75, tile, var35, var36, (switch (ymin) { case __ClosureCtx_18768.Ctx(_, __param, _, _, _): __param; }), (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, __param, _, _): __param; }), null, null, null, null);
+                var74.addPixelTile(var75, tile, var35, var36, __cx1, __cx2, null, null, null, null);
                 curPixY -= tile.height;
             }
         }
         if (nTry >= 100) {
-            tool.log.LogUtils.logWarning("Number of tries over 100 in column placement for seed " + (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, _, __param): __param; }).level.map.seed, cast { fileName: "src/level/disp/PurpleGarden.hx", lineNumber: 309, className: "level.disp.PurpleGarden", methodName: "addColumnsInArea" });
+            tool.log.LogUtils.logWarning("Number of tries over 100 in column placement for seed " + __cx4.level.map.seed, cast { fileName: "src/level/disp/PurpleGarden.hx", lineNumber: 309, className: "level.disp.PurpleGarden", methodName: "addColumnsInArea" });
         }
-        var var90: PurpleGarden = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, _, __param): __param; });
-        var var91: StaticGeometryGroup = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, _, __param, _): __param; });
-        var var95: Null<Int> = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, __param, _, _, _): __param; });
-        var var96: Int = (switch (ymin) { case __ClosureCtx_18768.Ctx(_, _, __param, _, _): __param; });
+        var var90: PurpleGarden = __cx4;
+        var var91: StaticGeometryGroup = __cx3;
+        var var95: Null<Int> = __cx1;
+        var var96: Int = __cx2;
         var90.addPixelTile(var91, tileTop, abortFlags, curPixY, var95, var96, null, null, null, null);
     }
 }

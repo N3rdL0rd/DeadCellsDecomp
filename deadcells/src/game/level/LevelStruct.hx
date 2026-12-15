@@ -565,17 +565,17 @@ class LevelStruct {
         }
         if (this.lInfos.props.timedDoor != null) {
             door = this.createNode(type, templateId, group, null).addToList(doors, null);
-            door.addGenData(cast { zDoorType: ZDoorType.Timed(cast(this.lInfos.props.timedDoor, Float)) });
+            door.addGenData({ zDoorType: ZDoorType.Timed(cast(this.lInfos.props.timedDoor, Float)) });
             var n1001: RoomNode = this.createNode(null, "BaseZChallengeTreasure", null, null);
-            this.createNode("MultiTreasure", null, null, null).addGenData(cast { timedMultiTreasure: true }).set_parent(n1001);
+            this.createNode("MultiTreasure", null, null, null).addGenData({ timedMultiTreasure: true }).set_parent(n1001);
             this.addZChallengeContent(door, n1001);
         }
         if (this.lInfos.props.perfectKillsDoor != null) {
             door = this.createNode(type, templateId, group, null).addToList(doors, null);
             var n: Int = Std.int(cast(this.lInfos.props.perfectKillsDoor, Float) * Std.int(cast 60));
-            door.addGenData(cast { zDoorType: ZDoorType.PerfectKills(n) });
+            door.addGenData({ zDoorType: ZDoorType.PerfectKills(n) });
             var n1: RoomNode = this.createNode(null, "BaseZChallengeTreasure", null, null);
-            this.createNode("MultiTreasure", null, null, null).addGenData(cast { killsMultiTreasure: true }).set_parent(n1);
+            this.createNode("MultiTreasure", null, null, null).addGenData({ killsMultiTreasure: true }).set_parent(n1);
             this.addZChallengeContent(door, n1);
         }
         if (doors.length > 0) {
@@ -641,13 +641,13 @@ class LevelStruct {
             throw "Missing timed-door timer in CDB";
         }
         if (timedDoor != null) {
-            door = this.createNode("TimedDoor", null, null, "timed").addGenData(cast { mins: timedDoor });
+            door = this.createNode("TimedDoor", null, null, "timed").addGenData({ mins: timedDoor });
         } else {
-            door = this.createNode("TimedDoor", null, null, "timed").addGenData(cast { mins: this.lInfos.props.timedDoor });
+            door = this.createNode("TimedDoor", null, null, "timed").addGenData({ mins: this.lInfos.props.timedDoor });
         }
         var timedTreasure: RoomNode = this.createNode("TimedTreasure", null, null, null);
         timedTreasure.set_parent(door);
-        var r: RoomNode = this.createNode("MultiTreasure", null, null, null).addGenData(cast { timedMultiTreasure: true });
+        var r: RoomNode = this.createNode("MultiTreasure", null, null, null).addGenData({ timedMultiTreasure: true });
         r.set_parent(timedTreasure);
         if (this.lInfos.group != 1) {
             this.createNode("Teleport", null, null, null).set_parent(r);
@@ -1083,7 +1083,7 @@ class LevelStruct {
         }
     }
 
-    public function createRunicZDoor(zDoorGroup: Null<Int>, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>, beforeTargets: Array<Dynamic>): RoomNode {
+    public function createRunicZDoor(zDoorGroup: Null<Int>, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>, beforeTargets: Array<RoomNode>): RoomNode {
         var cross: RoomNode;
         var i: Int;
         var createNode3: RoomNode;
@@ -1116,13 +1116,13 @@ class LevelStruct {
                 clue = ZDoorContentClue.CExit;
             }
         }
-        var n: RoomNode = this.createNode("GenericZDoor", null, zDoorGroup, null).addGenData(cast { zDoorType: ZDoorType.BossRune(neededRunes) });
-        var start: RoomNode = this.createNode("GenericZDoor", null, null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(neededRunes) });
+        var n: RoomNode = this.createNode("GenericZDoor", null, zDoorGroup, null).addGenData({ zDoorType: ZDoorType.BossRune(neededRunes) });
+        var start: RoomNode = this.createNode("GenericZDoor", null, null, null).addGenData({ zDoorType: ZDoorType.BossRune(neededRunes) });
         if (this.lInfos.id == "Cemetery") {
-            start.addGenData(cast { specificBiome: "CemeteryInt" });
+            start.addGenData({ specificBiome: "CemeteryInt" });
         } else {
             if (this.lInfos.id == "StiltVillage") {
-                start.addGenData(cast { specificBiome: "StiltVillageInt" });
+                start.addGenData({ specificBiome: "StiltVillageInt" });
             }
         }
         var sub: RoomNode = start;
@@ -1230,7 +1230,7 @@ class LevelStruct {
     public function buildZChallengeDoors(): Void {
     }
 
-    public function buildTriggeredDoors(combatRooms: Array<Dynamic>): Void {
+    public function buildTriggeredDoors(combatRooms: Array<RoomNode>): Void {
     }
 
     public function finalize(): Void {
@@ -1252,7 +1252,7 @@ class LevelStruct {
                     if (exits.length <= 0) {
                         break;
                     }
-                    (this.rng.arraySplice((cast exits : Array<Dynamic>)) : RoomNode).addGenData(cast { locked: true });
+                    (this.rng.arraySplice((cast exits : Array<Dynamic>)) : RoomNode).addGenData({ locked: true });
                     n--;
                 }
             }

@@ -12,10 +12,10 @@ class TrainingDojo extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var spoilerDoor: RoomNode = super.createNode(null, "GenericZDoor_LR", null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(5), specificBiome: "Observatory" });
+        var spoilerDoor: RoomNode = super.createNode(null, "GenericZDoor_LR", null, null).addGenData({ zDoorType: ZDoorType.BossRune(5), specificBiome: "Observatory" });
         super.createNode(null, "TrainingSpoilerCorridor", null, null).addAfter(spoilerDoor, null);
-        var queenDoor: RoomNode = super.createNode(null, "TrainingQueenCorridor", null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(0), specificBiome: "LighthouseBottom" }).addFlag(RoomFlag.Outside);
-        var dookuBeastDoor: RoomNode = super.createNode(null, "TrainingDookuBeastCorridor", null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(0), specificBiome: "DookuCastle" }).addFlag(RoomFlag.Outside);
+        var queenDoor: RoomNode = super.createNode(null, "TrainingQueenCorridor", null, null).addGenData({ zDoorType: ZDoorType.BossRune(0), specificBiome: "LighthouseBottom" }).addFlag(RoomFlag.Outside);
+        var dookuBeastDoor: RoomNode = super.createNode(null, "TrainingDookuBeastCorridor", null, null).addGenData({ zDoorType: ZDoorType.BossRune(0), specificBiome: "DookuCastle" }).addFlag(RoomFlag.Outside);
         var createNode2: RoomNode = super.createNode(null, "TrainingEntrance", null, "start");
         var createNode3: RoomNode = super.createNode(null, "TrainingArmory", null, "armory");
         createNode3.set_parent(createNode2);
@@ -25,12 +25,12 @@ class TrainingDojo extends level.LevelStruct {
         bossRoom.set_parent(id);
         super.createNode(null, "TrainingBossCorridorQueen", null, "bossQueenRoom").set_parent(bossRoom);
         super.createNode(null, "TrainingBossCorridorDookuBeast", null, "bossDookuBeastRoom").set_parent(bossRoom);
-        var zDojoDoor: RoomNode = super.createNode(null, "TrainingDojoDoor", null, null).addGenData(cast { forcePauseTimer: true, zDoorType: ZDoorType.TrainingArena });
-        super.createNode(null, "TrainingDojoTransition", null, "mobsRoom").addGenData(cast { forcePauseTimer: true }).addAfter(zDojoDoor, null);
-        super.getId("mobsDoor").addGenData(cast { forcePauseTimer: true, zDoorType: ZDoorType.TrainingArena }).addZChild(zDojoDoor, null);
-        super.getId("bossRoom").addGenData(cast { zDoorType: ZDoorType.BossRune(5) }).addZChild(spoilerDoor, null);
-        super.getId("bossQueenRoom").addGenData(cast { zDoorType: ZDoorType.BossRune(0) }).addZChild(queenDoor, null);
-        super.getId("bossDookuBeastRoom").addGenData(cast { zDoorType: ZDoorType.BossRune(0) }).addZChild(dookuBeastDoor, null);
+        var zDojoDoor: RoomNode = super.createNode(null, "TrainingDojoDoor", null, null).addGenData({ forcePauseTimer: true, zDoorType: ZDoorType.TrainingArena });
+        super.createNode(null, "TrainingDojoTransition", null, "mobsRoom").addGenData({ forcePauseTimer: true }).addAfter(zDojoDoor, null);
+        super.getId("mobsDoor").addGenData({ forcePauseTimer: true, zDoorType: ZDoorType.TrainingArena }).addZChild(zDojoDoor, null);
+        super.getId("bossRoom").addGenData({ zDoorType: ZDoorType.BossRune(5) }).addZChild(spoilerDoor, null);
+        super.getId("bossQueenRoom").addGenData({ zDoorType: ZDoorType.BossRune(0) }).addZChild(queenDoor, null);
+        super.getId("bossDookuBeastRoom").addGenData({ zDoorType: ZDoorType.BossRune(0) }).addZChild(dookuBeastDoor, null);
         var mobsRoom: RoomNode = super.getId("mobsRoom");
         super.createNode(null, "TrainingDojoBig", null, null).set_parent(mobsRoom);
         super.createNode(null, "TrainingDojoClassic", null, null).set_parent(mobsRoom);

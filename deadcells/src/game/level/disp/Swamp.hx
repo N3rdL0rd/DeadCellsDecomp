@@ -1052,7 +1052,7 @@ class Swamp extends BiomeDisp {
 
     public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<Dynamic>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): ((Float, Null<Float>, Int) -> Void) {
         var var6: ((Float, Null<Float>, Int) -> Void);
-        var var4: ((Float, Float, Int) -> Void) = (__anon_33361).bind(__ClosureCtx_18895.Ctx(p, cast tiles, inf, this), _, _, _);
+        var var4: ((Float, Float, Int) -> Void) = (function(__a0: Float, __a1: Float, __a2: Int): Void { __anon_33361(p, cast tiles, inf, this, __a0, __a1, __a2); });
         var6 = var4;
         return var6;
     }
@@ -2328,26 +2328,26 @@ class Swamp extends BiomeDisp {
         insect.hbe.scaleX = (insect.dx > 0.0 ? -1.0 : 1.0);
     }
 
-    public static function __anon_33361(p: __ClosureCtx_18895, tiles: Float, inf: Float, this_: Int): Void {
+    public static function __anon_33361(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, __cx3: Swamp, tiles: Float, inf: Float, this_: Int): Void {
         var var62: String;
         var var63: Swamp;
         var levelSlib2: SpriteLib;
         var var68: Array<h2d.Tile>;
         var var29: LibGroup;
         var xOffset: Float;
-        var vTiles: Array<h2d.Tile> = cast (switch (p) { case __ClosureCtx_18895.Ctx(_, __param, _, _): __param; });
-        var props2: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = (switch (p) { case __ClosureCtx_18895.Ctx(_, _, __param, _): __param; }).props;
+        var vTiles: Array<h2d.Tile> = cast __cx1;
+        var props2: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = __cx2.props;
         if (props2.vFillAngle != null) {
             var var10: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-            var levelSlib: SpriteLib = (switch (p) { case __ClosureCtx_18895.Ctx(_, _, _, __param): __param; }).level.slib;
-            var var50: Swamp = (switch (p) { case __ClosureCtx_18895.Ctx(_, _, _, __param): __param; });
+            var levelSlib: SpriteLib = __cx3.level.slib;
+            var var50: Swamp = __cx3;
             var10[0] = levelSlib.getTile(var50.parallaxVFillName, this_, 0.0, 1.0, null);
             vTiles = cast hl.types.ArrayObj.alloc(var10);
         } else {
-            if ((switch (p) { case __ClosureCtx_18895.Ctx(_, _, _, __param): __param; }).parallaxVFillName != null) {
-                var62 = '${(switch (p) { case __ClosureCtx_18895.Ctx(_, _, _, __param): __param; }).parallaxVFillName}_${this_}_Top';
-                var63 = (switch (p) { case __ClosureCtx_18895.Ctx(_, _, _, __param): __param; });
-                levelSlib2 = (switch (p) { case __ClosureCtx_18895.Ctx(_, _, _, __param): __param; }).level.slib;
+            if (__cx3.parallaxVFillName != null) {
+                var62 = '${__cx3.parallaxVFillName}_${this_}_Top';
+                var63 = __cx3;
+                levelSlib2 = __cx3.level.slib;
                 var68 = ([] : Array<h2d.Tile>);
                 if (var62 == null) {
                     var29 = levelSlib2.currentGroup;
@@ -2360,12 +2360,12 @@ class Swamp extends BiomeDisp {
                 vTiles = cast var68;
             }
         }
-        var props3: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = (switch (p) { case __ClosureCtx_18895.Ctx(_, _, __param, _): __param; }).props;
+        var props3: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = __cx2.props;
         if (props3.vFillAngle != null) {
-            xOffset = -(switch (p) { case __ClosureCtx_18895.Ctx(_, __param, _, _): __param; })[this_].height * Math.tan(cast((switch (p) { case __ClosureCtx_18895.Ctx(_, _, __param, _): __param; }).props.vFillAngle, Float) * 0.01745329238);
+            xOffset = -__cx1[this_].height * Math.tan(cast(__cx2.props.vFillAngle, Float) * 0.01745329238);
         } else {
             xOffset = 0.0;
         }
-        (switch (p) { case __ClosureCtx_18895.Ctx(__param, _, _, _): __param; }).vfill(vTiles, tiles, inf - (switch (p) { case __ClosureCtx_18895.Ctx(_, __param, _, _): __param; })[this_].height, (switch (p) { case __ClosureCtx_18895.Ctx(__param, _, _, _): __param; }).bounds.yMin, null, (switch (p) { case __ClosureCtx_18895.Ctx(_, _, _, __param): __param; }).rng.random, null, xOffset);
+        p.vfill(vTiles, tiles, inf - __cx1[this_].height, p.bounds.yMin, null, __cx3.rng.random, null, xOffset);
     }
 }

@@ -24,8 +24,8 @@ class Ossuary extends level.LevelStruct {
             node.branchBetween("start", "mainExit", null, null);
         }
         super.createNode("BuyableTreasure", null, null, null).addBetween("start", "mainExit", null);
-        super.createNode("Shop", null, null, "shop1").addGenData(cast { forcedMerchantType: MerchantType.Weapons }).branchBetween("start", (["mainExit", "mainTreasure"] : Array<String>), null, null);
-        super.createNode("Shop", null, null, "shop2").addGenData(cast { forcedMerchantType: MerchantType.Actives }).branchBetween("start", (["mainExit", "mainTreasure"] : Array<String>), null, null);
+        super.createNode("Shop", null, null, "shop1").addGenData({ forcedMerchantType: MerchantType.Weapons }).branchBetween("start", (["mainExit", "mainTreasure"] : Array<String>), null, null);
+        super.createNode("Shop", null, null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchBetween("start", (["mainExit", "mainTreasure"] : Array<String>), null, null);
         for (node in super.createCursedChestNodes(0.1)) {
             node.addBetween("start", "mainExit", null);
         }
@@ -42,9 +42,7 @@ class Ossuary extends level.LevelStruct {
     }
 
     public override function createCross(id: String): RoomNode {
-        var longCpt2: Int = this.longCpt;
-        this.longCpt = longCpt2 - 1;
-        if (longCpt2 > 0) {
+        if (this.longCpt-- > 0) {
             return super.createNode("Corridor", null, 3, id);
         }
         return super.createCross(id);
@@ -52,9 +50,7 @@ class Ossuary extends level.LevelStruct {
 
     public override function _createTeleport(ref: RoomNode, group: Null<Int>): RoomNode {
         var var4: Null<Int>;
-        var longCpt2: Int = this.longCpt;
-        this.longCpt = longCpt2 - 1;
-        if (longCpt2 > 0) {
+        if (this.longCpt-- > 0) {
             var4 = 3;
         } else {
             var4 = group;
@@ -99,7 +95,7 @@ class Ossuary extends level.LevelStruct {
                 rooms.push(var188);
             }
         }
-        super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Heals }), 1, null, null, 23, rooms);
+        super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 1, null, null, 23, rooms);
         super.createRunicZDoor(null, super.createNode("Treasure", null, null, null), 2, null, 0, 23, rooms);
         var sRooms: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var223 in this.all) {

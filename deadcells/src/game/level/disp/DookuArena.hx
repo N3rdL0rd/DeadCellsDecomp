@@ -70,25 +70,25 @@ class DookuArena extends DynamicBiomeDisp {
         this.parralaxesPhase2 = ([] : Array<String>);
         this.allParallaxes = ([] : Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var p: Parallax; var pg: ParallaxGroup; }>);
         this.destroyedParralaxesPerPhase = ([] : Array<{ var destroyed: Bool; var pClean: String; var pDestroy: String; var phase: Int; }>);
-        this.fallingObjectParallax.push(cast { kind: "DBA_towerExtensionLeft", dissolve: false, randDepth: false });
-        this.fallingObjectParallax.push(cast { kind: "DBA_towerExtensionRight", dissolve: false, randDepth: false });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudLV0", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudLV1", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudLV2", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudRV0", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudRV1", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudRV2", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudWind0", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudWind1", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudWind2", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudWind3", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_cloudWind4", dissolve: false, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_arcBridgeLeft", dissolve: true, randDepth: false });
-        this.fallingObjectParallax.push(cast { kind: "DBA_arcBridgeRight", dissolve: true, randDepth: false });
-        this.fallingObjectParallax.push(cast { kind: "DBA_fallingStaires", dissolve: true, randDepth: true });
-        this.fallingObjectParallax.push(cast { kind: "DBA_fallingColumn", dissolve: true, randDepth: true });
-        this.destroyedParralaxesPerPhase.push(cast { pClean: "DA_archBack1", pDestroy: "DA_archBack1_destroyed", phase: 1, destroyed: false });
-        this.destroyedParralaxesPerPhase.push(cast { pClean: "DA_hotel", pDestroy: "DA_hotel_destroyed", phase: 2, destroyed: false });
+        this.fallingObjectParallax.push({ kind: "DBA_towerExtensionLeft", dissolve: false, randDepth: false });
+        this.fallingObjectParallax.push({ kind: "DBA_towerExtensionRight", dissolve: false, randDepth: false });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudLV0", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudLV1", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudLV2", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudRV0", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudRV1", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudRV2", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudWind0", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudWind1", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudWind2", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudWind3", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_cloudWind4", dissolve: false, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_arcBridgeLeft", dissolve: true, randDepth: false });
+        this.fallingObjectParallax.push({ kind: "DBA_arcBridgeRight", dissolve: true, randDepth: false });
+        this.fallingObjectParallax.push({ kind: "DBA_fallingStaires", dissolve: true, randDepth: true });
+        this.fallingObjectParallax.push({ kind: "DBA_fallingColumn", dissolve: true, randDepth: true });
+        this.destroyedParralaxesPerPhase.push({ pClean: "DA_archBack1", pDestroy: "DA_archBack1_destroyed", phase: 1, destroyed: false });
+        this.destroyedParralaxesPerPhase.push({ pClean: "DA_hotel", pDestroy: "DA_hotel_destroyed", phase: 2, destroyed: false });
         this.parralaxesPhase1.push("DA_sky");
         this.parralaxesPhase1.push("DA_stars");
         this.parralaxesPhase1.push("DA_scatter");
@@ -910,7 +910,7 @@ class DookuArena extends DynamicBiomeDisp {
         var pivot2: SpritePivot;
         var anim: AnimManager;
         var var191: Float;
-        this.allParallaxes.push(cast { inf: inf, p: p, pg: pg });
+        this.allParallaxes.push({ inf: inf, p: p, pg: pg });
         if (inf.props.scrollY != null) {
             var fallingObjFilter: Array<{ var dissolve: Bool; var kind: String; var randDepth: Bool; }> = ([] : Array<{ var dissolve: Bool; var kind: String; var randDepth: Bool; }>);
             for (var16 in this.fallingObjectParallax) {
@@ -962,7 +962,7 @@ class DookuArena extends DynamicBiomeDisp {
                 var135 = pX + cast(propsRange, Float) * random2 * (((Std.int(var126) & 1073741823) : Int) % 2 * 2 - 1);
                 p.posChanged = true;
                 p.x = var135;
-                this.fallingObject.push(cast { p: p, inf: inf, speed: (cast(inf.props.scrollY, Float) + Math.random() / 7.0) * depthFactor, data: fallingObjFilter[0] });
+                this.fallingObject.push({ p: p, inf: inf, speed: (cast(inf.props.scrollY, Float) + Math.random() / 7.0) * depthFactor, data: fallingObjFilter[0] });
             } else {
                 if (this.isAColumn(inf.name)) {
                     if (p.children[0] == null || this.getBmpChild(p) == null) {
@@ -1002,7 +1002,7 @@ class DookuArena extends DynamicBiomeDisp {
             }
         }
         if (inf.props.rotation != null && p != null) {
-            this.parallaxToRotate.push(cast { p: p, speed: inf.props.rotation });
+            this.parallaxToRotate.push({ p: p, speed: inf.props.rotation });
         }
     }
 

@@ -21,8 +21,8 @@ class PrisonCourtyard extends level.LevelStruct {
         var createNode2: RoomNode = super.createNode(null, "CTeleportGate", null, null);
         createNode2.set_parent(addFlag3);
         super.createExit("T_Ossuary", "COssuaryExit", null, "eOss").set_parent(createNode2);
-        super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Weapons }).branchBetween("start", "eRoof", null, null);
-        super.createNode("Shop", null, null, "shop2").addGenData(cast { forcedMerchantType: MerchantType.Actives }).branchBetween("start", "eRoof", null, null);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).branchBetween("start", "eRoof", null, null);
+        super.createNode("Shop", null, null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchBetween("start", "eRoof", null, null);
         super.createNode("TeleportGate", null, null, null).addBefore(null, "shop2");
         super.createNode("MultiTreasure", null, 2, null).addFlag(RoomFlag.Outside).addBetween("start", "eRoof", 2);
         var rng2: Rand = this.rng;

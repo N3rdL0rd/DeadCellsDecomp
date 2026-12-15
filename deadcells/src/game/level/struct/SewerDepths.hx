@@ -17,8 +17,8 @@ class SewerDepths extends level.LevelStruct {
         var createNode2: RoomNode = super.createNode(null, "SewerDepthsEntrance", null, "start");
         super.createExit("T_BeholderPit", "ExitLiftUp", null, "exit").set_parent(createNode2);
         var shopTypes: Array<MerchantType> = [MerchantType.Weapons, MerchantType.Actives];
-        super.createNode("Shop", null, null, "shop1").branchBetween("start", "exit", null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
-        super.createNode("Shop", null, null, "shop2").branchBetween("start", "exit", null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, "shop1").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, "shop2").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
         var rng3: Rand = this.rng;
         var var76: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var76;

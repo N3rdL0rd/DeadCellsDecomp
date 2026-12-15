@@ -97,14 +97,14 @@ class Cliff extends level.LevelStruct {
             addToList4 = setChildPriority2.addToList(cast this.verticalSpacers, null);
             setConstraint2 = addToList4.setConstraint(LinkConstraint.LeftOnly);
             turnRoom = setConstraint2.addBetween(branch.start, ([branch.end] : Array<String>), null);
-            addGenData2 = super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.LeftOnly).addGenData(cast { isCliffPath: true });
+            addGenData2 = super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.LeftOnly).addGenData({ isCliffPath: true });
             branchStart = branch.start;
             var96 = [nameTurnRoom];
             addGenData2.addBetween(branchStart, var96, null);
-            super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).addToList(cast this.loreHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addGenData(cast { isCliffPath: true }).addBetween(nameTurnRoom, ([branch.end] : Array<String>), null);
+            super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).addToList(cast this.loreHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addGenData({ isCliffPath: true }).addBetween(nameTurnRoom, ([branch.end] : Array<String>), null);
         }
-        this.addInside(super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Actives }).addToList(cast this.zDoorHost, null));
-        this.addInside(super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Weapons }).addToList(cast this.zDoorHost, null));
+        this.addInside(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives }).addToList(cast this.zDoorHost, null));
+        this.addInside(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).addToList(cast this.zDoorHost, null));
         this.addInside(super.createNode("Treasure", null, null, null).addToList(cast this.zDoorHost, null));
         this.addInside(super.createNode("CellTreasure", null, null, null).addToList(cast this.zDoorHost, null));
         for (node in super.createCursedChestNodes(0.1)) {
@@ -146,7 +146,7 @@ class Cliff extends level.LevelStruct {
             }
         }
         var parent: RoomNode = dh.getBest();
-        var entrance: RoomNode = super.createNode(null, "CL_Enigma", null, null).addBefore(parent, null).addGenData(cast { zDoorType: ZDoorType.CliffEnigma });
+        var entrance: RoomNode = super.createNode(null, "CL_Enigma", null, null).addBefore(parent, null).addGenData({ zDoorType: ZDoorType.CliffEnigma });
         var exit: RoomNode = super.createNode("GenericZDoor", null, null, null);
         super.createNode(null, "CL_EnigmaReward", null, null).set_parent(exit);
         entrance.addZChild(exit, null);

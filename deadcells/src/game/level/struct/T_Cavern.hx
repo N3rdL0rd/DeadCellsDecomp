@@ -11,6 +11,7 @@ class T_Cavern extends Transition {
     }
 
     public override function buildMainRooms(): RoomNode {
+        {
         var createNode2: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
         var createNode3: RoomNode = super.createNode("Collector", null, null, null);
         createNode3.set_parent(createNode2);
@@ -18,7 +19,11 @@ class T_Cavern extends Transition {
         createNode4.set_parent(createNode3);
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);
         createNode5.set_parent(createNode4);
-        super.createExit(this.lInfos.transitionTo, "ExitLiftCavern", null, "exit").set_parent(createNode5);
+        {
+            var exitNode: RoomNode = super.createExit(this.lInfos.transitionTo, "ExitLiftCavern", null, "exit");
+            exitNode.set_parent(createNode5);
+        }
+        }
         return super.getId("start");
     }
 

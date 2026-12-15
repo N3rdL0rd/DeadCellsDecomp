@@ -11,10 +11,15 @@ class T_BoatDock extends Transition {
     }
 
     public override function buildMainRooms(): RoomNode {
+        {
         var createNode2: RoomNode = super.createNode(null, "EntranceDown", null, "start");
         var createNode3: RoomNode = super.createNode("Collector", null, null, null);
         createNode3.set_parent(createNode2);
-        super.createExit(this.lInfos.transitionTo, "Exit_LR", null, "exit").set_parent(createNode3);
+        {
+            var exitNode: RoomNode = super.createExit(this.lInfos.transitionTo, "Exit_LR", null, "exit");
+            exitNode.set_parent(createNode3);
+        }
+        }
         return super.getId("start");
     }
 

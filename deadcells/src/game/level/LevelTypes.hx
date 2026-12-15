@@ -741,16 +741,13 @@ class Mob implements hxbit.Serializable {
         }
         this.lifeTier = var95;
         var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
+        var inPos9: Int = __ctx.inPos++;
         this.elite = input9.get(inPos9) != 0;
         var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        __ctx.inPos = inPos10 + 1;
+        var inPos10: Int = __ctx.inPos++;
         this.disableEliteSkill = input10.get(inPos10) != 0;
         var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        __ctx.inPos = inPos11 + 1;
+        var inPos11: Int = __ctx.inPos++;
         this.boss = input11.get(inPos11) != 0;
         var input12: haxe.io.Bytes = __ctx.input;
         var inPos12: Int = __ctx.inPos;
@@ -773,20 +770,16 @@ class Mob implements hxbit.Serializable {
         }
         this.loots = var16;
         var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
+        var inPos13: Int = __ctx.inPos++;
         this.inShrine = input13.get(inPos13) != 0;
         var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
+        var inPos14: Int = __ctx.inPos++;
         this.inEgg = input14.get(inPos14) != 0;
         var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        __ctx.inPos = inPos15 + 1;
+        var inPos15: Int = __ctx.inPos++;
         this.inStone = input15.get(inPos15) != 0;
         var input16: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        __ctx.inPos = inPos16 + 1;
+        var inPos16: Int = __ctx.inPos++;
         this.outOfStoneInstantly = input16.get(inPos16) != 0;
         var input17: haxe.io.Bytes = __ctx.input;
         var inPos17: Int = __ctx.inPos;
@@ -2039,8 +2032,7 @@ class Marker implements hxbit.Serializable {
         }
         this.color2 = var32;
         var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        __ctx.inPos = inPos20 + 1;
+        var inPos20: Int = __ctx.inPos++;
         this.ignoreTwitch = input20.get(inPos20) != 0;
         var input21: haxe.io.Bytes = __ctx.input;
         var inPos21: Int = __ctx.inPos;
@@ -2497,8 +2489,7 @@ class MerchantData implements hxbit.Serializable {
         }
         this.items = var9;
         var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
+        var inPos8: Int = __ctx.inPos++;
         this.isMimic = input8.get(inPos8) != 0;
     }
 }

@@ -31,8 +31,8 @@ class Distillery extends level.LevelStruct {
         var createNode3: RoomNode = super.createNode(null, "DistCorridorBreakableWall", null, null);
         createNode3.set_parent(createBranch2);
         super.createNode(null, "DistKey", null, "key").set_parent(createNode3);
-        this.createBranch(super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Actives }));
-        this.createBranch(super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Weapons }));
+        this.createBranch(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives }));
+        this.createBranch(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }));
         for (node in super.createCursedChestNodes(0.05)) {
             this.createBranch(node);
         }

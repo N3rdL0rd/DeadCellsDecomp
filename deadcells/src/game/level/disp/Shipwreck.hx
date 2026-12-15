@@ -280,7 +280,10 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         e.padding = 50;
         e.tickS = 0.3;
-        e.onUpdate = (__anon_33290).bind(__ClosureCtx_9109.Ctx(fx.torchFlame, e.x, e.y));
+        var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
+        var __cap1: Float = e.x;
+        var __cap2: Float = e.y;
+        e.onUpdate = (function(): Void { __anon_33290(__cap0, __cap1, __cap2); });
         var lmap5: LevelMap = this.lmap;
         var var70: DecoFlag = DecoFlag.WallUsed;
         var var209: Int = Std.int(px1 / 24);
@@ -3130,8 +3133,8 @@ class Shipwreck extends DynamicBiomeDisp {
         }
     }
 
-    public static function __anon_33290(f: __ClosureCtx_9109): Void {
-        (switch (f) { case __ClosureCtx_9109.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_9109.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_9109.Ctx(_, _, __param): __param; }), 16731392);
+    public static function __anon_33290(f: ((Float, Float, Int) -> Void), __cx1: Float, __cx2: Float): Void {
+        f(__cx1, __cx2, 16731392);
     }
 
     public static function __anon_33292(f: __ClosureCtx_18831): Void {

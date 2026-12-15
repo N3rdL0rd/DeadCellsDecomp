@@ -339,7 +339,7 @@ class Tumulus extends BiomeDisp {
         if (infos.props.alpha != null) {
             maxAlpha = cast(infos.props.alpha, Float);
         }
-        e.onUpdate = (__anon_33419).bind(__ClosureCtx_18943.Ctx(infos, e, maxAlpha, this));
+        e.onUpdate = (function(): Void { __anon_33419(infos, e, maxAlpha, this); });
         return e;
     }
 
@@ -2830,26 +2830,20 @@ class Tumulus extends BiomeDisp {
     public override function reloadRenderConf(): Void {
         var cbColor: h3d.Vector;
         var cloudColor2: h3d.Vector;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
                 cbColor = cb.color;
                 cloudColor2 = this.cloudColor;
-                x2 = cloudColor2.x;
                 cbColor.x = cloudColor2.x;
-                y2 = cloudColor2.y;
                 cbColor.y = cloudColor2.y;
-                z2 = cloudColor2.z;
                 cbColor.z = cloudColor2.z;
                 cbColor.w = cloudColor2.w;
             }
         }
     }
 
-    public static function __anon_33419(infos: __ClosureCtx_18943): Void {
-        (switch (infos) { case __ClosureCtx_18943.Ctx(_, _, _, __param): __param; }).level.fx.godRays((switch (infos) { case __ClosureCtx_18943.Ctx(_, _, _, __param): __param; }).godrayLayerSb, (switch (infos) { case __ClosureCtx_18943.Ctx(_, __param, _, _): __param; }), cast((switch (infos) { case __ClosureCtx_18943.Ctx(__param, _, _, _): __param; }).color, Int), (switch (infos) { case __ClosureCtx_18943.Ctx(_, _, __param, _): __param; }));
+    public static function __anon_33419(infos: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, __cx1: ParallaxEmitter, __cx2: Float, __cx3: Tumulus): Void {
+        __cx3.level.fx.godRays(__cx3.godrayLayerSb, __cx1, cast(infos.color, Int), __cx2);
     }
 }

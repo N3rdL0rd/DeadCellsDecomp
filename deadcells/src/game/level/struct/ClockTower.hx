@@ -21,8 +21,8 @@ class ClockTower extends level.LevelStruct {
         this.createNode("Corridor", null, null, null).addBefore(null, "exit").addToList(cast this.crosses, null);
         this.createNode("Corridor", null, null, null).addBefore(null, "exit").addToList(cast this.crosses, null);
         this.createNode("Corridor", null, null, null).addBefore(null, "exit").addToList(cast this.crosses, null);
-        this.addInBranch(this.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Actives }).addToList(null, cast this.importants));
-        this.addInBranch(this.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: MerchantType.Weapons }).addToList(null, cast this.importants));
+        this.addInBranch(this.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives }).addToList(null, cast this.importants));
+        this.addInBranch(this.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).addToList(null, cast this.importants));
         this.addInBranch(this.createNode("Treasure", null, null, null).addToList(null, cast this.importants));
         this.addInBranch(this.createNode("CellTreasure", null, null, null).addToList(null, cast this.importants));
         for (node in super.createCursedChestNodes(0.1)) {

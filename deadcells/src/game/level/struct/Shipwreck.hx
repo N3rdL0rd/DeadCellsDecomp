@@ -20,8 +20,8 @@ class Shipwreck extends level.LevelStruct {
         super.addRooms("Combat", null, 101, 6, "start", "mainExit", null);
         var node: RoomNode = super.createNode("Treasure", null, null, "mainTreasure1").branchBetween("start", "mainExit", 3, "cross1");
         node = super.createNode("Treasure", null, null, "mainTreasure2").branchBetween("start", "mainExit", 3, "cross2");
-        super.createNode("Shop", null, null, "shop1").addGenData(cast { forcedMerchantType: MerchantType.Weapons }).branchBetween("start", (["mainExit", "mainTreasure1", "mainTreasure2"] : Array<String>), null, "cross3");
-        super.createNode("Shop", null, null, "shop2").addGenData(cast { forcedMerchantType: MerchantType.Actives }).branchBetween("start", (["mainExit", "mainTreasure1", "mainTreasure2"] : Array<String>), null, "cross4");
+        super.createNode("Shop", null, null, "shop1").addGenData({ forcedMerchantType: MerchantType.Weapons }).branchBetween("start", (["mainExit", "mainTreasure1", "mainTreasure2"] : Array<String>), null, "cross3");
+        super.createNode("Shop", null, null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchBetween("start", (["mainExit", "mainTreasure1", "mainTreasure2"] : Array<String>), null, "cross4");
         if (!this.user.itemMeta.hasUnlockedItem("Trident")) {
             if (Std.random(2) == 1) {
                 super.createNode(null, "SW_TridentKey", null, "tridentKey").addBetween("start", "mainExit", 3);

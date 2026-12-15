@@ -336,7 +336,7 @@ class Greenhouse extends level.LevelStruct {
         super.createNode("Teleport", null, null, null).addAfter(super.getId("exit"), null);
         super.createNode("Teleport", null, null, null).addAfter(super.getId("rExit"), null);
         super.createNode("Teleport", null, null, null).addAfter(super.getId("pdExit"), null);
-        var getTransformableRooms: (Void -> Array<Dynamic>) = function(): Array<Dynamic> {
+        var getTransformableRooms: (Void -> Array<RoomNode>) = function(): Array<RoomNode> {
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var9 in this.all) {
             if (var9.group == 75 && var9.rType == "Combat" && var9.zChildren.length == 0 && var9.children.length > 1 && !this.nearTp(var9, null)) {
@@ -345,11 +345,11 @@ class Greenhouse extends level.LevelStruct {
         }
         return var1;
     };
-        var transformableRooms: Array<RoomNode> = cast getTransformableRooms();
+        var transformableRooms: Array<RoomNode> = getTransformableRooms();
         while (transformableRooms.length > 0) {
             var room: RoomNode = transformableRooms[0];
             room.rType = "Teleport";
-            transformableRooms = cast getTransformableRooms();
+            transformableRooms = getTransformableRooms();
         }
     }
 
@@ -378,8 +378,8 @@ class Greenhouse extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        this.replaceDeadEnd("Shop", null).addGenData(cast { forcedMerchantType: MerchantType.Weapons }).setUID("WeaponShop");
-        this.replaceDeadEnd("Shop", null).addGenData(cast { forcedMerchantType: MerchantType.Actives }).setUID("ActiveShop");
+        this.replaceDeadEnd("Shop", null).addGenData({ forcedMerchantType: MerchantType.Weapons }).setUID("WeaponShop");
+        this.replaceDeadEnd("Shop", null).addGenData({ forcedMerchantType: MerchantType.Actives }).setUID("ActiveShop");
         this.replaceDeadEnd("MultiTreasure", null).setUID("MultiTreasure");
         var rng2: Rand = this.rng;
         var var39: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -821,8 +821,8 @@ class Greenhouse extends level.LevelStruct {
         arg0Rng.seed = var15;
         return -calcTypeDistance2 + ((Std.int(var15) & 1073741823) : Int) % 10007 / 10007.0 * 5.0;
     };
-        var n: RoomNode = this.replaceDeadEnd("GenericZDoor", scorer).addGenData(cast { zDoorType: ZDoorType.BossRune(neededRunes) });
-        var start: RoomNode = super.createNode("GenericZDoor", null, null, null).addGenData(cast { zDoorType: ZDoorType.BossRune(neededRunes) });
+        var n: RoomNode = this.replaceDeadEnd("GenericZDoor", scorer).addGenData({ zDoorType: ZDoorType.BossRune(neededRunes) });
+        var start: RoomNode = super.createNode("GenericZDoor", null, null, null).addGenData({ zDoorType: ZDoorType.BossRune(neededRunes) });
         var sub: RoomNode = start;
         if (combatRooms == null) {
             var createNode2: RoomNode = super.createNode("Corridor", null, null, null);

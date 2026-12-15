@@ -23,7 +23,7 @@ class Castle extends level.LevelStruct {
         var var165: Null<Int>;
         this.zDoors = ([] : Array<RoomNode>);
         this.zBosses = ([] : Array<RoomNode>);
-        var addGenData2: RoomNode = super.createNode(null, "CastleEntrance", null, "start").addGenData(cast { specificBiome: "Castle" });
+        var addGenData2: RoomNode = super.createNode(null, "CastleEntrance", null, "start").addGenData({ specificBiome: "Castle" });
         super.createExit("T_Throne", "CastleExit", null, "end").set_parent(addGenData2);
         this.numHallway = cast(this.lInfos.props.numHallway, Int);
         var var52: Array<String> = ([] : Array<String>);
@@ -34,8 +34,8 @@ class Castle extends level.LevelStruct {
         Lib.shuffleArray((cast Castle.hallwayBiome : Array<Dynamic>), this.rng.random);
         this.branches = ["end"];
         var mTypes: Array<MerchantType> = [MerchantType.Actives, MerchantType.Weapons];
-        super.createNode("Shop", null, null, null).addBetween("start", this.branches, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast mTypes : Array<Dynamic>)) });
-        super.createNode("Shop", null, null, null).branchBetween("start", this.branches, null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast mTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, null).addBetween("start", this.branches, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast mTypes : Array<Dynamic>)) });
+        super.createNode("Shop", null, null, null).branchBetween("start", this.branches, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast mTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
         for (node in super.createCursedChestNodes(0.05)) {
             node.addBetween("start", "end", null);
         }
@@ -152,13 +152,12 @@ class Castle extends level.LevelStruct {
         mainEntrance.addZChild(start, null);
         var id2: RoomNode = mainExit.struct.getId(end.uid);
         var mainExitStruct: level.LevelStruct = mainExit.struct;
-        var zLinkId2: Int = mainExitStruct.zLinkId;
-        mainExitStruct.zLinkId = zLinkId2 + 1;
+        var zLinkId2: Int = mainExitStruct.zLinkId++;
         mainExit.zLinks.push(cast { id: zLinkId2, dest: id2, doorId: null, contentClue: null });
         id2.zLinks.push(cast { id: zLinkId2, dest: mainExit, doorId: null, contentClue: null });
         var biome: String = Castle.hallwayBiome.shift();
         Castle.hallwayBiome.push(biome);
-        start.addGenData(cast { specificBiome: biome });
+        start.addGenData({ specificBiome: biome });
         if (biome != null) {
             switch (biome) {
                 case "CastleAlchemy":
@@ -201,7 +200,7 @@ class Castle extends level.LevelStruct {
         }
     }
 
-    public override function buildTriggeredDoors(cRooms: Array<Dynamic>): Void {
+    public override function buildTriggeredDoors(cRooms: Array<RoomNode>): Void {
     }
 
     public override function addTeleports(): Void {

@@ -22,9 +22,9 @@ class Cavern extends level.LevelStruct {
         var shopTypes: Array<MerchantType> = [MerchantType.Actives, MerchantType.Actives, MerchantType.Weapons];
         var branches: Array<String> = ["end"];
         super.createNode("Treasure", null, null, null).branchBetween("start", "end", null, null).addToList(null, branches);
-        super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", "end", null, null).addToList(null, branches);
-        super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null).addToList(null, branches);
-        super.createNode("Shop", null, null, null).addGenData(cast { forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", "end", null, null).addToList(null, branches);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null).addToList(null, branches);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
         super.createNode("Combat", null, null, null).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
         super.createNode("Combat", null, null, null).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
         for (node in super.createCursedChestNodes(0.1)) {

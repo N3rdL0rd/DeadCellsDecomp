@@ -823,7 +823,7 @@ class Cliff extends DynamicBiomeDisp {
                     spriteName = spriteName + "Broken";
                 }
                 if (!abort) {
-                    this.addCompositeTile(spriteName, var509, var520, null, null, null, 0.5, 0.0, 786432, null, null, (__anon_32800).bind(__ClosureCtx_18429.Ctx(globalBigCuveId, placedCuves, this, zone, var509, var520, broken), _, _, _, _, _, _, _, _));
+                    this.addCompositeTile(spriteName, var509, var520, null, null, null, 0.5, 0.0, 786432, null, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void { __anon_32800(globalBigCuveId, placedCuves, this, zone, var509, var520, broken, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }));
                 }
             }
         }
@@ -1027,7 +1027,7 @@ class Cliff extends DynamicBiomeDisp {
         var var12: Null<Float> = 0.5;
         var var13: Null<Float> = 1.0;
         var var14: Null<Int> = 786432;
-        var var16: ((Int, Int, Int, Int, Float, Float, Float, Float) -> PointLight) = (__anon_32806).bind(__ClosureCtx_18440.Ctx(px, py, this), _, _, _, _, _, _, _, _);
+        var var16: ((Int, Int, Int, Int, Float, Float, Float, Float) -> PointLight) = (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): PointLight { return __anon_32806(px, py, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); });
         var18 = var16;
         super.addRandomPixelTile(groupBackWallProps2, "autopsyDesk", px, var10, var12, var13, var14, null, var18, null, null, null, null);
     }
@@ -1464,7 +1464,7 @@ class Cliff extends DynamicBiomeDisp {
                             var32 = 1.0;
                         }
                         var34 = 0.0;
-                        var37 = (__anon_32808).bind(__ClosureCtx_18447.Ctx(this, isCabled, dir), _, _, _, _, _, _, _, _);
+                        var37 = (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): en.deco.CliffCraneCage { return __anon_32808(this, isCabled, dir, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); });
                         var39 = var37;
                         if (dir == 1) {
                             var40 = TileFlipMode.None;
@@ -3153,7 +3153,7 @@ class Cliff extends DynamicBiomeDisp {
         if (var86 != null) {
             addTile = this.level.slib.getTile(spriteName + "_add", idFrame, pivotX, pivotY, flipMode);
         }
-        super.addPixelTile(groupMain, opaqueTile, pixelPosX, pixelPosY, setFlags, abortFlags, null, (__anon_32819).bind(__ClosureCtx_18472.Ctx(pixelPosX, pixelPosY, groupAlpha, groupAdd, onBounds, alphaTile, addTile, this), _, _, _, _, _, _, _, _), null, null);
+        super.addPixelTile(groupMain, opaqueTile, pixelPosX, pixelPosY, setFlags, abortFlags, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void { __anon_32819(pixelPosX, pixelPosY, groupAlpha, groupAdd, onBounds, alphaTile, addTile, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }), null, null);
     }
 
     public function addWater(): Void {
@@ -3471,15 +3471,15 @@ class Cliff extends DynamicBiomeDisp {
         }
     }
 
-    public static function __anon_32800(globalBigCuveId: __ClosureCtx_18429, placedCuves: Int, this_: Int, zone: Int, px: Int, py: Float, broken: Float, xmin: Float, xmax: Float): Void {
+    public static function __anon_32800(globalBigCuveId: Array<Int>, __cx1: Array<Dynamic>, __cx2: Cliff, __cx3: { var cxMax: Int; var cxMin: Int; var roof: Bool; }, __cx4: Float, __cx5: Float, __cx6: Bool, placedCuves: Int, this_: Int, zone: Int, px: Int, py: Float, broken: Float, xmin: Float, xmax: Float): Void {
         var xmid: Float = (this_ + placedCuves) / 2.0;
         var ymid: Float = (px + zone) / 2.0;
         var cxmid: Float = (broken + py) / 2.0;
         var cymid: Float = (xmax + xmin) / 2.0;
-        (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, __param, _, _, _, _, _): __param; }).push({ px: (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, _, _, __param, _, _): __param; }), py: (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, _, _, _, __param, _): __param; }) });
-        if (!(switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, _, _, _, _, __param): __param; })) {
-            (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).addDecoLight(xmid * 24.0, ymid * 24.0, "CliffBigCuve");
-            var levelFx: Fx = (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).level.fx;
+        __cx1.push({ px: __cx4, py: __cx5 });
+        if (!__cx6) {
+            __cx2.addDecoLight(xmid * 24.0, ymid * 24.0, "CliffBigCuve");
+            var levelFx: Fx = __cx2.level.fx;
             var e: Emitter = new Emitter("bigCliffCuve", 60);
             if (null != null) {
                 e.x = cast(null, Float);
@@ -3528,18 +3528,18 @@ class Cliff extends DynamicBiomeDisp {
             }
             e.setSize(broken - py, xmax - xmin);
             e.padding = 50;
-            var cuveId: Int = (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(__param, _, _, _, _, _, _): __param; })[0]++;
-            var glassX: Int = ((switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, _, __param, _, _, _): __param; }).roof ? 19 : 19);
-            var glassY: Int = ((switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, _, __param, _, _, _): __param; }).roof ? 67 : 67);
+            var cuveId: Int = globalBigCuveId[0]++;
+            var glassX: Int = (__cx3.roof ? 19 : 19);
+            var glassY: Int = (__cx3.roof ? 67 : 67);
             var glassWid: Int = 64;
             var glassHei: Int = 103;
-            (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/cliff_big_cuve_bubble.wav", hxd.res.Sound) : hxd.res.Sound), cxmid, cymid, 0.5);
+            __cx2.level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/cliff_big_cuve_bubble.wav", hxd.res.Sound) : hxd.res.Sound), cxmid, cymid, 0.5);
             e.onUpdate = () -> {
         var var12: Bool;
         var var51: CdInst;
-        var cd2: Cooldown = (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).cd;
+        var cd2: Cooldown = __cx2.cd;
         var var31: Int = 440401920 | (cuveId & 4194303);
-        var var33: Float = 0.03 * (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).cd.baseFps;
+        var var33: Float = 0.03 * __cx2.cd.baseFps;
         if (cd2.fastCheck.exists(var31)) {
             var12 = true;
         } else {
@@ -3576,7 +3576,7 @@ class Cliff extends DynamicBiomeDisp {
             var12 = false;
         }
         if (!var12) {
-            (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).level.fx.cliffCuveBubble(py + glassX, xmin + glassY, glassWid, glassHei, true, (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).sbFxBack, (switch (globalBigCuveId) { case __ClosureCtx_18429.Ctx(_, _, __param, _, _, _, _): __param; }).sbDisplaceBack);
+            __cx2.level.fx.cliffCuveBubble(py + glassX, xmin + glassY, glassWid, glassHei, true, __cx2.sbFxBack, __cx2.sbDisplaceBack);
         }
         return;
     };
@@ -3644,8 +3644,7 @@ class Cliff extends DynamicBiomeDisp {
             e.setSize(isBroken - hasCeiling, xmax - xmin);
             e.padding = 50;
             var var35: Array<Int> = (switch (arg0) { case __ClosureCtx_18435.Ctx(_, __param, _, _, _, _, _): __param; });
-            var cuveId: Int = var35[0];
-            var35[0] = cuveId + 1;
+            var cuveId: Int = var35[0]++;
             if ((switch (arg0) { case __ClosureCtx_18435.Ctx(_, _, _, _, _, __param, _): __param; })) {
                 if (Data.truelle == null) {
                     var39 = null;
@@ -3723,12 +3722,12 @@ class Cliff extends DynamicBiomeDisp {
         }
     }
 
-    public static function __anon_32806(px: __ClosureCtx_18440, py: Int, this_: Int, xmin: Int, xmax: Int, ymin: Float, ymax: Float, pxmin: Float, pxmax: Float): PointLight {
-        (switch (px) { case __ClosureCtx_18440.Ctx(_, _, __param): __param; }).lightPoints.push(new tool.CPoint(Std.int((switch (px) { case __ClosureCtx_18440.Ctx(__param, _, _): __param; })), (switch (px) { case __ClosureCtx_18440.Ctx(_, __param, _): __param; })));
+    public static function __anon_32806(px: Float, __cx1: Int, __cx2: Cliff, py: Int, this_: Int, xmin: Int, xmax: Int, ymin: Float, ymax: Float, pxmin: Float, pxmax: Float): PointLight {
+        __cx2.lightPoints.push(new tool.CPoint(Std.int(px), __cx1));
         var flameX: Float = ymin + 97.0;
         var flameY: Float = pxmax - 48.0;
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-        var sbAddWalls2: HSpriteBatch = (switch (px) { case __ClosureCtx_18440.Ctx(_, _, __param): __param; }).sbAddWalls;
+        var sbAddWalls2: HSpriteBatch = __cx2.sbAddWalls;
         if (sbAddWalls2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
             sbAddWalls2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
         }
@@ -3749,7 +3748,7 @@ class Cliff extends DynamicBiomeDisp {
             }
         }
         light_._animManager.play("fxCliffCandle_0/fxCliffCandle_0", 99999, null);
-        (switch (px) { case __ClosureCtx_18440.Ctx(_, _, __param): __param; }).lightFX.push(light_);
+        __cx2.lightFX.push(light_);
         var light_Pivot2: SpritePivot = light_.pivot;
         light_Pivot2.centerFactorX = 0.5;
         light_Pivot2.centerFactorY = 0.5;
@@ -3782,16 +3781,16 @@ class Cliff extends DynamicBiomeDisp {
             }
         }
         light_._animManager.unsync();
-        return (switch (px) { case __ClosureCtx_18440.Ctx(_, _, __param): __param; }).addDecoLight(flameX, flameY, "CliffDeskCandle");
+        return __cx2.addDecoLight(flameX, flameY, "CliffDeskCandle");
     }
 
-    public static function __anon_32808(arg0: __ClosureCtx_18447, isCabled: Int, dir: Int, xmin: Int, xmax: Int, ymin: Float, ymax: Float, pxmin: Float, pxmax: Float): en.deco.CliffCraneCage {
+    public static function __anon_32808(arg0: Cliff, __cx1: Bool, __cx2: Int, isCabled: Int, dir: Int, xmin: Int, xmax: Int, ymin: Float, ymax: Float, pxmin: Float, pxmax: Float): en.deco.CliffCraneCage {
         var var9: Float;
         var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var var21: Array<Float>;
         var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var var47: Array<Float>;
-        if ((switch (arg0) { case __ClosureCtx_18447.Ctx(_, _, __param): __param; }) == 1) {
+        if (__cx2 == 1) {
             var9 = ymax;
         } else {
             var9 = ymin;
@@ -3801,7 +3800,7 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             var13 = Data.truelle.byId.get("CliffCrane");
         }
-        var var20: Float = (switch (arg0) { case __ClosureCtx_18447.Ctx(_, _, __param): __param; });
+        var var20: Float = __cx2;
         if (var13 == null) {
             var21 = null;
         } else {
@@ -3819,9 +3818,9 @@ class Cliff extends DynamicBiomeDisp {
             var47 = var22.value1;
         }
         var chainPy: Float = pxmin + var47[1];
-        var level2: pr.Level = (switch (arg0) { case __ClosureCtx_18447.Ctx(__param, _, _): __param; }).level;
+        var level2: pr.Level = arg0.level;
         var var58: Int = 4 + Std.random(3);
-        var cliffCraneCage: en.deco.CliffCraneCage = new en.deco.CliffCraneCage(level2, chainPx, chainPy, (switch (arg0) { case __ClosureCtx_18447.Ctx(_, __param, _): __param; }), var58 * 24);
+        var cliffCraneCage: en.deco.CliffCraneCage = new en.deco.CliffCraneCage(level2, chainPx, chainPy, __cx1, var58 * 24);
         cliffCraneCage.init();
         return cliffCraneCage;
     }
@@ -3869,15 +3868,15 @@ class Cliff extends DynamicBiomeDisp {
         }
     }
 
-    public static function __anon_32819(pixelPosX: __ClosureCtx_18472, pixelPosY: Int, groupAlpha: Int, groupAdd: Int, onBounds: Int, alphaTile: Float, addTile: Float, this_: Float, xmin: Float): Void {
-        if ((switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, _, __param, _, _): __param; }) != null) {
-            (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, _, _, _, __param): __param; }).addPixelTile((switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, __param, _, _, _, _, _): __param; }), (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, _, __param, _, _): __param; }), (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(__param, _, _, _, _, _, _, _): __param; }), (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, __param, _, _, _, _, _, _): __param; }), null, null, null, null, null, null);
+    public static function __anon_32819(pixelPosX: Float, __cx1: Float, __cx2: StaticGeometryGroup, __cx3: StaticGeometryGroup, __cx4: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void), __cx5: h2d.Tile, __cx6: h2d.Tile, __cx7: Cliff, pixelPosY: Int, groupAlpha: Int, groupAdd: Int, onBounds: Int, alphaTile: Float, addTile: Float, this_: Float, xmin: Float): Void {
+        if (__cx5 != null) {
+            __cx7.addPixelTile(__cx2, __cx5, pixelPosX, __cx1, null, null, null, null, null, null);
         }
-        if ((switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, _, _, __param, _): __param; }) != null) {
-            (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, _, _, _, __param): __param; }).addPixelTile((switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, __param, _, _, _, _): __param; }), (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, _, _, __param, _): __param; }), (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(__param, _, _, _, _, _, _, _): __param; }), (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, __param, _, _, _, _, _, _): __param; }), null, null, null, null, null, null);
+        if (__cx6 != null) {
+            __cx7.addPixelTile(__cx3, __cx6, pixelPosX, __cx1, null, null, null, null, null, null);
         }
-        if ((switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, __param, _, _, _): __param; }) != null) {
-            (switch (pixelPosX) { case __ClosureCtx_18472.Ctx(_, _, _, _, __param, _, _, _): __param; })(pixelPosY, groupAlpha, groupAdd, onBounds, alphaTile, addTile, this_, xmin);
+        if (__cx4 != null) {
+            __cx4(pixelPosY, groupAlpha, groupAdd, onBounds, alphaTile, addTile, this_, xmin);
         }
     }
 

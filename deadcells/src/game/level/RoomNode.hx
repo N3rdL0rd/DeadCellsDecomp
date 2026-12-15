@@ -211,10 +211,9 @@ class RoomNode {
         c.set_parent(this);
         var id2: RoomNode = this.struct.getId(c.uid);
         var struct2: level.LevelStruct = this.struct;
-        var zLinkId2: Int = struct2.zLinkId;
-        struct2.zLinkId = zLinkId2 + 1;
-        this.zLinks.push(cast { id: zLinkId2, dest: id2, doorId: null, contentClue: clue });
-        id2.zLinks.push(cast { id: zLinkId2, dest: this, doorId: null, contentClue: clue });
+        var zLinkId2: Int = struct2.zLinkId++;
+        this.zLinks.push({ id: zLinkId2, dest: id2, doorId: null, contentClue: clue });
+        id2.zLinks.push({ id: zLinkId2, dest: this, doorId: null, contentClue: clue });
         return this;
     }
 

@@ -51,8 +51,8 @@ class AncientTemple extends level.LevelStruct {
             }
             super.createRunicZDoor(null, super.createExit("T_Cavern", null, null, null), 2, null, 0, null, null).set_parent(r);
         }
-        super.createNode("Shop", null, null, "shop1").addGenData(cast { forcedMerchantType: MerchantType.Weapons }).branchOrAddBetween(this.rng, "start", "eCrypt", 2);
-        super.createNode("Shop", null, null, "shop2").addGenData(cast { forcedMerchantType: MerchantType.Actives }).branchOrAddBetween(this.rng, "start", "eClock", 2);
+        super.createNode("Shop", null, null, "shop1").addGenData({ forcedMerchantType: MerchantType.Weapons }).branchOrAddBetween(this.rng, "start", "eCrypt", 2);
+        super.createNode("Shop", null, null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchOrAddBetween(this.rng, "start", "eClock", 2);
         super.createNode("Treasure", null, 49, null).branchOrAddBetween(this.rng, "start", "eCrypt", 2);
         var node: RoomNode = null;
         for (node_it in super.createCursedChestNodes(1.0)) {

@@ -17,13 +17,18 @@ class T_Throne extends Transition {
             createNode2.set_parent(startNode);
             startNode = createNode2;
         }
+        {
         var createNode3: RoomNode = super.createNode("Collector", null, null, null);
         createNode3.set_parent(startNode);
         var createNode4: RoomNode = super.createNode(null, "PerkShop", null, null);
         createNode4.set_parent(createNode3);
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);
         createNode5.set_parent(createNode4);
-        super.createExit(this.lInfos.transitionTo, "Exit_LR", null, "exit").set_parent(createNode5);
+        {
+            var exitNode: RoomNode = super.createExit(this.lInfos.transitionTo, "Exit_LR", null, "exit");
+            exitNode.set_parent(createNode5);
+        }
+        }
         return super.getId("start");
     }
 

@@ -24,7 +24,10 @@ class T_Castle extends Transition {
         createNode4.set_parent(createNode3);
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);
         createNode5.set_parent(createNode4);
-        super.createExit("Castle", "Exit_LR", null, "exit").set_parent(createNode5);
+        {
+            var exitNode: RoomNode = super.createExit("Castle", "Exit_LR", null, "exit");
+            exitNode.set_parent(createNode5);
+        }
         var userStory: tool.StoryManager = this.user.story;
         if (userStory.counters.exists("metHotK")) {
             var56 = userStory.counters.get("metHotK");
@@ -53,7 +56,10 @@ class T_Castle extends Transition {
         if (metHotk || purpleQuestDone) {
             var corridor: RoomNode = super.createNode("Corridor", null, null, null).addBefore(super.getId("exit"), null);
             if (metHotk) {
-                super.createExit("Distillery", null, null, null).set_parent(corridor);
+                {
+                    var exitNode: RoomNode = super.createExit("Distillery", null, null, null);
+                    exitNode.set_parent(corridor);
+                }
             }
             if (purpleQuestDone && !tool.utils.GameUtils.haveVisitedBiome("DookuCastle")) {
                 this.createZDoorToDookuCastle().set_parent(corridor);
@@ -96,7 +102,7 @@ class T_Castle extends Transition {
         var startBranch: RoomNode = super.createNode(null, "GenericZDoor_LongLR", null, null);
         var dockRoom: RoomNode = super.createExit("Shipwreck", "DockToShipwreck", null, null).addFlag(RoomFlag.Outside);
         dockRoom.set_parent(startBranch);
-        startBranch.addGenData(cast { specificBiome: "Cliff" });
+        startBranch.addGenData({ specificBiome: "Cliff" });
         var zDoor: RoomNode = super.createNode(null, "CastleTransitionToDock", null, null);
         zDoor.addZChild(startBranch, null);
         return zDoor;
@@ -106,7 +112,7 @@ class T_Castle extends Transition {
         var startNode: RoomNode = super.createNode(null, "GenericZDoor_LR", null, null);
         var exit: RoomNode = super.createExit("DookuCastleHard", "CastleDookuArena", null, null);
         exit.set_parent(startNode);
-        startNode.addGenData(cast { specificBiome: "DookuCastle" });
+        startNode.addGenData({ specificBiome: "DookuCastle" });
         var zDoor: RoomNode = super.createNode("GenericZDoor", null, null, null);
         zDoor.addZChild(startNode, null);
         return zDoor;

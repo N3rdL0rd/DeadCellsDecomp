@@ -11,6 +11,7 @@ class T_Cemetery extends Transition {
     }
 
     public override function buildMainRooms(): RoomNode {
+        {
         var createNode2: RoomNode = super.createNode("Entrance", null, null, "start");
         var createNode3: RoomNode = super.createNode("Collector", null, null, null);
         createNode3.set_parent(createNode2);
@@ -18,7 +19,11 @@ class T_Cemetery extends Transition {
         createNode4.set_parent(createNode3);
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);
         createNode5.set_parent(createNode4);
-        super.createExit(this.lInfos.transitionTo, null, null, "exit").set_parent(createNode5);
+        {
+            var exitNode: RoomNode = super.createExit(this.lInfos.transitionTo, null, null, "exit");
+            exitNode.set_parent(createNode5);
+        }
+        }
         return super.getId("start");
     }
 

@@ -682,7 +682,7 @@ class Cemetery extends BiomeDisp {
         }
         stack.sort((a, b) -> a - b);
         horizonY = (stack[Std.int(stack.length * 0.75)] + 1) * 24;
-        var addWillos: ((Float, Float, Float) -> Void) = (__anon_32797).bind(__ClosureCtx_18419.Ctx(outPlats, horizonY, this), _, _, _);
+        var addWillos: ((Float, Float, Float) -> Void) = (function(__a0: Float, __a1: Float, __a2: Float): Void { __anon_32797(outPlats, horizonY, this, __a0, __a1, __a2); });
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -942,19 +942,13 @@ class Cemetery extends BiomeDisp {
     public override function reloadRenderConf(): Void {
         var cbColor: h3d.Vector;
         var cloudColor2: h3d.Vector;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
                 cbColor = cb.color;
                 cloudColor2 = this.cloudColor;
-                x2 = cloudColor2.x;
                 cbColor.x = cloudColor2.x;
-                y2 = cloudColor2.y;
                 cbColor.y = cloudColor2.y;
-                z2 = cloudColor2.z;
                 cbColor.z = cloudColor2.z;
                 cbColor.w = cloudColor2.w;
             }
@@ -996,22 +990,22 @@ class Cemetery extends BiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
 
-    public static function __anon_32797(outPlats: __ClosureCtx_18419, horizonY: Float, this_: Float, fromDepth: Float): Void {
-        var highest: Int = (switch (outPlats) { case __ClosureCtx_18419.Ctx(_, __param, _): __param; }) - 192;
+    public static function __anon_32797(outPlats: Array<Dynamic>, __cx1: Int, __cx2: Cemetery, horizonY: Float, this_: Float, fromDepth: Float): Void {
+        var highest: Int = __cx1 - 192;
         var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
         var var50: Int = 0;
         while (true) {
-            var length2: Int = (switch (outPlats) { case __ClosureCtx_18419.Ctx(__param, _, _): __param; }).length;
+            var length2: Int = outPlats.length;
             if (var50 >= length2) {
                 break;
             }
-            var plat: DecoPlatform = (switch (outPlats) { case __ClosureCtx_18419.Ctx(__param, _, _): __param; })[var50];
+            var plat: DecoPlatform = outPlats[var50];
             var50++;
             var var9: Int = plat.cy;
             if (plat.cy * 24 < highest) {
                 continue;
             }
-            var rng2: Rand = (switch (outPlats) { case __ClosureCtx_18419.Ctx(_, _, __param): __param; }).rng;
+            var rng2: Rand = __cx2.rng;
             var seed2: Float = rng2.seed;
             var var56: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var56;
@@ -1019,8 +1013,8 @@ class Cemetery extends BiomeDisp {
             var9 = var9 & 1073741823;
             var9 = var9 % 10007;
             var scrollX: Float = (this_ - horizonY) * (var9 / 10007.0) + horizonY;
-            var p: Parallax = (switch (outPlats) { case __ClosureCtx_18419.Ctx(_, _, __param): __param; }).createParallax(Const.DP_BACKGROUND, scrollX, 1.0);
-            var rng3: Rand = (switch (outPlats) { case __ClosureCtx_18419.Ctx(_, _, __param): __param; }).rng;
+            var p: Parallax = __cx2.createParallax(Const.DP_BACKGROUND, scrollX, 1.0);
+            var rng3: Rand = __cx2.rng;
             var platCx: Float = plat.cx;
             var9 = plat.cx;
             var var67: Float = plat.cx + plat.wid;
@@ -1035,7 +1029,7 @@ class Cemetery extends BiomeDisp {
             var9 = plat.cy + 1;
             var9 *= 24;
             var min2: Float = Math.min(var9, fromDepth);
-            var rng4: Rand = (switch (outPlats) { case __ClosureCtx_18419.Ctx(_, _, __param): __param; }).rng;
+            var rng4: Rand = __cx2.rng;
             var seed4: Float = rng4.seed;
             var var87: Float = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = var87;

@@ -19,9 +19,9 @@ class BR_Struct extends level.LevelStruct {
                 zDoor.addFlag(RoomFlag.Outside);
             }
             if (cast(pr.Game.ME.bossRush.currentBossRushData.bossData.props.teleportExit, Bool)) {
-                zDoor.addGenData(cast { zDoorType: ZDoorType.BossRushTeleport });
+                zDoor.addGenData({ zDoorType: ZDoorType.BossRushTeleport });
             }
-            var start: RoomNode = super.createNode(null, "GenericZDoor_LR", null, null).addGenData(cast { specificBiome: "BossRushZone", zDoorLock: true });
+            var start: RoomNode = super.createNode(null, "GenericZDoor_LR", null, null).addGenData({ specificBiome: "BossRushZone", zDoorLock: true });
             var perkNode: RoomNode = super.createNode(null, "BossRushPerk", null, null).addAfter(start, null);
             super.createExit(pr.Game.ME.bossRush.getNextLevelId(), "Exit_LR", null, null).addAfter(perkNode, null);
             zDoor.addZChild(start, null);

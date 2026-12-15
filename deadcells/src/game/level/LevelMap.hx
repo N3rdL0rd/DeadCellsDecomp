@@ -4447,8 +4447,7 @@ class LevelMap implements hxbit.Serializable {
                 stack.v = var53;
             }
             var stackV: Array<Int> = stack.v;
-            var stackLength: Int = stack.length;
-            stack.length = stackLength + 1;
+            var stackLength: Int = stack.length++;
             stackV[stackLength] = var38;
         }
         while (stack.length != 0) {
