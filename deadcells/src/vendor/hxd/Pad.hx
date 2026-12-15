@@ -16,6 +16,8 @@ class Pad {
     public var buttons: Array<Dynamic>;
     public var values: Array<Float>;
     public var prevButtons: Array<Dynamic>;
+    public dynamic function onDisconnect(): Void {
+    }
     public var d: sdl.GameController;
 
     public function new() {
@@ -211,6 +213,4 @@ class Pad {
         }
     }
 
-    public dynamic function onDisconnect(): Void {
-    }
 }
