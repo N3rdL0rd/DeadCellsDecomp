@@ -267,10 +267,10 @@ class Const {
 
     public static function getCooldownReduction(tier: Int): Float {
         var var5: Float;
-        if ((cast 20) < tier) {
-            var5 = 1.0;
+        if (20 >= tier) {
+            var5 = Math.pow(tier / 20, 0.33);
         } else {
-            var5 = Math.pow(tier / (cast 20), 0.33);
+            var5 = 1.0;
         }
         return 0.8 * var5;
     }
@@ -628,7 +628,11 @@ class Const {
         Const.SCALE_FACTORS_CACHES = new haxe.ds.StringMap<Dynamic>();
         var idx: Int = 0;
         var tid_src = ["Brutality", "Tactic", "Survival"];
-        for (tid in tid_src) {
+        var varArr0_631 = tid_src;
+        var varI0_631: Int = 0;
+        while (true) {
+            if (varI0_631 >= varArr0_631.length) break;
+            var tid = varArr0_631[varI0_631++];
             var15 = ([] : Array<Float>);
             if (n > 0) {
                 var15[n - 1] = cast(null, Float);
@@ -765,7 +769,7 @@ class Const {
     }
 
     public static function scaleMoneyToTier(price: Float, tier: Int, pretty: Null<Bool> = false): Int {
-        var var4: Float = price + (cast 100) * (tier - 1);
+        var var4: Float = price + 100 * (tier - 1);
         var p: Int = Std.int((var4 > 0.0 ? var4 + 0.5 : (var4 < 0.0 ? var4 - 0.5 : 0.0)));
         if (cast(pretty, Bool)) {
             return Const.prettifyPrice(p);

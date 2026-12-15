@@ -1,13 +1,5 @@
 // This file has been completely decompiled.
 class PassivePower extends Power {
-    public static var __clid: Int = hxbit.Serializer.registerClass(PassivePower);
-
-    public function new(owner: Entity, item: tool.InventItem) {
-        super(owner, item);
-        super.setDurationS(99999.0);
-        this.init();
-    }
-
     public static function create(o: en.Hero, i: tool.InventItem): PassivePower {
         var var9: String = "";
         if (i._itemData == null) {
@@ -93,6 +85,15 @@ class PassivePower extends Power {
         }
         throw "No constructor for passive power " + Std.string(i);
     }
+
+    public static var __clid: Int = hxbit.Serializer.registerClass(PassivePower);
+
+    public function new(owner: Entity, item: tool.InventItem) {
+        super(owner, item);
+        super.setDurationS(99999.0);
+        this.init();
+    }
+
 
     public function init(): Void {
     }

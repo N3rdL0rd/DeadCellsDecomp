@@ -18,6 +18,40 @@ class FlashLight {
         this.disable();
     }
 
+    public static function alloc(level_: pr.Level, n: Int): Void {
+        var level_FlashLights: Array<FlashLight>;
+        var flashLight: FlashLight;
+        if (level_.flashLights != null) {
+            for (e in level_.flashLights) {
+                e.dispose();
+            }
+        }
+        var var17: Array<FlashLight> = ([] : Array<FlashLight>);
+        if (n > 0) {
+            var17[n - 1] = cast null;
+        }
+        level_.flashLights = var17;
+        for (i in 0...n) {
+            level_FlashLights = cast level_.flashLights;
+            flashLight = new FlashLight();
+            level_FlashLights[i] = flashLight;
+        }
+    }
+
+    public static function getOne(level_: pr.Level): FlashLight {
+        var oldest: FlashLight = null;
+        for (e in level_.flashLights) {
+            if (!e.active) {
+                return e;
+            }
+            if (oldest != null && oldest.createTime <= e.createTime) {
+                continue;
+            }
+            oldest = e;
+        }
+        return oldest;
+    }
+
     public static function create(lvl: pr.Level, x: Float, y: Float, col: Int, radiusPx: Float, int: Null<Float> = 1.0, durationS: Null<Float> = 0.45, depth: Null<Float>): FlashLight {
         var var51: Float;
         var conf: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("GenericFlashLight");
@@ -53,39 +87,7 @@ class FlashLight {
         return e;
     }
 
-    public static function getOne(level_: pr.Level): FlashLight {
-        var oldest: FlashLight = null;
-        for (e in level_.flashLights) {
-            if (!e.active) {
-                return e;
-            }
-            if (oldest != null && !(e.createTime < oldest.createTime)) {
-                continue;
-            }
-            oldest = e;
-        }
-        return oldest;
-    }
 
-    public static function alloc(level_: pr.Level, n: Int): Void {
-        var level_FlashLights: Array<FlashLight>;
-        var flashLight: FlashLight;
-        if (level_.flashLights != null) {
-            for (e in level_.flashLights) {
-                e.dispose();
-            }
-        }
-        var var17: Array<FlashLight> = ([] : Array<FlashLight>);
-        if (n > 0) {
-            var17[n - 1] = cast null;
-        }
-        level_.flashLights = var17;
-        for (i in 0...n) {
-            level_FlashLights = cast level_.flashLights;
-            flashLight = new FlashLight();
-            level_FlashLights[i] = flashLight;
-        }
-    }
 
     public function dispose(): Void {
         var light2: PointLight = this.light;

@@ -49,6 +49,8 @@ enum __ClosureCtx_5119 {
     Ctx(arg0: HSprite, arg1: Entity);
 }
 
+typedef Affect = { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
+
 class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public static var maxAffects: Int = (__anon_37941)();
     public static var str_fatalFallDmg: String = "fatalFallDmg";
@@ -126,7 +128,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var baseWeight: Float;
     public var collisionMode: CollisionMode;
     public var hasEntityTouchChecks: Bool;
-    public var affects: Array<Dynamic>;
+    public var affects: Array<Array<Affect>>;
     public var customStatuses: Array<String>;
     public var affectResists: Array<Float>;
     public var icons: Array<StatusIcon>;
@@ -222,7 +224,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.diminishingReturnsTimers = var96;
         var entityMaxAffects: Int = Entity.maxAffects;
-        var var99: Array<Array<Dynamic>> = [];
+        var var99: Array<Array<Affect>> = [];
         if (entityMaxAffects > 0) {
             var99[entityMaxAffects - 1] = cast null;
         }
@@ -231,7 +233,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         while (var168 < Entity.maxAffects) {
             i = var168;
             var168++;
-            var affects2: Array<Dynamic> = this.affects;
+            var affects2: Array<Array<Affect>> = this.affects;
             var var173: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = ([] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>);
             affects2[i] = var173;
         }
@@ -3621,7 +3623,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (e == null) {
             var3 = this.dir;
         } else {
-            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            var3 = ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
         }
         return var3 == this.dir;
     }
@@ -3631,7 +3633,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (e == null) {
             var3 = this.dir;
         } else {
-            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            var3 = ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
         }
         return var3 == e.dir;
     }
@@ -3825,7 +3827,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function getShortestAffect(x: Null<Int>, xArray: Array<Dynamic>): { var a: Int; var t: Float; var uniqId: Int; var val: Float; } {
         var ret: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = null;
         var list: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast (xArray != null ? xArray : this.affects[cast(x, Int)]);
-        for (e in list) {
+        var varArr12_3830 = list;
+        var varI12_3830: Int = 0;
+        while (true) {
+            if (varI12_3830 >= varArr12_3830.length) break;
+            var e = varArr12_3830[varI12_3830++];
             if (ret != null && !(e.t < ret.t)) {
                 continue;
             }
@@ -3862,7 +3868,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function removeAffects(x: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }): Void {
-        var list: Array<Dynamic> = this.affects[x.a];
+        var list: Array<Affect> = this.affects[x.a];
         if (list.remove(x)) {
             this.onAffectChange(x.a, false);
         }
@@ -6040,13 +6046,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function canBeHit(): Bool {
-        var var7: Array<Dynamic>;
         if (!this.destroyed) {
-            var7 = this.affects[5];
-        } else {
-            return false;
+            return this.affects[5].length <= 0;
         }
-        return var7.length <= 0;
+        return false;
     }
 
     public function canBeHitBy(by: Entity): Bool {
@@ -10323,7 +10326,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         while (var5 < Entity.maxAffects) {
             var i: Int = var5;
             var5++;
-            var affects2: Array<Dynamic> = this.affects;
+            var affects2: Array<Array<Affect>> = this.affects;
             var aff: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast this.affects[i];
             for (affInf in aff) {
                 affInfA = affInf.a;
@@ -13836,7 +13839,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var53: Array<Array<Dynamic>>;
+        var var53: Array<Array<Affect>>;
         var input21: haxe.io.Bytes;
         var inPos2: Int;
         var var61: Int;
@@ -14129,7 +14132,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var53 = null;
         } else {
             var var429: Int = var421 - 1;
-            var var431: Array<Array<Dynamic>> = [];
+            var var431: Array<Array<Affect>> = [];
             if (var429 > 0) {
                 var431[var429 - 1] = cast null;
             }

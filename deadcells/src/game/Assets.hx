@@ -70,7 +70,11 @@ class Assets {
         if (modeInfo == null) {
             return false;
         }
-        for (window in modeInfo) {
+        var varArr0_73 = modeInfo;
+        var varI0_73: Int = 0;
+        while (true) {
+            if (varI0_73 >= varArr0_73.length) break;
+            var window = varArr0_73[varI0_73++];
             anim = spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
                 if (!anim.destroyed && anim.stack.length > 0) {
@@ -114,7 +118,11 @@ class Assets {
         var var44: { var end: Int; var start: Int; };
         var var48: Int;
         Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
-        for (e in (cast (cast (Data.backFrames.all)) : Array<{ var animId: String; var modes: Array<Dynamic>; }>)) {
+        var varArr1_117 = (cast (cast (Data.backFrames.all)) : Array<{ var animId: String; var modes: Array<Dynamic>; }>);
+        var varI1_117: Int = 0;
+        while (true) {
+            if (varI1_117 >= varArr1_117.length) break;
+            var e = varArr1_117[varI1_117++];
             modesList = new haxe.ds.IntMap<Dynamic>();
             for (mode in (cast e.modes : Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>)) {
                 if (modesList.get(mode.mode) == null) {

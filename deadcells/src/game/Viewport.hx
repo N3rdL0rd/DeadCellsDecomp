@@ -14,7 +14,14 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 class Viewport extends Process implements hxbit.Serializable {
     public static var NATIVE_WIDTH: Int = 683;
+
     public static var NATIVE_HEIGHT: Int = 400;
+
+    public static function damp(a: Float, b: Float, rate: Float, tmod: Float): Float {
+        var dt: Float = tmod / 60.0;
+        return (b - a) * (1.0 - Math.exp(-rate * dt)) + a;
+    }
+
     public static var __clid: Int = hxbit.Serializer.registerClass(Viewport);
 
     public var x: Float;
@@ -80,10 +87,6 @@ class Viewport extends Process implements hxbit.Serializable {
         super(lvl);
     }
 
-    public static function damp(a: Float, b: Float, rate: Float, tmod: Float): Float {
-        var dt: Float = tmod / 60.0;
-        return (b - a) * (1.0 - Math.exp(-rate * dt)) + a;
-    }
 
     public function set_zoom(v: Float): Float {
         this.zoom = v;

@@ -1259,7 +1259,7 @@ class Lang {
     }
 
     public static function getDifficultyName(diff: Int): String {
-        return Lang.t.get((cast (Data.difficulty.all))[diff].name, null);
+        return Lang.t.get(((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[diff].name, null);
     }
 
     public static function getCurrent(): { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } {
@@ -1277,7 +1277,11 @@ class Lang {
 
     public static function getId(l: String, level_: Int = 0): String {
         var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = null;
-        for (lg_it in Lang.LANGS) {
+        var varArr4_1280 = Lang.LANGS;
+        var varI4_1280: Int = 0;
+        while (true) {
+            if (varI4_1280 >= varArr4_1280.length) break;
+            var lg_it = varArr4_1280[varI4_1280++];
             lg = lg_it;
             if (lg.id == l) {
                 return lg.id;

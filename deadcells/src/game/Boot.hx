@@ -250,35 +250,36 @@ class Boot extends hxd.App {
     public function slowMoTweenie(durationStart: Float, durationSlow: Float, durationEnd: Float, spd: Float, easeStart: TType, easeEnd: TType): Void {
         var slowEndFct: (Void -> Void);
         var startEndFct: (Void -> Void);
-        var var16: (Void -> Float);
-        var var18: ((Float) -> Void);
-        var var20: TType;
         if (durationEnd > 0.0) {
-            slowEndFct = (__anon_6532).bind(__ClosureCtx_4939.Ctx(durationEnd, easeEnd, this));
+            slowEndFct = function() {
+                var ease: TType = (easeEnd == null ? TType.TEase : easeEnd);
+                var _tween: Tween = this.tw.create_(function() {
+                    return this.speed;
+                }, function(v) {
+                    this.speed = cast(v, Float);
+                }, null, 1.0, ease, durationEnd * 1000.0);
+                this.tSlowStop = _tween;
+            };
         } else {
-            slowEndFct = () -> this.speed = 1.0;
+            slowEndFct = function() {
+                this.speed = 1.0;
+            };
         }
         if (durationSlow > 0.0) {
-            startEndFct = (__anon_6536).bind(__ClosureCtx_4943.Ctx(durationSlow, this, slowEndFct));
+            startEndFct = function() {
+                this.delayer.addS(null, slowEndFct, durationSlow);
+            };
         } else {
             startEndFct = slowEndFct;
         }
         if (durationStart > 0.0) {
             var tw2: Tweenie = this.tw;
-            var var15: (Void -> Dynamic) = () -> this.speed;
-            if (var15 == null) {
-                var16 = null;
-            } else {
-                var16 = () -> cast(var15(), Float);
-            }
-            var var17: ((Dynamic) -> Void) = (_setV) -> this.speed = cast(_setV, Float);
-            var18 = var17;
-            if (easeStart == null) {
-                var20 = TType.TEase;
-            } else {
-                var20 = easeStart;
-            }
-            var _tween: Tween = tw2.create_(var16, var18, null, spd, var20, durationStart * 1000.0);
+            var tp: TType = (easeStart == null ? TType.TEase : easeStart);
+            var _tween: Tween = tw2.create_(function() {
+                return this.speed;
+            }, function(v) {
+                this.speed = cast(v, Float);
+            }, null, spd, tp, durationStart * 1000.0);
             this.tSlowStop = _tween;
             this.tSlowStop.onEnd = startEndFct;
         } else {
@@ -303,7 +304,12 @@ class Boot extends hxd.App {
             shouldResume = true;
         }
         var padDisconnectedTxt: String = GetText.inlineL113(Lang.t, "Manette déconnectée", null);
-        var confirm: Confirmation = new Confirmation(null, padDisconnectedTxt, (__anon_6544).bind(__ClosureCtx_4948.Ctx(shouldResume)), null, GetText.inlineL113(Lang.t, "Continuer", null), null, null);
+        var confirm: Confirmation = new Confirmation(null, padDisconnectedTxt, function() {
+            if (shouldResume && pr.Game.ME != null && pr.Game.ME.paused) {
+                pr.Game.ME.resume();
+                pr.Game.ME.hud.unblur();
+            }
+        }, null, GetText.inlineL113(Lang.t, "Continuer", null), null, null);
         Main.ME.root.addChildAt(confirm.root, Const.ROOT_DP_PAD_UI);
     }
 
@@ -389,36 +395,6 @@ class Boot extends hxd.App {
         return new TitleScreen(null);
     }
 
-    public static function __anon_6532(durationEnd: __ClosureCtx_4939): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var var16: TType;
-        var tw2: Tweenie = (switch (durationEnd) { case __ClosureCtx_4939.Ctx(_, _, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (durationEnd) { case __ClosureCtx_4939.Ctx(_, _, __param): __param; }).speed;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (easeEnd) -> (switch (durationEnd) { case __ClosureCtx_4939.Ctx(_, _, __param): __param; }).speed = cast(easeEnd, Float);
-        var7 = var6;
-        if ((switch (durationEnd) { case __ClosureCtx_4939.Ctx(_, __param, _): __param; }) == null) {
-            var16 = TType.TEase;
-        } else {
-            var16 = (switch (durationEnd) { case __ClosureCtx_4939.Ctx(_, __param, _): __param; });
-        }
-        var _tween: Tween = tw2.create_(var5, var7, null, 1.0, var16, (switch (durationEnd) { case __ClosureCtx_4939.Ctx(__param, _, _): __param; }) * 1000.0);
-        (switch (durationEnd) { case __ClosureCtx_4939.Ctx(_, _, __param): __param; }).tSlowStop = _tween;
-    }
 
-    public static function __anon_6536(durationSlow: __ClosureCtx_4943): Void {
-        (switch (durationSlow) { case __ClosureCtx_4943.Ctx(_, __param, _): __param; }).delayer.addS(null, (switch (durationSlow) { case __ClosureCtx_4943.Ctx(_, _, __param): __param; }), (switch (durationSlow) { case __ClosureCtx_4943.Ctx(__param, _, _): __param; }));
-    }
 
-    public static function __anon_6544(shouldResume: __ClosureCtx_4948): Void {
-        if ((switch (shouldResume) { case __ClosureCtx_4948.Ctx(__param): __param; }) && pr.Game.ME != null && pr.Game.ME.paused) {
-            pr.Game.ME.resume();
-            pr.Game.ME.hud.unblur();
-        }
-    }
 }

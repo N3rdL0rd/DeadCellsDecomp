@@ -89,7 +89,11 @@ class User implements hxbit.Serializable {
     }
 
     public function getHeroSkinInfos(): { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } {
-        for (s in (cast (cast (Data.skin.all)) : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }>)) {
+        var varArr0_92 = (cast (cast (Data.skin.all)) : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }>);
+        var varI0_92: Int = 0;
+        while (true) {
+            if (varI0_92 >= varArr0_92.length) break;
+            var s = varArr0_92[varI0_92++];
             if (s.group == 1 && s.item == this.heroSkin) {
                 return s;
             }
@@ -98,7 +102,11 @@ class User implements hxbit.Serializable {
     }
 
     public function getHeroHeadSkinInfos(): { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; } {
-        for (head in (cast (cast (Data.customHead.all)) : Array<{ var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; }>)) {
+        var varArr1_101 = (cast (cast (Data.customHead.all)) : Array<{ var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; }>);
+        var varI1_101: Int = 0;
+        while (true) {
+            if (varI1_101 >= varArr1_101.length) break;
+            var head = varArr1_101[varI1_101++];
             if (head.item == this.heroHeadSkin) {
                 return head;
             }
@@ -205,8 +213,8 @@ class User implements hxbit.Serializable {
     public function br_enableOne(): Void {
         this.bossRuneActivated++;
         var bossRuneActivated2: Int = this.bossRuneActivated;
-        if (bossRuneActivated2 >= (cast (Data.difficulty.all)).length) {
-            this.bossRuneActivated = (cast (Data.difficulty.all)).length - 1;
+        if (bossRuneActivated2 >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
+            this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
         }
     }
 
@@ -223,8 +231,8 @@ class User implements hxbit.Serializable {
             this.bossRuneActivated = 0;
         }
         var bossRuneActivated2: Int = this.bossRuneActivated;
-        if (bossRuneActivated2 >= (cast (Data.difficulty.all)).length) {
-            this.bossRuneActivated = (cast (Data.difficulty.all)).length - 1;
+        if (bossRuneActivated2 >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
+            this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
         }
     }
 
@@ -270,39 +278,39 @@ class User implements hxbit.Serializable {
     }
 
     public function br_getDifficulty(): Int {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].difficultyLevel;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].difficultyLevel;
     }
 
     public function br_getDifficultyData(): { var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; @:optional var levelSettings: Array<Dynamic>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; } {
-        return (cast (Data.difficulty.all))[this.br_numActivated()];
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()];
     }
 
     public function br_getGoldRatio(): Float {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].goldRatio;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].goldRatio;
     }
 
     public function br_getBossExtraLife(): Float {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].bossExtraLife;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].bossExtraLife;
     }
 
     public function br_getEliteExtraLife(): Float {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].eliteExtraLife;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].eliteExtraLife;
     }
 
     public function br_getMaxUpLevelForStartItems(): Int {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].maxUpLevelForStartItems;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].maxUpLevelForStartItems;
     }
 
     public function br_getExtraElites(): Int {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].extraElitesPerLevel;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].extraElitesPerLevel;
     }
 
     public function br_exitsLocked(): Bool {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].exitsLocked && (cast 0) != 0.0;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].exitsLocked && (cast 0) != 0.0;
     }
 
     public function br_getForgeCappedRatio(upLevel: Int): Float {
-        var a: Array<Float> = (cast (Data.difficulty.all))[this.br_numActivated()].forgeCaps;
+        var a: Array<Float> = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].forgeCaps;
         if (upLevel - 1 >= a.length) {
             return 0.0;
         }
@@ -313,7 +321,7 @@ class User implements hxbit.Serializable {
         if (this.game != null && this.game.hero != null && Std.is(this.game.hero, en.hero.Richter)) {
             return false;
         }
-        var shouldHaveInfection: Bool = (cast (Data.difficulty.all))[this.br_numActivated()].carriedInfection;
+        var shouldHaveInfection: Bool = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].carriedInfection;
         if (this.game != null && this.game.data.cgData != null) {
             if (!shouldHaveInfection) {
                 return this.game.data.cgData.hasInfectionForEasyDifficulties;
@@ -324,30 +332,30 @@ class User implements hxbit.Serializable {
     }
 
     public function br_getExtraMobDensity(): Float {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].extraMobDensity;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].extraMobDensity;
     }
 
     public function br_getExtraLootLevel(): Int {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].extraLootLevel;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].extraLootLevel;
     }
 
     public function br_getCellMultiplier(): Int {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].cellDropMultiplier;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].cellDropMultiplier;
     }
 
     public function br_getMaxLevelsWithCursedMobs(): Int {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].levelsWithCursedMobsCap;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].levelsWithCursedMobsCap;
     }
 
     public function br_hasAggressiveMobs(): Bool {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].aggressiveMobs;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].aggressiveMobs;
     }
 
     public function br_healFountainLockLevel(): Int {
         if (this.game != null && this.game.data.cgData != null && this.game.data.cgData.unlockFountain) {
             return 0;
         }
-        return (cast (Data.difficulty.all))[this.br_numActivated()].fountainLockLevel;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].fountainLockLevel;
     }
 
     public function br_hasDifficultyBonus(): Bool {
@@ -355,13 +363,17 @@ class User implements hxbit.Serializable {
     }
 
     public function br_minAmuletLevel(): Null<Int> {
-        return (cast (Data.difficulty.all))[this.br_numActivated()].minAmuletLevel;
+        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].minAmuletLevel;
     }
 
     public function getPokebombBlueprintFor(k: String, invBlueprints: Array<String>): String {
         var var23: ((Dynamic, Dynamic) -> Int);
         var inInvMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-        for (k2 in invBlueprints) {
+        var varArr7_364 = invBlueprints;
+        var varI7_364: Int = 0;
+        while (true) {
+            if (varI7_364 >= varArr7_364.length) break;
+            var k2 = varArr7_364[varI7_364++];
             inInvMap.set(k2, true);
         }
         var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(k);
@@ -776,8 +788,8 @@ class User implements hxbit.Serializable {
             this.itemMeta.onReload();
         }
         var bossRuneActivated2: Int = this.bossRuneActivated;
-        if (bossRuneActivated2 >= (cast (Data.difficulty.all)).length) {
-            this.bossRuneActivated = (cast (Data.difficulty.all)).length - 1;
+        if (bossRuneActivated2 >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
+            this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
         }
         if (this.userStats == null) {
             this.userStats = new UserStats();

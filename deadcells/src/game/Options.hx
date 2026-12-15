@@ -1207,7 +1207,11 @@ class Options {
         var var15: Bool;
         var var25: Int;
         var var26: Int;
-        for (pack in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
+        var varArr2_1210 = (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>);
+        var varI2_1210: Int = 0;
+        while (true) {
+            if (varI2_1210 >= varArr2_1210.length) break;
+            var pack = varArr2_1210[varI2_1210++];
             if (pack.folderName == this.musicFolder) {
                 packDlc = pack.dlc;
                 if (packDlc != null) {
@@ -1743,7 +1747,11 @@ class Options {
         if (!this.isEditingCustomBindings) {
             var var33: Int = -1;
             var var34: Int = -1;
-            for (var21 in Options.keyboardRestrainedMultibindActions) {
+            var varArr5_1746 = Options.keyboardRestrainedMultibindActions;
+            var varI5_1746: Int = 0;
+            while (true) {
+                if (varI5_1746 >= varArr5_1746.length) break;
+                var var21 = varArr5_1746[varI5_1746++];
                 var34++;
                 if (var21 == act) {
                     var33 = var34;

@@ -765,7 +765,11 @@ class CustomGameData implements hxbit.Serializable {
                 lockedArray = cast this.itemsLocked;
             }
         }
-        for (idd in lockedArray) {
+        var varArr10_768 = lockedArray;
+        var varI10_768: Int = 0;
+        while (true) {
+            if (varI10_768 >= varArr10_768.length) break;
+            var idd = varArr10_768[varI10_768++];
             if (idd == id) {
                 return true;
             }

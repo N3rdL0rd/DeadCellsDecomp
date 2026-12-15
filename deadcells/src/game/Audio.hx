@@ -321,20 +321,19 @@ class Audio extends Process {
     }
 
     public function playJingle(snd: hxd.res.Sound, musicWaitTime: Float = 1.0, musicOutTime: Float = 0.25, musicInTime: Float = 4.0): hxd.snd.Channel {
-        var var17: (Void -> Float);
-        var var19: ((Float) -> Void);
         var chan: hxd.snd.Channel = snd.play(null, null, this.jingleChanGroup, null);
-        var tw2: Tweenie = this.tw;
-        var var16: (Void -> Dynamic) = () -> this.jingleEffectMix;
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = (_setV) -> this.jingleEffectMix = cast(_setV, Float);
-        var19 = var18;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var17, var19, null, 1.0, musicOutTime * 1000.0);
-        this.delayer.addS(null, (__anon_6285).bind(__ClosureCtx_4920.Ctx(musicInTime, this)), musicWaitTime);
+        var _tween: Tween = this.tw.create_(function() {
+            return this.jingleEffectMix;
+        }, function(v) {
+            this.jingleEffectMix = cast(v, Float);
+        }, null, 1.0, null, musicOutTime * 1000.0);
+        this.delayer.addS(null, function() {
+            this.tw.create_(function() {
+                return this.jingleEffectMix;
+            }, function(v) {
+                this.jingleEffectMix = cast(v, Float);
+            }, null, 0.0, null, musicInTime * 1000.0);
+        }, musicWaitTime);
         return chan;
     }
 
@@ -474,18 +473,4 @@ class Audio extends Process {
         }
     }
 
-    public static function __anon_6285(musicInTime: __ClosureCtx_4920): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (musicInTime) { case __ClosureCtx_4920.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (musicInTime) { case __ClosureCtx_4920.Ctx(_, __param): __param; }).jingleEffectMix;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (musicInTime) { case __ClosureCtx_4920.Ctx(_, __param): __param; }).jingleEffectMix = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, (switch (musicInTime) { case __ClosureCtx_4920.Ctx(__param, _): __param; }) * 1000.0);
-    }
 }

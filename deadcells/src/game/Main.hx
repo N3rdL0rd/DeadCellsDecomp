@@ -43,6 +43,9 @@ class Main extends Process {
     public var mainSignals: tool.signals.MainSignals;
     public var waitToSave: Bool;
     public var waitToExit: Int;
+    public dynamic function onNextLoad(game: pr.Game): Void {
+    }
+
     public var curProcess: Process;
     public var isLoading: Bool;
     public var secondDone: Bool;
@@ -104,7 +107,9 @@ class Main extends Process {
     public function createOptions(): Void {
         this.options = Options.loadAndApply(true);
         if (this.options.useTwitch) {
-            tool.ServerApi.getStreamStatus((r) -> this.streamStatus = r);
+            tool.ServerApi.getStreamStatus(function(r) {
+                this.streamStatus = r;
+            });
         }
     }
 
@@ -652,9 +657,6 @@ class Main extends Process {
         } else {
             return false;
         }
-    }
-
-    public dynamic function onNextLoad(game: pr.Game): Void {
     }
 
     public static function __anon_8359(mode: __ClosureCtx_5542): Process {
