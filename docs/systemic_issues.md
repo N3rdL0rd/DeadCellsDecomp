@@ -71,9 +71,10 @@ slots differ (`MultiTileObject_*` methods use slot 4 original vs 5 recompiled).
 
 **Fix:** Match the original Obj field and proto order in source declarations.
 
-**Automation:** A structural diff of original vs recompiled Obj fields/protos
-would list every shifted slot mechanically. `crashlink project` already walks
-types; it could emit fields in original slot order.
+**Automation:** `tools/type_layout_diff.py` performs this structural diff
+(shared class -> field/proto name sequence, pure reorder vs member content,
+shifted slot count) and ranks classes by number of shifted slots. `crashlink
+project` already walks types; it could emit fields in original slot order.
 
 ## Optional parameter defaults
 
