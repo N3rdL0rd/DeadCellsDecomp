@@ -180,11 +180,7 @@ class Serializer {
         var var73: String;
         var var93: String;
         var var27: haxe.io.Bytes;
-        var input2: haxe.io.Bytes = this.input;
-        var inPos2: Int = this.inPos;
-        var var3: Int = inPos2;
-        this.inPos = inPos2 + 1;
-        var x: Int = input2.get(inPos2);
+        var x: Int = this.input.get(this.inPos++);
         switch (x) {
             case 0:
                 return null;
@@ -193,11 +189,7 @@ class Serializer {
             case 2:
                 return true;
             case 3:
-                var input3: haxe.io.Bytes = this.input;
-                var inPos4: Int = this.inPos;
-                var var35: Int = inPos4;
-                this.inPos = inPos4 + 1;
-                var var37: Int = input3.get(inPos4);
+                var var37: Int = this.input.get(this.inPos++);
                 if (var37 == 128) {
                     var37 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -210,22 +202,14 @@ class Serializer {
             case 5:
                 var o: Dynamic = {};
                 i = 0;
-                var input4: haxe.io.Bytes = this.input;
-                var inPos5: Int = this.inPos;
-                var var53: Int = inPos5;
-                this.inPos = inPos5 + 1;
-                var var55: Int = input4.get(inPos5);
+                var var55: Int = this.input.get(this.inPos++);
                 if (var55 == 128) {
                     var55 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
                 }
                 while (i < var55) {
                     i++;
-                    input5 = this.input;
-                    inPos3 = this.inPos;
-                    var17 = inPos3;
-                    this.inPos = inPos3 + 1;
-                    var65 = input5.get(inPos3);
+                    var65 = this.input.get(this.inPos++);
                     if (var65 == 128) {
                         var65 = this.input.getInt32(this.inPos);
                         this.inPos += 4;
@@ -240,11 +224,7 @@ class Serializer {
                 }
                 return o;
             case 6:
-                var input6: haxe.io.Bytes = this.input;
-                var inPos6: Int = this.inPos;
-                var var81: Int = inPos6;
-                this.inPos = inPos6 + 1;
-                var var83: Int = input6.get(inPos6);
+                var var83: Int = this.input.get(this.inPos++);
                 if (var83 == 128) {
                     var83 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -259,11 +239,7 @@ class Serializer {
             case 7:
                 var var22: Array<Dynamic> = [];
                 i = 0;
-                var input7: haxe.io.Bytes = this.input;
-                var inPos7: Int = this.inPos;
-                var var104: Int = inPos7;
-                this.inPos = inPos7 + 1;
-                var var106: Int = input7.get(inPos7);
+                var var106: Int = this.input.get(this.inPos++);
                 if (var106 == 128) {
                     var106 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -274,11 +250,7 @@ class Serializer {
                 }
                 return var22;
             case 8:
-                var input8: haxe.io.Bytes = this.input;
-                var inPos8: Int = this.inPos;
-                var var119: Int = inPos8;
-                this.inPos = inPos8 + 1;
-                var var121: Int = input8.get(inPos8);
+                var var121: Int = this.input.get(this.inPos++);
                 if (var121 == 128) {
                     var121 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -830,11 +802,7 @@ class Serializer {
 
     public function getStruct(): Dynamic {
         var cname: String;
-        var input2: haxe.io.Bytes = this.input;
-        var inPos2: Int = this.inPos;
-        var var4: Int = inPos2;
-        this.inPos = inPos2 + 1;
-        var get2: Int = input2.get(inPos2);
+        var get2: Int = this.input.get(this.inPos++);
         switch (get2) {
             case 0:
                 return null;
@@ -842,22 +810,14 @@ class Serializer {
                 return this.getAnyRef();
             case 2:
                 var knownStructs2: Array<{ function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; }> = cast this.knownStructs;
-                var input3: haxe.io.Bytes = this.input;
-                var inPos3: Int = this.inPos;
-                var var22: Int = inPos3;
-                this.inPos = inPos3 + 1;
-                var var24: Int = input3.get(inPos3);
+                var var24: Int = this.input.get(this.inPos++);
                 if (var24 == 128) {
                     var24 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
                 }
                 return knownStructs2[var24];
             case 3:
-                var input4: haxe.io.Bytes = this.input;
-                var inPos4: Int = this.inPos;
-                var var35: Int = inPos4;
-                this.inPos = inPos4 + 1;
-                var var37: Int = input4.get(inPos4);
+                var var37: Int = this.input.get(this.inPos++);
                 if (var37 == 128) {
                     var37 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -918,11 +878,7 @@ class Serializer {
     }
 
     public function getObjRef(): Int {
-        var input2: haxe.io.Bytes = this.input;
-        var inPos2: Int = this.inPos;
-        var var3: Int = inPos2;
-        this.inPos = inPos2 + 1;
-        var var6: Int = input2.get(inPos2);
+        var var6: Int = this.input.get(this.inPos++);
         if (var6 == 128) {
             var6 = this.input.getInt32(this.inPos);
             this.inPos += 4;
@@ -1427,11 +1383,7 @@ class Serializer {
             classByName.set(Type.getClassName(hxbit.Serializer.CLASSES[i]), i);
             mapIndexes[i] = i;
         }
-        var input2: haxe.io.Bytes = this.input;
-        var inPos2: Int = this.inPos;
-        var var62: Int = inPos2;
-        this.inPos = inPos2 + 1;
-        var var64: Int = input2.get(inPos2);
+        var var64: Int = this.input.get(this.inPos++);
         if (var64 == 128) {
             var64 = this.input.getInt32(this.inPos);
             this.inPos += 4;
@@ -1445,21 +1397,12 @@ class Serializer {
         if (var27 != "HXS") {
             throw "Invalid HXS data";
         }
-        var input3: haxe.io.Bytes = this.input;
-        var inPos3: Int = this.inPos;
-        var var20: Int = inPos3;
-        this.inPos = inPos3 + 1;
-        var version: Int = input3.get(inPos3);
+        var version: Int = this.input.get(this.inPos++);
         if (version != 1) {
             throw "Unsupported HXS version " + version;
         }
         while (true) {
-            var input4: haxe.io.Bytes = this.input;
-            var20 = this.inPos;
-            var var87: Int = var20;
-            var20++;
-            this.inPos = var20;
-            var20 = input4.get(var87);
+            var var20: Int = this.input.get(this.inPos++);
             if (var20 == 128) {
                 var20 = this.input.getInt32(this.inPos);
                 this.inPos += 4;
@@ -1473,16 +1416,8 @@ class Serializer {
             if (clname == null) {
                 break;
             }
-            var input5: haxe.io.Bytes = this.input;
-            var inPos4: Int = this.inPos;
-            var var104: Int = inPos4;
-            this.inPos = inPos4 + 1;
-            var get2: Int = input5.get(inPos4);
-            var input6: haxe.io.Bytes = this.input;
-            var inPos5: Int = this.inPos;
-            var var33: Int = inPos5;
-            this.inPos = inPos5 + 1;
-            var get3: Int = input6.get(inPos5);
+            var get2: Int = this.input.get(this.inPos++);
+            var get3: Int = this.input.get(this.inPos++);
             index = get2 << 8 | get3;
             var crc: Int = this.input.getInt32(this.inPos);
             this.inPos += 4;
@@ -1502,12 +1437,7 @@ class Serializer {
             }
             indexes.push(index);
         }
-        var input7: haxe.io.Bytes = this.input;
-        var20 = this.inPos;
-        var var138: Int = var20;
-        var20++;
-        this.inPos = var20;
-        var schemaDataSize: Int = input7.get(var138);
+        var schemaDataSize: Int = this.input.get(this.inPos++);
         if (schemaDataSize == 128) {
             schemaDataSize = this.input.getInt32(this.inPos);
             this.inPos += 4;
@@ -1844,11 +1774,7 @@ class Serializer {
         var var276: Array<Dynamic>;
         switch (t) {
             case PInt:
-                var input2: haxe.io.Bytes = this.input;
-                var inPos2: Int = this.inPos;
-                var var7: Int = inPos2;
-                this.inPos = inPos2 + 1;
-                var var45: Int = input2.get(inPos2);
+                var var45: Int = this.input.get(this.inPos++);
                 if (var45 == 128) {
                     var45 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -1865,11 +1791,7 @@ class Serializer {
                 this.inPos = inPos3 + 1;
                 return input3.get(inPos3) != 0;
             case PString:
-                var input4: haxe.io.Bytes = this.input;
-                var inPos4: Int = this.inPos;
-                var var67: Int = inPos4;
-                this.inPos = inPos4 + 1;
-                var var69: Int = input4.get(inPos4);
+                var var69: Int = this.input.get(this.inPos++);
                 if (var69 == 128) {
                     var69 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -1882,11 +1804,7 @@ class Serializer {
                 }
                 return var14;
             case PBytes:
-                var input5: haxe.io.Bytes = this.input;
-                var inPos5: Int = this.inPos;
-                var var85: Int = inPos5;
-                this.inPos = inPos5 + 1;
-                var var87: Int = input5.get(inPos5);
+                var var87: Int = this.input.get(this.inPos++);
                 if (var87 == 128) {
                     var87 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -1926,11 +1844,7 @@ class Serializer {
                 var k: hxbit.PropTypeDesc = enumParam333;
                 switch (k) {
                     case PInt:
-                        input8 = this.input;
-                        inPos8 = this.inPos;
-                        var146 = inPos8;
-                        this.inPos = inPos8 + 1;
-                        var148 = input8.get(inPos8);
+                        var148 = this.input.get(this.inPos++);
                         if (var148 == 128) {
                             var148 = this.input.getInt32(this.inPos);
                             this.inPos += 4;
@@ -1950,11 +1864,7 @@ class Serializer {
                         }
                         return var24;
                     case PString:
-                        input9 = this.input;
-                        inPos9 = this.inPos;
-                        var164 = inPos9;
-                        this.inPos = inPos9 + 1;
-                        var166 = input9.get(inPos9);
+                        var166 = this.input.get(this.inPos++);
                         if (var166 == 128) {
                             var166 = this.input.getInt32(this.inPos);
                             this.inPos += 4;
@@ -1980,11 +1890,7 @@ class Serializer {
                         }
                         return var25;
                     case PEnum(_):
-                        input10 = this.input;
-                        inPos10 = this.inPos;
-                        var182 = inPos10;
-                        this.inPos = inPos10 + 1;
-                        var184 = input10.get(inPos10);
+                        var184 = this.input.get(this.inPos++);
                         if (var184 == 128) {
                             var184 = this.input.getInt32(this.inPos);
                             this.inPos += 4;
@@ -2005,11 +1911,7 @@ class Serializer {
                         }
                         return m;
                     default:
-                        input7 = this.input;
-                        inPos7 = this.inPos;
-                        var129 = inPos7;
-                        this.inPos = inPos7 + 1;
-                        var131 = input7.get(inPos7);
+                        var131 = this.input.get(this.inPos++);
                         if (var131 == 128) {
                             var131 = this.input.getInt32(this.inPos);
                             this.inPos += 4;
@@ -2031,11 +1933,7 @@ class Serializer {
                 }
             case PArray(enumParam334):
                 t1 = enumParam334;
-                var input11: haxe.io.Bytes = this.input;
-                var inPos11: Int = this.inPos;
-                var var198: Int = inPos11;
-                this.inPos = inPos11 + 1;
-                var var200: Int = input11.get(inPos11);
+                var var200: Int = this.input.get(this.inPos++);
                 if (var200 == 128) {
                     var200 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -2051,11 +1949,7 @@ class Serializer {
                 }
                 return var28;
             case PObj(fields):
-                var input12: haxe.io.Bytes = this.input;
-                var inPos12: Int = this.inPos;
-                var var218: Int = inPos12;
-                this.inPos = inPos12 + 1;
-                var var220: Int = input12.get(inPos12);
+                var var220: Int = this.input.get(this.inPos++);
                 if (var220 == 128) {
                     var220 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -2098,11 +1992,7 @@ class Serializer {
                 return this.readValue(t1);
             case PVector(enumParam336):
                 t1 = enumParam336;
-                var input13: haxe.io.Bytes = this.input;
-                var inPos13: Int = this.inPos;
-                var var256: Int = inPos13;
-                this.inPos = inPos13 + 1;
-                var var258: Int = input13.get(inPos13);
+                var var258: Int = this.input.get(this.inPos++);
                 if (var258 == 128) {
                     var258 = this.input.getInt32(this.inPos);
                     this.inPos += 4;
@@ -2141,11 +2031,7 @@ class Serializer {
                 return int64;
             case PFlags(enumParam338):
                 enumParam338;
-                var input15: haxe.io.Bytes = this.input;
-                var inPos15: Int = this.inPos;
-                var var305: Int = inPos15;
-                this.inPos = inPos15 + 1;
-                var var307: Int = input15.get(inPos15);
+                var var307: Int = this.input.get(this.inPos++);
                 if (var307 == 128) {
                     var307 = this.input.getInt32(this.inPos);
                     this.inPos += 4;

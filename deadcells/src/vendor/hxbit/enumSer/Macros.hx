@@ -571,11 +571,7 @@ class Hxbit_PropTypeDesc {
         var var132: Int;
         var get2: Int;
         var _t: hxbit.PropTypeDesc;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -591,11 +587,7 @@ class Hxbit_PropTypeDesc {
             case 5:
                 return hxbit.PropTypeDesc.PBytes;
             case 6:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var39: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                var var41: Int = ctxInput2.get(ctxInPos3);
+                var var41: Int = ctx.input.get(ctx.inPos++);
                 if (var41 == 128) {
                     var41 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -608,11 +600,7 @@ class Hxbit_PropTypeDesc {
                 }
                 return hxbit.PropTypeDesc.PSerializable(_name);
             case 7:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var57: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                var var59: Int = ctxInput3.get(ctxInPos4);
+                var var59: Int = ctx.input.get(ctx.inPos++);
                 if (var59 == 128) {
                     var59 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -634,11 +622,7 @@ class Hxbit_PropTypeDesc {
                 __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
                 return hxbit.PropTypeDesc.PArray((__e : Dynamic));
             case 10:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var80: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                var var82: Int = ctxInput4.get(ctxInPos5);
+                var var82: Int = ctx.input.get(ctx.inPos++);
                 if (var82 == 128) {
                     var82 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -649,11 +633,7 @@ class Hxbit_PropTypeDesc {
                     _fields = ([] : Array<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>);
                     var95 = var82 - 1;
                     for (var20 in 0...var95) {
-                        ctxInput5 = ctx.input;
-                        ctxInPos2 = ctx.inPos;
-                        var22 = ctxInPos2;
-                        ctx.inPos = ctxInPos2 + 1;
-                        var98 = ctxInput5.get(ctxInPos2);
+                        var98 = ctx.input.get(ctx.inPos++);
                         if (var98 == 128) {
                             var98 = ctx.input.getInt32(ctx.inPos);
                             ctx.inPos += 4;
@@ -665,11 +645,7 @@ class Hxbit_PropTypeDesc {
                             var107 = null;
                             var108 = null;
                             if (var106 & 1 != 0) {
-                                ctxInput6 = ctx.input;
-                                ctxInPos6 = ctx.inPos;
-                                var114 = ctxInPos6;
-                                ctx.inPos = ctxInPos6 + 1;
-                                var116 = ctxInput6.get(ctxInPos6);
+                                var116 = ctx.input.get(ctx.inPos++);
                                 if (var116 == 128) {
                                     var116 = ctx.input.getInt32(ctx.inPos);
                                     ctx.inPos += 4;
@@ -682,11 +658,7 @@ class Hxbit_PropTypeDesc {
                                 }
                                 var108 = var14;
                             }
-                            ctxInput7 = ctx.input;
-                            ctxInPos7 = ctx.inPos;
-                            var132 = ctxInPos7;
-                            ctx.inPos = ctxInPos7 + 1;
-                            get2 = ctxInput7.get(ctxInPos7);
+                            get2 = ctx.input.get(ctx.inPos++);
                             if (var106 & 2 != 0) {
                                 var107 = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
                             }
@@ -2014,11 +1986,7 @@ class Achievement_ID {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): std.Achievement_ID {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -3723,11 +3691,7 @@ class Achievements_EAchievement {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): Pkg_achievements_EAchievement {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -4048,11 +4012,7 @@ class Direction {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): std.Direction {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -4453,11 +4413,7 @@ class En_BulletTail {
         var _sprId: String;
         var _durationFactor: Null<Float>;
         var float2: Float;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -4465,11 +4421,7 @@ class En_BulletTail {
             case 1:
                 return en.BulletTail.None;
             case 2:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var24: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                _c = ctxInput2.get(ctxInPos2);
+                _c = ctx.input.get(ctx.inPos++);
                 if (_c == 128) {
                     _c = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -4489,33 +4441,21 @@ class En_BulletTail {
                 }
                 return en.BulletTail.Line(_c, _alpha, _thickness);
             case 3:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var50: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                _c = ctxInput4.get(ctxInPos4);
+                _c = ctx.input.get(ctx.inPos++);
                 if (_c == 128) {
                     _c = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
                 return en.BulletTail.Dots(_c);
             case 4:
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var62: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                _c = ctxInput5.get(ctxInPos5);
+                _c = ctx.input.get(ctx.inPos++);
                 if (_c == 128) {
                     _c = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
                 return en.BulletTail.LineDots(_c);
             case 5:
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var74: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                var var76: Int = ctxInput6.get(ctxInPos6);
+                var var76: Int = ctx.input.get(ctx.inPos++);
                 if (var76 == 128) {
                     var76 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -4526,11 +4466,7 @@ class En_BulletTail {
                     _sprId = ctx.input.getString(ctx.inPos, var76 - 1, null);
                     ctx.inPos += var76 - 1;
                 }
-                var ctxInput7: haxe.io.Bytes = ctx.input;
-                var ctxInPos7: Int = ctx.inPos;
-                var var93: Int = ctxInPos7;
-                ctx.inPos = ctxInPos7 + 1;
-                _c = ctxInput7.get(ctxInPos7);
+                _c = ctx.input.get(ctx.inPos++);
                 if (_c == 128) {
                     _c = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -4597,11 +4533,7 @@ class En_deco_Dust {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.deco.Dust {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -4670,11 +4602,7 @@ class En_inter_zdoor_CliffRuneCombo {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.inter.zdoor.CliffRuneCombo {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -4781,11 +4709,7 @@ class En_mob_BonusAttackType {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.BonusAttackType {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -4862,11 +4786,7 @@ class En_mob_VacuumState {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.VacuumState {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -5009,11 +4929,7 @@ class En_mob_boss_BCMode {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.BCMode {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -5336,11 +5252,7 @@ class En_mob_boss_BossAction {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.BossAction {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -5547,11 +5459,7 @@ class En_mob_boss_DookuAction {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.DookuAction {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -5806,11 +5714,7 @@ class En_mob_boss_DookuBeastAction {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.DookuBeastAction {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -6005,11 +5909,7 @@ class En_mob_boss_KHAction {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.KHAction {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -6120,11 +6020,7 @@ class En_mob_boss_Phase {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.Phase {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -6271,11 +6167,7 @@ class En_mob_boss_giant_GHAction {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.giant.GHAction {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -6466,11 +6358,7 @@ class Level_GameplayMod {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_GameplayMod {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -7170,11 +7058,7 @@ class Level_LoreEvent {
         var var101: Int;
         var _eid: String;
         var _id: String;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -7182,11 +7066,7 @@ class Level_LoreEvent {
             case 1:
                 return Pkg_level_LoreEvent.LE_CdbLineStart;
             case 2:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var28: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                var var30: Int = ctxInput2.get(ctxInPos2);
+                var var30: Int = ctx.input.get(ctx.inPos++);
                 if (var30 == 128) {
                     var30 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -7199,11 +7079,7 @@ class Level_LoreEvent {
                 }
                 return Pkg_level_LoreEvent.LE_ChangeLabel(_l);
             case 3:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var46: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                var var48: Int = ctxInput3.get(ctxInPos3);
+                var var48: Int = ctx.input.get(ctx.inPos++);
                 if (var48 == 128) {
                     var48 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -7220,11 +7096,7 @@ class Level_LoreEvent {
                 var _opposite: Bool = ctxInput4.get(ctxInPos4) != 0;
                 return Pkg_level_LoreEvent.LE_Look(_at, _opposite);
             case 4:
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var73: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                var var75: Int = ctxInput5.get(ctxInPos5);
+                var var75: Int = ctx.input.get(ctx.inPos++);
                 if (var75 == 128) {
                     var75 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -7235,19 +7107,11 @@ class Level_LoreEvent {
                     _str = ctx.input.getString(ctx.inPos, var75 - 1, null);
                     ctx.inPos += var75 - 1;
                 }
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var93: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                var get2: Int = ctxInput6.get(ctxInPos6);
+                var get2: Int = ctx.input.get(ctx.inPos++);
                 if (get2 == 0) {
                     _c = null;
                 } else {
-                    ctxInput7 = ctx.input;
-                    ctxInPos7 = ctx.inPos;
-                    var99 = ctxInPos7;
-                    ctx.inPos = ctxInPos7 + 1;
-                    var101 = ctxInput7.get(ctxInPos7);
+                    var101 = ctx.input.get(ctx.inPos++);
                     if (var101 == 128) {
                         var101 = ctx.input.getInt32(ctx.inPos);
                         ctx.inPos += 4;
@@ -7263,11 +7127,7 @@ class Level_LoreEvent {
                 var _i: tool.InventItem = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 return Pkg_level_LoreEvent.LE_InvItem(_i);
             case 6:
-                var ctxInput9: haxe.io.Bytes = ctx.input;
-                var ctxInPos9: Int = ctx.inPos;
-                var var119: Int = ctxInPos9;
-                ctx.inPos = ctxInPos9 + 1;
-                var _v: Int = ctxInput9.get(ctxInPos9);
+                var _v: Int = ctx.input.get(ctx.inPos++);
                 if (_v == 128) {
                     _v = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -7276,11 +7136,7 @@ class Level_LoreEvent {
             case 7:
                 return Pkg_level_LoreEvent.LE_GlobalRoomLoot;
             case 8:
-                var ctxInput10: haxe.io.Bytes = ctx.input;
-                var ctxInPos10: Int = ctx.inPos;
-                var var132: Int = ctxInPos10;
-                ctx.inPos = ctxInPos10 + 1;
-                var var134: Int = ctxInput10.get(ctxInPos10);
+                var var134: Int = ctx.input.get(ctx.inPos++);
                 if (var134 == 128) {
                     var134 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -7293,11 +7149,7 @@ class Level_LoreEvent {
                 }
                 return Pkg_level_LoreEvent.LE_ExaminableLoot(_eid);
             case 9:
-                var ctxInput11: haxe.io.Bytes = ctx.input;
-                var ctxInPos11: Int = ctx.inPos;
-                var var153: Int = ctxInPos11;
-                ctx.inPos = ctxInPos11 + 1;
-                var var155: Int = ctxInput11.get(ctxInPos11);
+                var var155: Int = ctx.input.get(ctx.inPos++);
                 if (var155 == 128) {
                     var155 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -7328,11 +7180,7 @@ class Level_LoreEvent {
                 ctx.inPos += 4;
                 return Pkg_level_LoreEvent.LE_Pause(_sec);
             case 13:
-                var ctxInput14: haxe.io.Bytes = ctx.input;
-                var ctxInPos14: Int = ctx.inPos;
-                var var199: Int = ctxInPos14;
-                ctx.inPos = ctxInPos14 + 1;
-                var var201: Int = ctxInput14.get(ctxInPos14);
+                var var201: Int = ctx.input.get(ctx.inPos++);
                 if (var201 == 128) {
                     var201 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -7428,11 +7276,7 @@ class Level_MerchantType {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_MerchantType {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -7507,11 +7351,7 @@ class Level_RoomLinkType {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_RoomLinkType {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -8290,59 +8130,35 @@ class Level_RoomLoot {
         var var151: Int;
         var e0: tool.InventItem;
         var _examinableId: String;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
         switch (b) {
             case 1:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var32: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                _cx = ctxInput2.get(ctxInPos2);
+                _cx = ctx.input.get(ctx.inPos++);
                 if (_cx == 128) {
                     _cx = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var13: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                _cy = ctxInput3.get(ctxInPos3);
+                _cy = ctx.input.get(ctx.inPos++);
                 if (_cy == 128) {
                     _cy = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var15: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                var _value: Int = ctxInput4.get(ctxInPos4);
+                var _value: Int = ctx.input.get(ctx.inPos++);
                 if (_value == 128) {
                     _value = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
                 return Pkg_level_RoomLoot.GoldNugget(_cx, _cy, _value);
             case 2:
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var61: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                _cx = ctxInput5.get(ctxInPos5);
+                _cx = ctx.input.get(ctx.inPos++);
                 if (_cx == 128) {
                     _cx = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var72: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                _cy = ctxInput6.get(ctxInPos6);
+                _cy = ctx.input.get(ctx.inPos++);
                 if (_cy == 128) {
                     _cy = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -8354,29 +8170,17 @@ class Level_RoomLoot {
                 var _onAltar: Bool = ctxInput7.get(ctxInPos7) != 0;
                 return Pkg_level_RoomLoot.FreeItem(_cx, _cy, _i, _onAltar);
             case 3:
-                var ctxInput8: haxe.io.Bytes = ctx.input;
-                var ctxInPos8: Int = ctx.inPos;
-                var var91: Int = ctxInPos8;
-                ctx.inPos = ctxInPos8 + 1;
-                _cx = ctxInput8.get(ctxInPos8);
+                _cx = ctx.input.get(ctx.inPos++);
                 if (_cx == 128) {
                     _cx = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput9: haxe.io.Bytes = ctx.input;
-                var ctxInPos9: Int = ctx.inPos;
-                var var102: Int = ctxInPos9;
-                ctx.inPos = ctxInPos9 + 1;
-                _cy = ctxInput9.get(ctxInPos9);
+                _cy = ctx.input.get(ctx.inPos++);
                 if (_cy == 128) {
                     _cy = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput10: haxe.io.Bytes = ctx.input;
-                var ctxInPos10: Int = ctx.inPos;
-                var var113: Int = ctxInPos10;
-                ctx.inPos = ctxInPos10 + 1;
-                var var115: Int = ctxInput10.get(ctxInPos10);
+                var var115: Int = ctx.input.get(ctx.inPos++);
                 if (var115 == 128) {
                     var115 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -8392,11 +8196,7 @@ class Level_RoomLoot {
                 var _altReward: tool.InventItem = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 return Pkg_level_RoomLoot.FreeBlueprint(_cx, _cy, v0, _altReward);
             case 4:
-                var ctxInput11: haxe.io.Bytes = ctx.input;
-                var ctxInPos11: Int = ctx.inPos;
-                var var136: Int = ctxInPos11;
-                ctx.inPos = ctxInPos11 + 1;
-                var var138: Int = ctxInput11.get(ctxInPos11);
+                var var138: Int = ctx.input.get(ctx.inPos++);
                 if (var138 == 128) {
                     var138 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -8421,11 +8221,7 @@ class Level_RoomLoot {
                 return Pkg_level_RoomLoot.LoreEventGlobalDrop(_i);
             case 6:
                 _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var ctxInput13: haxe.io.Bytes = ctx.input;
-                var ctxInPos13: Int = ctx.inPos;
-                var var177: Int = ctxInPos13;
-                ctx.inPos = ctxInPos13 + 1;
-                var var179: Int = ctxInput13.get(ctxInPos13);
+                var var179: Int = ctx.input.get(ctx.inPos++);
                 if (var179 == 128) {
                     var179 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -8438,29 +8234,17 @@ class Level_RoomLoot {
                 }
                 return Pkg_level_RoomLoot.LoreEventExaminableDrop(_i, _examinableId);
             case 7:
-                var ctxInput14: haxe.io.Bytes = ctx.input;
-                var ctxInPos14: Int = ctx.inPos;
-                var var198: Int = ctxInPos14;
-                ctx.inPos = ctxInPos14 + 1;
-                _cx = ctxInput14.get(ctxInPos14);
+                _cx = ctx.input.get(ctx.inPos++);
                 if (_cx == 128) {
                     _cx = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput15: haxe.io.Bytes = ctx.input;
-                var ctxInPos15: Int = ctx.inPos;
-                var var209: Int = ctxInPos15;
-                ctx.inPos = ctxInPos15 + 1;
-                _cy = ctxInput15.get(ctxInPos15);
+                _cy = ctx.input.get(ctx.inPos++);
                 if (_cy == 128) {
                     _cy = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput16: haxe.io.Bytes = ctx.input;
-                var ctxInPos16: Int = ctx.inPos;
-                var var220: Int = ctxInPos16;
-                ctx.inPos = ctxInPos16 + 1;
-                var _dir: Int = ctxInput16.get(ctxInPos16);
+                var _dir: Int = ctx.input.get(ctx.inPos++);
                 if (_dir == 128) {
                     _dir = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -8468,11 +8252,7 @@ class Level_RoomLoot {
                 _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 return Pkg_level_RoomLoot.HiddenBlock(_cx, _cy, _dir, _i);
             case 8:
-                var ctxInput17: haxe.io.Bytes = ctx.input;
-                var ctxInPos17: Int = ctx.inPos;
-                var var236: Int = ctxInPos17;
-                ctx.inPos = ctxInPos17 + 1;
-                var _n: Int = ctxInput17.get(ctxInPos17);
+                var _n: Int = ctx.input.get(ctx.inPos++);
                 if (_n == 128) {
                     _n = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -8480,20 +8260,12 @@ class Level_RoomLoot {
                 return Pkg_level_RoomLoot.Cells(_n);
             case 9:
                 _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var ctxInput18: haxe.io.Bytes = ctx.input;
-                var ctxInPos18: Int = ctx.inPos;
-                var var252: Int = ctxInPos18;
-                ctx.inPos = ctxInPos18 + 1;
-                _cx = ctxInput18.get(ctxInPos18);
+                _cx = ctx.input.get(ctx.inPos++);
                 if (_cx == 128) {
                     _cx = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput19: haxe.io.Bytes = ctx.input;
-                var ctxInPos19: Int = ctx.inPos;
-                var var263: Int = ctxInPos19;
-                ctx.inPos = ctxInPos19 + 1;
-                _cy = ctxInput19.get(ctxInPos19);
+                _cy = ctx.input.get(ctx.inPos++);
                 if (_cy == 128) {
                     _cy = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -8595,11 +8367,7 @@ class Level_ZDoorContentClue {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_ZDoorContentClue {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -8826,32 +8594,20 @@ class Level_ZDoorType {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_ZDoorType {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
         switch (b) {
             case 1:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var17: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                var _req: Int = ctxInput2.get(ctxInPos2);
+                var _req: Int = ctx.input.get(ctx.inPos++);
                 if (_req == 128) {
                     _req = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
                 return Pkg_level_ZDoorType.BossRune(_req);
             case 2:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var28: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                var _n: Int = ctxInput3.get(ctxInPos3);
+                var _n: Int = ctx.input.get(ctx.inPos++);
                 if (_n == 128) {
                     _n = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -9313,32 +9069,20 @@ class LootType {
         var v0: String;
         var _i: tool.InventItem;
         var _sprId: String;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
         switch (b) {
             case 1:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var24: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                _v = ctxInput2.get(ctxInPos2);
+                _v = ctx.input.get(ctx.inPos++);
                 if (_v == 128) {
                     _v = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
                 return std.LootType.MoneyGold(_v);
             case 2:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var35: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                _v = ctxInput3.get(ctxInPos3);
+                _v = ctx.input.get(ctx.inPos++);
                 if (_v == 128) {
                     _v = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -9349,11 +9093,7 @@ class LootType {
             case 4:
                 return std.LootType.GenericCellBonus;
             case 5:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var49: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                var var51: Int = ctxInput4.get(ctxInPos4);
+                var var51: Int = ctx.input.get(ctx.inPos++);
                 if (var51 == 128) {
                     var51 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -9370,11 +9110,7 @@ class LootType {
                 return std.LootType.InvItem(_i);
             case 7:
                 _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var74: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                var var76: Int = ctxInput5.get(ctxInPos5);
+                var var76: Int = ctx.input.get(ctx.inPos++);
                 if (var76 == 128) {
                     var76 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -9393,22 +9129,14 @@ class LootType {
                 ctx.inPos += 4;
                 return std.LootType.HealDrop(_prct);
             case 10:
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var102: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                _v = ctxInput6.get(ctxInPos6);
+                _v = ctx.input.get(ctx.inPos++);
                 if (_v == 128) {
                     _v = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
                 return std.LootType.MoneyGoldCombo(_v);
             case 11:
-                var ctxInput7: haxe.io.Bytes = ctx.input;
-                var ctxInPos7: Int = ctx.inPos;
-                var var114: Int = ctxInPos7;
-                ctx.inPos = ctxInPos7 + 1;
-                _v = ctxInput7.get(ctxInPos7);
+                _v = ctx.input.get(ctx.inPos++);
                 if (_v == 128) {
                     _v = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -9652,11 +9380,7 @@ class Tool_HeadMode {
     public static function doUnserialize(ctx: hxbit.Serializer): tool.HeadMode {
         var _coreCol: Int;
         var _smokeCol: Int;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -9670,40 +9394,24 @@ class Tool_HeadMode {
             case 4:
                 return tool.HeadMode.EyeOnly;
             case 5:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var22: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                _coreCol = ctxInput2.get(ctxInPos2);
+                _coreCol = ctx.input.get(ctx.inPos++);
                 if (_coreCol == 128) {
                     _coreCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var11: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                _smokeCol = ctxInput3.get(ctxInPos3);
+                _smokeCol = ctx.input.get(ctx.inPos++);
                 if (_smokeCol == 128) {
                     _smokeCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
                 return tool.HeadMode.Fire(_coreCol, _smokeCol);
             case 6:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var42: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                _coreCol = ctxInput4.get(ctxInPos4);
+                _coreCol = ctx.input.get(ctx.inPos++);
                 if (_coreCol == 128) {
                     _coreCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var53: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                _smokeCol = ctxInput5.get(ctxInPos5);
+                _smokeCol = ctx.input.get(ctx.inPos++);
                 if (_smokeCol == 128) {
                     _smokeCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10516,21 +10224,13 @@ class Tool_InventItemKind {
     public static function doUnserialize(ctx: hxbit.Serializer): tool.InventItemKind {
         var v0: String;
         var _k: String;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
         switch (b) {
             case 1:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var18: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                var var20: Int = ctxInput2.get(ctxInPos2);
+                var var20: Int = ctx.input.get(ctx.inPos++);
                 if (var20 == 128) {
                     var20 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10545,11 +10245,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Weapon(v0);
             case 2:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var36: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                var var38: Int = ctxInput3.get(ctxInPos3);
+                var var38: Int = ctx.input.get(ctx.inPos++);
                 if (var38 == 128) {
                     var38 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10564,11 +10260,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Active(v0);
             case 3:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var57: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                var var59: Int = ctxInput4.get(ctxInPos4);
+                var var59: Int = ctx.input.get(ctx.inPos++);
                 if (var59 == 128) {
                     var59 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10583,11 +10275,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Talisman(v0);
             case 4:
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var78: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                var var80: Int = ctxInput5.get(ctxInPos5);
+                var var80: Int = ctx.input.get(ctx.inPos++);
                 if (var80 == 128) {
                     var80 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10604,11 +10292,7 @@ class Tool_InventItemKind {
             case 5:
                 return tool.InventItemKind.__D_Passive;
             case 6:
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var100: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                var var102: Int = ctxInput6.get(ctxInPos6);
+                var var102: Int = ctx.input.get(ctx.inPos++);
                 if (var102 == 128) {
                     var102 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10623,11 +10307,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Consumable(v0);
             case 7:
-                var ctxInput7: haxe.io.Bytes = ctx.input;
-                var ctxInPos7: Int = ctx.inPos;
-                var var121: Int = ctxInPos7;
-                ctx.inPos = ctxInPos7 + 1;
-                var var123: Int = ctxInput7.get(ctxInPos7);
+                var var123: Int = ctx.input.get(ctx.inPos++);
                 if (var123 == 128) {
                     var123 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10642,11 +10322,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.PreciousLoot(v0);
             case 8:
-                var ctxInput8: haxe.io.Bytes = ctx.input;
-                var ctxInPos8: Int = ctx.inPos;
-                var var142: Int = ctxInPos8;
-                ctx.inPos = ctxInPos8 + 1;
-                var var144: Int = ctxInput8.get(ctxInPos8);
+                var var144: Int = ctx.input.get(ctx.inPos++);
                 if (var144 == 128) {
                     var144 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10661,11 +10337,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Meta(v0);
             case 9:
-                var ctxInput9: haxe.io.Bytes = ctx.input;
-                var ctxInPos9: Int = ctx.inPos;
-                var var163: Int = ctxInPos9;
-                ctx.inPos = ctxInPos9 + 1;
-                var var165: Int = ctxInput9.get(ctxInPos9);
+                var var165: Int = ctx.input.get(ctx.inPos++);
                 if (var165 == 128) {
                     var165 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10680,11 +10352,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Perk(v0);
             case 10:
-                var ctxInput10: haxe.io.Bytes = ctx.input;
-                var ctxInPos10: Int = ctx.inPos;
-                var var184: Int = ctxInPos10;
-                ctx.inPos = ctxInPos10 + 1;
-                var var186: Int = ctxInput10.get(ctxInPos10);
+                var var186: Int = ctx.input.get(ctx.inPos++);
                 if (var186 == 128) {
                     var186 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10699,11 +10367,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Skin(v0);
             case 11:
-                var ctxInput11: haxe.io.Bytes = ctx.input;
-                var ctxInPos11: Int = ctx.inPos;
-                var var205: Int = ctxInPos11;
-                ctx.inPos = ctxInPos11 + 1;
-                var var207: Int = ctxInput11.get(ctxInPos11);
+                var var207: Int = ctx.input.get(ctx.inPos++);
                 if (var207 == 128) {
                     var207 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10718,11 +10382,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Head(v0);
             case 12:
-                var ctxInput12: haxe.io.Bytes = ctx.input;
-                var ctxInPos12: Int = ctx.inPos;
-                var var226: Int = ctxInPos12;
-                ctx.inPos = ctxInPos12 + 1;
-                var var228: Int = ctxInput12.get(ctxInPos12);
+                var var228: Int = ctx.input.get(ctx.inPos++);
                 if (var228 == 128) {
                     var228 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10737,11 +10397,7 @@ class Tool_InventItemKind {
                 }
                 return tool.InventItemKind.Aspect(v0);
             case 13:
-                var ctxInput13: haxe.io.Bytes = ctx.input;
-                var ctxInPos13: Int = ctx.inPos;
-                var var247: Int = ctxInPos13;
-                ctx.inPos = ctxInPos13 + 1;
-                var var249: Int = ctxInput13.get(ctxInPos13);
+                var var249: Int = ctx.input.get(ctx.inPos++);
                 if (var249 == 128) {
                     var249 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
@@ -10803,11 +10459,7 @@ class Tool_vote_VoteAffixType {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): tool.vote.VoteAffixType {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -10936,11 +10588,7 @@ class CollisionMode {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): std.CollisionMode {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -11081,11 +10729,7 @@ class LinkType {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): std.LinkType {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -11574,11 +11218,7 @@ class NpcId {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): std.NpcId {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }
@@ -11717,11 +11357,7 @@ class Triggerability {
     }
 
     public static function doUnserialize(ctx: hxbit.Serializer): std.Triggerability {
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
+        var b: Int = ctx.input.get(ctx.inPos++);
         if (b == 0) {
             return null;
         }

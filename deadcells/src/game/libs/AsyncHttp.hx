@@ -1115,58 +1115,55 @@ class AsyncHttp {
                     }
                 case 2:
                     c = this.buf.get(1);
-                    switch (c) {
-                        case 10:
-                            if (this.buf.get(0) == 13) {
-                                return true;
-                            }
-                            this.bufsize = 4;
-                        case 13:
-                            this.bufsize = 3;
-                        default:
-                            this.bufsize = 4;
+                    if (c == 10) {
+                        if (this.buf.get(0) == 13) {
+                            return true;
+                        }
+                        this.bufsize = 4;
+                    } else if (c == 13) {
+                        this.bufsize = 3;
+                    } else {
+                        this.bufsize = 4;
                     }
                 case 3:
                     c = this.buf.get(2);
-                    switch (c) {
-                        case 10:
-                            if (this.buf.get(1) != 13) {
-                                this.bufsize = 4;
-                            } else {
-                                if (this.buf.get(0) != 10) {
-                                    this.bufsize = 2;
-                                } else {
-                                    return true;
-                                }
-                            }
-                        case 13:
-                            if (this.buf.get(1) == 10 && this.buf.get(0) == 13) {
-                                this.bufsize = 3;
-                            } else {
-                                this.bufsize = 1;
-                            }
-                        default:
+                    if (c == 10) {
+                        if (this.buf.get(1) != 13) {
                             this.bufsize = 4;
+                        } else {
+                            if (this.buf.get(0) != 10) {
+                                this.bufsize = 2;
+                            } else {
+                                return true;
+                            }
+                        }
+                    } else if (c == 13) {
+                        if (this.buf.get(1) == 10 && this.buf.get(0) == 13) {
+                            this.bufsize = 3;
+                        } else {
+                            this.bufsize = 1;
+                        }
+                    } else {
+                        this.bufsize = 4;
                     }
                 case 4:
                     c = this.buf.get(3);
-                    switch (c) {
-                        case 10:
-                            if (this.buf.get(2) != 13) {
-                                return false;
-                            }
-                            if (this.buf.get(1) == 10 && this.buf.get(0) == 13) {
-                                return true;
-                            }
-                            this.bufsize = 2;
-                        case 13:
-                            if (this.buf.get(2) == 10 && this.buf.get(1) == 13) {
-                                this.bufsize = 1;
-                            } else {
-                                this.bufsize = 3;
-                            }
-                        default:
-                            continue;
+                    if (c == 10) {
+                        if (this.buf.get(2) != 13) {
+                            return false;
+                        }
+                        if (this.buf.get(1) == 10 && this.buf.get(0) == 13) {
+                            return true;
+                        }
+                        this.bufsize = 2;
+                    } else if (c == 13) {
+                        if (this.buf.get(2) == 10 && this.buf.get(1) == 13) {
+                            this.bufsize = 1;
+                        } else {
+                            this.bufsize = 3;
+                        }
+                    } else {
+                        continue;
                     }
             }
         }
@@ -1245,17 +1242,9 @@ class AsyncHttp {
                 }
             } else {
                 if (cast(this.size, Int) > 0) {
-                    sockInput = this.sock.input;
-                    buf2 = this.buf;
-                    if (this.bufsize < cast(this.size, Int)) {
-                        var39 = this.bufsize;
-                    } else {
-                        var39 = cast(this.size, Int);
-                    }
-                    len = sockInput.readBytes(buf2, 0, var39);
+                    len = this.sock.input.readBytes(this.buf, 0, this.bufsize >= cast(this.size, Int) ? cast(this.size, Int) : this.bufsize);
                     this.output.writeBytes(this.buf, 0, len);
-                    size2 = cast(this.size, Int);
-                    this.size = size2 - len;
+                    this.size = cast(this.size, Int) - len;
                 }
                 if (cast(this.size, Int) <= 0) {
                     return true;

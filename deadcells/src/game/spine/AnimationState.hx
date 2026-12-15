@@ -676,24 +676,21 @@ class AnimationState {
         }
         var mix: Float = 0.0;
         if (to.mixDuration == 0.0) {
-            var60 = 1.0;
             mix = 1.0;
             currentPose = 0;
         } else {
-            var60 = to.mixTime / to.mixDuration;
-            mix = var60;
-            if (var60 > 1.0) {
-                var60 = 1.0;
+            mix = to.mixTime / to.mixDuration;
+            if (mix > 1.0) {
                 mix = 1.0;
             }
         }
-        if (var60 < from.eventThreshold) {
+        if (mix < from.eventThreshold) {
             events = cast this.events;
         } else {
             events = null;
         }
-        var attachments: Bool = var60 < from.attachmentThreshold;
-        var drawOrder: Bool = var60 < from.drawOrderThreshold;
+        var attachments: Bool = mix < from.attachmentThreshold;
+        var drawOrder: Bool = mix < from.drawOrderThreshold;
         var animationLast: Float = from.animationLast;
         if (from.loop) {
             var var68: Float = from.animationEnd - from.animationStart;
@@ -716,7 +713,7 @@ class AnimationState {
             var var80: Int = timelineCount << 1;
             var var81: Int = fromTimelinesRotation.length;
             if (var80 < var81) {
-                (cast fromTimelinesRotation.splice(var80, var80 - var81) : Array<Float>);
+                (cast fromTimelinesRotation.splice(var80, var81 - var80) : Array<Float>);
             } else {
                 if (var81 < var80) {
                     while (var81 < var80) {

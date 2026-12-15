@@ -105,40 +105,21 @@ class PiercedPolygon {
         var edges1: Array<Segment> = var6;
         var var13: Array<Vertex> = ([] : Array<Vertex>);
         for (var48 in verts) {
-            var18 = PiercedPolygon.HDIAG_START_MATRIX;
-            sample2 = var48.sample;
-            if (var18[var48.sample]) {
+            if (PiercedPolygon.HDIAG_START_MATRIX[var48.sample]) {
                 var13.push(var48);
             }
         }
         var vStarts: Array<Vertex> = var13;
         var var60: Array<Vertex> = ([] : Array<Vertex>);
         for (var64 in verts) {
-            var22 = PiercedPolygon.HDIAG_END_MATRIX;
-            sample3 = var64.sample;
-            if (var22[var64.sample]) {
+            if (PiercedPolygon.HDIAG_END_MATRIX[var64.sample]) {
                 var60.push(var64);
             }
         }
         var vEnds: Array<Vertex> = var60;
-        if (Segment.xMinSort == null) {
-            var24 = null;
-        } else {
-            var24 = Segment.xMinSort;
-        }
-        edges1.sort(var24);
-        if (Vertex.xSort == null) {
-            var74 = null;
-        } else {
-            var74 = Vertex.xSort;
-        }
-        vStarts.sort(var74);
-        if (Vertex.xSort == null) {
-            var76 = null;
-        } else {
-            var76 = Vertex.xSort;
-        }
-        vEnds.sort(var76);
+        edges1.sort(Segment.xMinSort);
+        vStarts.sort(Vertex.xSort);
+        vEnds.sort(Vertex.xSort);
         var iEnds: Int = 0;
         var iEdges: Int = 0;
         var vStart: Vertex = null;
@@ -156,15 +137,13 @@ class PiercedPolygon {
                 }
                 iEdges++;
             }
-            vEndsLength = vEnds.length;
-            for (i in iEnds...vEndsLength) {
+            for (i in iEnds...vEnds.length) {
                 vEnd = vEnds[i];
                 if (vEnd.y != vStart.y) {
                     continue;
                 }
                 valid = true;
-                edges1Length = edges1.length;
-                for (j in iEdges...edges1Length) {
+                for (j in iEdges...edges1.length) {
                     edge = edges1[j];
                     if (edge.a.x >= vEnd.x) {
                         break;
@@ -189,40 +168,21 @@ class PiercedPolygon {
         edges = var115;
         var var131: Array<Vertex> = ([] : Array<Vertex>);
         for (var136 in verts) {
-            var140 = PiercedPolygon.VDIAG_START_MATRIX;
-            sample4 = var136.sample;
-            if (var140[var136.sample]) {
+            if (PiercedPolygon.VDIAG_START_MATRIX[var136.sample]) {
                 var131.push(var136);
             }
         }
         vStarts = var131;
         var var150: Array<Vertex> = ([] : Array<Vertex>);
         for (var155 in verts) {
-            var159 = PiercedPolygon.VDIAG_END_MATRIX;
-            sample5 = var155.sample;
-            if (var159[var155.sample]) {
+            if (PiercedPolygon.VDIAG_END_MATRIX[var155.sample]) {
                 var150.push(var155);
             }
         }
         vEnds = var150;
-        if (Segment.yMinSort == null) {
-            var167 = null;
-        } else {
-            var167 = Segment.yMinSort;
-        }
-        edges.sort(var167);
-        if (Vertex.ySort == null) {
-            var169 = null;
-        } else {
-            var169 = Vertex.ySort;
-        }
-        vStarts.sort(var169);
-        if (Vertex.ySort == null) {
-            var171 = null;
-        } else {
-            var171 = Vertex.ySort;
-        }
-        vEnds.sort(var171);
+        edges.sort(Segment.yMinSort);
+        vStarts.sort(Vertex.ySort);
+        vEnds.sort(Vertex.ySort);
         iEnds = 0;
         iEdges = 0;
         for (vStart in vStarts) {
@@ -238,15 +198,13 @@ class PiercedPolygon {
                 }
                 iEdges++;
             }
-            vEndsLength2 = vEnds.length;
-            for (i in iEnds...vEndsLength2) {
+            for (i in iEnds...vEnds.length) {
                 vEnd = vEnds[i];
                 if (vEnd.x != vStart.x) {
                     continue;
                 }
                 valid = true;
-                edgesLength = edges.length;
-                for (j in iEdges...edgesLength) {
+                for (j in iEdges...edges.length) {
                     edge = edges[j];
                     if (edge.a.y >= vEnd.y) {
                         break;
@@ -268,7 +226,7 @@ class PiercedPolygon {
     public function getCoveringRectangles(parser: Parser, s: Selector, mode: SplitMode): Array<Rectangle> {
         var var13: Array<Null<Bool>>;
         var sample2: Int;
-        var var18: Bool = false;
+        var var18: Bool;
         var vSample: Int;
         var var92: Int;
         var var102: Int;
@@ -520,244 +478,108 @@ class PiercedPolygon {
                     interY = inter.y;
                     var36 = interX - 1;
                     var196 = interY - 1;
-                    sOutsideVal = s.outsideVal;
-                    if (var36 >= 0 && var36 < parser.wid) {
-                        if (var196 >= 0 && var196 < parser.hei) {
-                            var39 = parser.grid[var196 * parser.wid + var36];
-                        } else {
-                            var39 = sOutsideVal;
-                        }
+                    var39 = (var36 >= 0 && var36 < parser.wid && var196 >= 0 && var196 < parser.hei) ? parser.grid[var196 * parser.wid + var36] : s.outsideVal;
+                    if (s.earlyFilter != null && !s.earlyFilter(var39)) {
+                        var18 = false;
                     } else {
-                        var39 = sOutsideVal;
-                    }
-                    if (s.earlyFilter != null) {
-                        var18 = s.earlyFilter(var39);
-                        if (!var18) {
-                            var18 = false;
-                        } else {
-                            var209 = var39 & s.mask;
-                            var210 = Type.enumIndex(s.test);
-                            switch (var210) {
-                                case 0:
-                                    var18 = true;
-                                case 1:
-                                    var18 = false;
-                                case 2:
-                                    var18 = var209 == s.ref;
-                                case 3:
-                                    var18 = var209 != s.ref;
-                                case 4:
-                                    var18 = var209 > s.ref;
-                                case 5:
-                                    var18 = var209 >= s.ref;
-                                case 6:
-                                    var18 = var209 < s.ref;
-                                case 7:
-                                    var18 = var209 <= s.ref;
-                            }
-                        }
-                    } else {
-                        var209 = var39 & s.mask;
-                        var210 = Type.enumIndex(s.test);
-                        switch (var210) {
-                            case 0:
+                        var39 = var39 & s.mask;
+                        switch (s.test) {
+                            case Always:
                                 var18 = true;
-                            case 1:
+                            case Never:
                                 var18 = false;
-                            case 2:
-                                var18 = var209 == s.ref;
-                            case 3:
-                                var18 = var209 != s.ref;
-                            case 4:
-                                var18 = var209 > s.ref;
-                            case 5:
-                                var18 = var209 >= s.ref;
-                            case 6:
-                                var18 = var209 < s.ref;
-                            case 7:
-                                var18 = var209 <= s.ref;
+                            case Equal:
+                                var18 = var39 == s.ref;
+                            case NotEqual:
+                                var18 = var39 != s.ref;
+                            case Greater:
+                                var18 = var39 > s.ref;
+                            case GreaterEqual:
+                                var18 = var39 >= s.ref;
+                            case Less:
+                                var18 = var39 < s.ref;
+                            case LessEqual:
+                                var18 = var39 <= s.ref;
                         }
                     }
                     var225 = var18;
                     var226 = (var18 ? 1 : 0);
                     var227 = interY - 1;
-                    sOutsideVal2 = s.outsideVal;
-                    if (interX >= 0 && interX < parser.wid) {
-                        if (var227 >= 0 && var227 < parser.hei) {
-                            var48 = parser.grid[var227 * parser.wid + interX];
-                        } else {
-                            var48 = sOutsideVal2;
-                        }
+                    var48 = (interX >= 0 && interX < parser.wid && var227 >= 0 && var227 < parser.hei) ? parser.grid[var227 * parser.wid + interX] : s.outsideVal;
+                    if (s.earlyFilter != null && !s.earlyFilter(var48)) {
+                        var225 = false;
                     } else {
-                        var48 = sOutsideVal2;
-                    }
-                    if (s.earlyFilter != null) {
-                        var225 = s.earlyFilter(var48);
-                        if (!var225) {
-                            var225 = false;
-                        } else {
-                            var243 = var48 & s.mask;
-                            var245 = Type.enumIndex(s.test);
-                            switch (var245) {
-                                case 0:
-                                    var225 = true;
-                                case 1:
-                                    var225 = false;
-                                case 2:
-                                    var225 = var243 == s.ref;
-                                case 3:
-                                    var225 = var243 != s.ref;
-                                case 4:
-                                    var225 = var243 > s.ref;
-                                case 5:
-                                    var225 = var243 >= s.ref;
-                                case 6:
-                                    var225 = var243 < s.ref;
-                                case 7:
-                                    var225 = var243 <= s.ref;
-                            }
-                        }
-                    } else {
-                        var243 = var48 & s.mask;
-                        var245 = Type.enumIndex(s.test);
-                        switch (var245) {
-                            case 0:
+                        var48 = var48 & s.mask;
+                        switch (s.test) {
+                            case Always:
                                 var225 = true;
-                            case 1:
+                            case Never:
                                 var225 = false;
-                            case 2:
-                                var225 = var243 == s.ref;
-                            case 3:
-                                var225 = var243 != s.ref;
-                            case 4:
-                                var225 = var243 > s.ref;
-                            case 5:
-                                var225 = var243 >= s.ref;
-                            case 6:
-                                var225 = var243 < s.ref;
-                            case 7:
-                                var225 = var243 <= s.ref;
+                            case Equal:
+                                var225 = var48 == s.ref;
+                            case NotEqual:
+                                var225 = var48 != s.ref;
+                            case Greater:
+                                var225 = var48 > s.ref;
+                            case GreaterEqual:
+                                var225 = var48 >= s.ref;
+                            case Less:
+                                var225 = var48 < s.ref;
+                            case LessEqual:
+                                var225 = var48 <= s.ref;
                         }
                     }
                     var260 = var225;
                     var263 = var226 | (var225 ? 1 : 0) << 1;
-                    sOutsideVal3 = s.outsideVal;
-                    if (interX >= 0 && interX < parser.wid) {
-                        if (interY >= 0 && interY < parser.hei) {
-                            var266 = parser.grid[interY * parser.wid + interX];
-                        } else {
-                            var266 = sOutsideVal3;
-                        }
+                    var266 = (interX >= 0 && interX < parser.wid && interY >= 0 && interY < parser.hei) ? parser.grid[interY * parser.wid + interX] : s.outsideVal;
+                    if (s.earlyFilter != null && !s.earlyFilter(var266)) {
+                        var260 = false;
                     } else {
-                        var266 = sOutsideVal3;
-                    }
-                    if (s.earlyFilter != null) {
-                        var260 = s.earlyFilter(var266);
-                        if (!var260) {
-                            var260 = false;
-                        } else {
-                            var280 = var266 & s.mask;
-                            var282 = Type.enumIndex(s.test);
-                            switch (var282) {
-                                case 0:
-                                    var260 = true;
-                                case 1:
-                                    var260 = false;
-                                case 2:
-                                    var260 = var280 == s.ref;
-                                case 3:
-                                    var260 = var280 != s.ref;
-                                case 4:
-                                    var260 = var280 > s.ref;
-                                case 5:
-                                    var260 = var280 >= s.ref;
-                                case 6:
-                                    var260 = var280 < s.ref;
-                                case 7:
-                                    var260 = var280 <= s.ref;
-                            }
-                        }
-                    } else {
-                        var280 = var266 & s.mask;
-                        var282 = Type.enumIndex(s.test);
-                        switch (var282) {
-                            case 0:
+                        var266 = var266 & s.mask;
+                        switch (s.test) {
+                            case Always:
                                 var260 = true;
-                            case 1:
+                            case Never:
                                 var260 = false;
-                            case 2:
-                                var260 = var280 == s.ref;
-                            case 3:
-                                var260 = var280 != s.ref;
-                            case 4:
-                                var260 = var280 > s.ref;
-                            case 5:
-                                var260 = var280 >= s.ref;
-                            case 6:
-                                var260 = var280 < s.ref;
-                            case 7:
-                                var260 = var280 <= s.ref;
+                            case Equal:
+                                var260 = var266 == s.ref;
+                            case NotEqual:
+                                var260 = var266 != s.ref;
+                            case Greater:
+                                var260 = var266 > s.ref;
+                            case GreaterEqual:
+                                var260 = var266 >= s.ref;
+                            case Less:
+                                var260 = var266 < s.ref;
+                            case LessEqual:
+                                var260 = var266 <= s.ref;
                         }
                     }
                     var297 = var260;
                     var300 = var263 | (var260 ? 1 : 0) << 2;
                     var302 = interX - 1;
-                    sOutsideVal4 = s.outsideVal;
-                    if (var302 >= 0 && var302 < parser.wid) {
-                        if (interY >= 0 && interY < parser.hei) {
-                            var57 = parser.grid[interY * parser.wid + var302];
-                        } else {
-                            var57 = sOutsideVal4;
-                        }
+                    var57 = (var302 >= 0 && var302 < parser.wid && interY >= 0 && interY < parser.hei) ? parser.grid[interY * parser.wid + var302] : s.outsideVal;
+                    if (s.earlyFilter != null && !s.earlyFilter(var57)) {
+                        var297 = false;
                     } else {
-                        var57 = sOutsideVal4;
-                    }
-                    if (s.earlyFilter != null) {
-                        var297 = s.earlyFilter(var57);
-                        if (!var297) {
-                            var297 = false;
-                        } else {
-                            var318 = var57 & s.mask;
-                            var320 = Type.enumIndex(s.test);
-                            switch (var320) {
-                                case 0:
-                                    var297 = true;
-                                case 1:
-                                    var297 = false;
-                                case 2:
-                                    var297 = var318 == s.ref;
-                                case 3:
-                                    var297 = var318 != s.ref;
-                                case 4:
-                                    var297 = var318 > s.ref;
-                                case 5:
-                                    var297 = var318 >= s.ref;
-                                case 6:
-                                    var297 = var318 < s.ref;
-                                case 7:
-                                    var297 = var318 <= s.ref;
-                            }
-                        }
-                    } else {
-                        var318 = var57 & s.mask;
-                        var320 = Type.enumIndex(s.test);
-                        switch (var320) {
-                            case 0:
+                        var57 = var57 & s.mask;
+                        switch (s.test) {
+                            case Always:
                                 var297 = true;
-                            case 1:
+                            case Never:
                                 var297 = false;
-                            case 2:
-                                var297 = var318 == s.ref;
-                            case 3:
-                                var297 = var318 != s.ref;
-                            case 4:
-                                var297 = var318 > s.ref;
-                            case 5:
-                                var297 = var318 >= s.ref;
-                            case 6:
-                                var297 = var318 < s.ref;
-                            case 7:
-                                var297 = var318 <= s.ref;
+                            case Equal:
+                                var297 = var57 == s.ref;
+                            case NotEqual:
+                                var297 = var57 != s.ref;
+                            case Greater:
+                                var297 = var57 > s.ref;
+                            case GreaterEqual:
+                                var297 = var57 >= s.ref;
+                            case Less:
+                                var297 = var57 < s.ref;
+                            case LessEqual:
+                                var297 = var57 <= s.ref;
                         }
                     }
                     toVert = new Vertex(interX2, interY2, var300 | (var297 ? 1 : 0) << 3);

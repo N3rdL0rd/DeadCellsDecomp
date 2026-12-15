@@ -796,20 +796,15 @@ class Skeleton {
             lookup2.slotIndex = slotIndex;
             lookup2.name = attachmentName;
             var var8: Int = 0;
-            if (attachmentName.length != 0) {
-                attachmentNameLength = attachmentName.length;
-                for (var14 in 0...attachmentNameLength) {
-                    var8 = (var8 << 5) - var8 + cast(attachmentName.charCodeAt(var14), Int);
-                }
+            for (var14 in 0...attachmentName.length) {
+                var8 = (var8 << 5) - var8 + cast(attachmentName.charCodeAt(var14), Int);
             }
             lookup2.hashCode = Std.int(31 * (31 + var8) + slotIndex);
             var lookup3: spine.Skin.Key = skin2.lookup;
             var get2: Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast skin2.attachments.get(lookup3.hashCode);
             var attachment: spine.attachments.Attachment = null;
             if (get2 != null) {
-                length2 = get2.length;
-                for (var50 in 0...length2) {
-                    var22 = get2[var50];
+                for (var22 in get2) {
                     key2 = var22.key;
                     if (lookup3 == null) {
                         var26 = false;
@@ -846,20 +841,15 @@ class Skeleton {
         lookup4.slotIndex = slotIndex;
         lookup4.name = attachmentName;
         var var66: Int = 0;
-        if (attachmentName.length != 0) {
-            var attachmentNameLength2: Int = attachmentName.length;
-            for (var71 in 0...attachmentNameLength2) {
-                var66 = (var66 << 5) - var66 + cast(attachmentName.charCodeAt(var71), Int);
-            }
+        for (var71 in 0...attachmentName.length) {
+            var66 = (var66 << 5) - var66 + cast(attachmentName.charCodeAt(var71), Int);
         }
         lookup4.hashCode = Std.int(31 * (31 + var66) + slotIndex);
         var lookup5: spine.Skin.Key = dataDefaultSkin.lookup;
         var get3: Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast dataDefaultSkin.attachments.get(lookup5.hashCode);
         var var21: spine.attachments.Attachment = null;
         if (get3 != null) {
-            var length3: Int = get3.length;
-            for (var92 in 0...length3) {
-                var94 = get3[var92];
+            for (var94 in get3) {
                 key3 = var94.key;
                 if (lookup5 == null) {
                     var99 = false;

@@ -32,32 +32,25 @@ class Parser {
     }
 
     public static function createStepMatrix(dir: Int): Array<Int> {
-        var m: Array<Int>;
         var a: Int = -1;
         var b: Int = -1;
         switch (dir) {
             case -1:
                 throw "cannot create a dir matrix for the null direction";
             case 0:
-            default:
-                switch (dir) {
-                    case 1:
-                        a = 0;
-                        b = 2;
-                    case 2:
-                        a = 3;
-                        b = 1;
-                    case 3:
-                        a = 2;
-                        b = 0;
-                }
-                m = [-1, 3, 0, 3, 1, a, 0, 3, 2, 2, b, 2, 1, 1, 0, -1];
-                return m.copy();
+                a = 1;
+                b = 3;
+            case 1:
+                a = 0;
+                b = 2;
+            case 2:
+                a = 3;
+                b = 1;
+            case 3:
+                a = 2;
+                b = 0;
         }
-        a = 1;
-        b = 3;
-        m = [-1, 3, 0, 3, 1, a, 0, 3, 2, 2, b, 2, 1, 1, 0, -1];
-        return m.copy();
+        return [-1, 3, 0, 3, 1, a, 0, 3, 2, 2, b, 2, 1, 1, 0, -1].copy();
     }
 
     public function getCollisionPolygons(s: Selector): Array<Polygon> {
@@ -70,7 +63,7 @@ class Parser {
         var wid3: Int;
         var var16: Int;
         var sEarlyFilter: ((Int) -> Bool);
-        var var21: Bool = false;
+        var var21: Bool;
         var var88: Int;
         var var89: Int;
         var var104: Bool;
@@ -133,259 +126,112 @@ class Parser {
         var var560: Int;
         var result: Array<Polygon> = ([] : Array<Polygon>);
         var startCoords: Array<{ var id: Int; var x: Int; var y: Int; }> = ([] : Array<{ var id: Int; var x: Int; var y: Int; }>);
-        var var73: Int = this.hei + 1;
-        for (y in 0...var73) {
-            wid2 = this.wid;
-            var74 = this.wid + 1;
-            for (x in 0...var74) {
+        for (y in 0...this.hei + 1) {
+            for (x in 0...this.wid + 1) {
                 var13 = x - 1;
                 var75 = y - 1;
-                sOutsideVal = s.outsideVal;
-                if (var13 >= 0 && var13 < this.wid) {
-                    if (var75 >= 0 && var75 < this.hei) {
-                        wid3 = this.wid;
-                        var16 = this.grid[var75 * this.wid + var13];
-                    } else {
-                        var16 = sOutsideVal;
-                    }
+                var16 = (var13 >= 0 && var13 < this.wid && var75 >= 0 && var75 < this.hei) ? this.grid[var75 * this.wid + var13] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var16)) {
+                    var21 = false;
                 } else {
-                    var16 = sOutsideVal;
-                }
-                if (s.earlyFilter != null) {
-                    sEarlyFilter = s.earlyFilter;
-                    var21 = s.earlyFilter(var16);
-                    if (!var21) {
-                        var21 = false;
-                    } else {
-                        var88 = var16 & s.mask;
-                        var89 = Type.enumIndex(s.test);
-                        switch (var89) {
-                            case 0:
-                                var21 = true;
-                            case 1:
-                                var21 = false;
-                            case 2:
-                                var21 = var88 == s.ref;
-                            case 3:
-                                var21 = var88 != s.ref;
-                            case 4:
-                                var21 = var88 > s.ref;
-                            case 5:
-                                var21 = var88 >= s.ref;
-                            case 6:
-                                var21 = var88 < s.ref;
-                            case 7:
-                                var21 = var88 <= s.ref;
-                        }
-                    }
-                } else {
-                    var88 = var16 & s.mask;
-                    var89 = Type.enumIndex(s.test);
-                    switch (var89) {
-                        case 0:
+                    var16 = var16 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var21 = true;
-                        case 1:
+                        case Never:
                             var21 = false;
-                        case 2:
-                            var21 = var88 == s.ref;
-                        case 3:
-                            var21 = var88 != s.ref;
-                        case 4:
-                            var21 = var88 > s.ref;
-                        case 5:
-                            var21 = var88 >= s.ref;
-                        case 6:
-                            var21 = var88 < s.ref;
-                        case 7:
-                            var21 = var88 <= s.ref;
+                        case Equal:
+                            var21 = var16 == s.ref;
+                        case NotEqual:
+                            var21 = var16 != s.ref;
+                        case Greater:
+                            var21 = var16 > s.ref;
+                        case GreaterEqual:
+                            var21 = var16 >= s.ref;
+                        case Less:
+                            var21 = var16 < s.ref;
+                        case LessEqual:
+                            var21 = var16 <= s.ref;
                     }
                 }
                 var104 = var21;
                 var105 = (var21 ? 1 : 0);
                 var106 = y - 1;
-                sOutsideVal2 = s.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (var106 >= 0 && var106 < this.hei) {
-                        wid4 = this.wid;
-                        var26 = this.grid[var106 * this.wid + x];
-                    } else {
-                        var26 = sOutsideVal2;
-                    }
+                var26 = (x >= 0 && x < this.wid && var106 >= 0 && var106 < this.hei) ? this.grid[var106 * this.wid + x] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var26)) {
+                    var104 = false;
                 } else {
-                    var26 = sOutsideVal2;
-                }
-                if (s.earlyFilter != null) {
-                    sEarlyFilter2 = s.earlyFilter;
-                    var104 = s.earlyFilter(var26);
-                    if (!var104) {
-                        var104 = false;
-                    } else {
-                        var122 = var26 & s.mask;
-                        var124 = Type.enumIndex(s.test);
-                        switch (var124) {
-                            case 0:
-                                var104 = true;
-                            case 1:
-                                var104 = false;
-                            case 2:
-                                var104 = var122 == s.ref;
-                            case 3:
-                                var104 = var122 != s.ref;
-                            case 4:
-                                var104 = var122 > s.ref;
-                            case 5:
-                                var104 = var122 >= s.ref;
-                            case 6:
-                                var104 = var122 < s.ref;
-                            case 7:
-                                var104 = var122 <= s.ref;
-                        }
-                    }
-                } else {
-                    var122 = var26 & s.mask;
-                    var124 = Type.enumIndex(s.test);
-                    switch (var124) {
-                        case 0:
+                    var26 = var26 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var104 = true;
-                        case 1:
+                        case Never:
                             var104 = false;
-                        case 2:
-                            var104 = var122 == s.ref;
-                        case 3:
-                            var104 = var122 != s.ref;
-                        case 4:
-                            var104 = var122 > s.ref;
-                        case 5:
-                            var104 = var122 >= s.ref;
-                        case 6:
-                            var104 = var122 < s.ref;
-                        case 7:
-                            var104 = var122 <= s.ref;
+                        case Equal:
+                            var104 = var26 == s.ref;
+                        case NotEqual:
+                            var104 = var26 != s.ref;
+                        case Greater:
+                            var104 = var26 > s.ref;
+                        case GreaterEqual:
+                            var104 = var26 >= s.ref;
+                        case Less:
+                            var104 = var26 < s.ref;
+                        case LessEqual:
+                            var104 = var26 <= s.ref;
                     }
                 }
                 var139 = var104;
                 var142 = var105 | (var104 ? 1 : 0) << 1;
-                sOutsideVal3 = s.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        wid5 = this.wid;
-                        var145 = this.grid[y * this.wid + x];
-                    } else {
-                        var145 = sOutsideVal3;
-                    }
+                var145 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var145)) {
+                    var139 = false;
                 } else {
-                    var145 = sOutsideVal3;
-                }
-                if (s.earlyFilter != null) {
-                    sEarlyFilter3 = s.earlyFilter;
-                    var139 = s.earlyFilter(var145);
-                    if (!var139) {
-                        var139 = false;
-                    } else {
-                        var159 = var145 & s.mask;
-                        var161 = Type.enumIndex(s.test);
-                        switch (var161) {
-                            case 0:
-                                var139 = true;
-                            case 1:
-                                var139 = false;
-                            case 2:
-                                var139 = var159 == s.ref;
-                            case 3:
-                                var139 = var159 != s.ref;
-                            case 4:
-                                var139 = var159 > s.ref;
-                            case 5:
-                                var139 = var159 >= s.ref;
-                            case 6:
-                                var139 = var159 < s.ref;
-                            case 7:
-                                var139 = var159 <= s.ref;
-                        }
-                    }
-                } else {
-                    var159 = var145 & s.mask;
-                    var161 = Type.enumIndex(s.test);
-                    switch (var161) {
-                        case 0:
+                    var145 = var145 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var139 = true;
-                        case 1:
+                        case Never:
                             var139 = false;
-                        case 2:
-                            var139 = var159 == s.ref;
-                        case 3:
-                            var139 = var159 != s.ref;
-                        case 4:
-                            var139 = var159 > s.ref;
-                        case 5:
-                            var139 = var159 >= s.ref;
-                        case 6:
-                            var139 = var159 < s.ref;
-                        case 7:
-                            var139 = var159 <= s.ref;
+                        case Equal:
+                            var139 = var145 == s.ref;
+                        case NotEqual:
+                            var139 = var145 != s.ref;
+                        case Greater:
+                            var139 = var145 > s.ref;
+                        case GreaterEqual:
+                            var139 = var145 >= s.ref;
+                        case Less:
+                            var139 = var145 < s.ref;
+                        case LessEqual:
+                            var139 = var145 <= s.ref;
                     }
                 }
                 var176 = var139;
                 var179 = var142 | (var139 ? 1 : 0) << 2;
                 var181 = x - 1;
-                sOutsideVal4 = s.outsideVal;
-                if (var181 >= 0 && var181 < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        wid6 = this.wid;
-                        var35 = this.grid[y * this.wid + var181];
-                    } else {
-                        var35 = sOutsideVal4;
-                    }
+                var35 = (var181 >= 0 && var181 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var181] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var35)) {
+                    var176 = false;
                 } else {
-                    var35 = sOutsideVal4;
-                }
-                if (s.earlyFilter != null) {
-                    sEarlyFilter4 = s.earlyFilter;
-                    var176 = s.earlyFilter(var35);
-                    if (!var176) {
-                        var176 = false;
-                    } else {
-                        var197 = var35 & s.mask;
-                        var199 = Type.enumIndex(s.test);
-                        switch (var199) {
-                            case 0:
-                                var176 = true;
-                            case 1:
-                                var176 = false;
-                            case 2:
-                                var176 = var197 == s.ref;
-                            case 3:
-                                var176 = var197 != s.ref;
-                            case 4:
-                                var176 = var197 > s.ref;
-                            case 5:
-                                var176 = var197 >= s.ref;
-                            case 6:
-                                var176 = var197 < s.ref;
-                            case 7:
-                                var176 = var197 <= s.ref;
-                        }
-                    }
-                } else {
-                    var197 = var35 & s.mask;
-                    var199 = Type.enumIndex(s.test);
-                    switch (var199) {
-                        case 0:
+                    var35 = var35 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var176 = true;
-                        case 1:
+                        case Never:
                             var176 = false;
-                        case 2:
-                            var176 = var197 == s.ref;
-                        case 3:
-                            var176 = var197 != s.ref;
-                        case 4:
-                            var176 = var197 > s.ref;
-                        case 5:
-                            var176 = var197 >= s.ref;
-                        case 6:
-                            var176 = var197 < s.ref;
-                        case 7:
-                            var176 = var197 <= s.ref;
+                        case Equal:
+                            var176 = var35 == s.ref;
+                        case NotEqual:
+                            var176 = var35 != s.ref;
+                        case Greater:
+                            var176 = var35 > s.ref;
+                        case GreaterEqual:
+                            var176 = var35 >= s.ref;
+                        case Less:
+                            var176 = var35 < s.ref;
+                        case LessEqual:
+                            var176 = var35 <= s.ref;
                     }
                 }
                 if (Parser.START_MATRIX[var179 | (var176 ? 1 : 0) << 3]) {
@@ -402,252 +248,108 @@ class Parser {
             var id: Int = first.id;
             var var237: Int = x1 - 1;
             var var239: Int = y - 1;
-            var sOutsideVal5: Int = s.outsideVal;
-            if (var237 >= 0 && var237 < this.wid) {
-                if (var239 >= 0 && var239 < this.hei) {
-                    wid7 = this.wid;
-                    var243 = this.grid[var239 * this.wid + var237];
-                } else {
-                    var243 = sOutsideVal5;
-                }
+            var243 = (var237 >= 0 && var237 < this.wid && var239 >= 0 && var239 < this.hei) ? this.grid[var239 * this.wid + var237] : s.outsideVal;
+            if (s.earlyFilter != null && !s.earlyFilter(var243)) {
+                var21 = false;
             } else {
-                var243 = sOutsideVal5;
-            }
-            if (s.earlyFilter != null) {
-                var sEarlyFilter5: ((Int) -> Bool) = s.earlyFilter;
-                var21 = s.earlyFilter(var243);
-                if (!var21) {
-                    var21 = false;
-                } else {
-                    var258 = var243 & s.mask;
-                    var260 = Type.enumIndex(s.test);
-                    switch (var260) {
-                        case 0:
-                            var21 = true;
-                        case 1:
-                            var21 = false;
-                        case 2:
-                            var21 = var258 == s.ref;
-                        case 3:
-                            var21 = var258 != s.ref;
-                        case 4:
-                            var21 = var258 > s.ref;
-                        case 5:
-                            var21 = var258 >= s.ref;
-                        case 6:
-                            var21 = var258 < s.ref;
-                        case 7:
-                            var21 = var258 <= s.ref;
-                    }
-                }
-            } else {
-                var258 = var243 & s.mask;
-                var260 = Type.enumIndex(s.test);
-                switch (var260) {
-                    case 0:
+                var243 = var243 & s.mask;
+                switch (s.test) {
+                    case Always:
                         var21 = true;
-                    case 1:
+                    case Never:
                         var21 = false;
-                    case 2:
-                        var21 = var258 == s.ref;
-                    case 3:
-                        var21 = var258 != s.ref;
-                    case 4:
-                        var21 = var258 > s.ref;
-                    case 5:
-                        var21 = var258 >= s.ref;
-                    case 6:
-                        var21 = var258 < s.ref;
-                    case 7:
-                        var21 = var258 <= s.ref;
+                    case Equal:
+                        var21 = var243 == s.ref;
+                    case NotEqual:
+                        var21 = var243 != s.ref;
+                    case Greater:
+                        var21 = var243 > s.ref;
+                    case GreaterEqual:
+                        var21 = var243 >= s.ref;
+                    case Less:
+                        var21 = var243 < s.ref;
+                    case LessEqual:
+                        var21 = var243 <= s.ref;
                 }
             }
             var var275: Bool = var21;
             var var276: Int = (var21 ? 1 : 0);
             var var278: Int = y - 1;
-            var sOutsideVal6: Int = s.outsideVal;
-            if (x1 >= 0 && x1 < this.wid) {
-                if (var278 >= 0 && var278 < this.hei) {
-                    wid8 = this.wid;
-                    var282 = this.grid[var278 * this.wid + x1];
-                } else {
-                    var282 = sOutsideVal6;
-                }
+            var282 = (x1 >= 0 && x1 < this.wid && var278 >= 0 && var278 < this.hei) ? this.grid[var278 * this.wid + x1] : s.outsideVal;
+            if (s.earlyFilter != null && !s.earlyFilter(var282)) {
+                var275 = false;
             } else {
-                var282 = sOutsideVal6;
-            }
-            if (s.earlyFilter != null) {
-                var sEarlyFilter6: ((Int) -> Bool) = s.earlyFilter;
-                var275 = s.earlyFilter(var282);
-                if (!var275) {
-                    var275 = false;
-                } else {
-                    var298 = var282 & s.mask;
-                    var300 = Type.enumIndex(s.test);
-                    switch (var300) {
-                        case 0:
-                            var275 = true;
-                        case 1:
-                            var275 = false;
-                        case 2:
-                            var275 = var298 == s.ref;
-                        case 3:
-                            var275 = var298 != s.ref;
-                        case 4:
-                            var275 = var298 > s.ref;
-                        case 5:
-                            var275 = var298 >= s.ref;
-                        case 6:
-                            var275 = var298 < s.ref;
-                        case 7:
-                            var275 = var298 <= s.ref;
-                    }
-                }
-            } else {
-                var298 = var282 & s.mask;
-                var300 = Type.enumIndex(s.test);
-                switch (var300) {
-                    case 0:
+                var282 = var282 & s.mask;
+                switch (s.test) {
+                    case Always:
                         var275 = true;
-                    case 1:
+                    case Never:
                         var275 = false;
-                    case 2:
-                        var275 = var298 == s.ref;
-                    case 3:
-                        var275 = var298 != s.ref;
-                    case 4:
-                        var275 = var298 > s.ref;
-                    case 5:
-                        var275 = var298 >= s.ref;
-                    case 6:
-                        var275 = var298 < s.ref;
-                    case 7:
-                        var275 = var298 <= s.ref;
+                    case Equal:
+                        var275 = var282 == s.ref;
+                    case NotEqual:
+                        var275 = var282 != s.ref;
+                    case Greater:
+                        var275 = var282 > s.ref;
+                    case GreaterEqual:
+                        var275 = var282 >= s.ref;
+                    case Less:
+                        var275 = var282 < s.ref;
+                    case LessEqual:
+                        var275 = var282 <= s.ref;
                 }
             }
             var var315: Bool = var275;
             var var319: Int = var276 | (var275 ? 1 : 0) << 1;
-            var sOutsideVal7: Int = s.outsideVal;
-            if (x1 >= 0 && x1 < this.wid) {
-                if (y >= 0 && y < this.hei) {
-                    wid9 = this.wid;
-                    var323 = this.grid[y * this.wid + x1];
-                } else {
-                    var323 = sOutsideVal7;
-                }
+            var323 = (x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x1] : s.outsideVal;
+            if (s.earlyFilter != null && !s.earlyFilter(var323)) {
+                var315 = false;
             } else {
-                var323 = sOutsideVal7;
-            }
-            if (s.earlyFilter != null) {
-                var sEarlyFilter7: ((Int) -> Bool) = s.earlyFilter;
-                var315 = s.earlyFilter(var323);
-                if (!var315) {
-                    var315 = false;
-                } else {
-                    var339 = var323 & s.mask;
-                    var341 = Type.enumIndex(s.test);
-                    switch (var341) {
-                        case 0:
-                            var315 = true;
-                        case 1:
-                            var315 = false;
-                        case 2:
-                            var315 = var339 == s.ref;
-                        case 3:
-                            var315 = var339 != s.ref;
-                        case 4:
-                            var315 = var339 > s.ref;
-                        case 5:
-                            var315 = var339 >= s.ref;
-                        case 6:
-                            var315 = var339 < s.ref;
-                        case 7:
-                            var315 = var339 <= s.ref;
-                    }
-                }
-            } else {
-                var339 = var323 & s.mask;
-                var341 = Type.enumIndex(s.test);
-                switch (var341) {
-                    case 0:
+                var323 = var323 & s.mask;
+                switch (s.test) {
+                    case Always:
                         var315 = true;
-                    case 1:
+                    case Never:
                         var315 = false;
-                    case 2:
-                        var315 = var339 == s.ref;
-                    case 3:
-                        var315 = var339 != s.ref;
-                    case 4:
-                        var315 = var339 > s.ref;
-                    case 5:
-                        var315 = var339 >= s.ref;
-                    case 6:
-                        var315 = var339 < s.ref;
-                    case 7:
-                        var315 = var339 <= s.ref;
+                    case Equal:
+                        var315 = var323 == s.ref;
+                    case NotEqual:
+                        var315 = var323 != s.ref;
+                    case Greater:
+                        var315 = var323 > s.ref;
+                    case GreaterEqual:
+                        var315 = var323 >= s.ref;
+                    case Less:
+                        var315 = var323 < s.ref;
+                    case LessEqual:
+                        var315 = var323 <= s.ref;
                 }
             }
             var var356: Bool = var315;
             var var360: Int = var319 | (var315 ? 1 : 0) << 2;
             var var362: Int = x1 - 1;
-            var sOutsideVal8: Int = s.outsideVal;
-            if (var362 >= 0 && var362 < this.wid) {
-                if (y >= 0 && y < this.hei) {
-                    wid10 = this.wid;
-                    var366 = this.grid[y * this.wid + var362];
-                } else {
-                    var366 = sOutsideVal8;
-                }
+            var366 = (var362 >= 0 && var362 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var362] : s.outsideVal;
+            if (s.earlyFilter != null && !s.earlyFilter(var366)) {
+                var356 = false;
             } else {
-                var366 = sOutsideVal8;
-            }
-            if (s.earlyFilter != null) {
-                var sEarlyFilter8: ((Int) -> Bool) = s.earlyFilter;
-                var356 = s.earlyFilter(var366);
-                if (!var356) {
-                    var356 = false;
-                } else {
-                    var382 = var366 & s.mask;
-                    var384 = Type.enumIndex(s.test);
-                    switch (var384) {
-                        case 0:
-                            var356 = true;
-                        case 1:
-                            var356 = false;
-                        case 2:
-                            var356 = var382 == s.ref;
-                        case 3:
-                            var356 = var382 != s.ref;
-                        case 4:
-                            var356 = var382 > s.ref;
-                        case 5:
-                            var356 = var382 >= s.ref;
-                        case 6:
-                            var356 = var382 < s.ref;
-                        case 7:
-                            var356 = var382 <= s.ref;
-                    }
-                }
-            } else {
-                var382 = var366 & s.mask;
-                var384 = Type.enumIndex(s.test);
-                switch (var384) {
-                    case 0:
+                var366 = var366 & s.mask;
+                switch (s.test) {
+                    case Always:
                         var356 = true;
-                    case 1:
+                    case Never:
                         var356 = false;
-                    case 2:
-                        var356 = var382 == s.ref;
-                    case 3:
-                        var356 = var382 != s.ref;
-                    case 4:
-                        var356 = var382 > s.ref;
-                    case 5:
-                        var356 = var382 >= s.ref;
-                    case 6:
-                        var356 = var382 < s.ref;
-                    case 7:
-                        var356 = var382 <= s.ref;
+                    case Equal:
+                        var356 = var366 == s.ref;
+                    case NotEqual:
+                        var356 = var366 != s.ref;
+                    case Greater:
+                        var356 = var366 > s.ref;
+                    case GreaterEqual:
+                        var356 = var366 >= s.ref;
+                    case Less:
+                        var356 = var366 < s.ref;
+                    case LessEqual:
+                        var356 = var366 <= s.ref;
                 }
             }
             var sample: Int = var360 | (var356 ? 1 : 0) << 3;
@@ -677,252 +379,108 @@ class Parser {
                 id = x1 & 65535 | y << 16;
                 var var430: Int = x1 - 1;
                 var var432: Int = y - 1;
-                var sOutsideVal9: Int = s.outsideVal;
-                if (var430 >= 0 && var430 < this.wid) {
-                    if (var432 >= 0 && var432 < this.hei) {
-                        wid11 = this.wid;
-                        var49 = this.grid[var432 * this.wid + var430];
-                    } else {
-                        var49 = sOutsideVal9;
-                    }
+                var49 = (var430 >= 0 && var430 < this.wid && var432 >= 0 && var432 < this.hei) ? this.grid[var432 * this.wid + var430] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var49)) {
+                    var418 = false;
                 } else {
-                    var49 = sOutsideVal9;
-                }
-                if (s.earlyFilter != null) {
-                    var sEarlyFilter9: ((Int) -> Bool) = s.earlyFilter;
-                    var418 = s.earlyFilter(var49);
-                    if (!var418) {
-                        var418 = false;
-                    } else {
-                        var448 = var49 & s.mask;
-                        var450 = Type.enumIndex(s.test);
-                        switch (var450) {
-                            case 0:
-                                var418 = true;
-                            case 1:
-                                var418 = false;
-                            case 2:
-                                var418 = var448 == s.ref;
-                            case 3:
-                                var418 = var448 != s.ref;
-                            case 4:
-                                var418 = var448 > s.ref;
-                            case 5:
-                                var418 = var448 >= s.ref;
-                            case 6:
-                                var418 = var448 < s.ref;
-                            case 7:
-                                var418 = var448 <= s.ref;
-                        }
-                    }
-                } else {
-                    var448 = var49 & s.mask;
-                    var450 = Type.enumIndex(s.test);
-                    switch (var450) {
-                        case 0:
+                    var49 = var49 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var418 = true;
-                        case 1:
+                        case Never:
                             var418 = false;
-                        case 2:
-                            var418 = var448 == s.ref;
-                        case 3:
-                            var418 = var448 != s.ref;
-                        case 4:
-                            var418 = var448 > s.ref;
-                        case 5:
-                            var418 = var448 >= s.ref;
-                        case 6:
-                            var418 = var448 < s.ref;
-                        case 7:
-                            var418 = var448 <= s.ref;
+                        case Equal:
+                            var418 = var49 == s.ref;
+                        case NotEqual:
+                            var418 = var49 != s.ref;
+                        case Greater:
+                            var418 = var49 > s.ref;
+                        case GreaterEqual:
+                            var418 = var49 >= s.ref;
+                        case Less:
+                            var418 = var49 < s.ref;
+                        case LessEqual:
+                            var418 = var49 <= s.ref;
                     }
                 }
                 var var465: Bool = var418;
                 var var466: Int = (var418 ? 1 : 0);
                 var var467: Int = y - 1;
-                var sOutsideVal10: Int = s.outsideVal;
-                if (x1 >= 0 && x1 < this.wid) {
-                    if (var467 >= 0 && var467 < this.hei) {
-                        wid12 = this.wid;
-                        var54 = this.grid[var467 * this.wid + x1];
-                    } else {
-                        var54 = sOutsideVal10;
-                    }
+                var54 = (x1 >= 0 && x1 < this.wid && var467 >= 0 && var467 < this.hei) ? this.grid[var467 * this.wid + x1] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var54)) {
+                    var465 = false;
                 } else {
-                    var54 = sOutsideVal10;
-                }
-                if (s.earlyFilter != null) {
-                    var sEarlyFilter10: ((Int) -> Bool) = s.earlyFilter;
-                    var465 = s.earlyFilter(var54);
-                    if (!var465) {
-                        var465 = false;
-                    } else {
-                        var483 = var54 & s.mask;
-                        var485 = Type.enumIndex(s.test);
-                        switch (var485) {
-                            case 0:
-                                var465 = true;
-                            case 1:
-                                var465 = false;
-                            case 2:
-                                var465 = var483 == s.ref;
-                            case 3:
-                                var465 = var483 != s.ref;
-                            case 4:
-                                var465 = var483 > s.ref;
-                            case 5:
-                                var465 = var483 >= s.ref;
-                            case 6:
-                                var465 = var483 < s.ref;
-                            case 7:
-                                var465 = var483 <= s.ref;
-                        }
-                    }
-                } else {
-                    var483 = var54 & s.mask;
-                    var485 = Type.enumIndex(s.test);
-                    switch (var485) {
-                        case 0:
+                    var54 = var54 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var465 = true;
-                        case 1:
+                        case Never:
                             var465 = false;
-                        case 2:
-                            var465 = var483 == s.ref;
-                        case 3:
-                            var465 = var483 != s.ref;
-                        case 4:
-                            var465 = var483 > s.ref;
-                        case 5:
-                            var465 = var483 >= s.ref;
-                        case 6:
-                            var465 = var483 < s.ref;
-                        case 7:
-                            var465 = var483 <= s.ref;
+                        case Equal:
+                            var465 = var54 == s.ref;
+                        case NotEqual:
+                            var465 = var54 != s.ref;
+                        case Greater:
+                            var465 = var54 > s.ref;
+                        case GreaterEqual:
+                            var465 = var54 >= s.ref;
+                        case Less:
+                            var465 = var54 < s.ref;
+                        case LessEqual:
+                            var465 = var54 <= s.ref;
                     }
                 }
                 var var500: Bool = var465;
                 var var503: Int = var466 | (var465 ? 1 : 0) << 1;
-                var sOutsideVal11: Int = s.outsideVal;
-                if (x1 >= 0 && x1 < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        wid13 = this.wid;
-                        var506 = this.grid[y * this.wid + x1];
-                    } else {
-                        var506 = sOutsideVal11;
-                    }
+                var506 = (x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x1] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var506)) {
+                    var500 = false;
                 } else {
-                    var506 = sOutsideVal11;
-                }
-                if (s.earlyFilter != null) {
-                    var sEarlyFilter11: ((Int) -> Bool) = s.earlyFilter;
-                    var500 = s.earlyFilter(var506);
-                    if (!var500) {
-                        var500 = false;
-                    } else {
-                        var520 = var506 & s.mask;
-                        var522 = Type.enumIndex(s.test);
-                        switch (var522) {
-                            case 0:
-                                var500 = true;
-                            case 1:
-                                var500 = false;
-                            case 2:
-                                var500 = var520 == s.ref;
-                            case 3:
-                                var500 = var520 != s.ref;
-                            case 4:
-                                var500 = var520 > s.ref;
-                            case 5:
-                                var500 = var520 >= s.ref;
-                            case 6:
-                                var500 = var520 < s.ref;
-                            case 7:
-                                var500 = var520 <= s.ref;
-                        }
-                    }
-                } else {
-                    var520 = var506 & s.mask;
-                    var522 = Type.enumIndex(s.test);
-                    switch (var522) {
-                        case 0:
+                    var506 = var506 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var500 = true;
-                        case 1:
+                        case Never:
                             var500 = false;
-                        case 2:
-                            var500 = var520 == s.ref;
-                        case 3:
-                            var500 = var520 != s.ref;
-                        case 4:
-                            var500 = var520 > s.ref;
-                        case 5:
-                            var500 = var520 >= s.ref;
-                        case 6:
-                            var500 = var520 < s.ref;
-                        case 7:
-                            var500 = var520 <= s.ref;
+                        case Equal:
+                            var500 = var506 == s.ref;
+                        case NotEqual:
+                            var500 = var506 != s.ref;
+                        case Greater:
+                            var500 = var506 > s.ref;
+                        case GreaterEqual:
+                            var500 = var506 >= s.ref;
+                        case Less:
+                            var500 = var506 < s.ref;
+                        case LessEqual:
+                            var500 = var506 <= s.ref;
                     }
                 }
                 var var537: Bool = var500;
                 var var540: Int = var503 | (var500 ? 1 : 0) << 2;
                 var var542: Int = x1 - 1;
-                var sOutsideVal12: Int = s.outsideVal;
-                if (var542 >= 0 && var542 < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        wid14 = this.wid;
-                        var63 = this.grid[y * this.wid + var542];
-                    } else {
-                        var63 = sOutsideVal12;
-                    }
+                var63 = (var542 >= 0 && var542 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var542] : s.outsideVal;
+                if (s.earlyFilter != null && !s.earlyFilter(var63)) {
+                    var537 = false;
                 } else {
-                    var63 = sOutsideVal12;
-                }
-                if (s.earlyFilter != null) {
-                    var sEarlyFilter12: ((Int) -> Bool) = s.earlyFilter;
-                    var537 = s.earlyFilter(var63);
-                    if (!var537) {
-                        var537 = false;
-                    } else {
-                        var558 = var63 & s.mask;
-                        var560 = Type.enumIndex(s.test);
-                        switch (var560) {
-                            case 0:
-                                var537 = true;
-                            case 1:
-                                var537 = false;
-                            case 2:
-                                var537 = var558 == s.ref;
-                            case 3:
-                                var537 = var558 != s.ref;
-                            case 4:
-                                var537 = var558 > s.ref;
-                            case 5:
-                                var537 = var558 >= s.ref;
-                            case 6:
-                                var537 = var558 < s.ref;
-                            case 7:
-                                var537 = var558 <= s.ref;
-                        }
-                    }
-                } else {
-                    var558 = var63 & s.mask;
-                    var560 = Type.enumIndex(s.test);
-                    switch (var560) {
-                        case 0:
+                    var63 = var63 & s.mask;
+                    switch (s.test) {
+                        case Always:
                             var537 = true;
-                        case 1:
+                        case Never:
                             var537 = false;
-                        case 2:
-                            var537 = var558 == s.ref;
-                        case 3:
-                            var537 = var558 != s.ref;
-                        case 4:
-                            var537 = var558 > s.ref;
-                        case 5:
-                            var537 = var558 >= s.ref;
-                        case 6:
-                            var537 = var558 < s.ref;
-                        case 7:
-                            var537 = var558 <= s.ref;
+                        case Equal:
+                            var537 = var63 == s.ref;
+                        case NotEqual:
+                            var537 = var63 != s.ref;
+                        case Greater:
+                            var537 = var63 > s.ref;
+                        case GreaterEqual:
+                            var537 = var63 >= s.ref;
+                        case Less:
+                            var537 = var63 < s.ref;
+                        case LessEqual:
+                            var537 = var63 <= s.ref;
                     }
                 }
                 sample = var540 | (var537 ? 1 : 0) << 3;
@@ -1011,7 +569,7 @@ class Parser {
         var var122: Int;
         var sAOutsideVal2: Int;
         var var126: Int;
-        var var22: Bool = false;
+        var var22: Bool;
         var var142: Int;
         var var144: Int;
         var var23: Bool;
@@ -1055,155 +613,61 @@ class Parser {
                 sA = sB;
                 sB = var114;
             }
-            var var118: Int = this.wid + 1;
-            for (x in 0...var118) {
+            for (x in 0...this.wid + 1) {
                 start = -1;
-                hei2 = this.hei;
-                for (y in 0...hei2) {
+                for (y in 0...this.hei) {
                     var122 = x - 1;
-                    sAOutsideVal2 = sA.outsideVal;
-                    if (var122 >= 0 && var122 < this.wid) {
-                        if (y >= 0 && y < this.hei) {
-                            var126 = this.grid[y * this.wid + var122];
-                        } else {
-                            var126 = sAOutsideVal2;
-                        }
+                    var126 = (var122 >= 0 && var122 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var122] : sA.outsideVal;
+                    if (sA.earlyFilter != null && !sA.earlyFilter(var126)) {
+                        var22 = false;
                     } else {
-                        var126 = sAOutsideVal2;
-                    }
-                    if (sA.earlyFilter != null) {
-                        var22 = sA.earlyFilter(var126);
-                        if (!var22) {
-                            var22 = false;
-                        } else {
-                            var142 = var126 & sA.mask;
-                            var144 = Type.enumIndex(sA.test);
-                            switch (var144) {
-                                case 0:
-                                    var22 = true;
-                                case 1:
-                                    var22 = false;
-                                case 2:
-                                    var22 = var142 == sA.ref;
-                                case 3:
-                                    var22 = var142 != sA.ref;
-                                case 4:
-                                    var22 = var142 > sA.ref;
-                                case 5:
-                                    var22 = var142 >= sA.ref;
-                                case 6:
-                                    var22 = var142 < sA.ref;
-                                case 7:
-                                    var22 = var142 <= sA.ref;
-                            }
-                        }
-                    } else {
-                        var142 = var126 & sA.mask;
-                        var144 = Type.enumIndex(sA.test);
-                        switch (var144) {
-                            case 0:
+                        var126 = var126 & sA.mask;
+                        switch (sA.test) {
+                            case Always:
                                 var22 = true;
-                            case 1:
+                            case Never:
                                 var22 = false;
-                            case 2:
-                                var22 = var142 == sA.ref;
-                            case 3:
-                                var22 = var142 != sA.ref;
-                            case 4:
-                                var22 = var142 > sA.ref;
-                            case 5:
-                                var22 = var142 >= sA.ref;
-                            case 6:
-                                var22 = var142 < sA.ref;
-                            case 7:
-                                var22 = var142 <= sA.ref;
+                            case Equal:
+                                var22 = var126 == sA.ref;
+                            case NotEqual:
+                                var22 = var126 != sA.ref;
+                            case Greater:
+                                var22 = var126 > sA.ref;
+                            case GreaterEqual:
+                                var22 = var126 >= sA.ref;
+                            case Less:
+                                var22 = var126 < sA.ref;
+                            case LessEqual:
+                                var22 = var126 <= sA.ref;
                         }
                     }
                     var23 = var22;
                     if (var22) {
-                        sBOutsideVal2 = sB.outsideVal;
-                        if (x >= 0 && x < this.wid) {
-                            if (y >= 0 && y < this.hei) {
-                                var162 = this.grid[y * this.wid + x];
-                            } else {
-                                var162 = sBOutsideVal2;
-                            }
+                        var162 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
+                        if (sB.earlyFilter != null && !sB.earlyFilter(var162)) {
+                            var23 = false;
                         } else {
-                            var162 = sBOutsideVal2;
-                        }
-                        if (sB.earlyFilter != null) {
-                            var23 = sB.earlyFilter(var162);
-                            if (!var23) {
-                                valid = false;
-                                var232 = valid;
-                            } else {
-                                var178 = var162 & sB.mask;
-                                var180 = Type.enumIndex(sB.test);
-                                switch (var180) {
-                                    case 0:
-                                        valid = true;
-                                        var231 = valid;
-                                    case 1:
-                                        valid = false;
-                                        var231 = valid;
-                                    case 2:
-                                        valid = var178 == sB.ref;
-                                        var231 = valid;
-                                    case 3:
-                                        valid = var178 != sB.ref;
-                                        var231 = valid;
-                                    case 4:
-                                        valid = var178 > sB.ref;
-                                        var231 = valid;
-                                    case 5:
-                                        valid = var178 >= sB.ref;
-                                        var231 = valid;
-                                    case 6:
-                                        valid = var178 < sB.ref;
-                                        var231 = valid;
-                                    case 7:
-                                        valid = var178 <= sB.ref;
-                                        var231 = valid;
-                                    default:
-                                        var231 = var23;
-                                }
-                                var232 = var231;
+                            var162 = var162 & sB.mask;
+                            switch (sB.test) {
+                                case Always:
+                                    var23 = true;
+                                case Never:
+                                    var23 = false;
+                                case Equal:
+                                    var23 = var162 == sB.ref;
+                                case NotEqual:
+                                    var23 = var162 != sB.ref;
+                                case Greater:
+                                    var23 = var162 > sB.ref;
+                                case GreaterEqual:
+                                    var23 = var162 >= sB.ref;
+                                case Less:
+                                    var23 = var162 < sB.ref;
+                                case LessEqual:
+                                    var23 = var162 <= sB.ref;
                             }
-                            var234 = var232;
-                        } else {
-                            var178 = var162 & sB.mask;
-                            var180 = Type.enumIndex(sB.test);
-                            switch (var180) {
-                                case 0:
-                                    valid = true;
-                                    var233 = valid;
-                                case 1:
-                                    valid = false;
-                                    var233 = valid;
-                                case 2:
-                                    valid = var178 == sB.ref;
-                                    var233 = valid;
-                                case 3:
-                                    valid = var178 != sB.ref;
-                                    var233 = valid;
-                                case 4:
-                                    valid = var178 > sB.ref;
-                                    var233 = valid;
-                                case 5:
-                                    valid = var178 >= sB.ref;
-                                    var233 = valid;
-                                case 6:
-                                    valid = var178 < sB.ref;
-                                    var233 = valid;
-                                case 7:
-                                    valid = var178 <= sB.ref;
-                                    var233 = valid;
-                                default:
-                                    var233 = var22;
-                            }
-                            var234 = var233;
                         }
-                        var235 = var234;
+                        var235 = var23;
                     } else {
                         valid = false;
                         var235 = valid;
@@ -1232,155 +696,61 @@ class Parser {
                 sA = sB;
                 sB = var9;
             }
-            var var36: Int = this.hei + 1;
-            for (y in 0...var36) {
+            for (y in 0...this.hei + 1) {
                 start = -1;
-                wid2 = this.wid;
-                for (x in 0...wid2) {
+                for (x in 0...this.wid) {
                     var15 = y - 1;
-                    sAOutsideVal = sA.outsideVal;
-                    if (x >= 0 && x < this.wid) {
-                        if (var15 >= 0 && var15 < this.hei) {
-                            var17 = this.grid[var15 * this.wid + x];
-                        } else {
-                            var17 = sAOutsideVal;
-                        }
+                    var17 = (x >= 0 && x < this.wid && var15 >= 0 && var15 < this.hei) ? this.grid[var15 * this.wid + x] : sA.outsideVal;
+                    if (sA.earlyFilter != null && !sA.earlyFilter(var17)) {
+                        var22 = false;
                     } else {
-                        var17 = sAOutsideVal;
-                    }
-                    if (sA.earlyFilter != null) {
-                        var22 = sA.earlyFilter(var17);
-                        if (!var22) {
-                            var22 = false;
-                        } else {
-                            var49 = var17 & sA.mask;
-                            var50 = Type.enumIndex(sA.test);
-                            switch (var50) {
-                                case 0:
-                                    var22 = true;
-                                case 1:
-                                    var22 = false;
-                                case 2:
-                                    var22 = var49 == sA.ref;
-                                case 3:
-                                    var22 = var49 != sA.ref;
-                                case 4:
-                                    var22 = var49 > sA.ref;
-                                case 5:
-                                    var22 = var49 >= sA.ref;
-                                case 6:
-                                    var22 = var49 < sA.ref;
-                                case 7:
-                                    var22 = var49 <= sA.ref;
-                            }
-                        }
-                    } else {
-                        var49 = var17 & sA.mask;
-                        var50 = Type.enumIndex(sA.test);
-                        switch (var50) {
-                            case 0:
+                        var17 = var17 & sA.mask;
+                        switch (sA.test) {
+                            case Always:
                                 var22 = true;
-                            case 1:
+                            case Never:
                                 var22 = false;
-                            case 2:
-                                var22 = var49 == sA.ref;
-                            case 3:
-                                var22 = var49 != sA.ref;
-                            case 4:
-                                var22 = var49 > sA.ref;
-                            case 5:
-                                var22 = var49 >= sA.ref;
-                            case 6:
-                                var22 = var49 < sA.ref;
-                            case 7:
-                                var22 = var49 <= sA.ref;
+                            case Equal:
+                                var22 = var17 == sA.ref;
+                            case NotEqual:
+                                var22 = var17 != sA.ref;
+                            case Greater:
+                                var22 = var17 > sA.ref;
+                            case GreaterEqual:
+                                var22 = var17 >= sA.ref;
+                            case Less:
+                                var22 = var17 < sA.ref;
+                            case LessEqual:
+                                var22 = var17 <= sA.ref;
                         }
                     }
                     var23 = var22;
                     if (var22) {
-                        sBOutsideVal = sB.outsideVal;
-                        if (x >= 0 && x < this.wid) {
-                            if (y >= 0 && y < this.hei) {
-                                var67 = this.grid[y * this.wid + x];
-                            } else {
-                                var67 = sBOutsideVal;
-                            }
+                        var67 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
+                        if (sB.earlyFilter != null && !sB.earlyFilter(var67)) {
+                            var23 = false;
                         } else {
-                            var67 = sBOutsideVal;
-                        }
-                        if (sB.earlyFilter != null) {
-                            var23 = sB.earlyFilter(var67);
-                            if (!var23) {
-                                valid = false;
-                                var237 = valid;
-                            } else {
-                                var81 = var67 & sB.mask;
-                                var83 = Type.enumIndex(sB.test);
-                                switch (var83) {
-                                    case 0:
-                                        valid = true;
-                                        var236 = valid;
-                                    case 1:
-                                        valid = false;
-                                        var236 = valid;
-                                    case 2:
-                                        valid = var81 == sB.ref;
-                                        var236 = valid;
-                                    case 3:
-                                        valid = var81 != sB.ref;
-                                        var236 = valid;
-                                    case 4:
-                                        valid = var81 > sB.ref;
-                                        var236 = valid;
-                                    case 5:
-                                        valid = var81 >= sB.ref;
-                                        var236 = valid;
-                                    case 6:
-                                        valid = var81 < sB.ref;
-                                        var236 = valid;
-                                    case 7:
-                                        valid = var81 <= sB.ref;
-                                        var236 = valid;
-                                    default:
-                                        var236 = var23;
-                                }
-                                var237 = var236;
+                            var67 = var67 & sB.mask;
+                            switch (sB.test) {
+                                case Always:
+                                    var23 = true;
+                                case Never:
+                                    var23 = false;
+                                case Equal:
+                                    var23 = var67 == sB.ref;
+                                case NotEqual:
+                                    var23 = var67 != sB.ref;
+                                case Greater:
+                                    var23 = var67 > sB.ref;
+                                case GreaterEqual:
+                                    var23 = var67 >= sB.ref;
+                                case Less:
+                                    var23 = var67 < sB.ref;
+                                case LessEqual:
+                                    var23 = var67 <= sB.ref;
                             }
-                            var239 = var237;
-                        } else {
-                            var81 = var67 & sB.mask;
-                            var83 = Type.enumIndex(sB.test);
-                            switch (var83) {
-                                case 0:
-                                    valid = true;
-                                    var238 = valid;
-                                case 1:
-                                    valid = false;
-                                    var238 = valid;
-                                case 2:
-                                    valid = var81 == sB.ref;
-                                    var238 = valid;
-                                case 3:
-                                    valid = var81 != sB.ref;
-                                    var238 = valid;
-                                case 4:
-                                    valid = var81 > sB.ref;
-                                    var238 = valid;
-                                case 5:
-                                    valid = var81 >= sB.ref;
-                                    var238 = valid;
-                                case 6:
-                                    valid = var81 < sB.ref;
-                                    var238 = valid;
-                                case 7:
-                                    valid = var81 <= sB.ref;
-                                    var238 = valid;
-                                default:
-                                    var238 = var22;
-                            }
-                            var239 = var238;
                         }
-                        var2310 = var239;
+                        var2310 = var23;
                     } else {
                         valid = false;
                         var2310 = valid;
@@ -1413,7 +783,7 @@ class Parser {
         var var67: Int;
         var outerSelOutsideVal: Int;
         var var16: Int;
-        var var21: Bool = false;
+        var var21: Bool;
         var var80: Int;
         var var81: Int;
         var var97: Bool;
@@ -1468,494 +838,220 @@ class Parser {
         var e: Corner;
         var var370: Int;
         var result: Array<Corner> = new Array();
-        var var65: Int = this.hei + 1;
-        for (y in 0...var65) {
-            var66 = this.wid + 1;
-            for (x in 0...var66) {
+        for (y in 0...this.hei + 1) {
+            for (x in 0...this.wid + 1) {
                 var13 = x - 1;
                 var67 = y - 1;
-                outerSelOutsideVal = outerSel.outsideVal;
-                if (var13 >= 0 && var13 < this.wid) {
-                    if (var67 >= 0 && var67 < this.hei) {
-                        var16 = this.grid[var67 * this.wid + var13];
-                    } else {
-                        var16 = outerSelOutsideVal;
-                    }
+                var16 = (var13 >= 0 && var13 < this.wid && var67 >= 0 && var67 < this.hei) ? this.grid[var67 * this.wid + var13] : outerSel.outsideVal;
+                if (outerSel.earlyFilter != null && !outerSel.earlyFilter(var16)) {
+                    var21 = false;
                 } else {
-                    var16 = outerSelOutsideVal;
-                }
-                if (outerSel.earlyFilter != null) {
-                    var21 = outerSel.earlyFilter(var16);
-                    if (!var21) {
-                        var21 = false;
-                    } else {
-                        var80 = var16 & outerSel.mask;
-                        var81 = Type.enumIndex(outerSel.test);
-                        switch (var81) {
-                            case 0:
-                                var21 = true;
-                            case 1:
-                                var21 = false;
-                            case 2:
-                                var21 = var80 == outerSel.ref;
-                            case 3:
-                                var21 = var80 != outerSel.ref;
-                            case 4:
-                                var21 = var80 > outerSel.ref;
-                            case 5:
-                                var21 = var80 >= outerSel.ref;
-                            case 6:
-                                var21 = var80 < outerSel.ref;
-                            case 7:
-                                var21 = var80 <= outerSel.ref;
-                        }
-                    }
-                } else {
-                    var80 = var16 & outerSel.mask;
-                    var81 = Type.enumIndex(outerSel.test);
-                    switch (var81) {
-                        case 0:
+                    var16 = var16 & outerSel.mask;
+                    switch (outerSel.test) {
+                        case Always:
                             var21 = true;
-                        case 1:
+                        case Never:
                             var21 = false;
-                        case 2:
-                            var21 = var80 == outerSel.ref;
-                        case 3:
-                            var21 = var80 != outerSel.ref;
-                        case 4:
-                            var21 = var80 > outerSel.ref;
-                        case 5:
-                            var21 = var80 >= outerSel.ref;
-                        case 6:
-                            var21 = var80 < outerSel.ref;
-                        case 7:
-                            var21 = var80 <= outerSel.ref;
+                        case Equal:
+                            var21 = var16 == outerSel.ref;
+                        case NotEqual:
+                            var21 = var16 != outerSel.ref;
+                        case Greater:
+                            var21 = var16 > outerSel.ref;
+                        case GreaterEqual:
+                            var21 = var16 >= outerSel.ref;
+                        case Less:
+                            var21 = var16 < outerSel.ref;
+                        case LessEqual:
+                            var21 = var16 <= outerSel.ref;
                     }
                 }
                 var97 = var21;
                 var99 = 0 | (var21 ? 1 : 0);
                 var100 = y - 1;
-                outerSelOutsideVal2 = outerSel.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (var100 >= 0 && var100 < this.hei) {
-                        var26 = this.grid[var100 * this.wid + x];
-                    } else {
-                        var26 = outerSelOutsideVal2;
-                    }
+                var26 = (x >= 0 && x < this.wid && var100 >= 0 && var100 < this.hei) ? this.grid[var100 * this.wid + x] : outerSel.outsideVal;
+                if (outerSel.earlyFilter != null && !outerSel.earlyFilter(var26)) {
+                    var97 = false;
                 } else {
-                    var26 = outerSelOutsideVal2;
-                }
-                if (outerSel.earlyFilter != null) {
-                    var97 = outerSel.earlyFilter(var26);
-                    if (!var97) {
-                        var97 = false;
-                    } else {
-                        var116 = var26 & outerSel.mask;
-                        var118 = Type.enumIndex(outerSel.test);
-                        switch (var118) {
-                            case 0:
-                                var97 = true;
-                            case 1:
-                                var97 = false;
-                            case 2:
-                                var97 = var116 == outerSel.ref;
-                            case 3:
-                                var97 = var116 != outerSel.ref;
-                            case 4:
-                                var97 = var116 > outerSel.ref;
-                            case 5:
-                                var97 = var116 >= outerSel.ref;
-                            case 6:
-                                var97 = var116 < outerSel.ref;
-                            case 7:
-                                var97 = var116 <= outerSel.ref;
-                        }
-                    }
-                } else {
-                    var116 = var26 & outerSel.mask;
-                    var118 = Type.enumIndex(outerSel.test);
-                    switch (var118) {
-                        case 0:
+                    var26 = var26 & outerSel.mask;
+                    switch (outerSel.test) {
+                        case Always:
                             var97 = true;
-                        case 1:
+                        case Never:
                             var97 = false;
-                        case 2:
-                            var97 = var116 == outerSel.ref;
-                        case 3:
-                            var97 = var116 != outerSel.ref;
-                        case 4:
-                            var97 = var116 > outerSel.ref;
-                        case 5:
-                            var97 = var116 >= outerSel.ref;
-                        case 6:
-                            var97 = var116 < outerSel.ref;
-                        case 7:
-                            var97 = var116 <= outerSel.ref;
+                        case Equal:
+                            var97 = var26 == outerSel.ref;
+                        case NotEqual:
+                            var97 = var26 != outerSel.ref;
+                        case Greater:
+                            var97 = var26 > outerSel.ref;
+                        case GreaterEqual:
+                            var97 = var26 >= outerSel.ref;
+                        case Less:
+                            var97 = var26 < outerSel.ref;
+                        case LessEqual:
+                            var97 = var26 <= outerSel.ref;
                     }
                 }
                 var133 = var97;
                 var136 = var99 | (var97 ? 1 : 0) << 1;
-                outerSelOutsideVal3 = outerSel.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        var139 = this.grid[y * this.wid + x];
-                    } else {
-                        var139 = outerSelOutsideVal3;
-                    }
+                var139 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : outerSel.outsideVal;
+                if (outerSel.earlyFilter != null && !outerSel.earlyFilter(var139)) {
+                    var133 = false;
                 } else {
-                    var139 = outerSelOutsideVal3;
-                }
-                if (outerSel.earlyFilter != null) {
-                    var133 = outerSel.earlyFilter(var139);
-                    if (!var133) {
-                        var133 = false;
-                    } else {
-                        var153 = var139 & outerSel.mask;
-                        var155 = Type.enumIndex(outerSel.test);
-                        switch (var155) {
-                            case 0:
-                                var133 = true;
-                            case 1:
-                                var133 = false;
-                            case 2:
-                                var133 = var153 == outerSel.ref;
-                            case 3:
-                                var133 = var153 != outerSel.ref;
-                            case 4:
-                                var133 = var153 > outerSel.ref;
-                            case 5:
-                                var133 = var153 >= outerSel.ref;
-                            case 6:
-                                var133 = var153 < outerSel.ref;
-                            case 7:
-                                var133 = var153 <= outerSel.ref;
-                        }
-                    }
-                } else {
-                    var153 = var139 & outerSel.mask;
-                    var155 = Type.enumIndex(outerSel.test);
-                    switch (var155) {
-                        case 0:
+                    var139 = var139 & outerSel.mask;
+                    switch (outerSel.test) {
+                        case Always:
                             var133 = true;
-                        case 1:
+                        case Never:
                             var133 = false;
-                        case 2:
-                            var133 = var153 == outerSel.ref;
-                        case 3:
-                            var133 = var153 != outerSel.ref;
-                        case 4:
-                            var133 = var153 > outerSel.ref;
-                        case 5:
-                            var133 = var153 >= outerSel.ref;
-                        case 6:
-                            var133 = var153 < outerSel.ref;
-                        case 7:
-                            var133 = var153 <= outerSel.ref;
+                        case Equal:
+                            var133 = var139 == outerSel.ref;
+                        case NotEqual:
+                            var133 = var139 != outerSel.ref;
+                        case Greater:
+                            var133 = var139 > outerSel.ref;
+                        case GreaterEqual:
+                            var133 = var139 >= outerSel.ref;
+                        case Less:
+                            var133 = var139 < outerSel.ref;
+                        case LessEqual:
+                            var133 = var139 <= outerSel.ref;
                     }
                 }
                 var170 = var133;
                 var173 = var136 | (var133 ? 1 : 0) << 2;
                 var175 = x - 1;
-                outerSelOutsideVal4 = outerSel.outsideVal;
-                if (var175 >= 0 && var175 < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        var35 = this.grid[y * this.wid + var175];
-                    } else {
-                        var35 = outerSelOutsideVal4;
-                    }
+                var35 = (var175 >= 0 && var175 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var175] : outerSel.outsideVal;
+                if (outerSel.earlyFilter != null && !outerSel.earlyFilter(var35)) {
+                    var170 = false;
                 } else {
-                    var35 = outerSelOutsideVal4;
-                }
-                if (outerSel.earlyFilter != null) {
-                    var170 = outerSel.earlyFilter(var35);
-                    if (!var170) {
-                        var170 = false;
-                    } else {
-                        var191 = var35 & outerSel.mask;
-                        var193 = Type.enumIndex(outerSel.test);
-                        switch (var193) {
-                            case 0:
-                                var170 = true;
-                            case 1:
-                                var170 = false;
-                            case 2:
-                                var170 = var191 == outerSel.ref;
-                            case 3:
-                                var170 = var191 != outerSel.ref;
-                            case 4:
-                                var170 = var191 > outerSel.ref;
-                            case 5:
-                                var170 = var191 >= outerSel.ref;
-                            case 6:
-                                var170 = var191 < outerSel.ref;
-                            case 7:
-                                var170 = var191 <= outerSel.ref;
-                        }
-                    }
-                } else {
-                    var191 = var35 & outerSel.mask;
-                    var193 = Type.enumIndex(outerSel.test);
-                    switch (var193) {
-                        case 0:
+                    var35 = var35 & outerSel.mask;
+                    switch (outerSel.test) {
+                        case Always:
                             var170 = true;
-                        case 1:
+                        case Never:
                             var170 = false;
-                        case 2:
-                            var170 = var191 == outerSel.ref;
-                        case 3:
-                            var170 = var191 != outerSel.ref;
-                        case 4:
-                            var170 = var191 > outerSel.ref;
-                        case 5:
-                            var170 = var191 >= outerSel.ref;
-                        case 6:
-                            var170 = var191 < outerSel.ref;
-                        case 7:
-                            var170 = var191 <= outerSel.ref;
+                        case Equal:
+                            var170 = var35 == outerSel.ref;
+                        case NotEqual:
+                            var170 = var35 != outerSel.ref;
+                        case Greater:
+                            var170 = var35 > outerSel.ref;
+                        case GreaterEqual:
+                            var170 = var35 >= outerSel.ref;
+                        case Less:
+                            var170 = var35 < outerSel.ref;
+                        case LessEqual:
+                            var170 = var35 <= outerSel.ref;
                     }
                 }
                 var208 = var170;
                 var211 = var173 | (var170 ? 1 : 0) << 3;
                 var213 = x - 1;
                 var214 = y - 1;
-                innerSelOutsideVal = innerSel.outsideVal;
-                if (var213 >= 0 && var213 < this.wid) {
-                    if (var214 >= 0 && var214 < this.hei) {
-                        var41 = this.grid[var214 * this.wid + var213];
-                    } else {
-                        var41 = innerSelOutsideVal;
-                    }
+                var41 = (var213 >= 0 && var213 < this.wid && var214 >= 0 && var214 < this.hei) ? this.grid[var214 * this.wid + var213] : innerSel.outsideVal;
+                if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var41)) {
+                    var208 = false;
                 } else {
-                    var41 = innerSelOutsideVal;
-                }
-                if (innerSel.earlyFilter != null) {
-                    var208 = innerSel.earlyFilter(var41);
-                    if (!var208) {
-                        var208 = false;
-                    } else {
-                        var230 = var41 & innerSel.mask;
-                        var232 = Type.enumIndex(innerSel.test);
-                        switch (var232) {
-                            case 0:
-                                var208 = true;
-                            case 1:
-                                var208 = false;
-                            case 2:
-                                var208 = var230 == innerSel.ref;
-                            case 3:
-                                var208 = var230 != innerSel.ref;
-                            case 4:
-                                var208 = var230 > innerSel.ref;
-                            case 5:
-                                var208 = var230 >= innerSel.ref;
-                            case 6:
-                                var208 = var230 < innerSel.ref;
-                            case 7:
-                                var208 = var230 <= innerSel.ref;
-                        }
-                    }
-                } else {
-                    var230 = var41 & innerSel.mask;
-                    var232 = Type.enumIndex(innerSel.test);
-                    switch (var232) {
-                        case 0:
+                    var41 = var41 & innerSel.mask;
+                    switch (innerSel.test) {
+                        case Always:
                             var208 = true;
-                        case 1:
+                        case Never:
                             var208 = false;
-                        case 2:
-                            var208 = var230 == innerSel.ref;
-                        case 3:
-                            var208 = var230 != innerSel.ref;
-                        case 4:
-                            var208 = var230 > innerSel.ref;
-                        case 5:
-                            var208 = var230 >= innerSel.ref;
-                        case 6:
-                            var208 = var230 < innerSel.ref;
-                        case 7:
-                            var208 = var230 <= innerSel.ref;
+                        case Equal:
+                            var208 = var41 == innerSel.ref;
+                        case NotEqual:
+                            var208 = var41 != innerSel.ref;
+                        case Greater:
+                            var208 = var41 > innerSel.ref;
+                        case GreaterEqual:
+                            var208 = var41 >= innerSel.ref;
+                        case Less:
+                            var208 = var41 < innerSel.ref;
+                        case LessEqual:
+                            var208 = var41 <= innerSel.ref;
                     }
                 }
                 var247 = var208;
                 var250 = var211 | (var208 ? 1 : 0) << 4;
                 var252 = y - 1;
-                innerSelOutsideVal2 = innerSel.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (var252 >= 0 && var252 < this.hei) {
-                        var46 = this.grid[var252 * this.wid + x];
-                    } else {
-                        var46 = innerSelOutsideVal2;
-                    }
+                var46 = (x >= 0 && x < this.wid && var252 >= 0 && var252 < this.hei) ? this.grid[var252 * this.wid + x] : innerSel.outsideVal;
+                if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var46)) {
+                    var247 = false;
                 } else {
-                    var46 = innerSelOutsideVal2;
-                }
-                if (innerSel.earlyFilter != null) {
-                    var247 = innerSel.earlyFilter(var46);
-                    if (!var247) {
-                        var247 = false;
-                    } else {
-                        var268 = var46 & innerSel.mask;
-                        var270 = Type.enumIndex(innerSel.test);
-                        switch (var270) {
-                            case 0:
-                                var247 = true;
-                            case 1:
-                                var247 = false;
-                            case 2:
-                                var247 = var268 == innerSel.ref;
-                            case 3:
-                                var247 = var268 != innerSel.ref;
-                            case 4:
-                                var247 = var268 > innerSel.ref;
-                            case 5:
-                                var247 = var268 >= innerSel.ref;
-                            case 6:
-                                var247 = var268 < innerSel.ref;
-                            case 7:
-                                var247 = var268 <= innerSel.ref;
-                        }
-                    }
-                } else {
-                    var268 = var46 & innerSel.mask;
-                    var270 = Type.enumIndex(innerSel.test);
-                    switch (var270) {
-                        case 0:
+                    var46 = var46 & innerSel.mask;
+                    switch (innerSel.test) {
+                        case Always:
                             var247 = true;
-                        case 1:
+                        case Never:
                             var247 = false;
-                        case 2:
-                            var247 = var268 == innerSel.ref;
-                        case 3:
-                            var247 = var268 != innerSel.ref;
-                        case 4:
-                            var247 = var268 > innerSel.ref;
-                        case 5:
-                            var247 = var268 >= innerSel.ref;
-                        case 6:
-                            var247 = var268 < innerSel.ref;
-                        case 7:
-                            var247 = var268 <= innerSel.ref;
+                        case Equal:
+                            var247 = var46 == innerSel.ref;
+                        case NotEqual:
+                            var247 = var46 != innerSel.ref;
+                        case Greater:
+                            var247 = var46 > innerSel.ref;
+                        case GreaterEqual:
+                            var247 = var46 >= innerSel.ref;
+                        case Less:
+                            var247 = var46 < innerSel.ref;
+                        case LessEqual:
+                            var247 = var46 <= innerSel.ref;
                     }
                 }
                 var285 = var247;
                 var288 = var250 | (var247 ? 1 : 0) << 5;
-                innerSelOutsideVal3 = innerSel.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        var291 = this.grid[y * this.wid + x];
-                    } else {
-                        var291 = innerSelOutsideVal3;
-                    }
+                var291 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : innerSel.outsideVal;
+                if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var291)) {
+                    var285 = false;
                 } else {
-                    var291 = innerSelOutsideVal3;
-                }
-                if (innerSel.earlyFilter != null) {
-                    var285 = innerSel.earlyFilter(var291);
-                    if (!var285) {
-                        var285 = false;
-                    } else {
-                        var305 = var291 & innerSel.mask;
-                        var307 = Type.enumIndex(innerSel.test);
-                        switch (var307) {
-                            case 0:
-                                var285 = true;
-                            case 1:
-                                var285 = false;
-                            case 2:
-                                var285 = var305 == innerSel.ref;
-                            case 3:
-                                var285 = var305 != innerSel.ref;
-                            case 4:
-                                var285 = var305 > innerSel.ref;
-                            case 5:
-                                var285 = var305 >= innerSel.ref;
-                            case 6:
-                                var285 = var305 < innerSel.ref;
-                            case 7:
-                                var285 = var305 <= innerSel.ref;
-                        }
-                    }
-                } else {
-                    var305 = var291 & innerSel.mask;
-                    var307 = Type.enumIndex(innerSel.test);
-                    switch (var307) {
-                        case 0:
+                    var291 = var291 & innerSel.mask;
+                    switch (innerSel.test) {
+                        case Always:
                             var285 = true;
-                        case 1:
+                        case Never:
                             var285 = false;
-                        case 2:
-                            var285 = var305 == innerSel.ref;
-                        case 3:
-                            var285 = var305 != innerSel.ref;
-                        case 4:
-                            var285 = var305 > innerSel.ref;
-                        case 5:
-                            var285 = var305 >= innerSel.ref;
-                        case 6:
-                            var285 = var305 < innerSel.ref;
-                        case 7:
-                            var285 = var305 <= innerSel.ref;
+                        case Equal:
+                            var285 = var291 == innerSel.ref;
+                        case NotEqual:
+                            var285 = var291 != innerSel.ref;
+                        case Greater:
+                            var285 = var291 > innerSel.ref;
+                        case GreaterEqual:
+                            var285 = var291 >= innerSel.ref;
+                        case Less:
+                            var285 = var291 < innerSel.ref;
+                        case LessEqual:
+                            var285 = var291 <= innerSel.ref;
                     }
                 }
                 var322 = var285;
                 var325 = var288 | (var285 ? 1 : 0) << 6;
                 var327 = x - 1;
-                innerSelOutsideVal4 = innerSel.outsideVal;
-                if (var327 >= 0 && var327 < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        var55 = this.grid[y * this.wid + var327];
-                    } else {
-                        var55 = innerSelOutsideVal4;
-                    }
+                var55 = (var327 >= 0 && var327 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var327] : innerSel.outsideVal;
+                if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var55)) {
+                    var322 = false;
                 } else {
-                    var55 = innerSelOutsideVal4;
-                }
-                if (innerSel.earlyFilter != null) {
-                    var322 = innerSel.earlyFilter(var55);
-                    if (!var322) {
-                        var322 = false;
-                    } else {
-                        var343 = var55 & innerSel.mask;
-                        var345 = Type.enumIndex(innerSel.test);
-                        switch (var345) {
-                            case 0:
-                                var322 = true;
-                            case 1:
-                                var322 = false;
-                            case 2:
-                                var322 = var343 == innerSel.ref;
-                            case 3:
-                                var322 = var343 != innerSel.ref;
-                            case 4:
-                                var322 = var343 > innerSel.ref;
-                            case 5:
-                                var322 = var343 >= innerSel.ref;
-                            case 6:
-                                var322 = var343 < innerSel.ref;
-                            case 7:
-                                var322 = var343 <= innerSel.ref;
-                        }
-                    }
-                } else {
-                    var343 = var55 & innerSel.mask;
-                    var345 = Type.enumIndex(innerSel.test);
-                    switch (var345) {
-                        case 0:
+                    var55 = var55 & innerSel.mask;
+                    switch (innerSel.test) {
+                        case Always:
                             var322 = true;
-                        case 1:
+                        case Never:
                             var322 = false;
-                        case 2:
-                            var322 = var343 == innerSel.ref;
-                        case 3:
-                            var322 = var343 != innerSel.ref;
-                        case 4:
-                            var322 = var343 > innerSel.ref;
-                        case 5:
-                            var322 = var343 >= innerSel.ref;
-                        case 6:
-                            var322 = var343 < innerSel.ref;
-                        case 7:
-                            var322 = var343 <= innerSel.ref;
+                        case Equal:
+                            var322 = var55 == innerSel.ref;
+                        case NotEqual:
+                            var322 = var55 != innerSel.ref;
+                        case Greater:
+                            var322 = var55 > innerSel.ref;
+                        case GreaterEqual:
+                            var322 = var55 >= innerSel.ref;
+                        case Less:
+                            var322 = var55 < innerSel.ref;
+                        case LessEqual:
+                            var322 = var55 <= innerSel.ref;
                     }
                 }
                 sample = var325 | (var322 ? 1 : 0) << 7;
@@ -1998,7 +1094,7 @@ class Parser {
         var var104: Int;
         var sAOutsideVal2: Int;
         var var108: Int;
-        var var17: Bool = false;
+        var var17: Bool;
         var var124: Int;
         var var126: Int;
         var var141: Bool;
@@ -2043,122 +1139,54 @@ class Parser {
                     break;
                 }
                 var104 = x - 1;
-                sAOutsideVal2 = sA.outsideVal;
-                if (var104 >= 0 && var104 < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        var108 = this.grid[y * this.wid + var104];
-                    } else {
-                        var108 = sAOutsideVal2;
-                    }
+                var108 = (var104 >= 0 && var104 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var104] : sA.outsideVal;
+                if (sA.earlyFilter != null && !sA.earlyFilter(var108)) {
+                    var17 = false;
                 } else {
-                    var108 = sAOutsideVal2;
-                }
-                if (sA.earlyFilter != null) {
-                    var17 = sA.earlyFilter(var108);
-                    if (!var17) {
-                        var17 = false;
-                    } else {
-                        var124 = var108 & sA.mask;
-                        var126 = Type.enumIndex(sA.test);
-                        switch (var126) {
-                            case 0:
-                                var17 = true;
-                            case 1:
-                                var17 = false;
-                            case 2:
-                                var17 = var124 == sA.ref;
-                            case 3:
-                                var17 = var124 != sA.ref;
-                            case 4:
-                                var17 = var124 > sA.ref;
-                            case 5:
-                                var17 = var124 >= sA.ref;
-                            case 6:
-                                var17 = var124 < sA.ref;
-                            case 7:
-                                var17 = var124 <= sA.ref;
-                        }
-                    }
-                } else {
-                    var124 = var108 & sA.mask;
-                    var126 = Type.enumIndex(sA.test);
-                    switch (var126) {
-                        case 0:
+                    var108 = var108 & sA.mask;
+                    switch (sA.test) {
+                        case Always:
                             var17 = true;
-                        case 1:
+                        case Never:
                             var17 = false;
-                        case 2:
-                            var17 = var124 == sA.ref;
-                        case 3:
-                            var17 = var124 != sA.ref;
-                        case 4:
-                            var17 = var124 > sA.ref;
-                        case 5:
-                            var17 = var124 >= sA.ref;
-                        case 6:
-                            var17 = var124 < sA.ref;
-                        case 7:
-                            var17 = var124 <= sA.ref;
+                        case Equal:
+                            var17 = var108 == sA.ref;
+                        case NotEqual:
+                            var17 = var108 != sA.ref;
+                        case Greater:
+                            var17 = var108 > sA.ref;
+                        case GreaterEqual:
+                            var17 = var108 >= sA.ref;
+                        case Less:
+                            var17 = var108 < sA.ref;
+                        case LessEqual:
+                            var17 = var108 <= sA.ref;
                     }
                 }
                 var141 = var17;
                 if (var17) {
-                    sBOutsideVal2 = sB.outsideVal;
-                    if (x >= 0 && x < this.wid) {
-                        if (y >= 0 && y < this.hei) {
-                            var145 = this.grid[y * this.wid + x];
-                        } else {
-                            var145 = sBOutsideVal2;
-                        }
+                    var145 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
+                    if (sB.earlyFilter != null && !sB.earlyFilter(var145)) {
+                        var141 = false;
                     } else {
-                        var145 = sBOutsideVal2;
-                    }
-                    if (sB.earlyFilter != null) {
-                        var141 = sB.earlyFilter(var145);
-                        if (!var141) {
-                            var141 = false;
-                        } else {
-                            var161 = var145 & sB.mask;
-                            var163 = Type.enumIndex(sB.test);
-                            switch (var163) {
-                                case 0:
-                                    var141 = true;
-                                case 1:
-                                    var141 = false;
-                                case 2:
-                                    var141 = var161 == sB.ref;
-                                case 3:
-                                    var141 = var161 != sB.ref;
-                                case 4:
-                                    var141 = var161 > sB.ref;
-                                case 5:
-                                    var141 = var161 >= sB.ref;
-                                case 6:
-                                    var141 = var161 < sB.ref;
-                                case 7:
-                                    var141 = var161 <= sB.ref;
-                            }
-                        }
-                    } else {
-                        var161 = var145 & sB.mask;
-                        var163 = Type.enumIndex(sB.test);
-                        switch (var163) {
-                            case 0:
+                        var145 = var145 & sB.mask;
+                        switch (sB.test) {
+                            case Always:
                                 var141 = true;
-                            case 1:
+                            case Never:
                                 var141 = false;
-                            case 2:
-                                var141 = var161 == sB.ref;
-                            case 3:
-                                var141 = var161 != sB.ref;
-                            case 4:
-                                var141 = var161 > sB.ref;
-                            case 5:
-                                var141 = var161 >= sB.ref;
-                            case 6:
-                                var141 = var161 < sB.ref;
-                            case 7:
-                                var141 = var161 <= sB.ref;
+                            case Equal:
+                                var141 = var145 == sB.ref;
+                            case NotEqual:
+                                var141 = var145 != sB.ref;
+                            case Greater:
+                                var141 = var145 > sB.ref;
+                            case GreaterEqual:
+                                var141 = var145 >= sB.ref;
+                            case Less:
+                                var141 = var145 < sB.ref;
+                            case LessEqual:
+                                var141 = var145 <= sB.ref;
                         }
                     }
                     var179 = !var141;
@@ -2177,122 +1205,54 @@ class Parser {
                     break;
                 }
                 var10 = y - 1;
-                sAOutsideVal = sA.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (var10 >= 0 && var10 < this.hei) {
-                        var12 = this.grid[var10 * this.wid + x];
-                    } else {
-                        var12 = sAOutsideVal;
-                    }
+                var12 = (x >= 0 && x < this.wid && var10 >= 0 && var10 < this.hei) ? this.grid[var10 * this.wid + x] : sA.outsideVal;
+                if (sA.earlyFilter != null && !sA.earlyFilter(var12)) {
+                    var17 = false;
                 } else {
-                    var12 = sAOutsideVal;
-                }
-                if (sA.earlyFilter != null) {
-                    var17 = sA.earlyFilter(var12);
-                    if (!var17) {
-                        var17 = false;
-                    } else {
-                        var48 = var12 & sA.mask;
-                        var49 = Type.enumIndex(sA.test);
-                        switch (var49) {
-                            case 0:
-                                var17 = true;
-                            case 1:
-                                var17 = false;
-                            case 2:
-                                var17 = var48 == sA.ref;
-                            case 3:
-                                var17 = var48 != sA.ref;
-                            case 4:
-                                var17 = var48 > sA.ref;
-                            case 5:
-                                var17 = var48 >= sA.ref;
-                            case 6:
-                                var17 = var48 < sA.ref;
-                            case 7:
-                                var17 = var48 <= sA.ref;
-                        }
-                    }
-                } else {
-                    var48 = var12 & sA.mask;
-                    var49 = Type.enumIndex(sA.test);
-                    switch (var49) {
-                        case 0:
+                    var12 = var12 & sA.mask;
+                    switch (sA.test) {
+                        case Always:
                             var17 = true;
-                        case 1:
+                        case Never:
                             var17 = false;
-                        case 2:
-                            var17 = var48 == sA.ref;
-                        case 3:
-                            var17 = var48 != sA.ref;
-                        case 4:
-                            var17 = var48 > sA.ref;
-                        case 5:
-                            var17 = var48 >= sA.ref;
-                        case 6:
-                            var17 = var48 < sA.ref;
-                        case 7:
-                            var17 = var48 <= sA.ref;
+                        case Equal:
+                            var17 = var12 == sA.ref;
+                        case NotEqual:
+                            var17 = var12 != sA.ref;
+                        case Greater:
+                            var17 = var12 > sA.ref;
+                        case GreaterEqual:
+                            var17 = var12 >= sA.ref;
+                        case Less:
+                            var17 = var12 < sA.ref;
+                        case LessEqual:
+                            var17 = var12 <= sA.ref;
                     }
                 }
                 var64 = var17;
                 if (var17) {
-                    sBOutsideVal = sB.outsideVal;
-                    if (x >= 0 && x < this.wid) {
-                        if (y >= 0 && y < this.hei) {
-                            var67 = this.grid[y * this.wid + x];
-                        } else {
-                            var67 = sBOutsideVal;
-                        }
+                    var67 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
+                    if (sB.earlyFilter != null && !sB.earlyFilter(var67)) {
+                        var64 = false;
                     } else {
-                        var67 = sBOutsideVal;
-                    }
-                    if (sB.earlyFilter != null) {
-                        var64 = sB.earlyFilter(var67);
-                        if (!var64) {
-                            var64 = false;
-                        } else {
-                            var81 = var67 & sB.mask;
-                            var83 = Type.enumIndex(sB.test);
-                            switch (var83) {
-                                case 0:
-                                    var64 = true;
-                                case 1:
-                                    var64 = false;
-                                case 2:
-                                    var64 = var81 == sB.ref;
-                                case 3:
-                                    var64 = var81 != sB.ref;
-                                case 4:
-                                    var64 = var81 > sB.ref;
-                                case 5:
-                                    var64 = var81 >= sB.ref;
-                                case 6:
-                                    var64 = var81 < sB.ref;
-                                case 7:
-                                    var64 = var81 <= sB.ref;
-                            }
-                        }
-                    } else {
-                        var81 = var67 & sB.mask;
-                        var83 = Type.enumIndex(sB.test);
-                        switch (var83) {
-                            case 0:
+                        var67 = var67 & sB.mask;
+                        switch (sB.test) {
+                            case Always:
                                 var64 = true;
-                            case 1:
+                            case Never:
                                 var64 = false;
-                            case 2:
-                                var64 = var81 == sB.ref;
-                            case 3:
-                                var64 = var81 != sB.ref;
-                            case 4:
-                                var64 = var81 > sB.ref;
-                            case 5:
-                                var64 = var81 >= sB.ref;
-                            case 6:
-                                var64 = var81 < sB.ref;
-                            case 7:
-                                var64 = var81 <= sB.ref;
+                            case Equal:
+                                var64 = var67 == sB.ref;
+                            case NotEqual:
+                                var64 = var67 != sB.ref;
+                            case Greater:
+                                var64 = var67 > sB.ref;
+                            case GreaterEqual:
+                                var64 = var67 >= sB.ref;
+                            case Less:
+                                var64 = var67 < sB.ref;
+                            case LessEqual:
+                                var64 = var67 <= sB.ref;
                         }
                     }
                     var98 = !var64;
@@ -2318,9 +1278,9 @@ class Parser {
         var var42: Int;
         var var13: Int;
         var var14: Int;
-        var var19: Bool = false;
+        var var19: Bool;
         var var15: Int;
-        var var20: Bool = false;
+        var var20: Bool;
         var sideSelOutsideVal: Int;
         var var24: Int;
         var grid2: Array<Int>;
@@ -2383,51 +1343,26 @@ class Parser {
                     } else {
                         var14 = var13;
                     }
-                    if (sideSel.earlyFilter != null) {
-                        var19 = sideSel.earlyFilter(var14);
-                        if (!var19) {
-                            var19 = false;
-                        } else {
-                            var14 = var14 & sideSel.mask;
-                            var15 = Type.enumIndex(sideSel.test);
-                            switch (var15) {
-                                case 0:
-                                    var19 = true;
-                                case 1:
-                                    var19 = false;
-                                case 2:
-                                    var19 = var14 == sideSel.ref;
-                                case 3:
-                                    var19 = var14 != sideSel.ref;
-                                case 4:
-                                    var19 = var14 > sideSel.ref;
-                                case 5:
-                                    var19 = var14 >= sideSel.ref;
-                                case 6:
-                                    var19 = var14 < sideSel.ref;
-                                case 7:
-                                    var19 = var14 <= sideSel.ref;
-                            }
-                        }
+                    if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var14)) {
+                        var19 = false;
                     } else {
                         var14 = var14 & sideSel.mask;
-                        var15 = Type.enumIndex(sideSel.test);
-                        switch (var15) {
-                            case 0:
+                        switch (sideSel.test) {
+                            case Always:
                                 var19 = true;
-                            case 1:
+                            case Never:
                                 var19 = false;
-                            case 2:
+                            case Equal:
                                 var19 = var14 == sideSel.ref;
-                            case 3:
+                            case NotEqual:
                                 var19 = var14 != sideSel.ref;
-                            case 4:
+                            case Greater:
                                 var19 = var14 > sideSel.ref;
-                            case 5:
+                            case GreaterEqual:
                                 var19 = var14 >= sideSel.ref;
-                            case 6:
+                            case Less:
                                 var19 = var14 < sideSel.ref;
-                            case 7:
+                            case LessEqual:
                                 var19 = var14 <= sideSel.ref;
                         }
                     }
@@ -2455,51 +1390,26 @@ class Parser {
                         } else {
                             var23 = sideSelOutsideVal;
                         }
-                        if (sideSel.earlyFilter != null) {
-                            var20 = sideSel.earlyFilter(var23);
-                            if (!var20) {
-                                var20 = false;
-                            } else {
-                                var23 = var23 & sideSel.mask;
-                                var24 = Type.enumIndex(sideSel.test);
-                                switch (var24) {
-                                    case 0:
-                                        var20 = true;
-                                    case 1:
-                                        var20 = false;
-                                    case 2:
-                                        var20 = var23 == sideSel.ref;
-                                    case 3:
-                                        var20 = var23 != sideSel.ref;
-                                    case 4:
-                                        var20 = var23 > sideSel.ref;
-                                    case 5:
-                                        var20 = var23 >= sideSel.ref;
-                                    case 6:
-                                        var20 = var23 < sideSel.ref;
-                                    case 7:
-                                        var20 = var23 <= sideSel.ref;
-                                }
-                            }
+                        if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var23)) {
+                            var20 = false;
                         } else {
                             var23 = var23 & sideSel.mask;
-                            var24 = Type.enumIndex(sideSel.test);
-                            switch (var24) {
-                                case 0:
+                            switch (sideSel.test) {
+                                case Always:
                                     var20 = true;
-                                case 1:
+                                case Never:
                                     var20 = false;
-                                case 2:
+                                case Equal:
                                     var20 = var23 == sideSel.ref;
-                                case 3:
+                                case NotEqual:
                                     var20 = var23 != sideSel.ref;
-                                case 4:
+                                case Greater:
                                     var20 = var23 > sideSel.ref;
-                                case 5:
+                                case GreaterEqual:
                                     var20 = var23 >= sideSel.ref;
-                                case 6:
+                                case Less:
                                     var20 = var23 < sideSel.ref;
-                                case 7:
+                                case LessEqual:
                                     var20 = var23 <= sideSel.ref;
                             }
                         }
@@ -2530,54 +1440,27 @@ class Parser {
                     } else {
                         var78 = var15;
                     }
-                    if (innerSel.earlyFilter != null) {
-                        var20 = innerSel.earlyFilter(var78);
-                        if (!var20) {
-                            var20 = false;
-                        } else {
-                            var24 = innerSel.mask;
-                            var86 = var78 & var24;
-                            var23 = Type.enumIndex(innerSel.test);
-                            switch (var23) {
-                                case 0:
-                                    var20 = true;
-                                case 1:
-                                    var20 = false;
-                                case 2:
-                                    var20 = var86 == innerSel.ref;
-                                case 3:
-                                    var20 = var86 != innerSel.ref;
-                                case 4:
-                                    var20 = var86 > innerSel.ref;
-                                case 5:
-                                    var20 = var86 >= innerSel.ref;
-                                case 6:
-                                    var20 = var86 < innerSel.ref;
-                                case 7:
-                                    var20 = var86 <= innerSel.ref;
-                            }
-                        }
+                    if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var78)) {
+                        var20 = false;
                     } else {
-                        var24 = innerSel.mask;
-                        var86 = var78 & var24;
-                        var23 = Type.enumIndex(innerSel.test);
-                        switch (var23) {
-                            case 0:
+                        var78 = var78 & innerSel.mask;
+                        switch (innerSel.test) {
+                            case Always:
                                 var20 = true;
-                            case 1:
+                            case Never:
                                 var20 = false;
-                            case 2:
-                                var20 = var86 == innerSel.ref;
-                            case 3:
-                                var20 = var86 != innerSel.ref;
-                            case 4:
-                                var20 = var86 > innerSel.ref;
-                            case 5:
-                                var20 = var86 >= innerSel.ref;
-                            case 6:
-                                var20 = var86 < innerSel.ref;
-                            case 7:
-                                var20 = var86 <= innerSel.ref;
+                            case Equal:
+                                var20 = var78 == innerSel.ref;
+                            case NotEqual:
+                                var20 = var78 != innerSel.ref;
+                            case Greater:
+                                var20 = var78 > innerSel.ref;
+                            case GreaterEqual:
+                                var20 = var78 >= innerSel.ref;
+                            case Less:
+                                var20 = var78 < innerSel.ref;
+                            case LessEqual:
+                                var20 = var78 <= innerSel.ref;
                         }
                     }
                     if (var20) {
@@ -2633,113 +1516,54 @@ class Parser {
                 } else {
                     var24 = var23;
                 }
-                if (sideSel.earlyFilter != null) {
-                    var19 = sideSel.earlyFilter(var24);
-                    if (!var19) {
-                        var19 = false;
-                    } else {
-                        var24 = var24 & sideSel.mask;
-                        var26 = Type.enumIndex(sideSel.test);
-                        switch (var26) {
-                            case 0:
-                                var19 = true;
-                            case 1:
-                                var19 = false;
-                            case 2:
-                                var19 = var24 == sideSel.ref;
-                            case 3:
-                                var19 = var24 != sideSel.ref;
-                            case 4:
-                                var19 = var24 > sideSel.ref;
-                            case 5:
-                                var19 = var24 >= sideSel.ref;
-                            case 6:
-                                var19 = var24 < sideSel.ref;
-                            case 7:
-                                var19 = var24 <= sideSel.ref;
-                        }
-                    }
+                if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var24)) {
+                    var19 = false;
                 } else {
                     var24 = var24 & sideSel.mask;
-                    var26 = Type.enumIndex(sideSel.test);
-                    switch (var26) {
-                        case 0:
+                    switch (sideSel.test) {
+                        case Always:
                             var19 = true;
-                        case 1:
+                        case Never:
                             var19 = false;
-                        case 2:
+                        case Equal:
                             var19 = var24 == sideSel.ref;
-                        case 3:
+                        case NotEqual:
                             var19 = var24 != sideSel.ref;
-                        case 4:
+                        case Greater:
                             var19 = var24 > sideSel.ref;
-                        case 5:
+                        case GreaterEqual:
                             var19 = var24 >= sideSel.ref;
-                        case 6:
+                        case Less:
                             var19 = var24 < sideSel.ref;
-                        case 7:
+                        case LessEqual:
                             var19 = var24 <= sideSel.ref;
                     }
                 }
                 var20 = var19;
                 if (var19) {
                     var26 = from.b.y;
-                    sideSelOutsideVal2 = sideSel.outsideVal;
-                    if (x >= 0 && x < this.wid) {
-                        if (var26 >= 0 && var26 < this.hei) {
-                            var34 = this.grid[var26 * this.wid + x];
-                        } else {
-                            var34 = sideSelOutsideVal2;
-                        }
+                    var34 = (x >= 0 && x < this.wid && var26 >= 0 && var26 < this.hei) ? this.grid[var26 * this.wid + x] : sideSel.outsideVal;
+                    if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var34)) {
+                        var20 = false;
                     } else {
-                        var34 = sideSelOutsideVal2;
-                    }
-                    if (sideSel.earlyFilter != null) {
-                        var20 = sideSel.earlyFilter(var34);
-                        if (!var20) {
-                            var20 = false;
-                        } else {
-                            var149 = var34 & sideSel.mask;
-                            var151 = Type.enumIndex(sideSel.test);
-                            switch (var151) {
-                                case 0:
-                                    var20 = true;
-                                case 1:
-                                    var20 = false;
-                                case 2:
-                                    var20 = var149 == sideSel.ref;
-                                case 3:
-                                    var20 = var149 != sideSel.ref;
-                                case 4:
-                                    var20 = var149 > sideSel.ref;
-                                case 5:
-                                    var20 = var149 >= sideSel.ref;
-                                case 6:
-                                    var20 = var149 < sideSel.ref;
-                                case 7:
-                                    var20 = var149 <= sideSel.ref;
-                            }
-                        }
-                    } else {
-                        var149 = var34 & sideSel.mask;
-                        var151 = Type.enumIndex(sideSel.test);
-                        switch (var151) {
-                            case 0:
+                        var34 = var34 & sideSel.mask;
+                        switch (sideSel.test) {
+                            case Always:
                                 var20 = true;
-                            case 1:
+                            case Never:
                                 var20 = false;
-                            case 2:
-                                var20 = var149 == sideSel.ref;
-                            case 3:
-                                var20 = var149 != sideSel.ref;
-                            case 4:
-                                var20 = var149 > sideSel.ref;
-                            case 5:
-                                var20 = var149 >= sideSel.ref;
-                            case 6:
-                                var20 = var149 < sideSel.ref;
-                            case 7:
-                                var20 = var149 <= sideSel.ref;
+                            case Equal:
+                                var20 = var34 == sideSel.ref;
+                            case NotEqual:
+                                var20 = var34 != sideSel.ref;
+                            case Greater:
+                                var20 = var34 > sideSel.ref;
+                            case GreaterEqual:
+                                var20 = var34 >= sideSel.ref;
+                            case Less:
+                                var20 = var34 < sideSel.ref;
+                            case LessEqual:
+                                var20 = var34 <= sideSel.ref;
                         }
                     }
                     var167 = !var20;
@@ -2757,62 +1581,28 @@ class Parser {
             valid = true;
             var23 = from.b.y;
             for (y in from.a.y...var23) {
-                var26 = innerSel.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (y >= 0 && y < this.hei) {
-                        var173 = this.grid[y * this.wid + x];
-                    } else {
-                        var173 = var26;
-                    }
+                var173 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : innerSel.outsideVal;
+                if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var173)) {
+                    var20 = false;
                 } else {
-                    var173 = var26;
-                }
-                if (innerSel.earlyFilter != null) {
-                    var20 = innerSel.earlyFilter(var173);
-                    if (!var20) {
-                        var20 = false;
-                    } else {
-                        var189 = var173 & innerSel.mask;
-                        var191 = Type.enumIndex(innerSel.test);
-                        switch (var191) {
-                            case 0:
-                                var20 = true;
-                            case 1:
-                                var20 = false;
-                            case 2:
-                                var20 = var189 == innerSel.ref;
-                            case 3:
-                                var20 = var189 != innerSel.ref;
-                            case 4:
-                                var20 = var189 > innerSel.ref;
-                            case 5:
-                                var20 = var189 >= innerSel.ref;
-                            case 6:
-                                var20 = var189 < innerSel.ref;
-                            case 7:
-                                var20 = var189 <= innerSel.ref;
-                        }
-                    }
-                } else {
-                    var189 = var173 & innerSel.mask;
-                    var191 = Type.enumIndex(innerSel.test);
-                    switch (var191) {
-                        case 0:
+                    var173 = var173 & innerSel.mask;
+                    switch (innerSel.test) {
+                        case Always:
                             var20 = true;
-                        case 1:
+                        case Never:
                             var20 = false;
-                        case 2:
-                            var20 = var189 == innerSel.ref;
-                        case 3:
-                            var20 = var189 != innerSel.ref;
-                        case 4:
-                            var20 = var189 > innerSel.ref;
-                        case 5:
-                            var20 = var189 >= innerSel.ref;
-                        case 6:
-                            var20 = var189 < innerSel.ref;
-                        case 7:
-                            var20 = var189 <= innerSel.ref;
+                        case Equal:
+                            var20 = var173 == innerSel.ref;
+                        case NotEqual:
+                            var20 = var173 != innerSel.ref;
+                        case Greater:
+                            var20 = var173 > innerSel.ref;
+                        case GreaterEqual:
+                            var20 = var173 >= innerSel.ref;
+                        case Less:
+                            var20 = var173 < innerSel.ref;
+                        case LessEqual:
+                            var20 = var173 <= innerSel.ref;
                     }
                 }
                 if (var20) {
@@ -2852,7 +1642,7 @@ class Parser {
         var var23: Int;
         var var24: Int;
         var var25: Int;
-        var var30: Bool = false;
+        var var30: Bool;
         var var99: Int;
         var var111: Int;
         var var116: Segment;
@@ -2920,51 +1710,26 @@ class Parser {
                         } else {
                             var25 = var24;
                         }
-                        if (innerSel.earlyFilter != null) {
-                            var30 = innerSel.earlyFilter(var25);
-                            if (!var30) {
-                                var30 = false;
-                            } else {
-                                var25 = var25 & innerSel.mask;
-                                var99 = Type.enumIndex(innerSel.test);
-                                switch (var99) {
-                                    case 0:
-                                        var30 = true;
-                                    case 1:
-                                        var30 = false;
-                                    case 2:
-                                        var30 = var25 == innerSel.ref;
-                                    case 3:
-                                        var30 = var25 != innerSel.ref;
-                                    case 4:
-                                        var30 = var25 > innerSel.ref;
-                                    case 5:
-                                        var30 = var25 >= innerSel.ref;
-                                    case 6:
-                                        var30 = var25 < innerSel.ref;
-                                    case 7:
-                                        var30 = var25 <= innerSel.ref;
-                                }
-                            }
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var25)) {
+                            var30 = false;
                         } else {
                             var25 = var25 & innerSel.mask;
-                            var99 = Type.enumIndex(innerSel.test);
-                            switch (var99) {
-                                case 0:
+                            switch (innerSel.test) {
+                                case Always:
                                     var30 = true;
-                                case 1:
+                                case Never:
                                     var30 = false;
-                                case 2:
+                                case Equal:
                                     var30 = var25 == innerSel.ref;
-                                case 3:
+                                case NotEqual:
                                     var30 = var25 != innerSel.ref;
-                                case 4:
+                                case Greater:
                                     var30 = var25 > innerSel.ref;
-                                case 5:
+                                case GreaterEqual:
                                     var30 = var25 >= innerSel.ref;
-                                case 6:
+                                case Less:
                                     var30 = var25 < innerSel.ref;
-                                case 7:
+                                case LessEqual:
                                     var30 = var25 <= innerSel.ref;
                             }
                         }
@@ -3051,51 +1816,26 @@ class Parser {
                         } else {
                             var50 = var49;
                         }
-                        if (innerSel.earlyFilter != null) {
-                            var30 = innerSel.earlyFilter(var50);
-                            if (!var30) {
-                                var30 = false;
-                            } else {
-                                var50 = var50 & innerSel.mask;
-                                var160 = Type.enumIndex(innerSel.test);
-                                switch (var160) {
-                                    case 0:
-                                        var30 = true;
-                                    case 1:
-                                        var30 = false;
-                                    case 2:
-                                        var30 = var50 == innerSel.ref;
-                                    case 3:
-                                        var30 = var50 != innerSel.ref;
-                                    case 4:
-                                        var30 = var50 > innerSel.ref;
-                                    case 5:
-                                        var30 = var50 >= innerSel.ref;
-                                    case 6:
-                                        var30 = var50 < innerSel.ref;
-                                    case 7:
-                                        var30 = var50 <= innerSel.ref;
-                                }
-                            }
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var50)) {
+                            var30 = false;
                         } else {
                             var50 = var50 & innerSel.mask;
-                            var160 = Type.enumIndex(innerSel.test);
-                            switch (var160) {
-                                case 0:
+                            switch (innerSel.test) {
+                                case Always:
                                     var30 = true;
-                                case 1:
+                                case Never:
                                     var30 = false;
-                                case 2:
+                                case Equal:
                                     var30 = var50 == innerSel.ref;
-                                case 3:
+                                case NotEqual:
                                     var30 = var50 != innerSel.ref;
-                                case 4:
+                                case Greater:
                                     var30 = var50 > innerSel.ref;
-                                case 5:
+                                case GreaterEqual:
                                     var30 = var50 >= innerSel.ref;
-                                case 6:
+                                case Less:
                                     var30 = var50 < innerSel.ref;
-                                case 7:
+                                case LessEqual:
                                     var30 = var50 <= innerSel.ref;
                             }
                         }
@@ -3177,51 +1917,26 @@ class Parser {
                         } else {
                             var62 = var61;
                         }
-                        if (innerSel.earlyFilter != null) {
-                            var30 = innerSel.earlyFilter(var62);
-                            if (!var30) {
-                                var30 = false;
-                            } else {
-                                var62 = var62 & innerSel.mask;
-                                var232 = Type.enumIndex(innerSel.test);
-                                switch (var232) {
-                                    case 0:
-                                        var30 = true;
-                                    case 1:
-                                        var30 = false;
-                                    case 2:
-                                        var30 = var62 == innerSel.ref;
-                                    case 3:
-                                        var30 = var62 != innerSel.ref;
-                                    case 4:
-                                        var30 = var62 > innerSel.ref;
-                                    case 5:
-                                        var30 = var62 >= innerSel.ref;
-                                    case 6:
-                                        var30 = var62 < innerSel.ref;
-                                    case 7:
-                                        var30 = var62 <= innerSel.ref;
-                                }
-                            }
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var62)) {
+                            var30 = false;
                         } else {
                             var62 = var62 & innerSel.mask;
-                            var232 = Type.enumIndex(innerSel.test);
-                            switch (var232) {
-                                case 0:
+                            switch (innerSel.test) {
+                                case Always:
                                     var30 = true;
-                                case 1:
+                                case Never:
                                     var30 = false;
-                                case 2:
+                                case Equal:
                                     var30 = var62 == innerSel.ref;
-                                case 3:
+                                case NotEqual:
                                     var30 = var62 != innerSel.ref;
-                                case 4:
+                                case Greater:
                                     var30 = var62 > innerSel.ref;
-                                case 5:
+                                case GreaterEqual:
                                     var30 = var62 >= innerSel.ref;
-                                case 6:
+                                case Less:
                                     var30 = var62 < innerSel.ref;
-                                case 7:
+                                case LessEqual:
                                     var30 = var62 <= innerSel.ref;
                             }
                         }
@@ -3308,51 +2023,26 @@ class Parser {
                         } else {
                             var74 = var73;
                         }
-                        if (innerSel.earlyFilter != null) {
-                            var30 = innerSel.earlyFilter(var74);
-                            if (!var30) {
-                                var30 = false;
-                            } else {
-                                var74 = var74 & innerSel.mask;
-                                var300 = Type.enumIndex(innerSel.test);
-                                switch (var300) {
-                                    case 0:
-                                        var30 = true;
-                                    case 1:
-                                        var30 = false;
-                                    case 2:
-                                        var30 = var74 == innerSel.ref;
-                                    case 3:
-                                        var30 = var74 != innerSel.ref;
-                                    case 4:
-                                        var30 = var74 > innerSel.ref;
-                                    case 5:
-                                        var30 = var74 >= innerSel.ref;
-                                    case 6:
-                                        var30 = var74 < innerSel.ref;
-                                    case 7:
-                                        var30 = var74 <= innerSel.ref;
-                                }
-                            }
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var74)) {
+                            var30 = false;
                         } else {
                             var74 = var74 & innerSel.mask;
-                            var300 = Type.enumIndex(innerSel.test);
-                            switch (var300) {
-                                case 0:
+                            switch (innerSel.test) {
+                                case Always:
                                     var30 = true;
-                                case 1:
+                                case Never:
                                     var30 = false;
-                                case 2:
+                                case Equal:
                                     var30 = var74 == innerSel.ref;
-                                case 3:
+                                case NotEqual:
                                     var30 = var74 != innerSel.ref;
-                                case 4:
+                                case Greater:
                                     var30 = var74 > innerSel.ref;
-                                case 5:
+                                case GreaterEqual:
                                     var30 = var74 >= innerSel.ref;
-                                case 6:
+                                case Less:
                                     var30 = var74 < innerSel.ref;
-                                case 7:
+                                case LessEqual:
                                     var30 = var74 <= innerSel.ref;
                             }
                         }
