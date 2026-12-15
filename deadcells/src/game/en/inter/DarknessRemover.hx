@@ -339,7 +339,7 @@ class DarknessRemover extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var31: Float = Math.ffloor((cast 35) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || var31 >= get2.frames || !false) {
+        if (get2 == null || !(var31 < get2.frames) || !false) {
             if (var31 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -520,7 +520,7 @@ class DarknessRemover extends en.Interactive {
                 } else {
                     var131 = Math.ffloor(var125 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(442499072);
-                    if (get2 == null || var131 >= get2.frames || !false) {
+                    if (get2 == null || !(var131 < get2.frames) || !false) {
                         if (var131 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -629,7 +629,7 @@ class DarknessRemover extends en.Interactive {
                 } else {
                     var331 = Math.ffloor(var323 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(423624704);
-                    if (get3 == null || var331 >= get3.frames || !false) {
+                    if (get3 == null || !(var331 < get3.frames) || !false) {
                         if (var331 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -695,7 +695,7 @@ class DarknessRemover extends en.Interactive {
                 } else {
                     var506 = Math.ffloor(var497 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(444596224);
-                    if (get4 == null || var506 >= get4.frames || !false) {
+                    if (get4 == null || !(var506 < get4.frames) || !false) {
                         if (var506 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -737,7 +737,7 @@ class DarknessRemover extends en.Interactive {
                 } else {
                     var599 = Math.ffloor(var590 * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(446693376);
-                    if (get5 == null || var599 >= get5.frames || !false) {
+                    if (get5 == null || !(var599 < get5.frames) || !false) {
                         if (var599 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);

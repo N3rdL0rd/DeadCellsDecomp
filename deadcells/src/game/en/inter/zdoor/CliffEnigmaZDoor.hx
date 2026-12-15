@@ -51,7 +51,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         var cd2: tool.Cooldown = this.cd;
         var var62: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(918552576);
-        if (get2 == null || var62 >= get2.frames || !false) {
+        if (get2 == null || !(var62 < get2.frames) || !false) {
             if (var62 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -255,7 +255,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
             } else {
                 var26 = Math.ffloor(var22 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1486880768);
-                if (get2 == null || var26 >= get2.frames || !false) {
+                if (get2 == null || !(var26 < get2.frames) || !false) {
                     if (var26 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

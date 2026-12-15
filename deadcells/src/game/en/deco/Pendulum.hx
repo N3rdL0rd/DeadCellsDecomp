@@ -201,7 +201,7 @@ class Pendulum extends en.Deco {
             } else {
                 var69 = Math.ffloor(var63 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(830472192);
-                if (get2 == null || var69 >= get2.frames || !false) {
+                if (get2 == null || !(var69 < get2.frames) || !false) {
                     if (var69 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -250,7 +250,7 @@ class Pendulum extends en.Deco {
                     } else {
                         var155 = Math.ffloor(var146 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(830472192);
-                        if (get3 == null || var155 >= get3.frames || !false) {
+                        if (get3 == null || !(var155 < get3.frames) || !false) {
                             if (var155 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);

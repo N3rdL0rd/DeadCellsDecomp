@@ -328,7 +328,7 @@ class Earthquaker extends en.Mob {
                 cd2 = this.cd;
                 var54 = Math.ffloor(0.06 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2088763392);
-                if (get2 == null || var54 >= get2.frames || !false) {
+                if (get2 == null || !(var54 < get2.frames) || !false) {
                     if (var54 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -353,7 +353,7 @@ class Earthquaker extends en.Mob {
             } else {
                 var81 = Math.ffloor(var74 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(2090860544);
-                if (get3 == null || var81 >= get3.frames || !false) {
+                if (get3 == null || !(var81 < get3.frames) || !false) {
                     if (var81 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

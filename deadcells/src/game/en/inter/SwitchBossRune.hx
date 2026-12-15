@@ -708,7 +708,7 @@ class SwitchBossRune extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var81: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(891289600);
-        if (get2 == null || var81 >= get2.frames || !false) {
+        if (get2 == null || !(var81 < get2.frames) || !false) {
             if (var81 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2460,7 +2460,7 @@ class SwitchBossRune extends en.Interactive {
         } else {
             var var174: Float = Math.ffloor(var167 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(541065216);
-            if (get2 == null || var174 >= get2.frames || !false) {
+            if (get2 == null || !(var174 < get2.frames) || !false) {
                 if (var174 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

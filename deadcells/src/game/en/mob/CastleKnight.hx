@@ -2221,7 +2221,7 @@ class CastleKnight extends en.Mob {
                             fastCheck2 = cd7.fastCheck;
                             get4 = cd7.fastCheck.get(-1830813696);
                             var90 = get4;
-                            if (var90 == null || var1464 >= var90.frames || !false) {
+                            if (var90 == null || !(var1464 < var90.frames) || !false) {
                                 if (var1464 <= 0.0 && var90 != null) {
                                     if (var90 != null) {
                                         cdList2 = cast cd7.cdList;
@@ -2656,7 +2656,7 @@ class CastleKnight extends en.Mob {
                         fastCheck4 = cd9.fastCheck;
                         get5 = cd9.fastCheck.get(-2086666240);
                         var2129 = get5;
-                        if (var2129 == null || var2125 >= var2129.frames || !false) {
+                        if (var2129 == null || !(var2125 < var2129.frames) || !false) {
                             if (var2125 <= 0.0 && var2129 != null) {
                                 if (var2129 != null) {
                                     cdList3 = cast cd9.cdList;
@@ -2713,7 +2713,7 @@ class CastleKnight extends en.Mob {
             } else {
                 var32 = Math.ffloor(var28 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1937768448);
-                if (get2 == null || var32 >= get2.frames || !false) {
+                if (get2 == null || !(var32 < get2.frames) || !false) {
                     if (var32 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2788,7 +2788,7 @@ class CastleKnight extends en.Mob {
         var7 *= (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.baseFps;
         var var34: Float = Math.ffloor(var7 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(25165824);
-        if (get2 == null || var34 >= get2.frames || !false) {
+        if (get2 == null || !(var34 < get2.frames) || !false) {
             if (var34 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

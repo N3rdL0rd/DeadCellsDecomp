@@ -388,7 +388,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var cd2: tool.Cooldown = this.cd;
         var var50: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1061158912);
-        if (get2 == null || var50 >= get2.frames || !false) {
+        if (get2 == null || !(var50 < get2.frames) || !false) {
             if (var50 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -480,7 +480,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             } else {
                 var42 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1740636160);
-                if (get2 == null || var42 >= get2.frames || !false) {
+                if (get2 == null || !(var42 < get2.frames) || !false) {
                     if (var42 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -703,7 +703,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 } else {
                     var65 = Math.ffloor(var60 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var57);
-                    if (get2 == null || var65 >= get2.frames || !false) {
+                    if (get2 == null || !(var65 < get2.frames) || !false) {
                         if (var65 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -872,7 +872,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var cd2: tool.Cooldown = this.cd;
         var var66: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1698693120);
-        if (get2 == null || var66 >= get2.frames || !false) {
+        if (get2 == null || !(var66 < get2.frames) || !false) {
             if (var66 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -925,7 +925,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var arg0Cd: tool.Cooldown = this.cd;
             var var44: Float = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-1696595968);
-            if (get2 == null || var44 >= get2.frames || !false) {
+            if (get2 == null || !(var44 < get2.frames) || !false) {
                 if (var44 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -1411,7 +1411,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     cd2 = this.cd;
                     var133 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1692401664);
-                    if (get2 == null || var133 >= get2.frames || !false) {
+                    if (get2 == null || !(var133 < get2.frames) || !false) {
                         if (var133 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1434,7 +1434,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     cd3 = this.cd;
                     var177 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(-1692401664);
-                    if (get3 == null || var177 >= get3.frames || !false) {
+                    if (get3 == null || !(var177 < get3.frames) || !false) {
                         if (var177 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -2065,7 +2065,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                                 cd5 = this.cd;
                                 var878 = Math.ffloor(cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                                 get5 = cd5.fastCheck.get(618659840);
-                                if (get5 == null || var878 >= get5.frames || !false) {
+                                if (get5 == null || !(var878 < get5.frames) || !false) {
                                     if (var878 <= 0.0 && get5 != null) {
                                         if (get5 != null) {
                                             cd5.cdList.remove(get5);
@@ -2564,7 +2564,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 cd4 = this.cd;
                 var169 = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd4.fastCheck.get(-1732247552);
-                if (get5 == null || var169 >= get5.frames || !false) {
+                if (get5 == null || !(var169 < get5.frames) || !false) {
                     if (var169 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd4.cdList.remove(get5);
@@ -2584,7 +2584,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 cd5 = this.cd;
                 var197 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get6 = cd5.fastCheck.get(-1746927616);
-                if (get6 == null || var197 >= get6.frames || !false) {
+                if (get6 == null || !(var197 < get6.frames) || !false) {
                     if (var197 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd5.cdList.remove(get6);
@@ -2604,7 +2604,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 cd6 = this.cd;
                 var226 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get7 = cd6.fastCheck.get(-1744830464);
-                if (get7 == null || var226 >= get7.frames || !false) {
+                if (get7 == null || !(var226 < get7.frames) || !false) {
                     if (var226 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd6.cdList.remove(get7);
@@ -2675,7 +2675,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var arg0Cd: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-1744830464);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -2757,7 +2757,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var managerCd: tool.Cooldown = this.manager.cd;
         var var20: Float = Math.ffloor(3.0 * this.manager.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = managerCd.fastCheck.get(-1723858944);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     managerCd.cdList.remove(get2);
@@ -2825,7 +2825,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
             var var67: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-            if (get2 == null || var67 >= get2.frames || !false) {
+            if (get2 == null || !(var67 < get2.frames) || !false) {
                 if (var67 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
@@ -3493,7 +3493,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd;
         var var115: Float = Math.ffloor(0.8 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1696595968);
-        if (get2 == null || var115 >= get2.frames || !false) {
+        if (get2 == null || !(var115 < get2.frames) || !false) {
             if (var115 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3521,7 +3521,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd;
             var var145: Float = Math.ffloor(0.1 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1694498816);
-            if (get3 == null || var145 >= get3.frames || !false) {
+            if (get3 == null || !(var145 < get3.frames) || !false) {
                 if (var145 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

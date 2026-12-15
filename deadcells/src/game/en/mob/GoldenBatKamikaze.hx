@@ -57,7 +57,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         } else {
             var var23: Float = Math.ffloor(var20 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1734344704);
-            if (get2 == null || var23 >= get2.frames || !false) {
+            if (get2 == null || !(var23 < get2.frames) || !false) {
                 if (var23 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);

@@ -807,7 +807,7 @@ class Architect extends en.inter.Npc {
             } else {
                 var794 = Math.ffloor(var785 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1015021568);
-                if (get2 == null || var794 >= get2.frames || !false) {
+                if (get2 == null || !(var794 < get2.frames) || !false) {
                     if (var794 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

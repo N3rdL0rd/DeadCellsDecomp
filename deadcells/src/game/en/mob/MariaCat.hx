@@ -114,7 +114,7 @@ class MariaCat extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1608515584);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -162,7 +162,7 @@ class MariaCat extends en.Mob {
                 }
                 var79 = Math.ffloor(var67 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var79 >= get3.frames || !false) {
+                if (get3 == null || !(var79 < get3.frames) || !false) {
                     if (var79 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -186,7 +186,7 @@ class MariaCat extends en.Mob {
         var cd4: tool.Cooldown = this.cd;
         var var109: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1606418432);
-        if (get4 == null || var109 >= get4.frames || !false) {
+        if (get4 == null || !(var109 < get4.frames) || !false) {
             if (var109 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -484,7 +484,7 @@ class MariaCat extends en.Mob {
             var13 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0);
             var13 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1608515584);
-            if (get2 == null || var13 >= get2.frames || !false) {
+            if (get2 == null || !(var13 < get2.frames) || !false) {
                 if (var13 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -505,7 +505,7 @@ class MariaCat extends en.Mob {
             var13 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
             var13 /= 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1610612736);
-            if (get3 == null || var13 >= get3.frames || !false) {
+            if (get3 == null || !(var13 < get3.frames) || !false) {
                 if (var13 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -675,7 +675,7 @@ class MariaCat extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -1351,7 +1351,7 @@ class Enforcer extends en.Mob {
             } else {
                 var53 = Math.ffloor(var50 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(515899392);
-                if (get2 == null || var53 >= get2.frames || !false) {
+                if (get2 == null || !(var53 < get2.frames) || !false) {
                     if (var53 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1483,7 +1483,7 @@ class Enforcer extends en.Mob {
             } else {
                 var29 = Math.ffloor(var24 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1946157056);
-                if (get2 == null || var29 >= get2.frames || !false) {
+                if (get2 == null || !(var29 < get2.frames) || !false) {
                     if (var29 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1604,7 +1604,7 @@ class Enforcer extends en.Mob {
             } else {
                 var101 = Math.ffloor(var96 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1948254208);
-                if (get2 == null || var101 >= get2.frames || !false) {
+                if (get2 == null || !(var101 < get2.frames) || !false) {
                     if (var101 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1635,7 +1635,7 @@ class Enforcer extends en.Mob {
             } else {
                 var132 = Math.ffloor(var123 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1944059904);
-                if (get3 == null || var132 >= get3.frames || !false) {
+                if (get3 == null || !(var132 < get3.frames) || !false) {
                     if (var132 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

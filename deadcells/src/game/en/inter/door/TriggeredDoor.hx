@@ -250,7 +250,7 @@ class TriggeredDoor extends en.inter.Door {
                     }
                     var48 = Math.ffloor(var24 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                     get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || var48 >= get3.frames || !false) {
+                    if (get3 == null || !(var48 < get3.frames) || !false) {
                         if (var48 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 byCd.cdList.remove(get3);
@@ -297,7 +297,7 @@ class TriggeredDoor extends en.inter.Door {
                         }
                         var109 = Math.ffloor(var97 / by.cd.baseFps * 0.7 * byCd4.baseFps * 1000.0) / 1000.0;
                         get5 = byCd3.fastCheck.get(226492416);
-                        if (get5 == null || var109 >= get5.frames || !false) {
+                        if (get5 == null || !(var109 < get5.frames) || !false) {
                             if (var109 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     byCd3.cdList.remove(get5);
@@ -344,7 +344,7 @@ class TriggeredDoor extends en.inter.Door {
                             }
                             var174 = Math.ffloor(var162 / by.cd.baseFps * 0.7 * byCd6.baseFps * 1000.0) / 1000.0;
                             get7 = byCd5.fastCheck.get(226492416);
-                            if (get7 == null || var174 >= get7.frames || !false) {
+                            if (get7 == null || !(var174 < get7.frames) || !false) {
                                 if (var174 <= 0.0 && get7 != null) {
                                     if (get7 != null) {
                                         byCd5.cdList.remove(get7);
@@ -386,7 +386,7 @@ class TriggeredDoor extends en.inter.Door {
                             }
                             var244 = Math.ffloor(var232 / by.cd.baseFps * 0.7 * byCd8.baseFps * 1000.0) / 1000.0;
                             get9 = byCd7.fastCheck.get(226492416);
-                            if (get9 == null || var244 >= get9.frames || !false) {
+                            if (get9 == null || !(var244 < get9.frames) || !false) {
                                 if (var244 <= 0.0 && get9 != null) {
                                     if (get9 != null) {
                                         byCd7.cdList.remove(get9);
@@ -434,7 +434,7 @@ class TriggeredDoor extends en.inter.Door {
                 } else {
                     var82 = Math.ffloor(var76 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1780482048);
-                    if (get2 == null || var82 >= get2.frames || !false) {
+                    if (get2 == null || !(var82 < get2.frames) || !false) {
                         if (var82 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

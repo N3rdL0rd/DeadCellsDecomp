@@ -44,7 +44,7 @@ class Gem extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         var var45: Float = Math.ffloor(Math.random() * 0.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || var45 >= get2.frames || !false) {
+        if (get2 == null || !(var45 < get2.frames) || !false) {
             if (var45 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -64,7 +64,7 @@ class Gem extends en.Loot {
         var cd3: tool.Cooldown = this.cd;
         var var71: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(455081984);
-        if (get3 == null || var71 >= get3.frames || !false) {
+        if (get3 == null || !(var71 < get3.frames) || !false) {
             if (var71 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -208,7 +208,7 @@ class Gem extends en.Loot {
             var cd2: tool.Cooldown = this.cd;
             var var28: Float = Math.ffloor((0.7 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-            if (get2 == null || var28 >= get2.frames || !false) {
+            if (get2 == null || !(var28 < get2.frames) || !false) {
                 if (var28 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -255,7 +255,7 @@ class Gem extends en.Loot {
             var cd2: Cooldown = this._level.cd;
             var var56: Float = Math.ffloor(0.05 * this._level.cd.baseFps * 1000.0) / 1000.0;
             var var16: CdInst = cd2._getCdObject(134217728);
-            if (var16 == null || var56 >= var16.frames || !false) {
+            if (var16 == null || !(var56 < var16.frames) || !false) {
                 if (var56 <= 0.0) {
                     if (var16 != null) {
                         cd2.cdList.remove(var16);

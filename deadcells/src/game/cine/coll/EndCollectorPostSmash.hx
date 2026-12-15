@@ -246,7 +246,7 @@ class EndCollectorPostSmash extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
+        if (var14 == null || !(var32 < var14.frames) || !false) {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -505,7 +505,7 @@ class EndCollectorPostSmash extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
+        if (var14 == null || !(var32 < var14.frames) || !false) {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -641,7 +641,7 @@ class EndCollectorPostSmash extends GameCinematic {
             } else {
                 var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
                 var20 = cd2._getCdObject(834666496);
-                if (var20 == null || var70 >= var20.frames || !false) {
+                if (var20 == null || !(var70 < var20.frames) || !false) {
                     if (var70 <= 0.0) {
                         if (var20 != null) {
                             cd2.cdList.remove(var20);

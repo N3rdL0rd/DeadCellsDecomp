@@ -456,7 +456,7 @@ class TwitchChest extends en.Interactive {
         } else {
             var var43: Float = Math.ffloor(var38 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(908066816);
-            if (get2 == null || var43 >= get2.frames || !false) {
+            if (get2 == null || !(var43 < get2.frames) || !false) {
                 if (var43 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1318,7 +1318,7 @@ class TwitchChest extends en.Interactive {
         } else {
             var var38: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(905969664);
-            if (get2 == null || var38 >= get2.frames || !false) {
+            if (get2 == null || !(var38 < get2.frames) || !false) {
                 if (var38 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1436,7 +1436,7 @@ class TwitchChest extends en.Interactive {
             } else {
                 var167 = Math.ffloor(var159 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var167 >= get2.frames || !false) {
+                if (get2 == null || !(var167 < get2.frames) || !false) {
                     if (var167 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1467,7 +1467,7 @@ class TwitchChest extends en.Interactive {
             } else {
                 var218 = Math.ffloor(var209 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(910163968);
-                if (get3 == null || var218 >= get3.frames || !false) {
+                if (get3 == null || !(var218 < get3.frames) || !false) {
                     if (var218 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

@@ -117,7 +117,7 @@ class DookuMagmaBall extends Entity {
         } else {
             var var64: Float = Math.ffloor(var61 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1619001344);
-            if (get2 == null || var64 >= get2.frames || !false) {
+            if (get2 == null || !(var64 < get2.frames) || !false) {
                 if (var64 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -341,7 +341,7 @@ class DookuMagmaBall extends Entity {
                 } else {
                     var754 = Math.ffloor(var745 * 1000.0) / 1000.0;
                     get3 = e1Cd.fastCheck.get(1621098496);
-                    if (get3 == null || var754 >= get3.frames || !false) {
+                    if (get3 == null || !(var754 < get3.frames) || !false) {
                         if (var754 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 e1Cd.cdList.remove(get3);
@@ -389,7 +389,7 @@ class DookuMagmaBall extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var855: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1625292800);
-            if (get4 == null || var855 >= get4.frames || !false) {
+            if (get4 == null || !(var855 < get4.frames) || !false) {
                 if (var855 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd3.cdList.remove(get4);
@@ -443,7 +443,7 @@ class DookuMagmaBall extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var105: Float = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1627389952);
-            if (get2 == null || var105 >= get2.frames || !false) {
+            if (get2 == null || !(var105 < get2.frames) || !false) {
                 if (var105 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

@@ -483,7 +483,7 @@ class RotatingAxes extends en.LevelTrap {
                 } else {
                     var87 = Math.ffloor(var81 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(926941184);
-                    if (get2 == null || var87 >= get2.frames || !false) {
+                    if (get2 == null || !(var87 < get2.frames) || !false) {
                         if (var87 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -522,7 +522,7 @@ class RotatingAxes extends en.LevelTrap {
                 } else {
                     var169 = Math.ffloor(var161 * 1000.0) / 1000.0;
                     get3 = e1Cd2.fastCheck.get(926941184);
-                    if (get3 == null || var169 >= get3.frames || !false) {
+                    if (get3 == null || !(var169 < get3.frames) || !false) {
                         if (var169 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 e1Cd2.cdList.remove(get3);
@@ -653,7 +653,7 @@ class RotatingAxes extends en.LevelTrap {
                     cd2 = this.cd;
                     var192 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(991952896);
-                    if (get2 == null || var192 >= get2.frames || !false) {
+                    if (get2 == null || !(var192 < get2.frames) || !false) {
                         if (var192 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -677,7 +677,7 @@ class RotatingAxes extends en.LevelTrap {
                     } else {
                         var220 = Math.ffloor(var212 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(994050048);
-                        if (get3 == null || var220 >= get3.frames || !false) {
+                        if (get3 == null || !(var220 < get3.frames) || !false) {
                             if (var220 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -763,7 +763,7 @@ class RotatingAxes extends en.LevelTrap {
                     cd4 = this.cd;
                     var314 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(996147200);
-                    if (get4 == null || var314 >= get4.frames || !false) {
+                    if (get4 == null || !(var314 < get4.frames) || !false) {
                         if (var314 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -787,7 +787,7 @@ class RotatingAxes extends en.LevelTrap {
                     } else {
                         var347 = Math.ffloor(var338 * 1000.0) / 1000.0;
                         get5 = cd5.fastCheck.get(998244352);
-                        if (get5 == null || var347 >= get5.frames || !false) {
+                        if (get5 == null || !(var347 < get5.frames) || !false) {
                             if (var347 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd5.cdList.remove(get5);

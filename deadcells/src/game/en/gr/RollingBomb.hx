@@ -55,7 +55,7 @@ class RollingBomb extends en.Grenade {
         var cd2: tool.Cooldown = this.cd;
         var var48: Float = Math.ffloor(triggerDelay * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1551892480);
-        if (get2 == null || var48 >= get2.frames || !false) {
+        if (get2 == null || !(var48 < get2.frames) || !false) {
             if (var48 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -298,7 +298,7 @@ class RollingBomb extends en.Grenade {
             var cd2: tool.Cooldown = this.cd;
             var var74: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(973078528);
-            if (get2 == null || var74 >= get2.frames || !false) {
+            if (get2 == null || !(var74 < get2.frames) || !false) {
                 if (var74 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -464,7 +464,7 @@ class RollingBomb extends en.Grenade {
                     var80 = this.cd;
                     var85 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     var18 = var80.fastCheck.get(973078528);
-                    if (var18 == null || var85 >= var18.frames || !false) {
+                    if (var18 == null || !(var85 < var18.frames) || !false) {
                         if (var85 <= 0.0 && var18 != null) {
                             if (var18 != null) {
                                 var80.cdList.remove(var18);
@@ -589,7 +589,7 @@ class RollingBomb extends en.Grenade {
                         var80 = this.cd;
                         var85 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                         var18 = var80.fastCheck.get(973078528);
-                        if (var18 == null || var85 >= var18.frames || !false) {
+                        if (var18 == null || !(var85 < var18.frames) || !false) {
                             if (var85 <= 0.0 && var18 != null) {
                                 if (var18 != null) {
                                     var80.cdList.remove(var18);
@@ -778,7 +778,7 @@ class RollingBomb extends en.Grenade {
                 cd2 = this.cd;
                 var74 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(973078528);
-                if (get2 == null || var74 >= get2.frames || !false) {
+                if (get2 == null || !(var74 < get2.frames) || !false) {
                     if (var74 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -953,7 +953,7 @@ class RollingBomb extends en.Grenade {
             } else {
                 var49 = Math.ffloor(var42 * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(1514143744);
-                if (get3 == null || var49 >= get3.frames || !false) {
+                if (get3 == null || !(var49 < get3.frames) || !false) {
                     if (var49 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -993,7 +993,7 @@ class RollingBomb extends en.Grenade {
                 } else {
                     var94 = Math.ffloor(var85 * 1000.0) / 1000.0;
                     get5 = cd3.fastCheck.get(1514143744);
-                    if (get5 == null || var94 >= get5.frames || !false) {
+                    if (get5 == null || !(var94 < get5.frames) || !false) {
                         if (var94 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd3.cdList.remove(get5);

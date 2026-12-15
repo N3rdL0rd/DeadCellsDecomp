@@ -557,7 +557,7 @@ class RunicShrine extends en.Interactive {
             } else {
                 var70 = Math.ffloor(var63 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var70 >= get2.frames || !false) {
+                if (get2 == null || !(var70 < get2.frames) || !false) {
                     if (var70 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

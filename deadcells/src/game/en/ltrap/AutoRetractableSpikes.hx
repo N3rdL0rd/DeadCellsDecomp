@@ -39,7 +39,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         var var22: Float = (tIn2 + var19) * this.cd.baseFps;
         var var27: Float = Math.ffloor(var22 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(167772160);
-        if (get2 == null || var27 >= get2.frames || !false) {
+        if (get2 == null || !(var27 < get2.frames) || !false) {
             if (var27 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -89,7 +89,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         var6 *= this.cd.baseFps;
         var var50: Float = Math.ffloor(var6 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(165675008);
-        if (get2 == null || var50 >= get2.frames || !false) {
+        if (get2 == null || !(var50 < get2.frames) || !false) {
             if (var50 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

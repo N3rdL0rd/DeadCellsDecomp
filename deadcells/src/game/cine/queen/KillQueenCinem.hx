@@ -159,7 +159,7 @@ class KillQueenCinem extends KeyframesCinematic {
         } else {
             var var122: Float = Math.ffloor(var4 * 1000.0) / 1000.0;
             var var14: CdInst = cd2._getCdObject(868220928);
-            if (var14 == null || var122 >= var14.frames || !false) {
+            if (var14 == null || !(var122 < var14.frames) || !false) {
                 if (var122 <= 0.0) {
                     if (var14 != null) {
                         cd2.cdList.remove(var14);

@@ -41,7 +41,7 @@ class AfterCredits extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var28: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 == null || var28 >= var11.frames || !false) {
+        if (var11 == null || !(var28 < var11.frames) || !false) {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -162,7 +162,7 @@ class AfterCredits extends GameCinematic {
         var homCd: tool.Cooldown = this.hom.cd;
         var var20: Float = Math.ffloor(0.4 * this.hom.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = homCd.fastCheck.get(255852544);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     homCd.cdList.remove(get2);

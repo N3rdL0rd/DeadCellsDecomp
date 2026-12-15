@@ -87,7 +87,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
                     }
                     var41 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || var41 >= get3.frames || !false) {
+                    if (get3 == null || !(var41 < get3.frames) || !false) {
                         if (var41 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);

@@ -167,7 +167,7 @@ class GiantEscape extends GameCinematic {
         } else {
             var var37: Float = Math.ffloor(var34 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(566231040);
-            if (var13 == null || var37 >= var13.frames || !false) {
+            if (var13 == null || !(var37 < var13.frames) || !false) {
                 if (var37 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);

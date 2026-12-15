@@ -926,7 +926,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
             var cd2: tool.Cooldown = this.cd;
             var var33: Float = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2122317824);
-            if (get2 == null || var33 >= get2.frames || !false) {
+            if (get2 == null || !(var33 < get2.frames) || !false) {
                 if (var33 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -984,7 +984,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
             } else {
                 var46 = Math.ffloor(var42 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2124414976);
-                if (get2 == null || var46 >= get2.frames || !false) {
+                if (get2 == null || !(var46 < get2.frames) || !false) {
                     if (var46 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

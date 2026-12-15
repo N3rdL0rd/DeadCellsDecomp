@@ -494,7 +494,7 @@ class ClusterGrenader extends en.Mob {
         var gCd3: tool.Cooldown = g.cd;
         var var310: Float = Math.ffloor(99999.0 * g.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = gCd3.fastCheck.get(369098752);
-        if (get4 == null || var310 >= get4.frames || !false) {
+        if (get4 == null || !(var310 < get4.frames) || !false) {
             if (var310 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     gCd3.cdList.remove(get4);
@@ -622,7 +622,7 @@ class ClusterGrenader extends en.Mob {
                 } else {
                     var118 = Math.ffloor(var113 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-2090860544);
-                    if (get2 == null || var118 >= get2.frames || !false) {
+                    if (get2 == null || !(var118 < get2.frames) || !false) {
                         if (var118 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -652,7 +652,7 @@ class ClusterGrenader extends en.Mob {
             var cd3: tool.Cooldown = g.cd;
             var var153: Float = Math.ffloor(cast(inf.props.triggerDelay, Float) * (this.elite ? 0.8 : 1.0) * g.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(369098752);
-            if (get3 == null || var153 >= get3.frames || !false) {
+            if (get3 == null || !(var153 < get3.frames) || !false) {
                 if (var153 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -700,7 +700,7 @@ class ClusterGrenader extends en.Mob {
             var45 = Math.ffloor(var39 * g_.cd.baseFps * 1000.0) / 1000.0;
             fastCheck2 = gCd.fastCheck;
             get2 = gCd.fastCheck.get(369098752);
-            if (get2 == null || var45 >= get2.frames || !false) {
+            if (get2 == null || !(var45 < get2.frames) || !false) {
                 if (var45 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         gCd.cdList.remove(get2);
@@ -759,7 +759,7 @@ class ClusterGrenader extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var59: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(562036736);
-        if (get2 == null || var59 >= get2.frames || !false) {
+        if (get2 == null || !(var59 < get2.frames) || !false) {
             if (var59 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

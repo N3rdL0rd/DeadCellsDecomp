@@ -112,7 +112,7 @@ class LaserGlaiveBullet extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var var109: Float = Math.ffloor(3.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1367343104);
-        if (get2 == null || var109 >= get2.frames || !false) {
+        if (get2 == null || !(var109 < get2.frames) || !false) {
             if (var109 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

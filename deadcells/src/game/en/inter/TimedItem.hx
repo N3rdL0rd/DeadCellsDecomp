@@ -1268,7 +1268,7 @@ class TimedItem extends en.Interactive {
                 }
                 var77 = Math.ffloor(var65 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var77 >= get3.frames || !false) {
+                if (get3 == null || !(var77 < get3.frames) || !false) {
                     if (var77 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -2252,7 +2252,7 @@ class TimedItem extends en.Interactive {
                 } else {
                     var811 = Math.ffloor(var802 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(606076928);
-                    if (get2 == null || var811 >= get2.frames || !false) {
+                    if (get2 == null || !(var811 < get2.frames) || !false) {
                         if (var811 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

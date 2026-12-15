@@ -1340,7 +1340,7 @@ class WallEgg extends en.Interactive {
             } else {
                 var242 = Math.ffloor(var234 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(872415232);
-                if (get2 == null || var242 >= get2.frames || !false) {
+                if (get2 == null || !(var242 < get2.frames) || !false) {
                     if (var242 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1374,7 +1374,7 @@ class WallEgg extends en.Interactive {
             } else {
                 var296 = Math.ffloor(var287 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(872415232);
-                if (get3 == null || var296 >= get3.frames || !false) {
+                if (get3 == null || !(var296 < get3.frames) || !false) {
                     if (var296 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -3198,7 +3198,7 @@ class WallEgg extends en.Interactive {
                     var715 = Math.ffloor(var708 * cd2.baseFps * 1000.0) / 1000.0;
                     fastCheck2 = cd3.fastCheck;
                     get2 = cd3.fastCheck.get(870318080);
-                    if (get2 == null || var715 >= get2.frames || !false) {
+                    if (get2 == null || !(var715 < get2.frames) || !false) {
                         if (var715 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cdList2 = cast cd3.cdList;

@@ -211,7 +211,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
             var servanteSurvivalCd2: tool.Cooldown = this.servanteSurvival.cd;
             var var172: Float = Math.ffloor(99999.0 * this.servanteSurvival.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = servanteSurvivalCd2.fastCheck.get(1042284544);
-            if (get3 == null || var172 >= get3.frames || !false) {
+            if (get3 == null || !(var172 < get3.frames) || !false) {
                 if (var172 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         servanteSurvivalCd2.cdList.remove(get3);
@@ -802,7 +802,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         if (!servanteCd.fastCheck.exists(511705088)) {
             var var18: Float = Math.ffloor(var15 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(511705088);
-            if (get2 == null || var18 >= get2.frames || !false) {
+            if (get2 == null || !(var18 < get2.frames) || !false) {
                 if (var18 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         servanteCd.cdList.remove(get2);
@@ -954,7 +954,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         var cd3: tool.Cooldown = servante.cd;
         var var24: Float = Math.ffloor((this.manager.get_currentTimeInBossRoom() + 0.3) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1050673152);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1030,7 +1030,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         var servanteSurvivalCd: tool.Cooldown = this.servanteSurvival.cd;
         var var20: Float = Math.ffloor(99999.0 * this.servanteSurvival.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = servanteSurvivalCd.fastCheck.get(1042284544);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     servanteSurvivalCd.cdList.remove(get2);

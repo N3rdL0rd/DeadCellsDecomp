@@ -483,7 +483,7 @@ class Spikes extends en.LevelTrap {
             eCd = e.cd;
             var361 = Math.ffloor((cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps * 1000.0) / 1000.0;
             get2 = eCd.fastCheck.get(1826619392);
-            if (get2 == null || var361 >= get2.frames || !false) {
+            if (get2 == null || !(var361 < get2.frames) || !false) {
                 if (var361 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         eCd.cdList.remove(get2);

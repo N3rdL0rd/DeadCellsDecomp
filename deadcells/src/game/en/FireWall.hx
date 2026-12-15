@@ -330,7 +330,7 @@ class FireWall extends Entity {
                 } else {
                     var674 = Math.ffloor(var666 * 1000.0) / 1000.0;
                     get2 = o1Cd.fastCheck.get(-1591738368);
-                    if (get2 == null || var674 >= get2.frames || !false) {
+                    if (get2 == null || !(var674 < get2.frames) || !false) {
                         if (var674 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 o1Cd.cdList.remove(get2);
@@ -532,7 +532,7 @@ class FireWall extends Entity {
         } else {
             var var23: Float = Math.ffloor(var20 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1589641216);
-            if (get2 == null || var23 >= get2.frames || !false) {
+            if (get2 == null || !(var23 < get2.frames) || !false) {
                 if (var23 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

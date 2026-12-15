@@ -57,7 +57,7 @@ class ThrowingSpearBullet extends en.Bullet {
         var aCd2: tool.Cooldown = a.cd;
         var var49: Float = Math.ffloor(0.2 * a.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = aCd2.fastCheck.get(1954545664);
-        if (get3 == null || var49 >= get3.frames || !false) {
+        if (get3 == null || !(var49 < get3.frames) || !false) {
             if (var49 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     aCd2.cdList.remove(get3);
@@ -98,7 +98,7 @@ class ThrowingSpearBullet extends en.Bullet {
         } else {
             var var42: Float = Math.ffloor(var38 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = aCd.fastCheck.get(1514143744);
-            if (get2 == null || var42 >= get2.frames || !false) {
+            if (get2 == null || !(var42 < get2.frames) || !false) {
                 if (var42 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         aCd.cdList.remove(get2);

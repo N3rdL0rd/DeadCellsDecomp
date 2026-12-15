@@ -890,7 +890,7 @@ class Spiker extends en.Mob {
         } else {
             var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(473956352);
-            if (get2 == null || var31 >= get2.frames || !false) {
+            if (get2 == null || !(var31 < get2.frames) || !false) {
                 if (var31 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);

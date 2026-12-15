@@ -368,7 +368,7 @@ class BankEntrance extends en.Interactive {
                     }
                     var58 = Math.ffloor(var20 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                     get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || var58 >= get3.frames || !false) {
+                    if (get3 == null || !(var58 < get3.frames) || !false) {
                         if (var58 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 byCd.cdList.remove(get3);
@@ -518,7 +518,7 @@ class BankEntrance extends en.Interactive {
             } else {
                 var167 = Math.ffloor(var159 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var167 >= get2.frames || !false) {
+                if (get2 == null || !(var167 < get2.frames) || !false) {
                     if (var167 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -551,7 +551,7 @@ class BankEntrance extends en.Interactive {
             } else {
                 var219 = Math.ffloor(var210 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(910163968);
-                if (get3 == null || var219 >= get3.frames || !false) {
+                if (get3 == null || !(var219 < get3.frames) || !false) {
                     if (var219 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -956,7 +956,7 @@ class BankEntrance extends en.Interactive {
         } else {
             var var109: Float = Math.ffloor(0.2 * var8 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1002438656);
-            if (get2 == null || var109 >= get2.frames || !false) {
+            if (get2 == null || !(var109 < get2.frames) || !false) {
                 if (var109 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1539,7 +1539,7 @@ class BankEntrance extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var var769: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(914358272);
-            if (get3 == null || var769 >= get3.frames || !false) {
+            if (get3 == null || !(var769 < get3.frames) || !false) {
                 if (var769 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -2709,7 +2709,7 @@ class BankEntrance extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var83: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(855638016);
-        if (get2 == null || var83 >= get2.frames || !false) {
+        if (get2 == null || !(var83 < get2.frames) || !false) {
             if (var83 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -129,7 +129,7 @@ class WaterFall extends Process {
             } else {
                 var117 = Math.ffloor(var110 * 1000.0) / 1000.0;
                 var20 = cd2._getCdObject(239075328);
-                if (var20 == null || var117 >= var20.frames || !false) {
+                if (var20 == null || !(var117 < var20.frames) || !false) {
                     if (var117 <= 0.0) {
                         if (var20 != null) {
                             cd2.cdList.remove(var20);

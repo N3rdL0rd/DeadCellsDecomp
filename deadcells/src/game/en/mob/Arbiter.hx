@@ -706,7 +706,7 @@ class Arbiter extends en.Mob {
         } else {
             var var33: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2126512128);
-            if (get2 == null || var33 >= get2.frames || !false) {
+            if (get2 == null || !(var33 < get2.frames) || !false) {
                 if (var33 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -794,7 +794,7 @@ class Arbiter extends en.Mob {
             } else {
                 var45 = Math.ffloor(var40 * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(-2124414976);
-                if (get3 == null || var45 >= get3.frames || !false) {
+                if (get3 == null || !(var45 < get3.frames) || !false) {
                     if (var45 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -1037,7 +1037,7 @@ class Arbiter extends en.Mob {
         } else {
             var var36: Float = Math.ffloor(var31 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2134900736);
-            if (get2 == null || var36 >= get2.frames || !false) {
+            if (get2 == null || !(var36 < get2.frames) || !false) {
                 if (var36 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1471,7 +1471,7 @@ class Arbiter extends en.Mob {
         var eCd: tool.Cooldown = e.cd;
         var var19: Float = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(-2122317824);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     eCd.cdList.remove(get2);

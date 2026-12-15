@@ -132,7 +132,7 @@ class FlyingSwordDoor extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -172,7 +172,7 @@ class FlyingSwordDoor extends Entity {
             } else {
                 var57 = Math.ffloor(var50 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(916455424);
-                if (get2 == null || var57 >= get2.frames || !false) {
+                if (get2 == null || !(var57 < get2.frames) || !false) {
                     if (var57 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

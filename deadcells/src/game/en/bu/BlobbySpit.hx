@@ -274,7 +274,7 @@ class BlobbySpit extends en.Bullet {
         } else {
             var var70: Float = Math.ffloor(var64 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1526726656);
-            if (get2 == null || var70 >= get2.frames || !false) {
+            if (get2 == null || !(var70 < get2.frames) || !false) {
                 if (var70 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

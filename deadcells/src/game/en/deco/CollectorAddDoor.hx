@@ -128,7 +128,7 @@ class CollectorAddDoor extends en.Deco {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(796917760);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

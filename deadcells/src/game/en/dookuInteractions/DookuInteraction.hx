@@ -115,7 +115,7 @@ class DookuInteraction {
             var parentCd: tool.Cooldown = this.parent.cd;
             var var36: Float = Math.ffloor((cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).retryCd * parentCd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = parentCd2.fastCheck.get(var30);
-            if (get2 == null || var36 >= get2.frames || !false) {
+            if (get2 == null || !(var36 < get2.frames) || !false) {
                 if (var36 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         parentCd2.cdList.remove(get2);
@@ -221,7 +221,7 @@ class DookuInteraction {
                     }
                     var157 = Math.ffloor(var145 / parent4.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || var157 >= get3.frames || !false) {
+                    if (get3 == null || !(var157 < get3.frames) || !false) {
                         if (var157 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);

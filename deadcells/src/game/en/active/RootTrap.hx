@@ -89,7 +89,7 @@ class RootTrap extends en.Active {
                 } else {
                     var38 = Math.ffloor(var33 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1514143744);
-                    if (get3 == null || var38 >= get3.frames || !false) {
+                    if (get3 == null || !(var38 < get3.frames) || !false) {
                         if (var38 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -122,7 +122,7 @@ class RootTrap extends en.Active {
             } else {
                 var75 = Math.ffloor(var66 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(-1889533952);
-                if (get4 == null || var75 >= get4.frames || !false) {
+                if (get4 == null || !(var75 < get4.frames) || !false) {
                     if (var75 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -154,7 +154,7 @@ class RootTrap extends en.Active {
             } else {
                 var117 = Math.ffloor(var110 * 1000.0) / 1000.0;
                 get5 = cd2.fastCheck.get(-1887436800);
-                if (get5 == null || var117 >= get5.frames || !false) {
+                if (get5 == null || !(var117 < get5.frames) || !false) {
                     if (var117 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd2.cdList.remove(get5);
@@ -1279,7 +1279,7 @@ class RootTrap extends en.Active {
                         fastCheck2 = cd3.fastCheck;
                         get2 = cd3.fastCheck.get(132120576);
                         var99 = get2;
-                        if (var99 == null || var921 >= var99.frames || !false) {
+                        if (var99 == null || !(var921 < var99.frames) || !false) {
                             if (var921 <= 0.0 && var99 != null) {
                                 if (var99 != null) {
                                     cdList2 = cast cd3.cdList;

@@ -1696,7 +1696,7 @@ class Comboter extends en.Mob {
                 var var83: Int = -2084569088 | (this.__uid & 2097151);
                 var var91: Float = Math.ffloor(0.5 * e1.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = e1Cd.fastCheck.get(var83);
-                if (get2 == null || var91 >= get2.frames || !false) {
+                if (get2 == null || !(var91 < get2.frames) || !false) {
                     if (var91 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             e1Cd.cdList.remove(get2);
@@ -2436,7 +2436,7 @@ class Comboter extends en.Mob {
             var var711: Int = -2084569088 | (this.__uid & 2097151);
             var var719: Float = Math.ffloor(0.5 * inf.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = infCd.fastCheck.get(var711);
-            if (get2 == null || var719 >= get2.frames || !false) {
+            if (get2 == null || !(var719 < get2.frames) || !false) {
                 if (var719 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         infCd.cdList.remove(get2);

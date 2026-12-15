@@ -300,7 +300,7 @@ class Defender extends en.Mob {
             } else {
                 var32 = Math.ffloor(var26 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || var32 >= get2.frames || !false) {
+                if (get2 == null || !(var32 < get2.frames) || !false) {
                     if (var32 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -737,7 +737,7 @@ class Defender extends en.Mob {
             } else {
                 var265 = Math.ffloor(var257 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(599785472);
-                if (get4 == null || var265 >= get4.frames || !false) {
+                if (get4 == null || !(var265 < get4.frames) || !false) {
                     if (var265 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -2404,7 +2404,7 @@ class Defender extends en.Mob {
                 } else {
                     var706 = Math.ffloor(var697 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(601882624);
-                    if (get2 == null || var706 >= get2.frames || !false) {
+                    if (get2 == null || !(var706 < get2.frames) || !false) {
                         if (var706 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -3084,7 +3084,7 @@ class Defender extends en.Mob {
         } else {
             var var1432: Float = Math.ffloor(var1423 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(603979776);
-            if (get3 == null || var1432 >= get3.frames || !false) {
+            if (get3 == null || !(var1432 < get3.frames) || !false) {
                 if (var1432 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3219,7 +3219,7 @@ class Defender extends en.Mob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12818.Ctx(__param, _, _): __param; }).cd;
         var var30: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_12818.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_12818.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(199229440);
-        if (get2 == null || var30 >= get2.frames || !false) {
+        if (get2 == null || !(var30 < get2.frames) || !false) {
             if (var30 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -366,7 +366,7 @@ class BackShield extends en.Mob {
             } else {
                 var46 = Math.ffloor(var43 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(515899392);
-                if (get2 == null || var46 >= get2.frames || !false) {
+                if (get2 == null || !(var46 < get2.frames) || !false) {
                     if (var46 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -407,7 +407,7 @@ class BackShield extends en.Mob {
                 cd3 = this.cd;
                 var142 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(2134900736);
-                if (get3 == null || var142 >= get3.frames || !false) {
+                if (get3 == null || !(var142 < get3.frames) || !false) {
                     if (var142 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -445,7 +445,7 @@ class BackShield extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var26: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(591396864);
-        if (get2 == null || var26 >= get2.frames || !false) {
+        if (get2 == null || !(var26 < get2.frames) || !false) {
             if (var26 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -606,7 +606,7 @@ class BackShield extends en.Mob {
                             } else {
                                 var141 = Math.ffloor(var134 * 1000.0) / 1000.0;
                                 get2 = cd2.fastCheck.get(2136997888);
-                                if (get2 == null || var141 >= get2.frames || !false) {
+                                if (get2 == null || !(var141 < get2.frames) || !false) {
                                     if (var141 <= 0.0 && get2 != null) {
                                         if (get2 != null) {
                                             cd2.cdList.remove(get2);

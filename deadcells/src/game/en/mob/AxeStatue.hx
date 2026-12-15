@@ -1146,7 +1146,7 @@ class AxeStatue extends en.Mob {
             var var707: Int = 1923088384 | (this.__uid & 2097151);
             var var715: Float = Math.ffloor(0.5 * inf.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = infCd.fastCheck.get(var707);
-            if (get2 == null || var715 >= get2.frames || !false) {
+            if (get2 == null || !(var715 < get2.frames) || !false) {
                 if (var715 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         infCd.cdList.remove(get2);
@@ -1202,7 +1202,7 @@ class AxeStatue extends en.Mob {
                     } else {
                         var123 = Math.ffloor(var114 * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(583008256);
-                        if (get4 == null || var123 >= get4.frames || !false) {
+                        if (get4 == null || !(var123 < get4.frames) || !false) {
                             if (var123 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -1234,7 +1234,7 @@ class AxeStatue extends en.Mob {
                     } else {
                         var55 = Math.ffloor(var50 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(585105408);
-                        if (get2 == null || var55 >= get2.frames || !false) {
+                        if (get2 == null || !(var55 < get2.frames) || !false) {
                             if (var55 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -1266,7 +1266,7 @@ class AxeStatue extends en.Mob {
                     } else {
                         var87 = Math.ffloor(var78 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(587202560);
-                        if (get3 == null || var87 >= get3.frames || !false) {
+                        if (get3 == null || !(var87 < get3.frames) || !false) {
                             if (var87 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -1469,7 +1469,7 @@ class AxeStatue extends en.Mob {
         }
         var var25: Float = Math.ffloor(var9 / this.cd.baseFps * 0.75 * arg0Cd2.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(260046848);
-        if (get3 == null || var25 >= get3.frames || !false) {
+        if (get3 == null || !(var25 < get3.frames) || !false) {
             if (var25 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     arg0Cd.cdList.remove(get3);
@@ -1506,7 +1506,7 @@ class AxeStatue extends en.Mob {
             } else {
                 var31 = Math.ffloor(var25 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(507510784);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

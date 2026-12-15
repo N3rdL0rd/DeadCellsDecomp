@@ -119,7 +119,7 @@ class PressurePlate extends en.Interactive {
             } else {
                 var152 = Math.ffloor(var145 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var152 >= get2.frames || !false) {
+                if (get2 == null || !(var152 < get2.frames) || !false) {
                     if (var152 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -163,7 +163,7 @@ class PressurePlate extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var34: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1069547520);
-            if (get2 == null || var34 >= get2.frames || !false) {
+            if (get2 == null || !(var34 < get2.frames) || !false) {
                 if (var34 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -184,7 +184,7 @@ class PressurePlate extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var var57: Float = Math.ffloor(0.17 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1071644672);
-            if (get3 == null || var57 >= get3.frames || !false) {
+            if (get3 == null || !(var57 < get3.frames) || !false) {
                 if (var57 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -204,7 +204,7 @@ class PressurePlate extends en.Interactive {
             var cd4: tool.Cooldown = this.cd;
             var var86: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1073741824);
-            if (get4 == null || var86 >= get4.frames || !false) {
+            if (get4 == null || !(var86 < get4.frames) || !false) {
                 if (var86 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -224,7 +224,7 @@ class PressurePlate extends en.Interactive {
             var cd5: tool.Cooldown = this.cd;
             var var115: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(1069547520);
-            if (get5 == null || var115 >= get5.frames || !false) {
+            if (get5 == null || !(var115 < get5.frames) || !false) {
                 if (var115 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd5.cdList.remove(get5);

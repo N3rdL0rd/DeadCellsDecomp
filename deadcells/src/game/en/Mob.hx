@@ -1369,7 +1369,7 @@ class Mob extends Entity {
                 var cd2: tool.Cooldown = this.cd;
                 var var39: Float = Math.ffloor(inf.coolDown * this.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(94371840);
-                if (get2 == null || var39 >= get2.frames || !false) {
+                if (get2 == null || !(var39 < get2.frames) || !false) {
                     if (var39 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1526,7 +1526,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var45: Float = Math.ffloor(this.revealDurationS * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(262144000);
-        if (get2 == null || var45 >= get2.frames || !false) {
+        if (get2 == null || !(var45 < get2.frames) || !false) {
             if (var45 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1553,7 +1553,7 @@ class Mob extends Entity {
         }
         var var78: Float = Math.ffloor(var66 / this.cd.baseFps * 0.75 * cd4.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(260046848);
-        if (get4 == null || var78 >= get4.frames || !false) {
+        if (get4 == null || !(var78 < get4.frames) || !false) {
             if (var78 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd3.cdList.remove(get4);
@@ -1725,7 +1725,7 @@ class Mob extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var248: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(102760448);
-            if (get2 == null || var248 >= get2.frames || !false) {
+            if (get2 == null || !(var248 < get2.frames) || !false) {
                 if (var248 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1798,7 +1798,7 @@ class Mob extends Entity {
             var eCd: tool.Cooldown = e.cd;
             var var57: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(190840832);
-            if (get2 == null || var57 >= get2.frames || !false) {
+            if (get2 == null || !(var57 < get2.frames) || !false) {
                 if (var57 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         eCd.cdList.remove(get2);
@@ -2100,7 +2100,7 @@ class Mob extends Entity {
             } else {
                 var35 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(60817408);
-                if (get2 == null || var35 >= get2.frames || !false) {
+                if (get2 == null || !(var35 < get2.frames) || !false) {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2174,7 +2174,7 @@ class Mob extends Entity {
             } else {
                 var35 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(60817408);
-                if (get2 == null || var35 >= get2.frames || !false) {
+                if (get2 == null || !(var35 < get2.frames) || !false) {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2254,7 +2254,7 @@ class Mob extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var94: Float = Math.ffloor(this.getAiLockS() * 0.8 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || var94 >= get2.frames || !false) {
+        if (get2 == null || !(var94 < get2.frames) || !false) {
             if (var94 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2563,7 +2563,7 @@ class Mob extends Entity {
         } else {
             var var62: Float = Math.ffloor(var56 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(79691776);
-            if (get2 == null || var62 >= get2.frames || !false) {
+            if (get2 == null || !(var62 < get2.frames) || !false) {
                 if (var62 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3040,7 +3040,7 @@ class Mob extends Entity {
         } else {
             var var173: Float = Math.ffloor(var166 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(85983232);
-            if (get2 == null || var173 >= get2.frames || !false) {
+            if (get2 == null || !(var173 < get2.frames) || !false) {
                 if (var173 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3863,7 +3863,7 @@ class Mob extends Entity {
         } else {
             var var36: Float = Math.ffloor(var31 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(90177536);
-            if (get2 == null || var36 >= get2.frames || !false) {
+            if (get2 == null || !(var36 < get2.frames) || !false) {
                 if (var36 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3891,7 +3891,7 @@ class Mob extends Entity {
                 eCd = e.cd;
                 var69 = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
                 get3 = eCd.fastCheck.get(92274688);
-                if (get3 == null || var69 >= get3.frames || !false) {
+                if (get3 == null || !(var69 < get3.frames) || !false) {
                     if (var69 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             eCd.cdList.remove(get3);
@@ -5005,7 +5005,7 @@ class Mob extends Entity {
                         cd6 = this.cd;
                         var1551 = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
                         get5 = cd6.fastCheck.get(98566144);
-                        if (get5 == null || var1551 >= get5.frames || !false) {
+                        if (get5 == null || !(var1551 < get5.frames) || !false) {
                             if (var1551 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd6.cdList.remove(get5);
@@ -5025,7 +5025,7 @@ class Mob extends Entity {
                         cd7 = this.cd;
                         var1585 = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                         get6 = cd7.fastCheck.get(96468992);
-                        if (get6 == null || var1585 >= get6.frames || !false) {
+                        if (get6 == null || !(var1585 < get6.frames) || !false) {
                             if (var1585 <= 0.0 && get6 != null) {
                                 if (get6 != null) {
                                     cd7.cdList.remove(get6);
@@ -5065,7 +5065,7 @@ class Mob extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var27: Float = Math.ffloor(inf.coolDown * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(94371840);
-        if (get3 == null || var27 >= get3.frames || !false) {
+        if (get3 == null || !(var27 < get3.frames) || !false) {
             if (var27 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -5130,7 +5130,7 @@ class Mob extends Entity {
         } else {
             var var52: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(100663296);
-            if (get2 == null || var52 >= get2.frames || !false) {
+            if (get2 == null || !(var52 < get2.frames) || !false) {
                 if (var52 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -5204,7 +5204,7 @@ class Mob extends Entity {
             var eCd: tool.Cooldown = e.cd;
             var var197: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = eCd.fastCheck.get(104857600);
-            if (get3 == null || var197 >= get3.frames || !false) {
+            if (get3 == null || !(var197 < get3.frames) || !false) {
                 if (var197 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         eCd.cdList.remove(get3);
@@ -5265,7 +5265,7 @@ class Mob extends Entity {
         var arg0Cd: tool.Cooldown = this.cd;
         var var22: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(111149056);
-        if (get2 == null || var22 >= get2.frames || !false) {
+        if (get2 == null || !(var22 < get2.frames) || !false) {
             if (var22 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -5370,7 +5370,7 @@ class Mob extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var126: Float = Math.ffloor((inf.charge + cast(inf.props.duration, Float)) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(119537664);
-            if (get2 == null || var126 >= get2.frames || !false) {
+            if (get2 == null || !(var126 < get2.frames) || !false) {
                 if (var126 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -5390,7 +5390,7 @@ class Mob extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var154: Float = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(121634816);
-            if (get3 == null || var154 >= get3.frames || !false) {
+            if (get3 == null || !(var154 < get3.frames) || !false) {
                 if (var154 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -5410,7 +5410,7 @@ class Mob extends Entity {
             var cd4: tool.Cooldown = this.cd;
             var var194: Float = Math.ffloor((inf.charge + cast(inf.props.duration, Float) + inf.coolDown) * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(117440512);
-            if (get4 == null || var194 >= get4.frames || !false) {
+            if (get4 == null || !(var194 < get4.frames) || !false) {
                 if (var194 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -5878,7 +5878,7 @@ class Mob extends Entity {
                         var67 = Math.ffloor(this.threatDecreaseDelayLastIncrement * (!this.move.canGoto(source.cx, source.cy) ? 0.3 : 1.0) * this.cd.baseFps * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(var6);
                         var24 = get2;
-                        if (var24 == null || var67 >= var24.frames || !false) {
+                        if (var24 == null || !(var67 < var24.frames) || !false) {
                             if (var67 <= 0.0 && var24 != null) {
                                 if (var24 != null) {
                                     cd2.cdList.remove(var24);
@@ -6025,7 +6025,7 @@ class Mob extends Entity {
                 } else {
                     var66 = Math.ffloor(var62 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(104857600);
-                    if (get2 == null || var66 >= get2.frames || !false) {
+                    if (get2 == null || !(var66 < get2.frames) || !false) {
                         if (var66 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -6056,7 +6056,7 @@ class Mob extends Entity {
                 } else {
                     var97 = Math.ffloor(var88 * 1000.0) / 1000.0;
                     var26 = gameCd._getCdObject(16777216);
-                    if (var26 == null || var97 >= var26.frames || !false) {
+                    if (var26 == null || !(var97 < var26.frames) || !false) {
                         if (var97 <= 0.0) {
                             if (var26 != null) {
                                 gameCd.cdList.remove(var26);
@@ -6219,7 +6219,7 @@ class Mob extends Entity {
                 } else {
                     var28 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(var24);
-                    if (get2 == null || var28 >= get2.frames || !false) {
+                    if (get2 == null || !(var28 < get2.frames) || !false) {
                         if (var28 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -6264,7 +6264,7 @@ class Mob extends Entity {
         var heroCd2: tool.Cooldown = this._level.game.hero.cd;
         var var41: Float = Math.ffloor(99999.0 * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(771751936);
-        if (get3 == null || var41 >= get3.frames || !false) {
+        if (get3 == null || !(var41 < get3.frames) || !false) {
             if (var41 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     heroCd2.cdList.remove(get3);
@@ -6396,7 +6396,7 @@ class Mob extends Entity {
         } else {
             var var41: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(346030080);
-            if (get2 == null || var41 >= get2.frames || !false) {
+            if (get2 == null || !(var41 < get2.frames) || !false) {
                 if (var41 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -6558,7 +6558,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(46137344);
-        if (get2 == null || var57 >= get2.frames || !false) {
+        if (get2 == null || !(var57 < get2.frames) || !false) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -6582,7 +6582,7 @@ class Mob extends Entity {
         }
         var var91: Float = Math.ffloor(cast(this._infos.props.immortalityDuration, Float) * (1 + this.revivals) * cd4.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(339738624);
-        if (get3 == null || var91 >= get3.frames || !false) {
+        if (get3 == null || !(var91 < get3.frames) || !false) {
             if (var91 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -6671,7 +6671,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(668991488);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -7374,7 +7374,7 @@ class Mob extends Entity {
             var15 = 1000.0;
             var var874: Float = var873 / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(218103808);
-            if (get2 == null || var874 >= get2.frames || !false) {
+            if (get2 == null || !(var874 < get2.frames) || !false) {
                 if (var874 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
@@ -7588,7 +7588,7 @@ class Mob extends Entity {
             var10 = Math.ffloor(cast(inf.props.duration, Float) * g.cd.baseFps * 1000.0);
             var10 /= 1000.0;
             var get3: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-            if (get3 == null || var10 >= get3.frames || !false) {
+            if (get3 == null || !(var10 < get3.frames) || !false) {
                 if (var10 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         gCd.cdList.remove(get3);
@@ -8033,7 +8033,7 @@ class Mob extends Entity {
                     var15 = Math.ffloor(var1787 * 1000.0);
                     var15 /= 1000.0;
                     get5 = heroCd2.fastCheck.get(675282944);
-                    if (get5 == null || var15 >= get5.frames || !false) {
+                    if (get5 == null || !(var15 < get5.frames) || !false) {
                         if (var15 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 heroCd2.cdList.remove(get5);
@@ -8403,7 +8403,7 @@ class Mob extends Entity {
             var g1Cd: tool.Cooldown = g1.cd;
             var var2466: Float = Math.ffloor(this.modDeathGrenadeTimer * g1.cd.baseFps * 1000.0) / 1000.0;
             var get6: tool.Cooldown.CdInst = g1Cd.fastCheck.get(369098752);
-            if (get6 == null || var2466 >= get6.frames || !false) {
+            if (get6 == null || !(var2466 < get6.frames) || !false) {
                 if (var2466 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         g1Cd.cdList.remove(get6);
@@ -8572,7 +8572,7 @@ class Mob extends Entity {
                 } else {
                     var35 = Math.ffloor(var31 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(513802240);
-                    if (get2 == null || var35 >= get2.frames || !false) {
+                    if (get2 == null || !(var35 < get2.frames) || !false) {
                         if (var35 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -8748,7 +8748,7 @@ class Mob extends Entity {
                 } else {
                     var109 = Math.ffloor(var105 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(564133888);
-                    if (get2 == null || var109 >= get2.frames || !false) {
+                    if (get2 == null || !(var109 < get2.frames) || !false) {
                         if (var109 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -8916,7 +8916,7 @@ class Mob extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var278: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(566231040);
-            if (get3 == null || var278 >= get3.frames || !false) {
+            if (get3 == null || !(var278 < get3.frames) || !false) {
                 if (var278 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -8938,7 +8938,7 @@ class Mob extends Entity {
             var cd4: tool.Cooldown = this.cd;
             var var309: Float = Math.ffloor(0.05 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(568328192);
-            if (get4 == null || var309 >= get4.frames || !false) {
+            if (get4 == null || !(var309 < get4.frames) || !false) {
                 if (var309 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -9077,7 +9077,7 @@ class Mob extends Entity {
             var cd5: tool.Cooldown = this.cd;
             var var648: Float = Math.ffloor((0.2 + Math.random() * 0.09999999999999998) * this.cd.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(171966464);
-            if (get5 == null || var648 >= get5.frames || !false) {
+            if (get5 == null || !(var648 < get5.frames) || !false) {
                 if (var648 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd5.cdList.remove(get5);
@@ -9237,7 +9237,7 @@ class Mob extends Entity {
                     } else {
                         var123 = Math.ffloor(var114 * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(583008256);
-                        if (get4 == null || var123 >= get4.frames || !false) {
+                        if (get4 == null || !(var123 < get4.frames) || !false) {
                             if (var123 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -9269,7 +9269,7 @@ class Mob extends Entity {
                     } else {
                         var55 = Math.ffloor(var50 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(585105408);
-                        if (get2 == null || var55 >= get2.frames || !false) {
+                        if (get2 == null || !(var55 < get2.frames) || !false) {
                             if (var55 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -9301,7 +9301,7 @@ class Mob extends Entity {
                     } else {
                         var87 = Math.ffloor(var78 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(587202560);
-                        if (get3 == null || var87 >= get3.frames || !false) {
+                        if (get3 == null || !(var87 < get3.frames) || !false) {
                             if (var87 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -9437,7 +9437,7 @@ class Mob extends Entity {
         var var5: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0);
         var5 /= 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(570425344);
-        if (get2 == null || var5 >= get2.frames || !false) {
+        if (get2 == null || !(var5 < get2.frames) || !false) {
             if (var5 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -9459,7 +9459,7 @@ class Mob extends Entity {
             var5 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0);
             var5 /= 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(572522496);
-            if (get3 == null || var5 >= get3.frames || !false) {
+            if (get3 == null || !(var5 < get3.frames) || !false) {
                 if (var5 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -10226,7 +10226,7 @@ class Mob extends Entity {
                     var25 = Math.ffloor(var25);
                     var25 /= 1000.0;
                     get2 = cd2.fastCheck.get(591396864);
-                    if (get2 == null || var25 >= get2.frames || !false) {
+                    if (get2 == null || !(var25 < get2.frames) || !false) {
                         if (var25 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -10257,7 +10257,7 @@ class Mob extends Entity {
             } else {
                 var154 = Math.ffloor(var147 * 1000.0) / 1000.0;
                 get3 = eCd.fastCheck.get(593494016);
-                if (get3 == null || var154 >= get3.frames || !false) {
+                if (get3 == null || !(var154 < get3.frames) || !false) {
                     if (var154 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             eCd.cdList.remove(get3);
@@ -11107,7 +11107,7 @@ class Mob extends Entity {
                     } else {
                         var120 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(16777216);
-                        if (get3 == null || var120 >= get3.frames || !false) {
+                        if (get3 == null || !(var120 < get3.frames) || !false) {
                             if (var120 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -11141,7 +11141,7 @@ class Mob extends Entity {
                 } else {
                     var73 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(16777216);
-                    if (get2 == null || var73 >= get2.frames || !false) {
+                    if (get2 == null || !(var73 < get2.frames) || !false) {
                         if (var73 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -11294,7 +11294,7 @@ class Mob extends Entity {
         var eCd: tool.Cooldown = e.cd;
         var var23: Float = Math.ffloor(0.3 * e.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(69206016);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     eCd.cdList.remove(get2);
@@ -11423,7 +11423,7 @@ class Mob extends Entity {
                 } else {
                     var178 = Math.ffloor(var172 * 1000.0) / 1000.0;
                     var23 = var18.fastCheck.get(497025024);
-                    if (var23 == null || var178 >= var23.frames || !false) {
+                    if (var23 == null || !(var178 < var23.frames) || !false) {
                         if (var178 <= 0.0 && var23 != null) {
                             if (var23 != null) {
                                 var18.cdList.remove(var23);
@@ -11454,7 +11454,7 @@ class Mob extends Entity {
             } else {
                 var178 = Math.ffloor(var172 * 1000.0) / 1000.0;
                 var23 = var18.fastCheck.get(497025024);
-                if (var23 == null || var178 >= var23.frames || !false) {
+                if (var23 == null || !(var178 < var23.frames) || !false) {
                     if (var178 <= 0.0 && var23 != null) {
                         if (var23 != null) {
                             var18.cdList.remove(var23);
@@ -11486,7 +11486,7 @@ class Mob extends Entity {
             } else {
                 var220 = Math.ffloor(var211 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(499122176);
-                if (get2 == null || var220 >= get2.frames || !false) {
+                if (get2 == null || !(var220 < get2.frames) || !false) {
                     if (var220 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -11521,7 +11521,7 @@ class Mob extends Entity {
                 } else {
                     var266 = Math.ffloor(var257 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(501219328);
-                    if (get3 == null || var266 >= get3.frames || !false) {
+                    if (get3 == null || !(var266 < get3.frames) || !false) {
                         if (var266 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -11567,7 +11567,7 @@ class Mob extends Entity {
                 } else {
                     var330 = Math.ffloor(var323 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(503316480);
-                    if (get4 == null || var330 >= get4.frames || !false) {
+                    if (get4 == null || !(var330 < get4.frames) || !false) {
                         if (var330 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -11725,7 +11725,7 @@ class Mob extends Entity {
             } else {
                 var606 = Math.ffloor(var598 * 1000.0) / 1000.0;
                 get5 = cd5.fastCheck.get(507510784);
-                if (get5 == null || var606 >= get5.frames || !false) {
+                if (get5 == null || !(var606 < get5.frames) || !false) {
                     if (var606 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd5.cdList.remove(get5);
@@ -11769,7 +11769,7 @@ class Mob extends Entity {
             } else {
                 var691 = Math.ffloor(var682 * 1000.0) / 1000.0;
                 get6 = cd6.fastCheck.get(509607936);
-                if (get6 == null || var691 >= get6.frames || !false) {
+                if (get6 == null || !(var691 < get6.frames) || !false) {
                     if (var691 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);
@@ -11824,7 +11824,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(this.moveWalkPause * this.getMovePauseMul() * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1686110208);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -12808,7 +12808,7 @@ class Mob extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var320: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-            if (get2 == null || var320 >= get2.frames || !false) {
+            if (get2 == null || !(var320 < get2.frames) || !false) {
                 if (var320 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -12838,7 +12838,7 @@ class Mob extends Entity {
                 cd3 = this.cd;
                 var360 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd3.fastCheck.get(65011712);
-                if (get4 == null || var360 >= get4.frames || !false) {
+                if (get4 == null || !(var360 < get4.frames) || !false) {
                     if (var360 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd3.cdList.remove(get4);
@@ -12873,7 +12873,7 @@ class Mob extends Entity {
                         var429 = this.cd;
                         var438 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                         var442 = var429.fastCheck.get(65011712);
-                        if (var442 == null || var438 >= var442.frames || !false) {
+                        if (var442 == null || !(var438 < var442.frames) || !false) {
                             if (var438 <= 0.0 && var442 != null) {
                                 if (var442 != null) {
                                     var429.cdList.remove(var442);
@@ -12907,7 +12907,7 @@ class Mob extends Entity {
                     var429 = this.cd;
                     var438 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                     var442 = var429.fastCheck.get(65011712);
-                    if (var442 == null || var438 >= var442.frames || !false) {
+                    if (var442 == null || !(var438 < var442.frames) || !false) {
                         if (var438 <= 0.0 && var442 != null) {
                             if (var442 != null) {
                                 var429.cdList.remove(var442);
@@ -12950,7 +12950,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(266338304);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -13188,7 +13188,7 @@ class Mob extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var29: Float = Math.ffloor(Math.random() * 0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(314572800);
-            if (get3 == null || var29 >= get3.frames || !false) {
+            if (get3 == null || !(var29 < get3.frames) || !false) {
                 if (var29 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -13217,7 +13217,7 @@ class Mob extends Entity {
         }
         var var23: Float = Math.ffloor(var18 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(314572800);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -13415,7 +13415,7 @@ class Mob extends Entity {
                 } else {
                     var29 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1742733312);
-                    if (get2 == null || var29 >= get2.frames || !false) {
+                    if (get2 == null || !(var29 < get2.frames) || !false) {
                         if (var29 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -13734,7 +13734,7 @@ class Mob extends Entity {
                     } else {
                         var371 = Math.ffloor(var365 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(316669952);
-                        if (get2 == null || var371 >= get2.frames || !false) {
+                        if (get2 == null || !(var371 < get2.frames) || !false) {
                             if (var371 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -13849,7 +13849,7 @@ class Mob extends Entity {
                     } else {
                         var534 = Math.ffloor(var528 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(316669952);
-                        if (get3 == null || var534 >= get3.frames || !false) {
+                        if (get3 == null || !(var534 < get3.frames) || !false) {
                             if (var534 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -14103,7 +14103,7 @@ class Mob extends Entity {
             } else {
                 var170 = Math.ffloor(var163 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(318767104);
-                if (get2 == null || var170 >= get2.frames || !false) {
+                if (get2 == null || !(var170 < get2.frames) || !false) {
                     if (var170 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -14232,7 +14232,7 @@ class Mob extends Entity {
                 var408 = 83886080 | (var397 + btTargetCy * var401.wid & 4194303);
                 var418 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                 var65 = gameCd2._getCdObject(var408);
-                if (var65 == null || var418 >= var65.frames || !false) {
+                if (var65 == null || !(var418 < var65.frames) || !false) {
                     if (var418 <= 0.0) {
                         if (var65 != null) {
                             gameCd2.cdList.remove(var65);
@@ -14271,7 +14271,7 @@ class Mob extends Entity {
                 var468 = 83886080 | (var457 + btTargetCy2 * var461.wid & 4194303);
                 var482 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                 var484 = gameCd3._getCdObject(var468);
-                if (var484 == null || var482 >= var484.frames || !false) {
+                if (var484 == null || !(var482 < var484.frames) || !false) {
                     if (var482 <= 0.0) {
                         if (var484 != null) {
                             gameCd3.cdList.remove(var484);
@@ -14310,7 +14310,7 @@ class Mob extends Entity {
                 var534 = 83886080 | (btTargetCx + btTargetCy3 * var527.wid & 4194303);
                 var548 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                 var550 = gameCd4._getCdObject(var534);
-                if (var550 == null || var548 >= var550.frames || !false) {
+                if (var550 == null || !(var548 < var550.frames) || !false) {
                     if (var548 <= 0.0) {
                         if (var550 != null) {
                             gameCd4.cdList.remove(var550);
@@ -14349,7 +14349,7 @@ class Mob extends Entity {
                 var602 = 83886080 | (var591 + btTargetCy4 * var595.wid & 4194303);
                 var616 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                 var618 = gameCd5._getCdObject(var602);
-                if (var618 == null || var616 >= var618.frames || !false) {
+                if (var618 == null || !(var616 < var618.frames) || !false) {
                     if (var616 <= 0.0) {
                         if (var618 != null) {
                             gameCd5.cdList.remove(var618);
@@ -14388,7 +14388,7 @@ class Mob extends Entity {
                 var670 = 83886080 | (var659 + btTargetCy5 * var663.wid & 4194303);
                 var684 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                 var686 = gameCd6._getCdObject(var670);
-                if (var686 == null || var684 >= var686.frames || !false) {
+                if (var686 == null || !(var684 < var686.frames) || !false) {
                     if (var684 <= 0.0) {
                         if (var686 != null) {
                             gameCd6.cdList.remove(var686);
@@ -14542,7 +14542,7 @@ class Mob extends Entity {
             } else {
                 var85 = Math.ffloor(var78 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(325058560);
-                if (get2 == null || var85 >= get2.frames || !false) {
+                if (get2 == null || !(var85 < get2.frames) || !false) {
                     if (var85 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -14798,7 +14798,7 @@ class Mob extends Entity {
             } else {
                 var174 = Math.ffloor(var167 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(318767104);
-                if (get2 == null || var174 >= get2.frames || !false) {
+                if (get2 == null || !(var174 < get2.frames) || !false) {
                     if (var174 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -14898,7 +14898,7 @@ class Mob extends Entity {
                     var397 = 83886080 | (var386 + btTargetCy * var390.wid & 4194303);
                     var407 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                     var64 = gameCd2._getCdObject(var397);
-                    if (var64 == null || var407 >= var64.frames || !false) {
+                    if (var64 == null || !(var407 < var64.frames) || !false) {
                         if (var407 <= 0.0) {
                             if (var64 != null) {
                                 gameCd2.cdList.remove(var64);
@@ -14937,7 +14937,7 @@ class Mob extends Entity {
                     var456 = 83886080 | (var445 + btTargetCy2 * var449.wid & 4194303);
                     var470 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                     var472 = gameCd3._getCdObject(var456);
-                    if (var472 == null || var470 >= var472.frames || !false) {
+                    if (var472 == null || !(var470 < var472.frames) || !false) {
                         if (var470 <= 0.0) {
                             if (var472 != null) {
                                 gameCd3.cdList.remove(var472);
@@ -14976,7 +14976,7 @@ class Mob extends Entity {
                     var522 = 83886080 | (btTargetCx + btTargetCy3 * var515.wid & 4194303);
                     var536 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                     var538 = gameCd4._getCdObject(var522);
-                    if (var538 == null || var536 >= var538.frames || !false) {
+                    if (var538 == null || !(var536 < var538.frames) || !false) {
                         if (var536 <= 0.0) {
                             if (var538 != null) {
                                 gameCd4.cdList.remove(var538);
@@ -15015,7 +15015,7 @@ class Mob extends Entity {
                     var590 = 83886080 | (var579 + btTargetCy4 * var583.wid & 4194303);
                     var604 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                     var606 = gameCd5._getCdObject(var590);
-                    if (var606 == null || var604 >= var606.frames || !false) {
+                    if (var606 == null || !(var604 < var606.frames) || !false) {
                         if (var604 <= 0.0) {
                             if (var606 != null) {
                                 gameCd5.cdList.remove(var606);
@@ -15054,7 +15054,7 @@ class Mob extends Entity {
                     var658 = 83886080 | (var647 + btTargetCy5 * var651.wid & 4194303);
                     var672 = Math.ffloor(cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                     var674 = gameCd6._getCdObject(var658);
-                    if (var674 == null || var672 >= var674.frames || !false) {
+                    if (var674 == null || !(var672 < var674.frames) || !false) {
                         if (var672 <= 0.0) {
                             if (var674 != null) {
                                 gameCd6.cdList.remove(var674);
@@ -16291,7 +16291,7 @@ class Mob extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var318: Float = Math.ffloor((0.3 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(331350016);
-            if (get2 == null || var318 >= get2.frames || !false) {
+            if (get2 == null || !(var318 < get2.frames) || !false) {
                 if (var318 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -16330,7 +16330,7 @@ class Mob extends Entity {
                 cd3 = this.cd;
                 var396 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(333447168);
-                if (get3 == null || var396 >= get3.frames || !false) {
+                if (get3 == null || !(var396 < get3.frames) || !false) {
                     if (var396 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -16350,7 +16350,7 @@ class Mob extends Entity {
                 cd4 = this.cd;
                 var425 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(335544320);
-                if (get4 == null || var425 >= get4.frames || !false) {
+                if (get4 == null || !(var425 < get4.frames) || !false) {
                     if (var425 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -16376,7 +16376,7 @@ class Mob extends Entity {
                 } else {
                     var460 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(337641472);
-                    if (get5 == null || var460 >= get5.frames || !false) {
+                    if (get5 == null || !(var460 < get5.frames) || !false) {
                         if (var460 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -16467,7 +16467,7 @@ class Mob extends Entity {
                 } else {
                     var616 = Math.ffloor(var608 * 1000.0) / 1000.0;
                     get7 = cd7.fastCheck.get(341835776);
-                    if (get7 == null || var616 >= get7.frames || !false) {
+                    if (get7 == null || !(var616 < get7.frames) || !false) {
                         if (var616 <= 0.0 && get7 != null) {
                             if (get7 != null) {
                                 cd7.cdList.remove(get7);
@@ -18087,7 +18087,7 @@ class Mob extends Entity {
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; }).cd;
         var var94: Float = Math.ffloor((switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; }).getAiLockS() * 0.8 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || var94 >= get2.frames || !false) {
+        if (get2 == null || !(var94 < get2.frames) || !false) {
             if (var94 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -18129,7 +18129,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd;
         var var24: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_7993.Ctx(_, __param): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(71303168);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -18157,7 +18157,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd;
         var var24: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_7993.Ctx(_, __param): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(77594624);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -18181,7 +18181,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd;
         var var24: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_7993.Ctx(_, __param): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(83886080);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -18270,7 +18270,7 @@ class Mob extends Entity {
                     var14 = Math.ffloor(var63 * 1000.0);
                     var14 /= 1000.0;
                     get4 = cd4.fastCheck.get(113246208);
-                    if (get4 == null || var14 >= get4.frames || !false) {
+                    if (get4 == null || !(var14 < get4.frames) || !false) {
                         if (var14 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -18459,7 +18459,7 @@ class Mob extends Entity {
                 cd2 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd;
                 var27 = Math.ffloor((switch (arg0) { case __ClosureCtx_7993.Ctx(_, __param): __param; }).coolDown * (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(115343360);
-                if (get2 == null || var27 >= get2.frames || !false) {
+                if (get2 == null || !(var27 < get2.frames) || !false) {
                     if (var27 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -18480,7 +18480,7 @@ class Mob extends Entity {
                 cd3 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd;
                 aTarget2 = Math.ffloor(99999.0 * (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(115343360);
-                if (get3 == null || aTarget2 >= get3.frames || !false) {
+                if (get3 == null || !(aTarget2 < get3.frames) || !false) {
                     if (aTarget2 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

@@ -569,7 +569,7 @@ class Pulley extends en.LevelTrap {
         var cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(0.05 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(924844032);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1637,7 +1637,7 @@ class Pulley extends en.LevelTrap {
                 } else {
                     var143 = Math.ffloor(var135 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(423624704);
-                    if (get2 == null || var143 >= get2.frames || !false) {
+                    if (get2 == null || !(var143 < get2.frames) || !false) {
                         if (var143 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1942,7 +1942,7 @@ class Pulley extends en.LevelTrap {
                 cd2 = viewport2.cd;
                 var74 = Math.ffloor(1.5 * viewport2.cd.baseFps * 1000.0) / 1000.0;
                 var16 = cd2._getCdObject(226492416);
-                if (var16 == null || var74 >= var16.frames || !false) {
+                if (var16 == null || !(var74 < var16.frames) || !false) {
                     if (var74 <= 0.0) {
                         if (var16 != null) {
                             cd2.cdList.remove(var16);
@@ -1973,7 +1973,7 @@ class Pulley extends en.LevelTrap {
                 cd3 = this.cd;
                 var110 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd3.fastCheck.get(-1595932672);
-                if (get2 == null || var110 >= get2.frames || !false) {
+                if (get2 == null || !(var110 < get2.frames) || !false) {
                     if (var110 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd3.cdList.remove(get2);
@@ -1994,7 +1994,7 @@ class Pulley extends en.LevelTrap {
                     heroCd = pr.Game.ME.hero.cd;
                     var147 = Math.ffloor(0.2 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
                     get3 = heroCd.fastCheck.get(-1845493760);
-                    if (get3 == null || var147 >= get3.frames || !false) {
+                    if (get3 == null || !(var147 < get3.frames) || !false) {
                         if (var147 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 heroCd.cdList.remove(get3);
@@ -2014,7 +2014,7 @@ class Pulley extends en.LevelTrap {
                     heroCd2 = pr.Game.ME.hero.cd;
                     var182 = Math.ffloor(0.2 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
                     get4 = heroCd2.fastCheck.get(1231028224);
-                    if (get4 == null || var182 >= get4.frames || !false) {
+                    if (get4 == null || !(var182 < get4.frames) || !false) {
                         if (var182 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 heroCd2.cdList.remove(get4);
@@ -2034,7 +2034,7 @@ class Pulley extends en.LevelTrap {
                     heroCd3 = pr.Game.ME.hero.cd;
                     var217 = Math.ffloor(0.2 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
                     get5 = heroCd3.fastCheck.get(538968064);
-                    if (get5 == null || var217 >= get5.frames || !false) {
+                    if (get5 == null || !(var217 < get5.frames) || !false) {
                         if (var217 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 heroCd3.cdList.remove(get5);

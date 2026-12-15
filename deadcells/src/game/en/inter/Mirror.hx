@@ -167,7 +167,7 @@ class Mirror extends en.Interactive {
                 }
                 var40 = Math.ffloor(var21 / gameHero.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var40 >= get3.frames || !false) {
+                if (get3 == null || !(var40 < get3.frames) || !false) {
                     if (var40 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -307,7 +307,7 @@ class Mirror extends en.Interactive {
                     }
                     var58 = Math.ffloor(var29 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                     get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || var58 >= get3.frames || !false) {
+                    if (get3 == null || !(var58 < get3.frames) || !false) {
                         if (var58 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 byCd.cdList.remove(get3);

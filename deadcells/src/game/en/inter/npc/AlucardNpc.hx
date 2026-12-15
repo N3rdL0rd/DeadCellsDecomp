@@ -211,7 +211,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var99 = Math.ffloor(var87 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var99 >= get5.frames || !false) {
+                        if (get5 == null || !(var99 < get5.frames) || !false) {
                             if (var99 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -247,7 +247,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var155 >= get7.frames || !false) {
+                        if (get7 == null || !(var155 < get7.frames) || !false) {
                             if (var155 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -283,7 +283,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var211 = Math.ffloor(var199 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || var211 >= get9.frames || !false) {
+                        if (get9 == null || !(var211 < get9.frames) || !false) {
                             if (var211 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -319,7 +319,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var267 = Math.ffloor(var255 / this.cd.baseFps * 0.7 * cd11.baseFps * 1000.0) / 1000.0;
                         get11 = cd10.fastCheck.get(226492416);
-                        if (get11 == null || var267 >= get11.frames || !false) {
+                        if (get11 == null || !(var267 < get11.frames) || !false) {
                             if (var267 <= 0.0 && get11 != null) {
                                 if (get11 != null) {
                                     cd10.cdList.remove(get11);
@@ -355,7 +355,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var47 = Math.ffloor(var37 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var47 >= get3.frames || !false) {
+                        if (get3 == null || !(var47 < get3.frames) || !false) {
                             if (var47 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -428,7 +428,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var99 = Math.ffloor(var87 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var99 >= get5.frames || !false) {
+                        if (get5 == null || !(var99 < get5.frames) || !false) {
                             if (var99 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -464,7 +464,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var155 >= get7.frames || !false) {
+                        if (get7 == null || !(var155 < get7.frames) || !false) {
                             if (var155 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -500,7 +500,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var211 = Math.ffloor(var199 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || var211 >= get9.frames || !false) {
+                        if (get9 == null || !(var211 < get9.frames) || !false) {
                             if (var211 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -536,7 +536,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var47 = Math.ffloor(var37 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var47 >= get3.frames || !false) {
+                        if (get3 == null || !(var47 < get3.frames) || !false) {
                             if (var47 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -609,7 +609,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var99 = Math.ffloor(var87 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var99 >= get5.frames || !false) {
+                        if (get5 == null || !(var99 < get5.frames) || !false) {
                             if (var99 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -645,7 +645,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var155 >= get7.frames || !false) {
+                        if (get7 == null || !(var155 < get7.frames) || !false) {
                             if (var155 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -681,7 +681,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var211 = Math.ffloor(var199 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || var211 >= get9.frames || !false) {
+                        if (get9 == null || !(var211 < get9.frames) || !false) {
                             if (var211 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -717,7 +717,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var47 = Math.ffloor(var37 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var47 >= get3.frames || !false) {
+                        if (get3 == null || !(var47 < get3.frames) || !false) {
                             if (var47 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -790,7 +790,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var99 = Math.ffloor(var87 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var99 >= get5.frames || !false) {
+                        if (get5 == null || !(var99 < get5.frames) || !false) {
                             if (var99 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -826,7 +826,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var155 >= get7.frames || !false) {
+                        if (get7 == null || !(var155 < get7.frames) || !false) {
                             if (var155 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -862,7 +862,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var211 = Math.ffloor(var199 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || var211 >= get9.frames || !false) {
+                        if (get9 == null || !(var211 < get9.frames) || !false) {
                             if (var211 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -898,7 +898,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var47 = Math.ffloor(var37 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var47 >= get3.frames || !false) {
+                        if (get3 == null || !(var47 < get3.frames) || !false) {
                             if (var47 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -971,7 +971,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var99 = Math.ffloor(var87 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var99 >= get5.frames || !false) {
+                        if (get5 == null || !(var99 < get5.frames) || !false) {
                             if (var99 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -1007,7 +1007,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var155 >= get7.frames || !false) {
+                        if (get7 == null || !(var155 < get7.frames) || !false) {
                             if (var155 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -1043,7 +1043,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var211 = Math.ffloor(var199 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || var211 >= get9.frames || !false) {
+                        if (get9 == null || !(var211 < get9.frames) || !false) {
                             if (var211 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -1079,7 +1079,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var47 = Math.ffloor(var37 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var47 >= get3.frames || !false) {
+                        if (get3 == null || !(var47 < get3.frames) || !false) {
                             if (var47 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -1152,7 +1152,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var99 = Math.ffloor(var87 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var99 >= get5.frames || !false) {
+                        if (get5 == null || !(var99 < get5.frames) || !false) {
                             if (var99 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -1188,7 +1188,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var155 >= get7.frames || !false) {
+                        if (get7 == null || !(var155 < get7.frames) || !false) {
                             if (var155 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -1224,7 +1224,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var211 = Math.ffloor(var199 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || var211 >= get9.frames || !false) {
+                        if (get9 == null || !(var211 < get9.frames) || !false) {
                             if (var211 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -1260,7 +1260,7 @@ class AlucardNpc extends en.inter.Npc {
                         }
                         var47 = Math.ffloor(var37 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var47 >= get3.frames || !false) {
+                        if (get3 == null || !(var47 < get3.frames) || !false) {
                             if (var47 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -1294,7 +1294,7 @@ class AlucardNpc extends en.inter.Npc {
         if (!cd2.fastCheck.exists(520093696)) {
             var var45: Float = Math.ffloor(var42 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(520093696);
-            if (get2 == null || var45 >= get2.frames || !false) {
+            if (get2 == null || !(var45 < get2.frames) || !false) {
                 if (var45 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1330,7 +1330,7 @@ class AlucardNpc extends en.inter.Npc {
             var pCd: Cooldown = p.cd;
             var var77: Float = Math.ffloor(0.5 * p.cd.baseFps * 1000.0) / 1000.0;
             var var31: CdInst = pCd._getCdObject(33554432);
-            if (var31 == null || var77 >= var31.frames || !false) {
+            if (var31 == null || !(var77 < var31.frames) || !false) {
                 if (var77 <= 0.0) {
                     if (var31 != null) {
                         pCd.cdList.remove(var31);

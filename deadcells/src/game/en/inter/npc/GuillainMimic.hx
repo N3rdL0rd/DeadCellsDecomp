@@ -101,7 +101,7 @@ class GuillainMimic extends en.inter.Npc {
                             }
                             var85 = Math.ffloor(var23 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                             get3 = cd2.fastCheck.get(226492416);
-                            if (get3 == null || var85 >= get3.frames || !false) {
+                            if (get3 == null || !(var85 < get3.frames) || !false) {
                                 if (var85 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd2.cdList.remove(get3);
@@ -150,7 +150,7 @@ class GuillainMimic extends en.inter.Npc {
                 }
                 var50 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var50 >= get3.frames || !false) {
+                if (get3 == null || !(var50 < get3.frames) || !false) {
                     if (var50 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);

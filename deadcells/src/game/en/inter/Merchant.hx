@@ -287,7 +287,7 @@ class Merchant extends en.Interactive {
                     }
                     var67 = Math.ffloor(var25 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || var67 >= get3.frames || !false) {
+                    if (get3 == null || !(var67 < get3.frames) || !false) {
                         if (var67 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);
@@ -350,7 +350,7 @@ class Merchant extends en.Interactive {
                         }
                         var193 = Math.ffloor(var181 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var193 >= get5.frames || !false) {
+                        if (get5 == null || !(var193 < get5.frames) || !false) {
                             if (var193 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -386,7 +386,7 @@ class Merchant extends en.Interactive {
                         }
                         var249 = Math.ffloor(var237 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var249 >= get7.frames || !false) {
+                        if (get7 == null || !(var249 < get7.frames) || !false) {
                             if (var249 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -1755,7 +1755,7 @@ class Merchant extends en.Interactive {
             } else {
                 var1412 = Math.ffloor(var1404 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || var1412 >= get2.frames || !false) {
+                if (get2 == null || !(var1412 < get2.frames) || !false) {
                     if (var1412 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

@@ -410,7 +410,7 @@ class Fountain extends en.Interactive {
                     }
                     var59 = Math.ffloor(var48 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                     get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || var59 >= get3.frames || !false) {
+                    if (get3 == null || !(var59 < get3.frames) || !false) {
                         if (var59 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 byCd.cdList.remove(get3);
@@ -439,7 +439,7 @@ class Fountain extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var91: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd2.fastCheck.get(903872512);
-            if (get4 == null || var91 >= get4.frames || !false) {
+            if (get4 == null || !(var91 < get4.frames) || !false) {
                 if (var91 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd2.cdList.remove(get4);

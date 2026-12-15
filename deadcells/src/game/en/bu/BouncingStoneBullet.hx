@@ -173,7 +173,7 @@ class BouncingStoneBullet extends en.Bullet {
         var var61: Int = 956301312 | (e.__uid & 2097151);
         var var65: Float = Math.ffloor(this.hitFrequency * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var61);
-        if (get2 == null || var65 >= get2.frames || !false) {
+        if (get2 == null || !(var65 < get2.frames) || !false) {
             if (var65 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -362,7 +362,7 @@ class BouncingStoneBullet extends en.Bullet {
         var bCd: tool.Cooldown = b.cd;
         var var205: Float = Math.ffloor(0.5 * b.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1996488704);
-        if (get2 == null || var205 >= get2.frames || !false) {
+        if (get2 == null || !(var205 < get2.frames) || !false) {
             if (var205 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bCd.cdList.remove(get2);
@@ -382,7 +382,7 @@ class BouncingStoneBullet extends en.Bullet {
         var bCd2: tool.Cooldown = b.cd;
         var var228: Float = Math.ffloor(b.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = bCd2.fastCheck.get(-1998585856);
-        if (get3 == null || var228 >= get3.frames || !false) {
+        if (get3 == null || !(var228 < get3.frames) || !false) {
             if (var228 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     bCd2.cdList.remove(get3);
@@ -440,7 +440,7 @@ class BouncingStoneBullet extends en.Bullet {
         } else {
             var var30: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1992294400);
-            if (get2 == null || var30 >= get2.frames || !false) {
+            if (get2 == null || !(var30 < get2.frames) || !false) {
                 if (var30 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -499,7 +499,7 @@ class BouncingStoneBullet extends en.Bullet {
         } else {
             var var28: Float = Math.ffloor(var25 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1988100096);
-            if (get2 == null || var28 >= get2.frames || !false) {
+            if (get2 == null || !(var28 < get2.frames) || !false) {
                 if (var28 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -546,7 +546,7 @@ class BouncingStoneBullet extends en.Bullet {
         } else {
             var var29: Float = Math.ffloor(var26 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1990197248);
-            if (get2 == null || var29 >= get2.frames || !false) {
+            if (get2 == null || !(var29 < get2.frames) || !false) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -721,7 +721,7 @@ class BouncingStoneBullet extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var var62: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1998585856);
-        if (get2 == null || var62 >= get2.frames || !false) {
+        if (get2 == null || !(var62 < get2.frames) || !false) {
             if (var62 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -741,7 +741,7 @@ class BouncingStoneBullet extends en.Bullet {
         var cd3: tool.Cooldown = this.cd;
         var var86: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1994391552);
-        if (get3 == null || var86 >= get3.frames || !false) {
+        if (get3 == null || !(var86 < get3.frames) || !false) {
             if (var86 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);

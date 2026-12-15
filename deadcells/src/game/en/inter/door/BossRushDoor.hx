@@ -368,7 +368,7 @@ class BossRushDoor extends en.Interactive {
         var cd2: Cooldown = viewport3.cd;
         var var110: Float = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0) / 1000.0;
         var var31: CdInst = cd2._getCdObject(155189248);
-        if (var31 == null || var110 >= var31.frames || !false) {
+        if (var31 == null || !(var110 < var31.frames) || !false) {
             if (var110 <= 0.0) {
                 if (var31 != null) {
                     cd2.cdList.remove(var31);
@@ -444,7 +444,7 @@ class BossRushDoor extends en.Interactive {
             } else {
                 var64 = Math.ffloor(var56 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(901775360);
-                if (get2 == null || var64 >= get2.frames || !false) {
+                if (get2 == null || !(var64 < get2.frames) || !false) {
                     if (var64 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

@@ -150,7 +150,7 @@ class Medusa extends en.mob.Boss {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);
-            if (get2 == null || var19 >= get2.frames || !false) {
+            if (get2 == null || !(var19 < get2.frames) || !false) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -560,7 +560,7 @@ class Medusa extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(cast(inf.props.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1694498816);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -844,7 +844,7 @@ class Medusa extends en.mob.Boss {
             } else {
                 var28 = Math.ffloor(var22 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1696595968);
-                if (get2 == null || var28 >= get2.frames || !false) {
+                if (get2 == null || !(var28 < get2.frames) || !false) {
                     if (var28 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -958,7 +958,7 @@ class Medusa extends en.mob.Boss {
             var cd3: tool.Cooldown = this.cd;
             var var67: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1694498816);
-            if (get4 == null || var67 >= get4.frames || !false) {
+            if (get4 == null || !(var67 < get4.frames) || !false) {
                 if (var67 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd3.cdList.remove(get4);
@@ -1176,7 +1176,7 @@ class Medusa extends en.mob.Boss {
         } else {
             var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);
-            if (get2 == null || var31 >= get2.frames || !false) {
+            if (get2 == null || !(var31 < get2.frames) || !false) {
                 if (var31 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1230,7 +1230,7 @@ class Medusa extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var47: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);
-        if (get2 == null || var47 >= get2.frames || !false) {
+        if (get2 == null || !(var47 < get2.frames) || !false) {
             if (var47 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -1070,7 +1070,7 @@ class CellShrine extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var77: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1004535808);
-        if (get2 == null || var77 >= get2.frames || !false) {
+        if (get2 == null || !(var77 < get2.frames) || !false) {
             if (var77 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1247,7 +1247,7 @@ class CellShrine extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var46: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1004535808);
-            if (get2 == null || var46 >= get2.frames || !false) {
+            if (get2 == null || !(var46 < get2.frames) || !false) {
                 if (var46 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

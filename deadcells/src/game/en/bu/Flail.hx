@@ -167,7 +167,7 @@ class Flail extends Entity {
                 } else {
                     var52 = Math.ffloor(var48 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(var47);
-                    if (get2 == null || var52 >= get2.frames || !false) {
+                    if (get2 == null || !(var52 < get2.frames) || !false) {
                         if (var52 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -264,7 +264,7 @@ class Flail extends Entity {
                         } else {
                             var269 = Math.ffloor(var262 * 1000.0) / 1000.0;
                             get3 = cd3.fastCheck.get(var253);
-                            if (get3 == null || var269 >= get3.frames || !false) {
+                            if (get3 == null || !(var269 < get3.frames) || !false) {
                                 if (var269 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd3.cdList.remove(get3);
@@ -399,7 +399,7 @@ class Flail extends Entity {
             } else {
                 var51 = Math.ffloor(var5 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1769996288);
-                if (get2 == null || var51 >= get2.frames || !false) {
+                if (get2 == null || !(var51 < get2.frames) || !false) {
                     if (var51 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -447,7 +447,7 @@ class Flail extends Entity {
             } else {
                 var105 = Math.ffloor(var96 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-1598029824);
-                if (get3 == null || var105 >= get3.frames || !false) {
+                if (get3 == null || !(var105 < get3.frames) || !false) {
                     if (var105 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

@@ -38,7 +38,7 @@ class HeroDeathRespawn extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var75: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(769654784);
-        if (get2 == null || var75 >= get2.frames || !false) {
+        if (get2 == null || !(var75 < get2.frames) || !false) {
             if (var75 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -78,7 +78,7 @@ class HeroDeathRespawn extends GameCinematic {
         var heroCd2: tool.Cooldown = this.hero.cd;
         var var143: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(771751936);
-        if (get3 == null || var143 >= get3.frames || !false) {
+        if (get3 == null || !(var143 < get3.frames) || !false) {
             if (var143 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     heroCd2.cdList.remove(get3);

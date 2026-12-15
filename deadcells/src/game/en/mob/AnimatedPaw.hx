@@ -67,7 +67,7 @@ class AnimatedPaw {
         var cd2: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor(startingCD * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(148897792);
-        if (get2 == null || var32 >= get2.frames || !false) {
+        if (get2 == null || !(var32 < get2.frames) || !false) {
             if (var32 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -193,7 +193,7 @@ class AnimatedPaw {
                         cd2 = this.cd;
                         var121 = Math.ffloor(this.fixedCD / currentMobSpeed * this.cd.baseFps * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(148897792);
-                        if (get2 == null || var121 >= get2.frames || !false) {
+                        if (get2 == null || !(var121 < get2.frames) || !false) {
                             if (var121 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);

@@ -144,7 +144,7 @@ class HorizontalTurret extends en.active.Turret {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1958739968);
-            if (get2 == null || var19 >= get2.frames || !false) {
+            if (get2 == null || !(var19 < get2.frames) || !false) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -186,7 +186,7 @@ class HorizontalTurret extends en.active.Turret {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1960837120);
-            if (get2 == null || var19 >= get2.frames || !false) {
+            if (get2 == null || !(var19 < get2.frames) || !false) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -358,7 +358,7 @@ class HorizontalTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var92: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var92 >= get2.frames || !false) {
+        if (get2 == null || !(var92 < get2.frames) || !false) {
             if (var92 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

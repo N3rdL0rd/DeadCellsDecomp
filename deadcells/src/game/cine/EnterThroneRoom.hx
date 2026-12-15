@@ -324,7 +324,7 @@ class EnterThroneRoom extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.72 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(532676608);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

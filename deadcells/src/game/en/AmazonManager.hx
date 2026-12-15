@@ -613,7 +613,7 @@ class AmazonManager extends Entity {
             var heroCd: tool.Cooldown = this.hero.cd;
             var var255: Float = Math.ffloor(0.5 * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(836763648);
-            if (get2 == null || var255 >= get2.frames || !false) {
+            if (get2 == null || !(var255 < get2.frames) || !false) {
                 if (var255 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
@@ -642,7 +642,7 @@ class AmazonManager extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var290: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(-1723858944);
-            if (get4 == null || var290 >= get4.frames || !false) {
+            if (get4 == null || !(var290 < get4.frames) || !false) {
                 if (var290 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd3.cdList.remove(get4);
@@ -1119,7 +1119,7 @@ class AmazonManager extends Entity {
             } else {
                 var1315 = Math.ffloor(var1309 * 1000.0) / 1000.0;
                 get5 = cd4.fastCheck.get(-1713373184);
-                if (get5 == null || var1315 >= get5.frames || !false) {
+                if (get5 == null || !(var1315 < get5.frames) || !false) {
                     if (var1315 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd4.cdList.remove(get5);
@@ -1319,7 +1319,7 @@ class AmazonManager extends Entity {
                         fastCheck3 = amazonCd2.fastCheck;
                         get6 = amazonCd2.fastCheck.get(1048576000);
                         var1697 = get6;
-                        if (var1697 == null || var1693 >= var1697.frames || !false) {
+                        if (var1697 == null || !(var1693 < var1697.frames) || !false) {
                             if (var1693 <= 0.0 && var1697 != null) {
                                 if (var1697 != null) {
                                     cdList2 = cast amazonCd2.cdList;
@@ -1518,7 +1518,7 @@ class AmazonManager extends Entity {
                     cd3 = this.cd;
                     var60 = Math.ffloor(this.timeBossRest[this.phase] * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(-1709178880);
-                    if (get3 == null || var60 >= get3.frames || !false) {
+                    if (get3 == null || !(var60 < get3.frames) || !false) {
                         if (var60 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -1575,7 +1575,7 @@ class AmazonManager extends Entity {
                         cd5 = this.cd;
                         var248 = Math.ffloor((fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps * 1000.0) / 1000.0;
                         get6 = cd5.fastCheck.get(1052770304);
-                        if (get6 == null || var248 >= get6.frames || !false) {
+                        if (get6 == null || !(var248 < get6.frames) || !false) {
                             if (var248 <= 0.0 && get6 != null) {
                                 if (get6 != null) {
                                     cd5.cdList.remove(get6);
@@ -1595,7 +1595,7 @@ class AmazonManager extends Entity {
                         amazonCd3 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
                         var290 = Math.ffloor(fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps * 1000.0) / 1000.0;
                         get7 = amazonCd3.fastCheck.get(1050673152);
-                        if (get7 == null || var290 >= get7.frames || !false) {
+                        if (get7 == null || !(var290 < get7.frames) || !false) {
                             if (var290 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     amazonCd3.cdList.remove(get7);
@@ -1653,7 +1653,7 @@ class AmazonManager extends Entity {
                         cd4 = this.cd;
                         var162 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(-1711276032);
-                        if (get4 == null || var162 >= get4.frames || !false) {
+                        if (get4 == null || !(var162 < get4.frames) || !false) {
                             if (var162 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -1678,7 +1678,7 @@ class AmazonManager extends Entity {
                             var201 = Math.ffloor(99999.0 * amazonCd2.baseFps * 1000.0) / 1000.0;
                             fastCheck2 = amazonCd.fastCheck;
                             get5 = amazonCd.fastCheck.get(1042284544);
-                            if (get5 == null || var201 >= get5.frames || !false) {
+                            if (get5 == null || !(var201 < get5.frames) || !false) {
                                 if (var201 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         amazonCd.cdList.remove(get5);
@@ -1711,7 +1711,7 @@ class AmazonManager extends Entity {
                     amazonCd8 = a.amazon.cd;
                     var445 = Math.ffloor(a.amazon.cd.baseFps * 1000.0) / 1000.0;
                     get12 = amazonCd8.fastCheck.get(-1707081728);
-                    if (get12 == null || var445 >= get12.frames || !false) {
+                    if (get12 == null || !(var445 < get12.frames) || !false) {
                         if (var445 <= 0.0 && get12 != null) {
                             if (get12 != null) {
                                 amazonCd8.cdList.remove(get12);
@@ -1731,7 +1731,7 @@ class AmazonManager extends Entity {
                     amazonCd9 = a.amazon.cd;
                     var476 = Math.ffloor(99999.0 * a.amazon.cd.baseFps * 1000.0) / 1000.0;
                     get13 = amazonCd9.fastCheck.get(1042284544);
-                    if (get13 == null || var476 >= get13.frames || !false) {
+                    if (get13 == null || !(var476 < get13.frames) || !false) {
                         if (var476 <= 0.0 && get13 != null) {
                             if (get13 != null) {
                                 amazonCd9.cdList.remove(get13);
@@ -1840,7 +1840,7 @@ class AmazonManager extends Entity {
                 cd2 = this.cd;
                 var70 = Math.ffloor((this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1052770304);
-                if (get2 == null || var70 >= get2.frames || !false) {
+                if (get2 == null || !(var70 < get2.frames) || !false) {
                     if (var70 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1860,7 +1860,7 @@ class AmazonManager extends Entity {
                 amazonCd = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
                 var114 = Math.ffloor((2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps * 1000.0) / 1000.0;
                 get3 = amazonCd.fastCheck.get(1050673152);
-                if (get3 == null || var114 >= get3.frames || !false) {
+                if (get3 == null || !(var114 < get3.frames) || !false) {
                     if (var114 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             amazonCd.cdList.remove(get3);
@@ -1923,7 +1923,7 @@ class AmazonManager extends Entity {
                 amazonCd4 = this.activeAmazon[0].amazon.cd;
                 var249 = Math.ffloor(this.timeInAscension * this.activeAmazon[0].amazon.cd.baseFps * 1000.0) / 1000.0;
                 get6 = amazonCd4.fastCheck.get(-1700790272);
-                if (get6 == null || var249 >= get6.frames || !false) {
+                if (get6 == null || !(var249 < get6.frames) || !false) {
                     if (var249 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             amazonCd4.cdList.remove(get6);
@@ -1975,7 +1975,7 @@ class AmazonManager extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var72: Float = Math.ffloor((this.timeInBossRoom[this.phase] - this.timeInBossRoom[this.phase] * this.factorBossdeactivated[this.phase]) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1052770304);
-        if (get2 == null || var72 >= get2.frames || !false) {
+        if (get2 == null || !(var72 < get2.frames) || !false) {
             if (var72 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2030,7 +2030,7 @@ class AmazonManager extends Entity {
                 amazonBrutalCd = this.amazonBrutal.cd;
                 var48 = Math.ffloor(99999.0 * this.amazonBrutal.cd.baseFps * 1000.0) / 1000.0;
                 get2 = amazonBrutalCd.fastCheck.get(-1702887424);
-                if (get2 == null || var48 >= get2.frames || !false) {
+                if (get2 == null || !(var48 < get2.frames) || !false) {
                     if (var48 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             amazonBrutalCd.cdList.remove(get2);

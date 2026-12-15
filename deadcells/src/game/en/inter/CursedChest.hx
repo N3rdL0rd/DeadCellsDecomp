@@ -626,7 +626,7 @@ class CursedChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1115684864);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -679,7 +679,7 @@ class CursedChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var95: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(855638016);
-        if (get2 == null || var95 >= get2.frames || !false) {
+        if (get2 == null || !(var95 < get2.frames) || !false) {
             if (var95 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -701,7 +701,7 @@ class CursedChest extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         var var121: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(859832320);
-        if (get3 == null || var121 >= get3.frames || !false) {
+        if (get3 == null || !(var121 < get3.frames) || !false) {
             if (var121 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -721,7 +721,7 @@ class CursedChest extends en.Interactive {
         var cd4: tool.Cooldown = this.cd;
         var var150: Float = Math.ffloor(1.9 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1191182336);
-        if (get4 == null || var150 >= get4.frames || !false) {
+        if (get4 == null || !(var150 < get4.frames) || !false) {
             if (var150 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -842,7 +842,7 @@ class CursedChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1186988032);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -862,7 +862,7 @@ class CursedChest extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         var var42: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1189085184);
-        if (get3 == null || var42 >= get3.frames || !false) {
+        if (get3 == null || !(var42 < get3.frames) || !false) {
             if (var42 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -983,7 +983,7 @@ class CursedChest extends en.Interactive {
                     cd2 = this.cd;
                     var185 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(859832320);
-                    if (get2 == null || var185 >= get2.frames || !false) {
+                    if (get2 == null || !(var185 < get2.frames) || !false) {
                         if (var185 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1127,7 +1127,7 @@ class CursedChest extends en.Interactive {
             } else {
                 var82 = Math.ffloor(var76 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var82 >= get2.frames || !false) {
+                if (get2 == null || !(var82 < get2.frames) || !false) {
                     if (var82 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1158,7 +1158,7 @@ class CursedChest extends en.Interactive {
             } else {
                 var130 = Math.ffloor(var121 * 1000.0) / 1000.0;
                 get3 = cd4.fastCheck.get(910163968);
-                if (get3 == null || var130 >= get3.frames || !false) {
+                if (get3 == null || !(var130 < get3.frames) || !false) {
                     if (var130 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd4.cdList.remove(get3);
@@ -1202,7 +1202,7 @@ class CursedChest extends en.Interactive {
                 cd5 = this.cd;
                 var239 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd5.fastCheck.get(1193279488);
-                if (get4 == null || var239 >= get4.frames || !false) {
+                if (get4 == null || !(var239 < get4.frames) || !false) {
                     if (var239 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd5.cdList.remove(get4);
@@ -1235,7 +1235,7 @@ class CursedChest extends en.Interactive {
                 cd6 = this.cd;
                 var278 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get6 = cd6.fastCheck.get(1193279488);
-                if (get6 == null || var278 >= get6.frames || !false) {
+                if (get6 == null || !(var278 < get6.frames) || !false) {
                     if (var278 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);
@@ -1265,7 +1265,7 @@ class CursedChest extends en.Interactive {
             } else {
                 var321 = Math.ffloor(var313 * 1000.0) / 1000.0;
                 get7 = cd7.fastCheck.get(1195376640);
-                if (get7 == null || var321 >= get7.frames || !false) {
+                if (get7 == null || !(var321 < get7.frames) || !false) {
                     if (var321 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd7.cdList.remove(get7);
@@ -1288,7 +1288,7 @@ class CursedChest extends en.Interactive {
                 cd3 = this.cd;
                 var352 = Math.ffloor((0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps * 1000.0) / 1000.0;
                 get8 = cd3.fastCheck.get(1197473792);
-                if (get8 == null || var352 >= get8.frames || !false) {
+                if (get8 == null || !(var352 < get8.frames) || !false) {
                     if (var352 <= 0.0 && get8 != null) {
                         if (get8 != null) {
                             cd3.cdList.remove(get8);
@@ -1460,7 +1460,7 @@ class CursedChest extends en.Interactive {
                 } else {
                     var611 = Math.ffloor(var604 * 1000.0) / 1000.0;
                     get9 = cd8.fastCheck.get(140509184);
-                    if (get9 == null || var611 >= get9.frames || !false) {
+                    if (get9 == null || !(var611 < get9.frames) || !false) {
                         if (var611 <= 0.0 && get9 != null) {
                             if (get9 != null) {
                                 cd8.cdList.remove(get9);
@@ -1491,7 +1491,7 @@ class CursedChest extends en.Interactive {
                 } else {
                     var650 = Math.ffloor(var641 * 1000.0) / 1000.0;
                     get10 = cd9.fastCheck.get(1199570944);
-                    if (get10 == null || var650 >= get10.frames || !false) {
+                    if (get10 == null || !(var650 < get10.frames) || !false) {
                         if (var650 <= 0.0 && get10 != null) {
                             if (get10 != null) {
                                 cd9.cdList.remove(get10);
@@ -2503,7 +2503,7 @@ class CursedChest extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var750: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(914358272);
-            if (get2 == null || var750 >= get2.frames || !false) {
+            if (get2 == null || !(var750 < get2.frames) || !false) {
                 if (var750 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3652,7 +3652,7 @@ class CursedChest extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var var2193: Float = Math.ffloor((4.3 + Math.random() * 0.2999999999999998) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1115684864);
-            if (get3 == null || var2193 >= get3.frames || !false) {
+            if (get3 == null || !(var2193 < get3.frames) || !false) {
                 if (var2193 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3683,7 +3683,7 @@ class CursedChest extends en.Interactive {
                     }
                     var2244 = Math.ffloor(var2232 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(226492416);
-                    if (get5 == null || var2244 >= get5.frames || !false) {
+                    if (get5 == null || !(var2244 < get5.frames) || !false) {
                         if (var2244 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);
@@ -3730,7 +3730,7 @@ class CursedChest extends en.Interactive {
             } else {
                 var36 = Math.ffloor(var32 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1201668096);
-                if (get2 == null || var36 >= get2.frames || !false) {
+                if (get2 == null || !(var36 < get2.frames) || !false) {
                     if (var36 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3757,7 +3757,7 @@ class CursedChest extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var var67: Float = Math.ffloor((4.3 + Math.random() * 0.2999999999999998) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1115684864);
-            if (get3 == null || var67 >= get3.frames || !false) {
+            if (get3 == null || !(var67 < get3.frames) || !false) {
                 if (var67 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3788,7 +3788,7 @@ class CursedChest extends en.Interactive {
                     }
                     var112 = Math.ffloor(var100 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(226492416);
-                    if (get5 == null || var112 >= get5.frames || !false) {
+                    if (get5 == null || !(var112 < get5.frames) || !false) {
                         if (var112 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);

@@ -413,7 +413,7 @@ class CrossbowMan extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var58: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2048917504);
-        if (get2 == null || var58 >= get2.frames || !false) {
+        if (get2 == null || !(var58 < get2.frames) || !false) {
             if (var58 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -689,7 +689,7 @@ class CrossbowMan extends en.Mob {
                 arg0Cd = this.cd;
                 var33 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = arg0Cd.fastCheck.get(-2046820352);
-                if (get2 == null || var33 >= get2.frames || !false) {
+                if (get2 == null || !(var33 < get2.frames) || !false) {
                     if (var33 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             arg0Cd.cdList.remove(get2);
@@ -2415,7 +2415,7 @@ class CrossbowMan extends en.Mob {
                             } else {
                                 var251 = Math.ffloor(var244 * 1000.0) / 1000.0;
                                 get2 = cd2.fastCheck.get(-2120220672);
-                                if (get2 == null || var251 >= get2.frames || !false) {
+                                if (get2 == null || !(var251 < get2.frames) || !false) {
                                     if (var251 <= 0.0 && get2 != null) {
                                         if (get2 != null) {
                                             cd2.cdList.remove(get2);
@@ -2498,7 +2498,7 @@ class CrossbowMan extends en.Mob {
                                 } else {
                                     var375 = Math.ffloor(var367 * 1000.0) / 1000.0;
                                     get3 = cd3.fastCheck.get(-2118123520);
-                                    if (get3 == null || var375 >= get3.frames || !false) {
+                                    if (get3 == null || !(var375 < get3.frames) || !false) {
                                         if (var375 <= 0.0 && get3 != null) {
                                             if (get3 != null) {
                                                 cd3.cdList.remove(get3);
@@ -2632,7 +2632,7 @@ class CrossbowMan extends en.Mob {
             var cd2: tool.Cooldown = (switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).cd;
             var var31: Float = Math.ffloor(0.3 * (switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2046820352);
-            if (get2 == null || var31 >= get2.frames || !false) {
+            if (get2 == null || !(var31 < get2.frames) || !false) {
                 if (var31 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

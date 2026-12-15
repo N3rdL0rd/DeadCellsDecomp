@@ -339,7 +339,7 @@ class Stomper extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2065694720);
-            if (get2 == null || var21 >= get2.frames || !false) {
+            if (get2 == null || !(var21 < get2.frames) || !false) {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -511,7 +511,7 @@ class Stomper extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var61: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var61 >= get2.frames || !false) {
+        if (get2 == null || !(var61 < get2.frames) || !false) {
             if (var61 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -562,7 +562,7 @@ class Stomper extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var var46: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-2063597568);
-            if (get3 == null || var46 >= get3.frames || !false) {
+            if (get3 == null || !(var46 < get3.frames) || !false) {
                 if (var46 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -622,7 +622,7 @@ class Stomper extends en.Mob {
                 eCd = e.cd;
                 var39 = Math.ffloor(cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(-2061500416);
-                if (get2 == null || var39 >= get2.frames || !false) {
+                if (get2 == null || !(var39 < get2.frames) || !false) {
                     if (var39 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);
@@ -1670,7 +1670,7 @@ class Stomper extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var var126: Float = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-2067791872);
-            if (get3 == null || var126 >= get3.frames || !false) {
+            if (get3 == null || !(var126 < get3.frames) || !false) {
                 if (var126 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -1697,7 +1697,7 @@ class Stomper extends en.Mob {
             }
             var var166: Float = Math.ffloor((var151 / this.cd.baseFps + (4.0 + Math.random() * 4.0)) * cd5.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(-2059403264);
-            if (get5 == null || var166 >= get5.frames || !false) {
+            if (get5 == null || !(var166 < get5.frames) || !false) {
                 if (var166 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd4.cdList.remove(get5);

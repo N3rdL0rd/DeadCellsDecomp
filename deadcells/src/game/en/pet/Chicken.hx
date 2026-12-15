@@ -28,7 +28,7 @@ class Chicken extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var var37: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || var37 >= get2.frames || !false) {
+        if (get2 == null || !(var37 < get2.frames) || !false) {
             if (var37 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1233,7 +1233,7 @@ class Chicken extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var var31: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(838860800);
-        if (get2 == null || var31 >= get2.frames || !false) {
+        if (get2 == null || !(var31 < get2.frames) || !false) {
             if (var31 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1418,7 +1418,7 @@ class Chicken extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1218445312);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1476,7 +1476,7 @@ class Chicken extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var var45: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 == null || var45 >= get2.frames || !false) {
+        if (get2 == null || !(var45 < get2.frames) || !false) {
             if (var45 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3720,7 +3720,7 @@ class Chicken extends en.Pet {
                         } else {
                             var1071 = Math.ffloor(var7 * 1000.0) / 1000.0;
                             get2 = cd2.fastCheck.get(694157312);
-                            if (get2 == null || var1071 >= get2.frames || !false) {
+                            if (get2 == null || !(var1071 < get2.frames) || !false) {
                                 if (var1071 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         cd2.cdList.remove(get2);

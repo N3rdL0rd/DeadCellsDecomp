@@ -77,7 +77,7 @@ class BankNpcDoor extends en.inter.Door {
                 } else {
                     var26 = Math.ffloor(var4 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(146800640);
-                    if (get2 == null || var26 >= get2.frames || !false) {
+                    if (get2 == null || !(var26 < get2.frames) || !false) {
                         if (var26 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

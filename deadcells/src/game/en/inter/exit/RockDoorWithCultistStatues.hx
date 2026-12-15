@@ -102,7 +102,7 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
                 cd2 = this.cd;
                 var34 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(901775360);
-                if (get2 == null || var34 >= get2.frames || !false) {
+                if (get2 == null || !(var34 < get2.frames) || !false) {
                     if (var34 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

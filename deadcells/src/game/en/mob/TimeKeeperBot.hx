@@ -701,7 +701,7 @@ class TimeKeeperBot extends en.Mob {
                     var720 = 1772093440 | (this.__uid & 2097151);
                     var728 = Math.ffloor(0.5 * e1.cd.baseFps * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var720);
-                    if (get2 == null || var728 >= get2.frames || !false) {
+                    if (get2 == null || !(var728 < get2.frames) || !false) {
                         if (var728 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -846,7 +846,7 @@ class TimeKeeperBot extends en.Mob {
             } else {
                 var39 = Math.ffloor(var33 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1795162112);
-                if (get2 == null || var39 >= get2.frames || !false) {
+                if (get2 == null || !(var39 < get2.frames) || !false) {
                     if (var39 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -883,7 +883,7 @@ class TimeKeeperBot extends en.Mob {
             } else {
                 var78 = Math.ffloor(var69 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(211812352);
-                if (get3 == null || var78 >= get3.frames || !false) {
+                if (get3 == null || !(var78 < get3.frames) || !false) {
                     if (var78 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

@@ -763,7 +763,7 @@ class Door extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var79: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(50331648);
-        if (get2 == null || var79 >= get2.frames || !false) {
+        if (get2 == null || !(var79 < get2.frames) || !false) {
             if (var79 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -830,7 +830,7 @@ class Door extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var68: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(50331648);
-        if (get2 == null || var68 >= get2.frames || !false) {
+        if (get2 == null || !(var68 < get2.frames) || !false) {
             if (var68 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -897,7 +897,7 @@ class Door extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var50: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(50331648);
-        if (get2 == null || var50 >= get2.frames || !false) {
+        if (get2 == null || !(var50 < get2.frames) || !false) {
             if (var50 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1088,7 +1088,7 @@ class Door extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var92: Float = Math.ffloor((0.06 + Math.random() * 0.06) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-            if (get2 == null || var92 >= get2.frames || !false) {
+            if (get2 == null || !(var92 < get2.frames) || !false) {
                 if (var92 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1127,7 +1127,7 @@ class Door extends en.Interactive {
             } else {
                 var30 = Math.ffloor(var24 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(765460480);
-                if (get2 == null || var30 >= get2.frames || !false) {
+                if (get2 == null || !(var30 < get2.frames) || !false) {
                     if (var30 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1259,7 +1259,7 @@ class Door extends en.Interactive {
             var gCd: tool.Cooldown = g.cd;
             var var200: Float = Math.ffloor((cast 1) * g.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-            if (get3 == null || var200 >= get3.frames || !false) {
+            if (get3 == null || !(var200 < get3.frames) || !false) {
                 if (var200 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         gCd.cdList.remove(get3);
@@ -2290,7 +2290,7 @@ class Door extends en.Interactive {
                     } else {
                         var67 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(1008730112);
-                        if (get2 == null || var67 >= get2.frames || !false) {
+                        if (get2 == null || !(var67 < get2.frames) || !false) {
                             if (var67 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -2330,7 +2330,7 @@ class Door extends en.Interactive {
                                 } else {
                                     var148 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
                                     get3 = cd3.fastCheck.get(1010827264);
-                                    if (get3 == null || var148 >= get3.frames || !false) {
+                                    if (get3 == null || !(var148 < get3.frames) || !false) {
                                         if (var148 <= 0.0 && get3 != null) {
                                             if (get3 != null) {
                                                 cd3.cdList.remove(get3);

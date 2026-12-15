@@ -495,7 +495,7 @@ class CureMachine extends en.Interactive {
         } else {
             var var51: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(541065216);
-            if (get2 == null || var51 >= get2.frames || !false) {
+            if (get2 == null || !(var51 < get2.frames) || !false) {
                 if (var51 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -547,7 +547,7 @@ class CureMachine extends en.Interactive {
             } else {
                 var136 = Math.ffloor(var128 * 1000.0) / 1000.0;
                 get3 = cd4.fastCheck.get(543162368);
-                if (get3 == null || var136 >= get3.frames || !false) {
+                if (get3 == null || !(var136 < get3.frames) || !false) {
                     if (var136 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd4.cdList.remove(get3);
@@ -578,7 +578,7 @@ class CureMachine extends en.Interactive {
             } else {
                 var211 = Math.ffloor(var202 * 1000.0) / 1000.0;
                 get4 = cd5.fastCheck.get(545259520);
-                if (get4 == null || var211 >= get4.frames || !false) {
+                if (get4 == null || !(var211 < get4.frames) || !false) {
                     if (var211 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd5.cdList.remove(get4);
@@ -614,7 +614,7 @@ class CureMachine extends en.Interactive {
             } else {
                 var330 = Math.ffloor(var321 * 1000.0) / 1000.0;
                 get5 = cd6.fastCheck.get(547356672);
-                if (get5 == null || var330 >= get5.frames || !false) {
+                if (get5 == null || !(var330 < get5.frames) || !false) {
                     if (var330 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd6.cdList.remove(get5);
@@ -647,7 +647,7 @@ class CureMachine extends en.Interactive {
         } else {
             var var369: Float = Math.ffloor(var360 * 1000.0) / 1000.0;
             var get6: tool.Cooldown.CdInst = cd7.fastCheck.get(549453824);
-            if (get6 == null || var369 >= get6.frames || !false) {
+            if (get6 == null || !(var369 < get6.frames) || !false) {
                 if (var369 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         cd7.cdList.remove(get6);
@@ -670,7 +670,7 @@ class CureMachine extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var var400: Float = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
             var get7: tool.Cooldown.CdInst = cd3.fastCheck.get(551550976);
-            if (get7 == null || var400 >= get7.frames || !false) {
+            if (get7 == null || !(var400 < get7.frames) || !false) {
                 if (var400 <= 0.0 && get7 != null) {
                     if (get7 != null) {
                         cd3.cdList.remove(get7);
@@ -696,7 +696,7 @@ class CureMachine extends en.Interactive {
             } else {
                 var442 = Math.ffloor(var434 * 1000.0) / 1000.0;
                 get8 = cd8.fastCheck.get(553648128);
-                if (get8 == null || var442 >= get8.frames || !false) {
+                if (get8 == null || !(var442 < get8.frames) || !false) {
                     if (var442 <= 0.0 && get8 != null) {
                         if (get8 != null) {
                             cd8.cdList.remove(get8);

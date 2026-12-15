@@ -162,7 +162,7 @@ class HeroDeath extends HeroDeathBase {
         var cd2: Cooldown = Main.ME.cd;
         var var27: Float = Math.ffloor(25.0 * Main.ME.cd.baseFps * 1000.0) / 1000.0;
         var var9: CdInst = cd2._getCdObject(243269632);
-        if (var9 == null || var27 >= var9.frames || !false) {
+        if (var9 == null || !(var27 < var9.frames) || !false) {
             if (var27 <= 0.0) {
                 if (var9 != null) {
                     cd2.cdList.remove(var9);

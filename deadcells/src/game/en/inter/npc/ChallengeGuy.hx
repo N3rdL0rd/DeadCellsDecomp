@@ -901,7 +901,7 @@ class ChallengeGuy extends en.inter.Npc {
             } else {
                 var755 = Math.ffloor(var747 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(880803840);
-                if (get2 == null || var755 >= get2.frames || !false) {
+                if (get2 == null || !(var755 < get2.frames) || !false) {
                     if (var755 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

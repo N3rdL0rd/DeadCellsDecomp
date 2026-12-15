@@ -391,7 +391,7 @@ class PurpleBridge extends en.Interactive {
                 } else {
                     var23 = Math.ffloor(5.0 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1142947840);
-                    if (get2 == null || var23 >= get2.frames || !false) {
+                    if (get2 == null || !(var23 < get2.frames) || !false) {
                         if (var23 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -570,7 +570,7 @@ class PurpleBridge extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var54: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1145044992);
-        if (get2 == null || var54 >= get2.frames || !false) {
+        if (get2 == null || !(var54 < get2.frames) || !false) {
             if (var54 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -623,7 +623,7 @@ class PurpleBridge extends en.Interactive {
         var arg0Cd: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1140850688);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -651,7 +651,7 @@ class PurpleBridge extends en.Interactive {
         } else {
             var var24: Float = Math.ffloor(sparksDelay * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1147142144);
-            if (get2 == null || var24 >= get2.frames || !false) {
+            if (get2 == null || !(var24 < get2.frames) || !false) {
                 if (var24 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);

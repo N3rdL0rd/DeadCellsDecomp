@@ -181,7 +181,7 @@ class Orb extends en.Bullet {
         }
         var var156: Float = Math.ffloor(cast(item5._itemData.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1979711488);
-        if (get2 == null || var156 >= get2.frames || !false) {
+        if (get2 == null || !(var156 < get2.frames) || !false) {
             if (var156 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -298,7 +298,7 @@ class Orb extends en.Bullet {
         } else {
             var var33: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 == null || var33 >= get2.frames || !false) {
+            if (get2 == null || !(var33 < get2.frames) || !false) {
                 if (var33 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -491,7 +491,7 @@ class Orb extends en.Bullet {
         } else {
             var var85: Float = Math.ffloor(var79 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1463812096);
-            if (get2 == null || var85 >= get2.frames || !false) {
+            if (get2 == null || !(var85 < get2.frames) || !false) {
                 if (var85 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -679,7 +679,7 @@ class Orb extends en.Bullet {
                         cd3 = this.cd;
                         var332 = Math.ffloor(this.tickrate * 0.75 * this.cd.baseFps * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(-1927282688);
-                        if (get3 == null || var332 >= get3.frames || !false) {
+                        if (get3 == null || !(var332 < get3.frames) || !false) {
                             if (var332 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -703,7 +703,7 @@ class Orb extends en.Bullet {
                         } else {
                             var365 = Math.ffloor(var356 * 1000.0) / 1000.0;
                             get4 = e1Cd.fastCheck.get(-1925185536);
-                            if (get4 == null || var365 >= get4.frames || !false) {
+                            if (get4 == null || !(var365 < get4.frames) || !false) {
                                 if (var365 <= 0.0 && get4 != null) {
                                     if (get4 != null) {
                                         e1Cd.cdList.remove(get4);

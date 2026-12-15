@@ -240,7 +240,7 @@ class S_Cat extends en.pet.PetMob {
                 }
                 var61 = Math.ffloor(var25 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var61 >= get3.frames || !false) {
+                if (get3 == null || !(var61 < get3.frames) || !false) {
                     if (var61 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -627,7 +627,7 @@ class S_Cat extends en.pet.PetMob {
         var cd2: tool.Cooldown = this.cd;
         var var79: Float = Math.ffloor(this.furySkillInf.charge * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1205862400);
-        if (get2 == null || var79 >= get2.frames || !false) {
+        if (get2 == null || !(var79 < get2.frames) || !false) {
             if (var79 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1298,7 +1298,7 @@ class S_Cat extends en.pet.PetMob {
                     cd3 = this.cd;
                     var78 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1212153856);
-                    if (get3 == null || var78 >= get3.frames || !false) {
+                    if (get3 == null || !(var78 < get3.frames) || !false) {
                         if (var78 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -2759,7 +2759,7 @@ class S_Cat extends en.pet.PetMob {
                 var target1Cd: tool.Cooldown = target1.cd;
                 var var827: Float = Math.ffloor(cast(this.furySkillInf.props.tick, Float) * target1.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = target1Cd.fastCheck.get(1214251008);
-                if (get2 == null || var827 >= get2.frames || !false) {
+                if (get2 == null || !(var827 < get2.frames) || !false) {
                     if (var827 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             target1Cd.cdList.remove(get2);
@@ -2893,7 +2893,7 @@ class S_Cat extends en.pet.PetMob {
                 }
                 var39 = Math.ffloor(var20 / parent2.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var39 >= get3.frames || !false) {
+                if (get3 == null || !(var39 < get3.frames) || !false) {
                     if (var39 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -2939,7 +2939,7 @@ class S_Cat extends en.pet.PetMob {
                 }
                 var52 = Math.ffloor(var21 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var52 >= get3.frames || !false) {
+                if (get3 == null || !(var52 < get3.frames) || !false) {
                     if (var52 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -3119,7 +3119,7 @@ class S_Cat extends en.pet.PetMob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).cd;
         var var190: Float = Math.ffloor(0.5 * (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1207959552);
-        if (get2 == null || var190 >= get2.frames || !false) {
+        if (get2 == null || !(var190 < get2.frames) || !false) {
             if (var190 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3382,7 +3382,7 @@ class S_Cat extends en.pet.PetMob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).cd;
         var var39: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).furySkillInf.props.duration, Float) * (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1203765248);
-        if (get2 == null || var39 >= get2.frames || !false) {
+        if (get2 == null || !(var39 < get2.frames) || !false) {
             if (var39 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -178,7 +178,7 @@ class Shielder extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var55: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-            if (get2 == null || var55 >= get2.frames || !false) {
+            if (get2 == null || !(var55 < get2.frames) || !false) {
                 if (var55 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -205,7 +205,7 @@ class Shielder extends en.Mob {
             }
             var var89: Float = Math.ffloor((var77 / this.cd.baseFps + 1.5) * cd4.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(2101346304);
-            if (get4 == null || var89 >= get4.frames || !false) {
+            if (get4 == null || !(var89 < get4.frames) || !false) {
                 if (var89 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd3.cdList.remove(get4);
@@ -235,7 +235,7 @@ class Shielder extends en.Mob {
                 } else {
                     var148 = Math.ffloor(var140 * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(1463812096);
-                    if (get5 == null || var148 >= get5.frames || !false) {
+                    if (get5 == null || !(var148 < get5.frames) || !false) {
                         if (var148 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);

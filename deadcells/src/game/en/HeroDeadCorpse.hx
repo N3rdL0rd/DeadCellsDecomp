@@ -109,7 +109,7 @@ class HeroDeadCorpse extends Entity {
                 } else {
                     var29 = Math.ffloor(1.0 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1591738368);
-                    if (get2 == null || var29 >= get2.frames || !false) {
+                    if (get2 == null || !(var29 < get2.frames) || !false) {
                         if (var29 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -210,7 +210,7 @@ class HeroDeadCorpse extends Entity {
                 var11 = Math.ffloor(var9 * 1000.0);
                 var11 /= 1000.0;
                 get2 = cd2.fastCheck.get(1593835520);
-                if (get2 == null || var11 >= get2.frames || !false) {
+                if (get2 == null || !(var11 < get2.frames) || !false) {
                     if (var11 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -433,7 +433,7 @@ class HeroDeadCorpse extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var26: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1585446912);
-        if (get2 == null || var26 >= get2.frames || !false) {
+        if (get2 == null || !(var26 < get2.frames) || !false) {
             if (var26 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

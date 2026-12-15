@@ -846,7 +846,7 @@ class Runner extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

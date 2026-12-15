@@ -392,7 +392,7 @@ class DeathMage extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var52: Float = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2141192192);
-        if (get2 == null || var52 >= get2.frames || !false) {
+        if (get2 == null || !(var52 < get2.frames) || !false) {
             if (var52 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -421,7 +421,7 @@ class DeathMage extends en.Mob {
         } else {
             var var24: Float = Math.ffloor(var21 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(987758592);
-            if (get2 == null || var24 >= get2.frames || !false) {
+            if (get2 == null || !(var24 < get2.frames) || !false) {
                 if (var24 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -460,7 +460,7 @@ class DeathMage extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var45: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2136997888);
-        if (get2 == null || var45 >= get2.frames || !false) {
+        if (get2 == null || !(var45 < get2.frames) || !false) {
             if (var45 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -590,7 +590,7 @@ class DeathMage extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-2143289344);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -783,7 +783,7 @@ class DeathMage extends en.Mob {
         } else {
             var var76: Float = Math.ffloor(var71 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2134900736);
-            if (get2 == null || var76 >= get2.frames || !false) {
+            if (get2 == null || !(var76 < get2.frames) || !false) {
                 if (var76 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -814,7 +814,7 @@ class DeathMage extends en.Mob {
             } else {
                 var113 = Math.ffloor(var106 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-2132803584);
-                if (get3 == null || var113 >= get3.frames || !false) {
+                if (get3 == null || !(var113 < get3.frames) || !false) {
                     if (var113 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -845,7 +845,7 @@ class DeathMage extends en.Mob {
                 } else {
                     var148 = Math.ffloor(var139 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(-2130706432);
-                    if (get4 == null || var148 >= get4.frames || !false) {
+                    if (get4 == null || !(var148 < get4.frames) || !false) {
                         if (var148 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);

@@ -668,7 +668,7 @@ class BreakableTile extends en.Interactive {
                         } else {
                             var52 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                             get2 = cd2.fastCheck.get(421527552);
-                            if (get2 == null || var52 >= get2.frames || !false) {
+                            if (get2 == null || !(var52 < get2.frames) || !false) {
                                 if (var52 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         cd2.cdList.remove(get2);

@@ -285,7 +285,7 @@ class SmashCinem extends KeyframesCinematic {
         } else {
             var var87: Float = Math.ffloor(var83 * 1000.0) / 1000.0;
             var var15: CdInst = cd2._getCdObject(855638016);
-            if (var15 == null || var87 >= var15.frames || !false) {
+            if (var15 == null || !(var87 < var15.frames) || !false) {
                 if (var87 <= 0.0) {
                     if (var15 != null) {
                         cd2.cdList.remove(var15);
@@ -497,7 +497,7 @@ class SmashCinem extends KeyframesCinematic {
                     cd3 = this.cd;
                     var392 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                     var395 = cd3._getCdObject(33554432);
-                    if (var395 == null || var392 >= var395.frames || !false) {
+                    if (var395 == null || !(var392 < var395.frames) || !false) {
                         if (var392 <= 0.0) {
                             if (var395 != null) {
                                 cd3.cdList.remove(var395);
@@ -567,7 +567,7 @@ class SmashCinem extends KeyframesCinematic {
         } else {
             var var52: Float = Math.ffloor(var49 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(209715200);
-            if (var13 == null || var52 >= var13.frames || !false) {
+            if (var13 == null || !(var52 < var13.frames) || !false) {
                 if (var52 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);

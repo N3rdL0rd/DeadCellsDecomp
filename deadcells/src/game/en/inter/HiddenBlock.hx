@@ -394,7 +394,7 @@ class HiddenBlock extends en.Interactive {
         var e1Cd: tool.Cooldown = e1.cd;
         var var255: Float = Math.ffloor(0.2 * e1.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = e1Cd.fastCheck.get(425721856);
-        if (get2 == null || var255 >= get2.frames || !false) {
+        if (get2 == null || !(var255 < get2.frames) || !false) {
             if (var255 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     e1Cd.cdList.remove(get2);
@@ -416,7 +416,7 @@ class HiddenBlock extends en.Interactive {
         var e1Cd2: tool.Cooldown = e1.cd;
         var var284: Float = Math.ffloor(99999.0 * e1.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = e1Cd2.fastCheck.get(234881024);
-        if (get3 == null || var284 >= get3.frames || !false) {
+        if (get3 == null || !(var284 < get3.frames) || !false) {
             if (var284 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     e1Cd2.cdList.remove(get3);
@@ -678,7 +678,7 @@ class HiddenBlock extends en.Interactive {
             } else {
                 var96 = Math.ffloor(var90 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || var96 >= get2.frames || !false) {
+                if (get2 == null || !(var96 < get2.frames) || !false) {
                     if (var96 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -807,7 +807,7 @@ class HiddenBlock extends en.Interactive {
                                 heroCd = this._level.game.hero.cd;
                                 var333 = Math.ffloor((cast 25) * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
                                 get3 = heroCd.fastCheck.get(427819008);
-                                if (get3 == null || var333 >= get3.frames || !false) {
+                                if (get3 == null || !(var333 < get3.frames) || !false) {
                                     if (var333 <= 0.0 && get3 != null) {
                                         if (get3 != null) {
                                             heroCd.cdList.remove(get3);
@@ -850,7 +850,7 @@ class HiddenBlock extends en.Interactive {
                         } else {
                             var407 = Math.ffloor(var399 * 1000.0) / 1000.0;
                             get4 = cd3.fastCheck.get(398458880);
-                            if (get4 == null || var407 >= get4.frames || !false) {
+                            if (get4 == null || !(var407 < get4.frames) || !false) {
                                 if (var407 <= 0.0 && get4 != null) {
                                     if (get4 != null) {
                                         cd3.cdList.remove(get4);
@@ -967,7 +967,7 @@ class HiddenBlock extends en.Interactive {
             } else {
                 var46 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(452984832);
-                if (get2 == null || var46 >= get2.frames || !false) {
+                if (get2 == null || !(var46 < get2.frames) || !false) {
                     if (var46 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

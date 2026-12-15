@@ -401,7 +401,7 @@ class OrbLauncher extends en.Mob {
                 cd2 = this.cd;
                 var163 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1637875712);
-                if (get2 == null || var163 >= get2.frames || !false) {
+                if (get2 == null || !(var163 < get2.frames) || !false) {
                     if (var163 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

@@ -348,7 +348,7 @@ class LeapingDuelyst extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var90: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2103443456);
-        if (get2 == null || var90 >= get2.frames || !false) {
+        if (get2 == null || !(var90 < get2.frames) || !false) {
             if (var90 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -520,7 +520,7 @@ class LeapingDuelyst extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var39: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(2105540608);
-        if (get2 == null || var39 >= get2.frames || !false) {
+        if (get2 == null || !(var39 < get2.frames) || !false) {
             if (var39 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -616,7 +616,7 @@ class LeapingDuelyst extends en.Mob {
         var gCd: tool.Cooldown = g.cd;
         var var113: Float = Math.ffloor(cast(inf.props.triggerDelay, Float) * g.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || var113 >= get2.frames || !false) {
+        if (get2 == null || !(var113 < get2.frames) || !false) {
             if (var113 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     gCd.cdList.remove(get2);
@@ -1669,7 +1669,7 @@ class LeapingDuelyst extends en.Mob {
             var cd5: tool.Cooldown = this.cd;
             var var77: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(65011712);
-            if (get5 == null || var77 >= get5.frames || !false) {
+            if (get5 == null || !(var77 < get5.frames) || !false) {
                 if (var77 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd5.cdList.remove(get5);
@@ -1892,7 +1892,7 @@ class LeapingDuelyst extends en.Mob {
             } else {
                 var33 = Math.ffloor(var27 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2109734912);
-                if (get2 == null || var33 >= get2.frames || !false) {
+                if (get2 == null || !(var33 < get2.frames) || !false) {
                     if (var33 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1926,7 +1926,7 @@ class LeapingDuelyst extends en.Mob {
             } else {
                 var69 = Math.ffloor(var60 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(2111832064);
-                if (get3 == null || var69 >= get3.frames || !false) {
+                if (get3 == null || !(var69 < get3.frames) || !false) {
                     if (var69 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -2026,7 +2026,7 @@ class LeapingDuelyst extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var57: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2107637760);
-            if (get2 == null || var57 >= get2.frames || !false) {
+            if (get2 == null || !(var57 < get2.frames) || !false) {
                 if (var57 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2265,7 +2265,7 @@ class LeapingDuelyst extends en.Mob {
                     } else {
                         var741 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(var731);
-                        if (get4 == null || var741 >= get4.frames || !false) {
+                        if (get4 == null || !(var741 < get4.frames) || !false) {
                             if (var741 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -2347,7 +2347,7 @@ class LeapingDuelyst extends en.Mob {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd;
         var var112: Float = Math.ffloor((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var112 >= get2.frames || !false) {
+        if (get2 == null || !(var112 < get2.frames) || !false) {
             if (var112 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

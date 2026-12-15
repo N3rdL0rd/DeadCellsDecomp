@@ -86,7 +86,7 @@ class Shooter extends en.LevelTrap {
         } else {
             var var45: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(662700032);
-            if (get2 == null || var45 >= get2.frames || !false) {
+            if (get2 == null || !(var45 < get2.frames) || !false) {
                 if (var45 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

@@ -180,7 +180,7 @@ class EtheralDoor extends en.inter.Door {
             var cd2: tool.Cooldown = this.cd;
             var var47: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1983905792);
-            if (get2 == null || var47 >= get2.frames || !false) {
+            if (get2 == null || !(var47 < get2.frames) || !false) {
                 if (var47 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -467,7 +467,7 @@ class EtheralDoor extends en.inter.Door {
                 } else {
                     var34 = Math.ffloor(1.0 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1535115264);
-                    if (get2 == null || var34 >= get2.frames || !false) {
+                    if (get2 == null || !(var34 < get2.frames) || !false) {
                         if (var34 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -495,7 +495,7 @@ class EtheralDoor extends en.inter.Door {
                     cd3 = this.cd;
                     var65 = Math.ffloor((0.06 + Math.random() * 0.06) * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(413138944);
-                    if (get3 == null || var65 >= get3.frames || !false) {
+                    if (get3 == null || !(var65 < get3.frames) || !false) {
                         if (var65 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);

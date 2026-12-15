@@ -152,7 +152,7 @@ class Npc extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(228589568);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -860,7 +860,7 @@ class Npc extends en.Interactive {
             } else {
                 var710 = Math.ffloor(var702 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || var710 >= get2.frames || !false) {
+                if (get2 == null || !(var710 < get2.frames) || !false) {
                     if (var710 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1551,7 +1551,7 @@ class Npc extends en.Interactive {
             } else {
                 var710 = Math.ffloor(var702 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || var710 >= get2.frames || !false) {
+                if (get2 == null || !(var710 < get2.frames) || !false) {
                     if (var710 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

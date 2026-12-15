@@ -800,7 +800,7 @@ class Active extends Entity {
             var gCd: tool.Cooldown = g.cd;
             var var189: Float = Math.ffloor(cast(inf.props.duration, Float) * g.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-            if (get2 == null || var189 >= get2.frames || !false) {
+            if (get2 == null || !(var189 < get2.frames) || !false) {
                 if (var189 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         gCd.cdList.remove(get2);

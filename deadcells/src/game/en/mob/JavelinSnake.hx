@@ -2760,7 +2760,7 @@ class JavelinSnake extends en.Mob {
                 this_Cd = this_.cd;
                 var99 = Math.ffloor(this_.cd.baseFps * 1000.0) / 1000.0;
                 get2 = this_Cd.fastCheck.get(1920991232);
-                if (get2 == null || var99 >= get2.frames || !false) {
+                if (get2 == null || !(var99 < get2.frames) || !false) {
                     if (var99 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             this_Cd.cdList.remove(get2);

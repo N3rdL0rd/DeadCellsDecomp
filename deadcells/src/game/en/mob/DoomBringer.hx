@@ -292,7 +292,7 @@ class DoomBringer extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(708837376);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -516,7 +516,7 @@ class DoomBringer extends en.Mob {
             } else {
                 var37 = Math.ffloor(var32 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(706740224);
-                if (get2 == null || var37 >= get2.frames || !false) {
+                if (get2 == null || !(var37 < get2.frames) || !false) {
                     if (var37 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -557,7 +557,7 @@ class DoomBringer extends en.Mob {
                             }
                             var77 = Math.ffloor(var65 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
                             get4 = cd3.fastCheck.get(226492416);
-                            if (get4 == null || var77 >= get4.frames || !false) {
+                            if (get4 == null || !(var77 < get4.frames) || !false) {
                                 if (var77 <= 0.0 && get4 != null) {
                                     if (get4 != null) {
                                         cd3.cdList.remove(get4);
@@ -593,7 +593,7 @@ class DoomBringer extends en.Mob {
                             }
                             var131 = Math.ffloor(var119 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
                             get6 = cd5.fastCheck.get(226492416);
-                            if (get6 == null || var131 >= get6.frames || !false) {
+                            if (get6 == null || !(var131 < get6.frames) || !false) {
                                 if (var131 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd5.cdList.remove(get6);
@@ -629,7 +629,7 @@ class DoomBringer extends en.Mob {
                             }
                             var187 = Math.ffloor(var175 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
                             get8 = cd7.fastCheck.get(226492416);
-                            if (get8 == null || var187 >= get8.frames || !false) {
+                            if (get8 == null || !(var187 < get8.frames) || !false) {
                                 if (var187 <= 0.0 && get8 != null) {
                                     if (get8 != null) {
                                         cd7.cdList.remove(get8);
@@ -672,7 +672,7 @@ class DoomBringer extends en.Mob {
             } else {
                 var27 = Math.ffloor(var21 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(710934528);
-                if (get2 == null || var27 >= get2.frames || !false) {
+                if (get2 == null || !(var27 < get2.frames) || !false) {
                     if (var27 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -740,7 +740,7 @@ class DoomBringer extends en.Mob {
                         }
                         var38 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var38 >= get3.frames || !false) {
+                        if (get3 == null || !(var38 < get3.frames) || !false) {
                             if (var38 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -776,7 +776,7 @@ class DoomBringer extends en.Mob {
                         }
                         var90 = Math.ffloor(var78 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var90 >= get5.frames || !false) {
+                        if (get5 == null || !(var90 < get5.frames) || !false) {
                             if (var90 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -812,7 +812,7 @@ class DoomBringer extends en.Mob {
                         }
                         var146 = Math.ffloor(var134 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var146 >= get7.frames || !false) {
+                        if (get7 == null || !(var146 < get7.frames) || !false) {
                             if (var146 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -837,7 +837,7 @@ class DoomBringer extends en.Mob {
         var cd8: tool.Cooldown = this.cd;
         var var184: Float = Math.ffloor((4.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(706740224);
-        if (get8 == null || var184 >= get8.frames || !false) {
+        if (get8 == null || !(var184 < get8.frames) || !false) {
             if (var184 <= 0.0 && get8 != null) {
                 if (get8 != null) {
                     cd8.cdList.remove(get8);
@@ -896,7 +896,7 @@ class DoomBringer extends en.Mob {
                         }
                         var38 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var38 >= get3.frames || !false) {
+                        if (get3 == null || !(var38 < get3.frames) || !false) {
                             if (var38 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -932,7 +932,7 @@ class DoomBringer extends en.Mob {
                         }
                         var90 = Math.ffloor(var78 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var90 >= get5.frames || !false) {
+                        if (get5 == null || !(var90 < get5.frames) || !false) {
                             if (var90 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -968,7 +968,7 @@ class DoomBringer extends en.Mob {
                         }
                         var146 = Math.ffloor(var134 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var146 >= get7.frames || !false) {
+                        if (get7 == null || !(var146 < get7.frames) || !false) {
                             if (var146 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -993,7 +993,7 @@ class DoomBringer extends en.Mob {
         var cd8: tool.Cooldown = this.cd;
         var var184: Float = Math.ffloor((4.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(706740224);
-        if (get8 == null || var184 >= get8.frames || !false) {
+        if (get8 == null || !(var184 < get8.frames) || !false) {
             if (var184 <= 0.0 && get8 != null) {
                 if (get8 != null) {
                     cd8.cdList.remove(get8);

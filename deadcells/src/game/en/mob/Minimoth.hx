@@ -237,7 +237,7 @@ class Minimoth extends en.Mob {
                 } else {
                     var69 = Math.ffloor(var64 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var61);
-                    if (get2 == null || var69 >= get2.frames || !false) {
+                    if (get2 == null || !(var69 < get2.frames) || !false) {
                         if (var69 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -411,7 +411,7 @@ class Minimoth extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var62: Float = Math.ffloor(cast(this.rollInfo.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(595591168);
-        if (get2 == null || var62 >= get2.frames || !false) {
+        if (get2 == null || !(var62 < get2.frames) || !false) {
             if (var62 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);

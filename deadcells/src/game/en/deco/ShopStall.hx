@@ -163,7 +163,7 @@ class ShopStall extends en.Deco {
                     cd2 = this.cd;
                     var37 = Math.ffloor(120.0 / (1000.0 / this.cd.baseFps) * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(866123776);
-                    if (get2 == null || var37 >= get2.frames || !false) {
+                    if (get2 == null || !(var37 < get2.frames) || !false) {
                         if (var37 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -226,7 +226,7 @@ class ShopStall extends en.Deco {
                     cd3 = this.cd;
                     var158 = Math.ffloor(120.0 / (1000.0 / this.cd.baseFps) * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(866123776);
-                    if (get3 == null || var158 >= get3.frames || !false) {
+                    if (get3 == null || !(var158 < get3.frames) || !false) {
                         if (var158 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);

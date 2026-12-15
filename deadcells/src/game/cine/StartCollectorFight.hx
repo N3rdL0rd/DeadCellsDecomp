@@ -77,7 +77,7 @@ class StartCollectorFight extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(163577856);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -145,7 +145,7 @@ class StartCollectorFight extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(167772160);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -197,7 +197,7 @@ class StartCollectorFight extends GameCinematic {
         var bossCd: tool.Cooldown = (this).boss.cd;
         var var20: Float = Math.ffloor(99999.0 * (this).boss.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bossCd.fastCheck.get(526385152);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bossCd.cdList.remove(get2);
@@ -488,7 +488,7 @@ class StartCollectorFight extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(163577856);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -529,7 +529,7 @@ class StartCollectorFight extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(167772160);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -581,7 +581,7 @@ class StartCollectorFight extends GameCinematic {
         var bossCd: tool.Cooldown = (this).boss.cd;
         var var20: Float = Math.ffloor(99999.0 * (this).boss.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bossCd.fastCheck.get(526385152);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bossCd.cdList.remove(get2);
@@ -878,7 +878,7 @@ class StartCollectorFight extends GameCinematic {
             } else {
                 var60 = Math.ffloor(var53 * 1000.0) / 1000.0;
                 var19 = cd2._getCdObject(180355072);
-                if (var19 == null || var60 >= var19.frames || !false) {
+                if (var19 == null || !(var60 < var19.frames) || !false) {
                     if (var60 <= 0.0) {
                         if (var19 != null) {
                             cd2.cdList.remove(var19);

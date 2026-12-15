@@ -151,7 +151,7 @@ class EnemyFloatingGrenade extends en.Grenade {
             } else {
                 var48 = Math.ffloor(var43 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var48 >= get2.frames || !false) {
+                if (get2 == null || !(var48 < get2.frames) || !false) {
                     if (var48 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

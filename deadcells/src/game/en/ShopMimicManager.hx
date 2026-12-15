@@ -136,7 +136,7 @@ class ShopMimicManager extends Entity {
                 e2Cd = e2.cd;
                 var127 = Math.ffloor(99999.0 * e2.cd.baseFps * 1000.0) / 1000.0;
                 get2 = e2Cd.fastCheck.get(616562688);
-                if (get2 == null || var127 >= get2.frames || !false) {
+                if (get2 == null || !(var127 < get2.frames) || !false) {
                     if (var127 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             e2Cd.cdList.remove(get2);

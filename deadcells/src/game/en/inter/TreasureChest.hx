@@ -542,7 +542,7 @@ class TreasureChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var96: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(855638016);
-        if (get2 == null || var96 >= get2.frames || !false) {
+        if (get2 == null || !(var96 < get2.frames) || !false) {
             if (var96 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -565,7 +565,7 @@ class TreasureChest extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var var124: Float = Math.ffloor((this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(857735168);
-            if (get3 == null || var124 >= get3.frames || !false) {
+            if (get3 == null || !(var124 < get3.frames) || !false) {
                 if (var124 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -586,7 +586,7 @@ class TreasureChest extends en.Interactive {
             var cd4: tool.Cooldown = this.cd;
             var var154: Float = Math.ffloor((this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(859832320);
-            if (get4 == null || var154 >= get4.frames || !false) {
+            if (get4 == null || !(var154 < get4.frames) || !false) {
                 if (var154 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -607,7 +607,7 @@ class TreasureChest extends en.Interactive {
         var cd5: tool.Cooldown = this.cd;
         var var183: Float = Math.ffloor(0.06 * this.cd.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(861929472);
-        if (get5 == null || var183 >= get5.frames || !false) {
+        if (get5 == null || !(var183 < get5.frames) || !false) {
             if (var183 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     cd5.cdList.remove(get5);
@@ -754,7 +754,7 @@ class TreasureChest extends en.Interactive {
                 var12 *= cd3.baseFps;
                 var var85: Float = Math.ffloor(var12 * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(859832320);
-                if (get2 == null || var85 >= get2.frames || !false) {
+                if (get2 == null || !(var85 < get2.frames) || !false) {
                     if (var85 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -842,7 +842,7 @@ class TreasureChest extends en.Interactive {
                     cd4 = this.cd;
                     var248 = Math.ffloor((0.04 + Math.random() * 0.04) * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd4.fastCheck.get(859832320);
-                    if (get3 == null || var248 >= get3.frames || !false) {
+                    if (get3 == null || !(var248 < get3.frames) || !false) {
                         if (var248 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd4.cdList.remove(get3);
@@ -912,7 +912,7 @@ class TreasureChest extends en.Interactive {
                     cd5 = this.cd;
                     var368 = Math.ffloor((0.1 + Math.random() * 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd5.fastCheck.get(861929472);
-                    if (get4 == null || var368 >= get4.frames || !false) {
+                    if (get4 == null || !(var368 < get4.frames) || !false) {
                         if (var368 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd5.cdList.remove(get4);
@@ -1004,7 +1004,7 @@ class TreasureChest extends en.Interactive {
             } else {
                 var167 = Math.ffloor(var159 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var167 >= get2.frames || !false) {
+                if (get2 == null || !(var167 < get2.frames) || !false) {
                     if (var167 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1035,7 +1035,7 @@ class TreasureChest extends en.Interactive {
             } else {
                 var218 = Math.ffloor(var209 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(910163968);
-                if (get3 == null || var218 >= get3.frames || !false) {
+                if (get3 == null || !(var218 < get3.frames) || !false) {
                     if (var218 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1989,7 +1989,7 @@ class TreasureChest extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var726: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(914358272);
-            if (get2 == null || var726 >= get2.frames || !false) {
+            if (get2 == null || !(var726 < get2.frames) || !false) {
                 if (var726 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

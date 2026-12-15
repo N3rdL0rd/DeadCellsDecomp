@@ -298,7 +298,7 @@ class Hurler extends en.Mob {
         var var88: Int = 1925185536 | (this.__uid & 2097151);
         var var96: Float = Math.ffloor(99999.0 * barrel.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = barrelCd.fastCheck.get(var88);
-        if (get2 == null || var96 >= get2.frames || !false) {
+        if (get2 == null || !(var96 < get2.frames) || !false) {
             if (var96 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     barrelCd.cdList.remove(get2);
@@ -491,7 +491,7 @@ class Hurler extends en.Mob {
         var var85: Int = 1925185536 | ((switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).__uid & 2097151);
         var var91: Float = Math.ffloor(99999.0 * barrel.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = barrelCd.fastCheck.get(var85);
-        if (get2 == null || var91 >= get2.frames || !false) {
+        if (get2 == null || !(var91 < get2.frames) || !false) {
             if (var91 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     barrelCd.cdList.remove(get2);

@@ -381,7 +381,7 @@ class Eye extends en.Mob {
             } else {
                 var198 = Math.ffloor(var191 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1629487104);
-                if (get2 == null || var198 >= get2.frames || !false) {
+                if (get2 == null || !(var198 < get2.frames) || !false) {
                     if (var198 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

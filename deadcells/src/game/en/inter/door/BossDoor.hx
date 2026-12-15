@@ -41,7 +41,7 @@ class BossDoor extends en.inter.Door {
             var cd2: tool.Cooldown = this.cd;
             var var37: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(146800640);
-            if (get2 == null || var37 >= get2.frames || !false) {
+            if (get2 == null || !(var37 < get2.frames) || !false) {
                 if (var37 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -129,7 +129,7 @@ class BossDoor extends en.inter.Door {
                 } else {
                     var26 = Math.ffloor(var4 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(146800640);
-                    if (get2 == null || var26 >= get2.frames || !false) {
+                    if (get2 == null || !(var26 < get2.frames) || !false) {
                         if (var26 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

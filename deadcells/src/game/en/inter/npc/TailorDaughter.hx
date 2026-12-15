@@ -123,7 +123,7 @@ class TailorDaughter extends en.inter.Npc {
                         }
                         var44 = Math.ffloor(var21 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var44 >= get3.frames || !false) {
+                        if (get3 == null || !(var44 < get3.frames) || !false) {
                             if (var44 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -166,7 +166,7 @@ class TailorDaughter extends en.inter.Npc {
                         }
                         var113 = Math.ffloor(var101 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var113 >= get5.frames || !false) {
+                        if (get5 == null || !(var113 < get5.frames) || !false) {
                             if (var113 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -290,7 +290,7 @@ class TailorDaughter extends en.inter.Npc {
                 }
                 var82 = Math.ffloor(var26 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var82 >= get3.frames || !false) {
+                if (get3 == null || !(var82 < get3.frames) || !false) {
                     if (var82 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -331,7 +331,7 @@ class TailorDaughter extends en.inter.Npc {
         } else {
             var var47: Float = Math.ffloor(var44 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1021313024);
-            if (get2 == null || var47 >= get2.frames || !false) {
+            if (get2 == null || !(var47 < get2.frames) || !false) {
                 if (var47 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -389,7 +389,7 @@ class TailorDaughter extends en.inter.Npc {
             var cd3: Cooldown = viewport3.cd;
             var var133: Float = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0) / 1000.0;
             var var35: CdInst = cd3._getCdObject(155189248);
-            if (var35 == null || var133 >= var35.frames || !false) {
+            if (var35 == null || !(var133 < var35.frames) || !false) {
                 if (var133 <= 0.0) {
                     if (var35 != null) {
                         cd3.cdList.remove(var35);

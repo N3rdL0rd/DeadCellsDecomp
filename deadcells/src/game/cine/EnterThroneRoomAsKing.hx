@@ -294,7 +294,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(536870912);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -349,7 +349,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var var11: (Void -> Void) = () -> this.cm.signal("running");
         var var31: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
         var var13: CdInst = cd2._getCdObject(541065216);
-        if (var13 == null || var31 >= var13.frames || !false) {
+        if (var13 == null || !(var31 < var13.frames) || !false) {
             if (var31 <= 0.0) {
                 if (var13 != null) {
                     cd2.cdList.remove(var13);
@@ -430,7 +430,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(545259520);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -481,7 +481,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(549453824);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -529,7 +529,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var22: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(553648128);
-        if (var8 == null || var22 >= var8.frames || !false) {
+        if (var8 == null || !(var22 < var8.frames) || !false) {
             if (var22 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

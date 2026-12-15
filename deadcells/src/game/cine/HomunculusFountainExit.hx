@@ -78,7 +78,7 @@ class HomunculusFountainExit extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var28: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 == null || var28 >= var11.frames || !false) {
+        if (var11 == null || !(var28 < var11.frames) || !false) {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -234,7 +234,7 @@ class HomunculusFountainExit extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var28: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 == null || var28 >= var11.frames || !false) {
+        if (var11 == null || !(var28 < var11.frames) || !false) {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -315,7 +315,7 @@ class HomunculusFountainExit extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var28: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 == null || var28 >= var11.frames || !false) {
+        if (var11 == null || !(var28 < var11.frames) || !false) {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);

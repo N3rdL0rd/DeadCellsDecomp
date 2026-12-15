@@ -218,7 +218,7 @@ class Ammo extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         var var163: Float = Math.ffloor((cast 12) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(958398464);
-        if (get2 == null || var163 >= get2.frames || !false) {
+        if (get2 == null || !(var163 < get2.frames) || !false) {
             if (var163 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -585,7 +585,7 @@ class Ammo extends en.Loot {
         } else {
             var var53: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1688207360);
-            if (get2 == null || var53 >= get2.frames || !false) {
+            if (get2 == null || !(var53 < get2.frames) || !false) {
                 if (var53 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -641,7 +641,7 @@ class Ammo extends en.Loot {
                     } else {
                         var142 = Math.ffloor(var134 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(413138944);
-                        if (get3 == null || var142 >= get3.frames || !false) {
+                        if (get3 == null || !(var142 < get3.frames) || !false) {
                             if (var142 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);

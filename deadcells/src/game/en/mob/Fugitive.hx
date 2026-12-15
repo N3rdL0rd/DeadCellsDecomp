@@ -997,7 +997,7 @@ class Fugitive extends en.Mob {
                     } else {
                         var700 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(var691);
-                        if (get2 == null || var700 >= get2.frames || !false) {
+                        if (get2 == null || !(var700 < get2.frames) || !false) {
                             if (var700 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -1103,7 +1103,7 @@ class Fugitive extends en.Mob {
             } else {
                 var90 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1688207360);
-                if (get2 == null || var90 >= get2.frames || !false) {
+                if (get2 == null || !(var90 < get2.frames) || !false) {
                     if (var90 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1334,7 +1334,7 @@ class Fugitive extends en.Mob {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd;
         var var65: Float = Math.ffloor(99999.0 * (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 == null || var65 >= get2.frames || !false) {
+        if (get2 == null || !(var65 < get2.frames) || !false) {
             if (var65 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

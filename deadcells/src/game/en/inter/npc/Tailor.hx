@@ -263,7 +263,7 @@ class Tailor extends en.inter.Npc {
                 }
                 var84 = Math.ffloor(var26 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var84 >= get3.frames || !false) {
+                if (get3 == null || !(var84 < get3.frames) || !false) {
                     if (var84 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -1165,7 +1165,7 @@ class Tailor extends en.inter.Npc {
             } else {
                 var758 = Math.ffloor(var750 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(880803840);
-                if (get2 == null || var758 >= get2.frames || !false) {
+                if (get2 == null || !(var758 < get2.frames) || !false) {
                     if (var758 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

@@ -130,7 +130,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var servanteSurvivalCd2: tool.Cooldown = this.servanteSurvival.cd;
             var var190: Float = Math.ffloor(99999.0 * this.servanteSurvival.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = servanteSurvivalCd2.fastCheck.get(1042284544);
-            if (get3 == null || var190 >= get3.frames || !false) {
+            if (get3 == null || !(var190 < get3.frames) || !false) {
                 if (var190 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         servanteSurvivalCd2.cdList.remove(get3);
@@ -216,7 +216,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var servanteTacticCd2: tool.Cooldown = this.servanteTactic.cd;
             var var328: Float = Math.ffloor(99999.0 * this.servanteTactic.cd.baseFps * 1000.0) / 1000.0;
             var get7: tool.Cooldown.CdInst = servanteTacticCd2.fastCheck.get(1042284544);
-            if (get7 == null || var328 >= get7.frames || !false) {
+            if (get7 == null || !(var328 < get7.frames) || !false) {
                 if (var328 <= 0.0 && get7 != null) {
                     if (get7 != null) {
                         servanteTacticCd2.cdList.remove(get7);
@@ -518,7 +518,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         if (!servanteBrutalCd.fastCheck.exists(511705088)) {
             var var20: Float = Math.ffloor(var17 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = servanteBrutalCd.fastCheck.get(511705088);
-            if (get2 == null || var20 >= get2.frames || !false) {
+            if (get2 == null || !(var20 < get2.frames) || !false) {
                 if (var20 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         servanteBrutalCd.cdList.remove(get2);
@@ -798,7 +798,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         if (!servanteTacticCd.fastCheck.exists(511705088)) {
             var var20: Float = Math.ffloor(var17 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = servanteTacticCd.fastCheck.get(511705088);
-            if (get2 == null || var20 >= get2.frames || !false) {
+            if (get2 == null || !(var20 < get2.frames) || !false) {
                 if (var20 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         servanteTacticCd.cdList.remove(get2);
@@ -872,7 +872,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         var servanteCd2: tool.Cooldown = this.servante.cd;
         var var21: Float = Math.ffloor(this.manager.get_currentTimeInBossRoom() * servanteCd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1050673152);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     servanteCd.cdList.remove(get2);
@@ -927,7 +927,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         var servanteBrutalCd: tool.Cooldown = this.servanteBrutal.cd;
         var var20: Float = Math.ffloor(0.6 * this.servanteBrutal.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = servanteBrutalCd.fastCheck.get(618659840);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     servanteBrutalCd.cdList.remove(get2);
@@ -987,7 +987,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         var servanteSurvivalCd: tool.Cooldown = this.servanteSurvival.cd;
         var var20: Float = Math.ffloor(99999.0 * this.servanteSurvival.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = servanteSurvivalCd.fastCheck.get(1042284544);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     servanteSurvivalCd.cdList.remove(get2);
@@ -1069,7 +1069,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         var servanteTacticCd: tool.Cooldown = this.servanteTactic.cd;
         var var20: Float = Math.ffloor(99999.0 * this.servanteTactic.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = servanteTacticCd.fastCheck.get(1042284544);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     servanteTacticCd.cdList.remove(get2);

@@ -166,7 +166,7 @@ class Worm extends en.Mob {
             var151 = Math.ffloor((var142 + var145) * g.cd.baseFps * 1000.0) / 1000.0;
             fastCheck2 = gCd.fastCheck;
             get2 = gCd.fastCheck.get(369098752);
-            if (get2 == null || var151 >= get2.frames || !false) {
+            if (get2 == null || !(var151 < get2.frames) || !false) {
                 if (var151 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         gCd.cdList.remove(get2);

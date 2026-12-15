@@ -267,7 +267,7 @@ class ItemDrop extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var191: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(232783872);
-            if (get2 == null || var191 >= get2.frames || !false) {
+            if (get2 == null || !(var191 < get2.frames) || !false) {
                 if (var191 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -697,7 +697,7 @@ class ItemDrop extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(912261120);
-        if (get2 == null || var22 >= get2.frames || !false) {
+        if (get2 == null || !(var22 < get2.frames) || !false) {
             if (var22 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2933,7 +2933,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 var48 = Math.ffloor(var44 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1786773504);
-                if (get2 == null || var48 >= get2.frames || !false) {
+                if (get2 == null || !(var48 < get2.frames) || !false) {
                     if (var48 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3028,7 +3028,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 var141 = Math.ffloor(var134 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(608174080);
-                if (get3 == null || var141 >= get3.frames || !false) {
+                if (get3 == null || !(var141 < get3.frames) || !false) {
                     if (var141 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -3062,7 +3062,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 var191 = Math.ffloor(var182 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(627048448);
-                if (get4 == null || var191 >= get4.frames || !false) {
+                if (get4 == null || !(var191 < get4.frames) || !false) {
                     if (var191 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -3668,7 +3668,7 @@ class ItemDrop extends en.Interactive {
             var23 = Math.ffloor(cdBaseFps * 1000.0);
             var23 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(452984832);
-            if (get2 == null || var23 >= get2.frames || !false) {
+            if (get2 == null || !(var23 < get2.frames) || !false) {
                 if (var23 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3873,7 +3873,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 var298 = Math.ffloor(var293 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(467664896);
-                if (get3 == null || var298 >= get3.frames || !false) {
+                if (get3 == null || !(var298 < get3.frames) || !false) {
                     if (var298 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -4025,7 +4025,7 @@ class ItemDrop extends en.Interactive {
                     fastCheck2 = eCd.fastCheck;
                     get4 = eCd.fastCheck.get(467664896);
                     var443 = get4;
-                    if (var443 == null || var55 >= var443.frames || !false) {
+                    if (var443 == null || !(var55 < var443.frames) || !false) {
                         if (var55 <= 0.0 && var443 != null) {
                             if (var443 != null) {
                                 cdList2 = cast eCd.cdList;
@@ -4216,7 +4216,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 var718 = Math.ffloor(var710 * 1000.0) / 1000.0;
                 get6 = cd6.fastCheck.get(-1784676352);
-                if (get6 == null || var718 >= get6.frames || !false) {
+                if (get6 == null || !(var718 < get6.frames) || !false) {
                     if (var718 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);

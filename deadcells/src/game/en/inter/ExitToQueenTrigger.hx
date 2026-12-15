@@ -43,7 +43,7 @@ class ExitToQueenTrigger extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var28: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-            if (get2 == null || var28 >= get2.frames || !false) {
+            if (get2 == null || !(var28 < get2.frames) || !false) {
                 if (var28 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

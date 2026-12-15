@@ -76,7 +76,7 @@ class Grenade extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var131: Float = Math.ffloor(0.06 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(364904448);
-        if (get2 == null || var131 >= get2.frames || !false) {
+        if (get2 == null || !(var131 < get2.frames) || !false) {
             if (var131 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -96,7 +96,7 @@ class Grenade extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var155: Float = Math.ffloor(1.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(367001600);
-        if (get3 == null || var155 >= get3.frames || !false) {
+        if (get3 == null || !(var155 < get3.frames) || !false) {
             if (var155 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -119,7 +119,7 @@ class Grenade extends Entity {
         var cd4: tool.Cooldown = this.cd;
         var var196: Float = Math.ffloor(cast(timerS, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(369098752);
-        if (get4 == null || var196 >= get4.frames || !false) {
+        if (get4 == null || !(var196 < get4.frames) || !false) {
             if (var196 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -666,7 +666,7 @@ if (var123 <= 0.0) {
             var cd2: tool.Cooldown = this.cd;
             var var89: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(973078528);
-            if (get2 == null || var89 >= get2.frames || !false) {
+            if (get2 == null || !(var89 < get2.frames) || !false) {
                 if (var89 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -822,7 +822,7 @@ if (var123 <= 0.0) {
             var cd2: tool.Cooldown = this.cd;
             var var78: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(973078528);
-            if (get2 == null || var78 >= get2.frames || !false) {
+            if (get2 == null || !(var78 < get2.frames) || !false) {
                 if (var78 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -977,7 +977,7 @@ if (var123 <= 0.0) {
             var cd2: tool.Cooldown = this.cd;
             var var85: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(973078528);
-            if (get2 == null || var85 >= get2.frames || !false) {
+            if (get2 == null || !(var85 < get2.frames) || !false) {
                 if (var85 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1449,7 +1449,7 @@ if (var123 <= 0.0) {
                 var12 = Math.ffloor(var535 * 1000.0);
                 var12 /= 1000.0;
                 get2 = cd2.fastCheck.get(975175680);
-                if (get2 == null || var12 >= get2.frames || !false) {
+                if (get2 == null || !(var12 < get2.frames) || !false) {
                     if (var12 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1484,7 +1484,7 @@ if (var123 <= 0.0) {
                 var12 = Math.ffloor(var567 * 1000.0);
                 var12 /= 1000.0;
                 get5 = cd3.fastCheck.get(977272832);
-                if (get5 == null || var12 >= get5.frames || !false) {
+                if (get5 == null || !(var12 < get5.frames) || !false) {
                     if (var12 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd3.cdList.remove(get5);
@@ -1516,7 +1516,7 @@ if (var123 <= 0.0) {
             var12 = 1000.0;
             var var614: Float = var613 / 1000.0;
             var get6: tool.Cooldown.CdInst = cd4.fastCheck.get(973078528);
-            if (get6 == null || var614 >= get6.frames || !false) {
+            if (get6 == null || !(var614 < get6.frames) || !false) {
                 if (var614 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         cd4.cdList.remove(get6);

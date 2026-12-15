@@ -30,7 +30,7 @@ class HeavyTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var27: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(966787072);
-        if (get2 == null || var27 >= get2.frames || !false) {
+        if (get2 == null || !(var27 < get2.frames) || !false) {
             if (var27 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -164,7 +164,7 @@ class HeavyTurret extends en.active.Turret {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1958739968);
-            if (get2 == null || var19 >= get2.frames || !false) {
+            if (get2 == null || !(var19 < get2.frames) || !false) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -206,7 +206,7 @@ class HeavyTurret extends en.active.Turret {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1960837120);
-            if (get2 == null || var19 >= get2.frames || !false) {
+            if (get2 == null || !(var19 < get2.frames) || !false) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -307,7 +307,7 @@ class HeavyTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var117: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var117 >= get2.frames || !false) {
+        if (get2 == null || !(var117 < get2.frames) || !false) {
             if (var117 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -290,7 +290,7 @@ class HandBase extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(188743680);
-        if (get2 == null || var22 >= get2.frames || !false) {
+        if (get2 == null || !(var22 < get2.frames) || !false) {
             if (var22 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -650,7 +650,7 @@ class HandBase extends en.Mob {
                 } else {
                     var64 = Math.ffloor(var59 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var56);
-                    if (get2 == null || var64 >= get2.frames || !false) {
+                    if (get2 == null || !(var64 < get2.frames) || !false) {
                         if (var64 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -699,7 +699,7 @@ class HandBase extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(144703488);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -742,7 +742,7 @@ class HandBase extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1080033280);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -785,7 +785,7 @@ class HandBase extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var34: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1075838976);
-        if (get2 == null || var34 >= get2.frames || !false) {
+        if (get2 == null || !(var34 < get2.frames) || !false) {
             if (var34 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -864,7 +864,7 @@ class HandBase extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var27: Float = Math.ffloor(inf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1086324736);
-        if (get2 == null || var27 >= get2.frames || !false) {
+        if (get2 == null || !(var27 < get2.frames) || !false) {
             if (var27 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -953,7 +953,7 @@ class HandBase extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1067450368);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1117,7 +1117,7 @@ class HandBase extends en.Mob {
                 } else {
                     var92 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var85);
-                    if (get2 == null || var92 >= get2.frames || !false) {
+                    if (get2 == null || !(var92 < get2.frames) || !false) {
                         if (var92 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -1207,7 +1207,7 @@ class HandBase extends en.Mob {
                 } else {
                     var84 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var77);
-                    if (get2 == null || var84 >= get2.frames || !false) {
+                    if (get2 == null || !(var84 < get2.frames) || !false) {
                         if (var84 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -1339,7 +1339,7 @@ class HandBase extends en.Mob {
                     var6 = Math.ffloor(var112 * 1000.0);
                     var6 /= 1000.0;
                     get2 = cd2.fastCheck.get(-1610612736);
-                    if (get2 == null || var6 >= get2.frames || !false) {
+                    if (get2 == null || !(var6 < get2.frames) || !false) {
                         if (var6 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1374,7 +1374,7 @@ class HandBase extends en.Mob {
                     var19 = Math.ffloor(var138 * 1000.0);
                     var19 /= 1000.0;
                     get3 = cd3.fastCheck.get(-1608515584);
-                    if (get3 == null || var19 >= get3.frames || !false) {
+                    if (get3 == null || !(var19 < get3.frames) || !false) {
                         if (var19 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -1406,7 +1406,7 @@ class HandBase extends en.Mob {
                     var24 = Math.ffloor(var167 * 1000.0);
                     var24 /= 1000.0;
                     get4 = cd4.fastCheck.get(-1606418432);
-                    if (get4 == null || var24 >= get4.frames || !false) {
+                    if (get4 == null || !(var24 < get4.frames) || !false) {
                         if (var24 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -1437,7 +1437,7 @@ class HandBase extends en.Mob {
                     var36 = Math.ffloor(var195 * 1000.0);
                     var36 /= 1000.0;
                     get5 = cd5.fastCheck.get(-1608515584);
-                    if (get5 == null || var36 >= get5.frames || !false) {
+                    if (get5 == null || !(var36 < get5.frames) || !false) {
                         if (var36 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -1485,7 +1485,7 @@ class HandBase extends en.Mob {
             } else {
                 var249 = Math.ffloor(var39 * 1000.0) / 1000.0;
                 get6 = cd6.fastCheck.get(-1604321280);
-                if (get6 == null || var249 >= get6.frames || !false) {
+                if (get6 == null || !(var249 < get6.frames) || !false) {
                     if (var249 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);
@@ -1562,7 +1562,7 @@ class HandBase extends en.Mob {
                 var42 = Math.ffloor(var363 * 1000.0);
                 var42 /= 1000.0;
                 get7 = cd7.fastCheck.get(-1608515584);
-                if (get7 == null || var42 >= get7.frames || !false) {
+                if (get7 == null || !(var42 < get7.frames) || !false) {
                     if (var42 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd7.cdList.remove(get7);
@@ -1604,7 +1604,7 @@ class HandBase extends en.Mob {
                 } else {
                     var452 = Math.ffloor(var443 * 1000.0) / 1000.0;
                     get8 = cd8.fastCheck.get(-1602224128);
-                    if (get8 == null || var452 >= get8.frames || !false) {
+                    if (get8 == null || !(var452 < get8.frames) || !false) {
                         if (var452 <= 0.0 && get8 != null) {
                             if (get8 != null) {
                                 cd8.cdList.remove(get8);
@@ -1636,7 +1636,7 @@ class HandBase extends en.Mob {
                 } else {
                     var502 = Math.ffloor(var493 * 1000.0) / 1000.0;
                     get9 = cd9.fastCheck.get(897581056);
-                    if (get9 == null || var502 >= get9.frames || !false) {
+                    if (get9 == null || !(var502 < get9.frames) || !false) {
                         if (var502 <= 0.0 && get9 != null) {
                             if (get9 != null) {
                                 cd9.cdList.remove(get9);
@@ -1732,7 +1732,7 @@ class HandBase extends en.Mob {
                 var cd2: tool.Cooldown = this.cd;
                 var var66: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1084227584);
-                if (get2 == null || var66 >= get2.frames || !false) {
+                if (get2 == null || !(var66 < get2.frames) || !false) {
                     if (var66 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2328,7 +2328,7 @@ class HandBase extends en.Mob {
         var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd;
         var var38: Float = Math.ffloor(Math.POSITIVE_INFINITY * (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1082130432);
-        if (get3 == null || var38 >= get3.frames || !false) {
+        if (get3 == null || !(var38 < get3.frames) || !false) {
             if (var38 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);

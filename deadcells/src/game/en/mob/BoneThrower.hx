@@ -534,7 +534,7 @@ class BoneThrower extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var62: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(562036736);
-        if (get2 == null || var62 >= get2.frames || !false) {
+        if (get2 == null || !(var62 < get2.frames) || !false) {
             if (var62 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1041,7 +1041,7 @@ class BoneThrower extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var25: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1723858944);
-        if (get2 == null || var25 >= get2.frames || !false) {
+        if (get2 == null || !(var25 < get2.frames) || !false) {
             if (var25 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

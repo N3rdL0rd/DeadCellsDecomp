@@ -305,7 +305,7 @@ class StandardTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var122: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var122 >= get2.frames || !false) {
+        if (get2 == null || !(var122 < get2.frames) || !false) {
             if (var122 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -758,7 +758,7 @@ class StandardTurret extends en.active.Turret {
         var cd3: tool.Cooldown = this.cd;
         var var534: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1879048192);
-        if (get3 == null || var534 >= get3.frames || !false) {
+        if (get3 == null || !(var534 < get3.frames) || !false) {
             if (var534 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -860,7 +860,7 @@ class StandardTurret extends en.active.Turret {
             }
             var var618: Float = Math.ffloor(cast(var92.props.effectCharge, Float) * cd5.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(966787072);
-            if (get4 == null || var618 >= get4.frames || !false) {
+            if (get4 == null || !(var618 < get4.frames) || !false) {
                 if (var618 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -887,7 +887,7 @@ class StandardTurret extends en.active.Turret {
             }
             var var656: Float = Math.ffloor(var644 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
             var get6: tool.Cooldown.CdInst = cd6.fastCheck.get(-1876951040);
-            if (get6 == null || var656 >= get6.frames || !false) {
+            if (get6 == null || !(var656 < get6.frames) || !false) {
                 if (var656 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         cd6.cdList.remove(get6);
@@ -1039,7 +1039,7 @@ class StandardTurret extends en.active.Turret {
             var cd2: tool.Cooldown = this.cd;
             var var48: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1879048192);
-            if (get2 == null || var48 >= get2.frames || !false) {
+            if (get2 == null || !(var48 < get2.frames) || !false) {
                 if (var48 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

@@ -298,7 +298,7 @@ class Hero extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(450887680);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -603,7 +603,7 @@ class Hero extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var67: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(773849088);
-        if (get2 == null || var67 >= get2.frames || !false) {
+        if (get2 == null || !(var67 < get2.frames) || !false) {
             if (var67 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1102,7 +1102,7 @@ class Hero extends Entity {
             } else {
                 var62 = Math.ffloor(var58 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(247463936);
-                if (get2 == null || var62 >= get2.frames || !false) {
+                if (get2 == null || !(var62 < get2.frames) || !false) {
                     if (var62 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1148,7 +1148,7 @@ class Hero extends Entity {
             } else {
                 var49 = Math.ffloor(var44 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(249561088);
-                if (get2 == null || var49 >= get2.frames || !false) {
+                if (get2 == null || !(var49 < get2.frames) || !false) {
                     if (var49 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1832,7 +1832,7 @@ class Hero extends Entity {
         if (!cd2.fastCheck.exists(469762048)) {
             var var38: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(469762048);
-            if (get2 == null || var38 >= get2.frames || !false) {
+            if (get2 == null || !(var38 < get2.frames) || !false) {
                 if (var38 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -5669,7 +5669,7 @@ this.applyHudLockFade();
         var var8: Float = Math.ffloor(0.65 * this.cd.baseFps * 1000.0);
         var8 /= 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1581252608);
-        if (get2 == null || var8 >= get2.frames || !false) {
+        if (get2 == null || !(var8 < get2.frames) || !false) {
             if (var8 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -5700,7 +5700,7 @@ this.applyHudLockFade();
             var8 = Math.ffloor(1.1 * this.cd.baseFps * 1000.0);
             var8 /= 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(var95);
-            if (get3 == null || var8 >= get3.frames || !false) {
+            if (get3 == null || !(var8 < get3.frames) || !false) {
                 if (var8 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -5722,7 +5722,7 @@ this.applyHudLockFade();
             var8 = Math.ffloor(1.1 * this.cd.baseFps * 1000.0);
             var8 /= 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(var118);
-            if (get4 == null || var8 >= get4.frames || !false) {
+            if (get4 == null || !(var8 < get4.frames) || !false) {
                 if (var8 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -5868,7 +5868,7 @@ this.applyHudLockFade();
                 cd7 = this.cd;
                 var404 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get7 = cd7.fastCheck.get(1589641216);
-                if (get7 == null || var404 >= get7.frames || !false) {
+                if (get7 == null || !(var404 < get7.frames) || !false) {
                     if (var404 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd7.cdList.remove(get7);
@@ -6006,7 +6006,7 @@ this.applyHudLockFade();
                     } else {
                         var54 = Math.ffloor(var48 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(765460480);
-                        if (get2 == null || var54 >= get2.frames || !false) {
+                        if (get2 == null || !(var54 < get2.frames) || !false) {
                             if (var54 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -6317,7 +6317,7 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown = this.cd;
         var var83: Float = Math.ffloor(15.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(681574400);
-        if (get2 == null || var83 >= get2.frames || !false) {
+        if (get2 == null || !(var83 < get2.frames) || !false) {
             if (var83 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -6415,7 +6415,7 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(671088640);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -6435,7 +6435,7 @@ this.applyHudLockFade();
         var cd3: tool.Cooldown = this.cd;
         var var67: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1583349760);
-        if (get3 == null || var67 >= get3.frames || !false) {
+        if (get3 == null || !(var67 < get3.frames) || !false) {
             if (var67 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -6504,7 +6504,7 @@ this.applyHudLockFade();
                 } else {
                     var102 = Math.ffloor(var95 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(765460480);
-                    if (get2 == null || var102 >= get2.frames || !false) {
+                    if (get2 == null || !(var102 < get2.frames) || !false) {
                         if (var102 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -6550,7 +6550,7 @@ this.applyHudLockFade();
                 cd3 = this.cd;
                 var160 = Math.ffloor(1.0 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(767557632);
-                if (get3 == null || var160 >= get3.frames || !false) {
+                if (get3 == null || !(var160 < get3.frames) || !false) {
                     if (var160 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -6608,7 +6608,7 @@ this.applyHudLockFade();
             var cd2: tool.Cooldown = this.cd;
             var var35: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(767557632);
-            if (get2 == null || var35 >= get2.frames || !false) {
+            if (get2 == null || !(var35 < get2.frames) || !false) {
                 if (var35 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -6652,7 +6652,7 @@ this.applyHudLockFade();
             var cd2: tool.Cooldown = this.cd;
             var var29: Float = Math.ffloor(99999.0 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(767557632);
-            if (get2 == null || var29 >= get2.frames || !false) {
+            if (get2 == null || !(var29 < get2.frames) || !false) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -7064,7 +7064,7 @@ this.applyHudLockFade();
                 fastCheck2 = cd2.fastCheck;
                 get2 = cd2.fastCheck.get(-1761607680);
                 var32 = get2;
-                if (var32 == null || var168 >= var32.frames || !false) {
+                if (var32 == null || !(var168 < var32.frames) || !false) {
                     if (var168 <= 0.0 && var32 != null) {
                         if (var32 != null) {
                             cdList2 = cast cd2.cdList;
@@ -8366,7 +8366,7 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown = this.cd;
         var var60: Float = Math.ffloor(this.get_infos().props.rallyLossTick * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1832910848);
-        if (get2 == null || var60 >= get2.frames || !false) {
+        if (get2 == null || !(var60 < get2.frames) || !false) {
             if (var60 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -8390,7 +8390,7 @@ this.applyHudLockFade();
             var cd3: tool.Cooldown = this.cd;
             var var88: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1759510528);
-            if (get3 == null || var88 >= get3.frames || !false) {
+            if (get3 == null || !(var88 < get3.frames) || !false) {
                 if (var88 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -8663,7 +8663,7 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown = this.cd;
         var var41: Float = Math.ffloor((sec + 0.05) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || var41 >= get2.frames || !false) {
+        if (get2 == null || !(var41 < get2.frames) || !false) {
             if (var41 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -9188,7 +9188,7 @@ this.applyHudLockFade();
             var cd2: tool.Cooldown = this.cd;
             var var54: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1753219072);
-            if (get2 == null || var54 >= get2.frames || !false) {
+            if (get2 == null || !(var54 < get2.frames) || !false) {
                 if (var54 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -10171,7 +10171,7 @@ this.applyHudLockFade();
                     } else {
                         var202 = Math.ffloor(var195 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(362807296);
-                        if (get2 == null || var202 >= get2.frames || !false) {
+                        if (get2 == null || !(var202 < get2.frames) || !false) {
                             if (var202 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -10490,7 +10490,7 @@ this.applyHudLockFade();
             var cd2: tool.Cooldown = this.cd;
             var var709: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(362807296);
-            if (get2 == null || var709 >= get2.frames || !false) {
+            if (get2 == null || !(var709 < get2.frames) || !false) {
                 if (var709 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -11067,7 +11067,7 @@ this.applyHudLockFade();
                             cd5 = this.cd;
                             var572 = Math.ffloor(99.0 * this.cd.baseFps * 1000.0) / 1000.0;
                             get5 = cd5.fastCheck.get(-1860173824);
-                            if (get5 == null || var572 >= get5.frames || !false) {
+                            if (get5 == null || !(var572 < get5.frames) || !false) {
                                 if (var572 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cd5.cdList.remove(get5);
@@ -11223,7 +11223,7 @@ this.applyHudLockFade();
                             cd6 = this.cd;
                             var852 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                             get6 = cd6.fastCheck.get(-1855979520);
-                            if (get6 == null || var852 >= get6.frames || !false) {
+                            if (get6 == null || !(var852 < get6.frames) || !false) {
                                 if (var852 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd6.cdList.remove(get6);
@@ -11373,7 +11373,7 @@ this.applyHudLockFade();
                     cd7 = this.cd;
                     var1183 = Math.ffloor(99.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     get7 = cd7.fastCheck.get(-1860173824);
-                    if (get7 == null || var1183 >= get7.frames || !false) {
+                    if (get7 == null || !(var1183 < get7.frames) || !false) {
                         if (var1183 <= 0.0 && get7 != null) {
                             if (get7 != null) {
                                 cd7.cdList.remove(get7);
@@ -11397,7 +11397,7 @@ this.applyHudLockFade();
                         cd8 = this.cd;
                         var1236 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                         get8 = cd8.fastCheck.get(-1855979520);
-                        if (get8 == null || var1236 >= get8.frames || !false) {
+                        if (get8 == null || !(var1236 < get8.frames) || !false) {
                             if (var1236 <= 0.0 && get8 != null) {
                                 if (get8 != null) {
                                     cd8.cdList.remove(get8);
@@ -12068,7 +12068,7 @@ this.applyHudLockFade();
                 cd2 = this.cd;
                 var170 = Math.ffloor(0.13 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1835008000);
-                if (get2 == null || var170 >= get2.frames || !false) {
+                if (get2 == null || !(var170 < get2.frames) || !false) {
                     if (var170 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -15969,7 +15969,7 @@ this.applyHudLockFade();
             var cd2: tool.Cooldown = this.cd;
             var var44: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(220200960);
-            if (get2 == null || var44 >= get2.frames || !false) {
+            if (get2 == null || !(var44 < get2.frames) || !false) {
                 if (var44 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -16016,7 +16016,7 @@ this.applyHudLockFade();
         var cd3: tool.Cooldown = this.cd;
         var var40: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1587544064);
-        if (get3 == null || var40 >= get3.frames || !false) {
+        if (get3 == null || !(var40 < get3.frames) || !false) {
             if (var40 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -16060,7 +16060,7 @@ this.applyHudLockFade();
             }
             var var46: Float = Math.ffloor(var12 / this.cd.baseFps * 0.6 * cd2.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(44040192);
-            if (get3 == null || var46 >= get3.frames || !false) {
+            if (get3 == null || !(var46 < get3.frames) || !false) {
                 if (var46 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -16125,7 +16125,7 @@ this.applyHudLockFade();
             }
             var var125: Float = Math.ffloor(var113 / this.cd.baseFps * 0.8 * cd5.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(44040192);
-            if (get5 == null || var125 >= get5.frames || !false) {
+            if (get5 == null || !(var125 < get5.frames) || !false) {
                 if (var125 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd4.cdList.remove(get5);
@@ -16182,7 +16182,7 @@ this.applyHudLockFade();
         var var32: Int = 1256194048 | (this.dir & 2097151);
         var var38: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(var32);
-        if (get3 == null || var38 >= get3.frames || !false) {
+        if (get3 == null || !(var38 < get3.frames) || !false) {
             if (var38 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -16204,7 +16204,7 @@ this.applyHudLockFade();
             var cd4: tool.Cooldown = this.cd;
             var var76: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1824522240);
-            if (get4 == null || var76 >= get4.frames || !false) {
+            if (get4 == null || !(var76 < get4.frames) || !false) {
                 if (var76 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -16399,7 +16399,7 @@ this.applyHudLockFade();
                             } else {
                                 var258 = Math.ffloor(var252 * 1000.0) / 1000.0;
                                 get2 = cd2.fastCheck.get(-1822425088);
-                                if (get2 == null || var258 >= get2.frames || !false) {
+                                if (get2 == null || !(var258 < get2.frames) || !false) {
                                     if (var258 <= 0.0 && get2 != null) {
                                         if (get2 != null) {
                                             cd2.cdList.remove(get2);
@@ -16478,7 +16478,7 @@ this.applyHudLockFade();
                             cd3 = this.cd;
                             var419 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
                             get3 = cd3.fastCheck.get(1373634560);
-                            if (get3 == null || var419 >= get3.frames || !false) {
+                            if (get3 == null || !(var419 < get3.frames) || !false) {
                                 if (var419 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd3.cdList.remove(get3);
@@ -16602,7 +16602,7 @@ this.applyHudLockFade();
         var cd3: tool.Cooldown = this.cd;
         var var39: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(538968064);
-        if (get3 == null || var39 >= get3.frames || !false) {
+        if (get3 == null || !(var39 < get3.frames) || !false) {
             if (var39 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -16667,7 +16667,7 @@ this.applyHudLockFade();
             var18 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0);
             var18 /= 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(538968064);
-            if (get3 == null || var18 >= get3.frames || !false) {
+            if (get3 == null || !(var18 < get3.frames) || !false) {
                 if (var18 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -16747,7 +16747,7 @@ this.applyHudLockFade();
             var cd4: tool.Cooldown = this.cd;
             var var131: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1843396608);
-            if (get4 == null || var131 >= get4.frames || !false) {
+            if (get4 == null || !(var131 < get4.frames) || !false) {
                 if (var131 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -16798,7 +16798,7 @@ this.applyHudLockFade();
         var cd3: tool.Cooldown = this.cd;
         var var34: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(736100352);
-        if (get3 == null || var34 >= get3.frames || !false) {
+        if (get3 == null || !(var34 < get3.frames) || !false) {
             if (var34 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -17172,7 +17172,7 @@ this.applyHudLockFade();
             var cd2: tool.Cooldown = this.cd;
             var var563: Float = Math.ffloor(dur * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1809842176);
-            if (get2 == null || var563 >= get2.frames || !false) {
+            if (get2 == null || !(var563 < get2.frames) || !false) {
                 if (var563 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -18465,7 +18465,7 @@ this.applyHudLockFade();
                         var44 = 3.0;
                         var604 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(222298112);
-                        if (get2 == null || var604 >= get2.frames || !false) {
+                        if (get2 == null || !(var604 < get2.frames) || !false) {
                             if (var604 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -18777,7 +18777,7 @@ this.applyHudLockFade();
                         var74 = 1000.0;
                         var1104 = var1103 / 1000.0;
                         get3 = cd3.fastCheck.get(222298112);
-                        if (get3 == null || var1104 >= get3.frames || !false) {
+                        if (get3 == null || !(var1104 < get3.frames) || !false) {
                             if (var1104 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -19303,7 +19303,7 @@ this.applyHudLockFade();
             var85 = Math.ffloor(var85);
             var85 /= 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(734003200);
-            if (get4 == null || var85 >= get4.frames || !false) {
+            if (get4 == null || !(var85 < get4.frames) || !false) {
                 if (var85 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -21302,7 +21302,7 @@ this.applyHudLockFade();
                     cd5 = this.cd;
                     var5320 = Math.ffloor(d1 * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(-1839202304);
-                    if (get5 == null || var5320 >= get5.frames || !false) {
+                    if (get5 == null || !(var5320 < get5.frames) || !false) {
                         if (var5320 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -21839,7 +21839,7 @@ this.applyHudLockFade();
                 cd6 = this.cd;
                 var6239 = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
                 get6 = cd6.fastCheck.get(736100352);
-                if (get6 == null || var6239 >= get6.frames || !false) {
+                if (get6 == null || !(var6239 < get6.frames) || !false) {
                     if (var6239 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);
@@ -23049,7 +23049,7 @@ this.applyHudLockFade();
             } else {
                 var227 = Math.ffloor(2.0 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1568669696);
-                if (get2 == null || var227 >= get2.frames || !false) {
+                if (get2 == null || !(var227 < get2.frames) || !false) {
                     if (var227 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -23106,7 +23106,7 @@ this.applyHudLockFade();
             } else {
                 var283 = Math.ffloor(var276 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1570766848);
-                if (get3 == null || var283 >= get3.frames || !false) {
+                if (get3 == null || !(var283 < get3.frames) || !false) {
                     if (var283 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -23236,7 +23236,7 @@ this.applyHudLockFade();
             } else {
                 var406 = Math.ffloor(var398 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(423624704);
-                if (get4 == null || var406 >= get4.frames || !false) {
+                if (get4 == null || !(var406 < get4.frames) || !false) {
                     if (var406 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -23660,7 +23660,7 @@ this.applyHudLockFade();
                 cd5 = this.cd;
                 var1018 = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * this.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd5.fastCheck.get(1572864000);
-                if (get5 == null || var1018 >= get5.frames || !false) {
+                if (get5 == null || !(var1018 < get5.frames) || !false) {
                     if (var1018 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd5.cdList.remove(get5);
@@ -23693,7 +23693,7 @@ this.applyHudLockFade();
                 } else {
                     var1061 = Math.ffloor(var1055 * 1000.0) / 1000.0;
                     get6 = cd6.fastCheck.get(1574961152);
-                    if (get6 == null || var1061 >= get6.frames || !false) {
+                    if (get6 == null || !(var1061 < get6.frames) || !false) {
                         if (var1061 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd6.cdList.remove(get6);
@@ -23913,7 +23913,7 @@ this.applyHudLockFade();
                     } else {
                         var145 = Math.ffloor(var138 * 1000.0) / 1000.0;
                         get2 = eCd.fastCheck.get(-1751121920);
-                        if (get2 == null || var145 >= get2.frames || !false) {
+                        if (get2 == null || !(var145 < get2.frames) || !false) {
                             if (var145 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     eCd.cdList.remove(get2);
@@ -25740,7 +25740,7 @@ this.applyHudLockFade();
                     var18 = Math.ffloor(3.0 * this.cd.baseFps * 1000.0);
                     var18 /= 1000.0;
                     get2 = cd3.fastCheck.get(-1830813696);
-                    if (get2 == null || var18 >= get2.frames || !false) {
+                    if (get2 == null || !(var18 < get2.frames) || !false) {
                         if (var18 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd3.cdList.remove(get2);
@@ -25768,7 +25768,7 @@ this.applyHudLockFade();
                     var18 = Math.ffloor((var954 / this.cd.baseFps - 0.9) * cd5.baseFps * 1000.0);
                     var18 /= 1000.0;
                     get4 = cd4.fastCheck.get(-1828716544);
-                    if (get4 == null || var18 >= get4.frames || !false) {
+                    if (get4 == null || !(var18 < get4.frames) || !false) {
                         if (var18 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -25927,7 +25927,7 @@ this.applyHudLockFade();
                         var19 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0);
                         var19 /= 1000.0;
                         get5 = cd6.fastCheck.get(1258291200);
-                        if (get5 == null || var19 >= get5.frames || !false) {
+                        if (get5 == null || !(var19 < get5.frames) || !false) {
                             if (var19 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd6.cdList.remove(get5);
@@ -25951,7 +25951,7 @@ this.applyHudLockFade();
                         var19 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0);
                         var19 /= 1000.0;
                         get6 = cd7.fastCheck.get(1260388352);
-                        if (get6 == null || var19 >= get6.frames || !false) {
+                        if (get6 == null || !(var19 < get6.frames) || !false) {
                             if (var19 <= 0.0 && get6 != null) {
                                 if (get6 != null) {
                                     cd7.cdList.remove(get6);
@@ -25986,7 +25986,7 @@ this.applyHudLockFade();
             var18 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0);
             var18 /= 1000.0;
             var get7: tool.Cooldown.CdInst = cd8.fastCheck.get(-1826619392);
-            if (get7 == null || var18 >= get7.frames || !false) {
+            if (get7 == null || !(var18 < get7.frames) || !false) {
                 if (var18 <= 0.0 && get7 != null) {
                     if (get7 != null) {
                         cd8.cdList.remove(get7);
@@ -26244,7 +26244,7 @@ this.applyHudLockFade();
             var18 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0);
             var18 /= 1000.0;
             var get8: tool.Cooldown.CdInst = cd9.fastCheck.get(var5);
-            if (get8 == null || var18 >= get8.frames || !false) {
+            if (get8 == null || !(var18 < get8.frames) || !false) {
                 if (var18 <= 0.0 && get8 != null) {
                     if (get8 != null) {
                         cd9.cdList.remove(get8);
@@ -26275,7 +26275,7 @@ this.applyHudLockFade();
                 var18 = Math.ffloor(0.65 * this.cd.baseFps * 1000.0);
                 var18 /= 1000.0;
                 get9 = cd10.fastCheck.get(var5);
-                if (get9 == null || var18 >= get9.frames || !false) {
+                if (get9 == null || !(var18 < get9.frames) || !false) {
                     if (var18 <= 0.0 && get9 != null) {
                         if (get9 != null) {
                             cd10.cdList.remove(get9);
@@ -26300,7 +26300,7 @@ this.applyHudLockFade();
                     var18 = Math.ffloor(var18);
                     var18 /= 1000.0;
                     get10 = cd11.fastCheck.get(-1828716544);
-                    if (get10 == null || var18 >= get10.frames || !false) {
+                    if (get10 == null || !(var18 < get10.frames) || !false) {
                         if (var18 <= 0.0 && get10 != null) {
                             if (get10 != null) {
                                 cd11.cdList.remove(get10);
@@ -26391,7 +26391,7 @@ this.applyHudLockFade();
             var21 = Math.ffloor(1.1 * this.cd.baseFps * 1000.0);
             var21 /= 1000.0;
             var get11: tool.Cooldown.CdInst = cd12.fastCheck.get(1090519040);
-            if (get11 == null || var21 >= get11.frames || !false) {
+            if (get11 == null || !(var21 < get11.frames) || !false) {
                 if (var21 <= 0.0 && get11 != null) {
                     if (get11 != null) {
                         cd12.cdList.remove(get11);
@@ -26414,7 +26414,7 @@ this.applyHudLockFade();
             var21 = Math.ffloor(0.8 * this.cd.baseFps * 1000.0);
             var21 /= 1000.0;
             var get12: tool.Cooldown.CdInst = cd13.fastCheck.get(1090519040);
-            if (get12 == null || var21 >= get12.frames || !false) {
+            if (get12 == null || !(var21 < get12.frames) || !false) {
                 if (var21 <= 0.0 && get12 != null) {
                     if (get12 != null) {
                         cd13.cdList.remove(get12);
@@ -26508,7 +26508,7 @@ this.applyHudLockFade();
             var21 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0);
             var21 /= 1000.0;
             var get13: tool.Cooldown.CdInst = cd14.fastCheck.get(-1841299456);
-            if (get13 == null || var21 >= get13.frames || !false) {
+            if (get13 == null || !(var21 < get13.frames) || !false) {
                 if (var21 <= 0.0 && get13 != null) {
                     if (get13 != null) {
                         cd14.cdList.remove(get13);
@@ -26767,7 +26767,7 @@ this.applyHudLockFade();
             var76 = Math.ffloor(0.35 * this.cd.baseFps * 1000.0);
             var76 /= 1000.0;
             var get14: tool.Cooldown.CdInst = cd15.fastCheck.get(1562378240);
-            if (get14 == null || var76 >= get14.frames || !false) {
+            if (get14 == null || !(var76 < get14.frames) || !false) {
                 if (var76 <= 0.0 && get14 != null) {
                     if (get14 != null) {
                         cd15.cdList.remove(get14);
@@ -27236,7 +27236,7 @@ this.applyHudLockFade();
                                     var83 /= 1000.0;
                                     get15 = cd16.fastCheck.get(1235222528);
                                     var2618 = get15;
-                                    if (var2618 == null || var83 >= var2618.frames || !false) {
+                                    if (var2618 == null || !(var83 < var2618.frames) || !false) {
                                         if (var83 <= 0.0 && var2618 != null) {
                                             if (var2618 != null) {
                                                 cdList2 = cast cd16.cdList;
@@ -27423,7 +27423,7 @@ this.applyHudLockFade();
                     var135 = Math.ffloor(var2783 * 1000.0);
                     var135 /= 1000.0;
                     get16 = cd18.fastCheck.get(-1820327936);
-                    if (get16 == null || var135 >= get16.frames || !false) {
+                    if (get16 == null || !(var135 < get16.frames) || !false) {
                         if (var135 <= 0.0 && get16 != null) {
                             if (get16 != null) {
                                 cd18.cdList.remove(get16);
@@ -27553,7 +27553,7 @@ this.applyHudLockFade();
                 } else {
                     var2909 = Math.ffloor(var2904 * 1000.0) / 1000.0;
                     get17 = cd19.fastCheck.get(-1818230784);
-                    if (get17 == null || var2909 >= get17.frames || !false) {
+                    if (get17 == null || !(var2909 < get17.frames) || !false) {
                         if (var2909 <= 0.0 && get17 != null) {
                             if (get17 != null) {
                                 cd19.cdList.remove(get17);
@@ -27609,7 +27609,7 @@ this.applyHudLockFade();
             } else {
                 var2975 = Math.ffloor(var2967 * 1000.0) / 1000.0;
                 get18 = cd20.fastCheck.get(-1816133632);
-                if (get18 == null || var2975 >= get18.frames || !false) {
+                if (get18 == null || !(var2975 < get18.frames) || !false) {
                     if (var2975 <= 0.0 && get18 != null) {
                         if (get18 != null) {
                             cd20.cdList.remove(get18);
@@ -28037,7 +28037,7 @@ this.applyHudLockFade();
             var167 = Math.ffloor(0.2 * viewport2.cd.baseFps * 1000.0);
             var167 /= 1000.0;
             var var180: CdInst = cd2._getCdObject(557842432);
-            if (var180 == null || var167 >= var180.frames || !false) {
+            if (var180 == null || !(var167 < var180.frames) || !false) {
                 if (var167 <= 0.0) {
                     if (var180 != null) {
                         cd2.cdList.remove(var180);
@@ -28069,7 +28069,7 @@ this.applyHudLockFade();
             var167 = Math.ffloor(0.2 * viewport2.cd.baseFps * 1000.0);
             var167 /= 1000.0;
             var var3505: CdInst = cd21._getCdObject(717225984);
-            if (var3505 == null || var167 >= var3505.frames || !false) {
+            if (var3505 == null || !(var167 < var3505.frames) || !false) {
                 if (var167 <= 0.0) {
                     if (var3505 != null) {
                         cd21.cdList.remove(var3505);
@@ -28105,7 +28105,7 @@ this.applyHudLockFade();
             var167 = Math.ffloor(0.2 * viewport3.cd.baseFps * 1000.0);
             var167 /= 1000.0;
             var var3541: CdInst = cd22._getCdObject(557842432);
-            if (var3541 == null || var167 >= var3541.frames || !false) {
+            if (var3541 == null || !(var167 < var3541.frames) || !false) {
                 if (var167 <= 0.0) {
                     if (var3541 != null) {
                         cd22.cdList.remove(var3541);
@@ -28138,7 +28138,7 @@ this.applyHudLockFade();
             var167 /= 1000.0;
             var67 = 562036736;
             var var3573: CdInst = cd23._getCdObject(562036736);
-            if (var3573 == null || var167 >= var3573.frames || !false) {
+            if (var3573 == null || !(var167 < var3573.frames) || !false) {
                 if (var167 <= 0.0) {
                     if (var3573 != null) {
                         cd23.cdList.remove(var3573);
@@ -28174,7 +28174,7 @@ this.applyHudLockFade();
             var167 = Math.ffloor(this.cameraTiltDelay * this.cd.baseFps * 1000.0);
             var167 /= 1000.0;
             var get19: tool.Cooldown.CdInst = cd24.fastCheck.get(-1814036480);
-            if (get19 == null || var167 >= get19.frames || !false) {
+            if (get19 == null || !(var167 < get19.frames) || !false) {
                 if (var167 <= 0.0 && get19 != null) {
                     if (get19 != null) {
                         cd24.cdList.remove(get19);
@@ -28196,7 +28196,7 @@ this.applyHudLockFade();
             var167 /= 1000.0;
             var67 = -1811939328;
             var get20: tool.Cooldown.CdInst = cd25.fastCheck.get(-1811939328);
-            if (get20 == null || var167 >= get20.frames || !false) {
+            if (get20 == null || !(var167 < get20.frames) || !false) {
                 if (var167 <= 0.0 && get20 != null) {
                     if (get20 != null) {
                         cd25.cdList.remove(get20);
@@ -28418,7 +28418,7 @@ this.applyHudLockFade();
                 var169 = Math.ffloor(0.2 * viewport5.cd.baseFps * 1000.0);
                 var169 /= 1000.0;
                 var3908 = cd29._getCdObject(557842432);
-                if (var3908 == null || var169 >= var3908.frames || !false) {
+                if (var3908 == null || !(var169 < var3908.frames) || !false) {
                     if (var169 <= 0.0) {
                         if (var3908 != null) {
                             cd29.cdList.remove(var3908);
@@ -28450,7 +28450,7 @@ this.applyHudLockFade();
                 var169 = Math.ffloor(0.2 * viewport5.cd.baseFps * 1000.0);
                 var169 /= 1000.0;
                 var3941 = cd30._getCdObject(562036736);
-                if (var3941 == null || var169 >= var3941.frames || !false) {
+                if (var3941 == null || !(var169 < var3941.frames) || !false) {
                     if (var169 <= 0.0) {
                         if (var3941 != null) {
                             cd30.cdList.remove(var3941);
@@ -28484,7 +28484,7 @@ this.applyHudLockFade();
             var169 = Math.ffloor(this.cameraTiltDelay * this.cd.baseFps * 1000.0);
             var169 /= 1000.0;
             var get21: tool.Cooldown.CdInst = cd31.fastCheck.get(-1814036480);
-            if (get21 == null || var169 >= get21.frames || !false) {
+            if (get21 == null || !(var169 < get21.frames) || !false) {
                 if (var169 <= 0.0 && get21 != null) {
                     if (get21 != null) {
                         cd31.cdList.remove(get21);
@@ -28582,7 +28582,7 @@ this.applyHudLockFade();
             } else {
                 var4039 = Math.ffloor(var4032 * 1000.0) / 1000.0;
                 get22 = cd32.fastCheck.get(-1807745024);
-                if (get22 == null || var4039 >= get22.frames || !false) {
+                if (get22 == null || !(var4039 < get22.frames) || !false) {
                     if (var4039 <= 0.0 && get22 != null) {
                         if (get22 != null) {
                             cd32.cdList.remove(get22);
@@ -28673,7 +28673,7 @@ this.applyHudLockFade();
         } else {
             var var4322: Float = Math.ffloor(var4313 * 1000.0) / 1000.0;
             var get23: tool.Cooldown.CdInst = cd33.fastCheck.get(-1805647872);
-            if (get23 == null || var4322 >= get23.frames || !false) {
+            if (get23 == null || !(var4322 < get23.frames) || !false) {
                 if (var4322 <= 0.0 && get23 != null) {
                     if (get23 != null) {
                         cd33.cdList.remove(get23);
@@ -29353,7 +29353,7 @@ this.applyHudLockFade();
             } else {
                 var5014 = Math.ffloor(var5005 * 1000.0) / 1000.0;
                 get24 = cd34.fastCheck.get(-1803550720);
-                if (get24 == null || var5014 >= get24.frames || !false) {
+                if (get24 == null || !(var5014 < get24.frames) || !false) {
                     if (var5014 <= 0.0 && get24 != null) {
                         if (get24 != null) {
                             cd34.cdList.remove(get24);
@@ -29388,7 +29388,7 @@ this.applyHudLockFade();
                 } else {
                     var5068 = Math.ffloor(var5059 * 1000.0) / 1000.0;
                     var5072 = var5055.fastCheck.get(-1801453568);
-                    if (var5072 == null || var5068 >= var5072.frames || !false) {
+                    if (var5072 == null || !(var5068 < var5072.frames) || !false) {
                         if (var5068 <= 0.0 && var5072 != null) {
                             if (var5072 != null) {
                                 var5055.cdList.remove(var5072);
@@ -29419,7 +29419,7 @@ this.applyHudLockFade();
             } else {
                 var5068 = Math.ffloor(var5059 * 1000.0) / 1000.0;
                 var5072 = var5055.fastCheck.get(-1801453568);
-                if (var5072 == null || var5068 >= var5072.frames || !false) {
+                if (var5072 == null || !(var5068 < var5072.frames) || !false) {
                     if (var5068 <= 0.0 && var5072 != null) {
                         if (var5072 != null) {
                             var5055.cdList.remove(var5072);
@@ -29485,7 +29485,7 @@ this.applyHudLockFade();
                 cd35 = this.cd;
                 var5199 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get25 = cd35.fastCheck.get(333447168);
-                if (get25 == null || var5199 >= get25.frames || !false) {
+                if (get25 == null || !(var5199 < get25.frames) || !false) {
                     if (var5199 <= 0.0 && get25 != null) {
                         if (get25 != null) {
                             cd35.cdList.remove(get25);
@@ -29505,7 +29505,7 @@ this.applyHudLockFade();
                 cd36 = this.cd;
                 var5228 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                 get26 = cd36.fastCheck.get(335544320);
-                if (get26 == null || var5228 >= get26.frames || !false) {
+                if (get26 == null || !(var5228 < get26.frames) || !false) {
                     if (var5228 <= 0.0 && get26 != null) {
                         if (get26 != null) {
                             cd36.cdList.remove(get26);
@@ -29531,7 +29531,7 @@ this.applyHudLockFade();
                 } else {
                     var5262 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get27 = cd37.fastCheck.get(337641472);
-                    if (get27 == null || var5262 >= get27.frames || !false) {
+                    if (get27 == null || !(var5262 < get27.frames) || !false) {
                         if (var5262 <= 0.0 && get27 != null) {
                             if (get27 != null) {
                                 cd37.cdList.remove(get27);
@@ -29591,7 +29591,7 @@ this.applyHudLockFade();
             } else {
                 var5364 = Math.ffloor(var5356 * 1000.0) / 1000.0;
                 get29 = cd39.fastCheck.get(-1799356416);
-                if (get29 == null || var5364 >= get29.frames || !false) {
+                if (get29 == null || !(var5364 < get29.frames) || !false) {
                     if (var5364 <= 0.0 && get29 != null) {
                         if (get29 != null) {
                             cd39.cdList.remove(get29);
@@ -30388,7 +30388,7 @@ this.applyHudLockFade();
                 } else {
                     var6255 = Math.ffloor(var6246 * 1000.0) / 1000.0;
                     get31 = cd41.fastCheck.get(-1797259264);
-                    if (get31 == null || var6255 >= get31.frames || !false) {
+                    if (get31 == null || !(var6255 < get31.frames) || !false) {
                         if (var6255 <= 0.0 && get31 != null) {
                             if (get31 != null) {
                                 cd41.cdList.remove(get31);
@@ -30453,7 +30453,7 @@ this.applyHudLockFade();
                 } else {
                     var6354 = Math.ffloor(var6345 * 1000.0) / 1000.0;
                     get32 = cd42.fastCheck.get(-1795162112);
-                    if (get32 == null || var6354 >= get32.frames || !false) {
+                    if (get32 == null || !(var6354 < get32.frames) || !false) {
                         if (var6354 <= 0.0 && get32 != null) {
                             if (get32 != null) {
                                 cd42.cdList.remove(get32);
@@ -30984,7 +30984,7 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown = this.cd;
         var var51: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1107296256);
-        if (get2 == null || var51 >= get2.frames || !false) {
+        if (get2 == null || !(var51 < get2.frames) || !false) {
             if (var51 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -31069,7 +31069,7 @@ this.applyHudLockFade();
         var gCd: tool.Cooldown = g.cd;
         var var147: Float = Math.ffloor(cast(inf.props.duration, Float) * g.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get3 == null || var147 >= get3.frames || !false) {
+        if (get3 == null || !(var147 < get3.frames) || !false) {
             if (var147 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     gCd.cdList.remove(get3);

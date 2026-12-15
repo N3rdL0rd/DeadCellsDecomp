@@ -122,7 +122,7 @@ class S_ZombieFly extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor((1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -233,7 +233,7 @@ class S_ZombieFly extends en.Mob {
                         cd2 = this.cd;
                         var52 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(650117120);
-                        if (get2 == null || var52 >= get2.frames || !false) {
+                        if (get2 == null || !(var52 < get2.frames) || !false) {
                             if (var52 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -289,7 +289,7 @@ class S_ZombieFly extends en.Mob {
                     cd4 = this.cd;
                     var229 = Math.ffloor((1.5 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(645922816);
-                    if (get4 == null || var229 >= get4.frames || !false) {
+                    if (get4 == null || !(var229 < get4.frames) || !false) {
                         if (var229 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);

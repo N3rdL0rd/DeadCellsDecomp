@@ -289,7 +289,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lDispCd: Cooldown = this._level.lDisp.cd;
         var var40: Float = Math.ffloor(2.0 * this._level.lDisp.cd.baseFps * 1000.0) / 1000.0;
         var var19: CdInst = lDispCd._getCdObject(423624704);
-        if (var19 == null || var40 >= var19.frames || !false) {
+        if (var19 == null || !(var40 < var19.frames) || !false) {
             if (var40 <= 0.0) {
                 if (var19 != null) {
                     lDispCd.cdList.remove(var19);
@@ -320,7 +320,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lDispCd2: Cooldown = this._level.lDisp.cd;
         var var87: Float = Math.ffloor(99999.0 * this._level.lDisp.cd.baseFps * 1000.0) / 1000.0;
         var var90: CdInst = lDispCd2._getCdObject(260046848);
-        if (var90 == null || var87 >= var90.frames || !false) {
+        if (var90 == null || !(var87 < var90.frames) || !false) {
             if (var87 <= 0.0) {
                 if (var90 != null) {
                     lDispCd2.cdList.remove(var90);
@@ -352,7 +352,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var nemesisTargetCd: tool.Cooldown = this.nemesisTarget.cd;
             var var136: Float = Math.ffloor(99999.0 * this.nemesisTarget.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = nemesisTargetCd.fastCheck.get(1063256064);
-            if (get2 == null || var136 >= get2.frames || !false) {
+            if (get2 == null || !(var136 < get2.frames) || !false) {
                 if (var136 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         nemesisTargetCd.cdList.remove(get2);
@@ -748,7 +748,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var156: Float = Math.ffloor(cast(inf2.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(33554432);
-        if (get2 == null || var156 >= get2.frames || !false) {
+        if (get2 == null || !(var156 < get2.frames) || !false) {
             if (var156 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -768,7 +768,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var186: Float = Math.ffloor(cast(inf2.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(-1533018112);
-        if (get4 == null || var186 >= get4.frames || !false) {
+        if (get4 == null || !(var186 < get4.frames) || !false) {
             if (var186 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd3.cdList.remove(get4);
@@ -845,7 +845,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var68 = Math.ffloor(var63 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var60);
-                    if (get2 == null || var68 >= get2.frames || !false) {
+                    if (get2 == null || !(var68 < get2.frames) || !false) {
                         if (var68 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -3056,7 +3056,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var27: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1740636160);
-            if (get2 == null || var27 >= get2.frames || !false) {
+            if (get2 == null || !(var27 < get2.frames) || !false) {
                 if (var27 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3387,7 +3387,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     fastCheck2 = bulletCd.fastCheck;
                     var12 = bulletCd.fastCheck.get(1402994688);
                     var36 = var12;
-                    if (var36 == null || var19 >= var36.frames || !false) {
+                    if (var36 == null || !(var19 < var36.frames) || !false) {
                         if (var19 <= 0.0 && var36 != null) {
                             if (var36 != null) {
                                 bulletCd.cdList.remove(var36);
@@ -3543,7 +3543,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         var514 = Math.ffloor(var508 * 1000.0) / 1000.0;
                         get4 = bulletCd4.fastCheck.get(-1528823808);
-                        if (get4 == null || var514 >= get4.frames || !false) {
+                        if (get4 == null || !(var514 < get4.frames) || !false) {
                             if (var514 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     bulletCd4.cdList.remove(get4);
@@ -3753,7 +3753,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = focusedGrenade2.cd;
         var var53: Float = Math.ffloor(99999.0 * focusedGrenade2.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(369098752);
-        if (get2 == null || var53 >= get2.frames || !false) {
+        if (get2 == null || !(var53 < get2.frames) || !false) {
             if (var53 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -4640,7 +4640,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 focusedActiveCd = this.focusedActive.cd;
                 var30 = Math.ffloor(this.focusedActive.cd.baseFps * 1000.0) / 1000.0;
                 get2 = focusedActiveCd.fastCheck.get(1872756736);
-                if (get2 == null || var30 >= get2.frames || !false) {
+                if (get2 == null || !(var30 < get2.frames) || !false) {
                     if (var30 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             focusedActiveCd.cdList.remove(get2);
@@ -4850,7 +4850,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var154: Float = Math.ffloor(var149 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = focusedPetCd.fastCheck.get(-1522532352);
-            if (get2 == null || var154 >= get2.frames || !false) {
+            if (get2 == null || !(var154 < get2.frames) || !false) {
                 if (var154 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         focusedPetCd.cdList.remove(get2);
@@ -4918,7 +4918,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var305: Float = Math.ffloor(var297 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = focusedPetCd2.fastCheck.get(-1528823808);
-            if (get3 == null || var305 >= get3.frames || !false) {
+            if (get3 == null || !(var305 < get3.frames) || !false) {
                 if (var305 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         focusedPetCd2.cdList.remove(get3);
@@ -5586,7 +5586,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var34: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1520435200);
-            if (get2 == null || var34 >= get2.frames || !false) {
+            if (get2 == null || !(var34 < get2.frames) || !false) {
                 if (var34 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -5994,7 +5994,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var699 = Math.ffloor(var690 * 1000.0) / 1000.0;
                     get2 = o1Cd.fastCheck.get(-1530920960);
-                    if (get2 == null || var699 >= get2.frames || !false) {
+                    if (get2 == null || !(var699 < get2.frames) || !false) {
                         if (var699 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 o1Cd.cdList.remove(get2);
@@ -6024,7 +6024,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cd2 = this.cd;
                     var730 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(591396864);
-                    if (get3 == null || var730 >= get3.frames || !false) {
+                    if (get3 == null || !(var730 < get3.frames) || !false) {
                         if (var730 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);
@@ -6204,7 +6204,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cBulletCd: tool.Cooldown = cBullet.cd;
         var var156: Float = Math.ffloor(99999.0 * cBullet.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cBulletCd.fastCheck.get(1512046592);
-        if (get2 == null || var156 >= get2.frames || !false) {
+        if (get2 == null || !(var156 < get2.frames) || !false) {
             if (var156 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cBulletCd.cdList.remove(get2);
@@ -6437,7 +6437,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(35651584);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -7179,7 +7179,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd2 = this.cd;
                 var101 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1518338048);
-                if (get2 == null || var101 >= get2.frames || !false) {
+                if (get2 == null || !(var101 < get2.frames) || !false) {
                     if (var101 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -7341,7 +7341,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var326 = Math.ffloor(cast(this._infos.props.duration, Float) / ((this.bossLevel + 1) / 2.0) * cd4.baseFps * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(-1516240896);
-                        if (get3 == null || var326 >= get3.frames || !false) {
+                        if (get3 == null || !(var326 < get3.frames) || !false) {
                             if (var326 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -7485,7 +7485,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = Math.ffloor((t > 0.0 ? t : 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1526726656);
-        if (get2 == null || var22 >= get2.frames || !false) {
+        if (get2 == null || !(var22 < get2.frames) || !false) {
             if (var22 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -7563,7 +7563,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var163: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1753219072);
-            if (get2 == null || var163 >= get2.frames || !false) {
+            if (get2 == null || !(var163 < get2.frames) || !false) {
                 if (var163 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -8528,7 +8528,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(duration * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1757413376);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -8554,7 +8554,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(0.04 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1757413376);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -8625,7 +8625,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var60: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1405091840);
-        if (get2 == null || var60 >= get2.frames || !false) {
+        if (get2 == null || !(var60 < get2.frames) || !false) {
             if (var60 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -8662,7 +8662,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var102: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1514143744);
-            if (get3 == null || var102 >= get3.frames || !false) {
+            if (get3 == null || !(var102 < get3.frames) || !false) {
                 if (var102 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -8802,7 +8802,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
             var var55: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-            if (get2 == null || var55 >= get2.frames || !false) {
+            if (get2 == null || !(var55 < get2.frames) || !false) {
                 if (var55 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
@@ -9152,7 +9152,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var263: Float = Math.ffloor((3.0 + Math.random() * 12.0) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1558183936);
-            if (get2 == null || var263 >= get2.frames || !false) {
+            if (get2 == null || !(var263 < get2.frames) || !false) {
                 if (var263 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -9296,7 +9296,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var589: Float = Math.ffloor(var581 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1023410176);
-            if (get3 == null || var589 >= get3.frames || !false) {
+            if (get3 == null || !(var589 < get3.frames) || !false) {
                 if (var589 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         var84 = cd3.cdList.remove(get3);
@@ -9607,7 +9607,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var1145: Float = Math.ffloor(var1138 * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1029701632);
-            if (get4 == null || var1145 >= get4.frames || !false) {
+            if (get4 == null || !(var1145 < get4.frames) || !false) {
                 if (var1145 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         var99 = cd4.cdList.remove(get4);
@@ -10001,7 +10001,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var141 = Math.ffloor(var8 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1858076672);
-                if (get2 == null || var141 >= get2.frames || !false) {
+                if (get2 == null || !(var141 < get2.frames) || !false) {
                     if (var141 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -10045,7 +10045,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var181 = Math.ffloor(var8 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-1507852288);
-                if (get3 == null || var181 >= get3.frames || !false) {
+                if (get3 == null || !(var181 < get3.frames) || !false) {
                     if (var181 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -10108,7 +10108,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var281 = Math.ffloor(var273 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(-1505755136);
-                if (get4 == null || var281 >= get4.frames || !false) {
+                if (get4 == null || !(var281 < get4.frames) || !false) {
                     if (var281 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -10385,7 +10385,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd2 = this.cd;
                 var75 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1512046592);
-                if (get2 == null || var75 >= get2.frames || !false) {
+                if (get2 == null || !(var75 < get2.frames) || !false) {
                     if (var75 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -10427,7 +10427,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var148: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1524629504);
-            if (get3 == null || var148 >= get3.frames || !false) {
+            if (get3 == null || !(var148 < get3.frames) || !false) {
                 if (var148 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -12467,7 +12467,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var164 = Math.ffloor(var159 * 1000.0) / 1000.0;
                     get2 = focusedGrenadeCd.fastCheck.get(-1528823808);
-                    if (get2 == null || var164 >= get2.frames || !false) {
+                    if (get2 == null || !(var164 < get2.frames) || !false) {
                         if (var164 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 focusedGrenadeCd.cdList.remove(get2);
@@ -12808,7 +12808,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1589641216);
-            if (get2 == null || var35 >= get2.frames || !false) {
+            if (get2 == null || !(var35 < get2.frames) || !false) {
                 if (var35 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

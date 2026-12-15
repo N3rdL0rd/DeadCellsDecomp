@@ -96,7 +96,7 @@ class AspectMaster extends en.inter.Npc {
                     }
                     var57 = Math.ffloor(var27 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
                     get4 = cd3.fastCheck.get(226492416);
-                    if (get4 == null || var57 >= get4.frames || !false) {
+                    if (get4 == null || !(var57 < get4.frames) || !false) {
                         if (var57 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd3.cdList.remove(get4);
@@ -139,7 +139,7 @@ class AspectMaster extends en.inter.Npc {
         var cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1017118720);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -239,7 +239,7 @@ class AspectMaster extends en.inter.Npc {
                         }
                         var42 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var42 >= get3.frames || !false) {
+                        if (get3 == null || !(var42 < get3.frames) || !false) {
                             if (var42 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -275,7 +275,7 @@ class AspectMaster extends en.inter.Npc {
                         }
                         var94 = Math.ffloor(var82 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var94 >= get5.frames || !false) {
+                        if (get5 == null || !(var94 < get5.frames) || !false) {
                             if (var94 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -311,7 +311,7 @@ class AspectMaster extends en.inter.Npc {
                         }
                         var150 = Math.ffloor(var138 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var150 >= get7.frames || !false) {
+                        if (get7 == null || !(var150 < get7.frames) || !false) {
                             if (var150 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);

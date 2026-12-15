@@ -488,7 +488,7 @@ class Anchor extends en.Bullet {
         var var28: Int = 956301312 | (e.__uid & 2097151);
         var var33: Float = Math.ffloor(this.hitFrequency * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var28);
-        if (get2 == null || var33 >= get2.frames || !false) {
+        if (get2 == null || !(var33 < get2.frames) || !false) {
             if (var33 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -531,7 +531,7 @@ class Anchor extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(375390208);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

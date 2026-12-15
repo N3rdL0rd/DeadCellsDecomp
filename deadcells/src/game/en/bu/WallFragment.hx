@@ -112,7 +112,7 @@ class WallFragment extends en.Bullet {
         } else {
             var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2092957696);
-            if (get2 == null || var22 >= get2.frames || !false) {
+            if (get2 == null || !(var22 < get2.frames) || !false) {
                 if (var22 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

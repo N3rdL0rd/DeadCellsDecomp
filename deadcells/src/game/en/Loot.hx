@@ -179,7 +179,7 @@ class Loot extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var54: Float = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || var54 >= get2.frames || !false) {
+        if (get2 == null || !(var54 < get2.frames) || !false) {
             if (var54 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -201,7 +201,7 @@ class Loot extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var85: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(377487360);
-        if (get3 == null || var85 >= get3.frames || !false) {
+        if (get3 == null || !(var85 < get3.frames) || !false) {
             if (var85 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -249,7 +249,7 @@ class Loot extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -336,7 +336,7 @@ class Loot extends Entity {
                 } else {
                     var72 = Math.ffloor(var65 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(463470592);
-                    if (get2 == null || var72 >= get2.frames || !false) {
+                    if (get2 == null || !(var72 < get2.frames) || !false) {
                         if (var72 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -370,7 +370,7 @@ class Loot extends Entity {
                     } else {
                         var109 = Math.ffloor(var100 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(463470592);
-                        if (get3 == null || var109 >= get3.frames || !false) {
+                        if (get3 == null || !(var109 < get3.frames) || !false) {
                             if (var109 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -450,7 +450,7 @@ class Loot extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(457179136);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

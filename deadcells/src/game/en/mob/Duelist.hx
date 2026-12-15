@@ -307,7 +307,7 @@ class Duelist extends en.Mob {
             var arg0Cd: tool.Cooldown = this.cd;
             var var241: Float = Math.ffloor(cast(this.backDashInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1170210816);
-            if (get2 == null || var241 >= get2.frames || !false) {
+            if (get2 == null || !(var241 < get2.frames) || !false) {
                 if (var241 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -327,7 +327,7 @@ class Duelist extends en.Mob {
             var aTargetCd: tool.Cooldown = this.aTarget.cd;
             var var268: Float = Math.ffloor(1.5 * this.aTarget.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = aTargetCd.fastCheck.get(1105199104);
-            if (get3 == null || var268 >= get3.frames || !false) {
+            if (get3 == null || !(var268 < get3.frames) || !false) {
                 if (var268 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         aTargetCd.cdList.remove(get3);
@@ -348,7 +348,7 @@ class Duelist extends en.Mob {
             var arg0Cd2: tool.Cooldown = this.cd;
             var var297: Float = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1939865600);
-            if (get4 == null || var297 >= get4.frames || !false) {
+            if (get4 == null || !(var297 < get4.frames) || !false) {
                 if (var297 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         arg0Cd2.cdList.remove(get4);
@@ -538,7 +538,7 @@ class Duelist extends en.Mob {
             } else {
                 var47 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1941962752);
-                if (get2 == null || var47 >= get2.frames || !false) {
+                if (get2 == null || !(var47 < get2.frames) || !false) {
                     if (var47 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

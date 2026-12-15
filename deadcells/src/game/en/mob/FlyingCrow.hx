@@ -157,7 +157,7 @@ class FlyingCrow extends en.Mob {
                     eCd = e.cd;
                     var193 = Math.ffloor(cd * e.cd.baseFps * 1000.0) / 1000.0;
                     get2 = eCd.fastCheck.get(1155530752);
-                    if (get2 == null || var193 >= get2.frames || !false) {
+                    if (get2 == null || !(var193 < get2.frames) || !false) {
                         if (var193 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 eCd.cdList.remove(get2);
@@ -239,7 +239,7 @@ class FlyingCrow extends en.Mob {
         } else {
             var var26: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(377487360);
-            if (get2 == null || var26 >= get2.frames || !false) {
+            if (get2 == null || !(var26 < get2.frames) || !false) {
                 if (var26 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

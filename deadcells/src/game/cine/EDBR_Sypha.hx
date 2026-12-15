@@ -57,7 +57,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         var cd2: Cooldown = curLevelViewport.cd;
         var var27: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(226492416);
-        if (var11 == null || var27 >= var11.frames || !false) {
+        if (var11 == null || !(var27 < var11.frames) || !false) {
             if (var27 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);

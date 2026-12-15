@@ -343,7 +343,7 @@ class CemeteryGraveCave extends en.Interactive {
         var byCd: tool.Cooldown = by.cd;
         var var18: Float = Math.ffloor(0.15 * by.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = byCd.fastCheck.get(538968064);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     byCd.cdList.remove(get2);
@@ -397,7 +397,7 @@ class CemeteryGraveCave extends en.Interactive {
         var byCd: tool.Cooldown = by.cd;
         var var18: Float = Math.ffloor(0.15 * by.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = byCd.fastCheck.get(538968064);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     byCd.cdList.remove(get2);

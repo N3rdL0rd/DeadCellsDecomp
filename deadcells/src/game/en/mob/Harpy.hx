@@ -471,7 +471,7 @@ class Harpy extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor((1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1173,7 +1173,7 @@ class Harpy extends en.Mob {
             } else {
                 var40 = Math.ffloor(var37 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1715470336);
-                if (get2 == null || var40 >= get2.frames || !false) {
+                if (get2 == null || !(var40 < get2.frames) || !false) {
                     if (var40 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1299,7 +1299,7 @@ class Harpy extends en.Mob {
                 cd2 = this.cd;
                 var112 = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(648019968);
-                if (get2 == null || var112 >= get2.frames || !false) {
+                if (get2 == null || !(var112 < get2.frames) || !false) {
                     if (var112 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1343,7 +1343,7 @@ class Harpy extends en.Mob {
                             cd3 = this.cd;
                             var230 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
                             get3 = cd3.fastCheck.get(650117120);
-                            if (get3 == null || var230 >= get3.frames || !false) {
+                            if (get3 == null || !(var230 < get3.frames) || !false) {
                                 if (var230 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd3.cdList.remove(get3);
@@ -1383,7 +1383,7 @@ class Harpy extends en.Mob {
                     cd5 = this.cd;
                     var335 = Math.ffloor((1.2 + Math.random() * 1.3) * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(645922816);
-                    if (get5 == null || var335 >= get5.frames || !false) {
+                    if (get5 == null || !(var335 < get5.frames) || !false) {
                         if (var335 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -1545,7 +1545,7 @@ class Harpy extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1719664640);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1614,7 +1614,7 @@ class Harpy extends en.Mob {
                 } else {
                     var96 = Math.ffloor(var90 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(var87);
-                    if (get2 == null || var96 >= get2.frames || !false) {
+                    if (get2 == null || !(var96 < get2.frames) || !false) {
                         if (var96 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

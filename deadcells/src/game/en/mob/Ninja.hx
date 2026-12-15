@@ -413,7 +413,7 @@ class Ninja extends en.Mob {
             var arg0Cd: tool.Cooldown = this.cd;
             var var81: Float = Math.ffloor(1.33 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-2103443456);
-            if (get2 == null || var81 >= get2.frames || !false) {
+            if (get2 == null || !(var81 < get2.frames) || !false) {
                 if (var81 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -443,7 +443,7 @@ class Ninja extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var39: Float = Math.ffloor((0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2099249152);
-        if (get2 == null || var39 >= get2.frames || !false) {
+        if (get2 == null || !(var39 < get2.frames) || !false) {
             if (var39 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -609,7 +609,7 @@ class Ninja extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var114: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2095054848);
-            if (get2 == null || var114 >= get2.frames || !false) {
+            if (get2 == null || !(var114 < get2.frames) || !false) {
                 if (var114 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -835,7 +835,7 @@ class Ninja extends en.Mob {
                     } else {
                         var161 = Math.ffloor(var153 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(-2092957696);
-                        if (get2 == null || var161 >= get2.frames || !false) {
+                        if (get2 == null || !(var161 < get2.frames) || !false) {
                             if (var161 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);

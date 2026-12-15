@@ -1063,7 +1063,7 @@ class GiantDeath4 extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var pivot3: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(813694976);
-        if (var8 == null || pivot3 >= var8.frames || !false) {
+        if (var8 == null || !(pivot3 < var8.frames) || !false) {
             if (pivot3 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

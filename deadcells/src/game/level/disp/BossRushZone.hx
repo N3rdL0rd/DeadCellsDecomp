@@ -486,7 +486,7 @@ class BossRushZone extends BiomeDisp {
             } else {
                 var51 = Math.ffloor(var48 * 1000.0) / 1000.0;
                 var22 = cd2._getCdObject(var47);
-                if (var22 == null || var51 >= var22.frames || !false) {
+                if (var22 == null || !(var51 < var22.frames) || !false) {
                     if (var51 <= 0.0) {
                         if (var22 != null) {
                             cd2.cdList.remove(var22);

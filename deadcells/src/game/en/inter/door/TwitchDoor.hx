@@ -62,7 +62,7 @@ class TwitchDoor extends en.inter.Door {
                 }
                 var39 = Math.ffloor(var20 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var39 >= get3.frames || !false) {
+                if (get3 == null || !(var39 < get3.frames) || !false) {
                     if (var39 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -104,7 +104,7 @@ class TwitchDoor extends en.inter.Door {
         } else {
             var var29: Float = Math.ffloor(var26 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1002438656);
-            if (get2 == null || var29 >= get2.frames || !false) {
+            if (get2 == null || !(var29 < get2.frames) || !false) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

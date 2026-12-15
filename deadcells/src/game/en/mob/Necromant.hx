@@ -715,7 +715,7 @@ class Necromant extends en.Mob {
             } else {
                 var25 = Math.ffloor(var21 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1900019712);
-                if (get2 == null || var25 >= get2.frames || !false) {
+                if (get2 == null || !(var25 < get2.frames) || !false) {
                     if (var25 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

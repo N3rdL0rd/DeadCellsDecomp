@@ -626,7 +626,7 @@ class Exit extends en.Interactive {
             } else {
                 var29 = Math.ffloor(var25 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(895483904);
-                if (get2 == null || var29 >= get2.frames || !false) {
+                if (get2 == null || !(var29 < get2.frames) || !false) {
                     if (var29 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -898,7 +898,7 @@ class Exit extends en.Interactive {
             } else {
                 var283 = Math.ffloor(var276 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(901775360);
-                if (get2 == null || var283 >= get2.frames || !false) {
+                if (get2 == null || !(var283 < get2.frames) || !false) {
                     if (var283 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

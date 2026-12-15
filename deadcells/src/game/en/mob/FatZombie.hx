@@ -643,7 +643,7 @@ class FatZombie extends en.Mob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).cd;
         var var64: Float = Math.ffloor(cast(duration, Float) * (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var64 >= get2.frames || !false) {
+        if (get2 == null || !(var64 < get2.frames) || !false) {
             if (var64 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

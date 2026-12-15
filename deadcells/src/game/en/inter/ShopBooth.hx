@@ -736,7 +736,7 @@ class ShopBooth extends en.Interactive {
             } else {
                 var87 = Math.ffloor(var80 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var87 >= get2.frames || !false) {
+                if (get2 == null || !(var87 < get2.frames) || !false) {
                     if (var87 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -766,7 +766,7 @@ class ShopBooth extends en.Interactive {
                 } else {
                     var127 = Math.ffloor(var119 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(627048448);
-                    if (get3 == null || var127 >= get3.frames || !false) {
+                    if (get3 == null || !(var127 < get3.frames) || !false) {
                         if (var127 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -841,7 +841,7 @@ class ShopBooth extends en.Interactive {
                     itemDropCd = itemDrop.cd;
                     var52 = Math.ffloor(99999.0 * itemDrop.cd.baseFps * 1000.0) / 1000.0;
                     get2 = itemDropCd.fastCheck.get(425721856);
-                    if (get2 == null || var52 >= get2.frames || !false) {
+                    if (get2 == null || !(var52 < get2.frames) || !false) {
                         if (var52 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 itemDropCd.cdList.remove(get2);
@@ -878,7 +878,7 @@ class ShopBooth extends en.Interactive {
                 } else {
                     var84 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(629145600);
-                    if (get3 == null || var84 >= get3.frames || !false) {
+                    if (get3 == null || !(var84 < get3.frames) || !false) {
                         if (var84 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);
@@ -988,7 +988,7 @@ class ShopBooth extends en.Interactive {
             } else {
                 var19 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(452984832);
-                if (get2 == null || var19 >= get2.frames || !false) {
+                if (get2 == null || !(var19 < get2.frames) || !false) {
                     if (var19 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

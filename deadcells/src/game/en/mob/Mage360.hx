@@ -735,7 +735,7 @@ class Mage360 extends en.Mob {
         } else {
             var var44: Float = Math.ffloor(var39 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2134900736);
-            if (get2 == null || var44 >= get2.frames || !false) {
+            if (get2 == null || !(var44 < get2.frames) || !false) {
                 if (var44 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

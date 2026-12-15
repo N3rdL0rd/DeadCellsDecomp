@@ -280,7 +280,7 @@ class MeetCollectorEnd extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(171966464);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -404,7 +404,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
+        if (var14 == null || !(var32 < var14.frames) || !false) {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -458,7 +458,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
+        if (var14 == null || !(var32 < var14.frames) || !false) {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -554,7 +554,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var69: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var29: CdInst = cd2._getCdObject(155189248);
-        if (var29 == null || var69 >= var29.frames || !false) {
+        if (var29 == null || !(var69 < var29.frames) || !false) {
             if (var69 <= 0.0) {
                 if (var29 != null) {
                     cd2.cdList.remove(var29);
@@ -600,7 +600,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
+        if (var14 == null || !(var32 < var14.frames) || !false) {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -720,7 +720,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var28: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 == null || var28 >= var11.frames || !false) {
+        if (var11 == null || !(var28 < var11.frames) || !false) {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -772,7 +772,7 @@ class MeetCollectorEnd extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(176160768);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -1015,7 +1015,7 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || var119 >= get2.frames || !false) {
+                    if (get2 == null || !(var119 < get2.frames) || !false) {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1149,7 +1149,7 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || var119 >= get2.frames || !false) {
+                    if (get2 == null || !(var119 < get2.frames) || !false) {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1223,7 +1223,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
+        if (var14 == null || !(var32 < var14.frames) || !false) {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -1367,7 +1367,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
+        if (var14 == null || !(var32 < var14.frames) || !false) {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -1499,7 +1499,7 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || var119 >= get2.frames || !false) {
+                    if (get2 == null || !(var119 < get2.frames) || !false) {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1652,7 +1652,7 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || var119 >= get2.frames || !false) {
+                    if (get2 == null || !(var119 < get2.frames) || !false) {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1831,7 +1831,7 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || var119 >= get2.frames || !false) {
+                    if (get2 == null || !(var119 < get2.frames) || !false) {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1880,7 +1880,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cureMachineCd: tool.Cooldown = this.cureMachine.cd;
         var var20: Float = Math.ffloor(0.01 * this.cureMachine.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cureMachineCd.fastCheck.get(536870912);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cureMachineCd.cdList.remove(get2);
@@ -2020,7 +2020,7 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || var119 >= get2.frames || !false) {
+                    if (get2 == null || !(var119 < get2.frames) || !false) {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -2344,7 +2344,7 @@ class MeetCollectorEnd extends GameCinematic {
         } else {
             var var153: Float = Math.ffloor(var144 * 1000.0) / 1000.0;
             var var156: CdInst = cd3._getCdObject(180355072);
-            if (var156 == null || var153 >= var156.frames || !false) {
+            if (var156 == null || !(var153 < var156.frames) || !false) {
                 if (var153 <= 0.0) {
                     if (var156 != null) {
                         cd3.cdList.remove(var156);

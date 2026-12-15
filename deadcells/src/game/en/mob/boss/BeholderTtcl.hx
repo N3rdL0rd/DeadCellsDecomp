@@ -269,7 +269,7 @@ class BeholderTtcl extends en.Mob {
                 cd3 = this.cd;
                 var47 = Math.ffloor(this.timeLeftOffGround * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd3.fastCheck.get(-1675624448);
-                if (get4 == null || var47 >= get4.frames || !false) {
+                if (get4 == null || !(var47 < get4.frames) || !false) {
                     if (var47 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd3.cdList.remove(get4);
@@ -400,7 +400,7 @@ class BeholderTtcl extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var218: Float = Math.ffloor(tLock * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1673527296);
-        if (get2 == null || var218 >= get2.frames || !false) {
+        if (get2 == null || !(var218 < get2.frames) || !false) {
             if (var218 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1250,7 +1250,7 @@ class BeholderTtcl extends en.Mob {
             var eCd: tool.Cooldown = e.cd;
             var var680: Float = Math.ffloor(0.3 * e.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(591396864);
-            if (get2 == null || var680 >= get2.frames || !false) {
+            if (get2 == null || !(var680 < get2.frames) || !false) {
                 if (var680 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         eCd.cdList.remove(get2);
@@ -1276,7 +1276,7 @@ class BeholderTtcl extends en.Mob {
                 cd2 = this.cd;
                 var736 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(2078277632);
-                if (get3 == null || var736 >= get3.frames || !false) {
+                if (get3 == null || !(var736 < get3.frames) || !false) {
                     if (var736 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -1327,7 +1327,7 @@ class BeholderTtcl extends en.Mob {
             } else {
                 var54 = Math.ffloor(var48 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1797259264);
-                if (get2 == null || var54 >= get2.frames || !false) {
+                if (get2 == null || !(var54 < get2.frames) || !false) {
                     if (var54 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1371,7 +1371,7 @@ class BeholderTtcl extends en.Mob {
             } else {
                 var128 = Math.ffloor(var119 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-1667235840);
-                if (get3 == null || var128 >= get3.frames || !false) {
+                if (get3 == null || !(var128 < get3.frames) || !false) {
                     if (var128 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1840,7 +1840,7 @@ class BeholderTtcl extends en.Mob {
         }
         var var166: Float = Math.ffloor(lockAiAfter3 * var158 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1675624448);
-        if (get2 == null || var166 >= get2.frames || !false) {
+        if (get2 == null || !(var166 < get2.frames) || !false) {
             if (var166 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

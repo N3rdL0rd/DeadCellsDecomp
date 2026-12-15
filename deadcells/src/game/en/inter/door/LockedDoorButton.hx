@@ -357,7 +357,7 @@ class LockedDoorButton extends en.Interactive {
                     }
                     var238 = Math.ffloor(var226 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                     get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || var238 >= get3.frames || !false) {
+                    if (get3 == null || !(var238 < get3.frames) || !false) {
                         if (var238 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 byCd.cdList.remove(get3);

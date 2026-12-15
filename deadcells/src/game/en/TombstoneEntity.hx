@@ -57,7 +57,7 @@ class TombstoneEntity extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var80: Float = Math.ffloor(cast(this.get_itemInf().props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1426063360);
-            if (get2 == null || var80 >= get2.frames || !false) {
+            if (get2 == null || !(var80 < get2.frames) || !false) {
                 if (var80 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -436,7 +436,7 @@ class TombstoneEntity extends Entity {
             } else {
                 var91 = Math.ffloor(var84 * 1000.0) / 1000.0;
                 get3 = parentCd.fastCheck.get(1434451968);
-                if (get3 == null || var91 >= get3.frames || !false) {
+                if (get3 == null || !(var91 < get3.frames) || !false) {
                     if (var91 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             parentCd.cdList.remove(get3);
@@ -525,7 +525,7 @@ class TombstoneEntity extends Entity {
                 cd2 = this.cd;
                 var38 = Math.ffloor(cast(this.get_itemInf().props.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1430257664);
-                if (get2 == null || var38 >= get2.frames || !false) {
+                if (get2 == null || !(var38 < get2.frames) || !false) {
                     if (var38 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -545,7 +545,7 @@ class TombstoneEntity extends Entity {
                 cd3 = this.cd;
                 var59 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1035993088);
-                if (get3 == null || var59 >= get3.frames || !false) {
+                if (get3 == null || !(var59 < get3.frames) || !false) {
                     if (var59 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -765,7 +765,7 @@ class TombstoneEntity extends Entity {
                 parentCd = this.parent.cd;
                 var202 = Math.ffloor(0.3 * this.parent.cd.baseFps * 1000.0) / 1000.0;
                 get3 = parentCd.fastCheck.get(1432354816);
-                if (get3 == null || var202 >= get3.frames || !false) {
+                if (get3 == null || !(var202 < get3.frames) || !false) {
                     if (var202 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             parentCd.cdList.remove(get3);
@@ -901,7 +901,7 @@ class TombstoneEntity extends Entity {
             } else {
                 var90 = Math.ffloor(var13 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1436549120);
-                if (get2 == null || var90 >= get2.frames || !false) {
+                if (get2 == null || !(var90 < get2.frames) || !false) {
                     if (var90 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

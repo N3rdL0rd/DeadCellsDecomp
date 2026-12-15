@@ -139,7 +139,7 @@ class BonePillar extends en.Mob {
         var var20: Int = 1690304512 | ((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).__uid & 2097151);
         var var23: Float = Math.ffloor(f.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = fCd.fastCheck.get(var20);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     fCd.cdList.remove(get2);

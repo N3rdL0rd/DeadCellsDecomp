@@ -1644,7 +1644,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var cd2: Cooldown = viewport2.cd;
             var var1511: Float = Math.ffloor(0.2 * viewport2.cd.baseFps * 1000.0) / 1000.0;
             var var63: CdInst = cd2._getCdObject(226492416);
-            if (var63 == null || var1511 >= var63.frames || !false) {
+            if (var63 == null || !(var1511 < var63.frames) || !false) {
                 if (var1511 <= 0.0) {
                     if (var63 != null) {
                         cd2.cdList.remove(var63);

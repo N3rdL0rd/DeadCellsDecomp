@@ -391,7 +391,7 @@ class CeilTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var81: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var81 >= get2.frames || !false) {
+        if (get2 == null || !(var81 < get2.frames) || !false) {
             if (var81 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -755,7 +755,7 @@ class CeilTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var51: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var51 >= get2.frames || !false) {
+        if (get2 == null || !(var51 < get2.frames) || !false) {
             if (var51 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -816,7 +816,7 @@ class CeilTurret extends en.active.Turret {
         }
         var var91: Float = Math.ffloor(cast(var15.props.duration, Float) * cd4.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1881145344);
-        if (get3 == null || var91 >= get3.frames || !false) {
+        if (get3 == null || !(var91 < get3.frames) || !false) {
             if (var91 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -1014,7 +1014,7 @@ class CeilTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var94: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var94 >= get2.frames || !false) {
+        if (get2 == null || !(var94 < get2.frames) || !false) {
             if (var94 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1245,7 +1245,7 @@ class CeilTurret extends en.active.Turret {
                 } else {
                     var95 = Math.ffloor(var89 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(914358272);
-                    if (get2 == null || var95 >= get2.frames || !false) {
+                    if (get2 == null || !(var95 < get2.frames) || !false) {
                         if (var95 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

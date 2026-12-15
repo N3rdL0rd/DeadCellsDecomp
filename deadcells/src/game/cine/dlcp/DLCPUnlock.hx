@@ -35,7 +35,7 @@ class DLCPUnlock extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var20: Float = Math.ffloor(4.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1033895936);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);

@@ -135,7 +135,7 @@ class PullBomb extends en.LevelTrap {
         } else {
             var var112: Float = Math.ffloor(var108 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(790626304);
-            if (get2 == null || var112 >= get2.frames || !false) {
+            if (get2 == null || !(var112 < get2.frames) || !false) {
                 if (var112 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         eCd.cdList.remove(get2);
@@ -234,7 +234,7 @@ class PullBomb extends en.LevelTrap {
         } else {
             var var206: Float = Math.ffloor(var199 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = eCd2.fastCheck.get(792723456);
-            if (get3 == null || var206 >= get3.frames || !false) {
+            if (get3 == null || !(var206 < get3.frames) || !false) {
                 if (var206 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         eCd2.cdList.remove(get3);
@@ -292,7 +292,7 @@ class PullBomb extends en.LevelTrap {
             } else {
                 var33 = Math.ffloor(var28 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(962592768);
-                if (get2 == null || var33 >= get2.frames || !false) {
+                if (get2 == null || !(var33 < get2.frames) || !false) {
                     if (var33 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -325,7 +325,7 @@ class PullBomb extends en.LevelTrap {
         } else {
             var var83: Float = Math.ffloor(var74 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(964689920);
-            if (get3 == null || var83 >= get3.frames || !false) {
+            if (get3 == null || !(var83 < get3.frames) || !false) {
                 if (var83 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

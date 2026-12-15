@@ -266,7 +266,7 @@ class Demon extends en.Mob {
         }
         var var57: Float = Math.ffloor(cast(this._infos.props.delay, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2042626048);
-        if (get2 == null || var57 >= get2.frames || !false) {
+        if (get2 == null || !(var57 < get2.frames) || !false) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -799,7 +799,7 @@ class Demon extends en.Mob {
             } else {
                 var158 = Math.ffloor(var152 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2034237440);
-                if (get2 == null || var158 >= get2.frames || !false) {
+                if (get2 == null || !(var158 < get2.frames) || !false) {
                     if (var158 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -871,7 +871,7 @@ class Demon extends en.Mob {
             } else {
                 var29 = Math.ffloor(var25 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2032140288);
-                if (get2 == null || var29 >= get2.frames || !false) {
+                if (get2 == null || !(var29 < get2.frames) || !false) {
                     if (var29 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1961,7 +1961,7 @@ class Demon extends en.Mob {
                     var16 = 1000.0;
                     var86 = var85 / 1000.0;
                     get2 = cd2.fastCheck.get(-2030043136);
-                    if (get2 == null || var86 >= get2.frames || !false) {
+                    if (get2 == null || !(var86 < get2.frames) || !false) {
                         if (var86 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -2119,7 +2119,7 @@ class Demon extends en.Mob {
                         var16 = 1000.0;
                         var258 = var257 / 1000.0;
                         get3 = cd3.fastCheck.get(-2027945984);
-                        if (get3 == null || var258 >= get3.frames || !false) {
+                        if (get3 == null || !(var258 < get3.frames) || !false) {
                             if (var258 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -2231,7 +2231,7 @@ class Demon extends en.Mob {
                     } else {
                         var377 = Math.ffloor(1.5 * var16 * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(-2038431744);
-                        if (get4 == null || var377 >= get4.frames || !false) {
+                        if (get4 == null || !(var377 < get4.frames) || !false) {
                             if (var377 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -2897,7 +2897,7 @@ class Demon extends en.Mob {
                                     cd5 = this.cd;
                                     var1288 = Math.ffloor(cast(super.getOldSkillInfos("airShoot").props.delay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                                     get5 = cd5.fastCheck.get(-2025848832);
-                                    if (get5 == null || var1288 >= get5.frames || !false) {
+                                    if (get5 == null || !(var1288 < get5.frames) || !false) {
                                         if (var1288 <= 0.0 && get5 != null) {
                                             if (get5 != null) {
                                                 cd5.cdList.remove(get5);
@@ -2972,7 +2972,7 @@ class Demon extends en.Mob {
             } else {
                 var136 = Math.ffloor(var129 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2023751680);
-                if (get2 == null || var136 >= get2.frames || !false) {
+                if (get2 == null || !(var136 < get2.frames) || !false) {
                     if (var136 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3038,7 +3038,7 @@ class Demon extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var245: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(316669952);
-        if (get3 == null || var245 >= get3.frames || !false) {
+        if (get3 == null || !(var245 < get3.frames) || !false) {
             if (var245 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);

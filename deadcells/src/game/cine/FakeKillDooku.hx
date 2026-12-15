@@ -126,7 +126,7 @@ class SpawnTheBeast extends Entity {
         var cd2: Cooldown = viewport2.cd;
         var var26: Float = Math.ffloor(4.0 * viewport2.cd.baseFps * 1000.0) / 1000.0;
         var var10: CdInst = cd2._getCdObject(226492416);
-        if (var10 == null || var26 >= var10.frames || !false) {
+        if (var10 == null || !(var26 < var10.frames) || !false) {
             if (var26 <= 0.0) {
                 if (var10 != null) {
                     cd2.cdList.remove(var10);
@@ -759,7 +759,7 @@ class SpawnTheBeast extends Entity {
         var bossCd: tool.Cooldown = this.boss.cd;
         var var20: Float = Math.ffloor(2.0 * this.boss.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bossCd.fastCheck.get(180355072);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bossCd.cdList.remove(get2);
@@ -905,7 +905,7 @@ class FakeKillDooku extends GameCinematic {
                     } else {
                         var79 = Math.ffloor(var73 * 1000.0) / 1000.0;
                         var47 = cd2._getCdObject(662700032);
-                        if (var47 == null || var79 >= var47.frames || !false) {
+                        if (var47 == null || !(var79 < var47.frames) || !false) {
                             if (var79 <= 0.0) {
                                 if (var47 != null) {
                                     cd2.cdList.remove(var47);
@@ -1000,7 +1000,7 @@ class FakeKillDooku extends GameCinematic {
             } else {
                 var34 = Math.ffloor(var31 * 1000.0) / 1000.0;
                 var15 = cd2._getCdObject(662700032);
-                if (var15 == null || var34 >= var15.frames || !false) {
+                if (var15 == null || !(var34 < var15.frames) || !false) {
                     if (var34 <= 0.0) {
                         if (var15 != null) {
                             cd2.cdList.remove(var15);

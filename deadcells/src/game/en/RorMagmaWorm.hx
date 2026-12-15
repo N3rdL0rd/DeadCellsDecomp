@@ -188,7 +188,7 @@ class RorMagmaWorm extends Entity {
             } else {
                 var36 = Math.ffloor(var32 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(851443712);
-                if (get2 == null || var36 >= get2.frames || !false) {
+                if (get2 == null || !(var36 < get2.frames) || !false) {
                     if (var36 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -279,7 +279,7 @@ class RorMagmaWorm extends Entity {
         } else {
             var var50: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(283115520);
-            if (get2 == null || var50 >= get2.frames || !false) {
+            if (get2 == null || !(var50 < get2.frames) || !false) {
                 if (var50 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

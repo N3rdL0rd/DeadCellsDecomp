@@ -34,7 +34,7 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
         var cd2: tool.Cooldown = this.cd;
         var var25: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(952107008);
-        if (get2 == null || var25 >= get2.frames || !false) {
+        if (get2 == null || !(var25 < get2.frames) || !false) {
             if (var25 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -78,7 +78,7 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
             } else {
                 var33 = Math.ffloor(var27 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(954204160);
-                if (get2 == null || var33 >= get2.frames || !false) {
+                if (get2 == null || !(var33 < get2.frames) || !false) {
                     if (var33 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

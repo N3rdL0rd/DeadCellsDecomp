@@ -87,7 +87,7 @@ class Fogger extends en.Mob {
                 } else {
                     var77 = Math.ffloor(var73 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(417333248);
-                    if (get2 == null || var77 >= get2.frames || !false) {
+                    if (get2 == null || !(var77 < get2.frames) || !false) {
                         if (var77 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -167,7 +167,7 @@ class Fogger extends en.Mob {
                 } else {
                     var52 = Math.ffloor(var47 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(2099249152);
-                    if (get2 == null || var52 >= get2.frames || !false) {
+                    if (get2 == null || !(var52 < get2.frames) || !false) {
                         if (var52 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -196,7 +196,7 @@ class Fogger extends en.Mob {
                 } else {
                     var97 = Math.ffloor(var89 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1463812096);
-                    if (get3 == null || var97 >= get3.frames || !false) {
+                    if (get3 == null || !(var97 < get3.frames) || !false) {
                         if (var97 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);

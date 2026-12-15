@@ -356,7 +356,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             var cd2: tool.Cooldown = this.cd;
             var var60: Float = Math.ffloor(0.01 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(595591168);
-            if (get2 == null || var60 >= get2.frames || !false) {
+            if (get2 == null || !(var60 < get2.frames) || !false) {
                 if (var60 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -377,7 +377,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             var cd4: tool.Cooldown = this.cd;
             var var86: Float = Math.ffloor(cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd4.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1893728256);
-            if (get3 == null || var86 >= get3.frames || !false) {
+            if (get3 == null || !(var86 < get3.frames) || !false) {
                 if (var86 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -405,7 +405,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         var cd5: tool.Cooldown = this.cd;
         var var144: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd5.fastCheck.get(595591168);
-        if (get4 == null || var144 >= get4.frames || !false) {
+        if (get4 == null || !(var144 < get4.frames) || !false) {
             if (var144 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd5.cdList.remove(get4);
@@ -431,7 +431,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         var cd7: tool.Cooldown = this.cd;
         var var215: Float = Math.ffloor(cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd7.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = cd6.fastCheck.get(1893728256);
-        if (get5 == null || var215 >= get5.frames || !false) {
+        if (get5 == null || !(var215 < get5.frames) || !false) {
             if (var215 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     cd6.cdList.remove(get5);
@@ -487,7 +487,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             var cd2: tool.Cooldown = this.cd;
             var var33: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(199229440);
-            if (get2 == null || var33 >= get2.frames || !false) {
+            if (get2 == null || !(var33 < get2.frames) || !false) {
                 if (var33 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

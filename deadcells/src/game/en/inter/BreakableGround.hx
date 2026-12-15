@@ -421,7 +421,7 @@ class BreakableGround extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(394264576);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -602,7 +602,7 @@ class BreakableGround extends en.Interactive {
             } else {
                 var249 = Math.ffloor(var240 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || var249 >= get2.frames || !false) {
+                if (get2 == null || !(var249 < get2.frames) || !false) {
                     if (var249 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -705,7 +705,7 @@ class BreakableGround extends en.Interactive {
                 } else {
                     var518 = Math.ffloor(var509 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(398458880);
-                    if (get3 == null || var518 >= get3.frames || !false) {
+                    if (get3 == null || !(var518 < get3.frames) || !false) {
                         if (var518 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);

@@ -138,7 +138,7 @@ class TickPriest extends en.inter.Npc {
                 }
                 var98 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var98 >= get3.frames || !false) {
+                if (get3 == null || !(var98 < get3.frames) || !false) {
                     if (var98 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -192,7 +192,7 @@ class TickPriest extends en.inter.Npc {
                     }
                     var41 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || var41 >= get3.frames || !false) {
+                    if (get3 == null || !(var41 < get3.frames) || !false) {
                         if (var41 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);
@@ -235,7 +235,7 @@ class TickPriest extends en.inter.Npc {
                     }
                     var110 = Math.ffloor(var98 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(226492416);
-                    if (get5 == null || var110 >= get5.frames || !false) {
+                    if (get5 == null || !(var110 < get5.frames) || !false) {
                         if (var110 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);
@@ -282,7 +282,7 @@ class TickPriest extends en.inter.Npc {
                 }
                 var42 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var42 >= get3.frames || !false) {
+                if (get3 == null || !(var42 < get3.frames) || !false) {
                     if (var42 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -306,7 +306,7 @@ class TickPriest extends en.inter.Npc {
         var cd4: tool.Cooldown = this.cd;
         var var72: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(876609536);
-        if (get4 == null || var72 >= get4.frames || !false) {
+        if (get4 == null || !(var72 < get4.frames) || !false) {
             if (var72 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);

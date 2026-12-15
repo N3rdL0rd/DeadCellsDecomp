@@ -1126,7 +1126,7 @@ class Archer extends en.Mob {
                         } else {
                             var178 = Math.ffloor(var171 * 1000.0) / 1000.0;
                             get2 = cd2.fastCheck.get(-2120220672);
-                            if (get2 == null || var178 >= get2.frames || !false) {
+                            if (get2 == null || !(var178 < get2.frames) || !false) {
                                 if (var178 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         cd2.cdList.remove(get2);
@@ -1209,7 +1209,7 @@ class Archer extends en.Mob {
                             } else {
                                 var300 = Math.ffloor(var292 * 1000.0) / 1000.0;
                                 get3 = cd3.fastCheck.get(-2118123520);
-                                if (get3 == null || var300 >= get3.frames || !false) {
+                                if (get3 == null || !(var300 < get3.frames) || !false) {
                                     if (var300 <= 0.0 && get3 != null) {
                                         if (get3 != null) {
                                             cd3.cdList.remove(get3);
@@ -1359,7 +1359,7 @@ class Archer extends en.Mob {
         var var20: Int = 1690304512 | ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).__uid & 2097151);
         var var23: Float = Math.ffloor(this_.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = this_Cd.fastCheck.get(var20);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     this_Cd.cdList.remove(get2);

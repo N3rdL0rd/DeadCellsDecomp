@@ -119,7 +119,7 @@ class DeadCultist extends en.Interactive {
         } else {
             var var28: Float = Math.ffloor(var25 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(840957952);
-            if (get2 == null || var28 >= get2.frames || !false) {
+            if (get2 == null || !(var28 < get2.frames) || !false) {
                 if (var28 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

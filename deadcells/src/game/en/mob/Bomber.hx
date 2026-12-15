@@ -1614,7 +1614,7 @@ class Bomber extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var37: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1556086784);
-        if (get2 == null || var37 >= get2.frames || !false) {
+        if (get2 == null || !(var37 < get2.frames) || !false) {
             if (var37 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1785,7 +1785,7 @@ class Bomber extends en.Mob {
                 var9 = Math.ffloor(var59 * 1000.0);
                 var9 /= 1000.0;
                 get2 = cd2.fastCheck.get(-1551892480);
-                if (get2 == null || var9 >= get2.frames || !false) {
+                if (get2 == null || !(var9 < get2.frames) || !false) {
                     if (var9 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1820,7 +1820,7 @@ class Bomber extends en.Mob {
             } else {
                 var96 = Math.ffloor(var89 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-1549795328);
-                if (get3 == null || var96 >= get3.frames || !false) {
+                if (get3 == null || !(var96 < get3.frames) || !false) {
                     if (var96 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1861,7 +1861,7 @@ class Bomber extends en.Mob {
             } else {
                 var166 = Math.ffloor(var158 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(-1547698176);
-                if (get4 == null || var166 >= get4.frames || !false) {
+                if (get4 == null || !(var166 < get4.frames) || !false) {
                     if (var166 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -2042,7 +2042,7 @@ class Bomber extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var var82: Float = Math.ffloor(0.22 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1553989632);
-            if (get3 == null || var82 >= get3.frames || !false) {
+            if (get3 == null || !(var82 < get3.frames) || !false) {
                 if (var82 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -2219,7 +2219,7 @@ class Bomber extends en.Mob {
                 var18 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0);
                 var18 /= 1000.0;
                 get2 = cd2.fastCheck.get(-1545601024);
-                if (get2 == null || var18 >= get2.frames || !false) {
+                if (get2 == null || !(var18 < get2.frames) || !false) {
                     if (var18 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2269,7 +2269,7 @@ class Bomber extends en.Mob {
                 } else {
                     var308 = Math.ffloor(var299 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(-2038431744);
-                    if (get4 == null || var308 >= get4.frames || !false) {
+                    if (get4 == null || !(var308 < get4.frames) || !false) {
                         if (var308 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -2308,7 +2308,7 @@ class Bomber extends en.Mob {
                     cd5 = this.cd;
                     var356 = Math.ffloor((cast(this.flyInfos.props.tick, Float) + 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(-1543503872);
-                    if (get5 == null || var356 >= get5.frames || !false) {
+                    if (get5 == null || !(var356 < get5.frames) || !false) {
                         if (var356 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -2367,7 +2367,7 @@ class Bomber extends en.Mob {
                 } else {
                     var129 = Math.ffloor(var122 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(-2030043136);
-                    if (get3 == null || var129 >= get3.frames || !false) {
+                    if (get3 == null || !(var129 < get3.frames) || !false) {
                         if (var129 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -3016,7 +3016,7 @@ class Bomber extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var53: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1541406720);
-            if (get2 == null || var53 >= get2.frames || !false) {
+            if (get2 == null || !(var53 < get2.frames) || !false) {
                 if (var53 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3516,7 +3516,7 @@ class Bomber extends en.Mob {
                 } else {
                     var882 = Math.ffloor(var873 * 1000.0) / 1000.0;
                     get4 = cd3.fastCheck.get(-2023751680);
-                    if (get4 == null || var882 >= get4.frames || !false) {
+                    if (get4 == null || !(var882 < get4.frames) || !false) {
                         if (var882 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd3.cdList.remove(get4);
@@ -3577,7 +3577,7 @@ class Bomber extends en.Mob {
         var cd4: tool.Cooldown = this.cd;
         var var987: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(316669952);
-        if (get5 == null || var987 >= get5.frames || !false) {
+        if (get5 == null || !(var987 < get5.frames) || !false) {
             if (var987 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     cd4.cdList.remove(get5);
@@ -3707,7 +3707,7 @@ class Bomber extends en.Mob {
         var gCd: tool.Cooldown = g.cd;
         var var29: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_12474.Ctx(_, __param, _, _): __param; }).props.triggerDelay, Float) * g.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || var29 >= get2.frames || !false) {
+        if (get2 == null || !(var29 < get2.frames) || !false) {
             if (var29 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     gCd.cdList.remove(get2);

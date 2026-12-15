@@ -545,7 +545,7 @@ class PetMob extends en.Mob {
         }
         var var99: Float = Math.ffloor(cast(var28.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(230686720);
-        if (get2 == null || var99 >= get2.frames || !false) {
+        if (get2 == null || !(var99 < get2.frames) || !false) {
             if (var99 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1236,7 +1236,7 @@ class PetMob extends en.Mob {
             } else {
                 var31 = Math.ffloor(var28 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(515899392);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1341,7 +1341,7 @@ class PetMob extends en.Mob {
             } else {
                 var31 = Math.ffloor(var28 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(490733568);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

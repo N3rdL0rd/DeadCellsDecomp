@@ -2243,7 +2243,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         var dookuCd: tool.Cooldown = this.dooku.cd;
         var var23: Float = Math.ffloor(3.0 * this.dooku.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = dookuCd.fastCheck.get(1631584256);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     dookuCd.cdList.remove(get2);
@@ -2271,7 +2271,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         var dookuCd: tool.Cooldown = this.dooku.cd;
         var var26: Float = Math.ffloor(3.0 * this.dooku.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = dookuCd.fastCheck.get(1631584256);
-        if (get2 == null || var26 >= get2.frames || !false) {
+        if (get2 == null || !(var26 < get2.frames) || !false) {
             if (var26 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     dookuCd.cdList.remove(get2);

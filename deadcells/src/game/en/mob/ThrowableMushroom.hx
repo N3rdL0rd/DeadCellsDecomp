@@ -385,7 +385,7 @@ class ThrowableMushroom extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var27: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
-        if (get2 == null || var27 >= get2.frames || !false) {
+        if (get2 == null || !(var27 < get2.frames) || !false) {
             if (var27 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -1125,7 +1125,7 @@ class ThrowableMushroom extends en.Mob {
             } else {
                 var37 = Math.ffloor(var34 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(515899392);
-                if (get2 == null || var37 >= get2.frames || !false) {
+                if (get2 == null || !(var37 < get2.frames) || !false) {
                     if (var37 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2497,7 +2497,7 @@ class ThrowableMushroom extends en.Mob {
                 cd2 = this.cd;
                 var776 = Math.ffloor(cast(this.chargingSkillInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(134217728);
-                if (get2 == null || var776 >= get2.frames || !false) {
+                if (get2 == null || !(var776 < get2.frames) || !false) {
                     if (var776 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2535,7 +2535,7 @@ class ThrowableMushroom extends en.Mob {
                     if (!cd3.fastCheck.exists(2065694720)) {
                         var814 = Math.ffloor(var806 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(2065694720);
-                        if (get3 == null || var814 >= get3.frames || !false) {
+                        if (get3 == null || !(var814 < get3.frames) || !false) {
                             if (var814 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -2589,7 +2589,7 @@ class ThrowableMushroom extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(203423744);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2652,7 +2652,7 @@ class ThrowableMushroom extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var119: Float = Math.ffloor(this.chargingSkillInf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(780140544);
-            if (get2 == null || var119 >= get2.frames || !false) {
+            if (get2 == null || !(var119 < get2.frames) || !false) {
                 if (var119 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2691,7 +2691,7 @@ class ThrowableMushroom extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(782237696);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2815,7 +2815,7 @@ class ThrowableMushroom extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var65: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1493172224);
-            if (get2 == null || var65 >= get2.frames || !false) {
+            if (get2 == null || !(var65 < get2.frames) || !false) {
                 if (var65 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3021,7 +3021,7 @@ class ThrowableMushroom extends en.Mob {
             } else {
                 var35 = Math.ffloor(var30 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(987758592);
-                if (get2 == null || var35 >= get2.frames || !false) {
+                if (get2 == null || !(var35 < get2.frames) || !false) {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

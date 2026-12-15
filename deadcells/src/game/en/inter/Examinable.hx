@@ -794,7 +794,7 @@ class Examinable extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(811597824);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -818,7 +818,7 @@ class Examinable extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(813694976);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -848,7 +848,7 @@ class Examinable extends en.Interactive {
         } else {
             var var26: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(641728512);
-            if (get2 == null || var26 >= get2.frames || !false) {
+            if (get2 == null || !(var26 < get2.frames) || !false) {
                 if (var26 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

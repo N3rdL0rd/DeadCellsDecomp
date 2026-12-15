@@ -110,7 +110,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var82: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(157286400);
-        if (get2 == null || var82 >= get2.frames || !false) {
+        if (get2 == null || !(var82 < get2.frames) || !false) {
             if (var82 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -856,7 +856,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var35 = Math.ffloor(var32 * 1000.0) / 1000.0;
                 get2 = arg0Cd.fastCheck.get(1847590912);
-                if (get2 == null || var35 >= get2.frames || !false) {
+                if (get2 == null || !(var35 < get2.frames) || !false) {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             arg0Cd.cdList.remove(get2);
@@ -900,7 +900,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var arg0Cd2: tool.Cooldown = this.cd;
             var var105: Float = Math.ffloor((0.15 + Math.random() * 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1849688064);
-            if (get3 == null || var105 >= get3.frames || !false) {
+            if (get3 == null || !(var105 < get3.frames) || !false) {
                 if (var105 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         arg0Cd2.cdList.remove(get3);
@@ -955,7 +955,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var38: Float = Math.ffloor(var34 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1851785216);
-            if (get2 == null || var38 >= get2.frames || !false) {
+            if (get2 == null || !(var38 < get2.frames) || !false) {
                 if (var38 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -991,7 +991,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Cd: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -1011,7 +1011,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(0.9 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1853882368);
-        if (get3 == null || var43 >= get3.frames || !false) {
+        if (get3 == null || !(var43 < get3.frames) || !false) {
             if (var43 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     arg0Cd2.cdList.remove(get3);
@@ -1053,7 +1053,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var54: Float = Math.ffloor(cast(inf10.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1843396608);
-        if (get2 == null || var54 >= get2.frames || !false) {
+        if (get2 == null || !(var54 < get2.frames) || !false) {
             if (var54 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1328,7 +1328,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1858076672);
-            if (get2 == null || var35 >= get2.frames || !false) {
+            if (get2 == null || !(var35 < get2.frames) || !false) {
                 if (var35 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -1365,7 +1365,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var93: Float = Math.ffloor(var85 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1860173824);
-            if (get3 == null || var93 >= get3.frames || !false) {
+            if (get3 == null || !(var93 < get3.frames) || !false) {
                 if (var93 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         arg0Cd2.cdList.remove(get3);
@@ -1424,7 +1424,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var64: Float = Math.ffloor(var53 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1862270976);
-        if (get2 == null || var64 >= get2.frames || !false) {
+        if (get2 == null || !(var64 < get2.frames) || !false) {
             if (var64 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1805,7 +1805,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(99.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(327155712);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3681,7 +3681,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         var108 = Math.ffloor(var102 * 1000.0) / 1000.0;
                         get2 = e1Cd.fastCheck.get(1386217472);
-                        if (get2 == null || var108 >= get2.frames || !false) {
+                        if (get2 == null || !(var108 < get2.frames) || !false) {
                             if (var108 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     e1Cd.cdList.remove(get2);
@@ -3819,7 +3819,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1874853888);
-                if (get2 == null || var70 >= get2.frames || !false) {
+                if (get2 == null || !(var70 < get2.frames) || !false) {
                     if (var70 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3857,7 +3857,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var128 = Math.ffloor(var119 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1876951040);
-                if (get3 == null || var128 >= get3.frames || !false) {
+                if (get3 == null || !(var128 < get3.frames) || !false) {
                     if (var128 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -3891,7 +3891,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var167 = Math.ffloor(var158 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(1879048192);
-                if (get4 == null || var167 >= get4.frames || !false) {
+                if (get4 == null || !(var167 < get4.frames) || !false) {
                     if (var167 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -3943,7 +3943,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var227 = Math.ffloor(var219 * 1000.0) / 1000.0;
                 get7 = cd5.fastCheck.get(1881145344);
-                if (get7 == null || var227 >= get7.frames || !false) {
+                if (get7 == null || !(var227 < get7.frames) || !false) {
                     if (var227 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd5.cdList.remove(get7);
@@ -4190,7 +4190,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var103 = Math.ffloor(var99 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1883242496);
-                    if (get2 == null || var103 >= get2.frames || !false) {
+                    if (get2 == null || !(var103 < get2.frames) || !false) {
                         if (var103 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -4349,7 +4349,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var275 = Math.ffloor(var268 * 1000.0) / 1000.0;
                     get3 = cd4.fastCheck.get(1885339648);
-                    if (get3 == null || var275 >= get3.frames || !false) {
+                    if (get3 == null || !(var275 < get3.frames) || !false) {
                         if (var275 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd4.cdList.remove(get3);
@@ -4454,7 +4454,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var54 = Math.ffloor(var407 * 1000.0);
                     var54 /= 1000.0;
                     get4 = cd5.fastCheck.get(1384120320);
-                    if (get4 == null || var54 >= get4.frames || !false) {
+                    if (get4 == null || !(var54 < get4.frames) || !false) {
                         if (var54 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd5.cdList.remove(get4);
@@ -4613,7 +4613,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var680 = Math.ffloor(var672 * 1000.0) / 1000.0;
                             fastCheck3 = e1Cd.fastCheck;
                             get5 = e1Cd.fastCheck.get(1887436800);
-                            if (get5 == null || var680 >= get5.frames || !false) {
+                            if (get5 == null || !(var680 < get5.frames) || !false) {
                                 if (var680 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cdList2 = cast e1Cd.cdList;
@@ -4709,7 +4709,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         cd7 = this.cd;
                         var821 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                         get7 = cd7.fastCheck.get(1845493760);
-                        if (get7 == null || var821 >= get7.frames || !false) {
+                        if (get7 == null || !(var821 < get7.frames) || !false) {
                             if (var821 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd7.cdList.remove(get7);
@@ -5353,7 +5353,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var39: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1855979520);
-            if (get2 == null || var39 >= get2.frames || !false) {
+            if (get2 == null || !(var39 < get2.frames) || !false) {
                 if (var39 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -5400,7 +5400,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var gCd: tool.Cooldown = g.cd;
         var var72: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, __param, _, _): __param; }).props.triggerDelay, Float) * g.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || var72 >= get2.frames || !false) {
+        if (get2 == null || !(var72 < get2.frames) || !false) {
             if (var72 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     gCd.cdList.remove(get2);
@@ -5426,7 +5426,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var g1Cd: tool.Cooldown = g1.cd;
         var var112: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, __param, _, _): __param; }).props.triggerDelay2, Float) * g1.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = g1Cd.fastCheck.get(369098752);
-        if (get3 == null || var112 >= get3.frames || !false) {
+        if (get3 == null || !(var112 < get3.frames) || !false) {
             if (var112 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     g1Cd.cdList.remove(get3);

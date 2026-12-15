@@ -79,7 +79,7 @@ class CrowManager extends Entity {
             var var78: Float = cast 5;
             var var88: Float = Math.ffloor((var78 + Math.random() * ((cast 9) - var78)) * cd3.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1153433600);
-            if (get2 == null || var88 >= get2.frames || !false) {
+            if (get2 == null || !(var88 < get2.frames) || !false) {
                 if (var88 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

@@ -538,7 +538,7 @@ class LightningWall extends en.LevelTrap {
             var cd2: tool.Cooldown = this.cd;
             var var21: Float = Math.ffloor((cast 99999) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-            if (get2 == null || var21 >= get2.frames || !false) {
+            if (get2 == null || !(var21 < get2.frames) || !false) {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -590,7 +590,7 @@ class LightningWall extends en.LevelTrap {
             } else {
                 var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(954204160);
-                if (get2 == null || var40 >= get2.frames || !false) {
+                if (get2 == null || !(var40 < get2.frames) || !false) {
                     if (var40 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -660,7 +660,7 @@ class LightningWall extends en.LevelTrap {
             } else {
                 var145 = Math.ffloor(var137 * 1000.0) / 1000.0;
                 get4 = cd3.fastCheck.get(987758592);
-                if (get4 == null || var145 >= get4.frames || !false) {
+                if (get4 == null || !(var145 < get4.frames) || !false) {
                     if (var145 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd3.cdList.remove(get4);
@@ -722,7 +722,7 @@ class LightningWall extends en.LevelTrap {
             var cd2: tool.Cooldown = this.cd;
             var var52: Float = Math.ffloor((cast 0) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-            if (get2 == null || var52 >= get2.frames || !false) {
+            if (get2 == null || !(var52 < get2.frames) || !false) {
                 if (var52 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -807,7 +807,7 @@ class LightningWall extends en.LevelTrap {
                                 var370 = e.cd;
                                 var379 = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
                                 var383 = var370.fastCheck.get(981467136);
-                                if (var383 == null || var379 >= var383.frames || !false) {
+                                if (var383 == null || !(var379 < var383.frames) || !false) {
                                     if (var379 <= 0.0 && var383 != null) {
                                         if (var383 != null) {
                                             var370.cdList.remove(var383);
@@ -827,7 +827,7 @@ class LightningWall extends en.LevelTrap {
                                 var399 = this.cd;
                                 var408 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
                                 var412 = var399.fastCheck.get(952107008);
-                                if (var412 == null || var408 >= var412.frames || !false) {
+                                if (var412 == null || !(var408 < var412.frames) || !false) {
                                     if (var408 <= 0.0 && var412 != null) {
                                         if (var412 != null) {
                                             var399.cdList.remove(var412);
@@ -883,7 +883,7 @@ class LightningWall extends en.LevelTrap {
                         var370 = e.cd;
                         var379 = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
                         var383 = var370.fastCheck.get(981467136);
-                        if (var383 == null || var379 >= var383.frames || !false) {
+                        if (var383 == null || !(var379 < var383.frames) || !false) {
                             if (var379 <= 0.0 && var383 != null) {
                                 if (var383 != null) {
                                     var370.cdList.remove(var383);
@@ -903,7 +903,7 @@ class LightningWall extends en.LevelTrap {
                         var399 = this.cd;
                         var408 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
                         var412 = var399.fastCheck.get(952107008);
-                        if (var412 == null || var408 >= var412.frames || !false) {
+                        if (var412 == null || !(var408 < var412.frames) || !false) {
                             if (var408 <= 0.0 && var412 != null) {
                                 if (var412 != null) {
                                     var399.cdList.remove(var412);

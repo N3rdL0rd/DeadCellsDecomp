@@ -711,7 +711,7 @@ class VineLadder extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var35: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-            if (get2 == null || var35 >= get2.frames || !false) {
+            if (get2 == null || !(var35 < get2.frames) || !false) {
                 if (var35 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1180,7 +1180,7 @@ class VineLadder extends en.Interactive {
         } else {
             var var108: Float = Math.ffloor(var100 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(417333248);
-            if (get2 == null || var108 >= get2.frames || !false) {
+            if (get2 == null || !(var108 < get2.frames) || !false) {
                 if (var108 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1234,7 +1234,7 @@ class VineLadder extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var52: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(415236096);
-            if (get2 == null || var52 >= get2.frames || !false) {
+            if (get2 == null || !(var52 < get2.frames) || !false) {
                 if (var52 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

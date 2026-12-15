@@ -156,7 +156,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         var cd2: tool.Cooldown = arg0Mob.cd;
         var var40: Float = Math.ffloor(5.0 * arg0Mob.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(656408576);
-        if (get2 == null || var40 >= get2.frames || !false) {
+        if (get2 == null || !(var40 < get2.frames) || !false) {
             if (var40 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

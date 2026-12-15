@@ -304,7 +304,7 @@ class Rampager extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor(inf1.coolDown * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(205520896);
-        if (get2 == null || var32 >= get2.frames || !false) {
+        if (get2 == null || !(var32 < get2.frames) || !false) {
             if (var32 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -417,7 +417,7 @@ class Rampager extends en.Mob {
             }
             var var51: Float = Math.ffloor(cast(this._infos.props.delay, Float) * cd3.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1692401664);
-            if (get4 == null || var51 >= get4.frames || !false) {
+            if (get4 == null || !(var51 < get4.frames) || !false) {
                 if (var51 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -1590,7 +1590,7 @@ class Rampager extends en.Mob {
             }
             var var138: Float = Math.ffloor(cast((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; })._infos.props.delay, Float) * cd3.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(1692401664);
-            if (get5 == null || var138 >= get5.frames || !false) {
+            if (get5 == null || !(var138 < get5.frames) || !false) {
                 if (var138 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd4.cdList.remove(get5);

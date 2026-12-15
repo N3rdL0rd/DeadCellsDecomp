@@ -91,7 +91,7 @@ class HangedDeadBody extends en.deco.Pendulum {
             var cd2: tool.Cooldown = this.cd;
             var var82: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(832569344);
-            if (get2 == null || var82 >= get2.frames || !false) {
+            if (get2 == null || !(var82 < get2.frames) || !false) {
                 if (var82 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

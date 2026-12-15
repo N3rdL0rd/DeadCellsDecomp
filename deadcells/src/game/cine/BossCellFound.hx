@@ -111,7 +111,7 @@ class BossCellFound extends GameCinematic {
         var cCd: tool.Cooldown = c.cd;
         var var18: Float = Math.ffloor(99999.0 * c.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cCd.fastCheck.get(413138944);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cCd.cdList.remove(get2);
@@ -249,7 +249,7 @@ class BossCellFound extends GameCinematic {
         var cCd: tool.Cooldown = c.cd;
         var var18: Float = Math.ffloor(99999.0 * c.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cCd.fastCheck.get(413138944);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cCd.cdList.remove(get2);

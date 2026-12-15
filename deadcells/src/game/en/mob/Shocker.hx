@@ -99,7 +99,7 @@ class Shocker extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var38: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2113929216);
-        if (get2 == null || var38 >= get2.frames || !false) {
+        if (get2 == null || !(var38 < get2.frames) || !false) {
             if (var38 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -179,7 +179,7 @@ class Shocker extends en.Mob {
             } else {
                 var43 = Math.ffloor(var36 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2111832064);
-                if (get2 == null || var43 >= get2.frames || !false) {
+                if (get2 == null || !(var43 < get2.frames) || !false) {
                     if (var43 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -606,7 +606,7 @@ class Shocker extends en.Mob {
             } else {
                 var86 = Math.ffloor(var80 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2109734912);
-                if (get2 == null || var86 >= get2.frames || !false) {
+                if (get2 == null || !(var86 < get2.frames) || !false) {
                     if (var86 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1083,7 +1083,7 @@ class Shocker extends en.Mob {
             } else {
                 var804 = Math.ffloor(var795 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-2107637760);
-                if (get3 == null || var804 >= get3.frames || !false) {
+                if (get3 == null || !(var804 < get3.frames) || !false) {
                     if (var804 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1109,7 +1109,7 @@ class Shocker extends en.Mob {
                 cd4 = this.cd;
                 var864 = Math.ffloor((0.08 + Math.random() * 0.039999999999999994) * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(-2105540608);
-                if (get4 == null || var864 >= get4.frames || !false) {
+                if (get4 == null || !(var864 < get4.frames) || !false) {
                     if (var864 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -1276,7 +1276,7 @@ class Shocker extends en.Mob {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).cd;
         var var33: Float = Math.ffloor(cast((switch (inf) { case __ClosureCtx_14046.Ctx(__param, _, _): __param; }).props.duration, Float) * (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2116026368);
-        if (get2 == null || var33 >= get2.frames || !false) {
+        if (get2 == null || !(var33 < get2.frames) || !false) {
             if (var33 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

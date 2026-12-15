@@ -1438,7 +1438,7 @@ class Beheaded extends en.Hero {
                 var5 = Math.ffloor(var3 * 1000.0);
                 var5 /= 1000.0;
                 get2 = cd2.fastCheck.get(1577058304);
-                if (get2 == null || var5 >= get2.frames || !false) {
+                if (get2 == null || !(var5 < get2.frames) || !false) {
                     if (var5 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1626,7 +1626,7 @@ class Beheaded extends en.Hero {
         } else {
             var var473: Float = Math.ffloor(var464 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1577058304);
-            if (get3 == null || var473 >= get3.frames || !false) {
+            if (get3 == null || !(var473 < get3.frames) || !false) {
                 if (var473 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -1683,7 +1683,7 @@ class Beheaded extends en.Hero {
             } else {
                 var585 = Math.ffloor(var576 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(1579155456);
-                if (get4 == null || var585 >= get4.frames || !false) {
+                if (get4 == null || !(var585 < get4.frames) || !false) {
                     if (var585 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);

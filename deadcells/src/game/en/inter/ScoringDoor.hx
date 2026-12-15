@@ -606,7 +606,7 @@ class ScoringDoor extends en.Interactive {
                     }
                     var281 = Math.ffloor(var269 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                     get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || var281 >= get3.frames || !false) {
+                    if (get3 == null || !(var281 < get3.frames) || !false) {
                         if (var281 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 byCd.cdList.remove(get3);

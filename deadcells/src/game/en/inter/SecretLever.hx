@@ -292,7 +292,7 @@ class SecretLever extends en.Interactive {
             } else {
                 var94 = Math.ffloor(var87 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || var94 >= get2.frames || !false) {
+                if (get2 == null || !(var94 < get2.frames) || !false) {
                     if (var94 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -379,7 +379,7 @@ class SecretLever extends en.Interactive {
                 heroCd = this._level.game.hero.cd;
                 var329 = Math.ffloor((cast 25) * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
                 get3 = heroCd.fastCheck.get(427819008);
-                if (get3 == null || var329 >= get3.frames || !false) {
+                if (get3 == null || !(var329 < get3.frames) || !false) {
                     if (var329 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             heroCd.cdList.remove(get3);
@@ -409,7 +409,7 @@ class SecretLever extends en.Interactive {
             } else {
                 var366 = Math.ffloor(var357 * 1000.0) / 1000.0;
                 get4 = cd3.fastCheck.get(423624704);
-                if (get4 == null || var366 >= get4.frames || !false) {
+                if (get4 == null || !(var366 < get4.frames) || !false) {
                     if (var366 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd3.cdList.remove(get4);
@@ -457,7 +457,7 @@ class SecretLever extends en.Interactive {
                 } else {
                     var458 = Math.ffloor(var449 * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(398458880);
-                    if (get5 == null || var458 >= get5.frames || !false) {
+                    if (get5 == null || !(var458 < get5.frames) || !false) {
                         if (var458 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);

@@ -287,7 +287,7 @@ class FlyingShooter extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var154: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2139095040);
-            if (get2 == null || var154 >= get2.frames || !false) {
+            if (get2 == null || !(var154 < get2.frames) || !false) {
                 if (var154 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -307,7 +307,7 @@ class FlyingShooter extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var var181: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2141192192);
-            if (get3 == null || var181 >= get3.frames || !false) {
+            if (get3 == null || !(var181 < get3.frames) || !false) {
                 if (var181 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

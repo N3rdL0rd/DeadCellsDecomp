@@ -851,7 +851,7 @@ class RedTeleporter extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var46: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(641728512);
-            if (get2 == null || var46 >= get2.frames || !false) {
+            if (get2 == null || !(var46 < get2.frames) || !false) {
                 if (var46 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -938,7 +938,7 @@ class RedTeleporter extends en.Interactive {
             } else {
                 var61 = Math.ffloor(var54 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var61 >= get2.frames || !false) {
+                if (get2 == null || !(var61 < get2.frames) || !false) {
                     if (var61 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

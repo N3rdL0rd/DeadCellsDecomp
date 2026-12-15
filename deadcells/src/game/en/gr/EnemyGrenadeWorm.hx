@@ -148,7 +148,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         var eCd: tool.Cooldown = e.cd;
         var var115: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(-2071986176);
-        if (get2 == null || var115 >= get2.frames || !false) {
+        if (get2 == null || !(var115 < get2.frames) || !false) {
             if (var115 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     eCd.cdList.remove(get2);
@@ -178,7 +178,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         var eCd2: tool.Cooldown = e.cd;
         var var197: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = eCd2.fastCheck.get(-2071986176);
-        if (get3 == null || var197 >= get3.frames || !false) {
+        if (get3 == null || !(var197 < get3.frames) || !false) {
             if (var197 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     eCd2.cdList.remove(get3);
@@ -208,7 +208,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         var eCd3: tool.Cooldown = e.cd;
         var var286: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = eCd3.fastCheck.get(-2071986176);
-        if (get4 == null || var286 >= get4.frames || !false) {
+        if (get4 == null || !(var286 < get4.frames) || !false) {
             if (var286 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     eCd3.cdList.remove(get4);

@@ -1337,7 +1337,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var36: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1803550720);
-        if (get2 == null || var36 >= get2.frames || !false) {
+        if (get2 == null || !(var36 < get2.frames) || !false) {
             if (var36 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1531,7 +1531,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
         var var167: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-        if (get4 == null || var167 >= get4.frames || !false) {
+        if (get4 == null || !(var167 < get4.frames) || !false) {
             if (var167 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     heroCd.cdList.remove(get4);
@@ -2349,7 +2349,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var10 /= 1000.0;
                         fastCheck3 = e1Cd2.fastCheck;
                         get2 = e1Cd2.fastCheck.get(1816133632);
-                        if (get2 == null || var10 >= get2.frames || !false) {
+                        if (get2 == null || !(var10 < get2.frames) || !false) {
                             if (var10 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cdList2 = cast e1Cd2.cdList;
@@ -2633,7 +2633,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var354 = Math.ffloor(var346 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1807745024);
-                if (get2 == null || var354 >= get2.frames || !false) {
+                if (get2 == null || !(var354 < get2.frames) || !false) {
                     if (var354 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2664,7 +2664,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var395: Float = Math.ffloor((3.0 + Math.random() * 3.0) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1818230784);
-            if (get3 == null || var395 >= get3.frames || !false) {
+            if (get3 == null || !(var395 < get3.frames) || !false) {
                 if (var395 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -2697,7 +2697,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd2: tool.Cooldown = this.cd;
                 var var30: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(169869312);
-                if (get2 == null || var30 >= get2.frames || !false) {
+                if (get2 == null || !(var30 < get2.frames) || !false) {
                     if (var30 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2728,7 +2728,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd3: tool.Cooldown = this.cd;
                 var var70: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(169869312);
-                if (get3 == null || var70 >= get3.frames || !false) {
+                if (get3 == null || !(var70 < get3.frames) || !false) {
                     if (var70 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -2790,7 +2790,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var54 = Math.ffloor(var50 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1805647872);
-                if (get2 == null || var54 >= get2.frames || !false) {
+                if (get2 == null || !(var54 < get2.frames) || !false) {
                     if (var54 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2835,7 +2835,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var108 = Math.ffloor(var99 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(1803550720);
-                    if (get4 == null || var108 >= get4.frames || !false) {
+                    if (get4 == null || !(var108 < get4.frames) || !false) {
                         if (var108 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -4611,7 +4611,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var33: Float = Math.ffloor(animation3 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1820327936);
-            if (get2 == null || var33 >= get2.frames || !false) {
+            if (get2 == null || !(var33 < get2.frames) || !false) {
                 if (var33 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -6280,7 +6280,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1822425088);
-            if (get2 == null || var31 >= get2.frames || !false) {
+            if (get2 == null || !(var31 < get2.frames) || !false) {
                 if (var31 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -7875,7 +7875,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Cd: tool.Cooldown = this.cd;
         var var67: Float = Math.ffloor(cast(this.harvestInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1814036480);
-        if (get3 == null || var67 >= get3.frames || !false) {
+        if (get3 == null || !(var67 < get3.frames) || !false) {
             if (var67 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     arg0Cd.cdList.remove(get3);
@@ -8612,7 +8612,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
         var var78: Float = Math.ffloor((1.0 + Math.random() * 4.0) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1818230784);
-        if (get2 == null || var78 >= get2.frames || !false) {
+        if (get2 == null || !(var78 < get2.frames) || !false) {
             if (var78 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -8708,7 +8708,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1822425088);
-            if (get3 == null || var31 >= get3.frames || !false) {
+            if (get3 == null || !(var31 < get3.frames) || !false) {
                 if (var31 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -8743,7 +8743,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1824522240);
-            if (get2 == null || var35 >= get2.frames || !false) {
+            if (get2 == null || !(var35 < get2.frames) || !false) {
                 if (var35 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -8818,7 +8818,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).cd;
         var var32: Float = Math.ffloor(cast((switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).impaleInf.props.effectCD, Float) * (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1065353216);
-        if (get3 == null || var32 >= get3.frames || !false) {
+        if (get3 == null || !(var32 < get3.frames) || !false) {
             if (var32 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -9266,7 +9266,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
         var var76: Float = Math.ffloor(((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.charge + cast((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.props.duration, Float)) * (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1803550720);
-        if (get3 == null || var76 >= get3.frames || !false) {
+        if (get3 == null || !(var76 < get3.frames) || !false) {
             if (var76 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd2.cdList.remove(get3);

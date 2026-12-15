@@ -54,7 +54,7 @@ class ScreamerSword extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var54: Float = Math.ffloor((cast(this.inf.props.duration, Float) + cast(this.inf.props.stayDuration, Float)) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(652214272);
-        if (get2 == null || var54 >= get2.frames || !false) {
+        if (get2 == null || !(var54 < get2.frames) || !false) {
             if (var54 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -104,7 +104,7 @@ class ScreamerSword extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var44: Float = Math.ffloor((cast(this.inf.props.duration, Float) + 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(658505728);
-            if (get2 == null || var44 >= get2.frames || !false) {
+            if (get2 == null || !(var44 < get2.frames) || !false) {
                 if (var44 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -379,7 +379,7 @@ class ScreamerSword extends Entity {
                 } else {
                     var668 = Math.ffloor(var660 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(660602880);
-                    if (get2 == null || var668 >= get2.frames || !false) {
+                    if (get2 == null || !(var668 < get2.frames) || !false) {
                         if (var668 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);

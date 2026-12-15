@@ -354,7 +354,7 @@ class Scorpio extends en.Mob {
             } else {
                 var27 = Math.ffloor(var21 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(507510784);
-                if (get2 == null || var27 >= get2.frames || !false) {
+                if (get2 == null || !(var27 < get2.frames) || !false) {
                     if (var27 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

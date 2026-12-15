@@ -909,7 +909,7 @@ class FisherBarqueExit extends en.inter.Exit {
             } else {
                 var766 = Math.ffloor(var758 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || var766 >= get2.frames || !false) {
+                if (get2 == null || !(var766 < get2.frames) || !false) {
                     if (var766 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

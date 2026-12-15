@@ -359,7 +359,7 @@ class SpikedSatyr extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var44: Float = Math.ffloor(1.7 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2113929216);
-        if (get2 == null || var44 >= get2.frames || !false) {
+        if (get2 == null || !(var44 < get2.frames) || !false) {
             if (var44 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -484,7 +484,7 @@ class SpikedSatyr extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var127: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2113929216);
-            if (get2 == null || var127 >= get2.frames || !false) {
+            if (get2 == null || !(var127 < get2.frames) || !false) {
                 if (var127 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1069,7 +1069,7 @@ class SpikedSatyr extends en.Mob {
                 cd2 = this.cd;
                 var256 = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(555745280);
-                if (get2 == null || var256 >= get2.frames || !false) {
+                if (get2 == null || !(var256 < get2.frames) || !false) {
                     if (var256 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1185,7 +1185,7 @@ class SpikedSatyr extends en.Mob {
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).cd;
         var var129: Float = Math.ffloor((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).getAiLockS() * 0.8 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || var129 >= get2.frames || !false) {
+        if (get2 == null || !(var129 < get2.frames) || !false) {
             if (var129 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1230,7 +1230,7 @@ class SpikedSatyr extends en.Mob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd;
         var var48: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14137.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(595591168);
-        if (get2 == null || var48 >= get2.frames || !false) {
+        if (get2 == null || !(var48 < get2.frames) || !false) {
             if (var48 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1268,7 +1268,7 @@ class SpikedSatyr extends en.Mob {
             var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).cd;
             var var45: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14140.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2113929216);
-            if (get2 == null || var45 >= get2.frames || !false) {
+            if (get2 == null || !(var45 < get2.frames) || !false) {
                 if (var45 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1314,7 +1314,7 @@ class SpikedSatyr extends en.Mob {
             } else {
                 var34 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2116026368);
-                if (get2 == null || var34 >= get2.frames || !false) {
+                if (get2 == null || !(var34 < get2.frames) || !false) {
                     if (var34 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

@@ -213,7 +213,7 @@ class SewerCreature extends en.inter.Npc {
                         }
                         var68 = Math.ffloor(var24 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var68 >= get3.frames || !false) {
+                        if (get3 == null || !(var68 < get3.frames) || !false) {
                             if (var68 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -257,7 +257,7 @@ class SewerCreature extends en.inter.Npc {
                             }
                             var140 = Math.ffloor(var128 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                             get5 = cd4.fastCheck.get(226492416);
-                            if (get5 == null || var140 >= get5.frames || !false) {
+                            if (get5 == null || !(var140 < get5.frames) || !false) {
                                 if (var140 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cd4.cdList.remove(get5);
@@ -300,7 +300,7 @@ class SewerCreature extends en.inter.Npc {
                     }
                     var200 = Math.ffloor(var188 / h2.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                     get7 = cd6.fastCheck.get(226492416);
-                    if (get7 == null || var200 >= get7.frames || !false) {
+                    if (get7 == null || !(var200 < get7.frames) || !false) {
                         if (var200 <= 0.0 && get7 != null) {
                             if (get7 != null) {
                                 cd6.cdList.remove(get7);
@@ -393,7 +393,7 @@ class SewerCreature extends en.inter.Npc {
                 }
                 var38 = Math.ffloor(var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var38 >= get3.frames || !false) {
+                if (get3 == null || !(var38 < get3.frames) || !false) {
                     if (var38 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -443,7 +443,7 @@ class SewerCreature extends en.inter.Npc {
                         }
                         var153 = Math.ffloor(var25 / h2.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var153 >= get5.frames || !false) {
+                        if (get5 == null || !(var153 < get5.frames) || !false) {
                             if (var153 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -1258,7 +1258,7 @@ class SewerCreature extends en.inter.Npc {
             } else {
                 var128 = Math.ffloor(var120 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(637534208);
-                if (get3 == null || var128 >= get3.frames || !false) {
+                if (get3 == null || !(var128 < get3.frames) || !false) {
                     if (var128 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1289,7 +1289,7 @@ class SewerCreature extends en.inter.Npc {
             var cd4: tool.Cooldown = this.cd;
             var var173: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(639631360);
-            if (get4 == null || var173 >= get4.frames || !false) {
+            if (get4 == null || !(var173 < get4.frames) || !false) {
                 if (var173 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);

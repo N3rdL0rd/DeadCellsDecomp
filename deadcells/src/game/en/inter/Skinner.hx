@@ -105,7 +105,7 @@ class Skinner extends en.Interactive {
         var cd2: Cooldown = viewport3.cd;
         var var111: Float = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0) / 1000.0;
         var var31: CdInst = cd2._getCdObject(155189248);
-        if (var31 == null || var111 >= var31.frames || !false) {
+        if (var31 == null || !(var111 < var31.frames) || !false) {
             if (var111 <= 0.0) {
                 if (var31 != null) {
                     cd2.cdList.remove(var31);

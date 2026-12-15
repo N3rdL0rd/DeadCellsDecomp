@@ -270,7 +270,7 @@ class SewerTtcl extends en.Mob {
         }
         var var114: Float = Math.ffloor(lockAiAfter3 * var106 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2074083328);
-        if (get2 == null || var114 >= get2.frames || !false) {
+        if (get2 == null || !(var114 < get2.frames) || !false) {
             if (var114 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -498,7 +498,7 @@ class SewerTtcl extends en.Mob {
                 cd3 = this.cd;
                 var50 = Math.ffloor(this.timeLeftOffGround * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd3.fastCheck.get(2074083328);
-                if (get4 == null || var50 >= get4.frames || !false) {
+                if (get4 == null || !(var50 < get4.frames) || !false) {
                     if (var50 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd3.cdList.remove(get4);
@@ -692,7 +692,7 @@ class SewerTtcl extends en.Mob {
             } else {
                 var53 = Math.ffloor(var48 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2076180480);
-                if (get2 == null || var53 >= get2.frames || !false) {
+                if (get2 == null || !(var53 < get2.frames) || !false) {
                     if (var53 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -799,7 +799,7 @@ class SewerTtcl extends en.Mob {
                 cd2 = this.cd;
                 var53 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2078277632);
-                if (get2 == null || var53 >= get2.frames || !false) {
+                if (get2 == null || !(var53 < get2.frames) || !false) {
                     if (var53 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

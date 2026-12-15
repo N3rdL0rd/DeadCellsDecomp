@@ -150,7 +150,7 @@ class BodyPart extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var77: Float = Math.ffloor(aliveDuration * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || var77 >= get2.frames || !false) {
+        if (get2 == null || !(var77 < get2.frames) || !false) {
             if (var77 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -170,7 +170,7 @@ class BodyPart extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var105: Float = Math.ffloor((0.5 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(677380096);
-        if (get3 == null || var105 >= get3.frames || !false) {
+        if (get3 == null || !(var105 < get3.frames) || !false) {
             if (var105 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -190,7 +190,7 @@ class BodyPart extends Entity {
         var cd4: tool.Cooldown = this.cd;
         var var138: Float = Math.ffloor((0.2 + Math.random() * 0.8) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(377487360);
-        if (get4 == null || var138 >= get4.frames || !false) {
+        if (get4 == null || !(var138 < get4.frames) || !false) {
             if (var138 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -211,7 +211,7 @@ class BodyPart extends Entity {
             var cd5: tool.Cooldown = this.cd;
             var var172: Float = Math.ffloor((1.0 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(679477248);
-            if (get5 == null || var172 >= get5.frames || !false) {
+            if (get5 == null || !(var172 < get5.frames) || !false) {
                 if (var172 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd5.cdList.remove(get5);
@@ -1237,7 +1237,7 @@ class BodyPart extends Entity {
         } else {
             var var29: Float = Math.ffloor(var26 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1686110208);
-            if (get2 == null || var29 >= get2.frames || !false) {
+            if (get2 == null || !(var29 < get2.frames) || !false) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1562,7 +1562,7 @@ class BodyPart extends Entity {
                 } else {
                     var112 = Math.ffloor(var106 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1684013056);
-                    if (get2 == null || var112 >= get2.frames || !false) {
+                    if (get2 == null || !(var112 < get2.frames) || !false) {
                         if (var112 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1603,7 +1603,7 @@ class BodyPart extends Entity {
                     } else {
                         var191 = Math.ffloor(var183 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(677380096);
-                        if (get3 == null || var191 >= get3.frames || !false) {
+                        if (get3 == null || !(var191 < get3.frames) || !false) {
                             if (var191 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);

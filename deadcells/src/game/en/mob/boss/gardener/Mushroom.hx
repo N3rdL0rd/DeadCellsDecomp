@@ -65,7 +65,7 @@ class Mushroom extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var58: Float = Math.ffloor(0.9 / this.coll.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1749024768);
-        if (get2 == null || var58 >= get2.frames || !false) {
+        if (get2 == null || !(var58 < get2.frames) || !false) {
             if (var58 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -85,7 +85,7 @@ class Mushroom extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         var var84: Float = Math.ffloor(0.9 / this.coll.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1751121920);
-        if (get3 == null || var84 >= get3.frames || !false) {
+        if (get3 == null || !(var84 < get3.frames) || !false) {
             if (var84 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -331,7 +331,7 @@ class Mushroom extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var40: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1749024768);
-        if (get2 == null || var40 >= get2.frames || !false) {
+        if (get2 == null || !(var40 < get2.frames) || !false) {
             if (var40 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -351,7 +351,7 @@ class Mushroom extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         var var60: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1751121920);
-        if (get4 == null || var60 >= get4.frames || !false) {
+        if (get4 == null || !(var60 < get4.frames) || !false) {
             if (var60 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd3.cdList.remove(get4);
@@ -384,7 +384,7 @@ class Mushroom extends en.Interactive {
             var cd4: tool.Cooldown = this.cd;
             var var125: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(1753219072);
-            if (get5 == null || var125 >= get5.frames || !false) {
+            if (get5 == null || !(var125 < get5.frames) || !false) {
                 if (var125 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd4.cdList.remove(get5);
@@ -548,7 +548,7 @@ class Mushroom extends en.Interactive {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
             var var155: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1092616192);
-            if (get2 == null || var155 >= get2.frames || !false) {
+            if (get2 == null || !(var155 < get2.frames) || !false) {
                 if (var155 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
@@ -571,7 +571,7 @@ class Mushroom extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var207: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1755316224);
-            if (get3 == null || var207 >= get3.frames || !false) {
+            if (get3 == null || !(var207 < get3.frames) || !false) {
                 if (var207 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd2.cdList.remove(get3);
@@ -1135,7 +1135,7 @@ class Mushroom extends en.Interactive {
                 var25 = Math.ffloor(var107 * 1000.0);
                 var25 /= 1000.0;
                 get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || var25 >= get2.frames || !false) {
+                if (get2 == null || !(var25 < get2.frames) || !false) {
                     if (var25 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

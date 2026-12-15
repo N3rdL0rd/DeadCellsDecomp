@@ -325,7 +325,7 @@ class PirateChief extends en.Mob {
                 }
                 var31 = Math.ffloor(var13 / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1923088384);
-                if (get3 == null || var31 >= get3.frames || !false) {
+                if (get3 == null || !(var31 < get3.frames) || !false) {
                     if (var31 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -353,7 +353,7 @@ class PirateChief extends en.Mob {
                 }
                 var67 = Math.ffloor(var55 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps * 1000.0) / 1000.0;
                 get5 = cd4.fastCheck.get(1923088384);
-                if (get5 == null || var67 >= get5.frames || !false) {
+                if (get5 == null || !(var67 < get5.frames) || !false) {
                     if (var67 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd4.cdList.remove(get5);
@@ -464,7 +464,7 @@ class PirateChief extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var33: Float = Math.ffloor((5.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(2118123520);
-        if (get2 == null || var33 >= get2.frames || !false) {
+        if (get2 == null || !(var33 < get2.frames) || !false) {
             if (var33 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);

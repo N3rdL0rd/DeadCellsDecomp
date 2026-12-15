@@ -116,7 +116,7 @@ class FlyingSword extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var var54: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || var54 >= get2.frames || !false) {
+        if (get2 == null || !(var54 < get2.frames) || !false) {
             if (var54 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -658,7 +658,7 @@ class FlyingSword extends en.Pet {
                     cd2 = this.cd;
                     var133 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1319108608);
-                    if (get2 == null || var133 >= get2.frames || !false) {
+                    if (get2 == null || !(var133 < get2.frames) || !false) {
                         if (var133 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -685,7 +685,7 @@ class FlyingSword extends en.Pet {
             var cd3: tool.Cooldown = this.cd;
             var var161: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1321205760);
-            if (get3 == null || var161 >= get3.frames || !false) {
+            if (get3 == null || !(var161 < get3.frames) || !false) {
                 if (var161 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3016,7 +3016,7 @@ class FlyingSword extends en.Pet {
                 }
                 var57 = Math.ffloor(var27 / this.cd.baseFps * 0.7 * cd2.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(226492416);
-                if (get3 == null || var57 >= get3.frames || !false) {
+                if (get3 == null || !(var57 < get3.frames) || !false) {
                     if (var57 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -3042,7 +3042,7 @@ class FlyingSword extends en.Pet {
         var cd4: tool.Cooldown = this.cd;
         var var95: Float = Math.ffloor((5.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1317011456);
-        if (get4 == null || var95 >= get4.frames || !false) {
+        if (get4 == null || !(var95 < get4.frames) || !false) {
             if (var95 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -3121,7 +3121,7 @@ class FlyingSword extends en.Pet {
                     cd2 = this.cd;
                     var102 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1549795328);
-                    if (get2 == null || var102 >= get2.frames || !false) {
+                    if (get2 == null || !(var102 < get2.frames) || !false) {
                         if (var102 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -3141,7 +3141,7 @@ class FlyingSword extends en.Pet {
                     cd3 = this.cd;
                     var128 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(486539264);
-                    if (get3 == null || var128 >= get3.frames || !false) {
+                    if (get3 == null || !(var128 < get3.frames) || !false) {
                         if (var128 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -4869,7 +4869,7 @@ class FlyingSword extends en.Pet {
             var cd3: tool.Cooldown = this.cd;
             var var29: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(230686720);
-            if (get3 == null || var29 >= get3.frames || !false) {
+            if (get3 == null || !(var29 < get3.frames) || !false) {
                 if (var29 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -5186,7 +5186,7 @@ class FlyingSword extends en.Pet {
                 }
                 var37 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -5241,7 +5241,7 @@ class FlyingSword extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var var37: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd2.fastCheck.get(1321205760);
-        if (get4 == null || var37 >= get4.frames || !false) {
+        if (get4 == null || !(var37 < get4.frames) || !false) {
             if (var37 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd2.cdList.remove(get4);
@@ -5273,7 +5273,7 @@ class FlyingSword extends en.Pet {
                     }
                     var74 = Math.ffloor(var62 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
                     get6 = cd3.fastCheck.get(226492416);
-                    if (get6 == null || var74 >= get6.frames || !false) {
+                    if (get6 == null || !(var74 < get6.frames) || !false) {
                         if (var74 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd3.cdList.remove(get6);
@@ -5310,7 +5310,7 @@ class FlyingSword extends en.Pet {
                         }
                         var130 = Math.ffloor(var118 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
                         get8 = cd5.fastCheck.get(226492416);
-                        if (get8 == null || var130 >= get8.frames || !false) {
+                        if (get8 == null || !(var130 < get8.frames) || !false) {
                             if (var130 <= 0.0 && get8 != null) {
                                 if (get8 != null) {
                                     cd5.cdList.remove(get8);
@@ -5346,7 +5346,7 @@ class FlyingSword extends en.Pet {
                         }
                         var186 = Math.ffloor(var174 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
                         get10 = cd7.fastCheck.get(226492416);
-                        if (get10 == null || var186 >= get10.frames || !false) {
+                        if (get10 == null || !(var186 < get10.frames) || !false) {
                             if (var186 <= 0.0 && get10 != null) {
                                 if (get10 != null) {
                                     cd7.cdList.remove(get10);
@@ -5403,7 +5403,7 @@ class FlyingSword extends en.Pet {
                 }
                 var84 = Math.ffloor(var24 / this.cd.baseFps * 0.7 * arg0Cd2.baseFps * 1000.0) / 1000.0;
                 get3 = arg0Cd.fastCheck.get(226492416);
-                if (get3 == null || var84 >= get3.frames || !false) {
+                if (get3 == null || !(var84 < get3.frames) || !false) {
                     if (var84 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             arg0Cd.cdList.remove(get3);

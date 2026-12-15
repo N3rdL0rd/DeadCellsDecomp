@@ -687,7 +687,7 @@ class BossRushChest extends en.Interactive {
             } else {
                 var169 = Math.ffloor(var161 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var169 >= get2.frames || !false) {
+                if (get2 == null || !(var169 < get2.frames) || !false) {
                     if (var169 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -720,7 +720,7 @@ class BossRushChest extends en.Interactive {
             } else {
                 var221 = Math.ffloor(var212 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(910163968);
-                if (get3 == null || var221 >= get3.frames || !false) {
+                if (get3 == null || !(var221 < get3.frames) || !false) {
                     if (var221 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -848,7 +848,7 @@ class BossRushChest extends en.Interactive {
                     cd2 = this.cd;
                     var188 = Math.ffloor((0.04 + Math.random() * 0.04) * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(859832320);
-                    if (get2 == null || var188 >= get2.frames || !false) {
+                    if (get2 == null || !(var188 < get2.frames) || !false) {
                         if (var188 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -893,7 +893,7 @@ class BossRushChest extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var89: Float = Math.ffloor((0.2 + Math.random() * 0.09999999999999998) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(857735168);
-            if (get2 == null || var89 >= get2.frames || !false) {
+            if (get2 == null || !(var89 < get2.frames) || !false) {
                 if (var89 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1826,7 +1826,7 @@ class BossRushChest extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var var726: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(914358272);
-            if (get2 == null || var726 >= get2.frames || !false) {
+            if (get2 == null || !(var726 < get2.frames) || !false) {
                 if (var726 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2998,7 +2998,7 @@ class BossRushChest extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var83: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(855638016);
-        if (get2 == null || var83 >= get2.frames || !false) {
+        if (get2 == null || !(var83 < get2.frames) || !false) {
             if (var83 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3094,7 +3094,7 @@ class BossRushChest extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var var200: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(857735168);
-            if (get3 == null || var200 >= get3.frames || !false) {
+            if (get3 == null || !(var200 < get3.frames) || !false) {
                 if (var200 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3116,7 +3116,7 @@ class BossRushChest extends en.Interactive {
             var cd4: tool.Cooldown = this.cd;
             var var233: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(859832320);
-            if (get4 == null || var233 >= get4.frames || !false) {
+            if (get4 == null || !(var233 < get4.frames) || !false) {
                 if (var233 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);

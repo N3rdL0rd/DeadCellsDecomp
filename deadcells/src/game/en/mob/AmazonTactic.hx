@@ -1211,7 +1211,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                         cd4 = this.cd;
                                         var1451 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                                         get4 = cd4.fastCheck.get(-1742733312);
-                                        if (get4 == null || var1451 >= get4.frames || !false) {
+                                        if (get4 == null || !(var1451 < get4.frames) || !false) {
                                             if (var1451 <= 0.0 && get4 != null) {
                                                 if (get4 != null) {
                                                     cd4.cdList.remove(get4);
@@ -1382,7 +1382,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var22 = Math.ffloor(var22);
         var22 /= 1000.0;
         var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(1061158912);
-        if (get8 == null || var22 >= get8.frames || !false) {
+        if (get8 == null || !(var22 < get8.frames) || !false) {
             if (var22 <= 0.0 && get8 != null) {
                 if (get8 != null) {
                     cd8.cdList.remove(get8);
@@ -1530,7 +1530,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             } else {
                 var42 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1740636160);
-                if (get2 == null || var42 >= get2.frames || !false) {
+                if (get2 == null || !(var42 < get2.frames) || !false) {
                     if (var42 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1897,7 +1897,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var cd2: tool.Cooldown = this.cd;
         var var532: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(4194304);
-        if (get2 == null || var532 >= get2.frames || !false) {
+        if (get2 == null || !(var532 < get2.frames) || !false) {
             if (var532 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1987,7 +1987,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var cd2: tool.Cooldown = this.cd;
         var var58: Float = Math.ffloor(1.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1738539008);
-        if (get2 == null || var58 >= get2.frames || !false) {
+        if (get2 == null || !(var58 < get2.frames) || !false) {
             if (var58 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2008,7 +2008,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var cd3: tool.Cooldown = this.cd;
         var var90: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2097152);
-        if (get3 == null || var90 >= get3.frames || !false) {
+        if (get3 == null || !(var90 < get3.frames) || !false) {
             if (var90 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -2293,7 +2293,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                         targetHeroCd = targetHero.cd;
                         var243 = Math.ffloor(cast(inf.props.triggerDelay, Float) * targetHero.cd.baseFps * 1000.0) / 1000.0;
                         get2 = targetHeroCd.fastCheck.get(-1736441856);
-                        if (get2 == null || var243 >= get2.frames || !false) {
+                        if (get2 == null || !(var243 < get2.frames) || !false) {
                             if (var243 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     targetHeroCd.cdList.remove(get2);
@@ -2386,7 +2386,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var cd4: tool.Cooldown = this.cd;
             var var94: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(4194304);
-            if (get4 == null || var94 >= get4.frames || !false) {
+            if (get4 == null || !(var94 < get4.frames) || !false) {
                 if (var94 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -2532,7 +2532,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 } else {
                     var66 = Math.ffloor(var60 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(-1736441856);
-                    if (get2 == null || var66 >= get2.frames || !false) {
+                    if (get2 == null || !(var66 < get2.frames) || !false) {
                         if (var66 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -3340,7 +3340,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             } else {
                 var49 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || var49 >= get2.frames || !false) {
+                if (get2 == null || !(var49 < get2.frames) || !false) {
                     if (var49 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -4779,7 +4779,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 cd4 = this.cd;
                 var155 = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd4.fastCheck.get(-1732247552);
-                if (get5 == null || var155 >= get5.frames || !false) {
+                if (get5 == null || !(var155 < get5.frames) || !false) {
                     if (var155 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd4.cdList.remove(get5);
@@ -4799,7 +4799,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 cd5 = this.cd;
                 var183 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get6 = cd5.fastCheck.get(-1746927616);
-                if (get6 == null || var183 >= get6.frames || !false) {
+                if (get6 == null || !(var183 < get6.frames) || !false) {
                     if (var183 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd5.cdList.remove(get6);
@@ -4819,7 +4819,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 cd6 = this.cd;
                 var212 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get7 = cd6.fastCheck.get(-1744830464);
-                if (get7 == null || var212 >= get7.frames || !false) {
+                if (get7 == null || !(var212 < get7.frames) || !false) {
                     if (var212 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd6.cdList.remove(get7);
@@ -4864,7 +4864,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var arg0Cd: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-1744830464);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -4948,7 +4948,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var managerCd: tool.Cooldown = this.manager.cd;
         var cd2: Float = Math.ffloor(3.0 * this.manager.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = managerCd.fastCheck.get(-1723858944);
-        if (get2 == null || cd2 >= get2.frames || !false) {
+        if (get2 == null || !(cd2 < get2.frames) || !false) {
             if (cd2 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     managerCd.cdList.remove(get2);
@@ -5047,7 +5047,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
             var var67: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-            if (get2 == null || var67 >= get2.frames || !false) {
+            if (get2 == null || !(var67 < get2.frames) || !false) {
                 if (var67 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
@@ -5508,7 +5508,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var var20: Int = 1690304512 | ((switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }).__uid & 2097151);
         var var23: Float = Math.ffloor(atk.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = atkCd.fastCheck.get(var20);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     atkCd.cdList.remove(get2);

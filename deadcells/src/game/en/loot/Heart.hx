@@ -36,7 +36,7 @@ class Heart extends en.Loot {
         var cd3: tool.Cooldown = this.cd;
         var var33: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(371195904);
-        if (get3 == null || var33 >= get3.frames || !false) {
+        if (get3 == null || !(var33 < get3.frames) || !false) {
             if (var33 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -929,7 +929,7 @@ class Heart extends en.Loot {
                             var742 = Math.ffloor(var734 * 1000.0) / 1000.0;
                             var6 = 121634816;
                             var76 = cd2._getCdObject(var6);
-                            if (var76 == null || var742 >= var76.frames || !false) {
+                            if (var76 == null || !(var742 < var76.frames) || !false) {
                                 if (var742 <= 0.0) {
                                     if (var76 != null) {
                                         cdList2 = cast cd2.cdList;

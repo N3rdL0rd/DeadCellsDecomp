@@ -184,7 +184,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
                     fastCheck2 = newMobCd.fastCheck;
                     get4 = newMobCd.fastCheck.get(18874368);
                     var36 = get4;
-                    if (var36 == null || var78 >= var36.frames || !false) {
+                    if (var36 == null || !(var78 < var36.frames) || !false) {
                         if (var78 <= 0.0 && var36 != null) {
                             if (var36 != null) {
                                 newMobCd.cdList.remove(var36);
@@ -208,7 +208,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
                     fastCheck3 = newMobCd3.fastCheck;
                     get5 = newMobCd3.fastCheck.get(1132462080);
                     var106 = get5;
-                    if (var106 == null || var102 >= var106.frames || !false) {
+                    if (var106 == null || !(var102 < var106.frames) || !false) {
                         if (var102 <= 0.0 && var106 != null) {
                             if (var106 != null) {
                                 newMobCd3.cdList.remove(var106);

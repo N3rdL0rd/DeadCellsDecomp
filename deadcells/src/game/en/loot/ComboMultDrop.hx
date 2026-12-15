@@ -178,7 +178,7 @@ class ComboMultDrop extends en.Loot {
             } else {
                 var102 = Math.ffloor(var97 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var102 >= get2.frames || !false) {
+                if (get2 == null || !(var102 < get2.frames) || !false) {
                     if (var102 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

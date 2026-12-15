@@ -511,7 +511,7 @@ class Rat extends en.Mob {
         } else {
             var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1935671296);
-            if (get2 == null || var22 >= get2.frames || !false) {
+            if (get2 == null || !(var22 < get2.frames) || !false) {
                 if (var22 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -917,7 +917,7 @@ class Rat extends en.Mob {
                 } else {
                     var677 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(var669);
-                    if (get2 == null || var677 >= get2.frames || !false) {
+                    if (get2 == null || !(var677 < get2.frames) || !false) {
                         if (var677 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1000,7 +1000,7 @@ class Rat extends en.Mob {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd;
         var var108: Float = Math.ffloor((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var108 >= get2.frames || !false) {
+        if (get2 == null || !(var108 < get2.frames) || !false) {
             if (var108 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

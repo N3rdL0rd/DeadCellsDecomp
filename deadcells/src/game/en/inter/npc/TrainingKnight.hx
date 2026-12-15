@@ -245,7 +245,7 @@ class TrainingKnight extends en.inter.Npc {
                     cd2 = this.cd;
                     var214 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(878706688);
-                    if (get2 == null || var214 >= get2.frames || !false) {
+                    if (get2 == null || !(var214 < get2.frames) || !false) {
                         if (var214 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -280,7 +280,7 @@ class TrainingKnight extends en.inter.Npc {
                                     }
                                     var253 = Math.ffloor(var241 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
                                     get4 = cd3.fastCheck.get(226492416);
-                                    if (get4 == null || var253 >= get4.frames || !false) {
+                                    if (get4 == null || !(var253 < get4.frames) || !false) {
                                         if (var253 <= 0.0 && get4 != null) {
                                             if (get4 != null) {
                                                 cd3.cdList.remove(get4);
@@ -316,7 +316,7 @@ class TrainingKnight extends en.inter.Npc {
                                     }
                                     var307 = Math.ffloor(var295 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
                                     get6 = cd5.fastCheck.get(226492416);
-                                    if (get6 == null || var307 >= get6.frames || !false) {
+                                    if (get6 == null || !(var307 < get6.frames) || !false) {
                                         if (var307 <= 0.0 && get6 != null) {
                                             if (get6 != null) {
                                                 cd5.cdList.remove(get6);
@@ -352,7 +352,7 @@ class TrainingKnight extends en.inter.Npc {
                                     }
                                     var363 = Math.ffloor(var351 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
                                     get8 = cd7.fastCheck.get(226492416);
-                                    if (get8 == null || var363 >= get8.frames || !false) {
+                                    if (get8 == null || !(var363 < get8.frames) || !false) {
                                         if (var363 <= 0.0 && get8 != null) {
                                             if (get8 != null) {
                                                 cd7.cdList.remove(get8);
@@ -379,7 +379,7 @@ class TrainingKnight extends en.inter.Npc {
         var cd9: tool.Cooldown = this.cd;
         var var397: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get9: tool.Cooldown.CdInst = cd9.fastCheck.get(520093696);
-        if (get9 == null || var397 >= get9.frames || !false) {
+        if (get9 == null || !(var397 < get9.frames) || !false) {
             if (var397 <= 0.0 && get9 != null) {
                 if (get9 != null) {
                     cd9.cdList.remove(get9);

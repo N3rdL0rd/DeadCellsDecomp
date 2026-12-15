@@ -784,7 +784,7 @@ class UpgradeShrine extends en.Interactive {
             } else {
                 var135 = Math.ffloor(var128 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var135 >= get2.frames || !false) {
+                if (get2 == null || !(var135 < get2.frames) || !false) {
                     if (var135 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

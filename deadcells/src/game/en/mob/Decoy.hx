@@ -184,7 +184,7 @@ class Decoy extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var120: Float = Math.ffloor((0.5 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1115684864);
-        if (get2 == null || var120 >= get2.frames || !false) {
+        if (get2 == null || !(var120 < get2.frames) || !false) {
             if (var120 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -239,7 +239,7 @@ class Decoy extends en.Mob {
         }
         var var160: Float = Math.ffloor(cast(item2._itemData.props.duration, Float) * cd4.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-        if (get3 == null || var160 >= get3.frames || !false) {
+        if (get3 == null || !(var160 < get3.frames) || !false) {
             if (var160 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -965,7 +965,7 @@ class Decoy extends en.Mob {
             } else {
                 var64 = Math.ffloor(var58 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var55);
-                if (get2 == null || var64 >= get2.frames || !false) {
+                if (get2 == null || !(var64 < get2.frames) || !false) {
                     if (var64 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2457,7 +2457,7 @@ class Decoy extends en.Mob {
             } else {
                 var101 = Math.ffloor(var95 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1115684864);
-                if (get2 == null || var101 >= get2.frames || !false) {
+                if (get2 == null || !(var101 < get2.frames) || !false) {
                     if (var101 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2501,7 +2501,7 @@ class Decoy extends en.Mob {
                     }
                     var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
                     get4 = cd3.fastCheck.get(226492416);
-                    if (get4 == null || var155 >= get4.frames || !false) {
+                    if (get4 == null || !(var155 < get4.frames) || !false) {
                         if (var155 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd3.cdList.remove(get4);

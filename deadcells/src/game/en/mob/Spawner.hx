@@ -477,7 +477,7 @@ class Spawner extends en.Mob {
         } else {
             var var78: Float = Math.ffloor(var73 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1002438656);
-            if (get2 == null || var78 >= get2.frames || !false) {
+            if (get2 == null || !(var78 < get2.frames) || !false) {
                 if (var78 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -579,7 +579,7 @@ class Spawner extends en.Mob {
                         cd3 = this.cd;
                         var290 = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(-2082471936);
-                        if (get3 == null || var290 >= get3.frames || !false) {
+                        if (get3 == null || !(var290 < get3.frames) || !false) {
                             if (var290 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -634,7 +634,7 @@ class Spawner extends en.Mob {
                     cd4 = this.cd;
                     var418 = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(-2080374784);
-                    if (get4 == null || var418 >= get4.frames || !false) {
+                    if (get4 == null || !(var418 < get4.frames) || !false) {
                         if (var418 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -659,7 +659,7 @@ class Spawner extends en.Mob {
                             var449 = 436207616 | (pt.cx & 2097151);
                             var458 = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
                             get5 = cd5.fastCheck.get(var449);
-                            if (get5 == null || var458 >= get5.frames || !false) {
+                            if (get5 == null || !(var458 < get5.frames) || !false) {
                                 if (var458 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cd5.cdList.remove(get5);
@@ -679,7 +679,7 @@ class Spawner extends en.Mob {
                             cd6 = this.cd;
                             var488 = Math.ffloor((0.4 + Math.random() * 0.4) * this.cd.baseFps * 1000.0) / 1000.0;
                             get6 = cd6.fastCheck.get(-2080374784);
-                            if (get6 == null || var488 >= get6.frames || !false) {
+                            if (get6 == null || !(var488 < get6.frames) || !false) {
                                 if (var488 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd6.cdList.remove(get6);

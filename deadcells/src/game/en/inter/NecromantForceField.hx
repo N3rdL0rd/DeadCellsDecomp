@@ -95,7 +95,7 @@ class NecromantForceField extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var63: Float = Math.ffloor(lifeDuration * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1895825408);
-        if (get2 == null || var63 >= get2.frames || !false) {
+        if (get2 == null || !(var63 < get2.frames) || !false) {
             if (var63 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -115,7 +115,7 @@ class NecromantForceField extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         var var86: Float = Math.ffloor(invulnerabilityDuration * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1897922560);
-        if (get3 == null || var86 >= get3.frames || !false) {
+        if (get3 == null || !(var86 < get3.frames) || !false) {
             if (var86 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -664,7 +664,7 @@ class NecromantForceField extends en.Interactive {
             } else {
                 var176 = Math.ffloor(var169 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1006632960);
-                if (get2 == null || var176 >= get2.frames || !false) {
+                if (get2 == null || !(var176 < get2.frames) || !false) {
                     if (var176 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

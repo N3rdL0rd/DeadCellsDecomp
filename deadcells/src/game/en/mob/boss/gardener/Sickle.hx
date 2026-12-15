@@ -30,7 +30,7 @@ class Sickle extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var var45: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1967128576);
-        if (get2 == null || var45 >= get2.frames || !false) {
+        if (get2 == null || !(var45 < get2.frames) || !false) {
             if (var45 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -60,7 +60,7 @@ class Sickle extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(2.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1969225728);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -844,7 +844,7 @@ class Sickle extends en.Bullet {
                 var28 = Math.ffloor(var105 * 1000.0);
                 var28 /= 1000.0;
                 get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || var28 >= get2.frames || !false) {
+                if (get2 == null || !(var28 < get2.frames) || !false) {
                     if (var28 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

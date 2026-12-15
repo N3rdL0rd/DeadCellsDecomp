@@ -753,7 +753,7 @@ class S_Worm extends en.Mob {
                     } else {
                         var230 = Math.ffloor(0.3 * var28 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(-2092957696);
-                        if (get2 == null || var230 >= get2.frames || !false) {
+                        if (get2 == null || !(var230 < get2.frames) || !false) {
                             if (var230 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
@@ -1074,7 +1074,7 @@ class S_Worm extends en.Mob {
                         } else {
                             var633 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                             get3 = cd3.fastCheck.get(-2076180480);
-                            if (get3 == null || var633 >= get3.frames || !false) {
+                            if (get3 == null || !(var633 < get3.frames) || !false) {
                                 if (var633 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd3.cdList.remove(get3);
@@ -1202,7 +1202,7 @@ class S_Worm extends en.Mob {
                             } else {
                                 var797 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
                                 get4 = cd4.fastCheck.get(-2076180480);
-                                if (get4 == null || var797 >= get4.frames || !false) {
+                                if (get4 == null || !(var797 < get4.frames) || !false) {
                                     if (var797 <= 0.0 && get4 != null) {
                                         if (get4 != null) {
                                             cd4.cdList.remove(get4);

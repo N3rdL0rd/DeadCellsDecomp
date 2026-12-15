@@ -120,7 +120,7 @@ class Pet extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(236978176);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -383,7 +383,7 @@ class Pet extends Entity {
             }
             var var101: Float = Math.ffloor(cast(var30.props.duration, Float) * cd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd3.fastCheck.get(230686720);
-            if (get2 == null || var101 >= get2.frames || !false) {
+            if (get2 == null || !(var101 < get2.frames) || !false) {
                 if (var101 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd3.cdList.remove(get2);
@@ -821,7 +821,7 @@ class Pet extends Entity {
                 } else {
                     var233 = Math.ffloor(var228 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(488636416);
-                    if (get2 == null || var233 >= get2.frames || !false) {
+                    if (get2 == null || !(var233 < get2.frames) || !false) {
                         if (var233 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

@@ -177,7 +177,7 @@ class IntroduceAmazonTactic extends GameCinematic {
         var servanteCd: tool.Cooldown = this.servante.cd;
         var var20: Float = Math.ffloor(2.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1040187392);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     servanteCd.cdList.remove(get2);

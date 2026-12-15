@@ -112,7 +112,7 @@ class Gardener extends en.Interactive {
                 }
                 var37 = Math.ffloor(var18 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -161,7 +161,7 @@ class Gardener extends en.Interactive {
                 }
                 var37 = Math.ffloor(var18 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -207,7 +207,7 @@ class Gardener extends en.Interactive {
                 }
                 var37 = Math.ffloor(var18 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -256,7 +256,7 @@ class Gardener extends en.Interactive {
                 }
                 var37 = Math.ffloor(var18 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -304,7 +304,7 @@ class Gardener extends en.Interactive {
                 }
                 var37 = Math.ffloor(var18 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -356,7 +356,7 @@ class Gardener extends en.Interactive {
                 }
                 var41 = Math.ffloor(var19 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var41 >= get3.frames || !false) {
+                if (get3 == null || !(var41 < get3.frames) || !false) {
                     if (var41 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -407,7 +407,7 @@ class Gardener extends en.Interactive {
                 }
                 var41 = Math.ffloor(var19 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var41 >= get3.frames || !false) {
+                if (get3 == null || !(var41 < get3.frames) || !false) {
                     if (var41 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -458,7 +458,7 @@ class Gardener extends en.Interactive {
                 }
                 var41 = Math.ffloor(var19 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var41 >= get3.frames || !false) {
+                if (get3 == null || !(var41 < get3.frames) || !false) {
                     if (var41 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -508,7 +508,7 @@ class Gardener extends en.Interactive {
                 }
                 var37 = Math.ffloor(var18 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);
@@ -558,7 +558,7 @@ class Gardener extends en.Interactive {
                 }
                 var37 = Math.ffloor(var18 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                 get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             byCd.cdList.remove(get3);

@@ -66,7 +66,7 @@ class PulleyAttachPoint extends en.inter.PressurePlate {
                 heroCd = this._level.game.hero.cd;
                 var31 = Math.ffloor(0.5 * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
                 get2 = heroCd.fastCheck.get(1231028224);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             heroCd.cdList.remove(get2);

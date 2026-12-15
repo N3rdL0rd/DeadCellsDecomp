@@ -688,7 +688,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     arg0Cd = this.cd;
                     var46 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = arg0Cd.fastCheck.get(1979711488);
-                    if (get2 == null || var46 >= get2.frames || !false) {
+                    if (get2 == null || !(var46 < get2.frames) || !false) {
                         if (var46 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 arg0Cd.cdList.remove(get2);
@@ -833,7 +833,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var109: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1981808640);
-        if (get3 == null || var109 >= get3.frames || !false) {
+        if (get3 == null || !(var109 < get3.frames) || !false) {
             if (var109 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -860,7 +860,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd5: tool.Cooldown = this.cd;
         var var154: Float = Math.ffloor(0.8 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(1983905792);
-        if (get5 == null || var154 >= get5.frames || !false) {
+        if (get5 == null || !(var154 < get5.frames) || !false) {
             if (var154 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     cd5.cdList.remove(get5);
@@ -1196,7 +1196,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var63: Float = Math.ffloor(inf4.charge * 2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1977614336);
-        if (get2 == null || var63 >= get2.frames || !false) {
+        if (get2 == null || !(var63 < get2.frames) || !false) {
             if (var63 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1236,7 +1236,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var55: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1992294400);
-        if (get2 == null || var55 >= get2.frames || !false) {
+        if (get2 == null || !(var55 < get2.frames) || !false) {
             if (var55 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1362,7 +1362,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var41: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1992294400);
-        if (get2 == null || var41 >= get2.frames || !false) {
+        if (get2 == null || !(var41 < get2.frames) || !false) {
             if (var41 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1390,7 +1390,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var41: Float = Math.ffloor(inf5.coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1994391552);
-        if (get2 == null || var41 >= get2.frames || !false) {
+        if (get2 == null || !(var41 < get2.frames) || !false) {
             if (var41 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1519,7 +1519,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var53: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1996488704);
-        if (get2 == null || var53 >= get2.frames || !false) {
+        if (get2 == null || !(var53 < get2.frames) || !false) {
             if (var53 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1539,7 +1539,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var81: Float = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1998585856);
-        if (get3 == null || var81 >= get3.frames || !false) {
+        if (get3 == null || !(var81 < get3.frames) || !false) {
             if (var81 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -1660,7 +1660,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 sickleCd = sickle.cd;
                 var188 = Math.ffloor(0.1 * sickle.cd.baseFps * 1000.0) / 1000.0;
                 get2 = sickleCd.fastCheck.get(1971322880);
-                if (get2 == null || var188 >= get2.frames || !false) {
+                if (get2 == null || !(var188 < get2.frames) || !false) {
                     if (var188 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             sickleCd.cdList.remove(get2);
@@ -1681,7 +1681,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 sickleCd2 = sickle.cd;
                 var223 = Math.ffloor(0.1 * sickle.cd.baseFps * 1000.0) / 1000.0;
                 get3 = sickleCd2.fastCheck.get(1971322880);
-                if (get3 == null || var223 >= get3.frames || !false) {
+                if (get3 == null || !(var223 < get3.frames) || !false) {
                     if (var223 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             sickleCd2.cdList.remove(get3);
@@ -1714,7 +1714,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Cd: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1998585856);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -1825,7 +1825,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var30: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2000683008);
-        if (get2 == null || var30 >= get2.frames || !false) {
+        if (get2 == null || !(var30 < get2.frames) || !false) {
             if (var30 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1944,7 +1944,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 sickleCd = sickle.cd;
                 var188 = Math.ffloor(0.1 * sickle.cd.baseFps * 1000.0) / 1000.0;
                 get2 = sickleCd.fastCheck.get(1971322880);
-                if (get2 == null || var188 >= get2.frames || !false) {
+                if (get2 == null || !(var188 < get2.frames) || !false) {
                     if (var188 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             sickleCd.cdList.remove(get2);
@@ -1965,7 +1965,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 sickleCd2 = sickle.cd;
                 var223 = Math.ffloor(0.1 * sickle.cd.baseFps * 1000.0) / 1000.0;
                 get3 = sickleCd2.fastCheck.get(1971322880);
-                if (get3 == null || var223 >= get3.frames || !false) {
+                if (get3 == null || !(var223 < get3.frames) || !false) {
                     if (var223 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             sickleCd2.cdList.remove(get3);
@@ -2162,7 +2162,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd6: tool.Cooldown = this.cd;
                 var var231: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 var get6: tool.Cooldown.CdInst = cd6.fastCheck.get(2002780160);
-                if (get6 == null || var231 >= get6.frames || !false) {
+                if (get6 == null || !(var231 < get6.frames) || !false) {
                     if (var231 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);
@@ -2745,7 +2745,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var21 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0);
             var21 /= 1000.0;
             get2 = cd2.fastCheck.get(2023751680);
-            if (get2 == null || var21 >= get2.frames || !false) {
+            if (get2 == null || !(var21 < get2.frames) || !false) {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2766,7 +2766,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var21 = Math.ffloor(2.75 * this.cd.baseFps * 1000.0);
             var21 /= 1000.0;
             get3 = cd3.fastCheck.get(2025848832);
-            if (get3 == null || var21 >= get3.frames || !false) {
+            if (get3 == null || !(var21 < get3.frames) || !false) {
                 if (var21 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3276,7 +3276,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var85 = Math.ffloor(var4 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || var85 >= get2.frames || !false) {
+                if (get2 == null || !(var85 < get2.frames) || !false) {
                     if (var85 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3328,7 +3328,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var39 = Math.ffloor(var174 * 1000.0);
             var39 /= 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2057306112);
-            if (get3 == null || var39 >= get3.frames || !false) {
+            if (get3 == null || !(var39 < get3.frames) || !false) {
                 if (var39 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3555,7 +3555,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var47 = Math.ffloor(var41 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1973420032);
-                if (get2 == null || var47 >= get2.frames || !false) {
+                if (get2 == null || !(var47 < get2.frames) || !false) {
                     if (var47 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -4317,7 +4317,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1998585856);
-        if (get2 == null || var32 >= get2.frames || !false) {
+        if (get2 == null || !(var32 < get2.frames) || !false) {
             if (var32 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -4337,7 +4337,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var55: Float = Math.ffloor(1.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2027945984);
-        if (get3 == null || var55 >= get3.frames || !false) {
+        if (get3 == null || !(var55 < get3.frames) || !false) {
             if (var55 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -4492,7 +4492,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cd5 = this.cd;
                     var268 = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(1988100096);
-                    if (get5 == null || var268 >= get5.frames || !false) {
+                    if (get5 == null || !(var268 < get5.frames) || !false) {
                         if (var268 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -4557,7 +4557,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var80: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2017460224);
-        if (get2 == null || var80 >= get2.frames || !false) {
+        if (get2 == null || !(var80 < get2.frames) || !false) {
             if (var80 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -4602,7 +4602,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd4: tool.Cooldown = this.cd;
         var var49: Float = Math.ffloor(0.5 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(140509184);
-        if (get4 == null || var49 >= get4.frames || !false) {
+        if (get4 == null || !(var49 < get4.frames) || !false) {
             if (var49 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -4726,7 +4726,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var112: Float = Math.ffloor(0.5 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2032140288);
-            if (get2 == null || var112 >= get2.frames || !false) {
+            if (get2 == null || !(var112 < get2.frames) || !false) {
                 if (var112 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -4851,7 +4851,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var68 = Math.ffloor(var62 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2051014656);
-                if (get2 == null || var68 >= get2.frames || !false) {
+                if (get2 == null || !(var68 < get2.frames) || !false) {
                     if (var68 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -4876,7 +4876,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var95: Float = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2006974464);
-            if (get3 == null || var95 >= get3.frames || !false) {
+            if (get3 == null || !(var95 < get3.frames) || !false) {
                 if (var95 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -4901,7 +4901,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd4 = this.cd;
                 var134 = Math.ffloor(cast(inf.props.duration, Float) / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(2009071616);
-                if (get4 == null || var134 >= get4.frames || !false) {
+                if (get4 == null || !(var134 < get4.frames) || !false) {
                     if (var134 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -4921,7 +4921,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd5 = this.cd;
                 var163 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd5.fastCheck.get(2053111808);
-                if (get5 == null || var163 >= get5.frames || !false) {
+                if (get5 == null || !(var163 < get5.frames) || !false) {
                     if (var163 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd5.cdList.remove(get5);
@@ -4961,7 +4961,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var302 = Math.ffloor(var293 * 1000.0) / 1000.0;
                     get6 = cd6.fastCheck.get(2055208960);
-                    if (get6 == null || var302 >= get6.frames || !false) {
+                    if (get6 == null || !(var302 < get6.frames) || !false) {
                         if (var302 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd6.cdList.remove(get6);
@@ -5147,7 +5147,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var109: Float = Math.ffloor(1.5 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2004877312);
-            if (get2 == null || var109 >= get2.frames || !false) {
+            if (get2 == null || !(var109 < get2.frames) || !false) {
                 if (var109 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -5248,7 +5248,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cd4 = this.cd;
                     var256 = Math.ffloor(0.8 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(2004877312);
-                    if (get4 == null || var256 >= get4.frames || !false) {
+                    if (get4 == null || !(var256 < get4.frames) || !false) {
                         if (var256 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -5712,7 +5712,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var49 = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
                     get2 = cd2.fastCheck.get(2040528896);
-                    if (get2 == null || var49 >= get2.frames || !false) {
+                    if (get2 == null || !(var49 < get2.frames) || !false) {
                         if (var49 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -5742,7 +5742,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var49 = Math.ffloor(0.4 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
                     get3 = cd3.fastCheck.get(2044723200);
-                    if (get3 == null || var49 >= get3.frames || !false) {
+                    if (get3 == null || !(var49 < get3.frames) || !false) {
                         if (var49 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -5763,7 +5763,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var49 = Math.ffloor(0.7 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
                     get4 = cd4.fastCheck.get(2046820352);
-                    if (get4 == null || var49 >= get4.frames || !false) {
+                    if (get4 == null || !(var49 < get4.frames) || !false) {
                         if (var49 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -5848,7 +5848,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cd5 = this.cd;
                     var576 = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(2048917504);
-                    if (get5 == null || var576 >= get5.frames || !false) {
+                    if (get5 == null || !(var576 < get5.frames) || !false) {
                         if (var576 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -5934,7 +5934,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var70: Float = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1986002944);
-            if (get3 == null || var70 >= get3.frames || !false) {
+            if (get3 == null || !(var70 < get3.frames) || !false) {
                 if (var70 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -6115,7 +6115,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(1.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1990197248);
-        if (get2 == null || var57 >= get2.frames || !false) {
+        if (get2 == null || !(var57 < get2.frames) || !false) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -6372,7 +6372,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var187: Float = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2015363072);
-            if (get2 == null || var187 >= get2.frames || !false) {
+            if (get2 == null || !(var187 < get2.frames) || !false) {
                 if (var187 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -6471,7 +6471,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var87: Float = Math.ffloor(cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2034237440);
-            if (get2 == null || var87 >= get2.frames || !false) {
+            if (get2 == null || !(var87 < get2.frames) || !false) {
                 if (var87 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -6499,7 +6499,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var127 = Math.ffloor(var120 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(2036334592);
-                if (get3 == null || var127 >= get3.frames || !false) {
+                if (get3 == null || !(var127 < get3.frames) || !false) {
                     if (var127 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -6539,7 +6539,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var227 = Math.ffloor(var220 * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(2038431744);
-                    if (get5 == null || var227 >= get5.frames || !false) {
+                    if (get5 == null || !(var227 < get5.frames) || !false) {
                         if (var227 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);
@@ -6604,7 +6604,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var386 = this.cd;
                             var399 = Math.ffloor(super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
                             var403 = var386.fastCheck.get(2011168768);
-                            if (var403 == null || var399 >= var403.frames || !false) {
+                            if (var403 == null || !(var399 < var403.frames) || !false) {
                                 if (var399 <= 0.0 && var403 != null) {
                                     if (var403 != null) {
                                         var386.cdList.remove(var403);
@@ -6669,7 +6669,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var386 = this.cd;
                         var399 = Math.ffloor(super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
                         var403 = var386.fastCheck.get(2011168768);
-                        if (var403 == null || var399 >= var403.frames || !false) {
+                        if (var403 == null || !(var399 < var403.frames) || !false) {
                             if (var399 <= 0.0 && var403 != null) {
                                 if (var403 != null) {
                                     var386.cdList.remove(var403);
@@ -6745,7 +6745,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(super.getOldSkillInfos("shovel").coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2013265920);
-        if (get3 == null || var57 >= get3.frames || !false) {
+        if (get3 == null || !(var57 < get3.frames) || !false) {
             if (var57 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -6776,7 +6776,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var54: Float = Math.ffloor(super.getOldSkillInfos("shovelDisappear").coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2019557376);
-            if (get2 == null || var54 >= get2.frames || !false) {
+            if (get2 == null || !(var54 < get2.frames) || !false) {
                 if (var54 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -6796,7 +6796,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var87: Float = Math.ffloor(super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2021654528);
-            if (get3 == null || var87 >= get3.frames || !false) {
+            if (get3 == null || !(var87 < get3.frames) || !false) {
                 if (var87 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -6838,7 +6838,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var69: Float = Math.ffloor(super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2030043136);
-            if (get2 == null || var69 >= get2.frames || !false) {
+            if (get2 == null || !(var69 < get2.frames) || !false) {
                 if (var69 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -7301,7 +7301,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
         var var377: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
         var get13: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-        if (get13 == null || var377 >= get13.frames || !false) {
+        if (get13 == null || !(var377 < get13.frames) || !false) {
             if (var377 <= 0.0 && get13 != null) {
                 if (get13 != null) {
                     heroCd.cdList.remove(get13);

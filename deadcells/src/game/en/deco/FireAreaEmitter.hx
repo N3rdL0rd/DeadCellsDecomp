@@ -33,7 +33,7 @@ class FireAreaEmitter extends en.Deco {
         } else {
             var var23: Float = Math.ffloor(var20 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 == null || var23 >= get2.frames || !false) {
+            if (get2 == null || !(var23 < get2.frames) || !false) {
                 if (var23 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -74,7 +74,7 @@ class FireAreaEmitter extends en.Deco {
         } else {
             var var39: Float = Math.ffloor(var34 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var30);
-            if (get2 == null || var39 >= get2.frames || !false) {
+            if (get2 == null || !(var39 < get2.frames) || !false) {
                 if (var39 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

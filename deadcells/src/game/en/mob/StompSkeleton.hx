@@ -247,7 +247,7 @@ class StompSkeleton extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(142606336);
-        if (get2 == null || var32 >= get2.frames || !false) {
+        if (get2 == null || !(var32 < get2.frames) || !false) {
             if (var32 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -434,7 +434,7 @@ class StompSkeleton extends en.Mob {
                             cd3 = this.cd;
                             var328 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                             get3 = cd3.fastCheck.get(144703488);
-                            if (get3 == null || var328 >= get3.frames || !false) {
+                            if (get3 == null || !(var328 < get3.frames) || !false) {
                                 if (var328 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd3.cdList.remove(get3);
@@ -478,7 +478,7 @@ class StompSkeleton extends en.Mob {
             } else {
                 var31 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -574,7 +574,7 @@ class StompSkeleton extends en.Mob {
                 } else {
                     var64 = Math.ffloor(var59 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var56);
-                    if (get2 == null || var64 >= get2.frames || !false) {
+                    if (get2 == null || !(var64 < get2.frames) || !false) {
                         if (var64 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -852,7 +852,7 @@ class StompSkeleton extends en.Mob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cd;
         var var59: Float = Math.ffloor(2.0 * (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(562036736);
-        if (get2 == null || var59 >= get2.frames || !false) {
+        if (get2 == null || !(var59 < get2.frames) || !false) {
             if (var59 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

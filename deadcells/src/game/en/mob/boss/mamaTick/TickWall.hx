@@ -80,7 +80,7 @@ class TickWall extends en.inter.ForceField {
             } else {
                 var61 = Math.ffloor(var55 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1801453568);
-                if (get2 == null || var61 >= get2.frames || !false) {
+                if (get2 == null || !(var61 < get2.frames) || !false) {
                     if (var61 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

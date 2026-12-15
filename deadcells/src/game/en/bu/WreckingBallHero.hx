@@ -155,7 +155,7 @@ class WreckingBallHero extends en.Bullet {
             var ammoCd: tool.Cooldown = ammo.cd;
             var var28: Float = Math.ffloor(99999.0 * ammo.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ammoCd.fastCheck.get(371195904);
-            if (get2 == null || var28 >= get2.frames || !false) {
+            if (get2 == null || !(var28 < get2.frames) || !false) {
                 if (var28 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ammoCd.cdList.remove(get2);

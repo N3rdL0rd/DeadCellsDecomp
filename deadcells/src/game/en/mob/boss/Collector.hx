@@ -578,7 +578,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(228589568);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -711,7 +711,7 @@ class Collector extends en.mob.Boss {
             var20 = Math.ffloor(cast(var18, Float) * this.cd.baseFps * 1000.0);
             var20 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(528482304);
-            if (get2 == null || var20 >= get2.frames || !false) {
+            if (get2 == null || !(var20 < get2.frames) || !false) {
                 if (var20 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -734,7 +734,7 @@ class Collector extends en.mob.Boss {
                 var20 = Math.ffloor(this.cd.baseFps * 1000.0);
                 var20 /= 1000.0;
                 get3 = cd3.fastCheck.get(528482304);
-                if (get3 == null || var20 >= get3.frames || !false) {
+                if (get3 == null || !(var20 < get3.frames) || !false) {
                     if (var20 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -757,7 +757,7 @@ class Collector extends en.mob.Boss {
                     var20 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0);
                     var20 /= 1000.0;
                     get4 = cd4.fastCheck.get(528482304);
-                    if (get4 == null || var20 >= get4.frames || !false) {
+                    if (get4 == null || !(var20 < get4.frames) || !false) {
                         if (var20 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -780,7 +780,7 @@ class Collector extends en.mob.Boss {
                         var20 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0);
                         var20 /= 1000.0;
                         get5 = cd5.fastCheck.get(528482304);
-                        if (get5 == null || var20 >= get5.frames || !false) {
+                        if (get5 == null || !(var20 < get5.frames) || !false) {
                             if (var20 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd5.cdList.remove(get5);
@@ -803,7 +803,7 @@ class Collector extends en.mob.Boss {
                             var20 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0);
                             var20 /= 1000.0;
                             get6 = cd6.fastCheck.get(528482304);
-                            if (get6 == null || var20 >= get6.frames || !false) {
+                            if (get6 == null || !(var20 < get6.frames) || !false) {
                                 if (var20 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd6.cdList.remove(get6);
@@ -826,7 +826,7 @@ class Collector extends en.mob.Boss {
                                 var20 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0);
                                 var20 /= 1000.0;
                                 get7 = cd7.fastCheck.get(528482304);
-                                if (get7 == null || var20 >= get7.frames || !false) {
+                                if (get7 == null || !(var20 < get7.frames) || !false) {
                                     if (var20 <= 0.0 && get7 != null) {
                                         if (get7 != null) {
                                             cd7.cdList.remove(get7);
@@ -857,7 +857,7 @@ class Collector extends en.mob.Boss {
                     var20 = Math.ffloor(var229 / this.cd.baseFps * cd9.baseFps * 1000.0);
                     var20 /= 1000.0;
                     get9 = cd8.fastCheck.get(31457280);
-                    if (get9 == null || var20 >= get9.frames || !false) {
+                    if (get9 == null || !(var20 < get9.frames) || !false) {
                         if (var20 <= 0.0 && get9 != null) {
                             if (get9 != null) {
                                 cd8.cdList.remove(get9);
@@ -910,7 +910,7 @@ class Collector extends en.mob.Boss {
                     var20 = Math.ffloor(this.cd.baseFps * 1000.0);
                     var20 /= 1000.0;
                     get10 = cd10.fastCheck.get(530579456);
-                    if (get10 == null || var20 >= get10.frames || !false) {
+                    if (get10 == null || !(var20 < get10.frames) || !false) {
                         if (var20 <= 0.0 && get10 != null) {
                             if (get10 != null) {
                                 cd10.cdList.remove(get10);
@@ -935,7 +935,7 @@ class Collector extends en.mob.Boss {
                 var20 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0);
                 var20 /= 1000.0;
                 var get11: tool.Cooldown.CdInst = cd11.fastCheck.get(532676608);
-                if (get11 == null || var20 >= get11.frames || !false) {
+                if (get11 == null || !(var20 < get11.frames) || !false) {
                     if (var20 <= 0.0 && get11 != null) {
                         if (get11 != null) {
                             cd11.cdList.remove(get11);
@@ -956,7 +956,7 @@ class Collector extends en.mob.Boss {
                 var20 = Math.ffloor(this.cd.baseFps * 1000.0);
                 var20 /= 1000.0;
                 var get12: tool.Cooldown.CdInst = cd12.fastCheck.get(534773760);
-                if (get12 == null || var20 >= get12.frames || !false) {
+                if (get12 == null || !(var20 < get12.frames) || !false) {
                     if (var20 <= 0.0 && get12 != null) {
                         if (get12 != null) {
                             cd12.cdList.remove(get12);
@@ -1189,7 +1189,7 @@ class Collector extends en.mob.Boss {
         } else {
             var var55: Float = Math.ffloor(var50 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1581252608);
-            if (get2 == null || var55 >= get2.frames || !false) {
+            if (get2 == null || !(var55 < get2.frames) || !false) {
                 if (var55 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1479,7 +1479,7 @@ class Collector extends en.mob.Boss {
             var cd2: tool.Cooldown = this.cd;
             var var281: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(528482304);
-            if (get2 == null || var281 >= get2.frames || !false) {
+            if (get2 == null || !(var281 < get2.frames) || !false) {
                 if (var281 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1502,7 +1502,7 @@ class Collector extends en.mob.Boss {
                 cd3 = this.cd;
                 var311 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(528482304);
-                if (get3 == null || var311 >= get3.frames || !false) {
+                if (get3 == null || !(var311 < get3.frames) || !false) {
                     if (var311 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1531,7 +1531,7 @@ class Collector extends en.mob.Boss {
                     }
                     var351 = Math.ffloor(var339 * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(528482304);
-                    if (get4 == null || var351 >= get4.frames || !false) {
+                    if (get4 == null || !(var351 < get4.frames) || !false) {
                         if (var351 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -1560,7 +1560,7 @@ class Collector extends en.mob.Boss {
                         }
                         var391 = Math.ffloor(var379 * this.cd.baseFps * 1000.0) / 1000.0;
                         get5 = cd5.fastCheck.get(528482304);
-                        if (get5 == null || var391 >= get5.frames || !false) {
+                        if (get5 == null || !(var391 < get5.frames) || !false) {
                             if (var391 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd5.cdList.remove(get5);
@@ -1589,7 +1589,7 @@ class Collector extends en.mob.Boss {
                             }
                             var431 = Math.ffloor(var419 * this.cd.baseFps * 1000.0) / 1000.0;
                             get6 = cd6.fastCheck.get(528482304);
-                            if (get6 == null || var431 >= get6.frames || !false) {
+                            if (get6 == null || !(var431 < get6.frames) || !false) {
                                 if (var431 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd6.cdList.remove(get6);
@@ -1619,7 +1619,7 @@ class Collector extends en.mob.Boss {
                 }
                 var471 = Math.ffloor(var460 / this.cd.baseFps * cd8.baseFps * 1000.0) / 1000.0;
                 get8 = cd7.fastCheck.get(31457280);
-                if (get8 == null || var471 >= get8.frames || !false) {
+                if (get8 == null || !(var471 < get8.frames) || !false) {
                     if (var471 <= 0.0 && get8 != null) {
                         if (get8 != null) {
                             cd7.cdList.remove(get8);
@@ -1688,7 +1688,7 @@ class Collector extends en.mob.Boss {
             var arg0Cd: tool.Cooldown = this.cd;
             var var34: Float = Math.ffloor(cast(var4, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(528482304);
-            if (get2 == null || var34 >= get2.frames || !false) {
+            if (get2 == null || !(var34 < get2.frames) || !false) {
                 if (var34 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -1710,7 +1710,7 @@ class Collector extends en.mob.Boss {
                 arg0Cd2 = this.cd;
                 var56 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = arg0Cd2.fastCheck.get(528482304);
-                if (get3 == null || var56 >= get3.frames || !false) {
+                if (get3 == null || !(var56 < get3.frames) || !false) {
                     if (var56 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             arg0Cd2.cdList.remove(get3);
@@ -1732,7 +1732,7 @@ class Collector extends en.mob.Boss {
                     arg0Cd3 = this.cd;
                     var87 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = arg0Cd3.fastCheck.get(528482304);
-                    if (get4 == null || var87 >= get4.frames || !false) {
+                    if (get4 == null || !(var87 < get4.frames) || !false) {
                         if (var87 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 arg0Cd3.cdList.remove(get4);
@@ -1754,7 +1754,7 @@ class Collector extends en.mob.Boss {
                         arg0Cd4 = this.cd;
                         var122 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get5 = arg0Cd4.fastCheck.get(528482304);
-                        if (get5 == null || var122 >= get5.frames || !false) {
+                        if (get5 == null || !(var122 < get5.frames) || !false) {
                             if (var122 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     arg0Cd4.cdList.remove(get5);
@@ -1776,7 +1776,7 @@ class Collector extends en.mob.Boss {
                             arg0Cd5 = this.cd;
                             var157 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get6 = arg0Cd5.fastCheck.get(528482304);
-                            if (get6 == null || var157 >= get6.frames || !false) {
+                            if (get6 == null || !(var157 < get6.frames) || !false) {
                                 if (var157 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         arg0Cd5.cdList.remove(get6);
@@ -1798,7 +1798,7 @@ class Collector extends en.mob.Boss {
                                 arg0Cd6 = this.cd;
                                 var192 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                 get7 = arg0Cd6.fastCheck.get(528482304);
-                                if (get7 == null || var192 >= get7.frames || !false) {
+                                if (get7 == null || !(var192 < get7.frames) || !false) {
                                     if (var192 <= 0.0 && get7 != null) {
                                         if (get7 != null) {
                                             arg0Cd6.cdList.remove(get7);
@@ -1828,7 +1828,7 @@ class Collector extends en.mob.Boss {
                     }
                     var228 = Math.ffloor(var218 / this.cd.baseFps * arg0Cd8.baseFps * 1000.0) / 1000.0;
                     get9 = arg0Cd7.fastCheck.get(31457280);
-                    if (get9 == null || var228 >= get9.frames || !false) {
+                    if (get9 == null || !(var228 < get9.frames) || !false) {
                         if (var228 <= 0.0 && get9 != null) {
                             if (get9 != null) {
                                 arg0Cd7.cdList.remove(get9);
@@ -1944,7 +1944,7 @@ class Collector extends en.mob.Boss {
         var arg0Cd: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(27262976);
-        if (get2 == null || var57 >= get2.frames || !false) {
+        if (get2 == null || !(var57 < get2.frames) || !false) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -1971,7 +1971,7 @@ class Collector extends en.mob.Boss {
         }
         var var87: Float = Math.ffloor(var77 / this.cd.baseFps * arg0Cd3.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(-1577058304);
-        if (get4 == null || var87 >= get4.frames || !false) {
+        if (get4 == null || !(var87 < get4.frames) || !false) {
             if (var87 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     arg0Cd2.cdList.remove(get4);
@@ -2044,7 +2044,7 @@ class Collector extends en.mob.Boss {
             var arg0Cd: tool.Cooldown = this.cd;
             var var34: Float = Math.ffloor(cast(var4, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(528482304);
-            if (get2 == null || var34 >= get2.frames || !false) {
+            if (get2 == null || !(var34 < get2.frames) || !false) {
                 if (var34 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -2066,7 +2066,7 @@ class Collector extends en.mob.Boss {
                 arg0Cd2 = this.cd;
                 var56 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = arg0Cd2.fastCheck.get(528482304);
-                if (get3 == null || var56 >= get3.frames || !false) {
+                if (get3 == null || !(var56 < get3.frames) || !false) {
                     if (var56 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             arg0Cd2.cdList.remove(get3);
@@ -2088,7 +2088,7 @@ class Collector extends en.mob.Boss {
                     arg0Cd3 = this.cd;
                     var87 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = arg0Cd3.fastCheck.get(528482304);
-                    if (get4 == null || var87 >= get4.frames || !false) {
+                    if (get4 == null || !(var87 < get4.frames) || !false) {
                         if (var87 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 arg0Cd3.cdList.remove(get4);
@@ -2110,7 +2110,7 @@ class Collector extends en.mob.Boss {
                         arg0Cd4 = this.cd;
                         var122 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get5 = arg0Cd4.fastCheck.get(528482304);
-                        if (get5 == null || var122 >= get5.frames || !false) {
+                        if (get5 == null || !(var122 < get5.frames) || !false) {
                             if (var122 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     arg0Cd4.cdList.remove(get5);
@@ -2132,7 +2132,7 @@ class Collector extends en.mob.Boss {
                             arg0Cd5 = this.cd;
                             var157 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get6 = arg0Cd5.fastCheck.get(528482304);
-                            if (get6 == null || var157 >= get6.frames || !false) {
+                            if (get6 == null || !(var157 < get6.frames) || !false) {
                                 if (var157 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         arg0Cd5.cdList.remove(get6);
@@ -2154,7 +2154,7 @@ class Collector extends en.mob.Boss {
                                 arg0Cd6 = this.cd;
                                 var192 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                 get7 = arg0Cd6.fastCheck.get(528482304);
-                                if (get7 == null || var192 >= get7.frames || !false) {
+                                if (get7 == null || !(var192 < get7.frames) || !false) {
                                     if (var192 <= 0.0 && get7 != null) {
                                         if (get7 != null) {
                                             arg0Cd6.cdList.remove(get7);
@@ -2184,7 +2184,7 @@ class Collector extends en.mob.Boss {
                     }
                     var228 = Math.ffloor(var218 / this.cd.baseFps * arg0Cd8.baseFps * 1000.0) / 1000.0;
                     get9 = arg0Cd7.fastCheck.get(31457280);
-                    if (get9 == null || var228 >= get9.frames || !false) {
+                    if (get9 == null || !(var228 < get9.frames) || !false) {
                         if (var228 <= 0.0 && get9 != null) {
                             if (get9 != null) {
                                 arg0Cd7.cdList.remove(get9);
@@ -2262,7 +2262,7 @@ class Collector extends en.mob.Boss {
         } else {
             var var53: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1572864000);
-            if (get2 == null || var53 >= get2.frames || !false) {
+            if (get2 == null || !(var53 < get2.frames) || !false) {
                 if (var53 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2371,7 +2371,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(23068672);
-        if (get2 == null || var57 >= get2.frames || !false) {
+        if (get2 == null || !(var57 < get2.frames) || !false) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2777,7 +2777,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var36: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1568669696);
-        if (get2 == null || var36 >= get2.frames || !false) {
+        if (get2 == null || !(var36 < get2.frames) || !false) {
             if (var36 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2800,7 +2800,7 @@ class Collector extends en.mob.Boss {
         var cd3: tool.Cooldown = this.cd;
         var var73: Float = Math.ffloor((inf5.charge + 1.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1566572544);
-        if (get3 == null || var73 >= get3.frames || !false) {
+        if (get3 == null || !(var73 < get3.frames) || !false) {
             if (var73 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -3019,7 +3019,7 @@ class Collector extends en.mob.Boss {
                     var18 = Math.ffloor(this.cd.baseFps * 1000.0);
                     var18 /= 1000.0;
                     get2 = arg0Cd.fastCheck.get(530579456);
-                    if (get2 == null || var18 >= get2.frames || !false) {
+                    if (get2 == null || !(var18 < get2.frames) || !false) {
                         if (var18 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 arg0Cd.cdList.remove(get2);
@@ -3044,7 +3044,7 @@ class Collector extends en.mob.Boss {
                 var18 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0);
                 var18 /= 1000.0;
                 var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(532676608);
-                if (get3 == null || var18 >= get3.frames || !false) {
+                if (get3 == null || !(var18 < get3.frames) || !false) {
                     if (var18 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             arg0Cd2.cdList.remove(get3);
@@ -3065,7 +3065,7 @@ class Collector extends en.mob.Boss {
                 var18 = Math.ffloor(this.cd.baseFps * 1000.0);
                 var18 /= 1000.0;
                 var get4: tool.Cooldown.CdInst = arg0Cd3.fastCheck.get(534773760);
-                if (get4 == null || var18 >= get4.frames || !false) {
+                if (get4 == null || !(var18 < get4.frames) || !false) {
                     if (var18 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             arg0Cd3.cdList.remove(get4);
@@ -3266,7 +3266,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var25: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1579155456);
-        if (get2 == null || var25 >= get2.frames || !false) {
+        if (get2 == null || !(var25 < get2.frames) || !false) {
             if (var25 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3566,7 +3566,7 @@ class Collector extends en.mob.Boss {
                 } else {
                     var695 = Math.ffloor(var686 * 1000.0) / 1000.0;
                     get2 = o1Cd.fastCheck.get(-1574961152);
-                    if (get2 == null || var695 >= get2.frames || !false) {
+                    if (get2 == null || !(var695 < get2.frames) || !false) {
                         if (var695 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 o1Cd.cdList.remove(get2);
@@ -3596,7 +3596,7 @@ class Collector extends en.mob.Boss {
                     cd2 = this.cd;
                     var726 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(591396864);
-                    if (get3 == null || var726 >= get3.frames || !false) {
+                    if (get3 == null || !(var726 < get3.frames) || !false) {
                         if (var726 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);
@@ -3786,7 +3786,7 @@ class Collector extends en.mob.Boss {
                 cd2 = this.cd;
                 var40 = Math.ffloor(cast(var30, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(528482304);
-                if (get2 == null || var40 >= get2.frames || !false) {
+                if (get2 == null || !(var40 < get2.frames) || !false) {
                     if (var40 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3808,7 +3808,7 @@ class Collector extends en.mob.Boss {
                     cd3 = this.cd;
                     var62 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(528482304);
-                    if (get3 == null || var62 >= get3.frames || !false) {
+                    if (get3 == null || !(var62 < get3.frames) || !false) {
                         if (var62 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -3830,7 +3830,7 @@ class Collector extends en.mob.Boss {
                         cd4 = this.cd;
                         var93 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(528482304);
-                        if (get4 == null || var93 >= get4.frames || !false) {
+                        if (get4 == null || !(var93 < get4.frames) || !false) {
                             if (var93 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -3852,7 +3852,7 @@ class Collector extends en.mob.Boss {
                             cd5 = this.cd;
                             var128 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get5 = cd5.fastCheck.get(528482304);
-                            if (get5 == null || var128 >= get5.frames || !false) {
+                            if (get5 == null || !(var128 < get5.frames) || !false) {
                                 if (var128 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cd5.cdList.remove(get5);
@@ -3874,7 +3874,7 @@ class Collector extends en.mob.Boss {
                                 cd6 = this.cd;
                                 var163 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                 get6 = cd6.fastCheck.get(528482304);
-                                if (get6 == null || var163 >= get6.frames || !false) {
+                                if (get6 == null || !(var163 < get6.frames) || !false) {
                                     if (var163 <= 0.0 && get6 != null) {
                                         if (get6 != null) {
                                             cd6.cdList.remove(get6);
@@ -3896,7 +3896,7 @@ class Collector extends en.mob.Boss {
                                     cd7 = this.cd;
                                     var198 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                     get7 = cd7.fastCheck.get(528482304);
-                                    if (get7 == null || var198 >= get7.frames || !false) {
+                                    if (get7 == null || !(var198 < get7.frames) || !false) {
                                         if (var198 <= 0.0 && get7 != null) {
                                             if (get7 != null) {
                                                 cd7.cdList.remove(get7);
@@ -3926,7 +3926,7 @@ class Collector extends en.mob.Boss {
                         }
                         var234 = Math.ffloor(var224 / this.cd.baseFps * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(31457280);
-                        if (get9 == null || var234 >= get9.frames || !false) {
+                        if (get9 == null || !(var234 < get9.frames) || !false) {
                             if (var234 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -3958,7 +3958,7 @@ class Collector extends en.mob.Boss {
                 cd10 = this.cd;
                 var275 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get10 = cd10.fastCheck.get(528482304);
-                if (get10 == null || var275 >= get10.frames || !false) {
+                if (get10 == null || !(var275 < get10.frames) || !false) {
                     if (var275 <= 0.0 && get10 != null) {
                         if (get10 != null) {
                             cd10.cdList.remove(get10);
@@ -3980,7 +3980,7 @@ class Collector extends en.mob.Boss {
                     cd11 = this.cd;
                     var306 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get11 = cd11.fastCheck.get(528482304);
-                    if (get11 == null || var306 >= get11.frames || !false) {
+                    if (get11 == null || !(var306 < get11.frames) || !false) {
                         if (var306 <= 0.0 && get11 != null) {
                             if (get11 != null) {
                                 cd11.cdList.remove(get11);
@@ -4002,7 +4002,7 @@ class Collector extends en.mob.Boss {
                         cd12 = this.cd;
                         var341 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get12 = cd12.fastCheck.get(528482304);
-                        if (get12 == null || var341 >= get12.frames || !false) {
+                        if (get12 == null || !(var341 < get12.frames) || !false) {
                             if (var341 <= 0.0 && get12 != null) {
                                 if (get12 != null) {
                                     cd12.cdList.remove(get12);
@@ -4024,7 +4024,7 @@ class Collector extends en.mob.Boss {
                             cd13 = this.cd;
                             var376 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get13 = cd13.fastCheck.get(528482304);
-                            if (get13 == null || var376 >= get13.frames || !false) {
+                            if (get13 == null || !(var376 < get13.frames) || !false) {
                                 if (var376 <= 0.0 && get13 != null) {
                                     if (get13 != null) {
                                         cd13.cdList.remove(get13);
@@ -4046,7 +4046,7 @@ class Collector extends en.mob.Boss {
                                 cd14 = this.cd;
                                 var411 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                 get14 = cd14.fastCheck.get(528482304);
-                                if (get14 == null || var411 >= get14.frames || !false) {
+                                if (get14 == null || !(var411 < get14.frames) || !false) {
                                     if (var411 <= 0.0 && get14 != null) {
                                         if (get14 != null) {
                                             cd14.cdList.remove(get14);
@@ -4076,7 +4076,7 @@ class Collector extends en.mob.Boss {
                     }
                     var448 = Math.ffloor(var438 / this.cd.baseFps * cd16.baseFps * 1000.0) / 1000.0;
                     get16 = cd15.fastCheck.get(31457280);
-                    if (get16 == null || var448 >= get16.frames || !false) {
+                    if (get16 == null || !(var448 < get16.frames) || !false) {
                         if (var448 <= 0.0 && get16 != null) {
                             if (get16 != null) {
                                 cd15.cdList.remove(get16);
@@ -4162,7 +4162,7 @@ class Collector extends en.mob.Boss {
             var cd3: tool.Cooldown = this.cd;
             var var53: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(528482304);
-            if (get3 == null || var53 >= get3.frames || !false) {
+            if (get3 == null || !(var53 < get3.frames) || !false) {
                 if (var53 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -4184,7 +4184,7 @@ class Collector extends en.mob.Boss {
                 cd4 = this.cd;
                 var83 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(528482304);
-                if (get4 == null || var83 >= get4.frames || !false) {
+                if (get4 == null || !(var83 < get4.frames) || !false) {
                     if (var83 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -4206,7 +4206,7 @@ class Collector extends en.mob.Boss {
                     cd5 = this.cd;
                     var118 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(528482304);
-                    if (get5 == null || var118 >= get5.frames || !false) {
+                    if (get5 == null || !(var118 < get5.frames) || !false) {
                         if (var118 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -4228,7 +4228,7 @@ class Collector extends en.mob.Boss {
                         cd6 = this.cd;
                         var153 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get6 = cd6.fastCheck.get(528482304);
-                        if (get6 == null || var153 >= get6.frames || !false) {
+                        if (get6 == null || !(var153 < get6.frames) || !false) {
                             if (var153 <= 0.0 && get6 != null) {
                                 if (get6 != null) {
                                     cd6.cdList.remove(get6);
@@ -4250,7 +4250,7 @@ class Collector extends en.mob.Boss {
                             cd7 = this.cd;
                             var188 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get7 = cd7.fastCheck.get(528482304);
-                            if (get7 == null || var188 >= get7.frames || !false) {
+                            if (get7 == null || !(var188 < get7.frames) || !false) {
                                 if (var188 <= 0.0 && get7 != null) {
                                     if (get7 != null) {
                                         cd7.cdList.remove(get7);
@@ -4280,7 +4280,7 @@ class Collector extends en.mob.Boss {
                 }
                 var224 = Math.ffloor(var214 / this.cd.baseFps * cd9.baseFps * 1000.0) / 1000.0;
                 get9 = cd8.fastCheck.get(31457280);
-                if (get9 == null || var224 >= get9.frames || !false) {
+                if (get9 == null || !(var224 < get9.frames) || !false) {
                     if (var224 <= 0.0 && get9 != null) {
                         if (get9 != null) {
                             cd8.cdList.remove(get9);
@@ -4390,7 +4390,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var122: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1587544064);
-        if (get2 == null || var122 >= get2.frames || !false) {
+        if (get2 == null || !(var122 < get2.frames) || !false) {
             if (var122 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -4443,7 +4443,7 @@ class Collector extends en.mob.Boss {
             var cd3: tool.Cooldown = this.cd;
             var var108: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1587544064);
-            if (get3 == null || var108 >= get3.frames || !false) {
+            if (get3 == null || !(var108 < get3.frames) || !false) {
                 if (var108 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -4464,7 +4464,7 @@ class Collector extends en.mob.Boss {
             var cd2: tool.Cooldown = this.cd;
             var var81: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1585446912);
-            if (get2 == null || var81 >= get2.frames || !false) {
+            if (get2 == null || !(var81 < get2.frames) || !false) {
                 if (var81 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -4496,7 +4496,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var35: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1568669696);
-        if (get2 == null || var35 >= get2.frames || !false) {
+        if (get2 == null || !(var35 < get2.frames) || !false) {
             if (var35 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -4615,7 +4615,7 @@ class Collector extends en.mob.Boss {
                 cd2 = this.cd;
                 var64 = Math.ffloor(cast(var52, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(528482304);
-                if (get2 == null || var64 >= get2.frames || !false) {
+                if (get2 == null || !(var64 < get2.frames) || !false) {
                     if (var64 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -4637,7 +4637,7 @@ class Collector extends en.mob.Boss {
                     cd3 = this.cd;
                     var87 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(528482304);
-                    if (get3 == null || var87 >= get3.frames || !false) {
+                    if (get3 == null || !(var87 < get3.frames) || !false) {
                         if (var87 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -4659,7 +4659,7 @@ class Collector extends en.mob.Boss {
                         cd4 = this.cd;
                         var118 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(528482304);
-                        if (get4 == null || var118 >= get4.frames || !false) {
+                        if (get4 == null || !(var118 < get4.frames) || !false) {
                             if (var118 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -4681,7 +4681,7 @@ class Collector extends en.mob.Boss {
                             cd5 = this.cd;
                             var153 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get5 = cd5.fastCheck.get(528482304);
-                            if (get5 == null || var153 >= get5.frames || !false) {
+                            if (get5 == null || !(var153 < get5.frames) || !false) {
                                 if (var153 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cd5.cdList.remove(get5);
@@ -4703,7 +4703,7 @@ class Collector extends en.mob.Boss {
                                 cd6 = this.cd;
                                 var188 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                 get6 = cd6.fastCheck.get(528482304);
-                                if (get6 == null || var188 >= get6.frames || !false) {
+                                if (get6 == null || !(var188 < get6.frames) || !false) {
                                     if (var188 <= 0.0 && get6 != null) {
                                         if (get6 != null) {
                                             cd6.cdList.remove(get6);
@@ -4725,7 +4725,7 @@ class Collector extends en.mob.Boss {
                                     cd7 = this.cd;
                                     var223 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                     get7 = cd7.fastCheck.get(528482304);
-                                    if (get7 == null || var223 >= get7.frames || !false) {
+                                    if (get7 == null || !(var223 < get7.frames) || !false) {
                                         if (var223 <= 0.0 && get7 != null) {
                                             if (get7 != null) {
                                                 cd7.cdList.remove(get7);
@@ -4755,7 +4755,7 @@ class Collector extends en.mob.Boss {
                         }
                         var259 = Math.ffloor(var249 / this.cd.baseFps * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(31457280);
-                        if (get9 == null || var259 >= get9.frames || !false) {
+                        if (get9 == null || !(var259 < get9.frames) || !false) {
                             if (var259 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -4787,7 +4787,7 @@ class Collector extends en.mob.Boss {
                 cd10 = this.cd;
                 var300 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get10 = cd10.fastCheck.get(528482304);
-                if (get10 == null || var300 >= get10.frames || !false) {
+                if (get10 == null || !(var300 < get10.frames) || !false) {
                     if (var300 <= 0.0 && get10 != null) {
                         if (get10 != null) {
                             cd10.cdList.remove(get10);
@@ -4809,7 +4809,7 @@ class Collector extends en.mob.Boss {
                     cd11 = this.cd;
                     var331 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                     get11 = cd11.fastCheck.get(528482304);
-                    if (get11 == null || var331 >= get11.frames || !false) {
+                    if (get11 == null || !(var331 < get11.frames) || !false) {
                         if (var331 <= 0.0 && get11 != null) {
                             if (get11 != null) {
                                 cd11.cdList.remove(get11);
@@ -4831,7 +4831,7 @@ class Collector extends en.mob.Boss {
                         cd12 = this.cd;
                         var366 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get12 = cd12.fastCheck.get(528482304);
-                        if (get12 == null || var366 >= get12.frames || !false) {
+                        if (get12 == null || !(var366 < get12.frames) || !false) {
                             if (var366 <= 0.0 && get12 != null) {
                                 if (get12 != null) {
                                     cd12.cdList.remove(get12);
@@ -4853,7 +4853,7 @@ class Collector extends en.mob.Boss {
                             cd13 = this.cd;
                             var401 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get13 = cd13.fastCheck.get(528482304);
-                            if (get13 == null || var401 >= get13.frames || !false) {
+                            if (get13 == null || !(var401 < get13.frames) || !false) {
                                 if (var401 <= 0.0 && get13 != null) {
                                     if (get13 != null) {
                                         cd13.cdList.remove(get13);
@@ -4875,7 +4875,7 @@ class Collector extends en.mob.Boss {
                                 cd14 = this.cd;
                                 var436 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                                 get14 = cd14.fastCheck.get(528482304);
-                                if (get14 == null || var436 >= get14.frames || !false) {
+                                if (get14 == null || !(var436 < get14.frames) || !false) {
                                     if (var436 <= 0.0 && get14 != null) {
                                         if (get14 != null) {
                                             cd14.cdList.remove(get14);
@@ -4905,7 +4905,7 @@ class Collector extends en.mob.Boss {
                     }
                     var473 = Math.ffloor(var463 / this.cd.baseFps * cd16.baseFps * 1000.0) / 1000.0;
                     get16 = cd15.fastCheck.get(31457280);
-                    if (get16 == null || var473 >= get16.frames || !false) {
+                    if (get16 == null || !(var473 < get16.frames) || !false) {
                         if (var473 <= 0.0 && get16 != null) {
                             if (get16 != null) {
                                 cd15.cdList.remove(get16);
@@ -4976,7 +4976,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1570766848);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -4997,7 +4997,7 @@ class Collector extends en.mob.Boss {
             var cd3: tool.Cooldown = this.cd;
             var var50: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(528482304);
-            if (get3 == null || var50 >= get3.frames || !false) {
+            if (get3 == null || !(var50 < get3.frames) || !false) {
                 if (var50 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -5019,7 +5019,7 @@ class Collector extends en.mob.Boss {
                 cd4 = this.cd;
                 var81 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(528482304);
-                if (get4 == null || var81 >= get4.frames || !false) {
+                if (get4 == null || !(var81 < get4.frames) || !false) {
                     if (var81 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -5041,7 +5041,7 @@ class Collector extends en.mob.Boss {
                     cd5 = this.cd;
                     var116 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(528482304);
-                    if (get5 == null || var116 >= get5.frames || !false) {
+                    if (get5 == null || !(var116 < get5.frames) || !false) {
                         if (var116 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -5063,7 +5063,7 @@ class Collector extends en.mob.Boss {
                         cd6 = this.cd;
                         var151 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get6 = cd6.fastCheck.get(528482304);
-                        if (get6 == null || var151 >= get6.frames || !false) {
+                        if (get6 == null || !(var151 < get6.frames) || !false) {
                             if (var151 <= 0.0 && get6 != null) {
                                 if (get6 != null) {
                                     cd6.cdList.remove(get6);
@@ -5085,7 +5085,7 @@ class Collector extends en.mob.Boss {
                             cd7 = this.cd;
                             var186 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get7 = cd7.fastCheck.get(528482304);
-                            if (get7 == null || var186 >= get7.frames || !false) {
+                            if (get7 == null || !(var186 < get7.frames) || !false) {
                                 if (var186 <= 0.0 && get7 != null) {
                                     if (get7 != null) {
                                         cd7.cdList.remove(get7);
@@ -5115,7 +5115,7 @@ class Collector extends en.mob.Boss {
                 }
                 var222 = Math.ffloor(var212 / this.cd.baseFps * cd9.baseFps * 1000.0) / 1000.0;
                 get9 = cd8.fastCheck.get(31457280);
-                if (get9 == null || var222 >= get9.frames || !false) {
+                if (get9 == null || !(var222 < get9.frames) || !false) {
                     if (var222 <= 0.0 && get9 != null) {
                         if (get9 != null) {
                             cd8.cdList.remove(get9);
@@ -5182,7 +5182,7 @@ class Collector extends en.mob.Boss {
             var cd2: tool.Cooldown = this.cd;
             var var27: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(528482304);
-            if (get2 == null || var27 >= get2.frames || !false) {
+            if (get2 == null || !(var27 < get2.frames) || !false) {
                 if (var27 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -5204,7 +5204,7 @@ class Collector extends en.mob.Boss {
                 cd3 = this.cd;
                 var52 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(528482304);
-                if (get3 == null || var52 >= get3.frames || !false) {
+                if (get3 == null || !(var52 < get3.frames) || !false) {
                     if (var52 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -5226,7 +5226,7 @@ class Collector extends en.mob.Boss {
                     cd4 = this.cd;
                     var87 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(528482304);
-                    if (get4 == null || var87 >= get4.frames || !false) {
+                    if (get4 == null || !(var87 < get4.frames) || !false) {
                         if (var87 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -5248,7 +5248,7 @@ class Collector extends en.mob.Boss {
                         cd5 = this.cd;
                         var122 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get5 = cd5.fastCheck.get(528482304);
-                        if (get5 == null || var122 >= get5.frames || !false) {
+                        if (get5 == null || !(var122 < get5.frames) || !false) {
                             if (var122 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd5.cdList.remove(get5);
@@ -5270,7 +5270,7 @@ class Collector extends en.mob.Boss {
                             cd6 = this.cd;
                             var157 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get6 = cd6.fastCheck.get(528482304);
-                            if (get6 == null || var157 >= get6.frames || !false) {
+                            if (get6 == null || !(var157 < get6.frames) || !false) {
                                 if (var157 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd6.cdList.remove(get6);
@@ -5300,7 +5300,7 @@ class Collector extends en.mob.Boss {
                 }
                 var193 = Math.ffloor(var183 / this.cd.baseFps * cd8.baseFps * 1000.0) / 1000.0;
                 get8 = cd7.fastCheck.get(31457280);
-                if (get8 == null || var193 >= get8.frames || !false) {
+                if (get8 == null || !(var193 < get8.frames) || !false) {
                     if (var193 <= 0.0 && get8 != null) {
                         if (get8 != null) {
                             cd7.cdList.remove(get8);
@@ -5338,7 +5338,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var52: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(29360128);
-        if (get2 == null || var52 >= get2.frames || !false) {
+        if (get2 == null || !(var52 < get2.frames) || !false) {
             if (var52 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -5768,7 +5768,7 @@ class Collector extends en.mob.Boss {
                                                             cd2 = this.cd;
                                                             var294 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                                                             get2 = cd2.fastCheck.get(-1562378240);
-                                                            if (get2 == null || var294 >= get2.frames || !false) {
+                                                            if (get2 == null || !(var294 < get2.frames) || !false) {
                                                                 if (var294 <= 0.0 && get2 != null) {
                                                                     if (get2 != null) {
                                                                         cd2.cdList.remove(get2);
@@ -6249,7 +6249,7 @@ class Collector extends en.mob.Boss {
             var cd2: tool.Cooldown = this.cd;
             var var127: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(528482304);
-            if (get2 == null || var127 >= get2.frames || !false) {
+            if (get2 == null || !(var127 < get2.frames) || !false) {
                 if (var127 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -6271,7 +6271,7 @@ class Collector extends en.mob.Boss {
                 cd3 = this.cd;
                 var153 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(528482304);
-                if (get3 == null || var153 >= get3.frames || !false) {
+                if (get3 == null || !(var153 < get3.frames) || !false) {
                     if (var153 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -6293,7 +6293,7 @@ class Collector extends en.mob.Boss {
                     cd4 = this.cd;
                     var188 = Math.ffloor((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(528482304);
-                    if (get4 == null || var188 >= get4.frames || !false) {
+                    if (get4 == null || !(var188 < get4.frames) || !false) {
                         if (var188 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -6315,7 +6315,7 @@ class Collector extends en.mob.Boss {
                         cd5 = this.cd;
                         var223 = Math.ffloor((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                         get5 = cd5.fastCheck.get(528482304);
-                        if (get5 == null || var223 >= get5.frames || !false) {
+                        if (get5 == null || !(var223 < get5.frames) || !false) {
                             if (var223 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd5.cdList.remove(get5);
@@ -6337,7 +6337,7 @@ class Collector extends en.mob.Boss {
                             cd6 = this.cd;
                             var258 = Math.ffloor((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps * 1000.0) / 1000.0;
                             get6 = cd6.fastCheck.get(528482304);
-                            if (get6 == null || var258 >= get6.frames || !false) {
+                            if (get6 == null || !(var258 < get6.frames) || !false) {
                                 if (var258 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd6.cdList.remove(get6);
@@ -6367,7 +6367,7 @@ class Collector extends en.mob.Boss {
                 }
                 var294 = Math.ffloor(var284 / this.cd.baseFps * cd8.baseFps * 1000.0) / 1000.0;
                 get8 = cd7.fastCheck.get(31457280);
-                if (get8 == null || var294 >= get8.frames || !false) {
+                if (get8 == null || !(var294 < get8.frames) || !false) {
                     if (var294 <= 0.0 && get8 != null) {
                         if (get8 != null) {
                             cd7.cdList.remove(get8);
@@ -6444,7 +6444,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var53: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(31457280);
-        if (get3 == null || var53 >= get3.frames || !false) {
+        if (get3 == null || !(var53 < get3.frames) || !false) {
             if (var53 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd2.cdList.remove(get3);
@@ -7107,7 +7107,7 @@ class Collector extends en.mob.Boss {
                     cd2 = this.cd;
                     var232 = Math.ffloor(cast(inf.props.tick, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1560281088);
-                    if (get2 == null || var232 >= get2.frames || !false) {
+                    if (get2 == null || !(var232 < get2.frames) || !false) {
                         if (var232 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -7614,7 +7614,7 @@ class Collector extends en.mob.Boss {
                 } else {
                     var1011 = Math.ffloor(var1002 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(-1558183936);
-                    if (get3 == null || var1011 >= get3.frames || !false) {
+                    if (get3 == null || !(var1011 < get3.frames) || !false) {
                         if (var1011 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -7715,7 +7715,7 @@ class Collector extends en.mob.Boss {
             } else {
                 var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2051014656);
-                if (get2 == null || var70 >= get2.frames || !false) {
+                if (get2 == null || !(var70 < get2.frames) || !false) {
                     if (var70 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -7817,7 +7817,7 @@ class Collector extends en.mob.Boss {
                 } else {
                     var223 = Math.ffloor(var214 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(2082471936);
-                    if (get3 == null || var223 >= get3.frames || !false) {
+                    if (get3 == null || !(var223 < get3.frames) || !false) {
                         if (var223 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -7908,7 +7908,7 @@ class Collector extends en.mob.Boss {
                 } else {
                     var431 = Math.ffloor(var422 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(1375731712);
-                    if (get4 == null || var431 >= get4.frames || !false) {
+                    if (get4 == null || !(var431 < get4.frames) || !false) {
                         if (var431 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -8837,7 +8837,7 @@ class Collector extends en.mob.Boss {
         var5 *= (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.baseFps;
         var var33: Float = Math.ffloor(var5 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(25165824);
-        if (get2 == null || var33 >= get2.frames || !false) {
+        if (get2 == null || !(var33 < get2.frames) || !false) {
             if (var33 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -64,7 +64,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(511705088);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -241,7 +241,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var22: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(515899392);
-        if (var8 == null || var22 >= var8.frames || !false) {
+        if (var8 == null || !(var22 < var8.frames) || !false) {
             if (var22 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -309,7 +309,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var cd2: Cooldown = this.cd;
         var var30: Float = Math.ffloor(timeToFly[0] * this.cd.baseFps * 1000.0) / 1000.0;
         var var13: CdInst = cd2._getCdObject(520093696);
-        if (var13 == null || var30 >= var13.frames || !false) {
+        if (var13 == null || !(var30 < var13.frames) || !false) {
             if (var30 <= 0.0) {
                 if (var13 != null) {
                     cd2.cdList.remove(var13);
@@ -354,7 +354,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(503316480);
-        if (var8 == null || var24 >= var8.frames || !false) {
+        if (var8 == null || !(var24 < var8.frames) || !false) {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

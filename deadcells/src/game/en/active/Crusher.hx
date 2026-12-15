@@ -989,7 +989,7 @@ class Crusher extends en.Active {
                 } else {
                     var97 = Math.ffloor(var91 * 1000.0) / 1000.0;
                     get3 = e1Cd2.fastCheck.get(-1891631104);
-                    if (get3 == null || var97 >= get3.frames || !false) {
+                    if (get3 == null || !(var97 < get3.frames) || !false) {
                         if (var97 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 e1Cd2.cdList.remove(get3);
@@ -1111,7 +1111,7 @@ class Crusher extends en.Active {
             } else {
                 var187 = Math.ffloor(var179 * 1000.0) / 1000.0;
                 get4 = cd3.fastCheck.get(1463812096);
-                if (get4 == null || var187 >= get4.frames || !false) {
+                if (get4 == null || !(var187 < get4.frames) || !false) {
                     if (var187 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd3.cdList.remove(get4);
@@ -1189,7 +1189,7 @@ class Crusher extends en.Active {
                         }
                         var261 = Math.ffloor(cast(var229.props.effectCharge, Float) * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(134217728);
-                        if (get5 == null || var261 >= get5.frames || !false) {
+                        if (get5 == null || !(var261 < get5.frames) || !false) {
                             if (var261 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -1256,7 +1256,7 @@ class Crusher extends en.Active {
                         }
                         var325 = Math.ffloor((var290 + cast(var292.props.effectCD, Float)) * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(2101346304);
-                        if (get7 == null || var325 >= get7.frames || !false) {
+                        if (get7 == null || !(var325 < get7.frames) || !false) {
                             if (var325 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -1285,7 +1285,7 @@ class Crusher extends en.Active {
         } else {
             var var357: Float = Math.ffloor(var348 * 1000.0) / 1000.0;
             var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(2097152000);
-            if (get8 == null || var357 >= get8.frames || !false) {
+            if (get8 == null || !(var357 < get8.frames) || !false) {
                 if (var357 <= 0.0 && get8 != null) {
                     if (get8 != null) {
                         cd8.cdList.remove(get8);

@@ -197,7 +197,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
             } else {
                 var64 = Math.ffloor(var57 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || var64 >= get2.frames || !false) {
+                if (get2 == null || !(var64 < get2.frames) || !false) {
                     if (var64 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -323,7 +323,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         } else {
             var var65: Float = Math.ffloor(var60 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1012924416);
-            if (get2 == null || var65 >= get2.frames || !false) {
+            if (get2 == null || !(var65 < get2.frames) || !false) {
                 if (var65 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

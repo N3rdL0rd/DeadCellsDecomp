@@ -110,7 +110,7 @@ class BankATMButton extends en.Interactive {
                 }
                 var95 = Math.ffloor(var40 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var95 >= get3.frames || !false) {
+                if (get3 == null || !(var95 < get3.frames) || !false) {
                     if (var95 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -259,7 +259,7 @@ class BankATMButton extends en.Interactive {
         } else {
             var var38: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(618659840);
-            if (get2 == null || var38 >= get2.frames || !false) {
+            if (get2 == null || !(var38 < get2.frames) || !false) {
                 if (var38 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -296,7 +296,7 @@ class BankATMButton extends en.Interactive {
                             }
                             var131 = Math.ffloor(var119 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
                             get6 = cd5.fastCheck.get(226492416);
-                            if (get6 == null || var131 >= get6.frames || !false) {
+                            if (get6 == null || !(var131 < get6.frames) || !false) {
                                 if (var131 <= 0.0 && get6 != null) {
                                     if (get6 != null) {
                                         cd5.cdList.remove(get6);
@@ -332,7 +332,7 @@ class BankATMButton extends en.Interactive {
                             }
                             var187 = Math.ffloor(var175 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
                             get8 = cd7.fastCheck.get(226492416);
-                            if (get8 == null || var187 >= get8.frames || !false) {
+                            if (get8 == null || !(var187 < get8.frames) || !false) {
                                 if (var187 <= 0.0 && get8 != null) {
                                     if (get8 != null) {
                                         cd7.cdList.remove(get8);
@@ -368,7 +368,7 @@ class BankATMButton extends en.Interactive {
                             }
                             var243 = Math.ffloor(var231 / this.cd.baseFps * 0.7 * cd10.baseFps * 1000.0) / 1000.0;
                             get10 = cd9.fastCheck.get(226492416);
-                            if (get10 == null || var243 >= get10.frames || !false) {
+                            if (get10 == null || !(var243 < get10.frames) || !false) {
                                 if (var243 <= 0.0 && get10 != null) {
                                     if (get10 != null) {
                                         cd9.cdList.remove(get10);
@@ -404,7 +404,7 @@ class BankATMButton extends en.Interactive {
                             }
                             var299 = Math.ffloor(var287 / this.cd.baseFps * 0.7 * cd12.baseFps * 1000.0) / 1000.0;
                             get12 = cd11.fastCheck.get(226492416);
-                            if (get12 == null || var299 >= get12.frames || !false) {
+                            if (get12 == null || !(var299 < get12.frames) || !false) {
                                 if (var299 <= 0.0 && get12 != null) {
                                     if (get12 != null) {
                                         cd11.cdList.remove(get12);
@@ -440,7 +440,7 @@ class BankATMButton extends en.Interactive {
                             }
                             var77 = Math.ffloor(var65 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                             get4 = cd4.fastCheck.get(226492416);
-                            if (get4 == null || var77 >= get4.frames || !false) {
+                            if (get4 == null || !(var77 < get4.frames) || !false) {
                                 if (var77 <= 0.0 && get4 != null) {
                                     if (get4 != null) {
                                         cd4.cdList.remove(get4);
@@ -471,7 +471,7 @@ class BankATMButton extends en.Interactive {
             var cd13: tool.Cooldown = this.cd;
             var var345: Float = Math.ffloor(this.spr.get_anim().getDurationF() * 1000.0) / 1000.0;
             var get13: tool.Cooldown.CdInst = cd13.fastCheck.get(620756992);
-            if (get13 == null || var345 >= get13.frames || !false) {
+            if (get13 == null || !(var345 < get13.frames) || !false) {
                 if (var345 <= 0.0 && get13 != null) {
                     if (get13 != null) {
                         cd13.cdList.remove(get13);

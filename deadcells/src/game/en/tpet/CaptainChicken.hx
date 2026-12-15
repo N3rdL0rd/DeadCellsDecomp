@@ -43,7 +43,7 @@ class CaptainChicken extends en.TwitchPet {
         var cd2: tool.Cooldown = this.cd;
         var var38: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || var38 >= get2.frames || !false) {
+        if (get2 == null || !(var38 < get2.frames) || !false) {
             if (var38 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -93,7 +93,7 @@ class CaptainChicken extends en.TwitchPet {
             }
             var var33: Float = Math.ffloor((var16 / this.cd.baseFps + 2.0) * cd3.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(226492416);
-            if (get3 == null || var33 >= get3.frames || !false) {
+            if (get3 == null || !(var33 < get3.frames) || !false) {
                 if (var33 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd2.cdList.remove(get3);
@@ -376,7 +376,7 @@ class CaptainChicken extends en.TwitchPet {
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(838860800);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -518,7 +518,7 @@ class CaptainChicken extends en.TwitchPet {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1218445312);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1099,7 +1099,7 @@ class CaptainChicken extends en.TwitchPet {
             var20 = Math.ffloor(var20);
             var20 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1216348160);
-            if (get2 == null || var20 >= get2.frames || !false) {
+            if (get2 == null || !(var20 < get2.frames) || !false) {
                 if (var20 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1128,7 +1128,7 @@ class CaptainChicken extends en.TwitchPet {
             var20 = Math.ffloor(var20);
             var20 /= 1000.0;
             var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1222639616);
-            if (get4 == null || var20 >= get4.frames || !false) {
+            if (get4 == null || !(var20 < get4.frames) || !false) {
                 if (var20 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd3.cdList.remove(get4);
@@ -1184,7 +1184,7 @@ class CaptainChicken extends en.TwitchPet {
                     } else {
                         var296 = Math.ffloor(var20 * 1000.0) / 1000.0;
                         get5 = cd5.fastCheck.get(694157312);
-                        if (get5 == null || var296 >= get5.frames || !false) {
+                        if (get5 == null || !(var296 < get5.frames) || !false) {
                             if (var296 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd5.cdList.remove(get5);
@@ -1324,7 +1324,7 @@ class CaptainChicken extends en.TwitchPet {
                 } else {
                     var581 = Math.ffloor(var572 * 1000.0) / 1000.0;
                     get6 = cd6.fastCheck.get(1224736768);
-                    if (get6 == null || var581 >= get6.frames || !false) {
+                    if (get6 == null || !(var581 < get6.frames) || !false) {
                         if (var581 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd6.cdList.remove(get6);
@@ -2214,7 +2214,7 @@ class CaptainChicken extends en.TwitchPet {
                     cd8 = this.cd;
                     var1641 = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
                     get8 = cd8.fastCheck.get(689963008);
-                    if (get8 == null || var1641 >= get8.frames || !false) {
+                    if (get8 == null || !(var1641 < get8.frames) || !false) {
                         if (var1641 <= 0.0 && get8 != null) {
                             if (get8 != null) {
                                 cd8.cdList.remove(get8);
@@ -2236,7 +2236,7 @@ class CaptainChicken extends en.TwitchPet {
                     cd9 = this.cd;
                     var1671 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                     get9 = cd9.fastCheck.get(1220542464);
-                    if (get9 == null || var1671 >= get9.frames || !false) {
+                    if (get9 == null || !(var1671 < get9.frames) || !false) {
                         if (var1671 <= 0.0 && get9 != null) {
                             if (get9 != null) {
                                 cd9.cdList.remove(get9);

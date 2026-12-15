@@ -97,7 +97,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd2: tool.Cooldown = this.hero.cd;
         var var122: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(-1807745024);
-        if (get3 == null || var122 >= get3.frames || !false) {
+        if (get3 == null || !(var122 < get3.frames) || !false) {
             if (var122 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     heroCd2.cdList.remove(get3);
@@ -117,7 +117,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd3: tool.Cooldown = this.hero.cd;
         var var150: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = heroCd3.fastCheck.get(815792128);
-        if (get4 == null || var150 >= get4.frames || !false) {
+        if (get4 == null || !(var150 < get4.frames) || !false) {
             if (var150 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     heroCd3.cdList.remove(get4);
@@ -137,7 +137,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd4: tool.Cooldown = this.hero.cd;
         var var181: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = heroCd4.fastCheck.get(335544320);
-        if (get5 == null || var181 >= get5.frames || !false) {
+        if (get5 == null || !(var181 < get5.frames) || !false) {
             if (var181 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     heroCd4.cdList.remove(get5);
@@ -157,7 +157,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd5: tool.Cooldown = this.hero.cd;
         var var212: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get6: tool.Cooldown.CdInst = heroCd5.fastCheck.get(264241152);
-        if (get6 == null || var212 >= get6.frames || !false) {
+        if (get6 == null || !(var212 < get6.frames) || !false) {
             if (var212 <= 0.0 && get6 != null) {
                 if (get6 != null) {
                     heroCd5.cdList.remove(get6);
@@ -177,7 +177,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd6: tool.Cooldown = this.hero.cd;
         var var243: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get7: tool.Cooldown.CdInst = heroCd6.fastCheck.get(736100352);
-        if (get7 == null || var243 >= get7.frames || !false) {
+        if (get7 == null || !(var243 < get7.frames) || !false) {
             if (var243 <= 0.0 && get7 != null) {
                 if (get7 != null) {
                     heroCd6.cdList.remove(get7);
@@ -197,7 +197,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd7: tool.Cooldown = this.hero.cd;
         var var274: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get8: tool.Cooldown.CdInst = heroCd7.fastCheck.get(1258291199);
-        if (get8 == null || var274 >= get8.frames || !false) {
+        if (get8 == null || !(var274 < get8.frames) || !false) {
             if (var274 <= 0.0 && get8 != null) {
                 if (get8 != null) {
                     heroCd7.cdList.remove(get8);
@@ -217,7 +217,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd8: tool.Cooldown = this.hero.cd;
         var var305: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get9: tool.Cooldown.CdInst = heroCd8.fastCheck.get(1256194049);
-        if (get9 == null || var305 >= get9.frames || !false) {
+        if (get9 == null || !(var305 < get9.frames) || !false) {
             if (var305 <= 0.0 && get9 != null) {
                 if (get9 != null) {
                     heroCd8.cdList.remove(get9);
@@ -623,7 +623,7 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var20: Float = Math.ffloor(2.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(805306368);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -801,7 +801,7 @@ class FakeHeroDeath extends GameCinematic {
         var queenCd: tool.Cooldown = this.queen.cd;
         var var20: Float = Math.ffloor(3.0 * this.queen.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = queenCd.fastCheck.get(-1755316224);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     queenCd.cdList.remove(get2);

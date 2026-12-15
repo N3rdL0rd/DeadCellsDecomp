@@ -64,7 +64,7 @@ class BossCell extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(631242752);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -784,7 +784,7 @@ class BossCell extends en.Loot {
             } else {
                 var78 = Math.ffloor(var72 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(633339904);
-                if (get2 == null || var78 >= get2.frames || !false) {
+                if (get2 == null || !(var78 < get2.frames) || !false) {
                     if (var78 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -814,7 +814,7 @@ class BossCell extends en.Loot {
             var10 = Math.ffloor(5.0 * gc.cd.baseFps * 1000.0);
             var10 /= 1000.0;
             var var25: CdInst = gcCd._getCdObject(213909504);
-            if (var25 == null || var10 >= var25.frames || !false) {
+            if (var25 == null || !(var10 < var25.frames) || !false) {
                 if (var10 <= 0.0) {
                     if (var25 != null) {
                         gcCd.cdList.remove(var25);
@@ -950,7 +950,7 @@ class BossCell extends en.Loot {
             var cd3: tool.Cooldown = this.cd;
             var var258: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(465567744);
-            if (get3 == null || var258 >= get3.frames || !false) {
+            if (get3 == null || !(var258 < get3.frames) || !false) {
                 if (var258 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

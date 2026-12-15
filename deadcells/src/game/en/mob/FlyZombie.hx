@@ -304,7 +304,7 @@ class FlyZombie extends en.Mob {
             var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst> = eCd.fastCheck;
             var get2: Dynamic = eCd.fastCheck.get(377487360);
             var var31: tool.Cooldown.CdInst = get2;
-            if (var31 == null || var73 >= var31.frames || !false) {
+            if (var31 == null || !(var73 < var31.frames) || !false) {
                 if (var73 <= 0.0 && var31 != null) {
                     if (var31 != null) {
                         eCd.cdList.remove(var31);
@@ -361,7 +361,7 @@ class FlyZombie extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1700790272);
-        if (get2 == null || var32 >= get2.frames || !false) {
+        if (get2 == null || !(var32 < get2.frames) || !false) {
             if (var32 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -481,7 +481,7 @@ class FlyZombie extends en.Mob {
         var startFlyCd: tool.Cooldown = startFly.cd;
         var var40: Float = Math.ffloor(0.8 * startFly.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = startFlyCd.fastCheck.get(-2069889024);
-        if (get2 == null || var40 >= get2.frames || !false) {
+        if (get2 == null || !(var40 < get2.frames) || !false) {
             if (var40 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     startFlyCd.cdList.remove(get2);
@@ -515,7 +515,7 @@ class FlyZombie extends en.Mob {
             var87 = Math.ffloor(0.8 * fly.cd.baseFps * 1000.0) / 1000.0;
             fastCheck2 = flyCd.fastCheck;
             get3 = flyCd.fastCheck.get(-2069889024);
-            if (get3 == null || var87 >= get3.frames || !false) {
+            if (get3 == null || !(var87 < get3.frames) || !false) {
                 if (var87 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         flyCd.cdList.remove(get3);

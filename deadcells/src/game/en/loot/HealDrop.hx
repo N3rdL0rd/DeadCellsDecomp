@@ -38,7 +38,7 @@ class HealDrop extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         var var39: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || var39 >= get2.frames || !false) {
+        if (get2 == null || !(var39 < get2.frames) || !false) {
             if (var39 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -58,7 +58,7 @@ class HealDrop extends en.Loot {
         var cd3: tool.Cooldown = this.cd;
         var var65: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(455081984);
-        if (get3 == null || var65 >= get3.frames || !false) {
+        if (get3 == null || !(var65 < get3.frames) || !false) {
             if (var65 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -206,7 +206,7 @@ class HealDrop extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         var var34: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(459276288);
-        if (get2 == null || var34 >= get2.frames || !false) {
+        if (get2 == null || !(var34 < get2.frames) || !false) {
             if (var34 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -230,7 +230,7 @@ class HealDrop extends en.Loot {
         } else {
             var var59: Float = Math.ffloor(var52 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(461373440);
-            if (get3 == null || var59 >= get3.frames || !false) {
+            if (get3 == null || !(var59 < get3.frames) || !false) {
                 if (var59 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -261,7 +261,7 @@ class HealDrop extends en.Loot {
             var cd2: tool.Cooldown = this.cd;
             var var36: Float = Math.ffloor((0.7 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-            if (get2 == null || var36 >= get2.frames || !false) {
+            if (get2 == null || !(var36 < get2.frames) || !false) {
                 if (var36 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

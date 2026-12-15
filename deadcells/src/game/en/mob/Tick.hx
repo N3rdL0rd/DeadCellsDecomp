@@ -365,7 +365,7 @@ class Tick extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -425,7 +425,7 @@ class Tick extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var39: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1956642816);
-        if (get2 == null || var39 >= get2.frames || !false) {
+        if (get2 == null || !(var39 < get2.frames) || !false) {
             if (var39 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -577,7 +577,7 @@ class Tick extends en.Mob {
         }
         var var70: Float = Math.ffloor(var58 / this.cd.baseFps * 0.75 * cd3.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(260046848);
-        if (get3 == null || var70 >= get3.frames || !false) {
+        if (get3 == null || !(var70 < get3.frames) || !false) {
             if (var70 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd2.cdList.remove(get3);

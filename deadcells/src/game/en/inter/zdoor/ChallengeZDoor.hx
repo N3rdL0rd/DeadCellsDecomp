@@ -479,7 +479,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         } else {
             var var109: Float = Math.ffloor(var104 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(918552576);
-            if (get2 == null || var109 >= get2.frames || !false) {
+            if (get2 == null || !(var109 < get2.frames) || !false) {
                 if (var109 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -649,7 +649,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                 } else {
                     var77 = Math.ffloor(var73 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(-1484783616);
-                    if (get2 == null || var77 >= get2.frames || !false) {
+                    if (get2 == null || !(var77 < get2.frames) || !false) {
                         if (var77 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

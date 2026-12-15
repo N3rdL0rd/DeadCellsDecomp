@@ -340,7 +340,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var176: Float = Math.ffloor(this.spr.get_anim().getDurationF() * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1830813696);
-            if (get3 == null || var176 >= get3.frames || !false) {
+            if (get3 == null || !(var176 < get3.frames) || !false) {
                 if (var176 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -408,7 +408,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
         var var84: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-        if (get2 == null || var84 >= get2.frames || !false) {
+        if (get2 == null || !(var84 < get2.frames) || !false) {
             if (var84 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -517,7 +517,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor((cast(inf1.props.duration, Float) + inf1.charge) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1832910848);
-        if (get2 == null || var32 >= get2.frames || !false) {
+        if (get2 == null || !(var32 < get2.frames) || !false) {
             if (var32 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -588,7 +588,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var68 = Math.ffloor(var63 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(var60);
-                    if (get2 == null || var68 >= get2.frames || !false) {
+                    if (get2 == null || !(var68 < get2.frames) || !false) {
                         if (var68 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -657,7 +657,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var47: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1459617792);
-        if (get2 == null || var47 >= get2.frames || !false) {
+        if (get2 == null || !(var47 < get2.frames) || !false) {
             if (var47 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -791,7 +791,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var106: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var106 >= get2.frames || !false) {
+        if (get2 == null || !(var106 < get2.frames) || !false) {
             if (var106 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -841,7 +841,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var52: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1837105152);
-            if (get2 == null || var52 >= get2.frames || !false) {
+            if (get2 == null || !(var52 < get2.frames) || !false) {
                 if (var52 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -950,7 +950,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var41 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var38);
-                if (get2 == null || var41 >= get2.frames || !false) {
+                if (get2 == null || !(var41 < get2.frames) || !false) {
                     if (var41 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -993,7 +993,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var111: Int = 1709178880 | (this.__uid & 2097151);
             var var119: Float = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = eCd.fastCheck.get(var111);
-            if (get3 == null || var119 >= get3.frames || !false) {
+            if (get3 == null || !(var119 < get3.frames) || !false) {
                 if (var119 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         eCd.cdList.remove(get3);
@@ -1021,7 +1021,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var154 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
                 get4 = cd3.fastCheck.get(var144);
-                if (get4 == null || var154 >= get4.frames || !false) {
+                if (get4 == null || !(var154 < get4.frames) || !false) {
                     if (var154 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd3.cdList.remove(get4);
@@ -1497,7 +1497,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         } else {
                             var741 = Math.ffloor(var732 * 1000.0) / 1000.0;
                             get2 = cd2.fastCheck.get(1839202304);
-                            if (get2 == null || var741 >= get2.frames || !false) {
+                            if (get2 == null || !(var741 < get2.frames) || !false) {
                                 if (var741 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         cd2.cdList.remove(get2);
@@ -1546,7 +1546,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var34 = Math.ffloor(var28 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1841299456);
-                if (get2 == null || var34 >= get2.frames || !false) {
+                if (get2 == null || !(var34 < get2.frames) || !false) {
                     if (var34 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1791,7 +1791,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd;
         var var69: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1828716544);
-        if (get2 == null || var69 >= get2.frames || !false) {
+        if (get2 == null || !(var69 < get2.frames) || !false) {
             if (var69 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

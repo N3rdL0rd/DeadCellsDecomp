@@ -122,7 +122,7 @@ class BigBell extends en.Interactive {
                     } else {
                         var108 = Math.ffloor(var100 * 1000.0) / 1000.0;
                         get2 = cd2.fastCheck.get(1184890880);
-                        if (get2 == null || var108 >= get2.frames || !false) {
+                        if (get2 == null || !(var108 < get2.frames) || !false) {
                             if (var108 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);

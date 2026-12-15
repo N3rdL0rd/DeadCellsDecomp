@@ -424,7 +424,7 @@ class KunaiMaster extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var34: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || var34 >= get2.frames || !false) {
+        if (get2 == null || !(var34 < get2.frames) || !false) {
             if (var34 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -454,7 +454,7 @@ class KunaiMaster extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var90: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(562036736);
-        if (get3 == null || var90 >= get3.frames || !false) {
+        if (get3 == null || !(var90 < get3.frames) || !false) {
             if (var90 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -1543,7 +1543,7 @@ class KunaiMaster extends en.Mob {
             } else {
                 var31 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(589299712);
-                if (get2 == null || var31 >= get2.frames || !false) {
+                if (get2 == null || !(var31 < get2.frames) || !false) {
                     if (var31 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

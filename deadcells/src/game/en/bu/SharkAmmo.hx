@@ -67,7 +67,7 @@ class SharkAmmo extends en.loot.Ammo {
         var cd2: tool.Cooldown = this.cd;
         var var54: Float = Math.ffloor(cast(itemProps.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || var54 >= get2.frames || !false) {
+        if (get2 == null || !(var54 < get2.frames) || !false) {
             if (var54 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -212,7 +212,7 @@ class SharkAmmo extends en.loot.Ammo {
             var cd2: tool.Cooldown = this.cd;
             var var160: Float = Math.ffloor(duration * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(958398464);
-            if (get2 == null || var160 >= get2.frames || !false) {
+            if (get2 == null || !(var160 < get2.frames) || !false) {
                 if (var160 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -279,7 +279,7 @@ class SharkAmmo extends en.loot.Ammo {
             }
             var var225: Float = Math.ffloor(cast(item4._itemData.props.duration, Float) * cd4.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(958398464);
-            if (get3 == null || var225 >= get3.frames || !false) {
+            if (get3 == null || !(var225 < get3.frames) || !false) {
                 if (var225 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

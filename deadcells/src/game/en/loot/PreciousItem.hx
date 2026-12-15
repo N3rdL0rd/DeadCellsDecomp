@@ -38,7 +38,7 @@ class PreciousItem extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         var var49: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-        if (get2 == null || var49 >= get2.frames || !false) {
+        if (get2 == null || !(var49 < get2.frames) || !false) {
             if (var49 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -128,7 +128,7 @@ class PreciousItem extends en.Loot {
             var cd2: tool.Cooldown = this.cd;
             var var45: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-            if (get2 == null || var45 >= get2.frames || !false) {
+            if (get2 == null || !(var45 < get2.frames) || !false) {
                 if (var45 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -256,7 +256,7 @@ class PreciousItem extends en.Loot {
             var cd2: Cooldown = this._level.cd;
             var var123: Float = Math.ffloor(0.05 * this._level.cd.baseFps * 1000.0) / 1000.0;
             var var36: CdInst = cd2._getCdObject(134217728);
-            if (var36 == null || var123 >= var36.frames || !false) {
+            if (var36 == null || !(var123 < var36.frames) || !false) {
                 if (var123 <= 0.0) {
                     if (var36 != null) {
                         cd2.cdList.remove(var36);

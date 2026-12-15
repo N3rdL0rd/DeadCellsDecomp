@@ -903,7 +903,7 @@ class Bullet extends Entity {
         } else {
             var var20: Float = Math.ffloor(var17 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(377487360);
-            if (get2 == null || var20 >= get2.frames || !false) {
+            if (get2 == null || !(var20 < get2.frames) || !false) {
                 if (var20 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1578,7 +1578,7 @@ if (var109 <= 0.0) {
         var cd2: tool.Cooldown = this.cd;
         var var27: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(375390208);
-        if (get2 == null || var27 >= get2.frames || !false) {
+        if (get2 == null || !(var27 < get2.frames) || !false) {
             if (var27 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1624,7 +1624,7 @@ if (var109 <= 0.0) {
         var var29: Int = 956301312 | (e.__uid & 2097151);
         var var34: Float = Math.ffloor(this.hitFrequency * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var29);
-        if (get2 == null || var34 >= get2.frames || !false) {
+        if (get2 == null || !(var34 < get2.frames) || !false) {
             if (var34 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1698,7 +1698,7 @@ if (var109 <= 0.0) {
             } else {
                 var47 = Math.ffloor(var43 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(960495616);
-                if (get2 == null || var47 >= get2.frames || !false) {
+                if (get2 == null || !(var47 < get2.frames) || !false) {
                     if (var47 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3907,7 +3907,7 @@ if (var109 <= 0.0) {
             } else {
                 var39 = Math.ffloor(var34 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var33);
-                if (get2 == null || var39 >= get2.frames || !false) {
+                if (get2 == null || !(var39 < get2.frames) || !false) {
                     if (var39 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3991,7 +3991,7 @@ if (var109 <= 0.0) {
             var cd2: tool.Cooldown = this.cd;
             var var20: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(704643072);
-            if (get2 == null || var20 >= get2.frames || !false) {
+            if (get2 == null || !(var20 < get2.frames) || !false) {
                 if (var20 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -4011,7 +4011,7 @@ if (var109 <= 0.0) {
             var cd3: tool.Cooldown = this.cd;
             var var43: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(702545920);
-            if (get3 == null || var43 >= get3.frames || !false) {
+            if (get3 == null || !(var43 < get3.frames) || !false) {
                 if (var43 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

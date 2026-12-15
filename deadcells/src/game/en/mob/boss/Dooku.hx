@@ -256,7 +256,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var145: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(180355072);
-            if (get2 == null || var145 >= get2.frames || !false) {
+            if (get2 == null || !(var145 < get2.frames) || !false) {
                 if (var145 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -548,7 +548,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(180355072);
-        if (get2 == null || var21 >= get2.frames || !false) {
+        if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -617,7 +617,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var60: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1629487104);
-        if (get2 == null || var60 >= get2.frames || !false) {
+        if (get2 == null || !(var60 < get2.frames) || !false) {
             if (var60 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -661,7 +661,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var91: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(180355072);
-        if (get3 == null || var91 >= get3.frames || !false) {
+        if (get3 == null || !(var91 < get3.frames) || !false) {
             if (var91 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -764,7 +764,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var managerCd: tool.Cooldown = this.manager.cd;
             var var61: Float = Math.ffloor(14.5 * this.manager.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = managerCd.fastCheck.get(1671430144);
-            if (get2 == null || var61 >= get2.frames || !false) {
+            if (get2 == null || !(var61 < get2.frames) || !false) {
                 if (var61 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         managerCd.cdList.remove(get2);
@@ -784,7 +784,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var managerCd2: tool.Cooldown = this.manager.cd;
             var var90: Float = Math.ffloor(9.3 * this.manager.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = managerCd2.fastCheck.get(1673527296);
-            if (get3 == null || var90 >= get3.frames || !false) {
+            if (get3 == null || !(var90 < get3.frames) || !false) {
                 if (var90 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         managerCd2.cdList.remove(get3);
@@ -865,7 +865,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var34: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1675624448);
-            if (get2 == null || var34 >= get2.frames || !false) {
+            if (get2 == null || !(var34 < get2.frames) || !false) {
                 if (var34 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -945,7 +945,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var69 = Math.ffloor(var64 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1677721600);
-                if (get2 == null || var69 >= get2.frames || !false) {
+                if (get2 == null || !(var69 < get2.frames) || !false) {
                     if (var69 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1045,7 +1045,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     var132 = Math.ffloor(var125 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1679818752);
-                    if (get3 == null || var132 >= get3.frames || !false) {
+                    if (get3 == null || !(var132 < get3.frames) || !false) {
                         if (var132 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -1088,7 +1088,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var34 = Math.ffloor(var29 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1681915904);
-                if (get2 == null || var34 >= get2.frames || !false) {
+                if (get2 == null || !(var34 < get2.frames) || !false) {
                     if (var34 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1118,7 +1118,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var30: Float = Math.ffloor((minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1031798784);
-        if (get2 == null || var30 >= get2.frames || !false) {
+        if (get2 == null || !(var30 < get2.frames) || !false) {
             if (var30 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1389,7 +1389,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var70: Float = Math.ffloor(inf5.charge * 1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1669332992);
-        if (get2 == null || var70 >= get2.frames || !false) {
+        if (get2 == null || !(var70 < get2.frames) || !false) {
             if (var70 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1963,7 +1963,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = Math.ffloor(waitTime * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(180355072);
-        if (get2 == null || var22 >= get2.frames || !false) {
+        if (get2 == null || !(var22 < get2.frames) || !false) {
             if (var22 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2531,7 +2531,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var49 = Math.ffloor(var19 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1688207360);
-                if (get2 == null || var49 >= get2.frames || !false) {
+                if (get2 == null || !(var49 < get2.frames) || !false) {
                     if (var49 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

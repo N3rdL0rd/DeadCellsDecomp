@@ -98,7 +98,7 @@ class TwitchPet extends Entity {
                 } else {
                     var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(488636416);
-                    if (get2 == null || var40 >= get2.frames || !false) {
+                    if (get2 == null || !(var40 < get2.frames) || !false) {
                         if (var40 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

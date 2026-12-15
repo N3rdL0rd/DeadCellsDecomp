@@ -1298,7 +1298,7 @@ class LegendaryAltar extends en.Interactive {
             } else {
                 var52 = Math.ffloor(var45 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(608174080);
-                if (get2 == null || var52 >= get2.frames || !false) {
+                if (get2 == null || !(var52 < get2.frames) || !false) {
                     if (var52 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1327,7 +1327,7 @@ class LegendaryAltar extends en.Interactive {
             } else {
                 var84 = Math.ffloor(var76 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(610271232);
-                if (get3 == null || var84 >= get3.frames || !false) {
+                if (get3 == null || !(var84 < get3.frames) || !false) {
                     if (var84 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1358,7 +1358,7 @@ class LegendaryAltar extends en.Interactive {
             } else {
                 var127 = Math.ffloor(var118 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(612368384);
-                if (get4 == null || var127 >= get4.frames || !false) {
+                if (get4 == null || !(var127 < get4.frames) || !false) {
                     if (var127 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -1421,7 +1421,7 @@ class LegendaryAltar extends en.Interactive {
                 var18 = Math.ffloor(var51 * 1000.0);
                 var18 /= 1000.0;
                 get2 = cd2.fastCheck.get(614465536);
-                if (get2 == null || var18 >= get2.frames || !false) {
+                if (get2 == null || !(var18 < get2.frames) || !false) {
                     if (var18 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

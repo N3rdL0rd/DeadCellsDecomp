@@ -181,7 +181,7 @@ class ForceField extends en.Interactive {
             } else {
                 var43 = Math.ffloor(var39 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1006632960);
-                if (get2 == null || var43 >= get2.frames || !false) {
+                if (get2 == null || !(var43 < get2.frames) || !false) {
                     if (var43 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -233,7 +233,7 @@ class ForceField extends en.Interactive {
             } else {
                 var131 = Math.ffloor(var123 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(520093696);
-                if (get3 == null || var131 >= get3.frames || !false) {
+                if (get3 == null || !(var131 < get3.frames) || !false) {
                     if (var131 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -272,7 +272,7 @@ class ForceField extends en.Interactive {
                     }
                     var179 = Math.ffloor(var167 / gameHero2.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(226492416);
-                    if (get5 == null || var179 >= get5.frames || !false) {
+                    if (get5 == null || !(var179 < get5.frames) || !false) {
                         if (var179 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);

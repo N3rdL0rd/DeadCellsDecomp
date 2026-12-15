@@ -58,7 +58,7 @@ class HolyFire extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var76: Float = Math.ffloor(cast(itemInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-        if (get2 == null || var76 >= get2.frames || !false) {
+        if (get2 == null || !(var76 < get2.frames) || !false) {
             if (var76 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -168,7 +168,7 @@ class HolyFire extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var78: Float = Math.ffloor((cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1872756736);
-        if (get2 == null || var78 >= get2.frames || !false) {
+        if (get2 == null || !(var78 < get2.frames) || !false) {
             if (var78 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -269,7 +269,7 @@ class HolyFire extends Entity {
             } else {
                 var83 = Math.ffloor(var79 * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(-1870659584);
-                if (get2 == null || var83 >= get2.frames || !false) {
+                if (get2 == null || !(var83 < get2.frames) || !false) {
                     if (var83 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);
@@ -306,7 +306,7 @@ class HolyFire extends Entity {
         } else {
             var var21: Float = Math.ffloor(var18 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1868562432);
-            if (get2 == null || var21 >= get2.frames || !false) {
+            if (get2 == null || !(var21 < get2.frames) || !false) {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

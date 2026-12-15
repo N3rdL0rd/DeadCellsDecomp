@@ -651,7 +651,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var arg0Cd: tool.Cooldown = this.cd;
             var var57: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
-            if (get2 == null || var57 >= get2.frames || !false) {
+            if (get2 == null || !(var57 < get2.frames) || !false) {
                 if (var57 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -761,7 +761,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 arg0Cd3 = this.cd;
                 var112 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = arg0Cd3.fastCheck.get(1556086784);
-                if (get4 == null || var112 >= get4.frames || !false) {
+                if (get4 == null || !(var112 < get4.frames) || !false) {
                     if (var112 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             arg0Cd3.cdList.remove(get4);
@@ -2093,7 +2093,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var cd2: tool.Cooldown = (cast this.parent : en.Hero).cd;
             var var1303: Float = Math.ffloor(99999.0 * (cast this.parent : en.Hero).cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(778043392);
-            if (get2 == null || var1303 >= get2.frames || !false) {
+            if (get2 == null || !(var1303 < get2.frames) || !false) {
                 if (var1303 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2254,7 +2254,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var cd2: tool.Cooldown = this.cd;
         var var33: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1551892480);
-        if (get2 == null || var33 >= get2.frames || !false) {
+        if (get2 == null || !(var33 < get2.frames) || !false) {
             if (var33 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2394,7 +2394,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     eCd = e.cd;
                     var246 = Math.ffloor(cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps * 1000.0) / 1000.0;
                     get2 = eCd.fastCheck.get(1553989632);
-                    if (get2 == null || var246 >= get2.frames || !false) {
+                    if (get2 == null || !(var246 < get2.frames) || !false) {
                         if (var246 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 eCd.cdList.remove(get2);
@@ -2529,7 +2529,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var cd2: tool.Cooldown = this.cd;
             var var116: Float = Math.ffloor(this.chargingSkillInf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(780140544);
-            if (get2 == null || var116 >= get2.frames || !false) {
+            if (get2 == null || !(var116 < get2.frames) || !false) {
                 if (var116 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2596,7 +2596,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             } else {
                 var34 = Math.ffloor(var29 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(987758592);
-                if (get2 == null || var34 >= get2.frames || !false) {
+                if (get2 == null || !(var34 < get2.frames) || !false) {
                     if (var34 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2647,7 +2647,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
                 var37 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -2692,7 +2692,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
                 var37 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || var37 >= get3.frames || !false) {
+                if (get3 == null || !(var37 < get3.frames) || !false) {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);

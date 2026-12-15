@@ -93,7 +93,7 @@ class Fly extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor((1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -852,7 +852,7 @@ class Fly extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var76: Float = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(648019968);
-            if (get2 == null || var76 >= get2.frames || !false) {
+            if (get2 == null || !(var76 < get2.frames) || !false) {
                 if (var76 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -896,7 +896,7 @@ class Fly extends en.Mob {
                         cd3 = this.cd;
                         var194 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(650117120);
-                        if (get3 == null || var194 >= get3.frames || !false) {
+                        if (get3 == null || !(var194 < get3.frames) || !false) {
                             if (var194 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -936,7 +936,7 @@ class Fly extends en.Mob {
                 cd5 = this.cd;
                 var295 = Math.ffloor((1.5 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd5.fastCheck.get(645922816);
-                if (get5 == null || var295 >= get5.frames || !false) {
+                if (get5 == null || !(var295 < get5.frames) || !false) {
                     if (var295 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd5.cdList.remove(get5);

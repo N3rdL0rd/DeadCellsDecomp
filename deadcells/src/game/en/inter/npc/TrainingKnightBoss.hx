@@ -111,7 +111,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 }
                                 var126 = Math.ffloor(var25 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                                 get3 = cd2.fastCheck.get(226492416);
-                                if (get3 == null || var126 >= get3.frames || !false) {
+                                if (get3 == null || !(var126 < get3.frames) || !false) {
                                     if (var126 <= 0.0 && get3 != null) {
                                         if (get3 != null) {
                                             cd2.cdList.remove(get3);
@@ -147,7 +147,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 }
                                 var178 = Math.ffloor(var166 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                                 get5 = cd4.fastCheck.get(226492416);
-                                if (get5 == null || var178 >= get5.frames || !false) {
+                                if (get5 == null || !(var178 < get5.frames) || !false) {
                                     if (var178 <= 0.0 && get5 != null) {
                                         if (get5 != null) {
                                             cd4.cdList.remove(get5);
@@ -183,7 +183,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 }
                                 var234 = Math.ffloor(var222 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                                 get7 = cd6.fastCheck.get(226492416);
-                                if (get7 == null || var234 >= get7.frames || !false) {
+                                if (get7 == null || !(var234 < get7.frames) || !false) {
                                     if (var234 <= 0.0 && get7 != null) {
                                         if (get7 != null) {
                                             cd6.cdList.remove(get7);
@@ -209,7 +209,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
         var cd8: tool.Cooldown = this.cd;
         var var268: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(520093696);
-        if (get8 == null || var268 >= get8.frames || !false) {
+        if (get8 == null || !(var268 < get8.frames) || !false) {
             if (var268 <= 0.0 && get8 != null) {
                 if (get8 != null) {
                     cd8.cdList.remove(get8);

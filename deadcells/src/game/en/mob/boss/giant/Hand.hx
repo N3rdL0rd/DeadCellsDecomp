@@ -516,7 +516,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         cd3 = this.cd;
                         var313 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(144703488);
-                        if (get3 == null || var313 >= get3.frames || !false) {
+                        if (get3 == null || !(var313 < get3.frames) || !false) {
                             if (var313 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -802,7 +802,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         var cd2: tool.Cooldown = this.cd;
         var var30: Float = Math.ffloor(inf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(20971520);
-        if (get2 == null || var30 >= get2.frames || !false) {
+        if (get2 == null || !(var30 < get2.frames) || !false) {
             if (var30 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -839,7 +839,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         var cd2: tool.Cooldown = this.cd;
         var var25: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(142606336);
-        if (get2 == null || var25 >= get2.frames || !false) {
+        if (get2 == null || !(var25 < get2.frames) || !false) {
             if (var25 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -868,7 +868,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 var cd2: tool.Cooldown = this.cd;
                 var var21: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1088421888);
-                if (get2 == null || var21 >= get2.frames || !false) {
+                if (get2 == null || !(var21 < get2.frames) || !false) {
                     if (var21 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

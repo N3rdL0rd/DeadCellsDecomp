@@ -303,7 +303,7 @@ class TrainingDoor extends en.Interactive {
         } else {
             var var65: Float = Math.ffloor(var60 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(918552576);
-            if (get2 == null || var65 >= get2.frames || !false) {
+            if (get2 == null || !(var65 < get2.frames) || !false) {
                 if (var65 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

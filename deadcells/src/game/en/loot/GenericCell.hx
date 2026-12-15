@@ -222,7 +222,7 @@ class GenericCell extends en.Loot {
             var cd2: Cooldown = this._level.cd;
             var var61: Float = Math.ffloor(0.1 * this._level.cd.baseFps * 1000.0) / 1000.0;
             var var25: CdInst = cd2._getCdObject(130023424);
-            if (var25 == null || var61 >= var25.frames || !false) {
+            if (var25 == null || !(var61 < var25.frames) || !false) {
                 if (var61 <= 0.0) {
                     if (var25 != null) {
                         cd2.cdList.remove(var25);
@@ -320,7 +320,7 @@ class GenericCell extends en.Loot {
         } else {
             var var71: Float = Math.ffloor(var64 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(417333248);
-            if (get2 == null || var71 >= get2.frames || !false) {
+            if (get2 == null || !(var71 < get2.frames) || !false) {
                 if (var71 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

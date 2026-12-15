@@ -269,7 +269,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
             } else {
                 var40 = Math.ffloor(var33 * 1000.0) / 1000.0;
                 var13 = cd2._getCdObject(851443712);
-                if (var13 == null || var40 >= var13.frames || !false) {
+                if (var13 == null || !(var40 < var13.frames) || !false) {
                     if (var40 <= 0.0) {
                         if (var13 != null) {
                             cd2.cdList.remove(var13);

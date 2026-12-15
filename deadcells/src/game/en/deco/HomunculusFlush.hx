@@ -143,7 +143,7 @@ class HomunculusFlush extends en.Deco {
             var emitCd: Cooldown = this.emit.cd;
             var var38: Float = Math.ffloor((0.2 + Math.random() * 1.8) * emitCd.baseFps * 1000.0) / 1000.0;
             var var12: CdInst = emitCd2._getCdObject(465567744);
-            if (var12 == null || var38 >= var12.frames || !false) {
+            if (var12 == null || !(var38 < var12.frames) || !false) {
                 if (var38 <= 0.0) {
                     if (var12 != null) {
                         emitCd2.cdList.remove(var12);
@@ -313,7 +313,7 @@ class HomunculusFlush extends en.Deco {
                 cd2 = this.cd;
                 var81 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(721420288);
-                if (get2 == null || var81 >= get2.frames || !false) {
+                if (get2 == null || !(var81 < get2.frames) || !false) {
                     if (var81 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -372,7 +372,7 @@ class HomunculusFlush extends en.Deco {
                 cd3 = this.cd;
                 var157 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(721420288);
-                if (get3 == null || var157 >= get3.frames || !false) {
+                if (get3 == null || !(var157 < get3.frames) || !false) {
                     if (var157 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -400,7 +400,7 @@ class HomunculusFlush extends en.Deco {
             } else {
                 var197 = Math.ffloor(var189 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(893386752);
-                if (get4 == null || var197 >= get4.frames || !false) {
+                if (get4 == null || !(var197 < get4.frames) || !false) {
                     if (var197 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -448,7 +448,7 @@ class HomunculusFlush extends en.Deco {
                 fastCheck2 = e2Cd.fastCheck;
                 get5 = e2Cd.fastCheck.get(132120576);
                 var270 = get5;
-                if (var270 == null || var266 >= var270.frames || !false) {
+                if (var270 == null || !(var266 < var270.frames) || !false) {
                     if (var266 <= 0.0 && var270 != null) {
                         if (var270 != null) {
                             e2Cd.cdList.remove(var270);

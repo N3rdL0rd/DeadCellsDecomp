@@ -628,7 +628,7 @@ class Throne extends en.Interactive {
                 } else {
                     var90 = Math.ffloor(var84 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(417333248);
-                    if (get2 == null || var90 >= get2.frames || !false) {
+                    if (get2 == null || !(var90 < get2.frames) || !false) {
                         if (var90 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -670,7 +670,7 @@ class Throne extends en.Interactive {
                 } else {
                     var148 = Math.ffloor(var139 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1176502272);
-                    if (get3 == null || var148 >= get3.frames || !false) {
+                    if (get3 == null || !(var148 < get3.frames) || !false) {
                         if (var148 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -739,7 +739,7 @@ class Throne extends en.Interactive {
                 } else {
                     var386 = Math.ffloor(var377 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(1178599424);
-                    if (get4 == null || var386 >= get4.frames || !false) {
+                    if (get4 == null || !(var386 < get4.frames) || !false) {
                         if (var386 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);

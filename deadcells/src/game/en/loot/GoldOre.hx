@@ -35,7 +35,7 @@ class GoldOre extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         var var41: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-        if (get2 == null || var41 >= get2.frames || !false) {
+        if (get2 == null || !(var41 < get2.frames) || !false) {
             if (var41 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -159,7 +159,7 @@ class GoldOre extends en.Loot {
             var cd2: tool.Cooldown = this.cd;
             var var26: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-            if (get2 == null || var26 >= get2.frames || !false) {
+            if (get2 == null || !(var26 < get2.frames) || !false) {
                 if (var26 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -218,7 +218,7 @@ class GoldOre extends en.Loot {
             var cd2: Cooldown = this._level.cd;
             var var56: Float = Math.ffloor(0.05 * this._level.cd.baseFps * 1000.0) / 1000.0;
             var var16: CdInst = cd2._getCdObject(134217728);
-            if (var16 == null || var56 >= var16.frames || !false) {
+            if (var16 == null || !(var56 < var16.frames) || !false) {
                 if (var56 <= 0.0) {
                     if (var16 != null) {
                         cd2.cdList.remove(var16);

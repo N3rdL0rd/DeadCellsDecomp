@@ -974,7 +974,7 @@ class Blobby extends en.Mob {
             } else {
                 var709 = Math.ffloor(var701 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1950351360);
-                if (get2 == null || var709 >= get2.frames || !false) {
+                if (get2 == null || !(var709 < get2.frames) || !false) {
                     if (var709 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1201,7 +1201,7 @@ class Blobby extends en.Mob {
             } else {
                 var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1952448512);
-                if (get2 == null || var70 >= get2.frames || !false) {
+                if (get2 == null || !(var70 < get2.frames) || !false) {
                     if (var70 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

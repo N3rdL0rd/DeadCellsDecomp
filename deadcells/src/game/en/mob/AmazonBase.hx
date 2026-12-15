@@ -142,7 +142,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var23: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(150994944);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -204,7 +204,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var31: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1056964608);
-        if (get2 == null || var31 >= get2.frames || !false) {
+        if (get2 == null || !(var31 < get2.frames) || !false) {
             if (var31 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -227,7 +227,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var62: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1059061760);
-            if (get3 == null || var62 >= get3.frames || !false) {
+            if (get3 == null || !(var62 < get3.frames) || !false) {
                 if (var62 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -297,7 +297,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     remainingCharge1 *= cd2.baseFps;
                     var33 = Math.ffloor(remainingCharge1 * 1000.0) / 1000.0;
                     get2 = cd3.fastCheck.get(1046478848);
-                    if (get2 == null || var33 >= get2.frames || !false) {
+                    if (get2 == null || !(var33 < get2.frames) || !false) {
                         if (var33 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd3.cdList.remove(get2);
@@ -1160,7 +1160,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = Math.ffloor((2.0 + desyncTime) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1734344704);
-        if (get2 == null || var22 >= get2.frames || !false) {
+        if (get2 == null || !(var22 < get2.frames) || !false) {
             if (var22 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1181,7 +1181,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var46: Float = Math.ffloor(desyncTime * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1728053248);
-        if (get3 == null || var46 >= get3.frames || !false) {
+        if (get3 == null || !(var46 < get3.frames) || !false) {
             if (var46 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -1334,7 +1334,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var48: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1744830464);
-        if (get2 == null || var48 >= get2.frames || !false) {
+        if (get2 == null || !(var48 < get2.frames) || !false) {
             if (var48 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1354,7 +1354,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var66: Float = Math.ffloor(3.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1725956096);
-        if (get3 == null || var66 >= get3.frames || !false) {
+        if (get3 == null || !(var66 < get3.frames) || !false) {
             if (var66 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -1791,7 +1791,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var46: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1044381696);
-            if (get2 == null || var46 >= get2.frames || !false) {
+            if (get2 == null || !(var46 < get2.frames) || !false) {
                 if (var46 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1849,7 +1849,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var42: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1042284544);
-        if (get2 == null || var42 >= get2.frames || !false) {
+        if (get2 == null || !(var42 < get2.frames) || !false) {
             if (var42 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1871,7 +1871,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var var66: Float = Math.ffloor(1.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1730150400);
-        if (get3 == null || var66 >= get3.frames || !false) {
+        if (get3 == null || !(var66 < get3.frames) || !false) {
             if (var66 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);

@@ -294,7 +294,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
         } else {
             var var69: Float = Math.ffloor(var64 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(918552576);
-            if (get2 == null || var69 >= get2.frames || !false) {
+            if (get2 == null || !(var69 < get2.frames) || !false) {
                 if (var69 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

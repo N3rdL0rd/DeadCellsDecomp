@@ -240,7 +240,7 @@ class Zombie extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var125: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var125 >= get2.frames || !false) {
+        if (get2 == null || !(var125 < get2.frames) || !false) {
             if (var125 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -600,7 +600,7 @@ class Zombie extends en.Mob {
                 } else {
                     var678 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(var670);
-                    if (get2 == null || var678 >= get2.frames || !false) {
+                    if (get2 == null || !(var678 < get2.frames) || !false) {
                         if (var678 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

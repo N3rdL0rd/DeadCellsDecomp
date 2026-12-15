@@ -33,7 +33,7 @@ class TimeKeeperSword extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var44: Float = Math.ffloor(cast(be.getOldSkillInfos("swordRain").props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1778384896);
-        if (get2 == null || var44 >= get2.frames || !false) {
+        if (get2 == null || !(var44 < get2.frames) || !false) {
             if (var44 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -115,7 +115,7 @@ class TimeKeeperSword extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1780482048);
-        if (get2 == null || var28 >= get2.frames || !false) {
+        if (get2 == null || !(var28 < get2.frames) || !false) {
             if (var28 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -415,7 +415,7 @@ class TimeKeeperSword extends Entity {
                 } else {
                     var686 = Math.ffloor(var677 * 1000.0) / 1000.0;
                     get2 = o1Cd.fastCheck.get(1782579200);
-                    if (get2 == null || var686 >= get2.frames || !false) {
+                    if (get2 == null || !(var686 < get2.frames) || !false) {
                         if (var686 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 o1Cd.cdList.remove(get2);
@@ -514,7 +514,7 @@ class TimeKeeperSword extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var859: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1784676352);
-            if (get3 == null || var859 >= get3.frames || !false) {
+            if (get3 == null || !(var859 < get3.frames) || !false) {
                 if (var859 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd2.cdList.remove(get3);
@@ -554,7 +554,7 @@ class TimeKeeperSword extends Entity {
         } else {
             var var47: Float = Math.ffloor(var44 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1769996288);
-            if (get2 == null || var47 >= get2.frames || !false) {
+            if (get2 == null || !(var47 < get2.frames) || !false) {
                 if (var47 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

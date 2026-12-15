@@ -1391,7 +1391,7 @@ class ThrowingAxeEntity extends Entity {
             } else {
                 var45 = Math.ffloor(var41 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var40);
-                if (get2 == null || var45 >= get2.frames || !false) {
+                if (get2 == null || !(var45 < get2.frames) || !false) {
                     if (var45 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

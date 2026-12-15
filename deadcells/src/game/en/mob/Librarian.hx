@@ -131,7 +131,7 @@ class Librarian extends en.Mob {
         } else {
             var var52: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2080374784);
-            if (get2 == null || var52 >= get2.frames || !false) {
+            if (get2 == null || !(var52 < get2.frames) || !false) {
                 if (var52 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -239,7 +239,7 @@ class Librarian extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var63: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(23068672);
-        if (get2 == null || var63 >= get2.frames || !false) {
+        if (get2 == null || !(var63 < get2.frames) || !false) {
             if (var63 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1493,7 +1493,7 @@ class Librarian extends en.Mob {
                 } else {
                     var77 = Math.ffloor(var70 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(2082471936);
-                    if (get2 == null || var77 >= get2.frames || !false) {
+                    if (get2 == null || !(var77 < get2.frames) || !false) {
                         if (var77 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

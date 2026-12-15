@@ -46,7 +46,7 @@ class KingsHandBomb extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var65: Float = Math.ffloor(cast(inf.props.delay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(618659840);
-        if (get2 == null || var65 >= get2.frames || !false) {
+        if (get2 == null || !(var65 < get2.frames) || !false) {
             if (var65 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -66,7 +66,7 @@ class KingsHandBomb extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         var var93: Float = Math.ffloor((cast(inf.props.delay, Float) + 0.35) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(914358272);
-        if (get3 == null || var93 >= get3.frames || !false) {
+        if (get3 == null || !(var93 < get3.frames) || !false) {
             if (var93 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -86,7 +86,7 @@ class KingsHandBomb extends en.Interactive {
         var cd4: tool.Cooldown = this.cd;
         var var128: Float = Math.ffloor((cast(inf.props.delay, Float) + cast(inf.props.triggerDelay, Float)) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(132120576);
-        if (get4 == null || var128 >= get4.frames || !false) {
+        if (get4 == null || !(var128 < get4.frames) || !false) {
             if (var128 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -177,7 +177,7 @@ class KingsHandBomb extends en.Interactive {
         } else {
             var var24: Float = Math.ffloor(var21 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1864368128);
-            if (get2 == null || var24 >= get2.frames || !false) {
+            if (get2 == null || !(var24 < get2.frames) || !false) {
                 if (var24 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -345,7 +345,7 @@ class KingsHandBomb extends en.Interactive {
             } else {
                 var133 = Math.ffloor(var127 * 1000.0) / 1000.0;
                 get4 = cd2.fastCheck.get(1866465280);
-                if (get4 == null || var133 >= get4.frames || !false) {
+                if (get4 == null || !(var133 < get4.frames) || !false) {
                     if (var133 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd2.cdList.remove(get4);
@@ -382,7 +382,7 @@ class KingsHandBomb extends en.Interactive {
             } else {
                 var182 = Math.ffloor(var173 * 1000.0) / 1000.0;
                 get5 = cd3.fastCheck.get(1868562432);
-                if (get5 == null || var182 >= get5.frames || !false) {
+                if (get5 == null || !(var182 < get5.frames) || !false) {
                     if (var182 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd3.cdList.remove(get5);
@@ -436,7 +436,7 @@ class KingsHandBomb extends en.Interactive {
             } else {
                 var273 = Math.ffloor(var264 * 1000.0) / 1000.0;
                 get7 = cd4.fastCheck.get(975175680);
-                if (get7 == null || var273 >= get7.frames || !false) {
+                if (get7 == null || !(var273 < get7.frames) || !false) {
                     if (var273 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd4.cdList.remove(get7);
@@ -465,7 +465,7 @@ class KingsHandBomb extends en.Interactive {
             } else {
                 var323 = Math.ffloor(var315 * 1000.0) / 1000.0;
                 get8 = cd5.fastCheck.get(1870659584);
-                if (get8 == null || var323 >= get8.frames || !false) {
+                if (get8 == null || !(var323 < get8.frames) || !false) {
                     if (var323 <= 0.0 && get8 != null) {
                         if (get8 != null) {
                             cd5.cdList.remove(get8);

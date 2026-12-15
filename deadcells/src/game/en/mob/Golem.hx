@@ -515,7 +515,7 @@ class Golem extends en.Mob {
             var12 = Math.ffloor(var44 * 1000.0);
             var12 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2053111808);
-            if (get2 == null || var12 >= get2.frames || !false) {
+            if (get2 == null || !(var12 < get2.frames) || !false) {
                 if (var12 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -616,7 +616,7 @@ class Golem extends en.Mob {
         var cd2: Cooldown = viewport2.cd;
         var var43: Float = Math.ffloor(0.5 * viewport2.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(226492416);
-        if (var11 == null || var43 >= var11.frames || !false) {
+        if (var11 == null || !(var43 < var11.frames) || !false) {
             if (var43 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -1000,7 +1000,7 @@ class Golem extends en.Mob {
                             cd2 = this.cd;
                             var723 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                             get2 = cd2.fastCheck.get(591396864);
-                            if (get2 == null || var723 >= get2.frames || !false) {
+                            if (get2 == null || !(var723 < get2.frames) || !false) {
                                 if (var723 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         cd2.cdList.remove(get2);
@@ -1350,7 +1350,7 @@ class Golem extends en.Mob {
             } else {
                 var60 = Math.ffloor(var54 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2051014656);
-                if (get2 == null || var60 >= get2.frames || !false) {
+                if (get2 == null || !(var60 < get2.frames) || !false) {
                     if (var60 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1597,7 +1597,7 @@ class Golem extends en.Mob {
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
         var var72: Float = Math.ffloor(0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1170210816);
-        if (get3 == null || var72 >= get3.frames || !false) {
+        if (get3 == null || !(var72 < get3.frames) || !false) {
             if (var72 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -1870,7 +1870,7 @@ class Golem extends en.Mob {
                             cd4 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
                             var815 = Math.ffloor(0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
                             get5 = cd4.fastCheck.get(591396864);
-                            if (get5 == null || var815 >= get5.frames || !false) {
+                            if (get5 == null || !(var815 < get5.frames) || !false) {
                                 if (var815 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cd4.cdList.remove(get5);

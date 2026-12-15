@@ -65,7 +65,7 @@ class ShieldPylon extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2055208960);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -127,7 +127,7 @@ class ShieldPylon extends en.Interactive {
         } else {
             var var94: Float = Math.ffloor(var87 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1176502272);
-            if (get2 == null || var94 >= get2.frames || !false) {
+            if (get2 == null || !(var94 < get2.frames) || !false) {
                 if (var94 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -819,7 +819,7 @@ class ShieldPylon extends en.Interactive {
                 } else {
                     var684 = Math.ffloor(var676 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(603979776);
-                    if (get2 == null || var684 >= get2.frames || !false) {
+                    if (get2 == null || !(var684 < get2.frames) || !false) {
                         if (var684 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

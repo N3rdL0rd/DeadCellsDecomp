@@ -628,7 +628,7 @@ class Elevator extends en.Interactive {
                 eCd = e.cd;
                 var114 = Math.ffloor(2.0 * e.cd.baseFps * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(-1593835520);
-                if (get2 == null || var114 >= get2.frames || !false) {
+                if (get2 == null || !(var114 < get2.frames) || !false) {
                     if (var114 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);
@@ -834,7 +834,7 @@ class Elevator extends en.Interactive {
             } else {
                 var283 = Math.ffloor(var276 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var283 >= get2.frames || !false) {
+                if (get2 == null || !(var283 < get2.frames) || !false) {
                     if (var283 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -928,7 +928,7 @@ class Elevator extends en.Interactive {
                         cd2 = viewport2.cd;
                         var110 = Math.ffloor(0.06 * viewport2.cd.baseFps * 1000.0) / 1000.0;
                         var28 = cd2._getCdObject(226492416);
-                        if (var28 == null || var110 >= var28.frames || !false) {
+                        if (var28 == null || !(var110 < var28.frames) || !false) {
                             if (var110 <= 0.0) {
                                 if (var28 != null) {
                                     cd2.cdList.remove(var28);

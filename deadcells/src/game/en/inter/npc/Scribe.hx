@@ -56,7 +56,7 @@ class Scribe extends en.inter.Npc {
             } else {
                 var26 = Math.ffloor(var22 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(887095296);
-                if (get2 == null || var26 >= get2.frames || !false) {
+                if (get2 == null || !(var26 < get2.frames) || !false) {
                     if (var26 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -117,7 +117,7 @@ class Scribe extends en.inter.Npc {
                     }
                     var41 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                     get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || var41 >= get3.frames || !false) {
+                    if (get3 == null || !(var41 < get3.frames) || !false) {
                         if (var41 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd2.cdList.remove(get3);
@@ -160,7 +160,7 @@ class Scribe extends en.inter.Npc {
                     }
                     var110 = Math.ffloor(var98 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(226492416);
-                    if (get5 == null || var110 >= get5.frames || !false) {
+                    if (get5 == null || !(var110 < get5.frames) || !false) {
                         if (var110 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);

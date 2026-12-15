@@ -323,7 +323,7 @@ class LavaGiant extends en.LevelTrap {
         } else {
             var var352: Float = Math.ffloor(var345 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(968884224);
-            if (get2 == null || var352 >= get2.frames || !false) {
+            if (get2 == null || !(var352 < get2.frames) || !false) {
                 if (var352 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -406,7 +406,7 @@ class LavaGiant extends en.LevelTrap {
                         } else {
                             var73 = Math.ffloor(var66 * 1000.0) / 1000.0;
                             get2 = eCd.fastCheck.get(-1627389952);
-                            if (get2 == null || var73 >= get2.frames || !false) {
+                            if (get2 == null || !(var73 < get2.frames) || !false) {
                                 if (var73 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         eCd.cdList.remove(get2);

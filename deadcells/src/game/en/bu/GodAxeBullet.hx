@@ -240,7 +240,7 @@ class GodAxeBullet extends en.Bullet {
                 aCd2 = a.cd;
                 var103 = Math.ffloor(cast(inf.props.limit, Float) * a.cd.baseFps * 1000.0) / 1000.0;
                 get3 = aCd2.fastCheck.get(958398464);
-                if (get3 == null || var103 >= get3.frames || !false) {
+                if (get3 == null || !(var103 < get3.frames) || !false) {
                     if (var103 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             aCd2.cdList.remove(get3);
@@ -276,7 +276,7 @@ class GodAxeBullet extends en.Bullet {
             } else {
                 var25 = Math.ffloor(sprScaleY2 * 1000.0) / 1000.0;
                 get2 = aCd.fastCheck.get(1514143744);
-                if (get2 == null || var25 >= get2.frames || !false) {
+                if (get2 == null || !(var25 < get2.frames) || !false) {
                     if (var25 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             aCd.cdList.remove(get2);
@@ -332,7 +332,7 @@ class GodAxeBullet extends en.Bullet {
                     } else {
                         var42 = Math.ffloor(var37 * 1000.0) / 1000.0;
                         var20 = var8.fastCheck.get(1516240896);
-                        if (var20 == null || var42 >= var20.frames || !false) {
+                        if (var20 == null || !(var42 < var20.frames) || !false) {
                             if (var42 <= 0.0 && var20 != null) {
                                 if (var20 != null) {
                                     var8.cdList.remove(var20);
@@ -363,7 +363,7 @@ class GodAxeBullet extends en.Bullet {
                 } else {
                     var42 = Math.ffloor(var37 * 1000.0) / 1000.0;
                     var20 = var8.fastCheck.get(1516240896);
-                    if (var20 == null || var42 >= var20.frames || !false) {
+                    if (var20 == null || !(var42 < var20.frames) || !false) {
                         if (var42 <= 0.0 && var20 != null) {
                             if (var20 != null) {
                                 var8.cdList.remove(var20);

@@ -37,7 +37,7 @@ class S_HeroWorm extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var44: Float = Math.ffloor(Math.random() * 1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(138412032);
-        if (get2 == null || var44 >= get2.frames || !false) {
+        if (get2 == null || !(var44 < get2.frames) || !false) {
             if (var44 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -58,7 +58,7 @@ class S_HeroWorm extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var71: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-        if (get3 == null || var71 >= get3.frames || !false) {
+        if (get3 == null || !(var71 < get3.frames) || !false) {
             if (var71 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -78,7 +78,7 @@ class S_HeroWorm extends en.Mob {
         var cd4: tool.Cooldown = this.cd;
         var var104: Float = Math.ffloor((1.0 + Math.random() * 7.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(140509184);
-        if (get4 == null || var104 >= get4.frames || !false) {
+        if (get4 == null || !(var104 < get4.frames) || !false) {
             if (var104 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -117,7 +117,7 @@ class S_HeroWorm extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -172,7 +172,7 @@ class S_HeroWorm extends en.Mob {
         } else {
             var var47: Float = Math.ffloor(var43 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1728053248);
-            if (get2 == null || var47 >= get2.frames || !false) {
+            if (get2 == null || !(var47 < get2.frames) || !false) {
                 if (var47 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -275,7 +275,7 @@ class S_HeroWorm extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(222298112);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -309,7 +309,7 @@ class S_HeroWorm extends en.Mob {
             } else {
                 var35 = Math.ffloor(var29 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(2097152000);
-                if (get2 == null || var35 >= get2.frames || !false) {
+                if (get2 == null || !(var35 < get2.frames) || !false) {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -495,7 +495,7 @@ class S_HeroWorm extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var77: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1730150400);
-            if (get2 == null || var77 >= get2.frames || !false) {
+            if (get2 == null || !(var77 < get2.frames) || !false) {
                 if (var77 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -515,7 +515,7 @@ class S_HeroWorm extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var var106: Float = Math.ffloor((2.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(138412032);
-            if (get3 == null || var106 >= get3.frames || !false) {
+            if (get3 == null || !(var106 < get3.frames) || !false) {
                 if (var106 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -572,7 +572,7 @@ class S_HeroWorm extends en.Mob {
                         } else {
                             var223 = Math.ffloor(var215 * 1000.0) / 1000.0;
                             get4 = cd4.fastCheck.get(1732247552);
-                            if (get4 == null || var223 >= get4.frames || !false) {
+                            if (get4 == null || !(var223 < get4.frames) || !false) {
                                 if (var223 <= 0.0 && get4 != null) {
                                     if (get4 != null) {
                                         cd4.cdList.remove(get4);
@@ -646,7 +646,7 @@ class S_HeroWorm extends en.Mob {
                     cd5 = this.cd;
                     var345 = Math.ffloor(inf.coolDown * (0.8 + Math.random() * 0.3999999999999999) * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(140509184);
-                    if (get5 == null || var345 >= get5.frames || !false) {
+                    if (get5 == null || !(var345 < get5.frames) || !false) {
                         if (var345 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -666,7 +666,7 @@ class S_HeroWorm extends en.Mob {
                     cd6 = this.cd;
                     var376 = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                     get6 = cd6.fastCheck.get(1226833920);
-                    if (get6 == null || var376 >= get6.frames || !false) {
+                    if (get6 == null || !(var376 < get6.frames) || !false) {
                         if (var376 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd6.cdList.remove(get6);

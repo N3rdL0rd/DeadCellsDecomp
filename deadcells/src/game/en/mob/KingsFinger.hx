@@ -201,7 +201,7 @@ class KingsFinger extends en.Mob {
         } else {
             var var40: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1851785216);
-            if (get2 == null || var40 >= get2.frames || !false) {
+            if (get2 == null || !(var40 < get2.frames) || !false) {
                 if (var40 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -236,7 +236,7 @@ class KingsFinger extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(cast(inf.props.x, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -256,7 +256,7 @@ class KingsFinger extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var48: Float = Math.ffloor(0.9 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1853882368);
-        if (get3 == null || var48 >= get3.frames || !false) {
+        if (get3 == null || !(var48 < get3.frames) || !false) {
             if (var48 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -361,7 +361,7 @@ class KingsFinger extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var143: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2069889024);
-        if (get2 == null || var143 >= get2.frames || !false) {
+        if (get2 == null || !(var143 < get2.frames) || !false) {
             if (var143 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -457,7 +457,7 @@ class KingsFinger extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var96: Float = Math.ffloor(cast(inf2.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2067791872);
-            if (get2 == null || var96 >= get2.frames || !false) {
+            if (get2 == null || !(var96 < get2.frames) || !false) {
                 if (var96 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -585,7 +585,7 @@ class KingsFinger extends en.Mob {
                     } else {
                         var115 = Math.ffloor(var109 * 1000.0) / 1000.0;
                         get2 = e1Cd.fastCheck.get(1386217472);
-                        if (get2 == null || var115 >= get2.frames || !false) {
+                        if (get2 == null || !(var115 < get2.frames) || !false) {
                             if (var115 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     e1Cd.cdList.remove(get2);
@@ -865,7 +865,7 @@ class KingsFinger extends en.Mob {
                     } else {
                         var249 = Math.ffloor(var241 * 1000.0) / 1000.0;
                         get3 = e1Cd.fastCheck.get(1887436800);
-                        if (get3 == null || var249 >= get3.frames || !false) {
+                        if (get3 == null || !(var249 < get3.frames) || !false) {
                             if (var249 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     e1Cd.cdList.remove(get3);
@@ -937,7 +937,7 @@ class KingsFinger extends en.Mob {
                 if (!cd4.fastCheck.exists(2071986176)) {
                     var365 = Math.ffloor(var357 * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(2071986176);
-                    if (get5 == null || var365 >= get5.frames || !false) {
+                    if (get5 == null || !(var365 < get5.frames) || !false) {
                         if (var365 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd4.cdList.remove(get5);
@@ -975,7 +975,7 @@ class KingsFinger extends en.Mob {
             } else {
                 var414 = Math.ffloor(var405 * 1000.0) / 1000.0;
                 get6 = cd5.fastCheck.get(1384120320);
-                if (get6 == null || var414 >= get6.frames || !false) {
+                if (get6 == null || !(var414 < get6.frames) || !false) {
                     if (var414 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd5.cdList.remove(get6);

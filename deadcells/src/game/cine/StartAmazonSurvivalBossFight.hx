@@ -86,7 +86,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var servanteCd2: tool.Cooldown = this.servante.cd;
         var var141: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = servanteCd2.fastCheck.get(1042284544);
-        if (get3 == null || var141 >= get3.frames || !false) {
+        if (get3 == null || !(var141 < get3.frames) || !false) {
             if (var141 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     servanteCd2.cdList.remove(get3);
@@ -599,7 +599,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var servanteCd: tool.Cooldown = this.servante.cd;
         var var20: Float = Math.ffloor(2.5 * this.servante.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1050673152);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     servanteCd.cdList.remove(get2);

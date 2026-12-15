@@ -822,7 +822,7 @@ class FireTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var48: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1900019712);
-        if (get2 == null || var48 >= get2.frames || !false) {
+        if (get2 == null || !(var48 < get2.frames) || !false) {
             if (var48 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1007,7 +1007,7 @@ class FireTurret extends en.active.Turret {
             } else {
                 var224 = Math.ffloor(var218 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1885339648);
-                if (get2 == null || var224 >= get2.frames || !false) {
+                if (get2 == null || !(var224 < get2.frames) || !false) {
                     if (var224 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1144,7 +1144,7 @@ class FireTurret extends en.active.Turret {
                 var10 = Math.ffloor(var52 * 1000.0);
                 var10 /= 1000.0;
                 get2 = cd2.fastCheck.get(1463812096);
-                if (get2 == null || var10 >= get2.frames || !false) {
+                if (get2 == null || !(var10 < get2.frames) || !false) {
                     if (var10 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1392,7 +1392,7 @@ class FireTurret extends en.active.Turret {
         } else {
             var var240: Float = Math.ffloor(var231 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1883242496);
-            if (get3 == null || var240 >= get3.frames || !false) {
+            if (get3 == null || !(var240 < get3.frames) || !false) {
                 if (var240 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

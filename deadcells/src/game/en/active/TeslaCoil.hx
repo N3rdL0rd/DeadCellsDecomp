@@ -846,7 +846,7 @@ class TeslaCoil extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1900019712);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1072,7 +1072,7 @@ class TeslaCoil extends en.active.Turret {
                     } else {
                         var185 = Math.ffloor(var177 * 1000.0) / 1000.0;
                         get2 = eCd.fastCheck.get(-1897922560);
-                        if (get2 == null || var185 >= get2.frames || !false) {
+                        if (get2 == null || !(var185 < get2.frames) || !false) {
                             if (var185 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     eCd.cdList.remove(get2);
@@ -1596,7 +1596,7 @@ class TeslaCoil extends en.active.Turret {
             } else {
                 var215 = Math.ffloor(var207 * 1000.0) / 1000.0;
                 get2 = cd3.fastCheck.get(-1895825408);
-                if (get2 == null || var215 >= get2.frames || !false) {
+                if (get2 == null || !(var215 < get2.frames) || !false) {
                     if (var215 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd3.cdList.remove(get2);
@@ -1715,7 +1715,7 @@ class TeslaCoil extends en.active.Turret {
             } else {
                 var353 = Math.ffloor(var345 * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(-1893728256);
-                if (get3 == null || var353 >= get3.frames || !false) {
+                if (get3 == null || !(var353 < get3.frames) || !false) {
                     if (var353 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);

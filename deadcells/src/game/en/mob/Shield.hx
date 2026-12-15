@@ -456,7 +456,7 @@ class Shield extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var114: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-        if (get2 == null || var114 >= get2.frames || !false) {
+        if (get2 == null || !(var114 < get2.frames) || !false) {
             if (var114 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -531,7 +531,7 @@ class Shield extends en.Mob {
             } else {
                 var35 = Math.ffloor(var32 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(515899392);
-                if (get2 == null || var35 >= get2.frames || !false) {
+                if (get2 == null || !(var35 < get2.frames) || !false) {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -585,7 +585,7 @@ class Shield extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var26: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(591396864);
-        if (get2 == null || var26 >= get2.frames || !false) {
+        if (get2 == null || !(var26 < get2.frames) || !false) {
             if (var26 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -640,7 +640,7 @@ class Shield extends en.Mob {
                                 cd2 = this.cd;
                                 var135 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                                 get2 = cd2.fastCheck.get(591396864);
-                                if (get2 == null || var135 >= get2.frames || !false) {
+                                if (get2 == null || !(var135 < get2.frames) || !false) {
                                     if (var135 <= 0.0 && get2 != null) {
                                         if (get2 != null) {
                                             cd2.cdList.remove(get2);
@@ -847,7 +847,7 @@ class Shield extends en.Mob {
                             } else {
                                 var143 = Math.ffloor(var136 * 1000.0) / 1000.0;
                                 get2 = cd2.fastCheck.get(2136997888);
-                                if (get2 == null || var143 >= get2.frames || !false) {
+                                if (get2 == null || !(var143 < get2.frames) || !false) {
                                     if (var143 <= 0.0 && get2 != null) {
                                         if (get2 != null) {
                                             cd2.cdList.remove(get2);
@@ -920,7 +920,7 @@ class Shield extends en.Mob {
                         } else {
                             var257 = Math.ffloor(var248 * 1000.0) / 1000.0;
                             get3 = cd3.fastCheck.get(2136997888);
-                            if (get3 == null || var257 >= get3.frames || !false) {
+                            if (get3 == null || !(var257 < get3.frames) || !false) {
                                 if (var257 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd3.cdList.remove(get3);

@@ -76,7 +76,7 @@ class Owl extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var var63: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || var63 >= get2.frames || !false) {
+        if (get2 == null || !(var63 < get2.frames) || !false) {
             if (var63 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1211,7 +1211,7 @@ class Owl extends en.Pet {
         }
         var var716: Float = Math.ffloor(cast(var705.props.lock, Float) * cd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd3.fastCheck.get(689963008);
-        if (get2 == null || var716 >= get2.frames || !false) {
+        if (get2 == null || !(var716 < get2.frames) || !false) {
             if (var716 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd3.cdList.remove(get2);
@@ -2218,7 +2218,7 @@ class Owl extends en.Pet {
                 var26 = Math.ffloor(var353 * 1000.0);
                 var26 /= 1000.0;
                 get2 = cd2.fastCheck.get(-1910505472);
-                if (get2 == null || var26 >= get2.frames || !false) {
+                if (get2 == null || !(var26 < get2.frames) || !false) {
                     if (var26 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2248,7 +2248,7 @@ class Owl extends en.Pet {
                 var27 = Math.ffloor(var376 * 1000.0);
                 var27 /= 1000.0;
                 get3 = cd3.fastCheck.get(597688320);
-                if (get3 == null || var27 >= get3.frames || !false) {
+                if (get3 == null || !(var27 < get3.frames) || !false) {
                     if (var27 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -3163,7 +3163,7 @@ class Owl extends en.Pet {
                         var771 = Math.ffloor(var762 * 1000.0) / 1000.0;
                         fastCheck3 = e1Cd4.fastCheck;
                         get2 = e1Cd4.fastCheck.get(-1908408320);
-                        if (get2 == null || var771 >= get2.frames || !false) {
+                        if (get2 == null || !(var771 < get2.frames) || !false) {
                             if (var771 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     cdList2 = cast e1Cd4.cdList;
@@ -3192,7 +3192,7 @@ class Owl extends en.Pet {
                         var802 = Math.ffloor(0.8 * e1.cd.baseFps * 1000.0) / 1000.0;
                         fastCheck5 = e1Cd5.fastCheck;
                         get3 = e1Cd5.fastCheck.get(var794);
-                        if (get3 == null || var802 >= get3.frames || !false) {
+                        if (get3 == null || !(var802 < get3.frames) || !false) {
                             if (var802 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cdList3 = cast e1Cd5.cdList;
@@ -4182,7 +4182,7 @@ class Owl extends en.Pet {
             } else {
                 var801 = Math.ffloor(var792 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1904214016);
-                if (get2 == null || var801 >= get2.frames || !false) {
+                if (get2 == null || !(var801 < get2.frames) || !false) {
                     if (var801 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

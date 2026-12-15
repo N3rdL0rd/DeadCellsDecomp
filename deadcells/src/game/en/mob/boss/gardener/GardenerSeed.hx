@@ -218,7 +218,7 @@ class GardenerSeed extends en.Interactive {
             var10 = Math.ffloor(var34 * 1000.0);
             var10 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1975517184);
-            if (get2 == null || var10 >= get2.frames || !false) {
+            if (get2 == null || !(var10 < get2.frames) || !false) {
                 if (var10 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

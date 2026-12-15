@@ -464,7 +464,7 @@ class GroundSaw extends en.Active {
                 var21 = cast(var13.props.effectCD, Float) * cd2.baseFps;
                 var102 = Math.ffloor(var21 * 1000.0) / 1000.0;
                 get2 = cd3.fastCheck.get(1463812096);
-                if (get2 == null || var102 >= get2.frames || !false) {
+                if (get2 == null || !(var102 < get2.frames) || !false) {
                     if (var102 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd3.cdList.remove(get2);

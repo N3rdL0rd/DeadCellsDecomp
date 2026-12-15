@@ -35,7 +35,7 @@ class TeleportationRoR extends GameCinematic {
         var var65: Float = Math.ffloor(var61 * 1000.0) / 1000.0;
         var var66: Float = var65;
         var var34: CdInst = cd3._getCdObject(788529152);
-        if (var34 == null || var65 >= var34.frames || !false) {
+        if (var34 == null || !(var65 < var34.frames) || !false) {
             if (var65 <= 0.0) {
                 if (var34 != null) {
                     cd3.cdList.remove(var34);
@@ -73,7 +73,7 @@ class TeleportationRoR extends GameCinematic {
         var move2: (Void -> Void) = this.move;
         var var28: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(796917760);
-        if (var11 == null || var28 >= var11.frames || !false) {
+        if (var11 == null || !(var28 < var11.frames) || !false) {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -106,7 +106,7 @@ class TeleportationRoR extends GameCinematic {
         var var131: Float = Math.ffloor(var125 * 1000.0) / 1000.0;
         var var132: Float = var131;
         var var134: CdInst = cd4._getCdObject(792723456);
-        if (var134 == null || var131 >= var134.frames || !false) {
+        if (var134 == null || !(var131 < var134.frames) || !false) {
             if (var131 <= 0.0) {
                 if (var134 != null) {
                     cd4.cdList.remove(var134);
@@ -130,7 +130,7 @@ class TeleportationRoR extends GameCinematic {
                     move3 = this.move;
                     var164 = Math.ffloor(var158 * 1000.0) / 1000.0;
                     var167 = cd5._getCdObject(796917760);
-                    if (var167 == null || var164 >= var167.frames || !false) {
+                    if (var167 == null || !(var164 < var167.frames) || !false) {
                         if (var164 <= 0.0) {
                             if (var167 != null) {
                                 cd5.cdList.remove(var167);
@@ -170,7 +170,7 @@ class TeleportationRoR extends GameCinematic {
         var cd6: Cooldown = this.cd;
         var var230: Float = Math.ffloor((ds + 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
         var var233: CdInst = cd6._getCdObject(809500672);
-        if (var233 == null || var230 >= var233.frames || !false) {
+        if (var233 == null || !(var230 < var233.frames) || !false) {
             if (var230 <= 0.0) {
                 if (var233 != null) {
                     cd6.cdList.remove(var233);
@@ -218,7 +218,7 @@ class TeleportationRoR extends GameCinematic {
     };
         var var50: Float = Math.ffloor(var46 * 1000.0) / 1000.0;
         var var20: CdInst = cd2._getCdObject(801112064);
-        if (var20 == null || var50 >= var20.frames || !false) {
+        if (var20 == null || !(var50 < var20.frames) || !false) {
             if (var50 <= 0.0) {
                 if (var20 != null) {
                     cd2.cdList.remove(var20);
@@ -258,7 +258,7 @@ class TeleportationRoR extends GameCinematic {
         var var97: Float = Math.ffloor(var91 * 1000.0) / 1000.0;
         var var98: Float = var97;
         var var100: CdInst = cd3._getCdObject(788529152);
-        if (var100 == null || var97 >= var100.frames || !false) {
+        if (var100 == null || !(var97 < var100.frames) || !false) {
             if (var97 <= 0.0) {
                 if (var100 != null) {
                     cd3.cdList.remove(var100);
@@ -293,7 +293,7 @@ class TeleportationRoR extends GameCinematic {
         var end2: (Void -> Void) = this.end;
         var var174: Float = Math.ffloor(var168 * 1000.0) / 1000.0;
         var var177: CdInst = cd4._getCdObject(805306368);
-        if (var177 == null || var174 >= var177.frames || !false) {
+        if (var177 == null || !(var174 < var177.frames) || !false) {
             if (var174 <= 0.0) {
                 if (var177 != null) {
                     cd4.cdList.remove(var177);
@@ -337,7 +337,7 @@ class TeleportationRoR extends GameCinematic {
         var destroy2: (Void -> Void) = this.destroy;
         var var36: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
         var var19: CdInst = cd2._getCdObject(268435456);
-        if (var19 == null || var36 >= var19.frames || !false) {
+        if (var19 == null || !(var36 < var19.frames) || !false) {
             if (var36 <= 0.0) {
                 if (var19 != null) {
                     cd2.cdList.remove(var19);

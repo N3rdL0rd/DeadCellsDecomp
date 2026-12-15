@@ -345,7 +345,7 @@ class GoldNugget extends en.Interactive {
                 var240 = 868220928 | (i & 2097151);
                 var252 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var240);
-                if (get2 == null || var252 >= get2.frames || !false) {
+                if (get2 == null || !(var252 < get2.frames) || !false) {
                     if (var252 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

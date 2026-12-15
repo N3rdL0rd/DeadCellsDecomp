@@ -314,7 +314,7 @@ class Spinner extends en.Mob {
             } else {
                 var39 = Math.ffloor(var33 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1375731712);
-                if (get2 == null || var39 >= get2.frames || !false) {
+                if (get2 == null || !(var39 < get2.frames) || !false) {
                     if (var39 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -453,7 +453,7 @@ class Spinner extends en.Mob {
                 cd2 = this.cd;
                 var67 = Math.ffloor(cast(inf.props.tick, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2086666240);
-                if (get2 == null || var67 >= get2.frames || !false) {
+                if (get2 == null || !(var67 < get2.frames) || !false) {
                     if (var67 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -777,7 +777,7 @@ class Spinner extends en.Mob {
         var5 *= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
         var var35: Float = Math.ffloor(var5 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2088763392);
-        if (get2 == null || var35 >= get2.frames || !false) {
+        if (get2 == null || !(var35 < get2.frames) || !false) {
             if (var35 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -75,7 +75,7 @@ class WeakHomunculusHead extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var59: Float = Math.ffloor(0.28 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(801112064);
-        if (get2 == null || var59 >= get2.frames || !false) {
+        if (get2 == null || !(var59 < get2.frames) || !false) {
             if (var59 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -95,7 +95,7 @@ class WeakHomunculusHead extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var84: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(803209216);
-        if (get3 == null || var84 >= get3.frames || !false) {
+        if (get3 == null || !(var84 < get3.frames) || !false) {
             if (var84 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -464,7 +464,7 @@ class WeakHomunculusHead extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -505,7 +505,7 @@ class WeakHomunculusHead extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1166016512);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -539,7 +539,7 @@ class WeakHomunculusHead extends Entity {
         var cd4: tool.Cooldown = this.cd;
         var var109: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1172307968);
-        if (get4 == null || var109 >= get4.frames || !false) {
+        if (get4 == null || !(var109 < get4.frames) || !false) {
             if (var109 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -589,7 +589,7 @@ class WeakHomunculusHead extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var58: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(255852544);
-            if (get3 == null || var58 >= get3.frames || !false) {
+            if (get3 == null || !(var58 < get3.frames) || !false) {
                 if (var58 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -1065,7 +1065,7 @@ class WeakHomunculusHead extends Entity {
                     var11 = 1000.0;
                     var10 /= 1000.0;
                     get2 = cd2.fastCheck.get(1904214016);
-                    if (get2 == null || var10 >= get2.frames || !false) {
+                    if (get2 == null || !(var10 < get2.frames) || !false) {
                         if (var10 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1263,7 +1263,7 @@ class WeakHomunculusHead extends Entity {
                     var12 = Math.ffloor(var360 * 1000.0);
                     var12 /= 1000.0;
                     get3 = cd3.fastCheck.get(1906311168);
-                    if (get3 == null || var12 >= get3.frames || !false) {
+                    if (get3 == null || !(var12 < get3.frames) || !false) {
                         if (var12 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -1403,7 +1403,7 @@ class WeakHomunculusHead extends Entity {
                     var12 = Math.ffloor(var459 * 1000.0);
                     var12 /= 1000.0;
                     get4 = cd4.fastCheck.get(377487360);
-                    if (get4 == null || var12 >= get4.frames || !false) {
+                    if (get4 == null || !(var12 < get4.frames) || !false) {
                         if (var12 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -1519,7 +1519,7 @@ class WeakHomunculusHead extends Entity {
                 cd5 = this.cd;
                 var589 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd5.fastCheck.get(1908408320);
-                if (get5 == null || var589 >= get5.frames || !false) {
+                if (get5 == null || !(var589 < get5.frames) || !false) {
                     if (var589 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd5.cdList.remove(get5);
@@ -2183,7 +2183,7 @@ class WeakHomunculusHead extends Entity {
             } else {
                 var1347 = Math.ffloor(var1338 * 1000.0) / 1000.0;
                 get7 = cd7.fastCheck.get(1910505472);
-                if (get7 == null || var1347 >= get7.frames || !false) {
+                if (get7 == null || !(var1347 < get7.frames) || !false) {
                     if (var1347 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd7.cdList.remove(get7);
@@ -2347,7 +2347,7 @@ class WeakHomunculusHead extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1912602624);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2372,7 +2372,7 @@ class WeakHomunculusHead extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1912602624);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3510,7 +3510,7 @@ class WeakHomunculusHead extends Entity {
                     cd4 = this.cd;
                     var1078 = Math.ffloor(cast(this.skillInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                     get3 = cd4.fastCheck.get(1916796928);
-                    if (get3 == null || var1078 >= get3.frames || !false) {
+                    if (get3 == null || !(var1078 < get3.frames) || !false) {
                         if (var1078 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd4.cdList.remove(get3);
@@ -3549,7 +3549,7 @@ class WeakHomunculusHead extends Entity {
                     cd7 = this.cd;
                     var1142 = Math.ffloor(cast(this.skillInf.props.tick, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                     get6 = cd7.fastCheck.get(1918894080);
-                    if (get6 == null || var1142 >= get6.frames || !false) {
+                    if (get6 == null || !(var1142 < get6.frames) || !false) {
                         if (var1142 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd7.cdList.remove(get6);
@@ -3569,7 +3569,7 @@ class WeakHomunculusHead extends Entity {
                     cd8 = this.cd;
                     var1171 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     get7 = cd8.fastCheck.get(1914699776);
-                    if (get7 == null || var1171 >= get7.frames || !false) {
+                    if (get7 == null || !(var1171 < get7.frames) || !false) {
                         if (var1171 <= 0.0 && get7 != null) {
                             if (get7 != null) {
                                 cd8.cdList.remove(get7);
@@ -3629,7 +3629,7 @@ class WeakHomunculusHead extends Entity {
                 } else {
                     var1267 = Math.ffloor(var1258 * 1000.0) / 1000.0;
                     get8 = cd9.fastCheck.get(1918894080);
-                    if (get8 == null || var1267 >= get8.frames || !false) {
+                    if (get8 == null || !(var1267 < get8.frames) || !false) {
                         if (var1267 <= 0.0 && get8 != null) {
                             if (get8 != null) {
                                 cd9.cdList.remove(get8);

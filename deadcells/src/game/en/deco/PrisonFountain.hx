@@ -159,7 +159,7 @@ class PrisonFountain extends en.Deco {
         } else {
             var var102: Float = Math.ffloor(var95 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(411041792);
-            if (get2 == null || var102 >= get2.frames || !false) {
+            if (get2 == null || !(var102 < get2.frames) || !false) {
                 if (var102 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -186,7 +186,7 @@ class PrisonFountain extends en.Deco {
             var cd3: tool.Cooldown = this.cd;
             var var184: Float = Math.ffloor((0.15 + Math.random() * 0.25) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1124073472);
-            if (get3 == null || var184 >= get3.frames || !false) {
+            if (get3 == null || !(var184 < get3.frames) || !false) {
                 if (var184 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -239,7 +239,7 @@ class PrisonFountain extends en.Deco {
         } else {
             var var28: Float = Math.ffloor(var25 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1126170624);
-            if (get2 == null || var28 >= get2.frames || !false) {
+            if (get2 == null || !(var28 < get2.frames) || !false) {
                 if (var28 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

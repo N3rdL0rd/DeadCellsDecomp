@@ -167,7 +167,7 @@ class BulletBomb extends en.LevelTrap {
             } else {
                 var80 = Math.ffloor(var73 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(966787072);
-                if (get2 == null || var80 >= get2.frames || !false) {
+                if (get2 == null || !(var80 < get2.frames) || !false) {
                     if (var80 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

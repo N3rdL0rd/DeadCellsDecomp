@@ -306,7 +306,7 @@ class U28_VacuumCleaner extends en.Mob {
             var var8: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
             var8 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(102760448);
-            if (get2 == null || var8 >= get2.frames || !false) {
+            if (get2 == null || !(var8 < get2.frames) || !false) {
                 if (var8 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -880,7 +880,7 @@ class U28_VacuumCleaner extends en.Mob {
             } else {
                 var90 = Math.ffloor(var86 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(473956352);
-                if (get2 == null || var90 >= get2.frames || !false) {
+                if (get2 == null || !(var90 < get2.frames) || !false) {
                     if (var90 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1410,7 +1410,7 @@ class U28_VacuumCleaner extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var34: Float = Math.ffloor(0.05 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(476053504);
-            if (get2 == null || var34 >= get2.frames || !false) {
+            if (get2 == null || !(var34 < get2.frames) || !false) {
                 if (var34 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1444,7 +1444,7 @@ class U28_VacuumCleaner extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var41: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(471859200);
-            if (get2 == null || var41 >= get2.frames || !false) {
+            if (get2 == null || !(var41 < get2.frames) || !false) {
                 if (var41 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1767,7 +1767,7 @@ class U28_VacuumCleaner extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var85: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || var85 >= get2.frames || !false) {
+        if (get2 == null || !(var85 < get2.frames) || !false) {
             if (var85 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

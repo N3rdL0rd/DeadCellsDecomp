@@ -70,7 +70,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         var cd2: tool.Cooldown = this.cd;
         var var63: Float = Math.ffloor(this.revealDurationS * 0.75 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(260046848);
-        if (get2 == null || var63 >= get2.frames || !false) {
+        if (get2 == null || !(var63 < get2.frames) || !false) {
             if (var63 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

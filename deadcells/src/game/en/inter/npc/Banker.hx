@@ -135,7 +135,7 @@ class Banker extends en.inter.Npc {
                         }
                         var38 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var38 >= get3.frames || !false) {
+                        if (get3 == null || !(var38 < get3.frames) || !false) {
                             if (var38 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -214,7 +214,7 @@ class Banker extends en.inter.Npc {
                             }
                             var112 = Math.ffloor(var100 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                             get5 = cd4.fastCheck.get(226492416);
-                            if (get5 == null || var112 >= get5.frames || !false) {
+                            if (get5 == null || !(var112 < get5.frames) || !false) {
                                 if (var112 <= 0.0 && get5 != null) {
                                     if (get5 != null) {
                                         cd4.cdList.remove(get5);
@@ -250,7 +250,7 @@ class Banker extends en.inter.Npc {
                             }
                             var168 = Math.ffloor(var156 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                             get7 = cd6.fastCheck.get(226492416);
-                            if (get7 == null || var168 >= get7.frames || !false) {
+                            if (get7 == null || !(var168 < get7.frames) || !false) {
                                 if (var168 <= 0.0 && get7 != null) {
                                     if (get7 != null) {
                                         cd6.cdList.remove(get7);
@@ -286,7 +286,7 @@ class Banker extends en.inter.Npc {
                             }
                             var224 = Math.ffloor(var212 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                             get9 = cd8.fastCheck.get(226492416);
-                            if (get9 == null || var224 >= get9.frames || !false) {
+                            if (get9 == null || !(var224 < get9.frames) || !false) {
                                 if (var224 <= 0.0 && get9 != null) {
                                     if (get9 != null) {
                                         cd8.cdList.remove(get9);
@@ -322,7 +322,7 @@ class Banker extends en.inter.Npc {
                             }
                             var60 = Math.ffloor(var21 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                             get3 = cd2.fastCheck.get(226492416);
-                            if (get3 == null || var60 >= get3.frames || !false) {
+                            if (get3 == null || !(var60 < get3.frames) || !false) {
                                 if (var60 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd2.cdList.remove(get3);

@@ -118,7 +118,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var95 = Math.ffloor(var83 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
                         get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || var95 >= get5.frames || !false) {
+                        if (get5 == null || !(var95 < get5.frames) || !false) {
                             if (var95 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd4.cdList.remove(get5);
@@ -154,7 +154,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var151 = Math.ffloor(var139 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
                         get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || var151 >= get7.frames || !false) {
+                        if (get7 == null || !(var151 < get7.frames) || !false) {
                             if (var151 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd6.cdList.remove(get7);
@@ -190,7 +190,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var207 = Math.ffloor(var195 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
                         get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || var207 >= get9.frames || !false) {
+                        if (get9 == null || !(var207 < get9.frames) || !false) {
                             if (var207 <= 0.0 && get9 != null) {
                                 if (get9 != null) {
                                     cd8.cdList.remove(get9);
@@ -226,7 +226,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var263 = Math.ffloor(var251 / this.cd.baseFps * 0.7 * cd11.baseFps * 1000.0) / 1000.0;
                         get11 = cd10.fastCheck.get(226492416);
-                        if (get11 == null || var263 >= get11.frames || !false) {
+                        if (get11 == null || !(var263 < get11.frames) || !false) {
                             if (var263 <= 0.0 && get11 != null) {
                                 if (get11 != null) {
                                     cd10.cdList.remove(get11);
@@ -262,7 +262,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var319 = Math.ffloor(var307 / this.cd.baseFps * 0.7 * cd13.baseFps * 1000.0) / 1000.0;
                         get13 = cd12.fastCheck.get(226492416);
-                        if (get13 == null || var319 >= get13.frames || !false) {
+                        if (get13 == null || !(var319 < get13.frames) || !false) {
                             if (var319 <= 0.0 && get13 != null) {
                                 if (get13 != null) {
                                     cd12.cdList.remove(get13);
@@ -298,7 +298,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var375 = Math.ffloor(var363 / this.cd.baseFps * 0.7 * cd15.baseFps * 1000.0) / 1000.0;
                         get15 = cd14.fastCheck.get(226492416);
-                        if (get15 == null || var375 >= get15.frames || !false) {
+                        if (get15 == null || !(var375 < get15.frames) || !false) {
                             if (var375 <= 0.0 && get15 != null) {
                                 if (get15 != null) {
                                     cd14.cdList.remove(get15);
@@ -334,7 +334,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var431 = Math.ffloor(var419 / this.cd.baseFps * 0.7 * cd17.baseFps * 1000.0) / 1000.0;
                         get17 = cd16.fastCheck.get(226492416);
-                        if (get17 == null || var431 >= get17.frames || !false) {
+                        if (get17 == null || !(var431 < get17.frames) || !false) {
                             if (var431 <= 0.0 && get17 != null) {
                                 if (get17 != null) {
                                     cd16.cdList.remove(get17);
@@ -370,7 +370,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var487 = Math.ffloor(var475 / this.cd.baseFps * 0.7 * cd19.baseFps * 1000.0) / 1000.0;
                         get19 = cd18.fastCheck.get(226492416);
-                        if (get19 == null || var487 >= get19.frames || !false) {
+                        if (get19 == null || !(var487 < get19.frames) || !false) {
                             if (var487 <= 0.0 && get19 != null) {
                                 if (get19 != null) {
                                     cd18.cdList.remove(get19);
@@ -406,7 +406,7 @@ class InternMerchant extends en.inter.Npc {
                         }
                         var42 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || var42 >= get3.frames || !false) {
+                        if (get3 == null || !(var42 < get3.frames) || !false) {
                             if (var42 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);

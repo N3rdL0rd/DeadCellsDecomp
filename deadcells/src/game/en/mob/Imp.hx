@@ -32,7 +32,7 @@ class Imp extends en.Mob {
         }
         var var38: Float = Math.ffloor(cast(this._infos.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(176160768);
-        if (get2 == null || var38 >= get2.frames || !false) {
+        if (get2 == null || !(var38 < get2.frames) || !false) {
             if (var38 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -479,7 +479,7 @@ class Imp extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

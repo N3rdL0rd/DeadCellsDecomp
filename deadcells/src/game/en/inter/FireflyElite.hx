@@ -118,7 +118,7 @@ class FireflyElite extends en.Interactive {
         } else {
             var var52: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1176502272);
-            if (get2 == null || var52 >= get2.frames || !false) {
+            if (get2 == null || !(var52 < get2.frames) || !false) {
                 if (var52 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -220,7 +220,7 @@ class FireflyElite extends en.Interactive {
             } else {
                 var99 = Math.ffloor(var93 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2044723200);
-                if (get2 == null || var99 >= get2.frames || !false) {
+                if (get2 == null || !(var99 < get2.frames) || !false) {
                     if (var99 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

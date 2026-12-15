@@ -302,7 +302,7 @@ class CollectorSpikeBall extends Entity {
                 } else {
                     var683 = Math.ffloor(var676 * 1000.0) / 1000.0;
                     get2 = o1Cd.fastCheck.get(var673);
-                    if (get2 == null || var683 >= get2.frames || !false) {
+                    if (get2 == null || !(var683 < get2.frames) || !false) {
                         if (var683 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 o1Cd.cdList.remove(get2);

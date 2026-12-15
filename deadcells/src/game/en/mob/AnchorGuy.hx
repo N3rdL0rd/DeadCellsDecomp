@@ -1913,7 +1913,7 @@ class AnchorGuy extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1963,7 +1963,7 @@ class AnchorGuy extends en.Mob {
                     cd2 = this.cd;
                     var49 = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1891631104);
-                    if (get2 == null || var49 >= get2.frames || !false) {
+                    if (get2 == null || !(var49 < get2.frames) || !false) {
                         if (var49 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -2059,7 +2059,7 @@ class AnchorGuy extends en.Mob {
                 cd2 = this.cd;
                 var41 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(333447168);
-                if (get2 == null || var41 >= get2.frames || !false) {
+                if (get2 == null || !(var41 < get2.frames) || !false) {
                     if (var41 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -2079,7 +2079,7 @@ class AnchorGuy extends en.Mob {
                 cd3 = this.cd;
                 var64 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(335544320);
-                if (get3 == null || var64 >= get3.frames || !false) {
+                if (get3 == null || !(var64 < get3.frames) || !false) {
                     if (var64 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

@@ -1311,7 +1311,7 @@ class Richter extends en.Hero {
                 cd3 = this.cd;
                 var30 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-1793064960);
-                if (get3 == null || var30 >= get3.frames || !false) {
+                if (get3 == null || !(var30 < get3.frames) || !false) {
                     if (var30 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1339,7 +1339,7 @@ class Richter extends en.Hero {
                 var14 = Math.ffloor(var55 * 1000.0);
                 var14 /= 1000.0;
                 get4 = cd4.fastCheck.get(1577058304);
-                if (get4 == null || var14 >= get4.frames || !false) {
+                if (get4 == null || !(var14 < get4.frames) || !false) {
                     if (var14 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -1402,7 +1402,7 @@ class Richter extends en.Hero {
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

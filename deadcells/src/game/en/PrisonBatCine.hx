@@ -34,7 +34,7 @@ class PrisonBatCine extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var36: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1035993088);
-        if (get2 == null || var36 >= get2.frames || !false) {
+        if (get2 == null || !(var36 < get2.frames) || !false) {
             if (var36 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -112,7 +112,7 @@ class PrisonBatCine extends Entity {
             } else {
                 var35 = Math.ffloor(var31 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var30);
-                if (get2 == null || var35 >= get2.frames || !false) {
+                if (get2 == null || !(var35 < get2.frames) || !false) {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

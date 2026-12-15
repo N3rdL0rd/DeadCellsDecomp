@@ -269,7 +269,7 @@ class TrainingArmoryButton extends en.Interactive {
                 itemCd = item.cd;
                 var81 = Math.ffloor(item.cd.baseFps * 1000.0) / 1000.0;
                 get2 = itemCd.fastCheck.get(425721856);
-                if (get2 == null || var81 >= get2.frames || !false) {
+                if (get2 == null || !(var81 < get2.frames) || !false) {
                     if (var81 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             itemCd.cdList.remove(get2);

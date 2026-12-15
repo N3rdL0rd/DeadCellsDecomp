@@ -99,7 +99,7 @@ class RoofJail extends en.deco.Pendulum {
             } else {
                 var57 = Math.ffloor(var51 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(830472192);
-                if (get2 == null || var57 >= get2.frames || !false) {
+                if (get2 == null || !(var57 < get2.frames) || !false) {
                     if (var57 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

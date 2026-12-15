@@ -1375,7 +1375,7 @@ class ShopMimic extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1738539008);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -1762,7 +1762,7 @@ class ShopMimic extends en.Mob {
         } else {
             var var25: Float = Math.ffloor(var22 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1740636160);
-            if (get2 == null || var25 >= get2.frames || !false) {
+            if (get2 == null || !(var25 < get2.frames) || !false) {
                 if (var25 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -2567,7 +2567,7 @@ class ShopMimic extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

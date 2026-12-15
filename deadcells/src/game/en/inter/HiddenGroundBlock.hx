@@ -293,7 +293,7 @@ class HiddenGroundBlock extends en.Interactive {
         var eCd: tool.Cooldown = e.cd;
         var var202: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(234881024);
-        if (get2 == null || var202 >= get2.frames || !false) {
+        if (get2 == null || !(var202 < get2.frames) || !false) {
             if (var202 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     eCd.cdList.remove(get2);
@@ -548,7 +548,7 @@ class HiddenGroundBlock extends en.Interactive {
             } else {
                 var93 = Math.ffloor(var87 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || var93 >= get2.frames || !false) {
+                if (get2 == null || !(var93 < get2.frames) || !false) {
                     if (var93 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -621,7 +621,7 @@ class HiddenGroundBlock extends en.Interactive {
                 heroCd = this._level.game.hero.cd;
                 var198 = Math.ffloor((cast 25) * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
                 get3 = heroCd.fastCheck.get(427819008);
-                if (get3 == null || var198 >= get3.frames || !false) {
+                if (get3 == null || !(var198 < get3.frames) || !false) {
                     if (var198 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             heroCd.cdList.remove(get3);
@@ -683,7 +683,7 @@ class HiddenGroundBlock extends en.Interactive {
                     } else {
                         var379 = Math.ffloor(var371 * 1000.0) / 1000.0;
                         get4 = cd3.fastCheck.get(398458880);
-                        if (get4 == null || var379 >= get4.frames || !false) {
+                        if (get4 == null || !(var379 < get4.frames) || !false) {
                             if (var379 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd3.cdList.remove(get4);
@@ -738,7 +738,7 @@ class HiddenGroundBlock extends en.Interactive {
         } else {
             var var38: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(452984832);
-            if (get2 == null || var38 >= get2.frames || !false) {
+            if (get2 == null || !(var38 < get2.frames) || !false) {
                 if (var38 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

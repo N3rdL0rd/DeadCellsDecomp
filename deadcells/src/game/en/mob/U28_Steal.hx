@@ -764,7 +764,7 @@ class U28_Steal extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var161: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(618659840);
-        if (get2 == null || var161 >= get2.frames || !false) {
+        if (get2 == null || !(var161 < get2.frames) || !false) {
             if (var161 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -784,7 +784,7 @@ class U28_Steal extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var188: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(140509184);
-        if (get3 == null || var188 >= get3.frames || !false) {
+        if (get3 == null || !(var188 < get3.frames) || !false) {
             if (var188 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -874,7 +874,7 @@ class U28_Steal extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var80: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(140509184);
-        if (get3 == null || var80 >= get3.frames || !false) {
+        if (get3 == null || !(var80 < get3.frames) || !false) {
             if (var80 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -2097,7 +2097,7 @@ class U28_Steal extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var30: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || var30 >= get2.frames || !false) {
+        if (get2 == null || !(var30 < get2.frames) || !false) {
             if (var30 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2118,7 +2118,7 @@ class U28_Steal extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var var62: Float = Math.ffloor((0.3 + (0.1 + Math.random() * 0.19999999999999998)) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1746927616);
-            if (get3 == null || var62 >= get3.frames || !false) {
+            if (get3 == null || !(var62 < get3.frames) || !false) {
                 if (var62 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -2268,7 +2268,7 @@ class U28_Steal extends en.Mob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd;
         var var31: Float = Math.ffloor((switch (arg0) { case __ClosureCtx_14290.Ctx(_, __param): __param; }).coolDown * (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1744830464);
-        if (get2 == null || var31 >= get2.frames || !false) {
+        if (get2 == null || !(var31 < get2.frames) || !false) {
             if (var31 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

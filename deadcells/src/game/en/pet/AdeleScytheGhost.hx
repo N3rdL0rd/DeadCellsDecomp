@@ -179,7 +179,7 @@ class AdeleScytheGhost extends en.Mob {
         }
         var var236: Float = Math.ffloor(cast(this._infos.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1314914304);
-        if (get2 == null || var236 >= get2.frames || !false) {
+        if (get2 == null || !(var236 < get2.frames) || !false) {
             if (var236 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -396,7 +396,7 @@ class AdeleScytheGhost extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = cd2.fastCheck.get(1333788672);
-        if (get5 == null || var28 >= get5.frames || !false) {
+        if (get5 == null || !(var28 < get5.frames) || !false) {
             if (var28 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     cd2.cdList.remove(get5);
@@ -491,7 +491,7 @@ class AdeleScytheGhost extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         var var184: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
-        if (get2 == null || var184 >= get2.frames || !false) {
+        if (get2 == null || !(var184 < get2.frames) || !false) {
             if (var184 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -511,7 +511,7 @@ class AdeleScytheGhost extends en.Mob {
         var arg0Cd2: tool.Cooldown = this.cd;
         var var208: Float = Math.ffloor(cast(this.chargeInf.props.triggerDelay2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1337982976);
-        if (get3 == null || var208 >= get3.frames || !false) {
+        if (get3 == null || !(var208 < get3.frames) || !false) {
             if (var208 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     arg0Cd2.cdList.remove(get3);
@@ -531,7 +531,7 @@ class AdeleScytheGhost extends en.Mob {
         var chargeTargetCd: tool.Cooldown = this.chargeTarget.cd;
         var var239: Float = Math.ffloor(cast(this.chargeInf.props.delay, Float) * this.chargeTarget.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = chargeTargetCd.fastCheck.get(1335885824);
-        if (get4 == null || var239 >= get4.frames || !false) {
+        if (get4 == null || !(var239 < get4.frames) || !false) {
             if (var239 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     chargeTargetCd.cdList.remove(get4);
@@ -728,7 +728,7 @@ class AdeleScytheGhost extends en.Mob {
         var arg0Cd3: tool.Cooldown = this.cd;
         var var89: Float = Math.ffloor(cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = arg0Cd3.fastCheck.get(1333788672);
-        if (get4 == null || var89 >= get4.frames || !false) {
+        if (get4 == null || !(var89 < get4.frames) || !false) {
             if (var89 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     arg0Cd3.cdList.remove(get4);
@@ -753,7 +753,7 @@ class AdeleScytheGhost extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || var18 >= get2.frames || !false) {
+        if (get2 == null || !(var18 < get2.frames) || !false) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

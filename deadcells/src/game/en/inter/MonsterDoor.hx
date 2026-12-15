@@ -491,7 +491,7 @@ class MonsterDoor extends en.inter.ZDoor {
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -512,7 +512,7 @@ class MonsterDoor extends en.inter.ZDoor {
             var cd3: tool.Cooldown = this.cd;
             var var41: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(920649728);
-            if (get3 == null || var41 >= get3.frames || !false) {
+            if (get3 == null || !(var41 < get3.frames) || !false) {
                 if (var41 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

@@ -921,7 +921,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         var130 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                         get2 = e1Cd.fastCheck.get(1654652928);
-                        if (get2 == null || var130 >= get2.frames || !false) {
+                        if (get2 == null || !(var130 < get2.frames) || !false) {
                             if (var130 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     e1Cd.cdList.remove(get2);
@@ -1156,7 +1156,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var83 = Math.ffloor(var76 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1625292800);
-                if (get2 == null || var83 >= get2.frames || !false) {
+                if (get2 == null || !(var83 < get2.frames) || !false) {
                     if (var83 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1191,7 +1191,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         var129 = Math.ffloor(var123 * 1000.0) / 1000.0;
                         get3 = cd3.fastCheck.get(-1623195648);
-                        if (get3 == null || var129 >= get3.frames || !false) {
+                        if (get3 == null || !(var129 < get3.frames) || !false) {
                             if (var129 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd3.cdList.remove(get3);
@@ -1229,7 +1229,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd4 = this.cd;
                 var210 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(-1621098496);
-                if (get4 == null || var210 >= get4.frames || !false) {
+                if (get4 == null || !(var210 < get4.frames) || !false) {
                     if (var210 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -1397,7 +1397,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd5 = this.cd;
                 var554 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get5 = cd5.fastCheck.get(-1619001344);
-                if (get5 == null || var554 >= get5.frames || !false) {
+                if (get5 == null || !(var554 < get5.frames) || !false) {
                     if (var554 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd5.cdList.remove(get5);
@@ -2584,7 +2584,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var2193 = Math.ffloor(var2184 * 1000.0) / 1000.0;
                 get6 = cd6.fastCheck.get(1656750080);
-                if (get6 == null || var2193 >= get6.frames || !false) {
+                if (get6 == null || !(var2193 < get6.frames) || !false) {
                     if (var2193 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd6.cdList.remove(get6);
@@ -2647,7 +2647,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var140: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1633681408);
-        if (get2 == null || var140 >= get2.frames || !false) {
+        if (get2 == null || !(var140 < get2.frames) || !false) {
             if (var140 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2750,7 +2750,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var43: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1602224128);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2783,7 +2783,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             var var75: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1837105152);
-            if (get3 == null || var75 >= get3.frames || !false) {
+            if (get3 == null || !(var75 < get3.frames) || !false) {
                 if (var75 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -3120,7 +3120,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var51: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var47);
-            if (get2 == null || var51 >= get2.frames || !false) {
+            if (get2 == null || !(var51 < get2.frames) || !false) {
                 if (var51 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -4692,7 +4692,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var5 *= (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd.baseFps;
         var var37: Float = Math.ffloor(var5 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1077936128);
-        if (get2 == null || var37 >= get2.frames || !false) {
+        if (get2 == null || !(var37 < get2.frames) || !false) {
             if (var37 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

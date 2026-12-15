@@ -101,7 +101,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         var cd2: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor(inf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(20971520);
-        if (get2 == null || var32 >= get2.frames || !false) {
+        if (get2 == null || !(var32 < get2.frames) || !false) {
             if (var32 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -128,7 +128,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         var cd2: tool.Cooldown = this.cd;
         var var27: Float = Math.ffloor(inf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1086324736);
-        if (get2 == null || var27 >= get2.frames || !false) {
+        if (get2 == null || !(var27 < get2.frames) || !false) {
             if (var27 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -191,7 +191,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
                 var cd2: tool.Cooldown = this.cd;
                 var var23: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1088421888);
-                if (get2 == null || var23 >= get2.frames || !false) {
+                if (get2 == null || !(var23 < get2.frames) || !false) {
                     if (var23 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

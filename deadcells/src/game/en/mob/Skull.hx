@@ -37,7 +37,7 @@ class Skull extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var50: Float = Math.ffloor(1.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(127926272);
-        if (get2 == null || var50 >= get2.frames || !false) {
+        if (get2 == null || !(var50 < get2.frames) || !false) {
             if (var50 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -57,7 +57,7 @@ class Skull extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var72: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(130023424);
-        if (get3 == null || var72 >= get3.frames || !false) {
+        if (get3 == null || !(var72 < get3.frames) || !false) {
             if (var72 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -81,7 +81,7 @@ class Skull extends en.Mob {
         }
         var var105: Float = Math.ffloor(cast(this._infos.props.duration, Float) * cd5.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(132120576);
-        if (get4 == null || var105 >= get4.frames || !false) {
+        if (get4 == null || !(var105 < get4.frames) || !false) {
             if (var105 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -101,7 +101,7 @@ class Skull extends en.Mob {
         var cd6: tool.Cooldown = this.cd;
         var var136: Float = Math.ffloor(cast(super.getOldSkillInfos("wall").props.triggerDelay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = cd6.fastCheck.get(134217728);
-        if (get5 == null || var136 >= get5.frames || !false) {
+        if (get5 == null || !(var136 < get5.frames) || !false) {
             if (var136 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     cd6.cdList.remove(get5);
@@ -151,7 +151,7 @@ class Skull extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var29: Float = Math.ffloor(0.12 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2143289344);
-            if (get2 == null || var29 >= get2.frames || !false) {
+            if (get2 == null || !(var29 < get2.frames) || !false) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -212,7 +212,7 @@ class Skull extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var86: Float = Math.ffloor((0.4 + Math.random() * 1.1) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2145386496);
-            if (get2 == null || var86 >= get2.frames || !false) {
+            if (get2 == null || !(var86 < get2.frames) || !false) {
                 if (var86 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -241,7 +241,7 @@ class Skull extends en.Mob {
         } else {
             var var125: Float = Math.ffloor(var118 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(377487360);
-            if (get3 == null || var125 >= get3.frames || !false) {
+            if (get3 == null || !(var125 < get3.frames) || !false) {
                 if (var125 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -270,7 +270,7 @@ class Skull extends en.Mob {
         } else {
             var var162: Float = Math.ffloor(var155 * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-2147483648);
-            if (get4 == null || var162 >= get4.frames || !false) {
+            if (get4 == null || !(var162 < get4.frames) || !false) {
                 if (var162 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -336,7 +336,7 @@ class Skull extends en.Mob {
         } else {
             var var30: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(-2145386496);
-            if (get2 == null || var30 >= get2.frames || !false) {
+            if (get2 == null || !(var30 < get2.frames) || !false) {
                 if (var30 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         eCd.cdList.remove(get2);

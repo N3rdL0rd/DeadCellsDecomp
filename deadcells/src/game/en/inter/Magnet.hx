@@ -31,7 +31,7 @@ class Magnet extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var38: Float = Math.ffloor(cast(this.infos.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || var38 >= get2.frames || !false) {
+        if (get2 == null || !(var38 < get2.frames) || !false) {
             if (var38 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -81,7 +81,7 @@ class Magnet extends en.Interactive {
             var10 = Math.ffloor(var36 * 1000.0);
             var10 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1866465280);
-            if (get2 == null || var10 >= get2.frames || !false) {
+            if (get2 == null || !(var10 < get2.frames) || !false) {
                 if (var10 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -171,7 +171,7 @@ class Magnet extends en.Interactive {
         } else {
             var var141: Float = Math.ffloor(var133 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1864368128);
-            if (get3 == null || var141 >= get3.frames || !false) {
+            if (get3 == null || !(var141 < get3.frames) || !false) {
                 if (var141 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);

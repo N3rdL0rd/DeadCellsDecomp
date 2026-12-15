@@ -418,7 +418,7 @@ class UnstablePF extends en.LevelTrap {
             var cd2: tool.Cooldown = this.cd;
             var var21: Float = Math.ffloor(this.openedDurationS * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(933232640);
-            if (get2 == null || var21 >= get2.frames || !false) {
+            if (get2 == null || !(var21 < get2.frames) || !false) {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -453,7 +453,7 @@ class UnstablePF extends en.LevelTrap {
         var cd2: tool.Cooldown = this.cd;
         var var23: Float = Math.ffloor(this.beforeOpenS * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(935329792);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

@@ -211,7 +211,7 @@ class CryptDemon extends en.inter.Npc {
                     }
                     var47 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd2.baseFps * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(226492416);
-                    if (get3 == null || var47 >= get3.frames || !false) {
+                    if (get3 == null || !(var47 < get3.frames) || !false) {
                         if (var47 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -342,7 +342,7 @@ class CryptDemon extends en.inter.Npc {
         var cd4: tool.Cooldown = this.cd;
         var var322: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(878706688);
-        if (get4 == null || var322 >= get4.frames || !false) {
+        if (get4 == null || !(var322 < get4.frames) || !false) {
             if (var322 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -1141,7 +1141,7 @@ class CryptDemon extends en.inter.Npc {
             } else {
                 var756 = Math.ffloor(var748 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(880803840);
-                if (get2 == null || var756 >= get2.frames || !false) {
+                if (get2 == null || !(var756 < get2.frames) || !false) {
                     if (var756 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

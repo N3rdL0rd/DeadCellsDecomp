@@ -103,7 +103,7 @@ class EntranceTeleporter extends en.Interactive {
         } else {
             var21 = Math.ffloor(var18 * 1000.0) / 1000.0;
             get2 = cd2.fastCheck.get(423624704);
-            if (get2 == null || var21 >= get2.frames || !false) {
+            if (get2 == null || !(var21 < get2.frames) || !false) {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -149,7 +149,7 @@ class EntranceTeleporter extends en.Interactive {
                 }
                 var38 = Math.ffloor(var19 / h.cd.baseFps * 0.7 * hCd2.baseFps * 1000.0) / 1000.0;
                 get3 = hCd.fastCheck.get(226492416);
-                if (get3 == null || var38 >= get3.frames || !false) {
+                if (get3 == null || !(var38 < get3.frames) || !false) {
                     if (var38 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             hCd.cdList.remove(get3);

@@ -5318,7 +5318,7 @@ class BoilerRoom extends en.Mob {
                     tentacleCd = tentacle.cd;
                     var148 = Math.ffloor(tentacle.moveCD / cast(runFactor, Float) * tentacle.cd.baseFps * 1000.0) / 1000.0;
                     get2 = tentacleCd.fastCheck.get(945815552);
-                    if (get2 == null || var148 >= get2.frames || !false) {
+                    if (get2 == null || !(var148 < get2.frames) || !false) {
                         if (var148 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 tentacleCd.cdList.remove(get2);

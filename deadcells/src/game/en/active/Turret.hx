@@ -118,7 +118,7 @@ class Turret extends en.Active {
                 cd3 = this.cd;
                 var49 = Math.ffloor(this.shootCdS * this.cd.baseFps * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(966787072);
-                if (get3 == null || var49 >= get3.frames || !false) {
+                if (get3 == null || !(var49 < get3.frames) || !false) {
                     if (var49 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -140,7 +140,7 @@ class Turret extends en.Active {
                 cd2 = this.cd;
                 var24 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(966787072);
-                if (get2 == null || var24 >= get2.frames || !false) {
+                if (get2 == null || !(var24 < get2.frames) || !false) {
                     if (var24 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

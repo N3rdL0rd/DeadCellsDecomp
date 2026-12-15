@@ -30,7 +30,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var cd2: tool.Cooldown = this.cd;
         var var29: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(683671552);
-        if (get2 == null || var29 >= get2.frames || !false) {
+        if (get2 == null || !(var29 < get2.frames) || !false) {
             if (var29 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -234,7 +234,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var cd2: tool.Cooldown = this.cd;
             var var344: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(685768704);
-            if (get2 == null || var344 >= get2.frames || !false) {
+            if (get2 == null || !(var344 < get2.frames) || !false) {
                 if (var344 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -326,7 +326,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var eCd: tool.Cooldown = e.cd;
         var var159: Float = Math.ffloor(1.5 * e.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(505413632);
-        if (get2 == null || var159 >= get2.frames || !false) {
+        if (get2 == null || !(var159 < get2.frames) || !false) {
             if (var159 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     eCd.cdList.remove(get2);
@@ -346,7 +346,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var eCd2: tool.Cooldown = e.cd;
         var var180: Float = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = eCd2.fastCheck.get(262144000);
-        if (get3 == null || var180 >= get3.frames || !false) {
+        if (get3 == null || !(var180 < get3.frames) || !false) {
             if (var180 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     eCd2.cdList.remove(get3);
@@ -570,7 +570,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             } else {
                 var86 = Math.ffloor(var80 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(687865856);
-                if (get2 == null || var86 >= get2.frames || !false) {
+                if (get2 == null || !(var86 < get2.frames) || !false) {
                     if (var86 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

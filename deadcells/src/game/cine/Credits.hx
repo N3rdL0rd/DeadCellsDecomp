@@ -479,7 +479,7 @@ class Credits extends GameCinematic {
         var cd2: Cooldown = pr.Game.ME.cd;
         var var313: Float = Math.ffloor(99999.0 * pr.Game.ME.cd.baseFps * 1000.0) / 1000.0;
         var var69: CdInst = cd2._getCdObject(583008256);
-        if (var69 == null || var313 >= var69.frames || !false) {
+        if (var69 == null || !(var313 < var69.frames) || !false) {
             if (var313 <= 0.0) {
                 if (var69 != null) {
                     cd2.cdList.remove(var69);

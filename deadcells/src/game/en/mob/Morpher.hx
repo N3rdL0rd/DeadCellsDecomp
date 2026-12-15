@@ -248,7 +248,7 @@ class Morpher extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var34: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(664797184);
-        if (get2 == null || var34 >= get2.frames || !false) {
+        if (get2 == null || !(var34 < get2.frames) || !false) {
             if (var34 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -552,7 +552,7 @@ class Morpher extends en.Mob {
             var9 = Math.ffloor(var9);
             var9 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(696254464);
-            if (get2 == null || var9 >= get2.frames || !false) {
+            if (get2 == null || !(var9 < get2.frames) || !false) {
                 if (var9 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -575,7 +575,7 @@ class Morpher extends en.Mob {
             var9 = Math.ffloor(var9);
             var9 /= 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(662700032);
-            if (get3 == null || var9 >= get3.frames || !false) {
+            if (get3 == null || !(var9 < get3.frames) || !false) {
                 if (var9 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -713,7 +713,7 @@ class Morpher extends en.Mob {
             } else {
                 var276 = Math.ffloor(var268 * 1000.0) / 1000.0;
                 get5 = cd4.fastCheck.get(698351616);
-                if (get5 == null || var276 >= get5.frames || !false) {
+                if (get5 == null || !(var276 < get5.frames) || !false) {
                     if (var276 <= 0.0 && get5 != null) {
                         if (get5 != null) {
                             cd4.cdList.remove(get5);

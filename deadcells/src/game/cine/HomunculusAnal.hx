@@ -112,7 +112,7 @@ class HomunculusAnal extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var25: Float = Math.ffloor(curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(226492416);
-        if (var11 == null || var25 >= var11.frames || !false) {
+        if (var11 == null || !(var25 < var11.frames) || !false) {
             if (var25 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -300,7 +300,7 @@ class HomunculusAnal extends GameCinematic {
         } else {
             var var151: Float = Math.ffloor(var145 * 1000.0) / 1000.0;
             var var26: CdInst = cd2._getCdObject(230686720);
-            if (var26 == null || var151 >= var26.frames || !false) {
+            if (var26 == null || !(var151 < var26.frames) || !false) {
                 if (var151 <= 0.0) {
                     if (var26 != null) {
                         cd2.cdList.remove(var26);
@@ -435,7 +435,7 @@ class HomunculusAnal extends GameCinematic {
         } else {
             var var296: Float = Math.ffloor(var287 * 1000.0) / 1000.0;
             var var299: CdInst = cd3._getCdObject(234881024);
-            if (var299 == null || var296 >= var299.frames || !false) {
+            if (var299 == null || !(var296 < var299.frames) || !false) {
                 if (var296 <= 0.0) {
                     if (var299 != null) {
                         cd3.cdList.remove(var299);
@@ -574,7 +574,7 @@ class HomunculusAnal extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var20: Float = Math.ffloor(2.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(805306368);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -687,7 +687,7 @@ class HomunculusAnal extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var20: Float = Math.ffloor(0.5 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(809500672);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -796,7 +796,7 @@ class HomunculusAnal extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var49: Float = Math.ffloor(0.5 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(809500672);
-        if (get2 == null || var49 >= get2.frames || !false) {
+        if (get2 == null || !(var49 < get2.frames) || !false) {
             if (var49 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);

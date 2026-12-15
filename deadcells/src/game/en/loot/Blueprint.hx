@@ -823,7 +823,7 @@ class Blueprint extends en.Loot {
                 gameCd = this._level.game.cd;
                 var102 = Math.ffloor(3.0 * this._level.game.cd.baseFps * 1000.0) / 1000.0;
                 var45 = gameCd._getCdObject(125829120);
-                if (var45 == null || var102 >= var45.frames || !false) {
+                if (var45 == null || !(var102 < var45.frames) || !false) {
                     if (var102 <= 0.0) {
                         if (var45 != null) {
                             gameCd.cdList.remove(var45);
@@ -967,7 +967,7 @@ class Blueprint extends en.Loot {
             } else {
                 var124 = Math.ffloor(var118 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || var124 >= get2.frames || !false) {
+                if (get2 == null || !(var124 < get2.frames) || !false) {
                     if (var124 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -1096,7 +1096,7 @@ class Blueprint extends en.Loot {
             var18 = Math.ffloor(this.cd.baseFps * 1000.0);
             var18 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(465567744);
-            if (get2 == null || var18 >= get2.frames || !false) {
+            if (get2 == null || !(var18 < get2.frames) || !false) {
                 if (var18 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1248,7 +1248,7 @@ class Blueprint extends en.Loot {
             } else {
                 var338 = Math.ffloor(var330 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(467664896);
-                if (get3 == null || var338 >= get3.frames || !false) {
+                if (get3 == null || !(var338 < get3.frames) || !false) {
                     if (var338 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -1345,7 +1345,7 @@ class Blueprint extends en.Loot {
                     eCd = e.cd;
                     var468 = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
                     get4 = eCd.fastCheck.get(467664896);
-                    if (get4 == null || var468 >= get4.frames || !false) {
+                    if (get4 == null || !(var468 < get4.frames) || !false) {
                         if (var468 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 eCd.cdList.remove(get4);

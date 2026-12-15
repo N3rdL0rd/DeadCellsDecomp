@@ -26,7 +26,7 @@ class Cannon extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(966787072);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -265,7 +265,7 @@ class Cannon extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         var var80: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || var80 >= get2.frames || !false) {
+        if (get2 == null || !(var80 < get2.frames) || !false) {
             if (var80 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -285,7 +285,7 @@ class Cannon extends en.active.Turret {
         var cd3: tool.Cooldown = this.cd;
         var var104: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2120220672);
-        if (get3 == null || var104 >= get3.frames || !false) {
+        if (get3 == null || !(var104 < get3.frames) || !false) {
             if (var104 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);

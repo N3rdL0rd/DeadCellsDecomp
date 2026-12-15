@@ -96,7 +96,7 @@ class Boomerang extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var116: Float = Math.ffloor(cast(this.inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1400897536);
-        if (get2 == null || var116 >= get2.frames || !false) {
+        if (get2 == null || !(var116 < get2.frames) || !false) {
             if (var116 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -329,7 +329,7 @@ class Boomerang extends Entity {
         } else {
             var var43: Float = Math.ffloor(var38 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var37);
-            if (get2 == null || var43 >= get2.frames || !false) {
+            if (get2 == null || !(var43 < get2.frames) || !false) {
                 if (var43 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -352,7 +352,7 @@ class Boomerang extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var65: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1000341504);
-            if (get3 == null || var65 >= get3.frames || !false) {
+            if (get3 == null || !(var65 < get3.frames) || !false) {
                 if (var65 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -410,7 +410,7 @@ class Boomerang extends Entity {
         } else {
             var var48: Float = Math.ffloor(var45 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1358954496);
-            if (get2 == null || var48 >= get2.frames || !false) {
+            if (get2 == null || !(var48 < get2.frames) || !false) {
                 if (var48 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -547,7 +547,7 @@ class Boomerang extends Entity {
             } else {
                 var26 = Math.ffloor(var23 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1518338048);
-                if (get2 == null || var26 >= get2.frames || !false) {
+                if (get2 == null || !(var26 < get2.frames) || !false) {
                     if (var26 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -582,7 +582,7 @@ class Boomerang extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var91: Float = Math.ffloor(0.23 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1520435200);
-            if (get3 == null || var91 >= get3.frames || !false) {
+            if (get3 == null || !(var91 < get3.frames) || !false) {
                 if (var91 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -623,7 +623,7 @@ class Boomerang extends Entity {
         } else {
             var var33: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1679818752);
-            if (get2 == null || var33 >= get2.frames || !false) {
+            if (get2 == null || !(var33 < get2.frames) || !false) {
                 if (var33 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -774,7 +774,7 @@ class Boomerang extends Entity {
             } else {
                 var240 = Math.ffloor(var233 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1677721600);
-                if (get2 == null || var240 >= get2.frames || !false) {
+                if (get2 == null || !(var240 < get2.frames) || !false) {
                     if (var240 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -821,7 +821,7 @@ class Boomerang extends Entity {
             } else {
                 var296 = Math.ffloor(var288 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-1677721600);
-                if (get3 == null || var296 >= get3.frames || !false) {
+                if (get3 == null || !(var296 < get3.frames) || !false) {
                     if (var296 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

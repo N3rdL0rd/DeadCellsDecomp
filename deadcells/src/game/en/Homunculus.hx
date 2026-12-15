@@ -135,7 +135,7 @@ class Homunculus extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var59: Float = Math.ffloor(0.28 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(801112064);
-        if (get2 == null || var59 >= get2.frames || !false) {
+        if (get2 == null || !(var59 < get2.frames) || !false) {
             if (var59 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -155,7 +155,7 @@ class Homunculus extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var83: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(803209216);
-        if (get3 == null || var83 >= get3.frames || !false) {
+        if (get3 == null || !(var83 < get3.frames) || !false) {
             if (var83 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -539,7 +539,7 @@ class Homunculus extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var23: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-        if (get2 == null || var23 >= get2.frames || !false) {
+        if (get2 == null || !(var23 < get2.frames) || !false) {
             if (var23 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -601,7 +601,7 @@ class Homunculus extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1166016512);
-        if (get2 == null || var57 >= get2.frames || !false) {
+        if (get2 == null || !(var57 < get2.frames) || !false) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -635,7 +635,7 @@ class Homunculus extends Entity {
         var cd4: tool.Cooldown = this.cd;
         var var122: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1172307968);
-        if (get4 == null || var122 >= get4.frames || !false) {
+        if (get4 == null || !(var122 < get4.frames) || !false) {
             if (var122 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd4.cdList.remove(get4);
@@ -673,7 +673,7 @@ class Homunculus extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1168113664);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -721,7 +721,7 @@ class Homunculus extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var83: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(255852544);
-            if (get3 == null || var83 >= get3.frames || !false) {
+            if (get3 == null || !(var83 < get3.frames) || !false) {
                 if (var83 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -778,7 +778,7 @@ class Homunculus extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(736100352);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2642,7 +2642,7 @@ class Homunculus extends Entity {
                 var48 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0);
                 var48 /= 1000.0;
                 get2 = cd3.fastCheck.get(538968064);
-                if (get2 == null || var48 >= get2.frames || !false) {
+                if (get2 == null || !(var48 < get2.frames) || !false) {
                     if (var48 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd3.cdList.remove(get2);
@@ -2665,7 +2665,7 @@ class Homunculus extends Entity {
                     var48 = Math.ffloor(this.holdNormalJumpLock * this.cd.baseFps * 1000.0);
                     var48 /= 1000.0;
                     get3 = cd4.fastCheck.get(1174405120);
-                    if (get3 == null || var48 >= get3.frames || !false) {
+                    if (get3 == null || !(var48 < get3.frames) || !false) {
                         if (var48 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd4.cdList.remove(get3);
@@ -2748,7 +2748,7 @@ class Homunculus extends Entity {
                 var50 = Math.ffloor(var50);
                 var50 /= 1000.0;
                 get4 = cd5.fastCheck.get(734003200);
-                if (get4 == null || var50 >= get4.frames || !false) {
+                if (get4 == null || !(var50 < get4.frames) || !false) {
                     if (var50 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd5.cdList.remove(get4);
@@ -2945,7 +2945,7 @@ class Homunculus extends Entity {
                             cd2 = viewport2.cd;
                             var1769 = Math.ffloor(0.4 * viewport2.cd.baseFps * 1000.0) / 1000.0;
                             var96 = cd2._getCdObject(226492416);
-                            if (var96 == null || var1769 >= var96.frames || !false) {
+                            if (var96 == null || !(var1769 < var96.frames) || !false) {
                                 if (var1769 <= 0.0) {
                                     if (var96 != null) {
                                         cd2.cdList.remove(var96);
@@ -2996,7 +2996,7 @@ class Homunculus extends Entity {
                     var57 = Math.ffloor(0.06 * this.cd.baseFps * 1000.0);
                     var57 /= 1000.0;
                     get6 = cd7.fastCheck.get(-1499463680);
-                    if (get6 == null || var57 >= get6.frames || !false) {
+                    if (get6 == null || !(var57 < get6.frames) || !false) {
                         if (var57 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd7.cdList.remove(get6);
@@ -3022,7 +3022,7 @@ class Homunculus extends Entity {
                         var57 = Math.ffloor(this.holdNormalJumpLock * this.cd.baseFps * 1000.0);
                         var57 /= 1000.0;
                         get7 = cd8.fastCheck.get(1174405120);
-                        if (get7 == null || var57 >= get7.frames || !false) {
+                        if (get7 == null || !(var57 < get7.frames) || !false) {
                             if (var57 <= 0.0 && get7 != null) {
                                 if (get7 != null) {
                                     cd8.cdList.remove(get7);
@@ -3221,7 +3221,7 @@ class Homunculus extends Entity {
                     var70 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
                     var70 /= 1000.0;
                     get8 = cd9.fastCheck.get(-1499463680);
-                    if (get8 == null || var70 >= get8.frames || !false) {
+                    if (get8 == null || !(var70 < get8.frames) || !false) {
                         if (var70 <= 0.0 && get8 != null) {
                             if (get8 != null) {
                                 cd9.cdList.remove(get8);
@@ -3528,7 +3528,7 @@ class Homunculus extends Entity {
                 var91 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
                 var91 /= 1000.0;
                 get10 = cd11.fastCheck.get(-1497366528);
-                if (get10 == null || var91 >= get10.frames || !false) {
+                if (get10 == null || !(var91 < get10.frames) || !false) {
                     if (var91 <= 0.0 && get10 != null) {
                         if (get10 != null) {
                             cd11.cdList.remove(get10);
@@ -3551,7 +3551,7 @@ class Homunculus extends Entity {
                 var91 = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0);
                 var91 /= 1000.0;
                 var2670 = cd12._getCdObject(226492416);
-                if (var2670 == null || var91 >= var2670.frames || !false) {
+                if (var2670 == null || !(var91 < var2670.frames) || !false) {
                     if (var91 <= 0.0) {
                         if (var2670 != null) {
                             cd12.cdList.remove(var2670);
@@ -4653,7 +4653,7 @@ class Homunculus extends Entity {
                     var111 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
                     var111 /= 1000.0;
                     get12 = cd14.fastCheck.get(255852544);
-                    if (get12 == null || var111 >= get12.frames || !false) {
+                    if (get12 == null || !(var111 < get12.frames) || !false) {
                         if (var111 <= 0.0 && get12 != null) {
                             if (get12 != null) {
                                 cd14.cdList.remove(get12);
@@ -4703,7 +4703,7 @@ class Homunculus extends Entity {
                     var111 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
                     var111 /= 1000.0;
                     get13 = cd15.fastCheck.get(255852544);
-                    if (get13 == null || var111 >= get13.frames || !false) {
+                    if (get13 == null || !(var111 < get13.frames) || !false) {
                         if (var111 <= 0.0 && get13 != null) {
                             if (get13 != null) {
                                 cd15.cdList.remove(get13);
@@ -4753,7 +4753,7 @@ class Homunculus extends Entity {
                     var111 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
                     var111 /= 1000.0;
                     get14 = cd16.fastCheck.get(255852544);
-                    if (get14 == null || var111 >= get14.frames || !false) {
+                    if (get14 == null || !(var111 < get14.frames) || !false) {
                         if (var111 <= 0.0 && get14 != null) {
                             if (get14 != null) {
                                 cd16.cdList.remove(get14);
@@ -6435,7 +6435,7 @@ class Homunculus extends Entity {
                 var12 = 1000.0;
                 var11 /= 1000.0;
                 get2 = cd2.fastCheck.get(1904214016);
-                if (get2 == null || var11 >= get2.frames || !false) {
+                if (get2 == null || !(var11 < get2.frames) || !false) {
                     if (var11 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -6634,7 +6634,7 @@ class Homunculus extends Entity {
                 var13 = Math.ffloor(var363 * 1000.0);
                 var13 /= 1000.0;
                 get3 = cd3.fastCheck.get(1906311168);
-                if (get3 == null || var13 >= get3.frames || !false) {
+                if (get3 == null || !(var13 < get3.frames) || !false) {
                     if (var13 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -6773,7 +6773,7 @@ class Homunculus extends Entity {
                 var13 = Math.ffloor(var449 * 1000.0);
                 var13 /= 1000.0;
                 get4 = cd4.fastCheck.get(377487360);
-                if (get4 == null || var13 >= get4.frames || !false) {
+                if (get4 == null || !(var13 < get4.frames) || !false) {
                     if (var13 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -6889,7 +6889,7 @@ class Homunculus extends Entity {
             var cd5: tool.Cooldown = this.cd;
             var var579: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(1908408320);
-            if (get5 == null || var579 >= get5.frames || !false) {
+            if (get5 == null || !(var579 < get5.frames) || !false) {
                 if (var579 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd5.cdList.remove(get5);
@@ -7690,7 +7690,7 @@ class Homunculus extends Entity {
             } else {
                 var1458 = Math.ffloor(var1449 * 1000.0) / 1000.0;
                 get7 = cd7.fastCheck.get(1910505472);
-                if (get7 == null || var1458 >= get7.frames || !false) {
+                if (get7 == null || !(var1458 < get7.frames) || !false) {
                     if (var1458 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd7.cdList.remove(get7);
@@ -8512,7 +8512,7 @@ class Homunculus extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var745: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1501560832);
-        if (get2 == null || var745 >= get2.frames || !false) {
+        if (get2 == null || !(var745 < get2.frames) || !false) {
             if (var745 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -9826,7 +9826,7 @@ class Homunculus extends Entity {
                 cd2 = this.cd;
                 var996 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                 get6 = cd2.fastCheck.get(538968064);
-                if (get6 == null || var996 >= get6.frames || !false) {
+                if (get6 == null || !(var996 < get6.frames) || !false) {
                     if (var996 <= 0.0 && get6 != null) {
                         if (get6 != null) {
                             cd2.cdList.remove(get6);
@@ -10238,7 +10238,7 @@ class Homunculus extends Entity {
                 cd3 = this.cd;
                 var1692 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                 get7 = cd3.fastCheck.get(538968064);
-                if (get7 == null || var1692 >= get7.frames || !false) {
+                if (get7 == null || !(var1692 < get7.frames) || !false) {
                     if (var1692 <= 0.0 && get7 != null) {
                         if (get7 != null) {
                             cd3.cdList.remove(get7);
@@ -10393,7 +10393,7 @@ class Homunculus extends Entity {
                     cd4 = this.cd;
                     var1976 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                     get8 = cd4.fastCheck.get(-1495269376);
-                    if (get8 == null || var1976 >= get8.frames || !false) {
+                    if (get8 == null || !(var1976 < get8.frames) || !false) {
                         if (var1976 <= 0.0 && get8 != null) {
                             if (get8 != null) {
                                 cd4.cdList.remove(get8);
@@ -10547,7 +10547,7 @@ class Homunculus extends Entity {
                     cd5 = this.cd;
                     var2252 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                     get9 = cd5.fastCheck.get(-1495269376);
-                    if (get9 == null || var2252 >= get9.frames || !false) {
+                    if (get9 == null || !(var2252 < get9.frames) || !false) {
                         if (var2252 <= 0.0 && get9 != null) {
                             if (get9 != null) {
                                 cd5.cdList.remove(get9);
@@ -10636,7 +10636,7 @@ class Homunculus extends Entity {
             } else {
                 var2488 = Math.ffloor(var2479 * 1000.0) / 1000.0;
                 get10 = cd6.fastCheck.get(-1501560832);
-                if (get10 == null || var2488 >= get10.frames || !false) {
+                if (get10 == null || !(var2488 < get10.frames) || !false) {
                     if (var2488 <= 0.0 && get10 != null) {
                         if (get10 != null) {
                             cd6.cdList.remove(get10);
@@ -10698,7 +10698,7 @@ class Homunculus extends Entity {
             } else {
                 var2564 = Math.ffloor(var2555 * 1000.0) / 1000.0;
                 get11 = cd7.fastCheck.get(-1493172224);
-                if (get11 == null || var2564 >= get11.frames || !false) {
+                if (get11 == null || !(var2564 < get11.frames) || !false) {
                     if (var2564 <= 0.0 && get11 != null) {
                         if (get11 != null) {
                             cd7.cdList.remove(get11);
@@ -11453,7 +11453,7 @@ class Homunculus extends Entity {
                 cd8 = this.cd;
                 var3429 = Math.ffloor((cast 8) * this.cd.baseFps * 1000.0) / 1000.0;
                 get12 = cd8.fastCheck.get(1916796928);
-                if (get12 == null || var3429 >= get12.frames || !false) {
+                if (get12 == null || !(var3429 < get12.frames) || !false) {
                     if (var3429 <= 0.0 && get12 != null) {
                         if (get12 != null) {
                             cd8.cdList.remove(get12);
@@ -11486,7 +11486,7 @@ class Homunculus extends Entity {
                     cd10 = this.cd;
                     var3473 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
                     get14 = cd10.fastCheck.get(-1491075072);
-                    if (get14 == null || var3473 >= get14.frames || !false) {
+                    if (get14 == null || !(var3473 < get14.frames) || !false) {
                         if (var3473 <= 0.0 && get14 != null) {
                             if (get14 != null) {
                                 cd10.cdList.remove(get14);
@@ -11507,7 +11507,7 @@ class Homunculus extends Entity {
                 cd11 = this.cd;
                 var3502 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 get15 = cd11.fastCheck.get(-1493172224);
-                if (get15 == null || var3502 >= get15.frames || !false) {
+                if (get15 == null || !(var3502 < get15.frames) || !false) {
                     if (var3502 <= 0.0 && get15 != null) {
                         if (get15 != null) {
                             cd11.cdList.remove(get15);
@@ -12169,7 +12169,7 @@ class Homunculus extends Entity {
         var arg0Cd: tool.Cooldown = this.cd;
         var var731: Float = Math.ffloor((cast 8) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1916796928);
-        if (get2 == null || var731 >= get2.frames || !false) {
+        if (get2 == null || !(var731 < get2.frames) || !false) {
             if (var731 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -12198,7 +12198,7 @@ class Homunculus extends Entity {
         var arg0Cd3: tool.Cooldown = this.cd;
         var var769: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = arg0Cd3.fastCheck.get(-1488977920);
-        if (get4 == null || var769 >= get4.frames || !false) {
+        if (get4 == null || !(var769 < get4.frames) || !false) {
             if (var769 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     arg0Cd3.cdList.remove(get4);
@@ -12218,7 +12218,7 @@ class Homunculus extends Entity {
         var arg0Cd4: tool.Cooldown = this.cd;
         var var798: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = arg0Cd4.fastCheck.get(-1493172224);
-        if (get5 == null || var798 >= get5.frames || !false) {
+        if (get5 == null || !(var798 < get5.frames) || !false) {
             if (var798 <= 0.0 && get5 != null) {
                 if (get5 != null) {
                     arg0Cd4.cdList.remove(get5);
@@ -12245,7 +12245,7 @@ class Homunculus extends Entity {
             } else {
                 var3538 = Math.ffloor(var3529 * 1000.0) / 1000.0;
                 get16 = cd12.fastCheck.get(-1488977920);
-                if (get16 == null || var3538 >= get16.frames || !false) {
+                if (get16 == null || !(var3538 < get16.frames) || !false) {
                     if (var3538 <= 0.0 && get16 != null) {
                         if (get16 != null) {
                             cd12.cdList.remove(get16);
@@ -12336,7 +12336,7 @@ class Homunculus extends Entity {
                 } else {
                     var3694 = Math.ffloor(var3685 * 1000.0) / 1000.0;
                     get17 = cd13.fastCheck.get(1918894080);
-                    if (get17 == null || var3694 >= get17.frames || !false) {
+                    if (get17 == null || !(var3694 < get17.frames) || !false) {
                         if (var3694 <= 0.0 && get17 != null) {
                             if (get17 != null) {
                                 cd13.cdList.remove(get17);

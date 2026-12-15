@@ -256,7 +256,7 @@ class BridgeLever extends en.Interactive {
         var cd2: Cooldown = viewport2.cd;
         var var27: Float = Math.ffloor(4.0 * viewport2.cd.baseFps * 1000.0) / 1000.0;
         var var10: CdInst = cd2._getCdObject(159383552);
-        if (var10 == null || var27 >= var10.frames || !false) {
+        if (var10 == null || !(var27 < var10.frames) || !false) {
             if (var27 <= 0.0) {
                 if (var10 != null) {
                     cd2.cdList.remove(var10);

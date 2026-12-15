@@ -1152,7 +1152,7 @@ class CollectorBomb extends en.Grenade {
         } else {
             var var49: Float = Math.ffloor(var44 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1619001344);
-            if (get2 == null || var49 >= get2.frames || !false) {
+            if (get2 == null || !(var49 < get2.frames) || !false) {
                 if (var49 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

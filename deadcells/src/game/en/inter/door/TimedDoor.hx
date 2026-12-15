@@ -182,7 +182,7 @@ class TimedDoor extends en.inter.Door {
             } else {
                 var46 = Math.ffloor(var43 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1115684864);
-                if (get2 == null || var46 >= get2.frames || !false) {
+                if (get2 == null || !(var46 < get2.frames) || !false) {
                     if (var46 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -220,7 +220,7 @@ class TimedDoor extends en.inter.Door {
                     }
                     var96 = Math.ffloor(var84 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
                     get4 = byCd.fastCheck.get(226492416);
-                    if (get4 == null || var96 >= get4.frames || !false) {
+                    if (get4 == null || !(var96 < get4.frames) || !false) {
                         if (var96 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 byCd.cdList.remove(get4);
@@ -641,7 +641,7 @@ class TimedDoor extends en.inter.Door {
                 } else {
                     var84 = Math.ffloor(var80 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(796917760);
-                    if (get2 == null || var84 >= get2.frames || !false) {
+                    if (get2 == null || !(var84 < get2.frames) || !false) {
                         if (var84 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -681,7 +681,7 @@ class TimedDoor extends en.inter.Door {
                 } else {
                     var116 = Math.ffloor(var109 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1119879168);
-                    if (get3 == null || var116 >= get3.frames || !false) {
+                    if (get3 == null || !(var116 < get3.frames) || !false) {
                         if (var116 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -736,7 +736,7 @@ class TimedDoor extends en.inter.Door {
                     cd4 = this.cd;
                     var257 = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(1121976320);
-                    if (get4 == null || var257 >= get4.frames || !false) {
+                    if (get4 == null || !(var257 < get4.frames) || !false) {
                         if (var257 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -756,7 +756,7 @@ class TimedDoor extends en.inter.Door {
                     cd5 = this.cd;
                     var285 = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd5.fastCheck.get(914358272);
-                    if (get5 == null || var285 >= get5.frames || !false) {
+                    if (get5 == null || !(var285 < get5.frames) || !false) {
                         if (var285 <= 0.0 && get5 != null) {
                             if (get5 != null) {
                                 cd5.cdList.remove(get5);
@@ -776,7 +776,7 @@ class TimedDoor extends en.inter.Door {
                     cd6 = this.cd;
                     var314 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     get6 = cd6.fastCheck.get(1117782016);
-                    if (get6 == null || var314 >= get6.frames || !false) {
+                    if (get6 == null || !(var314 < get6.frames) || !false) {
                         if (var314 <= 0.0 && get6 != null) {
                             if (get6 != null) {
                                 cd6.cdList.remove(get6);

@@ -2282,7 +2282,7 @@ class AggressiveZombie extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var116: Float = Math.ffloor(inf3.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1939865600);
-        if (get2 == null || var116 >= get2.frames || !false) {
+        if (get2 == null || !(var116 < get2.frames) || !false) {
             if (var116 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2939,7 +2939,7 @@ class AggressiveZombie extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var var132: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || var132 >= get2.frames || !false) {
+        if (get2 == null || !(var132 < get2.frames) || !false) {
             if (var132 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -3001,7 +3001,7 @@ class AggressiveZombie extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var var161: Float = Math.ffloor(cast(inf5.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2021654528);
-            if (get2 == null || var161 >= get2.frames || !false) {
+            if (get2 == null || !(var161 < get2.frames) || !false) {
                 if (var161 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -3021,7 +3021,7 @@ class AggressiveZombie extends en.Mob {
             var aTargetCd: tool.Cooldown = this.aTarget.cd;
             var var190: Float = Math.ffloor(1.5 * this.aTarget.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = aTargetCd.fastCheck.get(1105199104);
-            if (get3 == null || var190 >= get3.frames || !false) {
+            if (get3 == null || !(var190 < get3.frames) || !false) {
                 if (var190 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         aTargetCd.cdList.remove(get3);
@@ -3118,7 +3118,7 @@ class AggressiveZombie extends en.Mob {
             } else {
                 var74 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2019557376);
-                if (get2 == null || var74 >= get2.frames || !false) {
+                if (get2 == null || !(var74 < get2.frames) || !false) {
                     if (var74 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -3153,7 +3153,7 @@ class AggressiveZombie extends en.Mob {
                 var11 = Math.ffloor(var7 * 1000.0);
                 var11 /= 1000.0;
                 get3 = cd3.fastCheck.get(2111832064);
-                if (get3 == null || var11 >= get3.frames || !false) {
+                if (get3 == null || !(var11 < get3.frames) || !false) {
                     if (var11 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -3337,7 +3337,7 @@ class AggressiveZombie extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var var44: Float = Math.ffloor((super.getOldSkillInfos("jump").lockAiAfter - 0.15) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(65011712);
-        if (get3 == null || var44 >= get3.frames || !false) {
+        if (get3 == null || !(var44 < get3.frames) || !false) {
             if (var44 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -4148,7 +4148,7 @@ class AggressiveZombie extends en.Mob {
                         var722 = Math.ffloor(var714 * 1000.0) / 1000.0;
                         fastCheck3 = cd4.fastCheck;
                         get3 = cd4.fastCheck.get(var712);
-                        if (get3 == null || var722 >= get3.frames || !false) {
+                        if (get3 == null || !(var722 < get3.frames) || !false) {
                             if (var722 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cdList2 = cast cd4.cdList;
@@ -4334,7 +4334,7 @@ class AggressiveZombie extends en.Mob {
                 cd5 = this.cd;
                 var969 = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
                 get4 = cd5.fastCheck.get(1939865600);
-                if (get4 == null || var969 >= get4.frames || !false) {
+                if (get4 == null || !(var969 < get4.frames) || !false) {
                     if (var969 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd5.cdList.remove(get4);

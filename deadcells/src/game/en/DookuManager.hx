@@ -152,7 +152,7 @@ class DookuManager extends Entity {
             var heroCd: tool.Cooldown = this.hero.cd;
             var var50: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(182452224);
-            if (get2 == null || var50 >= get2.frames || !false) {
+            if (get2 == null || !(var50 < get2.frames) || !false) {
                 if (var50 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         heroCd.cdList.remove(get2);
@@ -178,7 +178,7 @@ class DookuManager extends Entity {
         var lvlDispCd: Cooldown = lvlDisp.cd;
         var var74: Float = Math.ffloor(10.0 * lvlDisp.cd.baseFps * 1000.0) / 1000.0;
         var var33: CdInst = lvlDispCd._getCdObject(650117120);
-        if (var33 == null || var74 >= var33.frames || !false) {
+        if (var33 == null || !(var74 < var33.frames) || !false) {
             if (var74 <= 0.0) {
                 if (var33 != null) {
                     lvlDispCd.cdList.remove(var33);
@@ -230,7 +230,7 @@ class DookuManager extends Entity {
             } else {
                 var32 = Math.ffloor(var26 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1667235840);
-                if (get2 == null || var32 >= get2.frames || !false) {
+                if (get2 == null || !(var32 < get2.frames) || !false) {
                     if (var32 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -372,7 +372,7 @@ class DookuManager extends Entity {
                     cd2 = this.cd;
                     var35 = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(1665138688);
-                    if (get2 == null || var35 >= get2.frames || !false) {
+                    if (get2 == null || !(var35 < get2.frames) || !false) {
                         if (var35 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

@@ -304,7 +304,7 @@ class RotatingBall extends en.LevelTrap {
                 } else {
                     var107 = Math.ffloor(var101 * 1000.0) / 1000.0;
                     get2 = e1Cd.fastCheck.get(926941184);
-                    if (get2 == null || var107 >= get2.frames || !false) {
+                    if (get2 == null || !(var107 < get2.frames) || !false) {
                         if (var107 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 e1Cd.cdList.remove(get2);
@@ -385,7 +385,7 @@ class RotatingBall extends en.LevelTrap {
                         cd2 = this.cd;
                         var265 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                         get3 = cd2.fastCheck.get(931135488);
-                        if (get3 == null || var265 >= get3.frames || !false) {
+                        if (get3 == null || !(var265 < get3.frames) || !false) {
                             if (var265 <= 0.0 && get3 != null) {
                                 if (get3 != null) {
                                     cd2.cdList.remove(get3);
@@ -409,7 +409,7 @@ class RotatingBall extends en.LevelTrap {
                         } else {
                             var298 = Math.ffloor(var289 * 1000.0) / 1000.0;
                             get4 = cd3.fastCheck.get(1000341504);
-                            if (get4 == null || var298 >= get4.frames || !false) {
+                            if (get4 == null || !(var298 < get4.frames) || !false) {
                                 if (var298 <= 0.0 && get4 != null) {
                                     if (get4 != null) {
                                         cd3.cdList.remove(get4);

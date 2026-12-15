@@ -293,7 +293,7 @@ class SoreLooser extends en.Mob {
         var arg0Cd3: tool.Cooldown = this.cd;
         var var103: Float = Math.ffloor(this.teleJump.infos.lockAiAfter * 0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = arg0Cd3.fastCheck.get(65011712);
-        if (get4 == null || var103 >= get4.frames || !false) {
+        if (get4 == null || !(var103 < get4.frames) || !false) {
             if (var103 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     arg0Cd3.cdList.remove(get4);

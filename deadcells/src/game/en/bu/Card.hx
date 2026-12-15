@@ -48,7 +48,7 @@ class Card extends en.Bullet {
             var ammoCd: tool.Cooldown = ammo.cd;
             var var26: Float = Math.ffloor(99999.0 * ammo.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ammoCd.fastCheck.get(371195904);
-            if (get2 == null || var26 >= get2.frames || !false) {
+            if (get2 == null || !(var26 < get2.frames) || !false) {
                 if (var26 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ammoCd.cdList.remove(get2);
@@ -143,7 +143,7 @@ class Card extends en.Bullet {
             var eCd: tool.Cooldown = e.cd;
             var var23: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(1407188992);
-            if (get2 == null || var23 >= get2.frames || !false) {
+            if (get2 == null || !(var23 < get2.frames) || !false) {
                 if (var23 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         eCd.cdList.remove(get2);

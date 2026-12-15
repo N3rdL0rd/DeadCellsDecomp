@@ -401,7 +401,7 @@ class Hammer extends en.Mob {
         var gCd: tool.Cooldown = g.cd;
         var var149: Float = Math.ffloor(cast(propsTriggerDelay, Float) * var141 * g.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || var149 >= get2.frames || !false) {
+        if (get2 == null || !(var149 < get2.frames) || !false) {
             if (var149 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     gCd.cdList.remove(get2);

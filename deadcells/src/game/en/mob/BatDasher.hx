@@ -29,7 +29,7 @@ class BatDasher extends en.mob.Bat {
         var cd2: tool.Cooldown = this.cd;
         var var29: Float = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(136314880);
-        if (get2 == null || var29 >= get2.frames || !false) {
+        if (get2 == null || !(var29 < get2.frames) || !false) {
             if (var29 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -137,7 +137,7 @@ class BatDasher extends en.mob.Bat {
         var cd3: tool.Cooldown = this.cd;
         var var39: Float = Math.ffloor((2.0 + Math.random()) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(136314880);
-        if (get2 == null || var39 >= get2.frames || !false) {
+        if (get2 == null || !(var39 < get2.frames) || !false) {
             if (var39 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -171,7 +171,7 @@ class BatDasher extends en.mob.Bat {
             var cd4: tool.Cooldown = this.cd;
             var var86: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(2128609280);
-            if (get3 == null || var86 >= get3.frames || !false) {
+            if (get3 == null || !(var86 < get3.frames) || !false) {
                 if (var86 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd4.cdList.remove(get3);
@@ -240,7 +240,7 @@ class BatDasher extends en.mob.Bat {
         var cd3: tool.Cooldown = this.cd;
         var var38: Float = Math.ffloor((2.0 + Math.random()) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(136314880);
-        if (get2 == null || var38 >= get2.frames || !false) {
+        if (get2 == null || !(var38 < get2.frames) || !false) {
             if (var38 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -272,7 +272,7 @@ class BatDasher extends en.mob.Bat {
         var cd4: tool.Cooldown = this.cd;
         var var83: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(2128609280);
-        if (get3 == null || var83 >= get3.frames || !false) {
+        if (get3 == null || !(var83 < get3.frames) || !false) {
             if (var83 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd4.cdList.remove(get3);
@@ -324,7 +324,7 @@ class BatDasher extends en.mob.Bat {
         var cd2: tool.Cooldown = this.cd;
         var var52: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2130706432);
-        if (get2 == null || var52 >= get2.frames || !false) {
+        if (get2 == null || !(var52 < get2.frames) || !false) {
             if (var52 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -505,7 +505,7 @@ class BatDasher extends en.mob.Bat {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1730150400);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -595,7 +595,7 @@ class BatDasher extends en.mob.Bat {
                 cd2 = this.cd;
                 var62 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1730150400);
-                if (get2 == null || var62 >= get2.frames || !false) {
+                if (get2 == null || !(var62 < get2.frames) || !false) {
                     if (var62 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -671,7 +671,7 @@ class BatDasher extends en.mob.Bat {
                         cd4 = this.cd;
                         var233 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
                         get4 = cd4.fastCheck.get(136314880);
-                        if (get4 == null || var233 >= get4.frames || !false) {
+                        if (get4 == null || !(var233 < get4.frames) || !false) {
                             if (var233 <= 0.0 && get4 != null) {
                                 if (get4 != null) {
                                     cd4.cdList.remove(get4);
@@ -691,7 +691,7 @@ class BatDasher extends en.mob.Bat {
                         cd5 = this.cd;
                         var262 = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
                         get5 = cd5.fastCheck.get(2132803584);
-                        if (get5 == null || var262 >= get5.frames || !false) {
+                        if (get5 == null || !(var262 < get5.frames) || !false) {
                             if (var262 <= 0.0 && get5 != null) {
                                 if (get5 != null) {
                                     cd5.cdList.remove(get5);
@@ -711,7 +711,7 @@ class BatDasher extends en.mob.Bat {
                         cd6 = this.cd;
                         var291 = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
                         get6 = cd6.fastCheck.get(1730150400);
-                        if (get6 == null || var291 >= get6.frames || !false) {
+                        if (get6 == null || !(var291 < get6.frames) || !false) {
                             if (var291 <= 0.0 && get6 != null) {
                                 if (get6 != null) {
                                     cd6.cdList.remove(get6);
@@ -744,7 +744,7 @@ class BatDasher extends en.mob.Bat {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1719664640);
-        if (get2 == null || var19 >= get2.frames || !false) {
+        if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -821,7 +821,7 @@ class BatDasher extends en.mob.Bat {
                 } else {
                     var88 = Math.ffloor(var82 * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(var79);
-                    if (get2 == null || var88 >= get2.frames || !false) {
+                    if (get2 == null || !(var88 < get2.frames) || !false) {
                         if (var88 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);

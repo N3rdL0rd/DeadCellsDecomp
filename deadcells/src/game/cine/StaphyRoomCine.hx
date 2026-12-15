@@ -139,7 +139,7 @@ class StaphyRoomCine extends GameCinematic {
         var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
         var var20: Float = Math.ffloor(99999.0 * this.lilStaphy.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = lilStaphyCd.fastCheck.get(517996544);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     lilStaphyCd.cdList.remove(get2);
@@ -162,7 +162,7 @@ class StaphyRoomCine extends GameCinematic {
         var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
         var var20: Float = Math.ffloor(99999.0 * this.lilStaphy.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = lilStaphyCd.fastCheck.get(490733568);
-        if (get2 == null || var20 >= get2.frames || !false) {
+        if (get2 == null || !(var20 < get2.frames) || !false) {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     lilStaphyCd.cdList.remove(get2);

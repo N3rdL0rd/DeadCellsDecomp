@@ -42,7 +42,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
             var cd2: tool.Cooldown = this.cd;
             var var74: Float = Math.ffloor(cast(waitTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(786432000);
-            if (get2 == null || var74 >= get2.frames || !false) {
+            if (get2 == null || !(var74 < get2.frames) || !false) {
                 if (var74 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -136,7 +136,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
             var cd2: tool.Cooldown = this.cd;
             var var143: Float = Math.ffloor(respawnTime * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(834666496);
-            if (get2 == null || var143 >= get2.frames || !false) {
+            if (get2 == null || !(var143 < get2.frames) || !false) {
                 if (var143 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -177,7 +177,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1623195648);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

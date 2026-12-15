@@ -199,7 +199,7 @@ class HomonFountain extends en.Interactive {
         } else {
             var var91: Float = Math.ffloor(var86 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1157627904);
-            if (get2 == null || var91 >= get2.frames || !false) {
+            if (get2 == null || !(var91 < get2.frames) || !false) {
                 if (var91 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -228,7 +228,7 @@ class HomonFountain extends en.Interactive {
         } else {
             var var142: Float = Math.ffloor(var135 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(1159725056);
-            if (get3 == null || var142 >= get3.frames || !false) {
+            if (get3 == null || !(var142 < get3.frames) || !false) {
                 if (var142 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd4.cdList.remove(get3);
@@ -257,7 +257,7 @@ class HomonFountain extends en.Interactive {
         } else {
             var var191: Float = Math.ffloor(var184 * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1161822208);
-            if (get4 == null || var191 >= get4.frames || !false) {
+            if (get4 == null || !(var191 < get4.frames) || !false) {
                 if (var191 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd3.cdList.remove(get4);

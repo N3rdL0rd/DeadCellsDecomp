@@ -44,7 +44,7 @@ class GroundPart extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var79: Float = Math.ffloor(Math.random() * 0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(400556032);
-        if (get2 == null || var79 >= get2.frames || !false) {
+        if (get2 == null || !(var79 < get2.frames) || !false) {
             if (var79 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -65,7 +65,7 @@ class GroundPart extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var var108: Float = Math.ffloor((10.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-            if (get3 == null || var108 >= get3.frames || !false) {
+            if (get3 == null || !(var108 < get3.frames) || !false) {
                 if (var108 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -86,7 +86,7 @@ class GroundPart extends Entity {
             var cd4: tool.Cooldown = this.cd;
             var var141: Float = Math.ffloor((0.5 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(132120576);
-            if (get4 == null || var141 >= get4.frames || !false) {
+            if (get4 == null || !(var141 < get4.frames) || !false) {
                 if (var141 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -233,7 +233,7 @@ class GroundPart extends Entity {
             } else {
                 var44 = Math.ffloor(var40 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(var39);
-                if (get2 == null || var44 >= get2.frames || !false) {
+                if (get2 == null || !(var44 < get2.frames) || !false) {
                     if (var44 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -315,7 +315,7 @@ class GroundPart extends Entity {
             } else {
                 var44 = Math.ffloor(var37 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(404750336);
-                if (get2 == null || var44 >= get2.frames || !false) {
+                if (get2 == null || !(var44 < get2.frames) || !false) {
                     if (var44 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -461,7 +461,7 @@ class GroundPart extends Entity {
             } else {
                 var100 = Math.ffloor(var94 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(406847488);
-                if (get2 == null || var100 >= get2.frames || !false) {
+                if (get2 == null || !(var100 < get2.frames) || !false) {
                     if (var100 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

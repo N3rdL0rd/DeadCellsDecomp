@@ -1583,7 +1583,7 @@ class ItemAltar extends en.Interactive {
             } else {
                 var53 = Math.ffloor(var46 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(610271232);
-                if (get2 == null || var53 >= get2.frames || !false) {
+                if (get2 == null || !(var53 < get2.frames) || !false) {
                     if (var53 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

@@ -936,7 +936,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         } else {
             var var23: Float = Math.ffloor(var20 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1734344704);
-            if (get2 == null || var23 >= get2.frames || !false) {
+            if (get2 == null || !(var23 < get2.frames) || !false) {
                 if (var23 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -968,7 +968,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1730150400);
-        if (get2 == null || var24 >= get2.frames || !false) {
+        if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1061,7 +1061,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 var65 = Math.ffloor(var58 * e.cd.baseFps * 1000.0) / 1000.0;
                 fastCheck2 = eCd.fastCheck;
                 get2 = eCd.fastCheck.get(369098752);
-                if (get2 == null || var65 >= get2.frames || !false) {
+                if (get2 == null || !(var65 < get2.frames) || !false) {
                     if (var65 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);

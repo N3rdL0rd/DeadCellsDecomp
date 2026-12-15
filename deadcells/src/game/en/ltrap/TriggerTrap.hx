@@ -224,7 +224,7 @@ class TriggerTrap extends en.LevelTrap {
         var cd2: tool.Cooldown = this.cd;
         var var31: Float = Math.ffloor(0.32 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(924844032);
-        if (get2 == null || var31 >= get2.frames || !false) {
+        if (get2 == null || !(var31 < get2.frames) || !false) {
             if (var31 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -375,7 +375,7 @@ class TriggerTrap extends en.LevelTrap {
                     } else {
                         var119 = Math.ffloor(var114 * 1000.0) / 1000.0;
                         get2 = e1Cd.fastCheck.get(926941184);
-                        if (get2 == null || var119 >= get2.frames || !false) {
+                        if (get2 == null || !(var119 < get2.frames) || !false) {
                             if (var119 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     e1Cd.cdList.remove(get2);
@@ -449,7 +449,7 @@ class TriggerTrap extends en.LevelTrap {
                             cd2 = this.cd;
                             var248 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                             get3 = cd2.fastCheck.get(931135488);
-                            if (get3 == null || var248 >= get3.frames || !false) {
+                            if (get3 == null || !(var248 < get3.frames) || !false) {
                                 if (var248 <= 0.0 && get3 != null) {
                                     if (get3 != null) {
                                         cd2.cdList.remove(get3);
@@ -520,7 +520,7 @@ class TriggerTrap extends en.LevelTrap {
                                 cd3 = this.cd;
                                 var412 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
                                 get4 = cd3.fastCheck.get(931135488);
-                                if (get4 == null || var412 >= get4.frames || !false) {
+                                if (get4 == null || !(var412 < get4.frames) || !false) {
                                     if (var412 <= 0.0 && get4 != null) {
                                         if (get4 != null) {
                                             cd3.cdList.remove(get4);
@@ -600,7 +600,7 @@ class TriggerTrap extends en.LevelTrap {
             } else {
                 var64 = Math.ffloor(var59 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(929038336);
-                if (get2 == null || var64 >= get2.frames || !false) {
+                if (get2 == null || !(var64 < get2.frames) || !false) {
                     if (var64 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
