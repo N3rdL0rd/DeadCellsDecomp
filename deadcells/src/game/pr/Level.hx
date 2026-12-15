@@ -1777,15 +1777,9 @@ import ui.hud.MiniMap;
     }
 
     public function initRender(): Void {
-        var var9: ((Dynamic, Dynamic) -> Int);
         this.lDisp.render();
         var flasks: Array<en.deco.CellFlask> = pr.Level.inlineL41(this.entitiesByClass, 8566);
-        if (((a, b) -> b.cy - a.cy) == null) {
-            var9 = null;
-        } else {
-            var9 = (a, b) -> b.cy - a.cy;
-        }
-        flasks.sort(var9);
+        flasks.sort((a, b) -> b.cy - a.cy);
         for (f in flasks) {
             f.ySort();
         }
@@ -2326,13 +2320,10 @@ import ui.hud.MiniMap;
     }
 
     public function getRunningPowers(pc: Class<Dynamic>, owner: Entity, inventItem: tool.InventItem, ret: Array<Power>): Array<Dynamic> {
-        var var9: Int;
         var i: Int = 0;
         for (p in this.powers) {
             if (Std.is(p, pc) && p.owner == owner && (inventItem == null || p.item == inventItem)) {
-                var9 = i;
-                i++;
-                ret[var9] = p;
+                ret[i++] = p;
             }
         }
         ret.resize(i);

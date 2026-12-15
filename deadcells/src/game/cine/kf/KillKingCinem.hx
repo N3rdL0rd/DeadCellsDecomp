@@ -89,22 +89,15 @@ class KillKingCinem extends KeyframesCinematic {
     }
 
     public override function onEnd(): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
         if (this.music != null) {
             this.music.stop();
         }
         this.endMask.set_visible(true);
-        var tw2: Tweenie = Main.ME.tw;
-        var var9: (Void -> Dynamic) = () -> this.endMask.alpha;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, cast 0, 1.0, 1500.0);
+        var _tween: Tween = Main.ME.tw.create_(function(): Dynamic {
+            return this.endMask.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.endMask.alpha = cast(_setV, Float);
+        }, cast 0, 1.0, null, 1500.0);
         _tween.end(function() {
         this.destroyed = true;
         var c: Credits = new Credits(EndRunKind.KingKilled);

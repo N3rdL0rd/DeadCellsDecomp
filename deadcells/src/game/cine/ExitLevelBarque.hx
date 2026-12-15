@@ -104,29 +104,16 @@ class ExitLevelBarque extends GameCinematic {
     }
 
     public function goToDx(targetDx: Float, inTimeS: Float): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var var17: (Void -> Void);
-        var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = () -> this.commonDx;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> this.commonDx = cast(_setV, Float);
-        var9 = var8;
-        var _tween: Tween = tw2.create_(var7, var9, this.commonDx, targetDx, TType.TEaseIn, inTimeS * 1000.0);
-        var twDx: Tween = _tween;
-        var var18: (Void -> Float) = function(): Float {
-        this.hero.dx = this.commonDx;
-        var arg0Barque: en.inter.exit.FisherBarqueExit = this.barque;
-        var arg0CommonDx: Float = this.commonDx;
-        arg0Barque.dx = arg0CommonDx;
-        return arg0CommonDx;
-    };
-        var17 = var18;
-        _tween.onUpdate = var17;
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.commonDx;
+        }, function(_setV: Dynamic): Void {
+            this.commonDx = cast(_setV, Float);
+        }, this.commonDx, targetDx, TType.TEaseIn, inTimeS * 1000.0);
+        _tween.onUpdate = function(): Float {
+            this.hero.dx = this.commonDx;
+            this.barque.dx = this.commonDx;
+            return this.commonDx;
+        };
     }
 
     public function heroJumpDown(hero: en.Hero): Void {
@@ -143,7 +130,8 @@ class ExitLevelBarque extends GameCinematic {
             heroCd.fastCheck.remove(get2.k);
         }
         hero.dy = -0.1;
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump_down.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var curLevelLAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
+        curLevelLAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump_down.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         hero.ignoreGround = { cx: hero.cx, untilY: hero.cy + 2 };
         hero.collisionMode = CollisionMode.Normal;
     }

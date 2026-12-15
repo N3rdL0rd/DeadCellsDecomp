@@ -393,12 +393,7 @@ class MajorItemFound extends GameCinematic {
     public override function update(): Void {
         super.update();
         if (this.cd.fastCheck.exists(192937984)) {
-            var icon2: Icon = this.icon;
-            var var7: Float = 0.5 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            var iconYr2: Float = this.iconYr;
-            var var9: Float = Math.random() * 0.1;
-            var9 *= Std.random(2) * 2 - 1;
-            icon2.setCenterRatio(var7, iconYr2 + var9);
+            this.icon.setCenterRatio(0.5 + Math.random() * 0.1 * (Std.random(2) * 2 - 1), this.iconYr + Math.random() * 0.1 * (Std.random(2) * 2 - 1));
         } else {
             this.icon.setCenterRatio(0.5, this.iconYr);
         }

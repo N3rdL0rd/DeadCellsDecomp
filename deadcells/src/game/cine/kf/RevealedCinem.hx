@@ -78,19 +78,13 @@ class RevealedCinem extends KeyframesCinematic {
     }
 
     public override function onEnd(): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
         this.endMask.set_visible(true);
         var tw2: Tweenie = Main.ME.tw;
-        var var8: (Void -> Dynamic) = () -> this.endMask.alpha;
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var11 = var10;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, cast 0, 1.0, 1500.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic {
+            return this.endMask.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.endMask.alpha = cast(_setV, Float);
+        }, cast 0, 1.0, 1500.0);
         _tween.end(function() {
         this.destroyed = true;
         new Revealed();

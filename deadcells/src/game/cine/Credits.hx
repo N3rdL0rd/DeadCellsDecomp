@@ -194,7 +194,7 @@ class Section extends h2d.Flow {
 class Credits extends GameCinematic {
     public static var ROLES: Array<String> = ["Producer", "Executive producer", "Co-producer", "Director", "Line producer", "Second unit director", "Music director", "Line producer", "Production assistant", "Production manager", "Assistant production manager", "Unit manager", "Senior Trainee", "Production coordinator", "First assistant director", "Second assistant director", "Production accountant", "Location manager", "Assistant location manager", "Location scout", "Unit publicist", "Legal counsel", "Script supervisor", "Casting director", "Director of photography", "Camera operator", "First assistant camera", "Second assistant camera", "Digital imaging technician", "Special effects", "Marketing", "Gaffer", "Best employee of the month", "Lighting technician"];
     public static var FIRST_NAMES: Array<String> = ["John", "Mickael", "Jonathan", "Kenny", "Steve", "Donovan", "Thomas", "Russell", "Oliver", "Sebastian", "David", "Douglas", "Brad", "Ken", "Ben", "Brenda", "Kelly", "Barbara", "Julia", "Laura", "Dorothy", "Karen", "Linda", "Meagan", "Deborah", "Marilyn"];
-    public static var LAST_NAME_SUFFIXES: Array<Dynamic> = ["son", "land", "king", "hoff"];
+    public static var LAST_NAME_SUFFIXES: Array<String> = ["son", "land", "king", "hoff"];
     public static var _uniq: Int = 0;
     public static var DP_BACKGROUND: Int = Credits._uniq++;
     public static var DP_CONTENT: Int = Credits._uniq++;

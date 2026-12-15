@@ -85,23 +85,16 @@ class KeyframesCinematic extends GameCinematic {
     }
 
     public function next(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
         var kf: h2d.KeyFrames;
         this.setZoom(1.0);
         this.zoomPt.xr = 0.5;
         this.zoomPt.yr = 0.5;
         this.shake = 0.0;
-        var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.shake;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.shake = cast(_setV, Float);
-        var8 = var7;
-        tw2.terminate_(var6, var8, false);
+        this.tw.terminate_(function(): Dynamic {
+            return this.shake;
+        }, function(_setV: Dynamic): Void {
+            this.shake = cast(_setV, Float);
+        }, false);
         this.cur++;
         if (this.repeatId >= 0) {
             this.cur = this.repeatId;
@@ -110,8 +103,7 @@ class KeyframesCinematic extends GameCinematic {
             this.onEnd();
             return;
         }
-        var kfsLength: Int = this.kfs.length;
-        for (i in 0...kfsLength) {
+        for (i in 0...this.kfs.length) {
             kf = this.kfs[i];
             kf.pause = this.cur != i || this.paused;
             kf.set_visible(this.cur == i);
@@ -126,36 +118,21 @@ class KeyframesCinematic extends GameCinematic {
     }
 
     public function setZoom(z: Float): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
         this.zoom = z;
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.zoom;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (_setV) -> this.zoom = cast(_setV, Float);
-        var7 = var6;
-        tw2.terminate_(var5, var7, false);
+        this.tw.terminate_(function(): Dynamic {
+            return this.zoom;
+        }, function(_setV: Dynamic): Void {
+            this.zoom = cast(_setV, Float);
+        }, false);
         this.onResize();
     }
 
     public function zoomTo(z: Float, sec: Float, tween: TType): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.zoom = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = tw2.create_(var8, var10, null, z, tween, sec * 1000.0);
-        _tween.onUpdate = this.onResize;
+        this.tw.create_(function(): Dynamic {
+            return this.zoom;
+        }, function(_setV: Dynamic): Void {
+            this.zoom = cast(_setV, Float);
+        }, null, z, tween, sec * 1000.0).onUpdate = this.onResize;
     }
 
     public override function onResize(): Void {

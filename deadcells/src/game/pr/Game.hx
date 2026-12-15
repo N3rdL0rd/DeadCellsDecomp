@@ -603,7 +603,7 @@ class Game extends Process implements hxbit.Serializable {
             } else {
                 var41 = Math.ffloor(var37 * 1000.0) / 1000.0;
                 get2 = heroCd.fastCheck.get(817889280);
-                if (get2 == null || var41 >= get2.frames || !false) {
+                if (get2 == null || !(var41 < get2.frames) || !false) {
                     if (var41 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             heroCd.cdList.remove(get2);

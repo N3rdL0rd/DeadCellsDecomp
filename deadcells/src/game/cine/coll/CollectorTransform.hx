@@ -42,21 +42,15 @@ class CollectorTransform extends KeyframesCinematic {
     }
 
     public override function onEnd(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         if (this.music != null) {
             this.music.stop();
         }
         var tw2: Tweenie = Main.ME.tw;
-        var var7: (Void -> Dynamic) = () -> this.endMask.alpha;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, cast 0, 1.0, 500.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic {
+            return this.endMask.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.endMask.alpha = cast(_setV, Float);
+        }, cast 0, 1.0, 500.0);
         _tween.end(function() {
         this.destroyed = true;
         if (this.endCb != null) {

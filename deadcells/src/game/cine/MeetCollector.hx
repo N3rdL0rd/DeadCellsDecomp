@@ -74,22 +74,15 @@ class MeetCollector extends GameCinematic {
     }
 
     public function onComplete(): Void {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
         this.bars = 0.0;
         super.closeAllSays();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var11: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var11 == null) {
-            var12 = null;
-        } else {
-            var12 = () -> cast(var11(), Float);
-        }
-        var var13: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var14 = var13;
-        tw2.create_(var12, var14, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic {
+            return curLevelViewport.zoom;
+        }, function(var1: Dynamic): Void {
+            curLevelViewport.set_zoom(cast(var1, Float));
+        }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         pr.Game.ME.user.story.incNpcProgress(NpcId.Collector);
         new CollectorPanel(this.coll);
     }
