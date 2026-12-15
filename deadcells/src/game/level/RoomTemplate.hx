@@ -554,61 +554,6 @@ class RoomTemplate {
         }
     }
 
-    public static function getCellType(v: Int): ColType {
-        switch (v) {
-            case 0:
-                return ColType.Empty;
-            case 1:
-                return ColType.Plain;
-            case 2:
-                return ColType.OneWay;
-            case 3:
-                return ColType.Ladder;
-            case 4:
-                return ColType.Invisible;
-            case 5:
-                return ColType.RollZone;
-            case 6:
-                return ColType.SlopeRight;
-            case 7:
-                return ColType.SlopeLeft;
-            default:
-                throw "Invalid cell type: #" + v;
-        }
-    }
-
-    public static function getTemplate(dat: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }, flip: Null<Bool> = false, flipLink: Null<Bool> = false): RoomTemplate {
-        return new RoomTemplate(dat, flip, flipLink);
-    }
-
-    public static function getMap(all: Array<RoomTemplate>): haxe.Constraints.IMap<Dynamic, Dynamic> {
-        var grp: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; };
-        var datGroup: Int;
-        var tpls: Array<RoomTemplate>;
-        var m: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.IntMap<Dynamic>();
-        for (tpl in all) {
-            if (!tpl.dat.active) {
-                continue;
-            }
-            grp = m.get(tpl.dat.group);
-            if (grp == null) {
-                datGroup = tpl.dat.group;
-                grp = new haxe.ds.StringMap<Dynamic>();
-                m.set(datGroup, grp);
-            }
-            tpls = grp.get(tpl.dat.type);
-            if (tpls == null) {
-                if (tpl.dat.type == null) {
-                    throw "Null type on template " + tpl.dat.id;
-                }
-                tpls = ([] : Array<RoomTemplate>);
-                grp.set(tpl.dat.type, tpls);
-            }
-            tpls.push(tpl);
-        }
-        return m;
-    }
-
     public static function parseAll(ltick: (Void -> Void)): Array<RoomTemplate> {
         var template: RoomTemplate;
         var template2: RoomTemplate;
@@ -639,6 +584,61 @@ class RoomTemplate {
         }
         var end: Float = Sys.time();
         return RoomTemplate.ALL;
+    }
+
+    public static function getMap(all: Array<RoomTemplate>): haxe.Constraints.IMap<Dynamic, Dynamic> {
+        var grp: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; };
+        var datGroup: Int;
+        var tpls: Array<RoomTemplate>;
+        var m: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.IntMap<Dynamic>();
+        for (tpl in all) {
+            if (!tpl.dat.active) {
+                continue;
+            }
+            grp = m.get(tpl.dat.group);
+            if (grp == null) {
+                datGroup = tpl.dat.group;
+                grp = new haxe.ds.StringMap<Dynamic>();
+                m.set(datGroup, grp);
+            }
+            tpls = grp.get(tpl.dat.type);
+            if (tpls == null) {
+                if (tpl.dat.type == null) {
+                    throw "Null type on template " + tpl.dat.id;
+                }
+                tpls = ([] : Array<RoomTemplate>);
+                grp.set(tpl.dat.type, tpls);
+            }
+            tpls.push(tpl);
+        }
+        return m;
+    }
+
+    public static function getTemplate(dat: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }, flip: Null<Bool> = false, flipLink: Null<Bool> = false): RoomTemplate {
+        return new RoomTemplate(dat, flip, flipLink);
+    }
+
+    public static function getCellType(v: Int): ColType {
+        switch (v) {
+            case 0:
+                return ColType.Empty;
+            case 1:
+                return ColType.Plain;
+            case 2:
+                return ColType.OneWay;
+            case 3:
+                return ColType.Ladder;
+            case 4:
+                return ColType.Invisible;
+            case 5:
+                return ColType.RollZone;
+            case 6:
+                return ColType.SlopeRight;
+            case 7:
+                return ColType.SlopeLeft;
+            default:
+                throw "Invalid cell type: #" + v;
+        }
     }
 
     public function addHLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Dynamic>): Void {

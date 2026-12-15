@@ -1410,7 +1410,7 @@ class LoreManager implements hxbit.Serializable {
                     this.gc.cm.__add(() -> events.remove(event), 0, null);
                 case LE_Pause(t):
                     this.gc.cm.__add(() -> {
-        var var5: (Void -> Void) = (__anon_32545).bind(this.gc.signal);
+        var var5: (Void -> Void) = () -> __anon_32545(this.gc.signal);
         this.level.delayer.addS(null, var5, t);
         return;
     }, 0, null);

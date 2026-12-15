@@ -992,7 +992,7 @@ class Cliff extends DynamicBiomeDisp {
                 arraySplice2 = cast(this.rng.arraySplice((cast lighted : Array<Dynamic>)), Bool);
                 prefix = (hasCeiling ? "roof" : "wall");
                 suffix = (!hasCeiling && !arraySplice2 ? "Broken" : "");
-                this.addCompositeTile('cuves/${prefix}CuveSmall$suffix', px, py, null, null, null, 0.5, 0.0, 262144, null, null, (__anon_32803).bind(__ClosureCtx_18435.Ctx(this, globalCuveId, placedLightedCuves, var735, cx, hasCeiling, !arraySplice2), _, _, _, _, _, _, _, _));
+                this.addCompositeTile('cuves/${prefix}CuveSmall$suffix', px, py, null, null, null, 0.5, 0.0, 262144, null, null, (__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Int, __lam4: Float, __lam5: Float, __lam6: Float, __lam7: Float) -> __anon_32803(__ClosureCtx_18435.Ctx(this, globalCuveId, placedLightedCuves, var735, cx, hasCeiling, !arraySplice2), __lam0, __lam1, __lam2, __lam3, __lam4, __lam5, __lam6, __lam7));
             }
         }
     }
@@ -1532,7 +1532,7 @@ class Cliff extends DynamicBiomeDisp {
                 spriteName = spriteName + "Small";
             }
         }
-        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (__anon_32810).bind(__ClosureCtx_18452.Ctx(cx, cy, this), _, _, _, _, _, _, _, _), null, null, null);
+        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Int, __lam4: Float, __lam5: Float, __lam6: Float, __lam7: Float) -> __anon_32810(__ClosureCtx_18452.Ctx(cx, cy, this), __lam0, __lam1, __lam2, __lam3, __lam4, __lam5, __lam6, __lam7), null, null, null);
     }
 
     public override function renderOneWay(cx: Int, cy: Int, leftCorner: Bool, rightCorner: Bool, isLadder: Bool): Void {

@@ -4077,7 +4077,7 @@ class BiomeDisp extends LevelDisp {
         super.addDecoLight(px, py - t.height, "Candle");
     }
 
-    public function isHole(r: Room, cx: Int, cy: Int, holeGrid: Array<Dynamic>): Bool {
+    public function isHole(r: Room, cx: Int, cy: Int, holeGrid: Array<Bool>): Bool {
         var tx: Int = cx - r.x;
         var ty: Int = cy - r.y;
         if (tx < 0 || tx >= r.wid || ty < 0 || ty >= r.hei) {
@@ -4163,7 +4163,7 @@ class BiomeDisp extends LevelDisp {
         for (cy in r.y...var96) {
             var100 = r.x + r.wid;
             for (cx in r.x...var100) {
-                if (!this.isHole(r, cx, cy, holeGrid)) {
+                if (!this.isHole(r, cx, cy, cast holeGrid)) {
                     continue;
                 }
                 lmap4 = this.lmap;
@@ -4191,11 +4191,11 @@ class BiomeDisp extends LevelDisp {
             this.addHoleBackground(r, xmin, xmax, ymin, ymax);
         }
         if (stamps) {
-            this.drawHoleStamps(r, holeGrid);
+            this.drawHoleStamps(r, cast holeGrid);
         }
     }
 
-    public function drawHoleStamps(r: Room, hg: Array<Dynamic>): Void {
+    public function drawHoleStamps(r: Room, hg: Array<Bool>): Void {
         var var66: Int;
         var sample: Int;
         var t: h2d.Tile;
@@ -4212,10 +4212,10 @@ class BiomeDisp extends LevelDisp {
             var66 = r.x + r.wid + 1;
             for (cx in r.x...var66) {
                 sample = 0;
-                sample = sample | (this.isHole(r, cx - 1, cy - 1, cast hg) ? 1 : 0);
-                sample = sample | (this.isHole(r, cx, cy - 1, cast hg) ? 1 : 0) << 1;
-                sample = sample | (this.isHole(r, cx - 1, cy, cast hg) ? 1 : 0) << 2;
-                sample = sample | (this.isHole(r, cx, cy, cast hg) ? 1 : 0) << 3;
+                sample = sample | (this.isHole(r, cx - 1, cy - 1, hg) ? 1 : 0);
+                sample = sample | (this.isHole(r, cx, cy - 1, hg) ? 1 : 0) << 1;
+                sample = sample | (this.isHole(r, cx - 1, cy, hg) ? 1 : 0) << 2;
+                sample = sample | (this.isHole(r, cx, cy, hg) ? 1 : 0) << 3;
                 t = null;
                 a = 0.0;
                 switch (sample) {

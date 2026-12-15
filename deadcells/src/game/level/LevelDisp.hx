@@ -2047,7 +2047,8 @@ class LevelDisp extends Process {
 
     public function getLayerConf(layer: String): { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } {
         var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = null;
-        for (e in this.lmap.biome.layers) {
+        var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }> = cast this.lmap.biome.layers;
+        for (e in layers) {
             if (e.layer == layer) {
                 cfg = e;
                 break;

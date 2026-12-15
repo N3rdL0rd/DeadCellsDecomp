@@ -404,9 +404,7 @@ class Prison extends BiomeDisp {
 
     public override function createHoles(r: Room, stamps: Bool, forceHoles: Bool = false, addBackground: Bool = true): Void {
         if (this.biome != "PrisonDepths") {
-            var var14: Int = this.holeCpt + 1;
-            this.holeCpt = var14;
-            if (var14 % 2 != 0) {
+            if (++this.holeCpt % 2 != 0) {
                 return;
             }
         }

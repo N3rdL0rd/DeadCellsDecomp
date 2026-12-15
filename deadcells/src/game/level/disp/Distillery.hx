@@ -478,7 +478,7 @@ class Distillery extends BiomeDisp {
                 if (hasCeiling && hasGround) {
                     var262 = var54.x + var54.wid * 0.5;
                     py = [var54.y * 24];
-                    placeTile = (__anon_32908).bind(__ClosureCtx_18527.Ctx(this, var262 * 24.0, py), _);
+                    placeTile = (__lam0: String) -> __anon_32908(__ClosureCtx_18527.Ctx(this, var262 * 24.0, py), __lam0);
                     count = Math.floor((var54.hei - 2) / 3.0);
                     diff = var54.hei - 2 - count * 3;
                     placeTile("columnTileTop");

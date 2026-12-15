@@ -182,11 +182,11 @@ class LootGen {
     }
 
     public static function isDualWeapon(item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }): Bool {
-        for (tag in item.tags) {
-            if (tag.tag != "DualWeaponBase" && tag.tag != "DualWeaponOffhand") {
-                continue;
+        var tags: Array<{ var tag: String; }> = cast item.tags;
+        for (tag in tags) {
+            if (tag.tag == "DualWeaponBase" || tag.tag == "DualWeaponOffhand") {
+                return true;
             }
-            return true;
         }
         return false;
     }
@@ -4301,7 +4301,7 @@ class LootGen {
                 var1291 = cast null;
                 rlist = new RandList(rseedRandom, cast var1291);
                 var100 = __ClosureCtx_18048.Ctx(this, items);
-                var99 = (__anon_32435).bind(var100);
+                var99 = () -> __anon_32435(var100);
                 rlist.add(var99, 1);
                 if (room.rType != "Entrance") {
                     rlist.add((function(): Void { __anon_32436(this, items); }), 1);
@@ -5333,11 +5333,11 @@ class LootGen {
                 var2533 = cast null;
                 rlist1 = new RandList(rseedRandom2, cast var2533);
                 var128 = __ClosureCtx_18053.Ctx(lootRooms, this, existingScrollRooms, canHostScroll, i);
-                var127 = (__anon_32439).bind(var128);
+                var127 = () -> __anon_32439(var128);
                 rlist1.add(var127, 60);
                 if (scrollMobs.length > 0) {
                     var129 = __ClosureCtx_18056.Ctx(this, existingScrollRooms, scrollMobs, scrollMobsCount, i);
-                    var2539 = (__anon_32441).bind(var129);
+                    var2539 = () -> __anon_32441(var129);
                     if (scrollMobsCount[0] == 0) {
                         var2548 = 5;
                     } else {
@@ -13534,7 +13534,7 @@ class LootGen {
     }
 
     public static function __anon_32454(selectedGroup: String, __cx1: level.LootGen, tier: Int): (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) {
-        return (__anon_32455).bind(__ClosureCtx_18103.Ctx(selectedGroup, tier, __cx1), _);
+        return (__lam0: { var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> __anon_32455(__ClosureCtx_18103.Ctx(selectedGroup, tier, __cx1), __lam0);
     }
 
     public static function __anon_32455(tier: __ClosureCtx_18103, selectedGroup: { var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }): Bool {

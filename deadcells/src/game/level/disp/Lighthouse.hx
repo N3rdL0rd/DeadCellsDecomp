@@ -1405,9 +1405,9 @@ class Lighthouse extends DynamicBiomeDisp {
         super.decorateLevel();
         this.manager = (pr.Level.inlineL41(this.level.entitiesByClass, 26020) : Array<Dynamic>)[0];
         if (this.manager != null && !pr.Game.ME.isBossRush()) {
-            var var35: (Void -> Void) = (__anon_33068).bind(this.setSmogGradientBossFightMode);
+            var var35: (Void -> Void) = () -> __anon_33068(this.setSmogGradientBossFightMode);
             this.manager.onBossFightCinematicStarted = var35;
-            var var36: (Void -> Void) = (__anon_33069).bind(this.setSmogGradientBossFightMode);
+            var var36: (Void -> Void) = () -> __anon_33069(this.setSmogGradientBossFightMode);
             this.manager.onBossFightRoomLeft = var36;
         }
         this.initFire();
