@@ -837,7 +837,7 @@ class AttachmentTimeline implements spine.Timeline {
 
     public function new(frameCount: Int) {
         this.slotIndex = 0;
-        var var22: Int = frameCount;
+        var var22: Int = Std.int(frameCount);
         var var4: Array<Float> = ([] : Array<Float>);
         if (frameCount > 0) {
             var var25: Int = var4.length;
@@ -853,8 +853,8 @@ class AttachmentTimeline implements spine.Timeline {
             }
         }
         this.frames = var4;
-        var var27: Int = frameCount;
-        var var14: Array<String> = [];
+        var var27: Int = Std.int(frameCount);
+        var var14: Array<Dynamic> = [];
         if (frameCount != 0) {
             var length2: Int = var14.length;
             if (var27 < length2) {
@@ -944,7 +944,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
         var var44: Array<Float>;
         this.slotIndex = 0;
         super(frameCount);
-        var var23: Int = frameCount;
+        var var23: Int = Std.int(frameCount);
         var var4: Array<Float> = ([] : Array<Float>);
         if (frameCount > 0) {
             var var26: Int = var4.length;
@@ -960,7 +960,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
             }
         }
         this.frames = var4;
-        var var28: Int = frameCount;
+        var var28: Int = Std.int(frameCount);
         var var14: Array<Array<Float>> = ([] : Array<Array<Float>>);
         if (frameCount > 0) {
             var length2: Int = var14.length;
@@ -972,7 +972,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                 }
             }
         }
-        for (var40 in 0...0) {
+        for (var40 in 0...frameCount) {
             var44 = ([] : Array<Float>);
             var14[var40] = var44;
         }
@@ -1143,7 +1143,7 @@ class EventTimeline implements spine.Timeline {
     public var events: Array<spine.Event>;
 
     public function new(frameCount: Int) {
-        var var2: Int = frameCount;
+        var var2: Int = Std.int(frameCount);
         var var4: Array<Float> = ([] : Array<Float>);
         if (frameCount > 0) {
             var var24: Int = var4.length;
@@ -1159,8 +1159,8 @@ class EventTimeline implements spine.Timeline {
             }
         }
         this.frames = var4;
-        var var26: Int = frameCount;
-        var var14: Array<spine.Event> = [];
+        var var26: Int = Std.int(frameCount);
+        var var14: Array<Dynamic> = [];
         if (frameCount != 0) {
             var length2: Int = var14.length;
             if (var26 < length2) {
@@ -1203,11 +1203,7 @@ class EventTimeline implements spine.Timeline {
         } else {
             var binarySearch2: Int = spine.Animation.binarySearch(frames, lastTime);
             frame = binarySearch2;
-            if ((frame : UInt) >= (frames.length : UInt)) {
-                frameTime = 0.0;
-            } else {
-                frameTime = frames[binarySearch2];
-            }
+            frameTime = frames[binarySearch2];
             while (frame > 0) {
                 var44 = frame - 1;
                 if (frames[var44] != frameTime) {
@@ -1217,7 +1213,7 @@ class EventTimeline implements spine.Timeline {
             }
         }
         while (frame < frameCount) {
-            if (!(time >= frames[frame])) {
+            if (time < frames[frame]) {
                 break;
             }
             firedEvents.push(this.events[frame]);
@@ -1232,7 +1228,7 @@ class DrawOrderTimeline implements spine.Timeline {
 
     public function new(frameCount: Int) {
         var var43: Array<Int>;
-        var var2: Int = frameCount;
+        var var2: Int = Std.int(frameCount);
         var var4: Array<Float> = ([] : Array<Float>);
         if (frameCount > 0) {
             var var26: Int = var4.length;
@@ -1248,7 +1244,7 @@ class DrawOrderTimeline implements spine.Timeline {
             }
         }
         this.frames = var4;
-        var var28: Int = frameCount;
+        var var28: Int = Std.int(frameCount);
         var var14: Array<Array<Int>> = ([] : Array<Array<Int>>);
         if (frameCount > 0) {
             var length2: Int = var14.length;
@@ -1260,7 +1256,7 @@ class DrawOrderTimeline implements spine.Timeline {
                 }
             }
         }
-        for (var39 in 0...0) {
+        for (var39 in 0...frameCount) {
             var43 = ([] : Array<Int>);
             var14[var39] = var43;
         }
@@ -1355,9 +1351,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
                     return;
                 }
                 if (pose == 1) {
-                    constraintMix = constraint.mix;
-                    var39 = (constraint.data.mix - constraint.mix) * alpha;
-                    constraint.mix = constraintMix + var39;
+                    constraint.mix = constraint.mix + (constraint.data.mix - constraint.mix) * alpha;
                     constraint.bendDirection = constraint.data.bendDirection;
                 }
                 break;
@@ -1366,9 +1360,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         }
         if (time >= frames[frames.length - 3]) {
             if (pose == 0) {
-                dataMix = constraint.data.mix;
-                var65 = (frames[frames.length + -2] - constraint.data.mix) * alpha;
-                constraint.mix = dataMix + var65;
+                constraint.mix = constraint.data.mix + (frames[frames.length + -2] - constraint.data.mix) * alpha;
                 if (direction == 1) {
                     var69 = constraint.data.bendDirection;
                 } else {
@@ -1376,9 +1368,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
                 }
                 constraint.bendDirection = var69;
             } else {
-                constraintMix2 = constraint.mix;
-                var89 = (frames[frames.length + -2] - constraint.mix) * alpha;
-                constraint.mix = constraintMix2 + var89;
+                constraint.mix = constraint.mix + (frames[frames.length + -2] - constraint.mix) * alpha;
                 if (direction == 0) {
                     constraint.bendDirection = Std.int(frames[frames.length + -1]);
                 }
@@ -1390,9 +1380,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         var frameTime: Float = frames[frame];
         var percent: Float = super.getCurvePercent(Std.int(frame / 3.0 - 1.0), 1.0 - (time - frameTime) / (frames[frame + -3] - frameTime));
         if (pose == 0) {
-            var dataMix2: Float = constraint.data.mix;
-            var var142: Float = (mix + (frames[frame + 1] - mix) * percent - constraint.data.mix) * alpha;
-            constraint.mix = dataMix2 + var142;
+            constraint.mix = constraint.data.mix + (mix + (frames[frame + 1] - mix) * percent - constraint.data.mix) * alpha;
             if (direction == 1) {
                 var146 = constraint.data.bendDirection;
             } else {
@@ -1400,9 +1388,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
             }
             constraint.bendDirection = var146;
         } else {
-            var constraintMix3: Float = constraint.mix;
-            var var167: Float = (mix + (frames[frame + 1] - mix) * percent - constraint.mix) * alpha;
-            constraint.mix = constraintMix3 + var167;
+            constraint.mix = constraint.mix + (mix + (frames[frame + 1] - mix) * percent - constraint.mix) * alpha;
             if (direction == 0) {
                 constraint.bendDirection = Std.int(frames[frame + -1]);
             }

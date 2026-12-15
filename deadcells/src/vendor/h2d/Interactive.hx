@@ -217,42 +217,42 @@ class Interactive extends h2d.Drawable implements hxd.Interactive {
         return this.scene != null && this.scene.events != null && this.scene.events.currentFocus == this;
     }
 
-    public dynamic function onTextInput(e: hxd.Event): Void {
-    }
-
-    public dynamic function onCheck(e: hxd.Event): Void {
-    }
-
-    public dynamic function onKeyDown(e: hxd.Event): Void {
-    }
-
-    public dynamic function onKeyUp(e: hxd.Event): Void {
-    }
-
-    public dynamic function onFocusLost(e: hxd.Event): Void {
-    }
-
-    public dynamic function onFocus(e: hxd.Event): Void {
-    }
-
-    public dynamic function onWheel(e: hxd.Event): Void {
-    }
-
-    public dynamic function onMove(e: hxd.Event): Void {
-    }
-
-    public dynamic function onClick(e: hxd.Event): Void {
-    }
-
-    public dynamic function onRelease(e: hxd.Event): Void {
-    }
-
-    public dynamic function onPush(e: hxd.Event): Void {
+    public dynamic function onOver(e: hxd.Event): Void {
     }
 
     public dynamic function onOut(e: hxd.Event): Void {
     }
 
-    public dynamic function onOver(e: hxd.Event): Void {
+    public dynamic function onPush(e: hxd.Event): Void {
+    }
+
+    public dynamic function onRelease(e: hxd.Event): Void {
+    }
+
+    public dynamic function onClick(e: hxd.Event): Void {
+    }
+
+    public dynamic function onMove(e: hxd.Event): Void {
+    }
+
+    public dynamic function onWheel(e: hxd.Event): Void {
+    }
+
+    public dynamic function onFocus(e: hxd.Event): Void {
+    }
+
+    public dynamic function onFocusLost(e: hxd.Event): Void {
+    }
+
+    public dynamic function onKeyUp(e: hxd.Event): Void {
+    }
+
+    public dynamic function onKeyDown(e: hxd.Event): Void {
+    }
+
+    public dynamic function onCheck(e: hxd.Event): Void {
+    }
+
+    public dynamic function onTextInput(e: hxd.Event): Void {
     }
 }

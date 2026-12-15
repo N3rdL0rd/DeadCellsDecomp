@@ -309,13 +309,19 @@ class Segment {
             if (this.a.y != s.a.y) {
                 return false;
             }
-            return this.a.x <= s.b.x && this.b.x >= s.a.x;
+            if (this.a.x <= s.b.x && this.b.x >= s.a.x) {
+                return true;
+            }
+            return false;
         }
         if (this.a.x == this.b.x && s.a.x == s.b.x) {
             if (this.a.x != s.a.x) {
                 return false;
             }
-            return this.a.y <= s.b.y && this.b.y >= s.a.y;
+            if (this.a.y <= s.b.y && this.b.y >= s.a.y) {
+                return true;
+            }
+            return false;
         }
         var s1: Segment = this;
         var s2: Segment = s;
@@ -324,7 +330,10 @@ class Segment {
             s2 = this;
             s1 = s;
         }
-        return s1.a.x >= s2.a.x && s2.b.x >= s1.a.x && s2.a.y >= s1.a.y && s1.b.y >= s2.a.y;
+        if (s1.a.x >= s2.a.x && s2.b.x >= s1.a.x && s2.a.y >= s1.a.y && s1.b.y >= s2.a.y) {
+            return true;
+        }
+        return false;
     }
 }
 

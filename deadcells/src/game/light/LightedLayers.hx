@@ -111,10 +111,10 @@ class LightedLayers extends h2d.Layers {
     public var smokeMask: h3d.mat.Texture;
     public var lightVisibility: Visibility;
     public var minScale: Float;
-    public var opaqueTargets: Array<Dynamic>;
-    public var opaqueReflectedTargets: Array<Dynamic>;
-    public var transparentTargets: Array<Dynamic>;
-    public var transparentReflectedTargets: Array<Dynamic>;
+    public var opaqueTargets: Array<h3d.mat.Texture>;
+    public var opaqueReflectedTargets: Array<h3d.mat.Texture>;
+    public var transparentTargets: Array<h3d.mat.Texture>;
+    public var transparentReflectedTargets: Array<h3d.mat.Texture>;
     public var tileOutput: h2d.Tile;
     public var maxWid: Int;
     public var maxHei: Int;
@@ -229,7 +229,7 @@ class LightedLayers extends h2d.Layers {
         if (!h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Feature.MultipleRenderTargets)) {
             throw "no mrt";
         }
-        var initTargetsArray: ((Array<Dynamic>, Int) -> Void) = __anon_33717;
+        var initTargetsArray: ((Array<h3d.mat.Texture>, Int) -> Void) = __anon_33717;
         this.opaqueTargets = new Array();
         this.opaqueReflectedTargets = new Array();
         this.transparentTargets = new Array();
@@ -262,7 +262,7 @@ class LightedLayers extends h2d.Layers {
         var rtFree7: Array<h3d.mat.Texture>;
         var var312: h3d.mat.Texture;
         var rbg: h3d.mat.Texture;
-        var var467: Array<Dynamic>;
+        var var467: Array<h3d.mat.Texture>;
         var rtFree8: Array<h3d.mat.Texture>;
         var newOutput1: h3d.mat.Texture;
         var splatters: h3d.mat.Texture;
@@ -273,9 +273,9 @@ class LightedLayers extends h2d.Layers {
         var newOutput: h3d.mat.Texture;
         var var108: h3d.mat.Texture;
         var var130: h3d.mat.Texture;
-        var var893: Array<Dynamic>;
+        var var893: Array<h3d.mat.Texture>;
         var rtFree15: Array<h3d.mat.Texture>;
-        var var987: Array<Dynamic>;
+        var var987: Array<h3d.mat.Texture>;
         var var175: DeferredSprite;
         var var179: Int;
         var tex: h3d.mat.Texture;
@@ -1496,9 +1496,7 @@ class LightedLayers extends h2d.Layers {
         if (!sys.FileSystem.exists(path + "capture")) {
             sys.FileSystem.createDirectory(path + "capture");
         }
-        var captureCount2: Int = this.captureCount;
-        this.captureCount = captureCount2 + 1;
-        name = StringTools.lpad(Std.string(captureCount2), "0", 2) + "_" + name;
+        name = StringTools.lpad(Std.string(this.captureCount++), "0", 2) + "_" + name;
         var var34: String = path + "capture/" + name;
         path = var34 + ".png";
         var pixels: hxd.Pixels = rt.capturePixels();
@@ -1524,7 +1522,7 @@ class LightedLayers extends h2d.Layers {
         this.depthBuffer = null;
     }
 
-    public static function __anon_33717(targetArray: Array<Dynamic>, count: Int): Void {
+    public static function __anon_33717(targetArray: Array<h3d.mat.Texture>, count: Int): Void {
         var i: Int = 0;
         while (i < count) {
             i++;

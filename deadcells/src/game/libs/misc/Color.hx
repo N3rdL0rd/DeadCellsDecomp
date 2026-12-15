@@ -7,15 +7,18 @@ class Color {
     public static function capInt(c: Int, sat: Float, lum: Float): Int {
         var var44: Float;
         var var11: Float;
-        var var82: Int;
-        var var83: Int;
-        var var84: Int;
-        var var99: Float;
-        var var100: Float;
-        var var101: Float;
-        var var39: Float = (c >> 16 & 255) / 255.0;
-        var var41: Float = (c >> 8 & 255) / 255.0;
-        var var43: Float = (c & 255) / 255.0;
+        var var82: Int = 0;
+        var var83: Int = 0;
+        var var84: Int = 0;
+        var var99: Float = 0.0;
+        var var100: Float = 0.0;
+        var var101: Float = 0.0;
+        var var39i: Int = c >> 16 & 255;
+        var var41i: Int = c >> 8 & 255;
+        var var43i: Int = c & 255;
+        var var39: Float = var39i / 255.0;
+        var var41: Float = var41i / 255.0;
+        var var43: Float = var43i / 255.0;
         if (var41 >= var39 && var43 >= var39) {
             var44 = var39;
         } else {
@@ -74,32 +77,31 @@ class Color {
             var84 = var23;
         } else {
             var var86: Float = var13 * 6.0;
-            var var87: Int = Math.floor(var13 * 6.0);
+            var var87: Int = Math.floor(var86);
             var var89: Float = var45 * (1.0 - var14);
             var var91: Float = var45 * (1.0 - var14 * (var86 - var87));
             var var97: Float = var45 * (1.0 - var14 * (1.0 - (var86 - var87)));
             if (var87 != 0 && var87 != 6) {
-                switch (var87) {
-                    case 1:
-                        var99 = var91;
-                        var100 = var45;
-                        var101 = var89;
-                    case 2:
-                        var99 = var89;
-                        var100 = var45;
-                        var101 = var97;
-                    case 3:
-                        var99 = var89;
-                        var100 = var91;
-                        var101 = var45;
-                    case 4:
-                        var99 = var97;
-                        var100 = var89;
-                        var101 = var45;
-                    default:
-                        var99 = var45;
-                        var100 = var89;
-                        var101 = var91;
+                if (var87 == 1) {
+                    var99 = var91;
+                    var100 = var45;
+                    var101 = var89;
+                } else if (var87 == 2) {
+                    var99 = var89;
+                    var100 = var45;
+                    var101 = var97;
+                } else if (var87 == 3) {
+                    var99 = var89;
+                    var100 = var91;
+                    var101 = var45;
+                } else if (var87 == 4) {
+                    var99 = var97;
+                    var100 = var89;
+                    var101 = var45;
+                } else {
+                    var99 = var45;
+                    var100 = var89;
+                    var101 = var91;
                 }
             } else {
                 var99 = var45;
@@ -115,9 +117,6 @@ class Color {
     public static function hue(c: { var b: Int; var g: Int; var r: Int; }, f: Float): { var b: Int; var g: Int; var r: Int; } {
         var var34: Float;
         var var8: Float;
-        var var93: Float;
-        var var94: Float;
-        var var95: Float;
         var var27: Float = c.r / 255.0;
         var var30: Float = c.g / 255.0;
         var var33: Float = c.b / 255.0;
@@ -174,36 +173,38 @@ class Color {
             var65 = 0.0;
         }
         var var4: { var b: Int; var g: Int; var r: Int; } = { r: 0, g: 0, b: 0 };
+        var var93: Float = 0.0;
+        var var94: Float = 0.0;
+        var var95: Float = 0.0;
         if (var11 == 0.0) {
             var4.r = var4.g = var4.b = Math.round(var8 * 255.0);
         } else {
             var var80: Float = var65 * 6.0;
-            var var81: Int = Math.floor(var65 * 6.0);
+            var var81: Int = Math.floor(var80);
             var var83: Float = var8 * (1.0 - var11);
             var var85: Float = var8 * (1.0 - var11 * (var80 - var81));
             var var91: Float = var8 * (1.0 - var11 * (1.0 - (var80 - var81)));
             if (var81 != 0 && var81 != 6) {
-                switch (var81) {
-                    case 1:
-                        var93 = var85;
-                        var94 = var8;
-                        var95 = var83;
-                    case 2:
-                        var93 = var83;
-                        var94 = var8;
-                        var95 = var91;
-                    case 3:
-                        var93 = var83;
-                        var94 = var85;
-                        var95 = var8;
-                    case 4:
-                        var93 = var91;
-                        var94 = var83;
-                        var95 = var8;
-                    default:
-                        var93 = var8;
-                        var94 = var83;
-                        var95 = var85;
+                if (var81 == 1) {
+                    var93 = var85;
+                    var94 = var8;
+                    var95 = var83;
+                } else if (var81 == 2) {
+                    var93 = var83;
+                    var94 = var8;
+                    var95 = var91;
+                } else if (var81 == 3) {
+                    var93 = var83;
+                    var94 = var85;
+                    var95 = var8;
+                } else if (var81 == 4) {
+                    var93 = var91;
+                    var94 = var83;
+                    var95 = var8;
+                } else {
+                    var93 = var8;
+                    var94 = var83;
+                    var95 = var85;
                 }
             } else {
                 var93 = var8;
@@ -227,9 +228,9 @@ class Color {
         var var8: Float;
         var var66: Float;
         var var73: Float;
-        var var100: Float;
-        var var101: Float;
-        var var102: Float;
+        var var100: Float = 0.0;
+        var var101: Float = 0.0;
+        var var102: Float = 0.0;
         var var27: Float = c.r / 255.0;
         var var30: Float = c.g / 255.0;
         var var33: Float = c.b / 255.0;
@@ -300,32 +301,31 @@ class Color {
             var4.r = var4.g = var4.b = Math.round(var66 * 255.0);
         } else {
             var var87: Float = var10 * 6.0;
-            var var88: Int = Math.floor(var10 * 6.0);
+            var var88: Int = Math.floor(var87);
             var var90: Float = var66 * (1.0 - var11);
             var var92: Float = var66 * (1.0 - var11 * (var87 - var88));
             var var98: Float = var66 * (1.0 - var11 * (1.0 - (var87 - var88)));
             if (var88 != 0 && var88 != 6) {
-                switch (var88) {
-                    case 1:
-                        var100 = var92;
-                        var101 = var66;
-                        var102 = var90;
-                    case 2:
-                        var100 = var90;
-                        var101 = var66;
-                        var102 = var98;
-                    case 3:
-                        var100 = var90;
-                        var101 = var92;
-                        var102 = var66;
-                    case 4:
-                        var100 = var98;
-                        var101 = var90;
-                        var102 = var66;
-                    default:
-                        var100 = var66;
-                        var101 = var90;
-                        var102 = var92;
+                if (var88 == 1) {
+                    var100 = var92;
+                    var101 = var66;
+                    var102 = var90;
+                } else if (var88 == 2) {
+                    var100 = var90;
+                    var101 = var66;
+                    var102 = var98;
+                } else if (var88 == 3) {
+                    var100 = var90;
+                    var101 = var92;
+                    var102 = var66;
+                } else if (var88 == 4) {
+                    var100 = var98;
+                    var101 = var90;
+                    var102 = var66;
+                } else {
+                    var100 = var66;
+                    var101 = var90;
+                    var102 = var92;
                 }
             } else {
                 var100 = var66;
