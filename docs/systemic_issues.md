@@ -136,7 +136,9 @@ reconstruction introduces for instance closures.
 
 **Fix (source):** Reconstruct the original lambda and drop the synthetic
 `__ClosureCtx_*` enum/`__anon_*` helper. This is the durable fix and also
-removes a large amount of unreadable generated source.
+removes a large amount of unreadable generated source. `tools/convert_bind.py
+--root <dir>` rewrites the common multi-capture `.bind(__ClosureCtx_N.Ctx(...))`
+form; run it with `--dry-run` first and rebuild.
 
 **Fix (crashlink):** Equivalence signatures can treat
 `MakeEnum` versus `EnumAlloc` + `SetEnumField` as the same enum construction,
