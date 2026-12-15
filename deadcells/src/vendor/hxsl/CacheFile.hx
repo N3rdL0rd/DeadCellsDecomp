@@ -753,6 +753,19 @@ class CacheFile extends hxsl.Flatten.Cache {
         }
     }
 
+    public dynamic function onMissingShader(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
+        var var2: Array<String> = ([] : Array<String>);
+        var var7: hxsl.ShaderList = shaders;
+        while (var7 != null) {
+            var s: hxsl.Shader = var7.s;
+            var next2: hxsl.ShaderList = var7.next;
+            var7 = var7.next;
+            var2.push(s.instance.shader.name + ":" + s.priority);
+        }
+        this.log("Missing shader " + Std.string(var2));
+        return super.link(null);
+    }
+
     public dynamic function onNewShader(r: hxsl.RuntimeShader): Void {
         var dataName: String;
         var var16: String;
@@ -767,19 +780,6 @@ class CacheFile extends hxsl.Flatten.Cache {
             var2.push(dataName + var16);
         }
         this.log("Compiled " + var2.join(" "));
-    }
-
-    public dynamic function onMissingShader(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
-        var var2: Array<String> = ([] : Array<String>);
-        var var7: hxsl.ShaderList = shaders;
-        while (var7 != null) {
-            var s: hxsl.Shader = var7.s;
-            var next2: hxsl.ShaderList = var7.next;
-            var7 = var7.next;
-            var2.push(s.instance.shader.name + ":" + s.priority);
-        }
-        this.log("Missing shader " + Std.string(var2));
-        return super.link(null);
     }
 
     public static function __anon_31432(rvGlobal: __ClosureCtx_17362, rvParam: hxsl.RuntimeShader.AllocParam): Void {
