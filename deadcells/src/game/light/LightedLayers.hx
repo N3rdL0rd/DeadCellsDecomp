@@ -1549,7 +1549,6 @@ class DeferredSprite extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
-        var lr: LightedLayers;
         super.sync(ctx);
         this.lightedLayers = null;
         var p: h2d.Object<Dynamic> = this;
@@ -1557,17 +1556,11 @@ class DeferredSprite extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (!p.visible) {
                 return;
             }
-            var check: Bool = Std.is(p, LightedLayers);
-            if (check) {
-                lr = (cast p : LightedLayers);
-            } else {
-                lr = null;
-            }
+            var lr: LightedLayers = Std.downcast(p, LightedLayers);
             if (lr != null) {
                 this.lightedLayers = lr;
                 break;
             }
-            var pParent: h2d.Object<Dynamic> = p.parent;
             p = p.parent;
             if (p == null) {
                 break;

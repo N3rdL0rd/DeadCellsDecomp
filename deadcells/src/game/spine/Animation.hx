@@ -203,7 +203,7 @@ class RotateTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch0: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     bone.rotation = bone.data.rotation;
                     return;
@@ -214,6 +214,7 @@ class RotateTimeline extends spine.Animation.CurveTimeline {
                     r -= var43;
                     bone.rotation += r * alpha;
                 }
+                break;
             }
             return;
         }
@@ -288,7 +289,7 @@ class TranslateTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch1: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     bone.x = bone.data.x;
                     bone.y = bone.data.y;
@@ -302,6 +303,7 @@ class TranslateTimeline extends spine.Animation.CurveTimeline {
                     var46 = (bone.data.y - bone.y) * alpha;
                     bone.y = boneY + var46;
                 }
+                break;
             }
             return;
         }
@@ -357,7 +359,7 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch2: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     bone.scaleX = bone.data.scaleX;
                     bone.scaleY = bone.data.scaleY;
@@ -371,6 +373,7 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
                     var47 = (bone.data.scaleY - bone.scaleY) * alpha;
                     bone.scaleY = boneScaleY + var47;
                 }
+                break;
             }
             return;
         }
@@ -438,7 +441,7 @@ class ShearTimeline extends spine.Animation.TranslateTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch3: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     bone.shearX = bone.data.shearX;
                     bone.shearY = bone.data.shearY;
@@ -452,6 +455,7 @@ class ShearTimeline extends spine.Animation.TranslateTimeline {
                     var46 = (bone.data.shearY - bone.shearY) * alpha;
                     bone.shearY = boneShearY + var46;
                 }
+                break;
             }
             return;
         }
@@ -533,7 +537,7 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch4: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     slotColor = slot.color;
                     dataColor = slot.data.color;
@@ -559,6 +563,7 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
                     var62 = (setup.a - color.a) * alpha;
                     color.a = colorA + var62;
                 }
+                break;
             }
             return;
         }
@@ -681,7 +686,7 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch5: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     slotColor = slot.color;
                     dataColor = slot.data.color;
@@ -725,6 +730,7 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
                     dark.b = darkB + var93;
                     dark.a += 0.0;
                 }
+                break;
             }
             return;
         }
@@ -1001,7 +1007,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
         if (time < frames[0]) {
             vertexAttachment = (cast slotAttachment : spine.attachments.VertexAttachment);
             var _continueAfterSwitch6: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     (cast verticesArray.splice(0, verticesArray.length) : Array<Float>);
                     return;
@@ -1040,6 +1046,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                         }
                     }
                 }
+                break;
             }
             return;
         }
@@ -1341,7 +1348,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch7: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     constraint.mix = constraint.data.mix;
                     constraint.bendDirection = constraint.data.bendDirection;
@@ -1353,6 +1360,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
                     constraint.mix = constraintMix + var39;
                     constraint.bendDirection = constraint.data.bendDirection;
                 }
+                break;
             }
             return;
         }
@@ -1447,7 +1455,7 @@ class TransformConstraintTimeline extends spine.Animation.CurveTimeline {
         if (time < frames[0]) {
             data = constraint.data;
             var _continueAfterSwitch8: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     constraint.rotateMix = data.rotateMix;
                     constraint.translateMix = data.translateMix;
@@ -1469,6 +1477,7 @@ class TransformConstraintTimeline extends spine.Animation.CurveTimeline {
                     var59 = (data.shearMix - constraint.shearMix) * alpha;
                     constraint.shearMix = constraintShearMix + var59;
                 }
+                break;
             }
             return;
         }
@@ -1567,7 +1576,7 @@ class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch9: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     constraint.position = constraint.data.position;
                     return;
@@ -1577,6 +1586,7 @@ class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
                     var36 = (constraint.data.position - constraint.position) * alpha;
                     constraint.position = constraintPosition + var36;
                 }
+                break;
             }
             return;
         }
@@ -1619,7 +1629,7 @@ class PathConstraintSpacingTimeline extends spine.Animation.PathConstraintPositi
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch10: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     constraint.spacing = constraint.data.spacing;
                     return;
@@ -1629,6 +1639,7 @@ class PathConstraintSpacingTimeline extends spine.Animation.PathConstraintPositi
                     var36 = (constraint.data.spacing - constraint.spacing) * alpha;
                     constraint.spacing = constraintSpacing + var36;
                 }
+                break;
             }
             return;
         }
@@ -1694,7 +1705,7 @@ class PathConstraintMixTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
             var _continueAfterSwitch11: Bool = false;
-            if (true) {
+            while (true) {
                 if (pose == 0) {
                     constraint.rotateMix = constraint.data.rotateMix;
                     constraint.translateMix = constraint.data.translateMix;
@@ -1708,6 +1719,7 @@ class PathConstraintMixTimeline extends spine.Animation.CurveTimeline {
                     var46 = (constraint.data.translateMix - constraint.translateMix) * alpha;
                     constraint.translateMix = constraintTranslateMix + var46;
                 }
+                break;
             }
             return;
         }

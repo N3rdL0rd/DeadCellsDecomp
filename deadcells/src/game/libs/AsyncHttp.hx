@@ -922,26 +922,19 @@ class AsyncHttp {
     }
 
     public function doConnect(host: sys.net.Host): Void {
-        var var8: haxe.io.Error = cast null;
-        var var9: haxe.io.Error = cast null;
         var string2: String = null;
         try {
             this.sock.connect(host, this.port);
+        } catch (var8:haxe.io.Error) {
+            if (var8 != haxe.io.Error.Blocked) {
+                AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var8)));
+                return;
+            }
         } catch (var2:Dynamic) {
-            var check: Bool = Std.is(var2, haxe.io.Error);
-            if (check) {
-                var8 = var2;
-                var9 = haxe.io.Error.Blocked;
-                if (var8 != var9) {
-                    AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var8)));
-                    return;
-                }
-            } else {
-                string2 = Std.string(var2);
-                if (string2 != "Blocking") {
-                    AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var2)));
-                    return;
-                }
+            string2 = Std.string(var2);
+            if (string2 != "Blocking") {
+                AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var2)));
+                return;
             }
         }
         this.handshaking = this.secure;
@@ -949,23 +942,12 @@ class AsyncHttp {
     }
 
     public function doWrite(): Void {
-        var check: Bool = false;
-        var var8: haxe.io.Error = cast null;
-        var var9: haxe.io.Error = cast null;
-        var var39: haxe.io.Error = cast null;
-        var var40: haxe.io.Error = cast null;
         this.lastActive = Sys.time();
         if (this.secure && this.handshaking) {
             try {
                 (cast this.sock : sys.ssl.Socket).handshake();
-            } catch (var4:Dynamic) {
-                check = Std.is(var4, haxe.io.Error);
-                if (!check) {
-                    throw var4;
-                }
-                var8 = var4;
-                var9 = haxe.io.Error.Blocked;
-                if (var8 != var9) {
+            } catch (var8:haxe.io.Error) {
+                if (var8 != haxe.io.Error.Blocked) {
                     throw var8;
                 }
             }
@@ -988,17 +970,12 @@ class AsyncHttp {
                 AsyncHttp.WORKER.onProgress(this, false, this.requestTotalSize, this.requestTotalSize, true);
                 AsyncHttp.WORKER.wantRead(this);
             }
-        } catch (var4:Dynamic) {
-            var check2: Bool = Std.is(var4, haxe.io.Error);
-            if (check2) {
-                var39 = var4;
-                var40 = haxe.io.Error.Blocked;
-                if (var39 != var40) {
-                    AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var39)));
-                }
-            } else {
-                AsyncHttp.WORKER.onError(this, HttpError.ProtocolError(Std.string(var4)));
+        } catch (var39:haxe.io.Error) {
+            if (var39 != haxe.io.Error.Blocked) {
+                AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var39)));
             }
+        } catch (var4:Dynamic) {
+            AsyncHttp.WORKER.onError(this, HttpError.ProtocolError(Std.string(var4)));
         }
         if (this.requestData != null || this.multipart) {
             AsyncHttp.WORKER.onProgress(this, false, this.requestSent, this.requestTotalSize, null);
@@ -1091,17 +1068,12 @@ class AsyncHttp {
                 }
                 AsyncHttp.WORKER.onComplete(this);
             }
-        } catch (var2:Dynamic) {
-            var check: Bool = Std.is(var2, haxe.io.Error);
-            if (check) {
-                var28 = var2;
-                var29 = haxe.io.Error.Blocked;
-                if (var28 != var29) {
-                    AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var28)));
-                }
-            } else {
-                AsyncHttp.WORKER.onError(this, HttpError.ProtocolError(Std.string(var2)));
+        } catch (var28:haxe.io.Error) {
+            if (var28 != haxe.io.Error.Blocked) {
+                AsyncHttp.WORKER.onError(this, HttpError.NetworkError(Std.string(var28)));
             }
+        } catch (var2:Dynamic) {
+            AsyncHttp.WORKER.onError(this, HttpError.ProtocolError(Std.string(var2)));
         }
         if (this.responseHeaders != null && !this.closed && (@:privateAccess this.output.b.pos) > 0) {
             var var80: AsyncHttpWorker = AsyncHttp.WORKER;
@@ -1258,7 +1230,6 @@ class AsyncHttp {
 
     public function readData(): Bool {
         var len: Int = 0;
-        var check: Bool = false;
         var sockInput: haxe.io.Input;
         var buf2: haxe.io.Bytes;
         var var39: Int;
@@ -1275,13 +1246,8 @@ class AsyncHttp {
                 try {
                     len = this.sock.input.readBytes(this.buf, 0, this.bufsize);
                     this.output.writeBytes(this.buf, 0, len);
-                } catch (var10:Dynamic) {
-                    check = Std.is(var10, haxe.io.Eof);
-                    if (check) {
-                        var10;
-                        return true;
-                    }
-                    throw var10;
+                } catch (var10:haxe.io.Eof) {
+                    return true;
                 }
             } else {
                 if (cast(this.size, Int) > 0) {
