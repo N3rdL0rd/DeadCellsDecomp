@@ -1817,15 +1817,8 @@ class CustomGame extends Process {
     }
 
     public function openPrevGroup(curGroup: Int): Void {
-        var var7: Int;
         var id: Int = this.arItemGroups.indexOf(curGroup, null);
-        var arItemGroups2: Array<Int> = this.arItemGroups;
-        if (id > 0) {
-            var7 = id - 1;
-        } else {
-            var7 = this.arItemGroups.length - 1;
-        }
-        new CustomItemManager(this, arItemGroups2[var7], null);
+        new CustomItemManager(this, this.arItemGroups[id > 0 ? id - 1 : this.arItemGroups.length - 1], null);
     }
 
     public function createPresetRadioWidget(pr_: CGPreset, str: String, subStr: String, onValidate: (Void -> Void), slotCustom: Null<Int>): Pkg_ui_CustomGame_CGWidget {
@@ -5132,7 +5125,9 @@ class CustomGame extends Process {
     }
 
     public function close(launchGame: Bool): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio: Audio = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.destroyed = true;
         if (this.isForMod) {
             Boot.exit();

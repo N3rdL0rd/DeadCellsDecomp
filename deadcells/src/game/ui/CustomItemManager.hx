@@ -445,10 +445,14 @@ class CustomItemManager extends Process {
 
     public function onValidate(): Void {
         if (this.getItemAt(this.curX, this.curY).isLocked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audio: Audio = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
             return;
         }
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio2: Audio = Audio.ME;
+        var loader2: hxd.res.Loader = hxd.Res.get_loader();
+        audio2.playUIEvent((cast loader2.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), null);
         if (this.cg.cgData.itemIsLocked(this.getItemAt(this.curX, this.curY).id)) {
             this.cg.cgData.unlockItem(this.getItemAt(this.curX, this.curY).id);
         } else {

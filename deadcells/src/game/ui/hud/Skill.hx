@@ -3229,7 +3229,8 @@ class Skill extends h2d.Layers {
         }
         if (!this.ii.hasTag("NoCooldownReadySfx")) {
             var audio: Audio = Audio.ME;
-            audio.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_cooldown.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audio.playUIEvent((cast loader.loadCache("sfx/active/active_cooldown.wav", hxd.res.Sound) : hxd.res.Sound), null);
         }
     }
 

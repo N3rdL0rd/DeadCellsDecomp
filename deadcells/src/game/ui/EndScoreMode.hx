@@ -311,7 +311,9 @@ class EndScoreMode extends Process {
 
     public function growTotalScore(scoreAdded: Int): Void {
         var nt: Int = this.totalScore + scoreAdded;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.totalScore, (_setV) -> this.totalScore = cast(_setV, Int), null, nt, 200.0);
+        var tw2: Tweenie = this.tw;
+        var getter = () -> this.totalScore;
+        var _tween: Tween = Tweenie.inlineL357(tw2, getter, (_setV) -> this.totalScore = cast(_setV, Int), null, nt, 200.0);
         var t: Tween = _tween;
         _tween.onUpdate = () -> this.stepTotal.v.set_text(Lang.t.untranslated(this.totalScore));
         _tween.end(() -> this.cm.signal("growScore"));

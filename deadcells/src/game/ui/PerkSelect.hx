@@ -3231,7 +3231,9 @@ class PerkSelect extends Process {
         if (this.hero._level.game.data.money < this.getResetCost()) {
             return;
         }
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio: Audio = Audio.ME;
+        var loaderSfx: hxd.res.Loader = hxd.Res.get_loader();
+        audio.playUIEvent((cast loaderSfx.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
             var var45: String = GetText.inlineL113(Lang.t, "Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?", { _gold: this.getResetCost() });
             var loader: hxd.res.Loader = hxd.Res.get_loader();

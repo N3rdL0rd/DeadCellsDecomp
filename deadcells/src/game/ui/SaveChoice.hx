@@ -474,7 +474,9 @@ class SaveChoice extends Process {
             return;
         }
         this.fControlLabel.set_visible(false);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio: Audio = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var var32: String = GetText.inlineL113(Lang.t, "Êtes vous sûr de vouloir supprimer cette sauvegarde ?", null);
         var var23: (Void -> Void) = function() {
         var var4: Null<Int>;

@@ -415,7 +415,9 @@ class LineSelector extends Process {
     public function validate(): Void {
         var var14: (Void -> Float);
         var var16: ((Float) -> Void);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio: Audio = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var tw2: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> this.currentText.alpha;
         if (var13 == null) {

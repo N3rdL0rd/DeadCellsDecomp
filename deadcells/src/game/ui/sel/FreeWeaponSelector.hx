@@ -272,7 +272,8 @@ class FreeWeaponSelector extends TieredItemSelector {
 
     public function onUpdateWeaponProperties(): Void {
         var audio: Audio = Audio.ME;
-        audio.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         super.updateRightFlow();
     }
 

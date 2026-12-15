@@ -3630,9 +3630,13 @@ class OptionsBase extends Process {
         if (this.widgets[this.curWidgetId] != null) {
             if (this.widgets[this.curWidgetId].onValidate != null) {
                 if (this.curSection == OptionsSection.AM_Main) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    var audio: Audio = Audio.ME;
+                    var loader: hxd.res.Loader = hxd.Res.get_loader();
+                    audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
                 } else {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    var audio2: Audio = Audio.ME;
+                    var loader2: hxd.res.Loader = hxd.Res.get_loader();
+                    audio2.playUIEvent((cast loader2.loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound) : hxd.res.Sound), null);
                 }
                 this.widgets[this.curWidgetId].onValidate();
                 return;
