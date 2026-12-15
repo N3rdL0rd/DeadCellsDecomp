@@ -192,6 +192,35 @@ remaining mismatch is a real wrong-field access. A layout report (compare
 `resolve_fields` maps between images) is the useful diagnostic, not a matcher
 relaxation.
 
+## Codified source-shape fixes
+
+Several repeated decompiler artifacts have mechanical fixes now in `tools/`:
+
+- **Closure capture contexts** (`__ClosureCtx_*` + `.bind`): `tools/convert_bind.py --root <dir>`
+  rewrites multi-capture bound helpers into lambdas (`EnumAlloc` instead of `MakeEnum`).
+- **Cooldown polarity**: `tools/fix_cooldown_polarity.py` rewrites
+  `x >= inst.frames || !false` to `!(x < inst.frames) || !false` (the original
+  `JNotLt`/`Bool False`/`JTrue` lowering). It converted 2,769 sites and moved
+  369 functions to proven-equivalent. A further exact form used in pow/cine/pr:
+  `if (inst == null || !(x < inst.frames) || !false) { ... }` ->
+  `if (inst != null && x < inst.frames && false) {} else { ... }`.
+- **Dynamic Void callbacks**: `tools/fix_dyn_callbacks.py` rewrites single-line
+  `obj.dynOnX = (args) -> expr;` to `obj.dynOnX = function(args): Void { expr; };`.
+  The expression form inserts a `JNotNull`/`InstanceClosure` re-wrap when `expr`
+  returns non-Void; the block form matches the original single `InstanceClosure`.
+- **hxbit generated readers**: `Serializer`/`enumSer/Macros` read-shape uses
+  postfix `input.get(inPos++)`; write-side `out.b[out.pos++]` cannot be written
+  in plain Haxe (`@:privateAccess` increment is rejected), and the expanded
+  assignment is signature-equivalent, so it is left expanded.
+- **Audio receiver ordering**: the original evaluates the receiver field first,
+  then calls `hxd.Res.get_loader()`, then null-checks both before `loadCache(...)`.
+  Hoisting `var a = <receiver>; var loader = hxd.Res.get_loader(); a.play*(...)`
+  reproduces that evaluation order.
+- **Vendor field order**: pure field-order diffs are checked with
+  `tools/type_layout_diff.py`; examples fixed were `h2d.Interactive` dynamic
+  callback order and `hxsl.CacheFile`'s `onMissingShader`/`onNewShader` swap
+  (the latter fixed `$Assets.preloadShaders` to exact).
+
 ## Haxe-version codegen gaps (4.0.5 vs shipped build)
 
 Several remaining mismatches cannot be reached from Haxe 4.0.5 source because the
