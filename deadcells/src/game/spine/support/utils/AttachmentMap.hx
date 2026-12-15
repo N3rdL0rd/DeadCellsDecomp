@@ -2,18 +2,6 @@
 package spine.support.utils;
 
 abstract AttachmentMap(haxe.ds.IntMap<std.Array<Dynamic>>) from haxe.ds.IntMap<std.Array<Dynamic>> to haxe.ds.IntMap<std.Array<Dynamic>> {
-    public function entries(): std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> {
-        var entries: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = ([] : std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>);
-        var entryList: { function hasNext(): Bool; function next(): std.Array<Dynamic>; } = this.iterator();
-        while (entryList.hasNext()) {
-            var entryList1: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast entryList.next();
-            for (entry in entryList1) {
-                entries.push(entry);
-            }
-        }
-        return entries;
-    }
-
     public function put(key: spine.Skin.Key, value: spine.attachments.Attachment): Void {
         var entryKey: spine.Skin.Key;
         var var20: Bool;
@@ -50,6 +38,18 @@ abstract AttachmentMap(haxe.ds.IntMap<std.Array<Dynamic>>) from haxe.ds.IntMap<s
             entries.push(new spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>(key, value));
         }
     }
+    public function entries(): std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> {
+        var entries: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = ([] : std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>);
+        var entryList: { function hasNext(): Bool; function next(): std.Array<Dynamic>; } = this.iterator();
+        while (entryList.hasNext()) {
+            var entryList1: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast entryList.next();
+            for (entry in entryList1) {
+                entries.push(entry);
+            }
+        }
+        return entries;
+    }
+
 }
 
 class Entry<T, T1> {

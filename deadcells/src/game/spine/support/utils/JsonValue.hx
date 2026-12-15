@@ -48,16 +48,13 @@ class JsonDynamic implements spine.support.utils.JsonValue {
     }
 
     public function get(key: String): CrashlinkStructs.Rec14778 {
-        var jsonDynamic: spine.support.utils.JsonValue;
         if (Std.is(this.data, hl.types.ArrayBase)) {
             return null;
         }
         if (Reflect.hasField(this.data, key)) {
-            jsonDynamic = new spine.support.utils.JsonValue.JsonDynamic(Reflect.field(this.data, key));
-        } else {
-            return null;
+            return new spine.support.utils.JsonValue.JsonDynamic(Reflect.field(this.data, key));
         }
-        return jsonDynamic;
+        return null;
     }
 
     public function getChild(key: String): CrashlinkStructs.Rec14778 {
@@ -224,13 +221,10 @@ class JsonChild implements spine.support.utils.JsonValue {
     }
 
     public function get(key: String): CrashlinkStructs.Rec14778 {
-        var jsonDynamic: spine.support.utils.JsonValue;
         if (Reflect.hasField(this.data[this.index], key)) {
-            jsonDynamic = new spine.support.utils.JsonValue.JsonDynamic(Reflect.field(this.data[this.index], key));
-        } else {
-            return null;
+            return new spine.support.utils.JsonValue.JsonDynamic(Reflect.field(this.data[this.index], key));
         }
-        return jsonDynamic;
+        return null;
     }
 
     public function getChild(key: String): CrashlinkStructs.Rec14778 {
@@ -327,13 +321,10 @@ class JsonChild implements spine.support.utils.JsonValue {
     }
 
     public function get_next(): CrashlinkStructs.Rec14778 {
-        var jsonChild: spine.support.utils.JsonValue;
         if (this.index < this.data.length - 1) {
-            jsonChild = new spine.support.utils.JsonValue.JsonChild(this.data, this.index + 1, this.keys);
-        } else {
-            return null;
+            return new spine.support.utils.JsonValue.JsonChild(this.data, this.index + 1, this.keys);
         }
-        return jsonChild;
+        return null;
     }
 
     public function get_name(): String {

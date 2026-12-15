@@ -21,28 +21,6 @@ class Animation {
         this.duration = duration;
     }
 
-    public static function binarySearch(values: Array<Float>, target: Float): Int {
-        var low: Int = 0;
-        var high: Int = values.length - 2;
-        if (high == 0) {
-            return 1;
-        }
-        var current: Int = high >>> 1;
-        while (true) {
-            var var12: Int = current + 1;
-            if (target >= values[var12]) {
-                low = current + 1;
-            } else {
-                high = current;
-            }
-            if (low == high) {
-                return low + 1;
-            }
-            current = low + high >>> 1;
-        }
-        return 0;
-    }
-
     public static function binarySearchWithStep(values: Array<Float>, target: Float, step: Int): Int {
         var low: Int = 0;
         var high: Int = Std.int(values.length / step - 2.0);
@@ -59,6 +37,28 @@ class Animation {
             }
             if (low == high) {
                 return (low + 1) * step;
+            }
+            current = low + high >>> 1;
+        }
+        return 0;
+    }
+
+    public static function binarySearch(values: Array<Float>, target: Float): Int {
+        var low: Int = 0;
+        var high: Int = values.length - 2;
+        if (high == 0) {
+            return 1;
+        }
+        var current: Int = high >>> 1;
+        while (true) {
+            var var12: Int = current + 1;
+            if (target >= values[var12]) {
+                low = current + 1;
+            } else {
+                high = current;
+            }
+            if (low == high) {
+                return low + 1;
             }
             current = low + high >>> 1;
         }

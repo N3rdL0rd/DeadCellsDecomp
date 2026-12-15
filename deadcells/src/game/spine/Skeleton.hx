@@ -9,7 +9,7 @@ class Skeleton {
     public var ikConstraints: Array<spine.IkConstraint>;
     public var transformConstraints: Array<spine.TransformConstraint>;
     public var pathConstraints: Array<spine.PathConstraint>;
-    public var cache: Array<Dynamic>;
+    public var cache: Array<spine.Updatable>;
     public var cacheReset: Array<spine.Bone>;
     public var skin: spine.Skin;
     public var color: spine.support.graphics.Color;
@@ -144,7 +144,7 @@ class Skeleton {
         this.flipX = false;
         this.time = 0.0;
         this.cacheReset = ([] : Array<spine.Bone>);
-        this.cache = ([] : Array<{ function update(): Void; }>);
+        this.cache = ([] : Array<spine.Updatable>);
         if (data == null) {
             throw new spine.support.error.IllegalArgumentException("data cannot be null.");
         }
@@ -188,7 +188,7 @@ class Skeleton {
             this.pathConstraints.push(new spine.PathConstraint(pathConstraintData, this));
         }
         this.color = new spine.support.graphics.Color(cast 1, cast 1, cast 1, cast 1);
-        var cache2: Array<Dynamic> = this.cache;
+        var cache2: Array<spine.Updatable> = this.cache;
         cache2.splice(0, cache2.length);
         var cacheReset2: Array<spine.Bone> = cast this.cacheReset;
         cacheReset2.splice(0, cacheReset2.length);

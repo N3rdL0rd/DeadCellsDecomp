@@ -29,6 +29,87 @@ class IkConstraint implements spine.Constraint {
         this.target = skeleton.findBone(targetName);
     }
 
+    public static function applyOne(bone: spine.Bone, targetX: Float, targetY: Float, alpha: Float): Void {
+        var a2: Float;
+        var b2: Float;
+        var c2: Float;
+        var d2: Float;
+        var var70: Float;
+        var var73: Float;
+        var var75: Float;
+        var var85: Float;
+        var var86: Float;
+        var var17: Float;
+        var var18: Float;
+        var var88: Float;
+        var var92: Float;
+        var var96: Float;
+        var var100: Float;
+        var var110: Float;
+        if (!bone.appliedValid) {
+            bone.appliedValid = true;
+            var boneParent: spine.Bone = bone.parent;
+            if (boneParent == null) {
+                bone.ax = bone.worldX;
+                bone.ay = bone.worldY;
+                bone.arotation = Math.atan2(bone.c, bone.a) * spine.utils.SpineUtils.radDeg;
+                bone.ascaleX = Math.sqrt(bone.a * bone.a + bone.c * bone.c);
+                bone.ascaleY = Math.sqrt(bone.b * bone.b + bone.d * bone.d);
+                bone.ashearX = 0.0;
+                bone.ashearY = Math.atan2(bone.a * bone.b + bone.c * bone.d, bone.a * bone.d - bone.b * bone.c) * spine.utils.SpineUtils.radDeg;
+            } else {
+                a2 = boneParent.a;
+                b2 = boneParent.b;
+                c2 = boneParent.c;
+                d2 = boneParent.d;
+                var70 = 1.0 / (a2 * d2 - b2 * c2);
+                var73 = bone.worldX - boneParent.worldX;
+                var75 = bone.worldY - boneParent.worldY;
+                bone.ax = var73 * d2 * var70 - var75 * b2 * var70;
+                bone.ay = var75 * a2 * var70 - var73 * c2 * var70;
+                var85 = var70 * d2;
+                var86 = var70 * a2;
+                var17 = var70 * b2;
+                var18 = var70 * c2;
+                var88 = var85 * bone.a - var17 * bone.c;
+                var92 = var85 * bone.b - var17 * bone.d;
+                var96 = var86 * bone.c - var18 * bone.a;
+                var100 = var86 * bone.d - var18 * bone.b;
+                bone.ashearX = 0.0;
+                bone.ascaleX = Math.sqrt(var88 * var88 + var96 * var96);
+                if (bone.ascaleX > 0.0001) {
+                    var110 = var88 * var100 - var92 * var96;
+                    bone.ascaleY = (var88 * var100 - var92 * var96) / bone.ascaleX;
+                    bone.ashearY = Math.atan2(var88 * var92 + var96 * var100, var110) * spine.utils.SpineUtils.radDeg;
+                    bone.arotation = Math.atan2(var96, var88) * spine.utils.SpineUtils.radDeg;
+                } else {
+                    bone.ascaleX = 0.0;
+                    bone.ascaleY = Math.sqrt(var92 * var92 + var100 * var100);
+                    bone.ashearY = 0.0;
+                    bone.arotation = 90.0 - Math.atan2(var100, var92) * spine.utils.SpineUtils.radDeg;
+                }
+            }
+        }
+        var p: spine.Bone = bone.parent;
+        var id: Float = 1.0 / (p.a * p.d - p.b * p.c);
+        var x: Float = targetX - p.worldX;
+        var y: Float = targetY - p.worldY;
+        var tx: Float = (x * p.d - y * p.b) * id - bone.ax;
+        var ty: Float = (y * p.a - x * p.c) * id - bone.ay;
+        var rotationIK: Float = Math.atan2(ty, tx) * spine.utils.SpineUtils.radDeg - bone.ashearX - bone.arotation;
+        if (bone.ascaleX < 0.0) {
+            rotationIK += 180.0;
+        }
+        if (rotationIK > 180.0) {
+            rotationIK -= 360.0;
+        } else {
+            if (rotationIK < -180.0) {
+                rotationIK += 360.0;
+            }
+        }
+        bone.updateWorldTransformWithData(bone.ax, bone.ay, bone.arotation + rotationIK * alpha, bone.ascaleX, bone.ascaleY, bone.ashearX, bone.ashearY);
+    }
+
     public static function applyTwo(parent: spine.Bone, child: spine.Bone, targetX: Float, targetY: Float, bendDir: Int, alpha: Float): Void {
         var a3: Float;
         var b2: Float;
@@ -339,87 +420,6 @@ class IkConstraint implements spine.Constraint {
             }
         }
         child.updateWorldTransformWithData(cx, cy, rotation + a2 * alpha, child.ascaleX, child.ascaleY, child.ashearX, child.ashearY);
-    }
-
-    public static function applyOne(bone: spine.Bone, targetX: Float, targetY: Float, alpha: Float): Void {
-        var a2: Float;
-        var b2: Float;
-        var c2: Float;
-        var d2: Float;
-        var var70: Float;
-        var var73: Float;
-        var var75: Float;
-        var var85: Float;
-        var var86: Float;
-        var var17: Float;
-        var var18: Float;
-        var var88: Float;
-        var var92: Float;
-        var var96: Float;
-        var var100: Float;
-        var var110: Float;
-        if (!bone.appliedValid) {
-            bone.appliedValid = true;
-            var boneParent: spine.Bone = bone.parent;
-            if (boneParent == null) {
-                bone.ax = bone.worldX;
-                bone.ay = bone.worldY;
-                bone.arotation = Math.atan2(bone.c, bone.a) * spine.utils.SpineUtils.radDeg;
-                bone.ascaleX = Math.sqrt(bone.a * bone.a + bone.c * bone.c);
-                bone.ascaleY = Math.sqrt(bone.b * bone.b + bone.d * bone.d);
-                bone.ashearX = 0.0;
-                bone.ashearY = Math.atan2(bone.a * bone.b + bone.c * bone.d, bone.a * bone.d - bone.b * bone.c) * spine.utils.SpineUtils.radDeg;
-            } else {
-                a2 = boneParent.a;
-                b2 = boneParent.b;
-                c2 = boneParent.c;
-                d2 = boneParent.d;
-                var70 = 1.0 / (a2 * d2 - b2 * c2);
-                var73 = bone.worldX - boneParent.worldX;
-                var75 = bone.worldY - boneParent.worldY;
-                bone.ax = var73 * d2 * var70 - var75 * b2 * var70;
-                bone.ay = var75 * a2 * var70 - var73 * c2 * var70;
-                var85 = var70 * d2;
-                var86 = var70 * a2;
-                var17 = var70 * b2;
-                var18 = var70 * c2;
-                var88 = var85 * bone.a - var17 * bone.c;
-                var92 = var85 * bone.b - var17 * bone.d;
-                var96 = var86 * bone.c - var18 * bone.a;
-                var100 = var86 * bone.d - var18 * bone.b;
-                bone.ashearX = 0.0;
-                bone.ascaleX = Math.sqrt(var88 * var88 + var96 * var96);
-                if (bone.ascaleX > 0.0001) {
-                    var110 = var88 * var100 - var92 * var96;
-                    bone.ascaleY = (var88 * var100 - var92 * var96) / bone.ascaleX;
-                    bone.ashearY = Math.atan2(var88 * var92 + var96 * var100, var110) * spine.utils.SpineUtils.radDeg;
-                    bone.arotation = Math.atan2(var96, var88) * spine.utils.SpineUtils.radDeg;
-                } else {
-                    bone.ascaleX = 0.0;
-                    bone.ascaleY = Math.sqrt(var92 * var92 + var100 * var100);
-                    bone.ashearY = 0.0;
-                    bone.arotation = 90.0 - Math.atan2(var100, var92) * spine.utils.SpineUtils.radDeg;
-                }
-            }
-        }
-        var p: spine.Bone = bone.parent;
-        var id: Float = 1.0 / (p.a * p.d - p.b * p.c);
-        var x: Float = targetX - p.worldX;
-        var y: Float = targetY - p.worldY;
-        var tx: Float = (x * p.d - y * p.b) * id - bone.ax;
-        var ty: Float = (y * p.a - x * p.c) * id - bone.ay;
-        var rotationIK: Float = Math.atan2(ty, tx) * spine.utils.SpineUtils.radDeg - bone.ashearX - bone.arotation;
-        if (bone.ascaleX < 0.0) {
-            rotationIK += 180.0;
-        }
-        if (rotationIK > 180.0) {
-            rotationIK -= 360.0;
-        } else {
-            if (rotationIK < -180.0) {
-                rotationIK += 360.0;
-            }
-        }
-        bone.updateWorldTransformWithData(bone.ax, bone.ay, bone.arotation + rotationIK * alpha, bone.ascaleX, bone.ascaleY, bone.ashearX, bone.ashearY);
     }
 
     public function update(): Void {
