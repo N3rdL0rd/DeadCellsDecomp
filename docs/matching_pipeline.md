@@ -11,6 +11,11 @@ This describes how bytecode matching is measured and reported in this project, a
    haxe build.match.hxml
    ```
 
+   When several worktrees or agents compile concurrently, wrap the command with
+   `tools/haxe_guard.sh haxe build.match.hxml`. It serialises builds through a
+   shared set of `flock` slots under `/tmp/deadcells-haxe-slots` (`HAXE_GUARD_SLOTS`,
+   default 8) so parallel compiles cannot exhaust RAM.
+
    This produces `deadcells/bin/client.hl`. `build.match.hxml` includes `_MatchInclude.hx`, sets `-dce no`, and includes both `src/game` and `src/vendor` so every decompiled module is present in the output.
 
 3. Load the original `hlboot.dat` and the recompiled `deadcells/bin/client.hl` with `crashlink.core.Bytecode.from_path()`.
