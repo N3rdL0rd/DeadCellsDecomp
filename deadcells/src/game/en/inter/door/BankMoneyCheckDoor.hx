@@ -33,8 +33,8 @@ class BankMoneyCheckDoor extends en.inter.Door {
         this.baseMoneyValue = Std.int(cast 2000);
     }
 
-    public function get_allATMs(): Array<Dynamic> {
-        return pr.Level.inlineL41(this._level.entitiesByClass, 1036);
+    public function get_allATMs(): Array<en.inter.BankATMButton> {
+        return (cast pr.Level.inlineL41(this._level.entitiesByClass, 1036) : Array<en.inter.BankATMButton>);
     }
 
     public override function init(): Void {
@@ -198,7 +198,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         }
         var valueToRetrieve: Int = Std.int(Math.min(debt, (this.baseMoneyValue : UInt)));
         var moneyRetrieved: Int = this._level.game.hero.tryToSubstractMoney(valueToRetrieve);
-        totalRepaidAmount = totalRepaidAmount + moneyRetrieved;
+        totalRepaidAmount += moneyRetrieved;
         this._level.game.hero.substractDebt(moneyRetrieved);
         return debt - moneyRetrieved;
     }

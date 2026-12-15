@@ -321,6 +321,7 @@ class TrainingArmoryButton extends en.Interactive {
         super.unserializeInit();
         this.linkedSpawners = ([] : Array<en.inter.RandomWeaponSpawner>);
         this.hasLinkedSpawners = false;
+        
         this.spawnedItemsWaves = [];
         this.flushLimit = 2;
     }

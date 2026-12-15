@@ -315,7 +315,9 @@ class RunicZDoor extends en.inter.ZDoor {
         }
     });
         } else {
-            new UseRunicZDoor(h, this, () -> cine.LevelTransition.gotoSub(this.destMap, this.linkId));
+            new UseRunicZDoor(h, this, function() {
+                cine.LevelTransition.gotoSub(this.destMap, this.linkId);
+            });
         }
     }
 

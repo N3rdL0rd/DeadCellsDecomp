@@ -20,9 +20,9 @@ class MoneyDoor extends en.inter.Door {
         this.hei = 96.0;
         this.radius = 24.0;
         if (customId == 1) {
-            super.initLife(Const.scaleMobLifeToTier(cast 550, this._level.map.mobDmgTier), null);
+            super.initLife(Const.scaleMobLifeToTier((cast 550 : Float), this._level.map.mobDmgTier), null);
         } else {
-            super.initLife(Const.scaleMobLifeToTier(cast 290, this._level.map.mobDmgTier), null);
+            super.initLife(Const.scaleMobLifeToTier((cast 290 : Float), this._level.map.mobDmgTier), null);
         }
         super.set_closed(true);
         super.set_breakable(cast(this.get_curse(), Int) > 0);

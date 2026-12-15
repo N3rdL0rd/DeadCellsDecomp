@@ -288,7 +288,7 @@ class MedusaHeadBullet extends en.Bullet {
             if (e == null) {
                 bumpDir = this.dir;
             } else {
-                bumpDir = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                bumpDir = ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
             }
             e.bump(bumpDir * cast(this.aoeSkillInf.props.bump, Float), -cast(this.aoeSkillInf.props.bump, Float) * 0.8, null);
         }
@@ -320,11 +320,12 @@ class MedusaHeadBullet extends en.Bullet {
     }
 
     public override function onHitWall(): Void {
-        var var7: Int = (this.dir * -1 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var7) {
-            this.onDirChange(var7);
+        var self: MedusaHeadBullet = this;
+        var var7: Int = (self.dir * -1 >= 0 ? 1 : -1);
+        if (self.onDirChange != null && self.dir != var7) {
+            self.onDirChange(var7);
         }
-        this.dir = var7;
+        self.dir = var7;
     }
 
     public override function reachMaxDist(): Void {

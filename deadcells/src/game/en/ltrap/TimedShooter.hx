@@ -73,7 +73,9 @@ class TimedShooter extends en.LevelTrap {
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
         this.shoot.setTimers(0.4, 0.0, null);
-        this.shoot.dynOnChargeStart = () -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_multishot_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this.shoot.dynOnChargeStart = function() {
+            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_multishot_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        };
         this.shoot.dynOnCharging = (r) -> this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, r, 16464900);
         this.shoot.dynOnExecute = function(_arg: Float) {
         var b: en.bu.MagicMissile;

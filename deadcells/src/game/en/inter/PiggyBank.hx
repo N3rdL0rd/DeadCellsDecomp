@@ -54,7 +54,7 @@ class PiggyBank extends en.Interactive {
         if (this.goldGaveByHero == this.maxGold) {
             this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/bank_piggybank_coin_full.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             if (this.kid == null) {
-                this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<Dynamic>)[0];
+                this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<en.inter.npc.PiggyBankKid>)[0];
             }
             this._level.fx.wormGrenadeParry(this.kid);
         } else {
@@ -64,7 +64,7 @@ class PiggyBank extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<Dynamic>)[0];
+        this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<en.inter.npc.PiggyBankKid>)[0];
     }
 
     public override function initGfx(): Void {
@@ -107,7 +107,7 @@ class PiggyBank extends en.Interactive {
         fx2.jarExplosion(var29 * 24.0, var40, 15704666, 8859423, var11);
         this.dropLoot(4 + this.goldGaveByHero, 4 + this.goldGaveByHero);
         if (this.kid == null) {
-            this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<Dynamic>)[0];
+            this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<en.inter.npc.PiggyBankKid>)[0];
         }
         this.kid.setCrying();
         var lAudio2: LevelAudio = this._level.lAudio;

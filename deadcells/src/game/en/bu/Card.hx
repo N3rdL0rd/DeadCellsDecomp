@@ -81,21 +81,10 @@ class Card extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        var var10: Float;
-        var var23: Float;
         var lAudio2: LevelAudio = this._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/env/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound);
-        if (this.spr != null) {
-            var10 = this.spr.x;
-        } else {
-            var10 = (this.cx + this.xr) * 24.0;
-        }
-        if (this.spr != null) {
-            var23 = this.spr.y;
-        } else {
-            var23 = (this.cy + this.yr) * 24.0;
-        }
-        lAudio2.playEventAt(loadCache2, var10, var23, null, null, null);
+        var loader2 = hxd.Res.get_loader();
+        var loadCache2: hxd.res.Sound = (cast loader2.loadCache("sfx/env/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound);
+        lAudio2.playEventAt(loadCache2, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function onTouch(e: Entity): Void {

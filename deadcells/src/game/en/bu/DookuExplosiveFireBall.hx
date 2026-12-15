@@ -199,22 +199,24 @@ class DookuExplosiveFireBall extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
+        var self: DookuExplosiveFireBall = this;
         super.fixedUpdate();
-        var var6: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-        this.sprScaleX = this.sprScaleY = var6 + this.scaleM;
+        self.sprScaleX = self.sprScaleY = (self.sprScaleX + self.sprScaleY) * 0.5 + this.scaleM;
     }
 
     public override function postUpdate(): Void {
         var var9: Bool;
         var cdInst: tool.Cooldown.CdInst;
+        var var22: Float;
+        var get2: tool.Cooldown.CdInst;
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = 0.03 * this.cd.baseFps;
         if (cd2.fastCheck.exists(423624704)) {
             var9 = true;
         } else {
-            var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
+            var22 = Math.ffloor(var19 * 1000.0) / 1000.0;
+            get2 = cd2.fastCheck.get(423624704);
             if (get2 == null || var22 >= get2.frames || !false) {
                 if (var22 <= 0.0 && get2 != null) {
                     if (get2 != null) {

@@ -93,14 +93,16 @@ class EntranceTeleporter extends en.Interactive {
     public override function postUpdate(): Void {
         var var9: Bool;
         var cdInst: tool.Cooldown.CdInst;
+        var var21: Float;
+        var get2: tool.Cooldown.CdInst;
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = 0.06 * this.cd.baseFps;
         if (cd2.fastCheck.exists(423624704)) {
             var9 = true;
         } else {
-            var var21: Float = Math.ffloor(var18 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
+            var21 = Math.ffloor(var18 * 1000.0) / 1000.0;
+            get2 = cd2.fastCheck.get(423624704);
             if (get2 == null || var21 >= get2.frames || !false) {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {

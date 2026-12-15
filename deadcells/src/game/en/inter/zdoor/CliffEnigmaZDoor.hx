@@ -232,7 +232,9 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
 
     public override function enter(h: en.Hero): Void {
         if (this.state == 1) {
-            new UseChallengeZDoor(h, this, true, () -> cine.LevelTransition.gotoSub(this.destMap, this.linkId));
+            new UseChallengeZDoor(h, this, true, function() {
+                cine.LevelTransition.gotoSub(this.destMap, this.linkId);
+            });
         } else {
             new UseChallengeZDoor(h, this, false, this.checkChallengeCondition);
         }

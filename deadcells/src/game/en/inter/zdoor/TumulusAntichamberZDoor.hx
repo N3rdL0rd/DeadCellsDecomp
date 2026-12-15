@@ -90,7 +90,8 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     public override function init(): Void {
         super.init();
         this.type = ZDoorType.TumulusAntichamber;
-        if (this.currentNumberOfDefenders == 0) {
+        var var3: Bool = this.currentNumberOfDefenders == 0;
+        if (var3) {
             this.open(cast 0);
         } else {
             this.close(0);

@@ -353,7 +353,9 @@ class ChallengeZDoor extends en.inter.ZDoor {
     });
         } else {
             if (this.state == 1) {
-                new UseChallengeZDoor(h, this, true, () -> cine.LevelTransition.gotoSub(this.destMap, this.linkId));
+                new UseChallengeZDoor(h, this, true, function() {
+                    cine.LevelTransition.gotoSub(this.destMap, this.linkId);
+                });
             }
         }
     }
