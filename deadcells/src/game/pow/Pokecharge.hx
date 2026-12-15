@@ -1063,7 +1063,7 @@ class Pokecharge extends Power {
             var cd2: tool.Cooldown = this.cd;
             var var931: Float = Math.ffloor(cast(ct, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-            if (get2 == null || var931 >= get2.frames || !false) {
+            if (get2 == null || !(var931 < get2.frames) || !false) {
                 if (var931 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1364,7 +1364,7 @@ class Pokecharge extends Power {
             } else {
                 var124 = Math.ffloor(var118 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var124 >= get2.frames || !false) {
+                if (get2 == null || !(var124 < get2.frames) || !false) {
                     if (var124 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

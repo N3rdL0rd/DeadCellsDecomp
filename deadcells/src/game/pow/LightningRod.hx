@@ -349,7 +349,7 @@ class LightningRod extends Power {
             var ownerCd: tool.Cooldown = owner.cd;
             var var571: Float = Math.ffloor(0.2 * owner.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(482344960);
-            if (get3 == null || var571 >= get3.frames || !false) {
+            if (get3 == null || !(var571 < get3.frames) || !false) {
                 if (var571 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd.cdList.remove(get3);
@@ -2717,7 +2717,7 @@ class LightningRod extends Power {
         } else {
             var var42: Float = Math.ffloor(var37 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 == null || var42 >= get2.frames || !false) {
+            if (get2 == null || !(var42 < get2.frames) || !false) {
                 if (var42 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

@@ -399,8 +399,7 @@ class GlowKey extends hxsl.Shader {
         this.colorsCount__ = glowDatas.length;
         this.constModified = true;
         this.animated__ = false;
-        var colorsCount__2: Int = this.colorsCount__;
-        for (i in 0...colorsCount__2) {
+        for (i in 0...this.colorsCount__) {
             glowData = glowDatas[i];
             this.applyGlowData(i, glowData);
         }

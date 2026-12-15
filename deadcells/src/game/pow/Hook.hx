@@ -119,7 +119,7 @@ class Hook extends Power {
             var this_Cd: tool.Cooldown = this_.cd;
             var var67: Float = Math.ffloor(stunDuration * this_.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = this_Cd.fastCheck.get(1717567488);
-            if (get2 == null || var67 >= get2.frames || !false) {
+            if (get2 == null || !(var67 < get2.frames) || !false) {
                 if (var67 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         this_Cd.cdList.remove(get2);
@@ -224,7 +224,7 @@ class Hook extends Power {
             }
             var var156: Float = Math.ffloor(cast(item11.props.castTime, Float) * cd4.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1977614336);
-            if (get3 == null || var156 >= get3.frames || !false) {
+            if (get3 == null || !(var156 < get3.frames) || !false) {
                 if (var156 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -245,7 +245,7 @@ class Hook extends Power {
             var cd2: Cooldown = chain.cd;
             var var185: Float = Math.ffloor(0.1 * chain.cd.baseFps * 1000.0) / 1000.0;
             var var39: CdInst = cd2._getCdObject(637534208);
-            if (var39 == null || var185 >= var39.frames || !false) {
+            if (var39 == null || !(var185 < var39.frames) || !false) {
                 if (var185 <= 0.0) {
                     if (var39 != null) {
                         cd2.cdList.remove(var39);

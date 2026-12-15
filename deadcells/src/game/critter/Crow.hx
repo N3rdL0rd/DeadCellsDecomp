@@ -44,7 +44,7 @@ class Crow extends Critter {
         var cd2: Cooldown = this.cd;
         var var78: Float = Math.ffloor(Math.random() * this.cd.baseFps * 1000.0) / 1000.0;
         var var10: CdInst = cd2._getCdObject(331350016);
-        if (var10 == null || var78 >= var10.frames || !false) {
+        if (var10 == null || !(var78 < var10.frames) || !false) {
             if (var78 <= 0.0) {
                 if (var10 != null) {
                     cd2.cdList.remove(var10);
@@ -75,7 +75,7 @@ class Crow extends Critter {
         var cd3: Cooldown = this.cd;
         var var122: Float = Math.ffloor((2.0 + Math.random() * 8.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var var125: CdInst = cd3._getCdObject(335544320);
-        if (var125 == null || var122 >= var125.frames || !false) {
+        if (var125 == null || !(var122 < var125.frames) || !false) {
             if (var122 <= 0.0) {
                 if (var125 != null) {
                     cd3.cdList.remove(var125);
@@ -106,7 +106,7 @@ class Crow extends Critter {
         var cd4: Cooldown = this.cd;
         var var174: Float = Math.ffloor(Math.random() * 0.3 * this.cd.baseFps * 1000.0) / 1000.0;
         var var177: CdInst = cd4._getCdObject(339738624);
-        if (var177 == null || var174 >= var177.frames || !false) {
+        if (var177 == null || !(var174 < var177.frames) || !false) {
             if (var174 <= 0.0) {
                 if (var177 != null) {
                     cd4.cdList.remove(var177);
@@ -298,7 +298,7 @@ class Crow extends Critter {
             var levelCd: Cooldown = this.level.cd;
             var var82: Float = Math.ffloor(0.66 * this.level.cd.baseFps * 1000.0) / 1000.0;
             var var30: CdInst = levelCd._getCdObject(352321536);
-            if (var30 == null || var82 >= var30.frames || !false) {
+            if (var30 == null || !(var82 < var30.frames) || !false) {
                 if (var82 <= 0.0) {
                     if (var30 != null) {
                         levelCd.cdList.remove(var30);
@@ -447,7 +447,7 @@ class Crow extends Critter {
                     cd9 = this.cd;
                     var374 = Math.ffloor((3.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
                     var377 = cd9._getCdObject(335544320);
-                    if (var377 == null || var374 >= var377.frames || !false) {
+                    if (var377 == null || !(var374 < var377.frames) || !false) {
                         if (var374 <= 0.0) {
                             if (var377 != null) {
                                 cd9.cdList.remove(var377);
@@ -480,7 +480,7 @@ class Crow extends Critter {
                     cd10 = this.cd;
                     var432 = Math.ffloor((3.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
                     var435 = cd10._getCdObject(335544320);
-                    if (var435 == null || var432 >= var435.frames || !false) {
+                    if (var435 == null || !(var432 < var435.frames) || !false) {
                         if (var432 <= 0.0) {
                             if (var435 != null) {
                                 cd10.cdList.remove(var435);
@@ -540,7 +540,7 @@ class Crow extends Critter {
                     cd11 = this.cd;
                     var539 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
                     var542 = cd11._getCdObject(369098752);
-                    if (var542 == null || var539 >= var542.frames || !false) {
+                    if (var542 == null || !(var539 < var542.frames) || !false) {
                         if (var539 <= 0.0) {
                             if (var542 != null) {
                                 cd11.cdList.remove(var542);
@@ -582,7 +582,7 @@ class Crow extends Critter {
                     cd12 = this.cd;
                     var626 = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
                     var629 = cd12._getCdObject(331350016);
-                    if (var629 == null || var626 >= var629.frames || !false) {
+                    if (var629 == null || !(var626 < var629.frames) || !false) {
                         if (var626 <= 0.0) {
                             if (var629 != null) {
                                 cd12.cdList.remove(var629);
@@ -616,7 +616,7 @@ class Crow extends Critter {
                     cd2 = this.cd;
                     var72 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
                     var13 = cd2._getCdObject(348127232);
-                    if (var13 == null || var72 >= var13.frames || !false) {
+                    if (var13 == null || !(var72 < var13.frames) || !false) {
                         if (var72 <= 0.0) {
                             if (var13 != null) {
                                 cd2.cdList.remove(var13);
@@ -654,7 +654,7 @@ class Crow extends Critter {
                     }
                     var123 = Math.ffloor((var107 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps * 1000.0) / 1000.0;
                     var126 = cd3._getCdObject(360710144);
-                    if (var126 == null || var123 >= var126.frames || !false) {
+                    if (var126 == null || !(var123 < var126.frames) || !false) {
                         if (var123 <= 0.0) {
                             if (var126 != null) {
                                 cd3.cdList.remove(var126);
@@ -687,7 +687,7 @@ class Crow extends Critter {
                     cd5 = this.cd;
                     var184 = Math.ffloor((0.15 + Math.random() * 0.25) * this.cd.baseFps * 1000.0) / 1000.0;
                     var187 = cd5._getCdObject(343932928);
-                    if (var187 == null || var184 >= var187.frames || !false) {
+                    if (var187 == null || !(var184 < var187.frames) || !false) {
                         if (var184 <= 0.0) {
                             if (var187 != null) {
                                 cd5.cdList.remove(var187);
@@ -719,7 +719,7 @@ class Crow extends Critter {
                         cd6 = this.cd;
                         var240 = Math.ffloor((3.0 + Math.random() * 3.0) * this.cd.baseFps * 1000.0) / 1000.0;
                         var243 = cd6._getCdObject(364904448);
-                        if (var243 == null || var240 >= var243.frames || !false) {
+                        if (var243 == null || !(var240 < var243.frames) || !false) {
                             if (var240 <= 0.0) {
                                 if (var243 != null) {
                                     cd6.cdList.remove(var243);
@@ -758,7 +758,7 @@ class Crow extends Critter {
                         }
                         var302 = Math.ffloor((var285 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps * 1000.0) / 1000.0;
                         var305 = cd7._getCdObject(364904448);
-                        if (var305 == null || var302 >= var305.frames || !false) {
+                        if (var305 == null || !(var302 < var305.frames) || !false) {
                             if (var302 <= 0.0) {
                                 if (var305 != null) {
                                     cd7.cdList.remove(var305);
@@ -806,7 +806,7 @@ class Crow extends Critter {
                 cd13 = this.cd;
                 var714 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var717 = cd13._getCdObject(339738624);
-                if (var717 == null || var714 >= var717.frames || !false) {
+                if (var717 == null || !(var714 < var717.frames) || !false) {
                     if (var714 <= 0.0) {
                         if (var717 != null) {
                             cd13.cdList.remove(var717);

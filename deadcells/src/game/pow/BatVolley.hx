@@ -71,7 +71,7 @@ class BatVolley extends Power {
         var cd2: tool.Cooldown = this.cd;
         var var87: Float = Math.ffloor(14.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 == null || var87 >= get2.frames || !false) {
+        if (get2 == null || !(var87 < get2.frames) || !false) {
             if (var87 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -377,7 +377,7 @@ class BatVolley extends Power {
         }
         var var205: Float = Math.ffloor(cast(var174.props.castTime, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1954545664);
-        if (get2 == null || var205 >= get2.frames || !false) {
+        if (get2 == null || !(var205 < get2.frames) || !false) {
             if (var205 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -848,7 +848,7 @@ class BatVolley extends Power {
             }
             var var379: Float = Math.ffloor(cast(var68.props.castTime, Float) * cd3.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1954545664);
-            if (get2 == null || var379 >= get2.frames || !false) {
+            if (get2 == null || !(var379 < get2.frames) || !false) {
                 if (var379 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

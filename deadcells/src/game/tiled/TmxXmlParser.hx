@@ -12,7 +12,6 @@ class TmxXmlParser {
         var tmx: tiled.Tmx = new tiled.Tmx();
         tmx.objectTypes = objectTypes;
         var node1: Xml;
-        var var99: String;
         var sign: String = tmxBytes.toString().substr(0, 4);
         if (sign == "BTMX") {
             var r: haxe.io.BytesInput = new haxe.io.BytesInput(tmxBytes, null, null);
@@ -57,14 +56,7 @@ class TmxXmlParser {
                 throw "TMX: Infinite maps are not supported. In Tiled, please turn off 'Infinite' in Map Properties.";
             }
             for (node1 in xml.elements()) {
-                if (node1.nodeType == Xml.Document) {
-                    var99 = "Document";
-                } else {
-                    if (node1.nodeType != Xml.Element) {
-                        throw "Bad node type, expected Element but found " + (cast ((node1.nodeType : Xml.XmlType).toString()) : String);
-                    }
-                    var99 = node1.nodeName;
-                }
+                var var99: String = node1.nodeType == Xml.Document ? "" : node1.nodeName;
                 switch (var99) {
                     case "group":
                         tmx.rootLayer.addChild(tiled.TmxXmlParser.parseGroupLayer(tmx, node1));
@@ -512,8 +504,8 @@ class TmxXmlParser {
         }
         if ((cast xml : haxe.xml.Access).has.resolve("gid")) {
             var rawGid: Int = tiled.TmxXmlParser.parseUInt32((cast ((cast xml : haxe.xml.Access).att.resolve("gid")) : String));
-            tmxObj.flipX = rawGid & tiled.Tmx.FLIPPED_HORIZONTALLY_FLAG != 0;
-            tmxObj.flipY = rawGid & tiled.Tmx.FLIPPED_VERTICALLY_FLAG != 0;
+            tmxObj.flipX = 0 != (rawGid & tiled.Tmx.FLIPPED_HORIZONTALLY_FLAG);
+            tmxObj.flipY = 0 != (rawGid & tiled.Tmx.FLIPPED_VERTICALLY_FLAG);
             tmxObj.gid = rawGid & tiled.Tmx.CLEAR_UPPER_BITS;
             var tsi: tiled.TmxTilesetImage = tmx.tilesetImages.get(rawGid);
             if (tsi != null) {
@@ -608,19 +600,10 @@ class TmxXmlParser {
     }
 
     public static function parseGroupLayer(tmx: tiled.Tmx, xml: Xml): tiled.TmxGroupLayer {
-        var node1: Xml;
-        var var10: String;
         var group: tiled.TmxGroupLayer = new tiled.TmxGroupLayer();
         tiled.TmxXmlParser.parseCommonLayerAttributes(xml, group);
         for (node1 in xml.elements()) {
-            if (node1.nodeType == Xml.Document) {
-                var10 = "Document";
-            } else {
-                if (node1.nodeType != Xml.Element) {
-                    throw "Bad node type, expected Element but found " + (cast ((node1.nodeType : Xml.XmlType).toString()) : String);
-                }
-                var10 = node1.nodeName;
-            }
+            var var10: String = node1.nodeType == Xml.Document ? "" : node1.nodeName;
             switch (var10) {
                 case "group":
                     group.addChild(tiled.TmxXmlParser.parseGroupLayer(tmx, node1));

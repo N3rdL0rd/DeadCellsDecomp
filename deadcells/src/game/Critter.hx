@@ -363,7 +363,7 @@ class Critter {
                 cd2 = this.cd;
                 var183 = Math.ffloor(this.onScreenPersistenceS * this.cd.baseFps * 1000.0) / 1000.0;
                 var26 = cd2._getCdObject(356515840);
-                if (var26 == null || var183 >= var26.frames || !false) {
+                if (var26 == null || !(var183 < var26.frames) || !false) {
                     if (var183 <= 0.0) {
                         if (var26 != null) {
                             cd2.cdList.remove(var26);

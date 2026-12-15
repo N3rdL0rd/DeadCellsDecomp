@@ -145,7 +145,7 @@ class Const {
         return var10;
     }
 
-    public static function getSubArray0(k: String): Array<Dynamic> {
+    public static function getSubArray0(k: String): Array<Array<Float>> {
         var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         if (Data.truelle == null) {
             c = null;
@@ -158,7 +158,7 @@ class Const {
         return c.value0;
     }
 
-    public static function getSubArray1(k: String): Array<Dynamic> {
+    public static function getSubArray1(k: String): Array<Array<Float>> {
         var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         if (Data.truelle == null) {
             c = null;

@@ -119,7 +119,7 @@ class Dash extends Power {
                 var16 = Math.ffloor(5.0 * o.cd.baseFps * 1000.0);
                 var16 /= 1000.0;
                 get2 = oCd.fastCheck.get(var12);
-                if (get2 == null || var16 >= get2.frames || !false) {
+                if (get2 == null || !(var16 < get2.frames) || !false) {
                     if (var16 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             oCd.cdList.remove(get2);
@@ -142,7 +142,7 @@ class Dash extends Power {
                 var16 = Math.ffloor(5.0 * o.cd.baseFps * 1000.0);
                 var16 /= 1000.0;
                 get3 = oCd2.fastCheck.get(var12);
-                if (get3 == null || var16 >= get3.frames || !false) {
+                if (get3 == null || !(var16 < get3.frames) || !false) {
                     if (var16 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             oCd2.cdList.remove(get3);
@@ -863,7 +863,7 @@ class Dash extends Power {
             }
             var var123: Float = Math.ffloor(cast(var32.commonProps.autoTransformAfter, Float) * cd3.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1946157056);
-            if (get2 == null || var123 >= get2.frames || !false) {
+            if (get2 == null || !(var123 < get2.frames) || !false) {
                 if (var123 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1643,7 +1643,7 @@ class Dash extends Power {
                     var742 = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
                     fastCheck2 = e1Cd2.fastCheck;
                     get2 = e1Cd2.fastCheck.get(var736);
-                    if (get2 == null || var742 >= get2.frames || !false) {
+                    if (get2 == null || !(var742 < get2.frames) || !false) {
                         if (var742 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cdList2 = cast e1Cd2.cdList;
@@ -1670,7 +1670,7 @@ class Dash extends Power {
                     var770 = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
                     fastCheck4 = e1Cd3.fastCheck;
                     get3 = e1Cd3.fastCheck.get(var763);
-                    if (get3 == null || var770 >= get3.frames || !false) {
+                    if (get3 == null || !(var770 < get3.frames) || !false) {
                         if (var770 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cdList3 = cast e1Cd3.cdList;
@@ -1908,7 +1908,7 @@ class Dash extends Power {
             var var11: Float = Math.ffloor(var37 * 1000.0);
             var11 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1939865600);
-            if (get2 == null || var11 >= get2.frames || !false) {
+            if (get2 == null || !(var11 < get2.frames) || !false) {
                 if (var11 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1940,7 +1940,7 @@ class Dash extends Power {
             } else {
                 var80 = Math.ffloor(var73 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(1795162112);
-                if (get3 == null || var80 >= get3.frames || !false) {
+                if (get3 == null || !(var80 < get3.frames) || !false) {
                     if (var80 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);

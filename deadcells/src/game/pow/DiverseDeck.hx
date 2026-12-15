@@ -131,7 +131,7 @@ class DiverseDeckBase extends PassivePower {
         } else {
             var var37: Float = Math.ffloor(var34 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(146800640);
-            if (get2 == null || var37 >= get2.frames || !false) {
+            if (get2 == null || !(var37 < get2.frames) || !false) {
                 if (var37 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

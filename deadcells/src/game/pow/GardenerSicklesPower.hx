@@ -76,7 +76,7 @@ class GardenerSicklesPower extends Power {
         var cd2: tool.Cooldown = this.cd;
         var var101: Float = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2000683008);
-        if (get2 == null || var101 >= get2.frames || !false) {
+        if (get2 == null || !(var101 < get2.frames) || !false) {
             if (var101 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -259,7 +259,7 @@ class GardenerSicklesPower extends Power {
         }
         var var119: Float = Math.ffloor(cast(var30.props.lock, Float) * bCd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1998585856);
-        if (get2 == null || var119 >= get2.frames || !false) {
+        if (get2 == null || !(var119 < get2.frames) || !false) {
             if (var119 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bCd.cdList.remove(get2);

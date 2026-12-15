@@ -105,7 +105,7 @@ class GiantWhistle extends Power {
         }
         var var98: Float = Math.ffloor(cast(var31.props.duration, Float) * 0.5 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1971322880);
-        if (get2 == null || var98 >= get2.frames || !false) {
+        if (get2 == null || !(var98 < get2.frames) || !false) {
             if (var98 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -278,7 +278,7 @@ class GiantWhistle extends Power {
                             }
                             var163 = Math.ffloor(cast(var53.props.duration, Float) / 8.0 * cd3.baseFps * 1000.0) / 1000.0;
                             get2 = cd2.fastCheck.get(-1948254208);
-                            if (get2 == null || var163 >= get2.frames || !false) {
+                            if (get2 == null || !(var163 < get2.frames) || !false) {
                                 if (var163 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         cd2.cdList.remove(get2);
@@ -433,7 +433,7 @@ class GiantWhistle extends Power {
                     }
                     var312 = Math.ffloor(cast(var278.props.duration, Float) / 8.0 * cd5.baseFps * 1000.0) / 1000.0;
                     get3 = cd4.fastCheck.get(-1950351360);
-                    if (get3 == null || var312 >= get3.frames || !false) {
+                    if (get3 == null || !(var312 < get3.frames) || !false) {
                         if (var312 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd4.cdList.remove(get3);

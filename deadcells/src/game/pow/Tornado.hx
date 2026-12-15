@@ -233,7 +233,7 @@ class Tornado extends Power {
             } else {
                 var78 = Math.ffloor(var72 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1937768448);
-                if (get2 == null || var78 >= get2.frames || !false) {
+                if (get2 == null || !(var78 < get2.frames) || !false) {
                     if (var78 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -430,7 +430,7 @@ class Tornado extends Power {
             } else {
                 var224 = Math.ffloor(var216 * 1000.0) / 1000.0;
                 get3 = cd3.fastCheck.get(-1935671296);
-                if (get3 == null || var224 >= get3.frames || !false) {
+                if (get3 == null || !(var224 < get3.frames) || !false) {
                     if (var224 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
@@ -472,7 +472,7 @@ class Tornado extends Power {
                 } else {
                     var328 = Math.ffloor(var320 * 1000.0) / 1000.0;
                     get4 = cd4.fastCheck.get(-1931476992);
-                    if (get4 == null || var328 >= get4.frames || !false) {
+                    if (get4 == null || !(var328 < get4.frames) || !false) {
                         if (var328 <= 0.0 && get4 != null) {
                             if (get4 != null) {
                                 cd4.cdList.remove(get4);
@@ -2582,7 +2582,7 @@ class Tornado extends Power {
                     fastCheck2 = cd2.fastCheck;
                     get2 = cd2.fastCheck.get(-1933574144);
                     var70 = get2;
-                    if (var70 == null || var1239 >= var70.frames || !false) {
+                    if (var70 == null || !(var1239 < var70.frames) || !false) {
                         if (var1239 <= 0.0 && var70 != null) {
                             if (var70 != null) {
                                 cdList2 = cast cd2.cdList;
@@ -2623,7 +2623,7 @@ class Tornado extends Power {
         } else {
             var var1280: Float = Math.ffloor(var1271 * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1463812096);
-            if (get4 == null || var1280 >= get4.frames || !false) {
+            if (get4 == null || !(var1280 < get4.frames) || !false) {
                 if (var1280 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd4.cdList.remove(get4);
@@ -3289,7 +3289,7 @@ class Tornado extends Power {
         } else {
             var var2189: Float = Math.ffloor(var2180 * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(-1929379840);
-            if (get5 == null || var2189 >= get5.frames || !false) {
+            if (get5 == null || !(var2189 < get5.frames) || !false) {
                 if (var2189 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd5.cdList.remove(get5);

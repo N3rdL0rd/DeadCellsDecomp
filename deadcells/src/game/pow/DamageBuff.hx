@@ -67,7 +67,7 @@ class DamageBuff extends Power {
         var cd2: tool.Cooldown = this.cd;
         var var88: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 == null || var88 >= get2.frames || !false) {
+        if (get2 == null || !(var88 < get2.frames) || !false) {
             if (var88 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -235,7 +235,7 @@ class DamageBuff extends Power {
             } else {
                 var28 = Math.ffloor(var22 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var28 >= get2.frames || !false) {
+                if (get2 == null || !(var28 < get2.frames) || !false) {
                     if (var28 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

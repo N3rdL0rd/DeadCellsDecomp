@@ -293,7 +293,7 @@ class SeismicStomp extends Power {
             }
             var var339: Float = Math.ffloor(cast(var74.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) * cd2.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd3.fastCheck.get(1382023168);
-            if (get2 == null || var339 >= get2.frames || !false) {
+            if (get2 == null || !(var339 < get2.frames) || !false) {
                 if (var339 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd3.cdList.remove(get2);
@@ -416,7 +416,7 @@ class SeismicStomp extends Power {
         var cd3: tool.Cooldown = this.cd;
         var var161: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1379926016);
-        if (get3 == null || var161 >= get3.frames || !false) {
+        if (get3 == null || !(var161 < get3.frames) || !false) {
             if (var161 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     cd3.cdList.remove(get3);
@@ -782,7 +782,7 @@ class SeismicStomp extends Power {
             var cd3: tool.Cooldown = this.cd;
             var var224: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1377828864);
-            if (get3 == null || var224 >= get3.frames || !false) {
+            if (get3 == null || !(var224 < get3.frames) || !false) {
                 if (var224 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -848,7 +848,7 @@ class SeismicStomp extends Power {
             } else {
                 var289 = Math.ffloor(var281 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(1384120320);
-                if (get4 == null || var289 >= get4.frames || !false) {
+                if (get4 == null || !(var289 < get4.frames) || !false) {
                     if (var289 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);
@@ -1344,7 +1344,7 @@ class SeismicStomp extends Power {
                     } else {
                         var127 = Math.ffloor(var122 * 1000.0) / 1000.0;
                         get2 = e1Cd.fastCheck.get(var117);
-                        if (get2 == null || var127 >= get2.frames || !false) {
+                        if (get2 == null || !(var127 < get2.frames) || !false) {
                             if (var127 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
                                     e1Cd.cdList.remove(get2);
@@ -1447,7 +1447,7 @@ class SeismicStomp extends Power {
             } else {
                 var32 = Math.ffloor(var6 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(1388314624);
-                if (get2 == null || var32 >= get2.frames || !false) {
+                if (get2 == null || !(var32 < get2.frames) || !false) {
                     if (var32 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

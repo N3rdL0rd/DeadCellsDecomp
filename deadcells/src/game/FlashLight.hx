@@ -19,8 +19,6 @@ class FlashLight {
     }
 
     public static function alloc(level_: pr.Level, n: Int): Void {
-        var level_FlashLights: Array<FlashLight>;
-        var flashLight: FlashLight;
         if (level_.flashLights != null) {
             for (e in level_.flashLights) {
                 e.dispose();
@@ -32,9 +30,7 @@ class FlashLight {
         }
         level_.flashLights = var17;
         for (i in 0...n) {
-            level_FlashLights = cast level_.flashLights;
-            flashLight = new FlashLight();
-            level_FlashLights[i] = flashLight;
+            level_.flashLights[i] = new FlashLight();
         }
     }
 

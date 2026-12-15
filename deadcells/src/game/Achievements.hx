@@ -117,7 +117,7 @@ class Achievements {
 
     public static function initManager(): Void {
         var achievementsMapping: haxe.ds.EnumValueMap<Dynamic,Dynamic> = new haxe.ds.EnumValueMap<Dynamic,Dynamic>();
-        var achievementsData: { var availableAchievements: Array<Dynamic>; } = null;
+        var achievementsData: { var availableAchievements: Array<{ var id: Dynamic; var name: String; }>; } = null;
         Achievements.achievementManager = Achievements.createAchievementManager();
         if (Achievements.achievementManager == null) {
             return;

@@ -2186,7 +2186,7 @@ class Wings extends Power {
             var cd2: tool.Cooldown = this.cd;
             var var22: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1094713344);
-            if (get2 == null || var22 >= get2.frames || !false) {
+            if (get2 == null || !(var22 < get2.frames) || !false) {
                 if (var22 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2231,8 +2231,7 @@ class Wings extends Power {
     public function onOwnerLand(height: Float): Void {
         this.owner.removeAllAffects(61);
         var lAudio = pr.Game.ME.curLevel.lAudio;
-        var sound: hxd.res.Sound = cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound);
-        lAudio.playEventOn(sound, this.owner, 0.75, null, null);
+        lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 0.75, null, null);
     }
 
     public function shootGround(): Void {
@@ -4401,7 +4400,7 @@ class Wings extends Power {
             var cd3: tool.Cooldown = this.cd;
             var var1115: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1098907648);
-            if (get3 == null || var1115 >= get3.frames || !false) {
+            if (get3 == null || !(var1115 < get3.frames) || !false) {
                 if (var1115 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -5371,7 +5370,7 @@ class Wings extends Power {
         } else {
             var var2166: Float = Math.ffloor(var2157 * 1000.0) / 1000.0;
             var get6: tool.Cooldown.CdInst = cd5.fastCheck.get(966787072);
-            if (get6 == null || var2166 >= get6.frames || !false) {
+            if (get6 == null || !(var2166 < get6.frames) || !false) {
                 if (var2166 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         cd5.cdList.remove(get6);
@@ -5424,7 +5423,7 @@ class Wings extends Power {
             } else {
                 var39 = Math.ffloor(var35 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || var39 >= get2.frames || !false) {
+                if (get2 == null || !(var39 < get2.frames) || !false) {
                     if (var39 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -5454,7 +5453,7 @@ class Wings extends Power {
                 } else {
                     var79 = Math.ffloor(var72 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1101004800);
-                    if (get3 == null || var79 >= get3.frames || !false) {
+                    if (get3 == null || !(var79 < get3.frames) || !false) {
                         if (var79 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -5488,7 +5487,7 @@ class Wings extends Power {
             } else {
                 var119 = Math.ffloor(var110 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(423624704);
-                if (get4 == null || var119 >= get4.frames || !false) {
+                if (get4 == null || !(var119 < get4.frames) || !false) {
                     if (var119 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);

@@ -83,7 +83,7 @@ class PolloPower extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var61: Float = Math.ffloor(cast(this.baseInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(354418688);
-        if (get2 == null || var61 >= get2.frames || !false) {
+        if (get2 == null || !(var61 < get2.frames) || !false) {
             if (var61 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -103,7 +103,7 @@ class PolloPower extends Entity {
         var pHeroCd: tool.Cooldown = this.pHero.cd;
         var var90: Float = Math.ffloor(cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = pHeroCd.fastCheck.get(354418688);
-        if (get3 == null || var90 >= get3.frames || !false) {
+        if (get3 == null || !(var90 < get3.frames) || !false) {
             if (var90 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     pHeroCd.cdList.remove(get3);
@@ -123,7 +123,7 @@ class PolloPower extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var119: Float = Math.ffloor(this.delayBetweenBombs * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(970981376);
-        if (get4 == null || var119 >= get4.frames || !false) {
+        if (get4 == null || !(var119 < get4.frames) || !false) {
             if (var119 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd3.cdList.remove(get4);
@@ -157,7 +157,7 @@ class PolloPower extends Entity {
                 cd2 = this.cd;
                 var24 = Math.ffloor(this.delayBetweenBombs * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(970981376);
-                if (get2 == null || var24 >= get2.frames || !false) {
+                if (get2 == null || !(var24 < get2.frames) || !false) {
                     if (var24 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -426,7 +426,7 @@ class PolloPower extends Entity {
         var gCd: tool.Cooldown = g.cd;
         var var177: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || var177 >= get2.frames || !false) {
+        if (get2 == null || !(var177 < get2.frames) || !false) {
             if (var177 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     gCd.cdList.remove(get2);

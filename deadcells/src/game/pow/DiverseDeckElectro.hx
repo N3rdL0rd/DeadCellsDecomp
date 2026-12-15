@@ -198,7 +198,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         }
         var var43: Float = Math.ffloor(cast(var5.props.tick, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(480247808);
-        if (get2 == null || var43 >= get2.frames || !false) {
+        if (get2 == null || !(var43 < get2.frames) || !false) {
             if (var43 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -329,7 +329,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                 }
                 var49 = Math.ffloor(cast(var11.props.tick, Float) * cd3.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(480247808);
-                if (get2 == null || var49 >= get2.frames || !false) {
+                if (get2 == null || !(var49 < get2.frames) || !false) {
                     if (var49 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

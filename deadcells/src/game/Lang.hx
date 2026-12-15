@@ -30,7 +30,7 @@ class Lang {
         var s: Int = Std.int(seconds);
         var timeT: String = "";
         if (Math.floor(s / 3600.0) > 0) {
-            timeT = timeT + Math.floor(s / 3600.0) + (long ? "h " : ":");
+            timeT += Math.floor(s / 3600.0) + (long ? "h " : ":");
         }
         if (Math.floor(s % 3600 / 60.0) > 0 || Math.floor(s / 3600.0) > 0) {
             var var16: Dynamic = Math.floor(s % 3600 / 60.0);
@@ -45,7 +45,7 @@ class Lang {
                 }
                 var49 = "0" + var49;
             }
-            timeT = timeT + var49 + (long ? "m " : ":");
+            timeT += var49 + (long ? "m " : ":");
         }
         var var62: Dynamic = Math.floor((s % 3600 : Int) % 60);
         var var64: Null<Int> = 2;
@@ -59,7 +59,7 @@ class Lang {
             }
             var67 = "0" + var67;
         }
-        timeT = timeT + var67 + (long ? "s " : ".");
+        timeT += var67 + (long ? "s " : ".");
         if (withMs) {
             var var19: Dynamic = Std.int((seconds - s) * 1000.0);
             var var81: Null<Int> = 3;
@@ -73,7 +73,7 @@ class Lang {
                 }
                 var83 = "0" + var83;
             }
-            timeT = timeT + var83 + (long ? "ms " : "");
+            timeT += var83 + (long ? "ms " : "");
         }
         return timeT;
     }

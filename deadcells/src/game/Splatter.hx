@@ -76,7 +76,7 @@ class Splatter {
                     var36 = () -> e.spr.visible = true;
                     var207 = Math.ffloor(var202 * 1000.0) / 1000.0;
                     var37 = eCd._getCdObject(8388608);
-                    if (var37 == null || var207 >= var37.frames || !false) {
+                    if (var37 == null || !(var207 < var37.frames) || !false) {
                         if (var207 <= 0.0) {
                             if (var37 != null) {
                                 eCd.cdList.remove(var37);
@@ -165,7 +165,7 @@ class Splatter {
                     var36 = () -> e.spr.visible = true;
                     var209 = Math.ffloor(var204 * 1000.0) / 1000.0;
                     var37 = eCd._getCdObject(8388608);
-                    if (var37 == null || var209 >= var37.frames || !false) {
+                    if (var37 == null || !(var209 < var37.frames) || !false) {
                         if (var209 <= 0.0) {
                             if (var37 != null) {
                                 eCd.cdList.remove(var37);
@@ -257,7 +257,7 @@ class Splatter {
                     var33 = () -> e1.spr.visible = true;
                     var100 = Math.ffloor(var95 * 1000.0) / 1000.0;
                     var34 = e1Cd._getCdObject(8388608);
-                    if (var34 == null || var100 >= var34.frames || !false) {
+                    if (var34 == null || !(var100 < var34.frames) || !false) {
                         if (var100 <= 0.0) {
                             if (var34 != null) {
                                 e1Cd.cdList.remove(var34);
@@ -307,7 +307,7 @@ class Splatter {
                     var197 = () -> e2.spr.visible = true;
                     var202 = Math.ffloor(var196 * 1000.0) / 1000.0;
                     var205 = e2Cd._getCdObject(8388608);
-                    if (var205 == null || var202 >= var205.frames || !false) {
+                    if (var205 == null || !(var202 < var205.frames) || !false) {
                         if (var202 <= 0.0) {
                             if (var205 != null) {
                                 e2Cd.cdList.remove(var205);
@@ -378,7 +378,7 @@ class Splatter {
                 var25 = () -> s.spr.visible = true;
                 var98 = Math.ffloor(var94 * 1000.0) / 1000.0;
                 var27 = sCd._getCdObject(8388608);
-                if (var27 == null || var98 >= var27.frames || !false) {
+                if (var27 == null || !(var98 < var27.frames) || !false) {
                     if (var98 <= 0.0) {
                         if (var27 != null) {
                             sCd.cdList.remove(var27);
@@ -448,7 +448,7 @@ class Splatter {
                 var25 = () -> s.spr.visible = true;
                 var98 = Math.ffloor(var94 * 1000.0) / 1000.0;
                 var27 = sCd._getCdObject(8388608);
-                if (var27 == null || var98 >= var27.frames || !false) {
+                if (var27 == null || !(var98 < var27.frames) || !false) {
                     if (var98 <= 0.0) {
                         if (var27 != null) {
                             sCd.cdList.remove(var27);
@@ -590,7 +590,7 @@ class Splatter {
         var cd2: Cooldown = this.cd;
         var var238: Float = Math.ffloor((2.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var var57: CdInst = cd2._getCdObject(4194304);
-        if (var57 == null || var238 >= var57.frames || !false) {
+        if (var57 == null || !(var238 < var57.frames) || !false) {
             if (var238 <= 0.0) {
                 if (var57 != null) {
                     cd2.cdList.remove(var57);
