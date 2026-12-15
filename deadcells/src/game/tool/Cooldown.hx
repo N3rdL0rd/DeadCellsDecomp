@@ -1236,29 +1236,6 @@ enum __ClosureCtx_13511 {
 
 
 class HeroMainSkill implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.Cooldown.HeroMainSkill);
-
-    public var hero: en.Hero;
-    public var skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; };
-    public var hold: Bool;
-    public var cd: tool.Cooldown;
-    public var duration: Float;
-    public var cooldown: Float;
-    public var __uid: Int;
-
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }) {
-        var var12: Int = hxbit.Serializer.SEQ << 24;
-        var var15: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var15;
-        this.__uid = var12 | var15;
-        this.cooldown = 1.0;
-        this.duration = 1.0;
-        this.hold = false;
-        this.hero = hero;
-        this.skillInfos = skillInfos;
-        this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
-    }
-
     public static function create(hero: en.Hero, game: pr.Game, skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }): tool.Cooldown.HeroMainSkill {
         var skillInfosSkill: String = skillInfos.skill;
         switch (skillInfosSkill) {
@@ -1291,6 +1268,29 @@ class HeroMainSkill implements hxbit.Serializable {
         }
         throw "Unknown main skill:" + skillInfos.skill;
     }
+
+    public var hero: en.Hero;
+    public var skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; };
+    public var hold: Bool;
+    public var cd: tool.Cooldown;
+    public var duration: Float;
+    public var cooldown: Float;
+    public var __uid: Int;
+
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }) {
+        var var12: Int = hxbit.Serializer.SEQ << 24;
+        var var15: Int = hxbit.Serializer.UID + 1;
+        hxbit.Serializer.UID = var15;
+        this.__uid = var12 | var15;
+        this.cooldown = 1.0;
+        this.duration = 1.0;
+        this.hold = false;
+        this.hero = hero;
+        this.skillInfos = skillInfos;
+        this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
+    }
+
+    public static var __clid: Int = hxbit.Serializer.registerClass(tool.Cooldown.HeroMainSkill);
 
     public function secToFrames(v: Float): Float {
         return v * hxd.Timer.wantedFPS;
@@ -3894,7 +3894,7 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function addVoteOption(cmdId: String, label: String, value: Dynamic): Void {
-        this.votes.push(cast { cmdId: cmdId, count: 0, label: label, aliasOf: null, value: value });
+        this.votes.push({ cmdId: cmdId, count: 0, label: label, aliasOf: null, value: value });
         this.onResize();
     }
 
@@ -3902,7 +3902,7 @@ class TwitchVote implements hxbit.Serializable {
         if (this.getVoteObject(of) == null) {
             ui.Console.ME.logError("Invalid vote alias " + alias);
         }
-        this.votes.push(cast { cmdId: alias, count: 0, label: null, aliasOf: of, value: null });
+        this.votes.push({ cmdId: alias, count: 0, label: null, aliasOf: of, value: null });
     }
 
     public function setForcedInitS(t: Float): Void {
@@ -7371,7 +7371,8 @@ class Weapon {
     public function checkGroundHit(dx: Int): Bool {
         var var12: Bool;
         var var71: Bool;
-        if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dx, this.owner.cy, false, null)) {
+        var ignoreOneWay: Null<Bool> = null;
+        if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dx, this.owner.cy, ignoreOneWay, null)) {
             var map2: LevelMap = this.owner._level.map;
             var var28: Int = this.owner.cx + this.owner.dir * dx;
             var var31: Int = this.owner.cy + 1;

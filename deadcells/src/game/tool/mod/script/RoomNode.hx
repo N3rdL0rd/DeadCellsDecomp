@@ -7,15 +7,6 @@ import level.RoomNode as Pkg_level_RoomNode;
 import level.ZDoorContentClue;
 
 class RoomNode {
-    public static var p_RoomMap: haxe.ds.ObjectMap<Dynamic,tool.mod.script.RoomNode> = new haxe.ds.ObjectMap();
-
-    public var p_RoomNode: Pkg_level_RoomNode;
-
-    public function new(_roomNode: Pkg_level_RoomNode) {
-        this.p_RoomNode = _roomNode;
-        tool.mod.script.RoomNode.p_RoomMap.set(_roomNode, this);
-    }
-
     public static function p_getRoomNodeFromLevelRoomNode(_levelRoomNode: Pkg_level_RoomNode): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
         var res: tool.mod.script.RoomNode = tool.mod.script.RoomNode.p_RoomMap.get(_levelRoomNode);
@@ -24,6 +15,15 @@ class RoomNode {
         }
         return res;
     }
+
+    public var p_RoomNode: Pkg_level_RoomNode;
+
+    public function new(_roomNode: Pkg_level_RoomNode) {
+        this.p_RoomNode = _roomNode;
+        tool.mod.script.RoomNode.p_RoomMap.set(_roomNode, this);
+    }
+
+    public static var p_RoomMap: haxe.ds.ObjectMap<Dynamic,tool.mod.script.RoomNode> = new haxe.ds.ObjectMap();
 
     public function get_parent(): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
@@ -155,10 +155,9 @@ class RoomNode {
         var p_RoomNode2: Pkg_level_RoomNode = this.p_RoomNode;
         var id2: Pkg_level_RoomNode = p_RoomNode2.struct.getId(_roomName);
         var struct2: level.LevelStruct = p_RoomNode2.struct;
-        var zLinkId2: Int = struct2.zLinkId;
-        struct2.zLinkId = zLinkId2 + 1;
-        p_RoomNode2.zLinks.push(cast { id: zLinkId2, dest: id2, doorId: null, contentClue: null });
-        id2.zLinks.push(cast { id: zLinkId2, dest: p_RoomNode2, doorId: null, contentClue: null });
+        var zLinkId2: Int = struct2.zLinkId++;
+        p_RoomNode2.zLinks.push({ id: zLinkId2, dest: id2, doorId: null, contentClue: null });
+        id2.zLinks.push({ id: zLinkId2, dest: p_RoomNode2, doorId: null, contentClue: null });
         return this;
     }
 

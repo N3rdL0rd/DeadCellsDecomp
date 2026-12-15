@@ -34,20 +34,6 @@ class AttackData {
     public function new() {
     }
 
-    public static function _create(source: Entity, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
-        var a: tool.atk.AttackData = tool.atk.AttackData.POOL[tool.atk.AttackData.CURIDX];
-        tool.atk.AttackData.CURIDX++;
-        var var16: Int = tool.atk.AttackData.CURIDX;
-        if (var16 >= tool.atk.AttackData.POOL.length) {
-            tool.atk.AttackData.CURIDX = 0;
-        }
-        a.init(source, baseDmg);
-        if (tier != null) {
-            a.sourceTier = cast(tier, Int);
-        }
-        return a;
-    }
-
     public static function initPool(n: Int): Void {
         var var7: Array<tool.atk.AttackData>;
         var attackData: tool.atk.AttackData;
@@ -61,6 +47,20 @@ class AttackData {
             attackData = new tool.atk.AttackData();
             var7[i] = attackData;
         }
+    }
+
+    public static function _create(source: Entity, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
+        var a: tool.atk.AttackData = tool.atk.AttackData.POOL[tool.atk.AttackData.CURIDX];
+        tool.atk.AttackData.CURIDX++;
+        var var16: Int = tool.atk.AttackData.CURIDX;
+        if (var16 >= tool.atk.AttackData.POOL.length) {
+            tool.atk.AttackData.CURIDX = 0;
+        }
+        a.init(source, baseDmg);
+        if (tier != null) {
+            a.sourceTier = cast(tier, Int);
+        }
+        return a;
     }
 
     public function init(s: Entity, baseDmg: Dynamic): tool.atk.AttackData {

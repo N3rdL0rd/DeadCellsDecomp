@@ -498,7 +498,8 @@ class Heal extends tool.Cooldown.HeroMainSkill {
             this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "Fiole de santé +1", null), 16744461, Assets.getItem(k), null);
         }
         HUD.ME.setHealings(this.get_healings(), this.get_maxHealings());
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio = Audio.ME;
+        audio.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null);
     }
 
     public function updateHealingTimers(): Void {

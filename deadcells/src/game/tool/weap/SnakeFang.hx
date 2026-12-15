@@ -600,9 +600,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         if (atk.isSuccess()) {
             var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);
             e.setAffectS(90, cast(this.itemInf.props.duration, Float), dotDmg, null);
-            var ownerDir: Int = this.owner.dir;
-            var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            e.bump(ownerDir * propsBump * 0.5, 0.0, null);
+            e.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * 0.5, 0.0, null);
         }
     }
 

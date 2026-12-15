@@ -5,7 +5,17 @@ import libs.data.GetText;
 class SecretTip extends tool.Cooldown.TwitchVote {
     public static var USER_LOCK_S: Int = 10;
     public static var GC_S: Int = 10;
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.vote.SecretTip);
+    public static function onSecretFound(): Void {
+        if (pr.Game.ME == null || pr.Game.ME.destroyed) {
+            return;
+        }
+        var twitchVotes2: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        for (v in twitchVotes2) {
+            if (Std.is(v, tool.vote.SecretTip) && !v.isSuspended()) {
+                v.userVotes = new haxe.ds.StringMap<Bool>();
+            }
+        }
+    }
 
     public var userVotesTimer: Array<{ var t: Float; var u: String; }>;
     public var recentCount: Int;
@@ -21,21 +31,11 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         super.setExpireS(99999.0);
     }
 
-    public static function onSecretFound(): Void {
-        if (pr.Game.ME == null || pr.Game.ME.destroyed) {
-            return;
-        }
-        var twitchVotes2: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
-        for (v in twitchVotes2) {
-            if (Std.is(v, tool.vote.SecretTip) && !v.isSuspended()) {
-                v.userVotes = new haxe.ds.StringMap<Bool>();
-            }
-        }
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(tool.vote.SecretTip);
 
     public override function markUser(u: String): Void {
         super.markUser(u);
-        this.userVotesTimer.push(cast { u: u, t: 60 * tool.vote.SecretTip.USER_LOCK_S });
+        this.userVotesTimer.push({ u: u, t: 60 * tool.vote.SecretTip.USER_LOCK_S });
     }
 
     public override function acceptsVote(m: tool.TwitchMessage): Bool {

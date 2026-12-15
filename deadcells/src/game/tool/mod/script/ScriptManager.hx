@@ -4,7 +4,12 @@ package tool.mod.script;
 import level.struct.ModedLevel;
 
 class ScriptManager {
-    public static var privateInstance: tool.mod.script.ScriptManager;
+    public static function get_instance(): tool.mod.script.ScriptManager {
+        if (tool.mod.script.ScriptManager.privateInstance == null) {
+            tool.mod.script.ScriptManager.privateInstance = new tool.mod.script.ScriptManager();
+        }
+        return tool.mod.script.ScriptManager.privateInstance;
+    }
 
     public var struct: tool.mod.script.StructInterpreter;
 
@@ -12,12 +17,7 @@ class ScriptManager {
         this.reset();
     }
 
-    public static function get_instance(): tool.mod.script.ScriptManager {
-        if (tool.mod.script.ScriptManager.privateInstance == null) {
-            tool.mod.script.ScriptManager.privateInstance = new tool.mod.script.ScriptManager();
-        }
-        return tool.mod.script.ScriptManager.privateInstance;
-    }
+    public static var privateInstance: tool.mod.script.ScriptManager;
 
     public function reset(): Void {
         this.struct = new tool.mod.script.StructInterpreter();

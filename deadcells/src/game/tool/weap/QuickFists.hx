@@ -44,12 +44,7 @@ class QuickFists extends tool.Cooldown.Weapon {
             var stopOnLastFrame2: AnimManager = a.stopOnLastFrame();
             if (!stopOnLastFrame2.destroyed && stopOnLastFrame2.stack.length > 0) {
                 var19 = stopOnLastFrame2.stack[stopOnLastFrame2.stack.length - 1];
-                if (cinf.animSpd != null) {
-                    var22 = cast(cinf.animSpd, Float);
-                } else {
-                    var22 = 1.0;
-                }
-                var19.speed = var22;
+                var19.speed = (cinf.animSpd != null ? cast(cinf.animSpd, Float) : 1.0);
             }
         }
     }

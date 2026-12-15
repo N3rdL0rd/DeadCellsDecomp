@@ -231,9 +231,7 @@ class WorkshopManager {
             this.promptIndex = 0;
         }
         if (key == null) {
-            var var15: Int = this.promptIndex + 1;
-            this.promptIndex = var15;
-            key = Std.string(var15);
+            key = Std.string(++this.promptIndex);
         }
         this.promptList.push(cast { str: str, val: val, key: key });
     }

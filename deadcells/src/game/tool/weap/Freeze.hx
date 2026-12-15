@@ -21,7 +21,8 @@ class Freeze extends tool.Cooldown.Weapon {
 
     public override function prepare(attackSpeed: Float): Void {
         super.prepare(attackSpeed);
-        super.playChargeSfx(null, null, false, null, null);
+        var loop: Null<Bool> = null;
+        super.playChargeSfx(null, null, loop, null, null);
     }
 
     public override function onExecute(): Bool {

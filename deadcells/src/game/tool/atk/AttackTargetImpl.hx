@@ -1186,7 +1186,10 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (this.parent.affects[97].length <= 0) {
             return false;
         }
-        return !this.isFacingAttack(atk);
+        if (this.isFacingAttack(atk)) {
+            return false;
+        }
+        return true;
     }
 
     public function isFacingAttack(atk: tool.atk.AttackData): Bool {

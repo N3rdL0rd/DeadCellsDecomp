@@ -2,15 +2,6 @@
 package tool.twitch;
 
 class TwitchTools {
-    public static function stringToNamedMessage(data: String): { var text: String; var user: String; } {
-        var jsonObject: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(data)).doParse());
-        var castedObject: { var text: String; var user: String; } = jsonObject;
-        if (castedObject == null) {
-            throw "Couldn't convert data to Named message";
-        }
-        return castedObject;
-    }
-
     public static function stringToTwitchMessage(data: String): tool.TwitchMessage {
         var field2: Dynamic;
         var d: String;
@@ -32,5 +23,14 @@ class TwitchTools {
             }
         }
         return new tool.TwitchMessage(castedObject.channel, castedObject.user, castedObject.msg, tags, castedObject.isWhisper);
+    }
+
+    public static function stringToNamedMessage(data: String): { var text: String; var user: String; } {
+        var jsonObject: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(data)).doParse());
+        var castedObject: { var text: String; var user: String; } = jsonObject;
+        if (castedObject == null) {
+            throw "Couldn't convert data to Named message";
+        }
+        return castedObject;
     }
 }

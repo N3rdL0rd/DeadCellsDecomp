@@ -7,235 +7,6 @@ import libs.data.GetText.LocaleString;
 
 class InventItem implements hxbit.Serializable {
     public static var DEFAULT_TIER_IF_NULL: Int = 1;
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.InventItem);
-
-    public var kind: tool.InventItemKind;
-    public var pairedItem: tool.InventItem;
-    public var posID: Int;
-    public var _itemLevel: Int;
-    public var affixes: Array<String>;
-    public var inactiveAffixes: Array<String>;
-    public var ammo: Int;
-    public var permanentId: Int;
-    public var altItem: tool.InventItem;
-    public var overridedMoneyValue: Null<Int>;
-    public var _itemData: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-    public dynamic function getCountdown(): { var i: Int; @:optional var max: Null<Int>; } {
-        return null;
-    }
-
-    public var __uid: Int;
-
-    public function new(k: tool.InventItemKind) {
-        var var19: Bool;
-        var var17: String = "";
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var25: Bool;
-        var var85: Int;
-        var var29: Bool;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
-        var var30: Bool;
-        var var32: Int;
-        var var31: Int;
-        var var147: Int;
-        var var35: Int = hxbit.Serializer.SEQ << 24;
-        var var38: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var38;
-        this.__uid = var35 | var38;
-        this.kind = k;
-        this._itemLevel = 1;
-        this.posID = -1;
-        this.affixes = ([] : Array<String>);
-        this.inactiveAffixes = ([] : Array<String>);
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var19 = false;
-        } else {
-            var kind2: tool.InventItemKind = this.kind;
-            switch (kind2) {
-                case Weapon(enumParam148):
-                    var17 = enumParam148;
-                case Active(enumParam149):
-                    var17 = enumParam149;
-                case Talisman(enumParam150):
-                    var17 = enumParam150;
-                case BagItem(enumParam151):
-                    var17 = enumParam151;
-                case __D_Passive:
-                    var17 = null;
-                case Consumable(enumParam152):
-                    var17 = enumParam152;
-                case PreciousLoot(enumParam153):
-                    var17 = enumParam153;
-                case Meta(enumParam154):
-                    var17 = enumParam154;
-                case Perk(enumParam155):
-                    var17 = enumParam155;
-                case Skin(enumParam156):
-                    var17 = enumParam156;
-                case Head(enumParam157):
-                    var17 = enumParam157;
-                case Aspect(enumParam158):
-                    var17 = enumParam158;
-                case BossRushStatueUnlock(enumParam159):
-                    var17 = enumParam159;
-            }
-            var19 = var17 != null;
-        }
-        if (var19) {
-            if (this._itemData == null) {
-                dataItem = Data.item;
-                kind3 = this.kind;
-                switch (kind3) {
-                    case Weapon(enumParam160):
-                        var17 = enumParam160;
-                    case Active(enumParam161):
-                        var17 = enumParam161;
-                    case Talisman(enumParam162):
-                        var17 = enumParam162;
-                    case BagItem(enumParam163):
-                        var17 = enumParam163;
-                    case __D_Passive:
-                        var17 = null;
-                    case Consumable(enumParam164):
-                        var17 = enumParam164;
-                    case PreciousLoot(enumParam165):
-                        var17 = enumParam165;
-                    case Meta(enumParam166):
-                        var17 = enumParam166;
-                    case Perk(enumParam167):
-                        var17 = enumParam167;
-                    case Skin(enumParam168):
-                        var17 = enumParam168;
-                    case Head(enumParam169):
-                        var17 = enumParam169;
-                    case Aspect(enumParam170):
-                        var17 = enumParam170;
-                    case BossRushStatueUnlock(enumParam171):
-                        var17 = enumParam171;
-                }
-                this._itemData = dataItem.byId.get(var17);
-            }
-            var25 = this._itemData.commonProps.ammo != null;
-        } else {
-            var25 = false;
-        }
-        if (var25 && !this.hasTag("ManualAmmoRefill")) {
-            var85 = this.getMaxAmmo();
-        } else {
-            var85 = 0;
-        }
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var29 = false;
-        } else {
-            var kind4: tool.InventItemKind = this.kind;
-            switch (kind4) {
-                case Weapon(enumParam172):
-                    var17 = enumParam172;
-                case Active(enumParam173):
-                    var17 = enumParam173;
-                case Talisman(enumParam174):
-                    var17 = enumParam174;
-                case BagItem(enumParam175):
-                    var17 = enumParam175;
-                case __D_Passive:
-                    var17 = null;
-                case Consumable(enumParam176):
-                    var17 = enumParam176;
-                case PreciousLoot(enumParam177):
-                    var17 = enumParam177;
-                case Meta(enumParam178):
-                    var17 = enumParam178;
-                case Perk(enumParam179):
-                    var17 = enumParam179;
-                case Skin(enumParam180):
-                    var17 = enumParam180;
-                case Head(enumParam181):
-                    var17 = enumParam181;
-                case Aspect(enumParam182):
-                    var17 = enumParam182;
-                case BossRushStatueUnlock(enumParam183):
-                    var17 = enumParam183;
-            }
-            var29 = var17 != null;
-        }
-        if (var29) {
-            if (this._itemData == null) {
-                dataItem2 = Data.item;
-                kind5 = this.kind;
-                switch (kind5) {
-                    case Weapon(enumParam184):
-                        var17 = enumParam184;
-                    case Active(enumParam185):
-                        var17 = enumParam185;
-                    case Talisman(enumParam186):
-                        var17 = enumParam186;
-                    case BagItem(enumParam187):
-                        var17 = enumParam187;
-                    case __D_Passive:
-                        var17 = null;
-                    case Consumable(enumParam188):
-                        var17 = enumParam188;
-                    case PreciousLoot(enumParam189):
-                        var17 = enumParam189;
-                    case Meta(enumParam190):
-                        var17 = enumParam190;
-                    case Perk(enumParam191):
-                        var17 = enumParam191;
-                    case Skin(enumParam192):
-                        var17 = enumParam192;
-                    case Head(enumParam193):
-                        var17 = enumParam193;
-                    case Aspect(enumParam194):
-                        var17 = enumParam194;
-                    case BossRushStatueUnlock(enumParam195):
-                        var17 = enumParam195;
-                }
-                this._itemData = dataItem2.byId.get(var17);
-            }
-            var30 = this._itemData.commonProps.ammo != null;
-        } else {
-            var30 = false;
-        }
-        if (var30) {
-            var maxAmmo: Int = this.getMaxAmmo();
-            if (var85 < 0) {
-                var32 = 0;
-            } else {
-                if (maxAmmo < var85) {
-                    var32 = maxAmmo;
-                } else {
-                    var32 = var85;
-                }
-            }
-            var31 = var32;
-        } else {
-            var31 = var85;
-        }
-        this.ammo = var31;
-        if (pr.Game.ME != null && pr.Game.ME.data != null) {
-            var147 = pr.Game.ME.data.getNextItemPermanentId();
-        } else {
-            var147 = -1;
-        }
-        this.permanentId = var147;
-    }
-
-    public static function canBeUpgraded(i: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }): Bool {
-        return i.group == 0 || i.group == 1 || i.group == 3 || i.group == 4 || i.group == 5 || i.group == 6;
-    }
-
-    public static function fixHealingKind(item: tool.InventItem): tool.InventItem {
-        if (item != null && item.isWrongHealingKind()) {
-            if (item.isSmallHealing()) {
-                return item.clone(true, level.LootGen.getSmallHealingKind());
-            }
-            return item.clone(true, level.LootGen.getLargeHealingKind());
-        }
-        return item;
-    }
-
     public static function fromItem(k: String, iLevel: Null<Int>): tool.InventItem {
         var var11: String = "";
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -545,6 +316,235 @@ class InventItem implements hxbit.Serializable {
         }
         return i;
     }
+
+    public var kind: tool.InventItemKind;
+    public var pairedItem: tool.InventItem;
+    public var posID: Int;
+    public var _itemLevel: Int;
+    public var affixes: Array<String>;
+    public var inactiveAffixes: Array<String>;
+    public var ammo: Int;
+    public var permanentId: Int;
+    public var altItem: tool.InventItem;
+    public var overridedMoneyValue: Null<Int>;
+    public var _itemData: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
+    public dynamic function getCountdown(): { var i: Int; @:optional var max: Null<Int>; } {
+        return null;
+    }
+
+    public var __uid: Int;
+
+    public function new(k: tool.InventItemKind) {
+        var var19: Bool;
+        var var17: String = "";
+        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var kind3: tool.InventItemKind;
+        var var25: Bool;
+        var var85: Int;
+        var var29: Bool;
+        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var kind5: tool.InventItemKind;
+        var var30: Bool;
+        var var32: Int;
+        var var31: Int;
+        var var147: Int;
+        var var35: Int = hxbit.Serializer.SEQ << 24;
+        var var38: Int = hxbit.Serializer.UID + 1;
+        hxbit.Serializer.UID = var38;
+        this.__uid = var35 | var38;
+        this.kind = k;
+        this._itemLevel = 1;
+        this.posID = -1;
+        this.affixes = ([] : Array<String>);
+        this.inactiveAffixes = ([] : Array<String>);
+        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
+            var19 = false;
+        } else {
+            var kind2: tool.InventItemKind = this.kind;
+            switch (kind2) {
+                case Weapon(enumParam148):
+                    var17 = enumParam148;
+                case Active(enumParam149):
+                    var17 = enumParam149;
+                case Talisman(enumParam150):
+                    var17 = enumParam150;
+                case BagItem(enumParam151):
+                    var17 = enumParam151;
+                case __D_Passive:
+                    var17 = null;
+                case Consumable(enumParam152):
+                    var17 = enumParam152;
+                case PreciousLoot(enumParam153):
+                    var17 = enumParam153;
+                case Meta(enumParam154):
+                    var17 = enumParam154;
+                case Perk(enumParam155):
+                    var17 = enumParam155;
+                case Skin(enumParam156):
+                    var17 = enumParam156;
+                case Head(enumParam157):
+                    var17 = enumParam157;
+                case Aspect(enumParam158):
+                    var17 = enumParam158;
+                case BossRushStatueUnlock(enumParam159):
+                    var17 = enumParam159;
+            }
+            var19 = var17 != null;
+        }
+        if (var19) {
+            if (this._itemData == null) {
+                dataItem = Data.item;
+                kind3 = this.kind;
+                switch (kind3) {
+                    case Weapon(enumParam160):
+                        var17 = enumParam160;
+                    case Active(enumParam161):
+                        var17 = enumParam161;
+                    case Talisman(enumParam162):
+                        var17 = enumParam162;
+                    case BagItem(enumParam163):
+                        var17 = enumParam163;
+                    case __D_Passive:
+                        var17 = null;
+                    case Consumable(enumParam164):
+                        var17 = enumParam164;
+                    case PreciousLoot(enumParam165):
+                        var17 = enumParam165;
+                    case Meta(enumParam166):
+                        var17 = enumParam166;
+                    case Perk(enumParam167):
+                        var17 = enumParam167;
+                    case Skin(enumParam168):
+                        var17 = enumParam168;
+                    case Head(enumParam169):
+                        var17 = enumParam169;
+                    case Aspect(enumParam170):
+                        var17 = enumParam170;
+                    case BossRushStatueUnlock(enumParam171):
+                        var17 = enumParam171;
+                }
+                this._itemData = dataItem.byId.get(var17);
+            }
+            var25 = this._itemData.commonProps.ammo != null;
+        } else {
+            var25 = false;
+        }
+        if (var25 && !this.hasTag("ManualAmmoRefill")) {
+            var85 = this.getMaxAmmo();
+        } else {
+            var85 = 0;
+        }
+        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
+            var29 = false;
+        } else {
+            var kind4: tool.InventItemKind = this.kind;
+            switch (kind4) {
+                case Weapon(enumParam172):
+                    var17 = enumParam172;
+                case Active(enumParam173):
+                    var17 = enumParam173;
+                case Talisman(enumParam174):
+                    var17 = enumParam174;
+                case BagItem(enumParam175):
+                    var17 = enumParam175;
+                case __D_Passive:
+                    var17 = null;
+                case Consumable(enumParam176):
+                    var17 = enumParam176;
+                case PreciousLoot(enumParam177):
+                    var17 = enumParam177;
+                case Meta(enumParam178):
+                    var17 = enumParam178;
+                case Perk(enumParam179):
+                    var17 = enumParam179;
+                case Skin(enumParam180):
+                    var17 = enumParam180;
+                case Head(enumParam181):
+                    var17 = enumParam181;
+                case Aspect(enumParam182):
+                    var17 = enumParam182;
+                case BossRushStatueUnlock(enumParam183):
+                    var17 = enumParam183;
+            }
+            var29 = var17 != null;
+        }
+        if (var29) {
+            if (this._itemData == null) {
+                dataItem2 = Data.item;
+                kind5 = this.kind;
+                switch (kind5) {
+                    case Weapon(enumParam184):
+                        var17 = enumParam184;
+                    case Active(enumParam185):
+                        var17 = enumParam185;
+                    case Talisman(enumParam186):
+                        var17 = enumParam186;
+                    case BagItem(enumParam187):
+                        var17 = enumParam187;
+                    case __D_Passive:
+                        var17 = null;
+                    case Consumable(enumParam188):
+                        var17 = enumParam188;
+                    case PreciousLoot(enumParam189):
+                        var17 = enumParam189;
+                    case Meta(enumParam190):
+                        var17 = enumParam190;
+                    case Perk(enumParam191):
+                        var17 = enumParam191;
+                    case Skin(enumParam192):
+                        var17 = enumParam192;
+                    case Head(enumParam193):
+                        var17 = enumParam193;
+                    case Aspect(enumParam194):
+                        var17 = enumParam194;
+                    case BossRushStatueUnlock(enumParam195):
+                        var17 = enumParam195;
+                }
+                this._itemData = dataItem2.byId.get(var17);
+            }
+            var30 = this._itemData.commonProps.ammo != null;
+        } else {
+            var30 = false;
+        }
+        if (var30) {
+            var maxAmmo: Int = this.getMaxAmmo();
+            if (var85 < 0) {
+                var32 = 0;
+            } else {
+                if (maxAmmo < var85) {
+                    var32 = maxAmmo;
+                } else {
+                    var32 = var85;
+                }
+            }
+            var31 = var32;
+        } else {
+            var31 = var85;
+        }
+        this.ammo = var31;
+        if (pr.Game.ME != null && pr.Game.ME.data != null) {
+            var147 = pr.Game.ME.data.getNextItemPermanentId();
+        } else {
+            var147 = -1;
+        }
+        this.permanentId = var147;
+    }
+
+    public static function fixHealingKind(item: tool.InventItem): tool.InventItem {
+        if (item != null && item.isWrongHealingKind()) {
+            if (item.isSmallHealing()) {
+                return item.clone(true, level.LootGen.getSmallHealingKind());
+            }
+            return item.clone(true, level.LootGen.getLargeHealingKind());
+        }
+        return item;
+    }
+
+    public static function canBeUpgraded(i: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }): Bool {
+        return i.group == 0 || i.group == 1 || i.group == 3 || i.group == 4 || i.group == 5 || i.group == 6;
+    }
+
+    public static var __clid: Int = hxbit.Serializer.registerClass(tool.InventItem);
 
     public function getRawItemLevel(): Int {
         return this._itemLevel;

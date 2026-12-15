@@ -7,130 +7,6 @@ import libs.Cooldown as Pkg_libs_Cooldown;
 import libs.Cooldown.CdInst;
 
 class LevelAreaAffect implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.LevelAreaAffect);
-
-    public var level: pr.Level;
-    public var cx: Int;
-    public var cy: Int;
-    public var frames: Float;
-    public var initDurationF: Float;
-    public var prevAffect: Null<Int>;
-    public var a: Int;
-    public var aDurationS: Float;
-    public var aValue: Float;
-    public var affixes: Array<String>;
-    public var __uid: Int;
-
-    public function new(l: pr.Level) {
-        var var7: Int = hxbit.Serializer.SEQ << 24;
-        var var10: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var10;
-        this.__uid = var7 | var10;
-        this.level = l;
-        this.cx = 0;
-        this.cy = 0;
-        this.frames = 0.0;
-    }
-
-    public static function iceWaterPropagation(level_: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
-        tool.LevelAreaAffect.waterPropagation(level_, 92, cx, cy, 9.0, 12.0, aDurationS, aValue);
-    }
-
-    public static function electricityWaterPropagation(level_: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
-        tool.LevelAreaAffect.waterPropagation(level_, 93, cx, cy, 2.0, 6.0, aDurationS, aValue);
-    }
-
-    public static function waterPropagation(level_: pr.Level, affect: Int, cx: Int, cy: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float): Void {
-        var var15: tool.LevelAreaAffect;
-        var var23: Bool;
-        var var53: Int;
-        var var72: Bool;
-        var var83: Bool;
-        var var90: Int;
-        var var115: Bool;
-        var var30: Float;
-        if (!tool.LevelAreaAffect.isValidPosFor(level_, affect, cx, cy)) {
-            return;
-        }
-        if (cx >= 0 && cx < level_.map.wid && cy >= 0 && cy < level_.map.hei) {
-            var15 = level_.fastAoeAccess[cx + cy * level_.map.wid];
-        } else {
-            var15 = null;
-        }
-        if (var15 != null && var15.a == affect) {
-            return;
-        }
-        var left: Int = cx;
-        var right: Int = cx;
-        while (true) {
-            var level_Map2: LevelMap = level_.map;
-            var wid2: Int = level_Map2.wid;
-            var var45: Int = left - 1 + cy * level_Map2.wid;
-            if (var45 >= level_Map2.fastSpots.length) {
-                var23 = false;
-            } else {
-                var var24: SpotFlags = level_Map2.fastSpots[var45];
-                if (var24 != null) {
-                    if (31 < 5) {
-                        var53 = var24.high;
-                    } else {
-                        var53 = var24.low;
-                    }
-                    var23 = var53 & 1 << 5 != 0;
-                } else {
-                    var23 = false;
-                }
-            }
-            if (var23) {
-                var level_Map: LevelMap = level_.map;
-                var72 = !(left - 1 < 0 || left - 1 >= level_Map.wid || cy < 0 || cy >= level_Map.hei || level_Map.collisions[left - 1 + cy * level_Map.wid] & 1 != 0);
-            } else {
-                var72 = false;
-            }
-            if (!var72) {
-                break;
-            }
-            left--;
-        }
-        while (true) {
-            var level_Map3: LevelMap = level_.map;
-            var wid3: Int = level_Map3.wid;
-            var var80: Int = left + 1 + cy * level_Map3.wid;
-            if (var80 >= level_Map3.fastSpots.length) {
-                var83 = false;
-            } else {
-                var var86: SpotFlags = level_Map3.fastSpots[var80];
-                if (var86 != null) {
-                    if (31 < 5) {
-                        var90 = var86.high;
-                    } else {
-                        var90 = var86.low;
-                    }
-                    var83 = var90 & 1 << 5 != 0;
-                } else {
-                    var83 = false;
-                }
-            }
-            if (var83) {
-                var level_Map4: LevelMap = level_.map;
-                var115 = !(right + 1 < 0 || right + 1 >= level_Map4.wid || cy < 0 || cy >= level_Map4.hei || level_Map4.collisions[right + 1 + cy * level_Map4.wid] & 1 != 0);
-            } else {
-                var115 = false;
-            }
-            if (!var115) {
-                break;
-            }
-            right++;
-        }
-        var var118: Int = right + 1;
-        for (ax in left...var118) {
-            var30 = cx - ax;
-            if (Math.random() < 1.0 - (var30 < 0.0 ? -var30 : var30) / 16.0) {
-                level_.addAreaAffectS(ax, cy, aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, null);
-            }
-        }
-    }
-
     public static function isValidPosFor(level_: pr.Level, a: Int, cx: Int, cy: Int): Bool {
         var var16: Bool;
         var var49: Int;
@@ -373,6 +249,130 @@ class LevelAreaAffect implements hxbit.Serializable {
         }
         return true;
     }
+
+    public var level: pr.Level;
+    public var cx: Int;
+    public var cy: Int;
+    public var frames: Float;
+    public var initDurationF: Float;
+    public var prevAffect: Null<Int>;
+    public var a: Int;
+    public var aDurationS: Float;
+    public var aValue: Float;
+    public var affixes: Array<String>;
+    public var __uid: Int;
+
+    public function new(l: pr.Level) {
+        var var7: Int = hxbit.Serializer.SEQ << 24;
+        var var10: Int = hxbit.Serializer.UID + 1;
+        hxbit.Serializer.UID = var10;
+        this.__uid = var7 | var10;
+        this.level = l;
+        this.cx = 0;
+        this.cy = 0;
+        this.frames = 0.0;
+    }
+
+    public static function waterPropagation(level_: pr.Level, affect: Int, cx: Int, cy: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float): Void {
+        var var15: tool.LevelAreaAffect;
+        var var23: Bool;
+        var var53: Int;
+        var var72: Bool;
+        var var83: Bool;
+        var var90: Int;
+        var var115: Bool;
+        var var30: Float;
+        if (!tool.LevelAreaAffect.isValidPosFor(level_, affect, cx, cy)) {
+            return;
+        }
+        if (cx >= 0 && cx < level_.map.wid && cy >= 0 && cy < level_.map.hei) {
+            var15 = level_.fastAoeAccess[cx + cy * level_.map.wid];
+        } else {
+            var15 = null;
+        }
+        if (var15 != null && var15.a == affect) {
+            return;
+        }
+        var left: Int = cx;
+        var right: Int = cx;
+        while (true) {
+            var level_Map2: LevelMap = level_.map;
+            var wid2: Int = level_Map2.wid;
+            var var45: Int = left - 1 + cy * level_Map2.wid;
+            if (var45 >= level_Map2.fastSpots.length) {
+                var23 = false;
+            } else {
+                var var24: SpotFlags = level_Map2.fastSpots[var45];
+                if (var24 != null) {
+                    if (31 < 5) {
+                        var53 = var24.high;
+                    } else {
+                        var53 = var24.low;
+                    }
+                    var23 = var53 & 1 << 5 != 0;
+                } else {
+                    var23 = false;
+                }
+            }
+            if (var23) {
+                var level_Map: LevelMap = level_.map;
+                var72 = !(left - 1 < 0 || left - 1 >= level_Map.wid || cy < 0 || cy >= level_Map.hei || level_Map.collisions[left - 1 + cy * level_Map.wid] & 1 != 0);
+            } else {
+                var72 = false;
+            }
+            if (!var72) {
+                break;
+            }
+            left--;
+        }
+        while (true) {
+            var level_Map3: LevelMap = level_.map;
+            var wid3: Int = level_Map3.wid;
+            var var80: Int = left + 1 + cy * level_Map3.wid;
+            if (var80 >= level_Map3.fastSpots.length) {
+                var83 = false;
+            } else {
+                var var86: SpotFlags = level_Map3.fastSpots[var80];
+                if (var86 != null) {
+                    if (31 < 5) {
+                        var90 = var86.high;
+                    } else {
+                        var90 = var86.low;
+                    }
+                    var83 = var90 & 1 << 5 != 0;
+                } else {
+                    var83 = false;
+                }
+            }
+            if (var83) {
+                var level_Map4: LevelMap = level_.map;
+                var115 = !(right + 1 < 0 || right + 1 >= level_Map4.wid || cy < 0 || cy >= level_Map4.hei || level_Map4.collisions[right + 1 + cy * level_Map4.wid] & 1 != 0);
+            } else {
+                var115 = false;
+            }
+            if (!var115) {
+                break;
+            }
+            right++;
+        }
+        var var118: Int = right + 1;
+        for (ax in left...var118) {
+            var30 = cx - ax;
+            if (Math.random() < 1.0 - (var30 < 0.0 ? -var30 : var30) / 16.0) {
+                level_.addAreaAffectS(ax, cy, aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, null);
+            }
+        }
+    }
+
+    public static function electricityWaterPropagation(level_: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
+        tool.LevelAreaAffect.waterPropagation(level_, 93, cx, cy, 2.0, 6.0, aDurationS, aValue);
+    }
+
+    public static function iceWaterPropagation(level_: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
+        tool.LevelAreaAffect.waterPropagation(level_, 92, cx, cy, 9.0, 12.0, aDurationS, aValue);
+    }
+
+    public static var __clid: Int = hxbit.Serializer.registerClass(tool.LevelAreaAffect);
 
     public function init(x: Int, y: Int, durationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
         var var105: CdInst;

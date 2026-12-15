@@ -938,7 +938,8 @@ class MobSkill extends tool.skill.Skill {
         if (this.chargeF > 0.0) {
             var noTargetInterrupt: Bool = this.interruptOnNoTarget && ownerAsMob.aTarget == null;
             var inAirInterrupt: Bool = !this.allowInAir && !this.owner.cd.fastCheck.exists(39845888);
-            if (noTargetInterrupt || inAirInterrupt || !this.owner.canUpdate()) {
+            var ownerCanUpdate: Bool = this.owner.canUpdate();
+            if (noTargetInterrupt || inAirInterrupt || !ownerCanUpdate) {
                 super.interrupt();
             }
         }

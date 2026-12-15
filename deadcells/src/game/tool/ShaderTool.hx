@@ -5,25 +5,43 @@ import shader.Base2d;
 import shader.ShaderCacheErrorManager;
 
 class ShaderTool {
-    public static function getShaderValueLiteral(bitsArray: Array<Int>, shaderConst: hxsl.SharedShader.ShaderConst): String {
-        var var15: Int;
-        var paramValueLiteral: String = "undefined";
-        var var4: Int = Type.enumIndex(shaderConst.v.type);
-        switch (var4) {
-            case 1:
-                var paramValue: Int = 0;
-                var shaderConstBits: Int = shaderConst.bits;
-                for (i in shaderConst.pos...shaderConstBits) {
-                    var15 = Std.int(Math.pow(2.0, i));
-                    paramValue += bitsArray[i] * var15;
-                }
-                paramValueLiteral = Std.string(paramValue);
-            case 2:
-                paramValueLiteral = (bitsArray[shaderConst.pos] == 1 ? "true" : "false");
-            default:
-                tool.log.LogUtils.logError("Unsupported type " + Std.string(shaderConst.v.type) + " for shader const param deserialization", cast { fileName: "src/tool/ShaderTool.hx", lineNumber: 145, className: "tool.ShaderTool", methodName: "getShaderValueLiteral" });
+    public static function getErrorDataFromRuntimeShader(r: hxsl.RuntimeShader): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
+        var shaderInstancesData: Array<{ var bits: Int; var shader: hxsl.SharedShader; }> = ([] : Array<{ var bits: Int; var shader: hxsl.SharedShader; }>);
+        for (var9 in r.spec.instances) {
+            shaderInstancesData.push({ bits: var9.bits, shader: var9.shader });
         }
-        return paramValueLiteral;
+        return tool.ShaderTool.getShaderCacheErrorData(shaderInstancesData);
+    }
+
+    public static function getErrorDataFromShaderList(shaderList: hxsl.ShaderList): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
+        var shaders: Array<hxsl.Shader> = ([] : Array<hxsl.Shader>);
+        while (shaderList != null) {
+            var shaderListS: hxsl.Shader = shaderList.s;
+            shaders.push(shaderList.s);
+            shaderList = shaderList.next;
+        }
+        var shaderInstancesData: Array<{ var bits: Int; var shader: hxsl.SharedShader; }> = ([] : Array<{ var bits: Int; var shader: hxsl.SharedShader; }>);
+        for (var21 in shaders) {
+            shaderInstancesData.push({ bits: var21.constBits, shader: var21.shader });
+        }
+        return tool.ShaderTool.getShaderCacheErrorData(shaderInstancesData);
+    }
+
+    public static function createBase2dShader(): Base2d {
+        var base2dShader: Base2d = new Base2d();
+        base2dShader.flipY__ = (h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Feature.BottomLeftCoords) ? 1.0 : 0.0);
+        base2dShader.setPriority(100);
+        base2dShader.zValue__ = 0.0;
+        return base2dShader;
+    }
+
+    public static function createFallbackShaderList(shaderLinker: hxsl.Shader): hxsl.ShaderList {
+        var baseShader: Base2d = tool.ShaderTool.createBase2dShader();
+        baseShader.constModified = true;
+        baseShader.isRelative__ = true;
+        baseShader.updateConstants(null);
+        var baseShaderList: hxsl.ShaderList = new hxsl.ShaderList(baseShader, null);
+        return new hxsl.ShaderList(shaderLinker, baseShaderList);
     }
 
     public static function getShaderCacheErrorData(shaderInstances: Array<{ var bits: Int; var shader: hxsl.SharedShader; }>): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
@@ -82,42 +100,24 @@ class ShaderTool {
         return { shaderLinker: shaderLinker, missingCombinationLiteral: missingCombinationStringBuf.toString(), timestamp: Date.now().getTime() };
     }
 
-    public static function createFallbackShaderList(shaderLinker: hxsl.Shader): hxsl.ShaderList {
-        var baseShader: Base2d = tool.ShaderTool.createBase2dShader();
-        baseShader.constModified = true;
-        baseShader.isRelative__ = true;
-        baseShader.updateConstants(null);
-        var baseShaderList: hxsl.ShaderList = new hxsl.ShaderList(baseShader, null);
-        return new hxsl.ShaderList(shaderLinker, baseShaderList);
-    }
-
-    public static function createBase2dShader(): Base2d {
-        var base2dShader: Base2d = new Base2d();
-        base2dShader.flipY__ = (h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Feature.BottomLeftCoords) ? 1.0 : 0.0);
-        base2dShader.setPriority(100);
-        base2dShader.zValue__ = 0.0;
-        return base2dShader;
-    }
-
-    public static function getErrorDataFromShaderList(shaderList: hxsl.ShaderList): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
-        var shaders: Array<hxsl.Shader> = ([] : Array<hxsl.Shader>);
-        while (shaderList != null) {
-            var shaderListS: hxsl.Shader = shaderList.s;
-            shaders.push(shaderList.s);
-            shaderList = shaderList.next;
+    public static function getShaderValueLiteral(bitsArray: Array<Int>, shaderConst: hxsl.SharedShader.ShaderConst): String {
+        var var15: Int;
+        var paramValueLiteral: String = "undefined";
+        var var4: Int = Type.enumIndex(shaderConst.v.type);
+        switch (var4) {
+            case 1:
+                var paramValue: Int = 0;
+                var shaderConstBits: Int = shaderConst.bits;
+                for (i in shaderConst.pos...shaderConstBits) {
+                    var15 = Std.int(Math.pow(2.0, i));
+                    paramValue += bitsArray[i] * var15;
+                }
+                paramValueLiteral = Std.string(paramValue);
+            case 2:
+                paramValueLiteral = (bitsArray[shaderConst.pos] == 1 ? "true" : "false");
+            default:
+                tool.log.LogUtils.logError("Unsupported type " + Std.string(shaderConst.v.type) + " for shader const param deserialization", cast { fileName: "src/tool/ShaderTool.hx", lineNumber: 145, className: "tool.ShaderTool", methodName: "getShaderValueLiteral" });
         }
-        var shaderInstancesData: Array<{ var bits: Int; var shader: hxsl.SharedShader; }> = ([] : Array<{ var bits: Int; var shader: hxsl.SharedShader; }>);
-        for (var21 in shaders) {
-            shaderInstancesData.push({ bits: var21.constBits, shader: var21.shader });
-        }
-        return tool.ShaderTool.getShaderCacheErrorData(shaderInstancesData);
-    }
-
-    public static function getErrorDataFromRuntimeShader(r: hxsl.RuntimeShader): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
-        var shaderInstancesData: Array<{ var bits: Int; var shader: hxsl.SharedShader; }> = ([] : Array<{ var bits: Int; var shader: hxsl.SharedShader; }>);
-        for (var9 in r.spec.instances) {
-            shaderInstancesData.push({ bits: var9.bits, shader: var9.shader });
-        }
-        return tool.ShaderTool.getShaderCacheErrorData(shaderInstancesData);
+        return paramValueLiteral;
     }
 }

@@ -26,6 +26,39 @@ class OnionSkin extends h2d.Bitmap {
         this.additionnalShaders = ([] : Array<hxsl.Shader>);
     }
 
+    public static function alloc(level_: pr.Level, n: Int): Void {
+        var level_OnionSkins: Array<tool.OnionSkin>;
+        var onionSkin: tool.OnionSkin;
+        if (level_.onionSkins != null) {
+            for (e in level_.onionSkins) {
+                e.dispose();
+            }
+        }
+        var var17: Array<tool.OnionSkin> = ([] : Array<tool.OnionSkin>);
+        if (n > 0) {
+            var17[n - 1] = cast null;
+        }
+        level_.onionSkins = var17;
+        for (i in 0...n) {
+            level_OnionSkins = cast level_.onionSkins;
+            onionSkin = new tool.OnionSkin(level_);
+            level_OnionSkins[i] = onionSkin;
+        }
+    }
+
+    public static function getOne(level_: pr.Level): tool.OnionSkin {
+        var oldest: tool.OnionSkin = null;
+        for (e in level_.onionSkins) {
+            if (!e.visible) {
+                return e;
+            }
+            if (oldest == null || oldest.createTime > e.createTime) {
+                oldest = e;
+            }
+        }
+        return oldest;
+    }
+
     public static function fromEntity(e: Entity, custTile: h2d.Tile, c: Null<Int>, alpha: Float = 0.3, sec: Float = 1.0, fadeOutMovement: Bool = true, useColorAdjust: Bool = false, colorAdjustAlpha: Float = 1.0): tool.OnionSkin {
         var frameData2: FrameData;
         var realX2: Float;
@@ -201,39 +234,6 @@ class OnionSkin extends h2d.Bitmap {
             }
         }
         return o;
-    }
-
-    public static function getOne(level_: pr.Level): tool.OnionSkin {
-        var oldest: tool.OnionSkin = null;
-        for (e in level_.onionSkins) {
-            if (!e.visible) {
-                return e;
-            }
-            if (oldest == null || oldest.createTime > e.createTime) {
-                oldest = e;
-            }
-        }
-        return oldest;
-    }
-
-    public static function alloc(level_: pr.Level, n: Int): Void {
-        var level_OnionSkins: Array<tool.OnionSkin>;
-        var onionSkin: tool.OnionSkin;
-        if (level_.onionSkins != null) {
-            for (e in level_.onionSkins) {
-                e.dispose();
-            }
-        }
-        var var17: Array<tool.OnionSkin> = ([] : Array<tool.OnionSkin>);
-        if (n > 0) {
-            var17[n - 1] = cast null;
-        }
-        level_.onionSkins = var17;
-        for (i in 0...n) {
-            level_OnionSkins = cast level_.onionSkins;
-            onionSkin = new tool.OnionSkin(level_);
-            level_OnionSkins[i] = onionSkin;
-        }
     }
 
     public function init(t: h2d.Tile, sec: Float): Void {

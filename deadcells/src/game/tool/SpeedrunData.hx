@@ -50,7 +50,8 @@ class SpeedrunData implements hxbit.Serializable {
             return;
         }
         for (l in this.bestRunTime) {
-            if (l != null && pr.Game.ME.user.br_numActivated() == l.bc) {
+            var isMatch: Bool = l != null && pr.Game.ME.user.br_numActivated() == l.bc;
+            if (isMatch) {
                 lT = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS;
@@ -58,7 +59,7 @@ class SpeedrunData implements hxbit.Serializable {
                 return;
             }
         }
-        this.bestRunTime.push(cast { bc: pr.Game.ME.user.br_numActivated(), t: pr.Game.ME.data.gameTimeS });
+        this.bestRunTime.push({ bc: pr.Game.ME.user.br_numActivated(), t: pr.Game.ME.data.gameTimeS });
     }
 
     public function onLevelSaveGameTime(id: String): Void {

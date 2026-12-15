@@ -58,7 +58,8 @@ class SkillSound extends tool.skill.SkillEvent {
         }
         event.fadeInOut(this.fadeIn, this.fadeOut);
         if (this.holdCond != null) {
-            event.holdWhile(this.holdCond, this.loopWhileHeld, 0.0, null);
+            var fadeOut: Null<Float> = null;
+            event.holdWhile(this.holdCond, this.loopWhileHeld, fadeOut, null);
         }
     }
 

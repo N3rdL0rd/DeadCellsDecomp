@@ -896,7 +896,7 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function pushHeadMode(mode: tool.HeadMode, durationS: Float, id: Null<Int>): Void {
-        this.headModes.push(cast { id: id, mode: mode, duration: durationS });
+        this.headModes.push({ id: id, mode: mode, duration: durationS });
     }
 
     public function stopHeadMode(id: Int): Void {

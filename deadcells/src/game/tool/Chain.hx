@@ -86,9 +86,7 @@ class Chain {
         this.resetChainSegments();
         this.changeLevel(level_, layer);
         for (i in 0...nbInitSegments) {
-            chainSegments2 = cast this.chainSegments;
-            createSegment2 = this.createSegment(null);
-            chainSegments2[i] = createSegment2;
+            this.chainSegments[i] = this.createSegment(null);
         }
         this.lastSegmentIndex = nbInitSegments - 1;
         this.attachedEntity = _attachedEntity;

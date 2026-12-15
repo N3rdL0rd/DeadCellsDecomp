@@ -82,7 +82,7 @@ class QuickSword extends tool.Cooldown.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var var29: Float = this.chainHits / cast(this.itemInf.props.count, Int);
         atk.dmgMultiplier += cast(this.itemInf.props.prct, Float) * (var29 < 0.0 ? 0.0 : (var29 > 1.0 ? 1.0 : var29));
-        atk.setTag(2, super.get_curSkillInf().canCrit && cast(this.itemInf.props.count, Int) < this.chainHits);
+        atk.setTag(2, super.get_curSkillInf().canCrit && this.chainHits > cast(this.itemInf.props.count, Int));
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             this.chainHits++;
@@ -106,7 +106,7 @@ class QuickSword extends tool.Cooldown.Weapon {
                     }
                 }
             }
-            if (cast(this.itemInf.props.count, Int) < this.chainHits) {
+            if (this.chainHits > cast(this.itemInf.props.count, Int)) {
                 super.setCritFeedback(this.itemInf.props.duration);
             }
         }
