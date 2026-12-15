@@ -46,34 +46,13 @@ class Text extends h2d.HtmlText {
     }
 
     public static function applyTierColors(): Void {
-        var var7: Int;
-        var var29: Int;
-        var var42: Int;
         if (Text.COLORS == null) {
             Text.onCdbReload();
         }
         if (Main.ME.options != null) {
-            var var12: haxe.ds.StringMap<Int> = Text.COLORS;
-            if (Main.ME.options.doOverrideBrutalityColor) {
-                var7 = Main.ME.options.overrideBrutalityColor;
-            } else {
-                var7 = Cdb.getGUIColor("tc_br");
-            }
-            var12.set("BR", var7);
-            var var20: haxe.ds.StringMap<Int> = Text.COLORS;
-            if (Main.ME.options.doOverrideTacticColor) {
-                var29 = Main.ME.options.overrideTacticColor;
-            } else {
-                var29 = Cdb.getGUIColor("tc_ta");
-            }
-            var20.set("TA", var29);
-            var var33: haxe.ds.StringMap<Int> = Text.COLORS;
-            if (Main.ME.options.doOverrideSurvivalColor) {
-                var42 = Main.ME.options.overrideSurvivalColor;
-            } else {
-                var42 = Cdb.getGUIColor("tc_su");
-            }
-            var33.set("SU", var42);
+            Text.COLORS.set("BR", if (Main.ME.options.doOverrideBrutalityColor) Main.ME.options.overrideBrutalityColor else Cdb.getGUIColor("tc_br"));
+            Text.COLORS.set("TA", if (Main.ME.options.doOverrideTacticColor) Main.ME.options.overrideTacticColor else Cdb.getGUIColor("tc_ta"));
+            Text.COLORS.set("SU", if (Main.ME.options.doOverrideSurvivalColor) Main.ME.options.overrideSurvivalColor else Cdb.getGUIColor("tc_su"));
         } else {
             Text.COLORS.set("BR", Cdb.getGUIColor("tc_br"));
             Text.COLORS.set("TA", Cdb.getGUIColor("tc_ta"));

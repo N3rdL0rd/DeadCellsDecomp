@@ -144,6 +144,7 @@ class BiomeSelector extends GridSelector {
     }
 
     public override function getLockSprite(p: h2d.Object<Dynamic>, i: Null<Int>): h2d.Object<Dynamic> {
+        var zzSmooth0: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "levelLocked", 0, null);
         if (p != null) {
             p.addChild(hSprite);
@@ -153,7 +154,6 @@ class BiomeSelector extends GridSelector {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }

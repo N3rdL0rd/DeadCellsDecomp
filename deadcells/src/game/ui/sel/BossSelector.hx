@@ -334,8 +334,9 @@ class BossSelector extends GridSelector {
     }
 
     public function getBossSpr(i: Int, modified: Bool = false): HSprite {
-        var boss: HSprite = new HSprite(Assets.ui, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}', 0, null);
+        var zzSmooth2: Null<Bool> = null;
         var zzParent2: h2d.Object<Dynamic> = null;
+        var boss: HSprite = new HSprite(Assets.ui, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}', 0, null);
         if (zzParent2 != null) {
             zzParent2.addChild(boss);
         }
@@ -344,7 +345,6 @@ class BossSelector extends GridSelector {
         bossPivot.centerFactorY = 0.0;
         bossPivot.usingFactor = true;
         bossPivot.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             boss.smooth = zzSmooth2;
         }
@@ -768,19 +768,17 @@ class BossSelector extends GridSelector {
     }
 
     public function getSelectedState(index: Int): Null<Int> {
-        var var26: { var idx: Int; var kind: String; var state: Int; };
+        var self: BossSelector = this;
         var filteredPickedBoss: Array<{ var idx: Int; var kind: String; var state: Int; }> = ([] : Array<{ var idx: Int; var kind: String; var state: Int; }>);
         for (var10 in this.pickedBoss) {
-            if (var10.kind == (this.bossEntry.get(index) : Data.BossRush_bosses).boss.id) {
+            if (var10.kind == (self.bossEntry.get(index) : Data.BossRush_bosses).boss.id) {
                 filteredPickedBoss.push(var10);
             }
         }
-        if (filteredPickedBoss.length > 0) {
-            var26 = filteredPickedBoss[0];
-        } else {
-            return null;
+        for (i in 0...filteredPickedBoss.length) {
+            return filteredPickedBoss[i].state;
         }
-        return var26.state;
+        return null;
     }
 
     public override function isEntryLocked(i: Int): Bool {
@@ -892,15 +890,8 @@ class BossSelector extends GridSelector {
     }
 
     public function toggleAll(): Void {
-        var var26: Int;
-        if (this.toggleSwitch + 1 > 2) {
-            var26 = 0;
-        } else {
-            var26 = this.toggleSwitch + 1;
-        }
-        this.toggleSwitch = var26;
-        var entriesLength: Int = this.entries.length;
-        for (i in 0...entriesLength) {
+        this.toggleSwitch = this.toggleSwitch + 1 > 2 ? 0 : this.toggleSwitch + 1;
+        for (i in 0...this.entries.length) {
             if (this.isEntryLocked(i)) {
                 continue;
             }
@@ -908,7 +899,9 @@ class BossSelector extends GridSelector {
             this.updateItemBackground(this.getSectionIndex(i), i - this.sections[this.getSectionIndex(i)].firstIndex, cast(this.getSelectedState(i), Int), false);
         }
         this.updateOrderList();
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/fx_bossrush_statue.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio: Audio = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audio.playUIEvent((cast loader.loadCache("sfx/inter/fx_bossrush_statue.wav", hxd.res.Sound) : hxd.res.Sound), null);
     }
 
     public override function postUpdate(): Void {

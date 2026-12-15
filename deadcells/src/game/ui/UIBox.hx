@@ -279,7 +279,8 @@ class UIBox extends h2d.Layers {
         var var7: Null<Int> = 0;
         var var9: Null<Float> = cast 1;
         var var10: Null<Float> = cast 1;
-        var maskLogo2: h2d.Mask = this.maskLogo;
+        var zzSmooth0: Null<Bool> = null;
+        var maskLogo2: h2d.Object<Dynamic> = this.maskLogo;
         if (var10 == null) {
             var10 = 0.0;
         }
@@ -298,7 +299,6 @@ class UIBox extends h2d.Layers {
         pivot2.centerFactorY = cast(var10, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }

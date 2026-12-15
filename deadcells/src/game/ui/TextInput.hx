@@ -206,14 +206,10 @@ class TextInput extends Process {
     }
 
     public function validate(): Void {
-        var var13: String;
-        Audio.ME.playUIEvent(this.validSfx, null);
-        var onValidate2: ((String) -> Void) = this.onValidate;
-        if (this.textInput.text.length > 0) {
-            var13 = this.textInput.text;
-        } else {
-            var13 = null;
-        }
+        var audio: Audio = Audio.ME;
+        audio.playUIEvent(this.validSfx, null);
+        var onValidate2 = this.onValidate;
+        var var13: String = this.textInput.text.length > 0 ? this.textInput.text : null;
         onValidate2(var13);
         this.close();
     }

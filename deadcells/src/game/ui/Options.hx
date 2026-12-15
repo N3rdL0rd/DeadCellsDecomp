@@ -82,13 +82,7 @@ class Options extends OptionsBase {
     }
 
     public override function initControlLabel(): Void {
-        var var3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-        var3[0] = cast { acts: [20], label: Lang.t.get("Installer/Désinstaller un mod", null), cond: () -> this.isOnAModSection() };
-        var3[1] = cast { acts: [16], label: Lang.t.get("Quitter", null), cond: () -> this.isOnAModSection() };
-        var3[2] = cast { acts: [9], label: Lang.t.get("Démarrer une partie", null), cond: () -> this.isOnAModSection() };
-        var3[3] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var3[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: () -> !this.isOnAModSection() };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var3));
+        super.createControlLabel([cast { acts: [20], label: Lang.t.get("Installer/Désinstaller un mod", null), cond: () -> this.isOnAModSection() }, cast { acts: [16], label: Lang.t.get("Quitter", null), cond: () -> this.isOnAModSection() }, cast { acts: [9], label: Lang.t.get("Démarrer une partie", null), cond: () -> this.isOnAModSection() }, cast { acts: [14], label: Lang.t.get("Valider", null), cond: null }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: () -> !this.isOnAModSection() }]);
     }
 
     public override function clean(): Void {

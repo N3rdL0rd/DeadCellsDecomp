@@ -1800,15 +1800,9 @@ class CustomGame extends Process {
     }
 
     public function cacheCustomPresetName(slot: Int): Void {
-        var var9: String;
         var cgd: CustomGameData = CustomGameData.load(slot);
         var customPresetNameCache2: Array<String> = cast this.customPresetNameCache;
-        if (cgd == null) {
-            var9 = null;
-        } else {
-            var9 = cgd.customName;
-        }
-        customPresetNameCache2[slot - 1] = var9;
+        customPresetNameCache2[slot - 1] = cgd == null ? null : cgd.customName;
     }
 
     public function openNextGroup(curGroup: Int): Void {

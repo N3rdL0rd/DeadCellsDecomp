@@ -4375,20 +4375,10 @@ class OptionsBase extends Process {
     }
 
     public function onQuit(): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
-        if (this.curSection != OptionsSection.S_Main && !this.killOnBack) {
-            var var35: Int = Type.enumIndex(this.curSection);
-            switch (var35) {
-                case 2:
-                    this.setSection(OptionsSection.S_Gamepad);
-                case 4:
-                    this.setSection(OptionsSection.S_Keyboard);
-                case 10, 11, 12:
-                    this.setSection(OptionsSection.S_Sound);
-                default:
-                    this.setSection(OptionsSection.S_Main);
-            }
-        } else {
+        var audio: Audio = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        if (this.curSection == OptionsSection.S_Main || this.killOnBack) {
             this.destroyed = true;
             Main.ME.options.save();
             Pkg_libs_Process.resizeAll();
@@ -4404,6 +4394,18 @@ class OptionsBase extends Process {
                     }
                     Audio.ME.fadeModalEffect(0.0);
                 }
+            }
+        } else {
+            var var35: Int = Type.enumIndex(this.curSection);
+            switch (var35) {
+                case 2:
+                    this.setSection(OptionsSection.S_Gamepad);
+                case 4:
+                    this.setSection(OptionsSection.S_Keyboard);
+                case 10, 11, 12:
+                    this.setSection(OptionsSection.S_Sound);
+                default:
+                    this.setSection(OptionsSection.S_Main);
             }
         }
     }

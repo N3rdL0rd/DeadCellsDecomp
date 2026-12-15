@@ -1109,7 +1109,6 @@ class DebugHud extends Pkg_libs_Process {
     }
 
     public function updateLogsDisplay(): Void {
-        var count: Int;
         var logOutput: tool.log.DebugHudOutput = (cast tool.log.LogUtils.getOutput(tool.log.DebugHudOutput) : tool.log.DebugHudOutput);
         if (logOutput == null) {
             return;
@@ -1119,7 +1118,7 @@ class DebugHud extends Pkg_libs_Process {
         while (severity.hasNext()) {
             var severity1: tool.log.Severity = severity.next();
             var text: h2d.Text = this.logsTexts.get(severity1);
-            count = (cast logOutput.severityData.get(severity1) : { var count: Int; var textColor: Int; }).count;
+            var count: Int = (cast logOutput.severityData.get(severity1) : { var count: Int; var textColor: Int; }).count;
             var severityShort: String = ("" + Std.string(severity1)).substr(0, 3);
             text.set_text('$severityShort : $count');
             if (count > 0) {

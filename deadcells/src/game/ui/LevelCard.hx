@@ -51,6 +51,8 @@ class LevelCard {
         var var11: Null<Int> = 0;
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
+        var zzParent0: h2d.Object<Dynamic> = null;
         if (var14 == null) {
             var14 = 0.0;
         }
@@ -61,7 +63,6 @@ class LevelCard {
             var11 = 0;
         }
         var frame: HSprite = new HSprite(Assets.ui, frameName, var11, null);
-        var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(frame);
         }
@@ -70,7 +71,6 @@ class LevelCard {
         framePivot.centerFactorY = cast(var14, Float);
         framePivot.usingFactor = true;
         framePivot.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             frame.smooth = zzSmooth0;
         }
