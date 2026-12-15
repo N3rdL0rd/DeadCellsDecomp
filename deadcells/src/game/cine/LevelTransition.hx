@@ -65,20 +65,20 @@ class LevelTransition extends GameCinematic {
         super.disableBars();
     }
 
-    public static function gotoNoLoading(id: String): cine.LevelTransition {
-        return new cine.LevelTransition(id, null, null, null, true);
-    }
-
-    public static function reloadAfterBossRuneModif(id: String, cx: Int, cy: Int): cine.LevelTransition {
-        return new cine.LevelTransition(id, null, null, new tool.CPoint(cx, cy));
+    public static function goto(id: String): cine.LevelTransition {
+        return new cine.LevelTransition(id, null, null, null);
     }
 
     public static function gotoSub(map: LevelMap, linkId: Null<Int>): cine.LevelTransition {
         return new cine.LevelTransition(null, map, linkId, null);
     }
 
-    public static function goto(id: String): cine.LevelTransition {
-        return new cine.LevelTransition(id, null, null, null);
+    public static function reloadAfterBossRuneModif(id: String, cx: Int, cy: Int): cine.LevelTransition {
+        return new cine.LevelTransition(id, null, null, new tool.CPoint(cx, cy));
+    }
+
+    public static function gotoNoLoading(id: String): cine.LevelTransition {
+        return new cine.LevelTransition(id, null, null, null, true);
     }
 
     public function get_isADlcPLevel(): Bool {
