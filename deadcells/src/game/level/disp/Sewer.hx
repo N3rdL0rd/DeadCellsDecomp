@@ -25,11 +25,11 @@ class Sewer extends BiomeDisp {
     public var arPipes: Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>;
     public var arDPforParalax: Array<{ var cx: Int; var cy: Int; var dp: DecoPlatform; var hei: Int; var wid: Int; }>;
     public var arTunnel: Array<{ var end: Int; var start: Int; var wid: Int; var y: Int; }>;
-    public var cacheArTunnel: Array<Dynamic>;
+    public var cacheArTunnel: Array<Bool>;
 
     public function new(p: pr.Level, map: LevelMap, old: Bool = false) {
         var lmapHei: Int;
-        var cacheArTunnel2: Array<Dynamic>;
+        var cacheArTunnel2: Array<Bool>;
         var var17: Int;
         this.PROBA_ALCO_PARAL = 60;
         super(p, map, null);
@@ -488,7 +488,7 @@ class Sewer extends BiomeDisp {
         var t: { var end: Int; var start: Int; var wid: Int; var y: Int; };
         var var79: Int;
         var var83: Int;
-        var cacheArTunnel2: Array<Dynamic>;
+        var cacheArTunnel2: Array<Bool>;
         var var86: Int;
         var lmapHei: Int;
         var lmap5: LevelMap;

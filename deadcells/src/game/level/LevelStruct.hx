@@ -410,18 +410,14 @@ class LevelStruct {
             throw "Need at least type or templateId in createNode()";
         }
         if (type != null) {
-            if (group == null) {
-                var9 = this.defaultGroup;
-            } else {
-                var9 = cast(group, Int);
-            }
+            var n1: RoomNode = new RoomNode(type, group != null ? group : this.defaultGroup, this, id);
+            return n1;
         } else {
             var t: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = Data.room.byId.get(templateId);
-            var n1: RoomNode = new RoomNode(t.type, t.group, this, id);
-            n1.forceTemplate(templateId);
-            return n1;
+            var n2: RoomNode = new RoomNode(t.type, t.group, this, id);
+            n2.forceTemplate(templateId);
+            return n2;
         }
-        return new RoomNode(type, var9, this, id);
     }
 
     public function createExit(dest: String, templateId: String, group: Null<Int>, id: String): RoomNode {

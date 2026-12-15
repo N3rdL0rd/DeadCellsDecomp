@@ -7982,7 +7982,8 @@ class LootGen {
         r.genData.doorCost = p;
         r.genData.doorCurse = curse;
         var var15: Float = cast(compensate, Float);
-        compensate = (var15 < 0.0 ? 0.0 : (var15 > 1.0 ? 1.0 : var15));
+        var clamped: Float = var15 < 0.0 ? 0.0 : (var15 > 1.0 ? 1.0 : var15);
+        compensate = clamped;
         return p * cast(compensate, Float);
     }
 
@@ -9468,7 +9469,7 @@ class LootGen {
         this.allCells.push({ n: n, source: source });
     }
 
-    public function finalizeLegendaryItem(i: tool.InventItem, iLevelBonus: Null<Int> = 0, overrideBaseLevel: Bool = false, r: Room, tags: Array<String>): tool.InventItem {
+    public function finalizeLegendaryItem(i: tool.InventItem, iLevelBonus: Null<Int> = 0, overrideBaseLevel: Null<Bool> = false, r: Room, tags: Array<String>): tool.InventItem {
         var curLootLevel: Int;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
@@ -11626,7 +11627,7 @@ class LootGen {
     public function createLegendaryItem(levelBonus: Null<Int> = 0): tool.InventItem {
         var item: tool.InventItem = this.legendItems.draw(null);
         this.legendItems.remove(item);
-        this.finalizeLegendaryItem(item, levelBonus, false, null, null);
+        this.finalizeLegendaryItem(item, levelBonus, null, null, null);
         return item;
     }
 

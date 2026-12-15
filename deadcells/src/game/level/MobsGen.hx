@@ -1034,11 +1034,7 @@ class MobsGen {
         for (r in this.rooms) {
             if (r.rType == "Combat") {
                 rSpawnDistance = r.spawnDistance;
-                if (rSpawnDistance < levelMaxDist) {
-                    var12 = levelMaxDist;
-                } else {
-                    var12 = rSpawnDistance;
-                }
+                var12 = rSpawnDistance < levelMaxDist ? levelMaxDist : rSpawnDistance;
                 levelMaxDist = var12;
             }
         }

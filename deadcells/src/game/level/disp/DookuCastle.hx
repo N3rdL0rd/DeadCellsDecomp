@@ -1358,7 +1358,10 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function computeBigRoomCoords(xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
-        var makeNewBigRoomBounds: (Void -> { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }) = (__anon_32992).bind(__ClosureCtx_18616.Ctx(xmin, xmax, ymin, ymax, this));
+        var makeNewBigRoomBounds: (Void -> { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }) = function(): { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; } {
+            this.bigRoomsBounds.push(cast { xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax });
+            return this.bigRoomsBounds[this.bigRoomsBounds.length - 1];
+        };
         if (this.bigRoomsBounds.length == 0) {
             makeNewBigRoomBounds();
         }

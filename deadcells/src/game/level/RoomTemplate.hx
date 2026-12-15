@@ -767,17 +767,16 @@ class RoomTemplate {
     }
 
     public function addRndBlocks(ti: Int, type: RndBlockType, grid: Array<Int>, tmpGrid: Array<Dynamic>): Void {
-        var block: RndBlock;
-        var groups: Array<Dynamic> = this.getGroups(ti, grid, cast tmpGrid);
+        var groups: Array<Array<tool.CPoint>> = this.getGroups(ti, grid, cast tmpGrid);
         for (g in groups) {
-            block = new RndBlock();
+            var block: RndBlock = new RndBlock();
             block.type = type;
             block.cells = g;
             this.rndBlocks.push(block);
         }
     }
 
-    public function getGroups(ti: Int, grid: Array<Int>, tmpGrid: Array<Dynamic>): Array<Dynamic> {
+    public function getGroups(ti: Int, grid: Array<Int>, tmpGrid: Array<Dynamic>): Array<Array<tool.CPoint>> {
         var wid2: Int;
         var i: Int;
         var group: Array<tool.CPoint>;
@@ -790,7 +789,7 @@ class RoomTemplate {
         var var108: Int;
         var var141: Int;
         var var176: Int;
-        var groups: Array<Array<Dynamic>> = [];
+        var groups: Array<Array<tool.CPoint>> = [];
         var hei2: Int = this.hei;
         for (y in 0...hei2) {
             wid2 = this.wid;

@@ -1097,7 +1097,8 @@ class LoreManager implements hxbit.Serializable {
         var events: Array<LoreEvent> = cast this.allEvents.get(eid);
         var start: Int = 0;
         var i: Int = 0;
-        for (e in events) {
+        while (i < events.length) {
+            var e: LoreEvent = events[i];
             if (e == LoreEvent.LE_CdbLineStart) {
                 start = i;
             }

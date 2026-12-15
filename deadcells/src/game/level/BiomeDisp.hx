@@ -72,7 +72,7 @@ class BiomeDisp extends LevelDisp {
     public var holeGen: HoleGenerator;
     public var holeCpt: Int;
     public var bgScrolls: Array<{ @:optional var bmp: h2d.Bitmap; var hei: Int; @:optional var moveX: Null<Float>; var speedX: Float; var speedY: Float; var wid: Int; var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>;
-    public var objPoints: haxe.ds.StringMap<Array<Dynamic>>;
+    public var objPoints: haxe.ds.StringMap<Array<tool.CPoint>>;
     public var lightPoints: Array<tool.CPoint>;
     public var lanterns: Array<{ var a: HSpriteBE; var b: HSpriteBE; var t: Float; }>;
     public var lightFX: Array<HSpriteBE>;
@@ -117,7 +117,7 @@ class BiomeDisp extends LevelDisp {
         this.lightFX = ([] : Array<HSpriteBE>);
         this.lanterns = ([] : Array<{ var a: HSpriteBE; var b: HSpriteBE; var t: Float; }>);
         this.lightPoints = ([] : Array<tool.CPoint>);
-        this.objPoints = new haxe.ds.StringMap<Array<Dynamic>>();
+        this.objPoints = new haxe.ds.StringMap<Array<tool.CPoint>>();
         this.bgScrolls = ([] : Array<{ @:optional var bmp: h2d.Bitmap; var hei: Int; @:optional var moveX: Null<Float>; var speedX: Float; var speedY: Float; var wid: Int; var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>);
         super(p, m, cast parallax_);
         this.junkMode = JunkMode.SameInsideOutside;
@@ -4328,7 +4328,7 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function addObject(n: String, cx: Int, cy: Int): Void {
-        var a: Array<tool.CPoint> = cast this.objPoints.get(n);
+        var a: Array<tool.CPoint> = this.objPoints.get(n);
         if (a == null) {
             a = ([] : Array<tool.CPoint>);
             this.objPoints.set(n, a);

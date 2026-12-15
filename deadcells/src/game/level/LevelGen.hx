@@ -36,10 +36,10 @@ class LevelGen {
 
     public function new(loadingTick: (Void -> Void)) {
         this.countTryWithDifferentSeed = 0;
-        this.ltick = (loadingTick == null ? __anon_31740 : loadingTick);
+        this.ltick = (loadingTick == null ? function(): Void {} : loadingTick);
         this.ltick();
         if (Data.room == null) {
-            var newData: { var compress: Bool; var customTypes: Array<Dynamic>; var format: String; var sheets: Array<Dynamic>; } = cdb.Parser.parseJson(tool.mod.CDBManager.instance.getAlteredCDB(), false);
+            var newData = cdb.Parser.parseJson(tool.mod.CDBManager.instance.getAlteredCDB(), false);
             this.ltick();
             Data.room = new cdb.Types.IndexId(newData, "room");
             this.ltick();
@@ -219,7 +219,19 @@ class LevelGen {
         }
         var maps: Array<LevelMap> = var6;
         if (genDat.valid) {
-            var findMap: ((RoomNode) -> LevelMap) = (__anon_31775).bind(__ClosureCtx_17779.Ctx(seed, genDat, var6), _);
+            var findMap: ((RoomNode) -> LevelMap) = function(rn: RoomNode): LevelMap {
+                var var9: { var lastError: RoomNode; var placed: Array<Dynamic>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
+                var mapsLength2: Int = genDat.maps.length;
+                for (i in 0...mapsLength2) {
+                    var9 = genDat.maps[i];
+                    for (p in var9.placed) {
+                        if (p.uid == rn.uid) {
+                            return var6[i];
+                        }
+                    }
+                }
+                throw 'assert on seed $seed : map of Room#${rn.uid} not found';
+            };
             var mapsLength: Int = genDat.maps.length;
             for (i in 0...mapsLength) {
                 mapn = genDat.maps[i];
@@ -270,19 +282,6 @@ class LevelGen {
     public static function __anon_31740(): Void {
     }
 
-    public static function __anon_31775(seed: __ClosureCtx_17779, genDat: RoomNode): LevelMap {
-        var var9: { var lastError: RoomNode; var placed: Array<Dynamic>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
-        var mapsLength: Int = (switch (seed) { case __ClosureCtx_17779.Ctx(_, __param, _): __param; }).maps.length;
-        for (i in 0...mapsLength) {
-            var9 = (switch (seed) { case __ClosureCtx_17779.Ctx(_, __param, _): __param; }).maps[i];
-            for (p in var9.placed) {
-                if (p.uid == genDat.uid) {
-                    return (switch (seed) { case __ClosureCtx_17779.Ctx(_, _, __param): __param; })[i];
-                }
-            }
-        }
-        throw 'assert on seed ${(switch (seed) { case __ClosureCtx_17779.Ctx(__param, _, _): __param; })} : map of Room#${genDat.uid} not found';
-    }
 }
 
 class SeedErrorException {
