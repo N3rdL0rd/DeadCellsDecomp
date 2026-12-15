@@ -3104,13 +3104,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function isUnconscious(): Bool {
-        var var13: Array<Dynamic>;
-        if (this.affects[8].length <= 0) {
-            var13 = this.affects[46];
-        } else {
+        if (this.affects[8].length > 0) {
             return true;
         }
-        return var13.length > 0;
+        return this.affects[46].length > 0;
     }
 
     public function canBeDetected(): Bool {
@@ -3229,7 +3226,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function setGameplayLabel(value: Dynamic, color: Int = 16777215): Void {
         if (this.gameplayLabel == null) {
-            this.gameplayLabel = new Text(null, true, null, 1.0, null, null);
+            this.gameplayLabel = new Text(null, true, null, null, null, null);
             this.gameplayLabel.set_textAlign(h2d.Align.Center);
             this._level.root.addChildAt(this.gameplayLabel, Const.ROOT_DP_CTX_UI);
         }
@@ -6043,13 +6040,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function setPermanentLightTip(lstr: String, col: Null<Int> = 16777215, pos: Direction): LightTip {
-        var var6: Direction;
-        if (pos == null) {
-            var6 = Direction.Down;
-        } else {
-            var6 = pos;
-        }
-        this.permanentLT = new LightTip(this, var6);
+        this.permanentLT = new LightTip(this, (pos == null ? Direction.Down : pos));
         var permanentLT2: LightTip = this.permanentLT;
         permanentLT2.f.alpha = 1.0;
         permanentLT2.isPermanent = true;

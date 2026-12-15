@@ -237,12 +237,8 @@ class User implements hxbit.Serializable {
     }
 
     public function br_hasAny(): Bool {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
         for (i in this.itemMeta.permanentItems) {
-            dataItem = Data.item;
-            byId2 = dataItem.byId;
-            if (Cdb.itemHasTag(dataItem.byId.get(i), Cdb.BOSS_RUNE)) {
+            if (Cdb.itemHasTag(Data.item.byId.get(i), Cdb.BOSS_RUNE)) {
                 return true;
             }
         }

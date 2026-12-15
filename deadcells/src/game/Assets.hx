@@ -16,145 +16,1036 @@ import ui.hud.LevelLogos;
 
 class Assets {
     public static var font12: h2d.Font;
-    public static var font18: h2d.Font;
-    public static var font27: h2d.Font;
-    public static var fontOnlyNum16: h2d.Font;
-    public static var buttonFont: h2d.Font;
-    public static var fx: SpriteLib;
-    public static var fxTile: tool.FxTileCache;
-    public static var fxEnemy: SpriteLib;
-    public static var fxWeapon: SpriteLib;
-    public static var fxDisplace: SpriteLib;
-    public static var gameElements: SpriteLib;
-    public static var ui: SpriteLib;
-    public static var loading: SpriteLib;
-    public static var achievements: SpriteLib;
-    public static var common: SpriteLib;
-    public static var currentLevelCommonLoaded: Null<Int> = null;
-    public static var dynamicAtlasByAtlasId: haxe.ds.EnumValueMap<Dynamic,SpriteLib>;
-    public static var lib: AssetsLibManager;
-    public static var truelleIcons: h2d.Tile;
-    public static var itemIcons: h2d.Tile;
-    public static var passiveIcons: h2d.Tile;
-    public static var mobIcons: h2d.Tile;
-    public static var skillIcons: h2d.Tile;
-    public static var infectionIcons: h2d.Tile;
-    public static var levelLogos: LevelLogos;
-    public static var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>;
-    public static var shaderQueue: Array<hxsl.RuntimeShader>;
-    public static var initDone: Bool = false;
-    public static var AVAILABLE_FONTS: Array<Dynamic> = ["latin", "schinese", "tchinese", "greek", "cyrillic", "korean", "japanese", "thai"];
-    public static var FONT_LANGS_CHARS: String = "nsraeucovmскиทยългаνικньñüiçtpâêEgFDIРTБΕSУїRăčšPlhkйλурη日ά한국体中本어简文語繁體ไ";
-    public static var PRELOAD_SUB_MUSICS: Array<String> = ["shop_loop_food", "shop_loop_forge", "shop_loop1", "dc_eliteloops"];
-    public static var fontConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
-    public static var schineseCharset: hxd.Charset.SimplifiedChineseCharset = new hxd.Charset.SimplifiedChineseCharset();
-    public static var tchineseCharset: hxd.Charset.TraditionalChineseCharset = new hxd.Charset.TraditionalChineseCharset();
-    public static var japaneseCharset: hxd.Charset.JapaneseCharset = new hxd.Charset.JapaneseCharset();
-    public static var koreanCharset: hxd.Charset.KoreanCharset = new hxd.Charset.KoreanCharset();
-    public static var backFramesCache: haxe.ds.StringMap<Dynamic>;
 
-    public static function checkBackFrames(spr: HSprite, mode: Int): Bool {
-        var anim: AnimManager;
-        var var38: Int;
-        var anim2: AnimManager;
-        var var61: Int;
-        var var73: Bool;
-        if (Assets.backFramesCache == null) {
-            Assets.initBackFramesCache();
-        }
-        var windowsInfoByModeId: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = Assets.backFramesCache.get(spr.groupName);
-        if (windowsInfoByModeId == null) {
-            return false;
-        }
-        var modeInfo: Array<{ var end: Int; var start: Int; }> = windowsInfoByModeId.get(mode);
-        if (modeInfo == null) {
-            return false;
-        }
-        var varArr0_73 = modeInfo;
-        var varI0_73: Int = 0;
-        while (true) {
-            if (varI0_73 >= varArr0_73.length) break;
-            var window = varArr0_73[varI0_73++];
-            anim = spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
-                if (!anim.destroyed && anim.stack.length > 0) {
-                    var38 = anim.stack[0].animCursor;
-                } else {
-                    var38 = 0;
-                }
-            } else {
-                var38 = anim.spr.totalFrames() - 1;
-            }
-            if (var38 >= window.start) {
-                anim2 = spr.get_anim();
-                if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
-                    if (!anim2.destroyed && anim2.stack.length > 0) {
-                        var61 = anim2.stack[0].animCursor;
-                    } else {
-                        var61 = 0;
-                    }
-                } else {
-                    var61 = anim2.spr.totalFrames() - 1;
-                }
-                var73 = var61 <= window.end;
-            } else {
-                var73 = false;
-            }
-            if (var73) {
-                return true;
-            }
-        }
-        return false;
+    public static var font18: h2d.Font;
+
+    public static var font27: h2d.Font;
+
+    public static var fontOnlyNum16: h2d.Font;
+
+    public static var buttonFont: h2d.Font;
+
+    public static var fx: SpriteLib;
+
+    public static var fxTile: tool.FxTileCache;
+
+    public static var fxEnemy: SpriteLib;
+
+    public static var fxWeapon: SpriteLib;
+
+    public static var fxDisplace: SpriteLib;
+
+    public static var gameElements: SpriteLib;
+
+    public static var ui: SpriteLib;
+
+    public static var loading: SpriteLib;
+
+    public static var achievements: SpriteLib;
+
+    public static var common: SpriteLib;
+
+    public static var currentLevelCommonLoaded: Null<Int> = null;
+
+    public static var dynamicAtlasByAtlasId: haxe.ds.EnumValueMap<Dynamic,SpriteLib>;
+
+    public static var lib: AssetsLibManager;
+
+    public static var truelleIcons: h2d.Tile;
+
+    public static var itemIcons: h2d.Tile;
+
+    public static var passiveIcons: h2d.Tile;
+
+    public static var mobIcons: h2d.Tile;
+
+    public static var skillIcons: h2d.Tile;
+
+    public static var infectionIcons: h2d.Tile;
+
+    public static var levelLogos: LevelLogos;
+
+    public static var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>;
+
+    public static var shaderQueue: Array<hxsl.RuntimeShader>;
+
+    public static var initDone: Bool = false;
+
+    public static var AVAILABLE_FONTS: Array<Dynamic> = ["latin", "schinese", "tchinese", "greek", "cyrillic", "korean", "japanese", "thai"];
+
+    public static var FONT_LANGS_CHARS: String = "nsraeucovmскиทยългаνικньñüiçtpâêEgFDIРTБΕSУїRăčšPlhkйλурη日ά한국体中本어简文語繁體ไ";
+
+    public static var PRELOAD_SUB_MUSICS: Array<String> = ["shop_loop_food", "shop_loop_forge", "shop_loop1", "dc_eliteloops"];
+
+    public static function preInit(): Void {
+        Assets.loading = Atlas.load("atlas/loading.atlas", null, null, null);
+        Lang.init();
+        Main.ME.options.applyLang();
+        new ui.Console();
     }
 
-    public static function initBackFramesCache(): Void {
-        var modesList: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var modeMode: Null<Int>;
-        var var34: hl.NativeArray<{ var end: Int; var start: Int; }>;
-        var var21: { var end: Int; var start: Int; };
-        var var38: Int;
-        var var40: Array<Dynamic>;
-        var windows: Array<{ var end: Int; var start: Int; }>;
-        var var44: { var end: Int; var start: Int; };
-        var var48: Int;
-        Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
-        var varArr1_117 = (cast (cast (Data.backFrames.all)) : Array<{ var animId: String; var modes: Array<Dynamic>; }>);
-        var varI1_117: Int = 0;
-        while (true) {
-            if (varI1_117 >= varArr1_117.length) break;
-            var e = varArr1_117[varI1_117++];
-            modesList = new haxe.ds.IntMap<Dynamic>();
-            for (mode in (cast e.modes : Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>)) {
-                if (modesList.get(mode.mode) == null) {
-                    modeMode = mode.mode;
-                    var34 = new hl.NativeArray<{ var end: Int; var start: Int; }>(1);
-                    var21 = cast {};
-                    var21.start = mode.startFrame;
-                    if (mode.endFrame == 0) {
-                        var38 = 999;
-                    } else {
-                        var38 = mode.endFrame;
-                    }
-                    var21.end = var38;
-                    var34[0] = var21;
-                    var40 = cast hl.types.ArrayObj.alloc(var34);
-                    modesList.set(modeMode, var40);
-                } else {
-                    windows = modesList.get(mode.mode);
-                    var44 = cast {};
-                    var44.start = mode.startFrame;
-                    if (mode.endFrame == 0) {
-                        var48 = 999;
-                    } else {
-                        var48 = mode.endFrame;
-                    }
-                    var44.end = var48;
-                    windows.push(var44);
-                    modesList.set(mode.mode, windows);
+    public static function init(): Bool {
+        if (Assets.initDone) {
+            return true;
+        }
+        Assets.initDone = true;
+        Assets.animationTracks = new haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>();
+        Boot.tryRender();
+        Data.loadFrom(Const.CDB_PATH, false);
+        Boot.tryRender();
+        Boot.tryRender();
+        Boot.tryRender();
+        Assets.lib = new AssetsLibManager();
+        Assets.initDynamicAtlasByAtlasId();
+        Assets.ui = Atlas.load("atlas/ui.atlas", null, null, null);
+        Assets.achievements = Atlas.load("atlas/achievements.atlas", null, null, null);
+        Assets.fx = Atlas.load("atlas/fxCommon.atlas", null, null, null);
+        Assets.fxEnemy = Atlas.load("atlas/fxEnemy.atlas", null, null, null);
+        Assets.fxWeapon = Atlas.load("atlas/fxWeapon.atlas", null, null, null);
+        Assets.fxDisplace = Atlas.load("atlas/fxDisplace.atlas", null, null, null);
+        Assets.gameElements = Atlas.load("atlas/gameElements.atlas", null, null, null);
+        Assets.fxTile = new tool.FxTileCache(Assets.fx);
+        Assets.truelleIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.itemIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.passiveIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.skillIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.mobIcons = (cast hxd.Res.get_loader().loadCache("mobIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.infectionIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
+        Boot.tryRender();
+        Assets.levelLogos = new LevelLogos();
+        Boot.tryRender();
+        Assets.preloadSfx();
+        Assets.preloadSubMusics();
+        while (Assets.shaderQueue != null) {
+            if (Assets.shaderQueue.length <= 0) {
+                break;
+            }
+            var shader_: hxsl.RuntimeShader = Assets.shaderQueue.shift();
+            h3d.Engine.CURRENT.driver.selectShader(shader_);
+            Boot.tryRender();
+        }
+        tool.File.dailyBackup();
+        tool.File.purgeOldBackups();
+        Boot.tryRender();
+        return true;
+    }
+
+    public static function initDynamicAtlasByAtlasId(): Void {
+        var enumValueMap: haxe.ds.EnumValueMap<Dynamic,SpriteLib> = new haxe.ds.EnumValueMap<Dynamic,SpriteLib>();
+        enumValueMap.set(DynamicLoadAtlas.Lore, null);
+        enumValueMap.set(DynamicLoadAtlas.Friends, null);
+        enumValueMap.set(DynamicLoadAtlas.CustomHead, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelFire, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelWind, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelCandle, null);
+        enumValueMap.set(DynamicLoadAtlas.LevelGodRay, null);
+        enumValueMap.set(DynamicLoadAtlas.FxMamaTick, null);
+        enumValueMap.set(DynamicLoadAtlas.FxQueen, null);
+        enumValueMap.set(DynamicLoadAtlas.FxDooku, null);
+        enumValueMap.set(DynamicLoadAtlas.FxDeath, null);
+        enumValueMap.set(DynamicLoadAtlas.FxBeholder, null);
+        enumValueMap.set(DynamicLoadAtlas.FxBuer, null);
+        enumValueMap.set(DynamicLoadAtlas.FxCollector, null);
+        enumValueMap.set(DynamicLoadAtlas.FxGoldGorger, null);
+        enumValueMap.set(DynamicLoadAtlas.FxHandOfTheKing, null);
+        enumValueMap.set(DynamicLoadAtlas.FxMedusa, null);
+        enumValueMap.set(DynamicLoadAtlas.FxServante, null);
+        enumValueMap.set(DynamicLoadAtlas.FxShopMimic, null);
+        enumValueMap.set(DynamicLoadAtlas.FxTick, null);
+        enumValueMap.set(DynamicLoadAtlas.FxTimeKeeper, null);
+        enumValueMap.set(DynamicLoadAtlas.FxLibrarian, null);
+        Assets.dynamicAtlasByAtlasId = enumValueMap;
+    }
+
+    public static function getAtlasPath(atlas: DynamicLoadAtlas): String {
+        switch (atlas) {
+            case Lore:
+                return "atlas/lore.atlas";
+            case Friends:
+                return "atlas/friends.atlas";
+            case CustomHead:
+                return "atlas/customHead.atlas";
+            case LevelFire:
+                return "atlas/fxLevelFire.atlas";
+            case LevelWind:
+                return "atlas/fxLevelWind.atlas";
+            case LevelCandle:
+                return "atlas/fxLevelCandle.atlas";
+            case LevelGodRay:
+                return "atlas/fxLevelGodRay.atlas";
+            case FxMamaTick:
+                return "atlas/fxMamaTick.atlas";
+            case FxQueen:
+                return "atlas/fxQueen.atlas";
+            case FxDooku:
+                return "atlas/fxDooku.atlas";
+            case FxDeath:
+                return "atlas/fxAdele.atlas";
+            case FxBeholder:
+                return "atlas/fxBeholder.atlas";
+            case FxBuer:
+                return "atlas/fxBuer.atlas";
+            case FxCollector:
+                return "atlas/fxCollector.atlas";
+            case FxGoldGorger:
+                return "atlas/fxGoldGorger.atlas";
+            case FxHandOfTheKing:
+                return "atlas/fxHandOfTheKing.atlas";
+            case FxMedusa:
+                return "atlas/fxMedusa.atlas";
+            case FxServante:
+                return "atlas/fxServante.atlas";
+            case FxShopMimic:
+                return "atlas/fxShopMimic.atlas";
+            case FxTick:
+                return "atlas/fxTick.atlas";
+            case FxTimeKeeper:
+                return "atlas/fxTimeKeeper.atlas";
+            case FxLibrarian:
+                return "atlas/fxLibrarian.atlas";
+            default:
+                return null;
+        }
+    }
+
+    public static function getDynamicLoadAtlasEnumFromString(atlasName: String): DynamicLoadAtlas {
+        if (atlasName == null || atlasName == "") {
+            return DynamicLoadAtlas.Unknow;
+        }
+        switch (atlasName) {
+            case "customHead":
+                return DynamicLoadAtlas.CustomHead;
+            case "friends":
+                return DynamicLoadAtlas.Friends;
+            case "fxAdele":
+                return DynamicLoadAtlas.FxDeath;
+            case "fxBeholder":
+                return DynamicLoadAtlas.FxBeholder;
+            case "fxBuer":
+                return DynamicLoadAtlas.FxBuer;
+            case "fxCollector":
+                return DynamicLoadAtlas.FxCollector;
+            case "fxDooku":
+                return DynamicLoadAtlas.FxDooku;
+            case "fxGoldGorger":
+                return DynamicLoadAtlas.FxGoldGorger;
+            case "fxHandOfTheKing":
+                return DynamicLoadAtlas.FxHandOfTheKing;
+            case "fxLevelCandle":
+                return DynamicLoadAtlas.LevelCandle;
+            case "fxLevelFire":
+                return DynamicLoadAtlas.LevelFire;
+            case "fxLevelGodRay":
+                return DynamicLoadAtlas.LevelGodRay;
+            case "fxLevelWind":
+                return DynamicLoadAtlas.LevelWind;
+            case "fxLibrarian":
+                return DynamicLoadAtlas.FxLibrarian;
+            case "fxMamaTick":
+                return DynamicLoadAtlas.FxMamaTick;
+            case "fxMedusa":
+                return DynamicLoadAtlas.FxMedusa;
+            case "fxQueen":
+                return DynamicLoadAtlas.FxQueen;
+            case "fxServante":
+                return DynamicLoadAtlas.FxServante;
+            case "fxShopMimic":
+                return DynamicLoadAtlas.FxShopMimic;
+            case "fxTick":
+                return DynamicLoadAtlas.FxTick;
+            case "fxTimeKeeper":
+                return DynamicLoadAtlas.FxTimeKeeper;
+            case "lore":
+                return DynamicLoadAtlas.Lore;
+            default:
+                tool.log.LogUtils.logError("No DynamicLoadAtlas enum with the name " + atlasName, cast { fileName: "src/Assets.hx", lineNumber: 336, className: "Assets", methodName: "getDynamicLoadAtlasEnumFromString" });
+                return DynamicLoadAtlas.Unknow;
+        }
+    }
+
+    public static function getLevelCommonAtlasPath(atlas: Int): String {
+        switch (atlas) {
+            case 0:
+                return "atlas/common.atlas";
+            case 1:
+                return "atlas/common_L2.atlas";
+            case 2:
+                return "atlas/common_Purple.atlas";
+            default:
+                return null;
+        }
+    }
+
+    public static function loadAtlas(atlas: DynamicLoadAtlas): Void {
+        if (Assets.dynamicAtlasByAtlasId.get(atlas) != null && !(Assets.dynamicAtlasByAtlasId.get(atlas) : SpriteLib).isDestroyed()) {
+            return;
+        }
+        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 358, className: "Assets", methodName: "loadAtlas" });
+            return;
+        }
+        tool.log.LogUtils.logTrace("Load atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 362, className: "Assets", methodName: "loadAtlas" });
+        var assetsDynamicAtlasByAtlasId: haxe.Constraints.IMap<Dynamic, Dynamic> = Assets.dynamicAtlasByAtlasId;
+        var load2: SpriteLib = Atlas.load(Assets.getAtlasPath(atlas), null, null, null);
+        (cast assetsDynamicAtlasByAtlasId : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(atlas, load2);
+    }
+
+    public static function disposeAtlas(atlas: DynamicLoadAtlas): Void {
+        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 368, className: "Assets", methodName: "disposeAtlas" });
+            return;
+        }
+        var atlasLoaded: SpriteLib = Assets.dynamicAtlasByAtlasId.get(atlas);
+        if (atlasLoaded != null && !atlasLoaded.isDestroyed()) {
+            tool.log.LogUtils.logTrace("Dispose atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 374, className: "Assets", methodName: "disposeAtlas" });
+            atlasLoaded.destroy();
+        }
+    }
+
+    public static function tryGetAtlas(atlas: DynamicLoadAtlas): SpriteLib {
+        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 381, className: "Assets", methodName: "tryGetAtlas" });
+            return null;
+        }
+        Assets.loadAtlas(atlas);
+        return Assets.dynamicAtlasByAtlasId.get(atlas);
+    }
+
+    public static function replaceLevelCommonAtlas(atlas: Int): Void {
+        if (Assets.currentLevelCommonLoaded == null || Assets.currentLevelCommonLoaded != atlas) {
+            if (Assets.common != null) {
+                Assets.common.destroy();
+            }
+            Assets.common = Atlas.load(Assets.getLevelCommonAtlasPath(atlas), null, null, null);
+            Assets.currentLevelCommonLoaded = atlas;
+        }
+    }
+
+    public static function getNoiseTexture(noise: NoiseTexture): h3d.mat.Texture {
+        switch (noise) {
+            case PerlinNoise:
+                return (cast hxd.Res.get_loader().loadCache("perlinNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case RgbCloud:
+                return (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case RgbNoise:
+                return (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case DarknessCloud:
+                return (cast hxd.Res.get_loader().loadCache("darknessCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            case DarknessScreenEffect:
+                return (cast hxd.Res.get_loader().loadCache("darknessScreenEffect.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            default:
+                return null;
+        }
+    }
+
+    public static function getHeroLib(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }): SpriteLib {
+        return Assets.lib.get("atlas/" + skin.model + ".atlas");
+    }
+
+    public static function getHeroColorMap(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }): h3d.mat.Texture {
+        return Assets.getColorMap(skin.model, skin.colorMap);
+    }
+
+    public static function getColorMap(model: String, colorMap: String): h3d.mat.Texture {
+        var path: String = 'atlas/${model}_${colorMap}_s.png';
+        if (!hxd.Res.get_loader().exists(path)) {
+            return null;
+        }
+        var t: h3d.mat.Texture = hxd.Res.load(path).toTexture();
+        t.set_filter(h3d.mat.Filter.Nearest);
+        return t;
+    }
+
+    public static function update(): Void {
+        var loadedAtlas1: SpriteLib;
+        if (Assets.lib == null) {
+            return;
+        }
+        if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
+            var loadedAtlas: { function hasNext(): Bool; function next(): SpriteLib; } = Assets.dynamicAtlasByAtlasId.iterator();
+            while (loadedAtlas.hasNext()) {
+                loadedAtlas1 = loadedAtlas.next();
+                if (loadedAtlas1 != null) {
+                    loadedAtlas1.preventAutoDispose();
                 }
             }
-            Assets.backFramesCache.set(e.animId, modesList);
+            if (Assets.common != null) {
+                Assets.common.preventAutoDispose();
+            }
+            Assets.ui.preventAutoDispose();
+            Assets.fx.preventAutoDispose();
+            Assets.fxEnemy.preventAutoDispose();
+            Assets.fxWeapon.preventAutoDispose();
+            Assets.fxDisplace.preventAutoDispose();
+            Assets.gameElements.preventAutoDispose();
+            Assets.skillIcons.innerTex.preventAutoDispose();
+            Assets.truelleIcons.innerTex.preventAutoDispose();
+            Assets.itemIcons.innerTex.preventAutoDispose();
+            Assets.passiveIcons.innerTex.preventAutoDispose();
+            Assets.mobIcons.innerTex.preventAutoDispose();
+            Assets.infectionIcons.innerTex.preventAutoDispose();
+            Assets.levelLogos.preventAutoDispose();
+            Assets.lib.preventAutoDispose();
         }
+    }
+
+    public static function preloadSfx(): Void {
+        function loadSfxIn(path: String): Void {
+        var e: hxd.fs.FileEntry;
+        var entryIterator: hxd.impl.ArrayIterator.ArrayIterator_hxd_fs_FileEntry = hxd.Res.load(path).entry.iterator();
+        while (entryIterator.i < entryIterator.l) {
+            e = entryIterator.a[entryIterator.i++];
+            if (e.get_isDirectory()) {
+                loadSfxIn(e.get_path());
+            } else {
+                if (e.name.charCodeAt(0) == 46) {
+                    continue;
+                }
+                hxd.Res.load(e.get_path()).toSound().getData();
+                Boot.tryRender();
+            }
+        }
+        }
+        loadSfxIn("sfx");
+    }
+
+    public static function preloadSubMusics(): Void {
+        for (e in Assets.PRELOAD_SUB_MUSICS) {
+            tool.MusicManager.preload(e);
+            Boot.tryRender();
+        }
+    }
+
+    public static function onShaderCacheError(str: String): Void {
+        tool.log.LogUtils.logError(str, cast { fileName: "src/Assets.hx", lineNumber: 493, className: "Assets", methodName: "onShaderCacheError" });
+        tool.ErrorHandler.reportError(str, false, false);
+    }
+
+    public static function preloadShaders(): Void {
+        var allowCompile: Bool = false;
+        var recompileRT: Bool = false;
+        if (Std.is(hxd.Res.get_loader().fs, hxd.fmt.pak.FileSystem)) {
+            hxsl.CacheFile.FILENAME = "shaders.cache";
+            hxsl.CacheFile.USE_RESOURCE = true;
+        }
+        var c: hxsl.CacheFile = new hxsl.CacheFile(allowCompile, recompileRT);
+        c.onNewShader = function(r: hxsl.RuntimeShader): Void {
+            var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
+            Assets.onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
+        };
+        c.onMissingShader = function(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
+        var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromShaderList(shaders);
+        Assets.onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
+        var shaderLinker: hxsl.Shader = c.getLinkShader([hxsl.Output.Value("output.color", null)]);
+        return c.link(tool.ShaderTool.createFallbackShaderList(shaderLinker));
+    };
+        hxsl.Flatten.Cache.set(c);
+        Assets.shaderQueue = c.runtimeShaders.copy();
+    }
+
+    public static var fontConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
+
+    public static var schineseCharset: hxd.Charset.SimplifiedChineseCharset = new hxd.Charset.SimplifiedChineseCharset();
+
+    public static var tchineseCharset: hxd.Charset.TraditionalChineseCharset = new hxd.Charset.TraditionalChineseCharset();
+
+    public static var japaneseCharset: hxd.Charset.JapaneseCharset = new hxd.Charset.JapaneseCharset();
+
+    public static var koreanCharset: hxd.Charset.KoreanCharset = new hxd.Charset.KoreanCharset();
+
+    public static function initFont(chars: String, font: String): Void {
+        Assets.fontConf = Assets.getFont(chars, font);
+        Assets.font12 = Assets.fontConf.font12.toFont();
+        var assetsFont12: h2d.Font = Assets.font12;
+        var var12: h2d.Font.FontChar = assetsFont12.glyphs.get(65533);
+        if (var12 == null) {
+            var resolveChar2: h2d.Font.FontChar = assetsFont12.charset.resolveChar(65533, assetsFont12.glyphs);
+            var12 = resolveChar2;
+            if (resolveChar2 == null) {
+                var12 = assetsFont12.defaultChar;
+            }
+        }
+        Assets.font12.defaultChar = var12;
+        Assets.font12.charset = Assets.fontConf.charset;
+        Assets.font18 = Assets.fontConf.font18.toFont();
+        var assetsFont18: h2d.Font = Assets.font18;
+        var var47: h2d.Font.FontChar = assetsFont18.glyphs.get(65533);
+        if (var47 == null) {
+            var resolveChar3: h2d.Font.FontChar = assetsFont18.charset.resolveChar(65533, assetsFont18.glyphs);
+            var47 = resolveChar3;
+            if (resolveChar3 == null) {
+                var47 = assetsFont18.defaultChar;
+            }
+        }
+        Assets.font18.defaultChar = var47;
+        Assets.font18.charset = Assets.fontConf.charset;
+        Assets.font27 = Assets.fontConf.font27.toFont();
+        var assetsFont27: h2d.Font = Assets.font27;
+        var var69: h2d.Font.FontChar = assetsFont27.glyphs.get(65533);
+        if (var69 == null) {
+            var resolveChar4: h2d.Font.FontChar = assetsFont27.charset.resolveChar(65533, assetsFont27.glyphs);
+            var69 = resolveChar4;
+            if (resolveChar4 == null) {
+                var69 = assetsFont27.defaultChar;
+            }
+        }
+        Assets.font27.defaultChar = var69;
+        Assets.font27.charset = Assets.fontConf.charset;
+        Assets.fontOnlyNum16 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_16.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont).toFont();
+        Assets.buttonFont = Assets.fontConf.buttonFont.toFont();
+    }
+
+    public static function setFontConfFonts(fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; }, chars: String, font: String): Void {
+        var var28: hxd.res.BitmapFont;
+        switch (font) {
+            case "adys":
+                switch (chars) {
+                    case "cyrillic", "greek":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "latin":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "arial":
+                switch (chars) {
+                    case "cyrillic", "greek":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "latin":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "avril":
+                if (chars == "latin") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont100 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "classic", "legacy":
+                switch (chars) {
+                    case "cyrillic", "greek":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "japanese":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "korean":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/noto_sans_cjk_kr_regular_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "langs":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "latin":
+                        fConf.font8 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        if (font == "classic") {
+                            var28 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        } else {
+                            var28 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        }
+                        fConf.font12 = var28;
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.medievalFont100 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_100.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "schinese":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "tchinese":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    case "thai":
+                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "hotline":
+                if (chars == "numbers") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_20.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_30.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_45.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "monoUbuntu":
+                if (chars == "latin") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+            case "sts":
+                if (chars == "numbers") {
+                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_25.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_38.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
+                }
+        }
+    }
+
+    public static function defaultFontConf(): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+        return { legacyFontCompatible: false, useLegacyFont: false, font8: null, font12: null, font18: null, font27: null, medievalFont18: null, medievalFont27: null, medievalFont48: null, medievalFont100: null, buttonFont: null, charset: null };
+    }
+
+    public static function getFont(chars: String, font: String): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+        var available_fonts: Array<String> = Lang.getCompatibleFonts(chars);
+        var has2: Bool = Lambda.has(available_fonts, font);
+        if (!has2) {
+            font = "classic";
+        }
+        var fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } = Assets.defaultFontConf();
+        switch (chars) {
+            case "cyrillic", "greek":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = hxd.Charset.getDefault();
+            case "japanese":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.japaneseCharset;
+            case "korean":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.koreanCharset;
+            case "langs":
+                fConf.legacyFontCompatible = false;
+                fConf.useLegacyFont = false;
+                fConf.charset = hxd.Charset.getDefault();
+            case "latin":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = hxd.Charset.getDefault();
+            case "numbers":
+                fConf.legacyFontCompatible = false;
+                fConf.useLegacyFont = false;
+                fConf.charset = hxd.Charset.getDefault();
+            case "schinese":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.schineseCharset;
+            case "tchinese":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = Assets.tchineseCharset;
+            case "thai":
+                fConf.legacyFontCompatible = true;
+                fConf.useLegacyFont = font == "legacy";
+                fConf.charset = hxd.Charset.getDefault();
+            default:
+                throw "Unknown font category: " + chars;
+        }
+        Assets.setFontConfFonts(fConf, chars, font);
+        return fConf;
+    }
+
+    public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object<Dynamic>): Text {
+        var t: Text = new Text(p, big, null, null, null, null);
+        t.set_textColor(cast(col, Int));
+        t.set_text((str != null ? str : Lang.t.untranslated("")));
+        return t;
+    }
+
+    public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object<Dynamic>, customFont: { var chars: String; var font: String; }): Text {
+        var t: Text = new Text(parent, big, true, null, null, customFont);
+        t.setLangCharset(Lang.getCurrentCharset());
+        if (str != null) {
+            t.set_text(str);
+        }
+        return t;
+    }
+
+    public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> {
+        var adat: Dynamic;
+        var tmap: haxe.ds.StringMap<Array<Int>>;
+        var pdat: Array<Int>;
+        if (Assets.animationTracks.exists(res.entry.get_path())) {
+            return Assets.animationTracks.get(res.entry.get_path());
+        }
+        var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = new haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>();
+        var dat: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(res.entry.getBytes().toString())).doParse());
+        for (anim in Reflect.fields(dat)) {
+            adat = Reflect.field(dat, anim);
+            tmap = new haxe.ds.StringMap<Array<Int>>();
+            for (track in Reflect.fields(adat)) {
+                pdat = Reflect.field(adat, track);
+                tmap.set(track, new tool.AnimationTrack.AnimationTrack(pdat));
+            }
+            animTracks.set(anim, tmap);
+        }
+        Assets.animationTracks.set(res.entry.get_path(), animTracks);
+        return animTracks;
+    }
+
+    public static function getDifficulty(d: Int): h2d.Tile {
+        switch (d) {
+            case 0:
+                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                return Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
+            case 1:
+                var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
+                return Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
+            case 2:
+                var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
+                return Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
+            case 3:
+                var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
+                return Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
+            case 4:
+                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
+                return Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
+            case 5:
+                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
+                return Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
+            default:
+                var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                return Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
+        }
+    }
+
+    public static function getItem(i: String): h2d.Tile {
+        if (Assets.itemIcons == null) {
+            return null;
+        }
+        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get(i);
+        if (inf == null) {
+            return Assets.itemIcons.sub(0, 0, 0, 0);
+        }
+        return Assets.itemIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
+    }
+
+    public static function getMob(k: String): h2d.Tile {
+        if (Assets.mobIcons == null) {
+            return null;
+        }
+        var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(k);
+        if (inf == null) {
+            throw "unknown mob " + k;
+        }
+        return Assets.mobIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
+    }
+
+    public static function getInfectionRule(k: String): h2d.Tile {
+        if (Assets.infectionIcons == null) {
+            return null;
+        }
+        var inf: { @:optional var description: String; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; } = Data.infectionRule.byId.get(k);
+        if (inf == null) {
+            throw "unknown mob " + k;
+        }
+        return Assets.infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
+    }
+
+    public static function getLevelBanner(level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): h2d.Tile {
+        var res: h2d.Tile;
+        var k: String = "textures/loadingScreens/" + level_.id + ".png";
+        var kNoBlood: String = "textures/loadingScreens/" + level_.id + "_noblood.png";
+        if (Main.ME != null && Main.ME.options.noBlood == false || !hxd.Res.get_loader().exists(kNoBlood)) {
+            if (hxd.Res.get_loader().exists(k)) {
+                res = hxd.Res.load(k).toTile();
+                return res.sub(0, 0, 640, 180);
+            }
+            return null;
+        }
+        res = hxd.Res.load(kNoBlood).toTile();
+        return res.sub(0, 0, 640, 180);
+    }
+
+    public static function getControlId(id: tool.MainKey): String {
+        var gc2: GamePad;
+        var var18: String = "";
+        var gc3: GamePad;
+        var gc4: GamePad;
+        var var56: Bool;
+        var var1810: String;
+        var k: String;
+        var var67: Int;
+        var var95: Int;
+        var var123: Int;
+        var var151: Int;
+        var var180: Int;
+        var var1811: String;
+        var var1812: String;
+        var autoDetect: Bool = true;
+        if (Main.ME.options.overrideControlIconsController != 0) {
+            autoDetect = false;
+        }
+        var isPS4: Bool = false;
+        var isPS5: Bool = false;
+        var isNX: Bool = false;
+        var isNXPro: Bool = false;
+        if (autoDetect) {
+            var controller2: tool.Controller = Boot.ME.controller;
+            if (controller2.gc != null && controller2.gc.device != null) {
+                gc2 = controller2.gc;
+                if (gc2.device == null) {
+                    var18 = null;
+                } else {
+                    var18 = gc2.device.get_name();
+                }
+                isPS4 = var18.indexOf("PS4", null) >= 0;
+            } else {
+                isPS4 = false;
+            }
+            var controller3: tool.Controller = Boot.ME.controller;
+            if (controller3.gc != null && controller3.gc.device != null) {
+                gc3 = controller3.gc;
+                if (gc3.device == null) {
+                    var18 = null;
+                } else {
+                    var18 = gc3.device.get_name();
+                }
+                isPS5 = var18.indexOf("PS5", null) >= 0;
+            } else {
+                isPS5 = false;
+            }
+            var controller4: tool.Controller = Boot.ME.controller;
+            if (controller4.gc != null && controller4.gc.device != null) {
+                gc4 = controller4.gc;
+                if (gc4.device == null) {
+                    var18 = null;
+                } else {
+                    var18 = gc4.device.get_name();
+                }
+                var56 = var18.indexOf("Nintendo Switch", null) >= 0;
+                isNX = var56;
+            } else {
+                var56 = false;
+                isNX = false;
+            }
+            isNXPro = var56;
+        } else {
+            var optionsOverrideControlIconsController: Int = Main.ME.options.overrideControlIconsController;
+            switch (optionsOverrideControlIconsController) {
+                case 2:
+                    isPS4 = true;
+                case 3:
+                    isPS5 = true;
+                case 4:
+                    isNX = true;
+                case 5:
+                    isNXPro = true;
+                    isNX = true;
+            }
+        }
+        switch (id) {
+            case MK_Gamepad(btn):
+                if (isNX) {
+                    if (btn == null) {
+                        k = "btnNone";
+                    } else {
+                        var67 = cast(btn, Int);
+                        k = switch (var67) {
+                            case 0: "switchB";
+                            case 1: "switchA";
+                            case 2: "switchY";
+                            case 3: "switchX";
+                            case 4: "switchMinus";
+                            case 5: "switchPlus";
+                            case 6: "switchZl";
+                            case 7: "switchZr";
+                            case 8: "switchL";
+                            case 9: "switchR";
+                            case 10: "switchStickL";
+                            case 11: "switchStickR";
+                            case 12: (isNXPro ? "switchProDirUp" : "switchDirUpB");
+                            case 13: (isNXPro ? "switchProDirDown" : "switchDirDownB");
+                            case 14: (isNXPro ? "switchProDirLeft" : "switchDirLeftB");
+                            case 15: (isNXPro ? "switchProDirRight" : "switchDirRightB");
+                            case 16, 19, 22, 25: null;
+                            case 17: "switchStickArrowLeft";
+                            case 18: "switchStickArrowRight";
+                            case 20: "switchStickArrowDown";
+                            case 21: "switchStickArrowUp";
+                            case 23: "switchStickRArrowLeft";
+                            case 24: "switchStickRArrowRight";
+                            case 26: "switchStickRArrowDown";
+                            case 27: "switchStickRArrowUp";
+                            default: "btnNone";
+                        }
+                    }
+                } else {
+                    if (isPS4) {
+                        if (btn == null) {
+                            k = "btnNone";
+                        } else {
+                            var95 = cast(btn, Int);
+                            k = switch (var95) {
+                                case 0: "ps4Cross";
+                                case 1: "ps4Circle";
+                                case 2: "ps4Square";
+                                case 3: "ps4Triangle";
+                                case 4: "ps4Share";
+                                case 5: "ps4Options";
+                                case 6: "ps4Lb";
+                                case 7: "ps4Rb";
+                                case 8: "ps4La";
+                                case 9: "ps4Ra";
+                                case 10: "ps4L3";
+                                case 11: "ps4R3";
+                                case 12: "ps4DpadUp";
+                                case 13: "ps4DpadDown";
+                                case 14: "ps4DpadLeft";
+                                case 15: "ps4DpadRight";
+                                case 16, 19, 22, 25: null;
+                                case 17: "ps4StickLLeft";
+                                case 18: "ps4StickLRight";
+                                case 20: "ps4StickLDown";
+                                case 21: "ps4StickLUp";
+                                case 23: "ps4StickRLeft";
+                                case 24: "ps4StickRRight";
+                                case 26: "ps4StickRDown";
+                                case 27: "ps4StickRUp";
+                                default: "btnNone";
+                            }
+                        }
+                    } else {
+                        if (isPS5) {
+                            if (btn == null) {
+                                k = "btnNone";
+                            } else {
+                                var123 = cast(btn, Int);
+                                k = switch (var123) {
+                                    case 0: "ps4Cross";
+                                    case 1: "ps4Circle";
+                                    case 2: "ps4Square";
+                                    case 3: "ps4Triangle";
+                                    case 4: "ps4Share";
+                                    case 5: "ps5Options";
+                                    case 6: "ps4Lb";
+                                    case 7: "ps4Rb";
+                                    case 8: "ps4La";
+                                    case 9: "ps4Ra";
+                                    case 10: "ps4L3";
+                                    case 11: "ps4R3";
+                                    case 12: "ps4DpadUp";
+                                    case 13: "ps4DpadDown";
+                                    case 14: "ps4DpadLeft";
+                                    case 15: "ps4DpadRight";
+                                    case 16, 19, 22, 25: null;
+                                    case 17: "ps4StickLLeft";
+                                    case 18: "ps4StickLRight";
+                                    case 20: "ps4StickLDown";
+                                    case 21: "ps4StickLUp";
+                                    case 23: "ps4StickRLeft";
+                                    case 24: "ps4StickRRight";
+                                    case 26: "ps4StickRDown";
+                                    case 27: "ps4StickRUp";
+                                    default: "btnNone";
+                                }
+                            }
+                        } else {
+                            if (btn == null) {
+                                k = "btnNone";
+                            } else {
+                                var151 = cast(btn, Int);
+                                k = switch (var151) {
+                                    case 0: "btnA";
+                                    case 1: "btnB";
+                                    case 2: "btnX";
+                                    case 3: "btnY";
+                                    case 4: "btnSelect";
+                                    case 5: "btnStart";
+                                    case 6: "btnLt";
+                                    case 7: "btnRt";
+                                    case 8: "btnLb";
+                                    case 9: "btnRb";
+                                    case 10: "stickLS";
+                                    case 11: "stickRS";
+                                    case 12: "xboxDpadUp";
+                                    case 13: "xboxDpadDown";
+                                    case 14: "xboxDpadLeft";
+                                    case 15: "xboxDpadRight";
+                                    case 16, 19, 22, 25: null;
+                                    case 17: "StickLLeft";
+                                    case 18: "StickLRight";
+                                    case 20: "StickLDown";
+                                    case 21: "StickLUp";
+                                    case 23: "StickRLeft";
+                                    case 24: "StickRRight";
+                                    case 26: "StickRDown";
+                                    case 27: "StickRUp";
+                                    default: "btnNone";
+                                }
+                            }
+                        }
+                    }
+                }
+                var1810 = k;
+            case MK_Keyboard(var178):
+                if (var178 == null) {
+                    k = "btnNone";
+                } else {
+                    var180 = cast(var178, Int);
+                    k = switch (var180) {
+                        case 0: "mouseLeftClic";
+                        case 1: "mouseRightClic";
+                        case 2: "mouseMiddleClic";
+                        case 3: "mousePrevious";
+                        case 4: "mouseNext";
+                        case 9: "keyboardTab";
+                        case 16: "keyboardShift";
+                        case 37: "keyboardArrowLeft";
+                        case 38: "keyboardArrowUp";
+                        case 39: "keyboardArrowRight";
+                        case 40: "keyboardArrowDown";
+                        default: null;
+                    }
+                }
+                var1810 = k;
+            default:
+                var1810 = var18;
+        }
+        if (var1810 != null && var1810 != "btnNone") {
+            var optionsControlIconsType: Int = Main.ME.options.controlIconsType;
+            switch (optionsControlIconsType) {
+                case 1:
+                    k = "new_" + var1810;
+                    var1811 = k;
+                case 2:
+                    k = "big_" + var1810;
+                    var1811 = k;
+                default:
+                    var1811 = var1810;
+            }
+            var1812 = var1811;
+        } else {
+            var1812 = var1810;
+        }
+        return var1812;
     }
 
     public static function getSprMob(id: String, glow: Bool = true): HSprite {
@@ -2764,967 +3655,110 @@ class Assets {
         return spr;
     }
 
-    public static function getControlId(id: tool.MainKey): String {
-        var gc2: GamePad;
-        var var18: String = "";
-        var gc3: GamePad;
-        var gc4: GamePad;
-        var var56: Bool;
-        var var1810: String;
-        var k: String;
-        var var67: Int;
-        var var95: Int;
-        var var123: Int;
-        var var151: Int;
-        var var180: Int;
-        var var1811: String;
-        var var1812: String;
-        var autoDetect: Bool = true;
-        if (Main.ME.options.overrideControlIconsController != 0) {
-            autoDetect = false;
-        }
-        var isPS4: Bool = false;
-        var isPS5: Bool = false;
-        var isNX: Bool = false;
-        var isNXPro: Bool = false;
-        if (autoDetect) {
-            var controller2: tool.Controller = Boot.ME.controller;
-            if (controller2.gc != null && controller2.gc.device != null) {
-                gc2 = controller2.gc;
-                if (gc2.device == null) {
-                    var18 = null;
-                } else {
-                    var18 = gc2.device.get_name();
-                }
-                isPS4 = var18.indexOf("PS4", null) >= 0;
-            } else {
-                isPS4 = false;
-            }
-            var controller3: tool.Controller = Boot.ME.controller;
-            if (controller3.gc != null && controller3.gc.device != null) {
-                gc3 = controller3.gc;
-                if (gc3.device == null) {
-                    var18 = null;
-                } else {
-                    var18 = gc3.device.get_name();
-                }
-                isPS5 = var18.indexOf("PS5", null) >= 0;
-            } else {
-                isPS5 = false;
-            }
-            var controller4: tool.Controller = Boot.ME.controller;
-            if (controller4.gc != null && controller4.gc.device != null) {
-                gc4 = controller4.gc;
-                if (gc4.device == null) {
-                    var18 = null;
-                } else {
-                    var18 = gc4.device.get_name();
-                }
-                var56 = var18.indexOf("Nintendo Switch", null) >= 0;
-                isNX = var56;
-            } else {
-                var56 = false;
-                isNX = false;
-            }
-            isNXPro = var56;
-        } else {
-            var optionsOverrideControlIconsController: Int = Main.ME.options.overrideControlIconsController;
-            switch (optionsOverrideControlIconsController) {
-                case 2:
-                    isPS4 = true;
-                case 3:
-                    isPS5 = true;
-                case 4:
-                    isNX = true;
-                case 5:
-                    isNXPro = true;
-                    isNX = true;
-            }
-        }
-        switch (id) {
-            case MK_Gamepad(btn):
-                if (isNX) {
-                    if (btn == null) {
-                        k = "btnNone";
+    public static var backFramesCache: haxe.ds.StringMap<Dynamic>;
+
+    public static function initBackFramesCache(): Void {
+        var modesList: haxe.Constraints.IMap<Dynamic, Dynamic>;
+        var modeMode: Null<Int>;
+        var var34: hl.NativeArray<{ var end: Int; var start: Int; }>;
+        var var21: { var end: Int; var start: Int; };
+        var var38: Int;
+        var var40: Array<Dynamic>;
+        var windows: Array<{ var end: Int; var start: Int; }>;
+        var var44: { var end: Int; var start: Int; };
+        var var48: Int;
+        Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
+        var varArr1_117 = (cast (cast (Data.backFrames.all)) : Array<{ var animId: String; var modes: Array<Dynamic>; }>);
+        var varI1_117: Int = 0;
+        while (true) {
+            if (varI1_117 >= varArr1_117.length) break;
+            var e = varArr1_117[varI1_117++];
+            modesList = new haxe.ds.IntMap<Dynamic>();
+            for (mode in (cast e.modes : Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>)) {
+                if (modesList.get(mode.mode) == null) {
+                    modeMode = mode.mode;
+                    var34 = new hl.NativeArray<{ var end: Int; var start: Int; }>(1);
+                    var21 = cast {};
+                    var21.start = mode.startFrame;
+                    if (mode.endFrame == 0) {
+                        var38 = 999;
                     } else {
-                        var67 = cast(btn, Int);
-                        k = switch (var67) {
-                            case 0: "switchB";
-                            case 1: "switchA";
-                            case 2: "switchY";
-                            case 3: "switchX";
-                            case 4: "switchMinus";
-                            case 5: "switchPlus";
-                            case 6: "switchZl";
-                            case 7: "switchZr";
-                            case 8: "switchL";
-                            case 9: "switchR";
-                            case 10: "switchStickL";
-                            case 11: "switchStickR";
-                            case 12: (isNXPro ? "switchProDirUp" : "switchDirUpB");
-                            case 13: (isNXPro ? "switchProDirDown" : "switchDirDownB");
-                            case 14: (isNXPro ? "switchProDirLeft" : "switchDirLeftB");
-                            case 15: (isNXPro ? "switchProDirRight" : "switchDirRightB");
-                            case 16, 19, 22, 25: null;
-                            case 17: "switchStickArrowLeft";
-                            case 18: "switchStickArrowRight";
-                            case 20: "switchStickArrowDown";
-                            case 21: "switchStickArrowUp";
-                            case 23: "switchStickRArrowLeft";
-                            case 24: "switchStickRArrowRight";
-                            case 26: "switchStickRArrowDown";
-                            case 27: "switchStickRArrowUp";
-                            default: "btnNone";
-                        }
+                        var38 = mode.endFrame;
                     }
+                    var21.end = var38;
+                    var34[0] = var21;
+                    var40 = cast hl.types.ArrayObj.alloc(var34);
+                    modesList.set(modeMode, var40);
                 } else {
-                    if (isPS4) {
-                        if (btn == null) {
-                            k = "btnNone";
-                        } else {
-                            var95 = cast(btn, Int);
-                            k = switch (var95) {
-                                case 0: "ps4Cross";
-                                case 1: "ps4Circle";
-                                case 2: "ps4Square";
-                                case 3: "ps4Triangle";
-                                case 4: "ps4Share";
-                                case 5: "ps4Options";
-                                case 6: "ps4Lb";
-                                case 7: "ps4Rb";
-                                case 8: "ps4La";
-                                case 9: "ps4Ra";
-                                case 10: "ps4L3";
-                                case 11: "ps4R3";
-                                case 12: "ps4DpadUp";
-                                case 13: "ps4DpadDown";
-                                case 14: "ps4DpadLeft";
-                                case 15: "ps4DpadRight";
-                                case 16, 19, 22, 25: null;
-                                case 17: "ps4StickLLeft";
-                                case 18: "ps4StickLRight";
-                                case 20: "ps4StickLDown";
-                                case 21: "ps4StickLUp";
-                                case 23: "ps4StickRLeft";
-                                case 24: "ps4StickRRight";
-                                case 26: "ps4StickRDown";
-                                case 27: "ps4StickRUp";
-                                default: "btnNone";
-                            }
-                        }
+                    windows = modesList.get(mode.mode);
+                    var44 = cast {};
+                    var44.start = mode.startFrame;
+                    if (mode.endFrame == 0) {
+                        var48 = 999;
                     } else {
-                        if (isPS5) {
-                            if (btn == null) {
-                                k = "btnNone";
-                            } else {
-                                var123 = cast(btn, Int);
-                                k = switch (var123) {
-                                    case 0: "ps4Cross";
-                                    case 1: "ps4Circle";
-                                    case 2: "ps4Square";
-                                    case 3: "ps4Triangle";
-                                    case 4: "ps4Share";
-                                    case 5: "ps5Options";
-                                    case 6: "ps4Lb";
-                                    case 7: "ps4Rb";
-                                    case 8: "ps4La";
-                                    case 9: "ps4Ra";
-                                    case 10: "ps4L3";
-                                    case 11: "ps4R3";
-                                    case 12: "ps4DpadUp";
-                                    case 13: "ps4DpadDown";
-                                    case 14: "ps4DpadLeft";
-                                    case 15: "ps4DpadRight";
-                                    case 16, 19, 22, 25: null;
-                                    case 17: "ps4StickLLeft";
-                                    case 18: "ps4StickLRight";
-                                    case 20: "ps4StickLDown";
-                                    case 21: "ps4StickLUp";
-                                    case 23: "ps4StickRLeft";
-                                    case 24: "ps4StickRRight";
-                                    case 26: "ps4StickRDown";
-                                    case 27: "ps4StickRUp";
-                                    default: "btnNone";
-                                }
-                            }
-                        } else {
-                            if (btn == null) {
-                                k = "btnNone";
-                            } else {
-                                var151 = cast(btn, Int);
-                                k = switch (var151) {
-                                    case 0: "btnA";
-                                    case 1: "btnB";
-                                    case 2: "btnX";
-                                    case 3: "btnY";
-                                    case 4: "btnSelect";
-                                    case 5: "btnStart";
-                                    case 6: "btnLt";
-                                    case 7: "btnRt";
-                                    case 8: "btnLb";
-                                    case 9: "btnRb";
-                                    case 10: "stickLS";
-                                    case 11: "stickRS";
-                                    case 12: "xboxDpadUp";
-                                    case 13: "xboxDpadDown";
-                                    case 14: "xboxDpadLeft";
-                                    case 15: "xboxDpadRight";
-                                    case 16, 19, 22, 25: null;
-                                    case 17: "StickLLeft";
-                                    case 18: "StickLRight";
-                                    case 20: "StickLDown";
-                                    case 21: "StickLUp";
-                                    case 23: "StickRLeft";
-                                    case 24: "StickRRight";
-                                    case 26: "StickRDown";
-                                    case 27: "StickRUp";
-                                    default: "btnNone";
-                                }
-                            }
-                        }
+                        var48 = mode.endFrame;
                     }
+                    var44.end = var48;
+                    windows.push(var44);
+                    modesList.set(mode.mode, windows);
                 }
-                var1810 = k;
-            case MK_Keyboard(var178):
-                if (var178 == null) {
-                    k = "btnNone";
+            }
+            Assets.backFramesCache.set(e.animId, modesList);
+        }
+    }
+
+    public static function checkBackFrames(spr: HSprite, mode: Int): Bool {
+        var anim: AnimManager;
+        var var38: Int;
+        var anim2: AnimManager;
+        var var61: Int;
+        var var73: Bool;
+        if (Assets.backFramesCache == null) {
+            Assets.initBackFramesCache();
+        }
+        var windowsInfoByModeId: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = Assets.backFramesCache.get(spr.groupName);
+        if (windowsInfoByModeId == null) {
+            return false;
+        }
+        var modeInfo: Array<{ var end: Int; var start: Int; }> = windowsInfoByModeId.get(mode);
+        if (modeInfo == null) {
+            return false;
+        }
+        var varArr0_73 = modeInfo;
+        var varI0_73: Int = 0;
+        while (true) {
+            if (varI0_73 >= varArr0_73.length) break;
+            var window = varArr0_73[varI0_73++];
+            anim = spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
+                if (!anim.destroyed && anim.stack.length > 0) {
+                    var38 = anim.stack[0].animCursor;
                 } else {
-                    var180 = cast(var178, Int);
-                    k = switch (var180) {
-                        case 0: "mouseLeftClic";
-                        case 1: "mouseRightClic";
-                        case 2: "mouseMiddleClic";
-                        case 3: "mousePrevious";
-                        case 4: "mouseNext";
-                        case 9: "keyboardTab";
-                        case 16: "keyboardShift";
-                        case 37: "keyboardArrowLeft";
-                        case 38: "keyboardArrowUp";
-                        case 39: "keyboardArrowRight";
-                        case 40: "keyboardArrowDown";
-                        default: null;
-                    }
+                    var38 = 0;
                 }
-                var1810 = k;
-            default:
-                var1810 = var18;
-        }
-        if (var1810 != null && var1810 != "btnNone") {
-            var optionsControlIconsType: Int = Main.ME.options.controlIconsType;
-            switch (optionsControlIconsType) {
-                case 1:
-                    k = "new_" + var1810;
-                    var1811 = k;
-                case 2:
-                    k = "big_" + var1810;
-                    var1811 = k;
-                default:
-                    var1811 = var1810;
-            }
-            var1812 = var1811;
-        } else {
-            var1812 = var1810;
-        }
-        return var1812;
-    }
-
-    public static function getLevelBanner(level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): h2d.Tile {
-        var res: h2d.Tile;
-        var k: String = "textures/loadingScreens/" + level_.id + ".png";
-        var kNoBlood: String = "textures/loadingScreens/" + level_.id + "_noblood.png";
-        if (Main.ME != null && Main.ME.options.noBlood == false || !hxd.Res.get_loader().exists(kNoBlood)) {
-            if (hxd.Res.get_loader().exists(k)) {
-                res = hxd.Res.load(k).toTile();
-                return res.sub(0, 0, 640, 180);
-            }
-            return null;
-        }
-        res = hxd.Res.load(kNoBlood).toTile();
-        return res.sub(0, 0, 640, 180);
-    }
-
-    public static function getInfectionRule(k: String): h2d.Tile {
-        if (Assets.infectionIcons == null) {
-            return null;
-        }
-        var inf: { @:optional var description: String; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; } = Data.infectionRule.byId.get(k);
-        if (inf == null) {
-            throw "unknown mob " + k;
-        }
-        return Assets.infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
-    }
-
-    public static function getMob(k: String): h2d.Tile {
-        if (Assets.mobIcons == null) {
-            return null;
-        }
-        var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(k);
-        if (inf == null) {
-            throw "unknown mob " + k;
-        }
-        return Assets.mobIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
-    }
-
-    public static function getItem(i: String): h2d.Tile {
-        if (Assets.itemIcons == null) {
-            return null;
-        }
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get(i);
-        if (inf == null) {
-            return Assets.itemIcons.sub(0, 0, 0, 0);
-        }
-        return Assets.itemIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
-    }
-
-    public static function getDifficulty(d: Int): h2d.Tile {
-        switch (d) {
-            case 0:
-                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
-                return Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
-            case 1:
-                var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
-                return Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
-            case 2:
-                var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
-                return Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
-            case 3:
-                var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
-                return Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
-            case 4:
-                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
-                return Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
-            case 5:
-                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
-                return Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
-            default:
-                var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
-                return Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
-        }
-    }
-
-    public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> {
-        var adat: Dynamic;
-        var tmap: haxe.ds.StringMap<Array<Int>>;
-        var pdat: Array<Int>;
-        if (Assets.animationTracks.exists(res.entry.get_path())) {
-            return Assets.animationTracks.get(res.entry.get_path());
-        }
-        var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = new haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>();
-        var dat: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(res.entry.getBytes().toString())).doParse());
-        for (anim in Reflect.fields(dat)) {
-            adat = Reflect.field(dat, anim);
-            tmap = new haxe.ds.StringMap<Array<Int>>();
-            for (track in Reflect.fields(adat)) {
-                pdat = Reflect.field(adat, track);
-                tmap.set(track, new tool.AnimationTrack.AnimationTrack(pdat));
-            }
-            animTracks.set(anim, tmap);
-        }
-        Assets.animationTracks.set(res.entry.get_path(), animTracks);
-        return animTracks;
-    }
-
-    public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object<Dynamic>, customFont: { var chars: String; var font: String; }): Text {
-        var t: Text = new Text(parent, big, true, 1.0, null, customFont);
-        t.setLangCharset(Lang.getCurrentCharset());
-        if (str != null) {
-            t.set_text(str);
-        }
-        return t;
-    }
-
-    public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object<Dynamic>): Text {
-        var t: Text = new Text(p, big, null, null, null, null);
-        t.set_textColor(cast(col, Int));
-        t.set_text((str != null ? str : Lang.t.untranslated("")));
-        return t;
-    }
-
-    public static function getFont(chars: String, font: String): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
-        var available_fonts: Array<String> = Lang.getCompatibleFonts(chars);
-        var has2: Bool = Lambda.has(available_fonts, font);
-        if (!has2) {
-            font = "classic";
-        }
-        var fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } = Assets.defaultFontConf();
-        switch (chars) {
-            case "cyrillic", "greek":
-                fConf.legacyFontCompatible = true;
-                fConf.useLegacyFont = font == "legacy";
-                fConf.charset = hxd.Charset.getDefault();
-            case "japanese":
-                fConf.legacyFontCompatible = true;
-                fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.japaneseCharset;
-            case "korean":
-                fConf.legacyFontCompatible = true;
-                fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.koreanCharset;
-            case "langs":
-                fConf.legacyFontCompatible = false;
-                fConf.useLegacyFont = false;
-                fConf.charset = hxd.Charset.getDefault();
-            case "latin":
-                fConf.legacyFontCompatible = true;
-                fConf.useLegacyFont = font == "legacy";
-                fConf.charset = hxd.Charset.getDefault();
-            case "numbers":
-                fConf.legacyFontCompatible = false;
-                fConf.useLegacyFont = false;
-                fConf.charset = hxd.Charset.getDefault();
-            case "schinese":
-                fConf.legacyFontCompatible = true;
-                fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.schineseCharset;
-            case "tchinese":
-                fConf.legacyFontCompatible = true;
-                fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.tchineseCharset;
-            case "thai":
-                fConf.legacyFontCompatible = true;
-                fConf.useLegacyFont = font == "legacy";
-                fConf.charset = hxd.Charset.getDefault();
-            default:
-                throw "Unknown font category: " + chars;
-        }
-        Assets.setFontConfFonts(fConf, chars, font);
-        return fConf;
-    }
-
-    public static function defaultFontConf(): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
-        return { legacyFontCompatible: false, useLegacyFont: false, font8: null, font12: null, font18: null, font27: null, medievalFont18: null, medievalFont27: null, medievalFont48: null, medievalFont100: null, buttonFont: null, charset: null };
-    }
-
-    public static function setFontConfFonts(fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; }, chars: String, font: String): Void {
-        var var28: hxd.res.BitmapFont;
-        switch (font) {
-            case "adys":
-                switch (chars) {
-                    case "cyrillic", "greek":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_adys_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "latin":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_adys_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                }
-            case "arial":
-                switch (chars) {
-                    case "cyrillic", "greek":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_arial_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "latin":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_arial_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                }
-            case "avril":
-                if (chars == "latin") {
-                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.medievalFont100 = (cast hxd.Res.get_loader().loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                }
-            case "classic", "legacy":
-                switch (chars) {
-                    case "cyrillic", "greek":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/cyrillic_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "japanese":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/japanese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "korean":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/korean_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/noto_sans_cjk_kr_regular_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "langs":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/langs_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "latin":
-                        fConf.font8 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        if (font == "classic") {
-                            var28 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        } else {
-                            var28 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        }
-                        fConf.font12 = var28;
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.medievalFont100 = (cast hxd.Res.get_loader().loadCache("fonts/exported/latin_medieval_100.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "schinese":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/schinese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "tchinese":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/tchinese_26.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    case "thai":
-                        fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/thai_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                }
-            case "hotline":
-                if (chars == "numbers") {
-                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_20.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_30.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/hotline_45.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                }
-            case "monoUbuntu":
-                if (chars == "latin") {
-                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.medievalFont18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.medievalFont27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.medievalFont48 = (cast hxd.Res.get_loader().loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.buttonFont = (cast hxd.Res.get_loader().loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                }
-            case "sts":
-                if (chars == "numbers") {
-                    fConf.font12 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_25.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_38.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast hxd.Res.get_loader().loadCache("fonts/exported/sts_48.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont);
-                }
-        }
-    }
-
-    public static function initFont(chars: String, font: String): Void {
-        Assets.fontConf = Assets.getFont(chars, font);
-        Assets.font12 = Assets.fontConf.font12.toFont();
-        var assetsFont12: h2d.Font = Assets.font12;
-        var var12: h2d.Font.FontChar = assetsFont12.glyphs.get(65533);
-        if (var12 == null) {
-            var resolveChar2: h2d.Font.FontChar = assetsFont12.charset.resolveChar(65533, assetsFont12.glyphs);
-            var12 = resolveChar2;
-            if (resolveChar2 == null) {
-                var12 = assetsFont12.defaultChar;
-            }
-        }
-        Assets.font12.defaultChar = var12;
-        Assets.font12.charset = Assets.fontConf.charset;
-        Assets.font18 = Assets.fontConf.font18.toFont();
-        var assetsFont18: h2d.Font = Assets.font18;
-        var var47: h2d.Font.FontChar = assetsFont18.glyphs.get(65533);
-        if (var47 == null) {
-            var resolveChar3: h2d.Font.FontChar = assetsFont18.charset.resolveChar(65533, assetsFont18.glyphs);
-            var47 = resolveChar3;
-            if (resolveChar3 == null) {
-                var47 = assetsFont18.defaultChar;
-            }
-        }
-        Assets.font18.defaultChar = var47;
-        Assets.font18.charset = Assets.fontConf.charset;
-        Assets.font27 = Assets.fontConf.font27.toFont();
-        var assetsFont27: h2d.Font = Assets.font27;
-        var var69: h2d.Font.FontChar = assetsFont27.glyphs.get(65533);
-        if (var69 == null) {
-            var resolveChar4: h2d.Font.FontChar = assetsFont27.charset.resolveChar(65533, assetsFont27.glyphs);
-            var69 = resolveChar4;
-            if (resolveChar4 == null) {
-                var69 = assetsFont27.defaultChar;
-            }
-        }
-        Assets.font27.defaultChar = var69;
-        Assets.font27.charset = Assets.fontConf.charset;
-        Assets.fontOnlyNum16 = (cast hxd.Res.get_loader().loadCache("fonts/nova_flat_book_16.fnt", hxd.res.BitmapFont) : hxd.res.BitmapFont).toFont();
-        Assets.buttonFont = Assets.fontConf.buttonFont.toFont();
-    }
-
-    public static function preloadShaders(): Void {
-        var allowCompile: Bool = false;
-        var recompileRT: Bool = false;
-        if (Std.is(hxd.Res.get_loader().fs, hxd.fmt.pak.FileSystem)) {
-            hxsl.CacheFile.FILENAME = "shaders.cache";
-            hxsl.CacheFile.USE_RESOURCE = true;
-        }
-        var c: hxsl.CacheFile = new hxsl.CacheFile(allowCompile, recompileRT);
-        c.onNewShader = function(r: hxsl.RuntimeShader): Void {
-            var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
-            Assets.onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
-        };
-        c.onMissingShader = function(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
-        var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromShaderList(shaders);
-        Assets.onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
-        var shaderLinker: hxsl.Shader = c.getLinkShader([hxsl.Output.Value("output.color", null)]);
-        return c.link(tool.ShaderTool.createFallbackShaderList(shaderLinker));
-    };
-        hxsl.Flatten.Cache.set(c);
-        Assets.shaderQueue = c.runtimeShaders.copy();
-    }
-
-    public static function onShaderCacheError(str: String): Void {
-        tool.log.LogUtils.logError(str, cast { fileName: "src/Assets.hx", lineNumber: 493, className: "Assets", methodName: "onShaderCacheError" });
-        tool.ErrorHandler.reportError(str, false, false);
-    }
-
-    public static function preloadSubMusics(): Void {
-        for (e in Assets.PRELOAD_SUB_MUSICS) {
-            tool.MusicManager.preload(e);
-            Boot.tryRender();
-        }
-    }
-
-    public static function preloadSfx(): Void {
-        var loadSfxIn: ((String) -> Void) = null;
-        var var11: ((String) -> Void) = function(path: String) {
-        var e: hxd.fs.FileEntry;
-        var entryIterator: hxd.impl.ArrayIterator.ArrayIterator_hxd_fs_FileEntry = hxd.Res.load(path).entry.iterator();
-        while (entryIterator.i < entryIterator.l) {
-            e = entryIterator.a[entryIterator.i++];
-            if (e.get_isDirectory()) {
-                loadSfxIn(e.get_path());
             } else {
-                if (e.name.charCodeAt(0) == 46) {
-                    continue;
+                var38 = anim.spr.totalFrames() - 1;
+            }
+            if (var38 >= window.start) {
+                anim2 = spr.get_anim();
+                if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
+                    if (!anim2.destroyed && anim2.stack.length > 0) {
+                        var61 = anim2.stack[0].animCursor;
+                    } else {
+                        var61 = 0;
+                    }
+                } else {
+                    var61 = anim2.spr.totalFrames() - 1;
                 }
-                hxd.Res.load(e.get_path()).toSound().getData();
-                Boot.tryRender();
+                var73 = var61 <= window.end;
+            } else {
+                var73 = false;
+            }
+            if (var73) {
+                return true;
             }
         }
-    };
-        loadSfxIn = var11;
-        loadSfxIn("sfx");
-    }
-
-    public static function update(): Void {
-        var loadedAtlas1: SpriteLib;
-        if (Assets.lib == null) {
-            return;
-        }
-        if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
-            var loadedAtlas: { function hasNext(): Bool; function next(): SpriteLib; } = Assets.dynamicAtlasByAtlasId.iterator();
-            while (loadedAtlas.hasNext()) {
-                loadedAtlas1 = loadedAtlas.next();
-                if (loadedAtlas1 != null) {
-                    loadedAtlas1.preventAutoDispose();
-                }
-            }
-            if (Assets.common != null) {
-                Assets.common.preventAutoDispose();
-            }
-            Assets.ui.preventAutoDispose();
-            Assets.fx.preventAutoDispose();
-            Assets.fxEnemy.preventAutoDispose();
-            Assets.fxWeapon.preventAutoDispose();
-            Assets.fxDisplace.preventAutoDispose();
-            Assets.gameElements.preventAutoDispose();
-            Assets.skillIcons.innerTex.preventAutoDispose();
-            Assets.truelleIcons.innerTex.preventAutoDispose();
-            Assets.itemIcons.innerTex.preventAutoDispose();
-            Assets.passiveIcons.innerTex.preventAutoDispose();
-            Assets.mobIcons.innerTex.preventAutoDispose();
-            Assets.infectionIcons.innerTex.preventAutoDispose();
-            Assets.levelLogos.preventAutoDispose();
-            Assets.lib.preventAutoDispose();
-        }
-    }
-
-    public static function getColorMap(model: String, colorMap: String): h3d.mat.Texture {
-        var path: String = 'atlas/${model}_${colorMap}_s.png';
-        if (!hxd.Res.get_loader().exists(path)) {
-            return null;
-        }
-        var t: h3d.mat.Texture = hxd.Res.load(path).toTexture();
-        t.set_filter(h3d.mat.Filter.Nearest);
-        return t;
-    }
-
-    public static function getHeroColorMap(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }): h3d.mat.Texture {
-        return Assets.getColorMap(skin.model, skin.colorMap);
-    }
-
-    public static function getHeroLib(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }): SpriteLib {
-        return Assets.lib.get("atlas/" + skin.model + ".atlas");
-    }
-
-    public static function getNoiseTexture(noise: NoiseTexture): h3d.mat.Texture {
-        switch (noise) {
-            case PerlinNoise:
-                return (cast hxd.Res.get_loader().loadCache("perlinNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
-            case RgbCloud:
-                return (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-            case RgbNoise:
-                return (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
-            case DarknessCloud:
-                return (cast hxd.Res.get_loader().loadCache("darknessCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-            case DarknessScreenEffect:
-                return (cast hxd.Res.get_loader().loadCache("darknessScreenEffect.png", hxd.res.Image) : hxd.res.Image).toTexture();
-            default:
-                return null;
-        }
-    }
-
-    public static function replaceLevelCommonAtlas(atlas: Int): Void {
-        if (Assets.currentLevelCommonLoaded == null || Assets.currentLevelCommonLoaded != atlas) {
-            if (Assets.common != null) {
-                Assets.common.destroy();
-            }
-            Assets.common = Atlas.load(Assets.getLevelCommonAtlasPath(atlas), null, null, null);
-            Assets.currentLevelCommonLoaded = atlas;
-        }
-    }
-
-    public static function tryGetAtlas(atlas: DynamicLoadAtlas): SpriteLib {
-        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
-            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 381, className: "Assets", methodName: "tryGetAtlas" });
-            return null;
-        }
-        Assets.loadAtlas(atlas);
-        return Assets.dynamicAtlasByAtlasId.get(atlas);
-    }
-
-    public static function disposeAtlas(atlas: DynamicLoadAtlas): Void {
-        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
-            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 368, className: "Assets", methodName: "disposeAtlas" });
-            return;
-        }
-        var atlasLoaded: SpriteLib = Assets.dynamicAtlasByAtlasId.get(atlas);
-        if (atlasLoaded != null && !atlasLoaded.isDestroyed()) {
-            tool.log.LogUtils.logTrace("Dispose atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 374, className: "Assets", methodName: "disposeAtlas" });
-            atlasLoaded.destroy();
-        }
-    }
-
-    public static function loadAtlas(atlas: DynamicLoadAtlas): Void {
-        if (Assets.dynamicAtlasByAtlasId.get(atlas) != null && !(Assets.dynamicAtlasByAtlasId.get(atlas) : SpriteLib).isDestroyed()) {
-            return;
-        }
-        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
-            tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 358, className: "Assets", methodName: "loadAtlas" });
-            return;
-        }
-        tool.log.LogUtils.logTrace("Load atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 362, className: "Assets", methodName: "loadAtlas" });
-        var assetsDynamicAtlasByAtlasId: haxe.Constraints.IMap<Dynamic, Dynamic> = Assets.dynamicAtlasByAtlasId;
-        var load2: SpriteLib = Atlas.load(Assets.getAtlasPath(atlas), null, null, null);
-        (cast assetsDynamicAtlasByAtlasId : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(atlas, load2);
-    }
-
-    public static function getLevelCommonAtlasPath(atlas: Int): String {
-        switch (atlas) {
-            case 0:
-                return "atlas/common.atlas";
-            case 1:
-                return "atlas/common_L2.atlas";
-            case 2:
-                return "atlas/common_Purple.atlas";
-            default:
-                return null;
-        }
-    }
-
-    public static function getDynamicLoadAtlasEnumFromString(atlasName: String): DynamicLoadAtlas {
-        if (atlasName == null || atlasName == "") {
-            return DynamicLoadAtlas.Unknow;
-        }
-        switch (atlasName) {
-            case "customHead":
-                return DynamicLoadAtlas.CustomHead;
-            case "friends":
-                return DynamicLoadAtlas.Friends;
-            case "fxAdele":
-                return DynamicLoadAtlas.FxDeath;
-            case "fxBeholder":
-                return DynamicLoadAtlas.FxBeholder;
-            case "fxBuer":
-                return DynamicLoadAtlas.FxBuer;
-            case "fxCollector":
-                return DynamicLoadAtlas.FxCollector;
-            case "fxDooku":
-                return DynamicLoadAtlas.FxDooku;
-            case "fxGoldGorger":
-                return DynamicLoadAtlas.FxGoldGorger;
-            case "fxHandOfTheKing":
-                return DynamicLoadAtlas.FxHandOfTheKing;
-            case "fxLevelCandle":
-                return DynamicLoadAtlas.LevelCandle;
-            case "fxLevelFire":
-                return DynamicLoadAtlas.LevelFire;
-            case "fxLevelGodRay":
-                return DynamicLoadAtlas.LevelGodRay;
-            case "fxLevelWind":
-                return DynamicLoadAtlas.LevelWind;
-            case "fxLibrarian":
-                return DynamicLoadAtlas.FxLibrarian;
-            case "fxMamaTick":
-                return DynamicLoadAtlas.FxMamaTick;
-            case "fxMedusa":
-                return DynamicLoadAtlas.FxMedusa;
-            case "fxQueen":
-                return DynamicLoadAtlas.FxQueen;
-            case "fxServante":
-                return DynamicLoadAtlas.FxServante;
-            case "fxShopMimic":
-                return DynamicLoadAtlas.FxShopMimic;
-            case "fxTick":
-                return DynamicLoadAtlas.FxTick;
-            case "fxTimeKeeper":
-                return DynamicLoadAtlas.FxTimeKeeper;
-            case "lore":
-                return DynamicLoadAtlas.Lore;
-            default:
-                tool.log.LogUtils.logError("No DynamicLoadAtlas enum with the name " + atlasName, cast { fileName: "src/Assets.hx", lineNumber: 336, className: "Assets", methodName: "getDynamicLoadAtlasEnumFromString" });
-                return DynamicLoadAtlas.Unknow;
-        }
-    }
-
-    public static function getAtlasPath(atlas: DynamicLoadAtlas): String {
-        switch (atlas) {
-            case Lore:
-                return "atlas/lore.atlas";
-            case Friends:
-                return "atlas/friends.atlas";
-            case CustomHead:
-                return "atlas/customHead.atlas";
-            case LevelFire:
-                return "atlas/fxLevelFire.atlas";
-            case LevelWind:
-                return "atlas/fxLevelWind.atlas";
-            case LevelCandle:
-                return "atlas/fxLevelCandle.atlas";
-            case LevelGodRay:
-                return "atlas/fxLevelGodRay.atlas";
-            case FxMamaTick:
-                return "atlas/fxMamaTick.atlas";
-            case FxQueen:
-                return "atlas/fxQueen.atlas";
-            case FxDooku:
-                return "atlas/fxDooku.atlas";
-            case FxDeath:
-                return "atlas/fxAdele.atlas";
-            case FxBeholder:
-                return "atlas/fxBeholder.atlas";
-            case FxBuer:
-                return "atlas/fxBuer.atlas";
-            case FxCollector:
-                return "atlas/fxCollector.atlas";
-            case FxGoldGorger:
-                return "atlas/fxGoldGorger.atlas";
-            case FxHandOfTheKing:
-                return "atlas/fxHandOfTheKing.atlas";
-            case FxMedusa:
-                return "atlas/fxMedusa.atlas";
-            case FxServante:
-                return "atlas/fxServante.atlas";
-            case FxShopMimic:
-                return "atlas/fxShopMimic.atlas";
-            case FxTick:
-                return "atlas/fxTick.atlas";
-            case FxTimeKeeper:
-                return "atlas/fxTimeKeeper.atlas";
-            case FxLibrarian:
-                return "atlas/fxLibrarian.atlas";
-            default:
-                return null;
-        }
-    }
-
-    public static function initDynamicAtlasByAtlasId(): Void {
-        var enumValueMap: haxe.ds.EnumValueMap<Dynamic,SpriteLib> = new haxe.ds.EnumValueMap<Dynamic,SpriteLib>();
-        enumValueMap.set(DynamicLoadAtlas.Lore, null);
-        enumValueMap.set(DynamicLoadAtlas.Friends, null);
-        enumValueMap.set(DynamicLoadAtlas.CustomHead, null);
-        enumValueMap.set(DynamicLoadAtlas.LevelFire, null);
-        enumValueMap.set(DynamicLoadAtlas.LevelWind, null);
-        enumValueMap.set(DynamicLoadAtlas.LevelCandle, null);
-        enumValueMap.set(DynamicLoadAtlas.LevelGodRay, null);
-        enumValueMap.set(DynamicLoadAtlas.FxMamaTick, null);
-        enumValueMap.set(DynamicLoadAtlas.FxQueen, null);
-        enumValueMap.set(DynamicLoadAtlas.FxDooku, null);
-        enumValueMap.set(DynamicLoadAtlas.FxDeath, null);
-        enumValueMap.set(DynamicLoadAtlas.FxBeholder, null);
-        enumValueMap.set(DynamicLoadAtlas.FxBuer, null);
-        enumValueMap.set(DynamicLoadAtlas.FxCollector, null);
-        enumValueMap.set(DynamicLoadAtlas.FxGoldGorger, null);
-        enumValueMap.set(DynamicLoadAtlas.FxHandOfTheKing, null);
-        enumValueMap.set(DynamicLoadAtlas.FxMedusa, null);
-        enumValueMap.set(DynamicLoadAtlas.FxServante, null);
-        enumValueMap.set(DynamicLoadAtlas.FxShopMimic, null);
-        enumValueMap.set(DynamicLoadAtlas.FxTick, null);
-        enumValueMap.set(DynamicLoadAtlas.FxTimeKeeper, null);
-        enumValueMap.set(DynamicLoadAtlas.FxLibrarian, null);
-        Assets.dynamicAtlasByAtlasId = enumValueMap;
-    }
-
-    public static function init(): Bool {
-        if (Assets.initDone) {
-            return true;
-        }
-        Assets.initDone = true;
-        Assets.animationTracks = new haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>();
-        Boot.tryRender();
-        Data.loadFrom(Const.CDB_PATH, false);
-        Boot.tryRender();
-        Boot.tryRender();
-        Boot.tryRender();
-        Assets.lib = new AssetsLibManager();
-        Assets.initDynamicAtlasByAtlasId();
-        Assets.ui = Atlas.load("atlas/ui.atlas", null, null, null);
-        Assets.achievements = Atlas.load("atlas/achievements.atlas", null, null, null);
-        Assets.fx = Atlas.load("atlas/fxCommon.atlas", null, null, null);
-        Assets.fxEnemy = Atlas.load("atlas/fxEnemy.atlas", null, null, null);
-        Assets.fxWeapon = Atlas.load("atlas/fxWeapon.atlas", null, null, null);
-        Assets.fxDisplace = Atlas.load("atlas/fxDisplace.atlas", null, null, null);
-        Assets.gameElements = Atlas.load("atlas/gameElements.atlas", null, null, null);
-        Assets.fxTile = new tool.FxTileCache(Assets.fx);
-        Assets.truelleIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
-        Boot.tryRender();
-        Assets.itemIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
-        Boot.tryRender();
-        Assets.passiveIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
-        Boot.tryRender();
-        Assets.skillIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
-        Boot.tryRender();
-        Assets.mobIcons = (cast hxd.Res.get_loader().loadCache("mobIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
-        Boot.tryRender();
-        Assets.infectionIcons = (cast hxd.Res.get_loader().loadCache("cardIcons.png", hxd.res.Image) : hxd.res.Image).toTile();
-        Boot.tryRender();
-        Assets.levelLogos = new LevelLogos();
-        Boot.tryRender();
-        Assets.preloadSfx();
-        Assets.preloadSubMusics();
-        while (Assets.shaderQueue != null) {
-            if (Assets.shaderQueue.length <= 0) {
-                break;
-            }
-            var shader_: hxsl.RuntimeShader = Assets.shaderQueue.shift();
-            h3d.Engine.CURRENT.driver.selectShader(shader_);
-            Boot.tryRender();
-        }
-        tool.File.dailyBackup();
-        tool.File.purgeOldBackups();
-        Boot.tryRender();
-        return true;
-    }
-
-    public static function preInit(): Void {
-        Assets.loading = Atlas.load("atlas/loading.atlas", null, null, null);
-        Lang.init();
-        Main.ME.options.applyLang();
-        new ui.Console();
+        return false;
     }
 
 }

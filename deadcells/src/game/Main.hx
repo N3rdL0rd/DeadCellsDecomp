@@ -440,16 +440,11 @@ class Main extends Process {
         this.mask.set_visible(true);
         this.showLoading(col, dispData);
         var delay: Float = cast 1;
-        var tw2: Tweenie = this.tw;
-        var var13: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = () -> cast(var13(), Float);
-        }
-        var var15: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-        var16 = var15;
-        var _tween: Tween = tw2.create_(var14, var16, cast 0, 1.0, TType.TEaseIn, delay * multFade * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.mask.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.mask.alpha = cast(_setV, Float);
+        }, cast 0, 1.0, TType.TEaseIn, delay * multFade * 1000.0);
         _tween.end(function() {
         if (onEnd != null) {
             onEnd();
@@ -463,17 +458,14 @@ class Main extends Process {
         this.mask.set_visible(true);
         this.hideLoading();
         var delay: Float = cast 1;
-        var tw2: Tweenie = this.tw;
-        var var10: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var10 == null) {
-            var11 = null;
-        } else {
-            var11 = () -> cast(var10(), Float);
-        }
-        var var12: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-        var13 = var12;
-        var _tween: Tween = tw2.create_(var11, var13, cast 1, 0.0, TType.TEaseOut, delay * multFade * 1000.0);
-        _tween.end(() -> this.mask.set_visible(false));
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.mask.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.mask.alpha = cast(_setV, Float);
+        }, cast 1, 0.0, TType.TEaseOut, delay * multFade * 1000.0);
+        _tween.end(function() {
+            this.mask.set_visible(false);
+        });
     }
 
     public override function onResize(): Void {

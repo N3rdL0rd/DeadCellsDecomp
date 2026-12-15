@@ -229,7 +229,14 @@ class Boot extends hxd.App {
     }
 
     public function returnToMainMenu(): Void {
-        Main.ME.transition(null, __anon_6462, true, null, null);
+        Main.ME.transition(null, function(): Process {
+            for (p in Main.ME.children) {
+                if (Std.is(p, Pkg_ui_Process)) {
+                    p.destroyed = true;
+                }
+            }
+            return new TitleScreen(null);
+        }, (null : Null<Bool>), null, null);
     }
 
     public function slowMo(durationS: Float, spd: Float, highPriority: Null<Bool> = false, canBeDisabled: Null<Bool> = true): Void {

@@ -414,42 +414,21 @@ class Viewport extends Process implements hxbit.Serializable {
         if (this.destroyed || !Main.ME.options.screenShakes) {
             return;
         }
-        if (xPow < 0.0) {
-            xPow = 0.0;
-        } else {
-            if (xPow > 1.0) {
-                xPow = 1.0;
-            }
-        }
+        xPow = (xPow < 0.0 ? 0.0 : (xPow > 1.0 ? 1.0 : xPow));
         if (this.shakeX < xPow) {
-            var tw2: Tweenie = this.tw;
-            var var13: (Void -> Dynamic) = () -> this.shakeX;
-            if (var13 == null) {
-                var14 = null;
-            } else {
-                var14 = () -> cast(var13(), Float);
-            }
-            var var15: ((Dynamic) -> Void) = (_setV) -> this.shakeX = cast(_setV, Float);
-            var16 = var15;
-            _tween = Tweenie.inlineL357(tw2, var14, var16, xPow, 0.0, d * 1000.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.shakeX;
+            }, function(_setV: Dynamic): Void {
+                this.shakeX = cast(_setV, Float);
+            }, xPow, 0.0, null, d * 1000.0);
         }
-        if (yPow < 0.0) {
-            var92 = 0.0;
-        } else {
-            var var91: Float = (yPow > 1.0 ? 1.0 : yPow);
-            var92 = var91;
-        }
-        if (this.shakeY < var92) {
-            var tw3: Tweenie = this.tw;
-            var var30: (Void -> Dynamic) = () -> this.shakeY;
-            if (var30 == null) {
-                var31 = null;
-            } else {
-                var31 = () -> cast(var30(), Float);
-            }
-            var var32: ((Dynamic) -> Void) = (_setV) -> this.shakeY = cast(_setV, Float);
-            var33 = var32;
-            _tween = Tweenie.inlineL357(tw3, var31, var33, var92, 0.0, d * 1000.0);
+        yPow = (yPow < 0.0 ? 0.0 : (yPow > 1.0 ? 1.0 : yPow));
+        if (this.shakeY < yPow) {
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.shakeY;
+            }, function(_setV: Dynamic): Void {
+                this.shakeY = cast(_setV, Float);
+            }, yPow, 0.0, null, d * 1000.0);
         }
     }
 
@@ -464,87 +443,49 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         xPow = (xPow < 0.0 ? 0.0 : (xPow > 1.0 ? 1.0 : xPow));
         if (this.shakeX < xPow) {
-            var tw2: Tweenie = this.tw;
-            var var13: (Void -> Dynamic) = () -> this.shakeX;
-            if (var13 == null) {
-                var14 = null;
-            } else {
-                var14 = () -> cast(var13(), Float);
-            }
-            var var15: ((Dynamic) -> Void) = (_setV) -> this.shakeX = cast(_setV, Float);
-            var16 = var15;
-            _tween = Tweenie.inlineL357(tw2, var14, var16, cast 0, xPow, d * 1000.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.shakeX;
+            }, function(_setV: Dynamic): Void {
+                this.shakeX = cast(_setV, Float);
+            }, cast 0, xPow, null, d * 1000.0);
         }
         yPow = (yPow < 0.0 ? 0.0 : (yPow > 1.0 ? 1.0 : yPow));
         if (this.shakeY < yPow) {
-            var tw3: Tweenie = this.tw;
-            var var33: (Void -> Dynamic) = () -> this.shakeY;
-            if (var33 == null) {
-                var34 = null;
-            } else {
-                var34 = () -> cast(var33(), Float);
-            }
-            var var35: ((Dynamic) -> Void) = (_setV) -> this.shakeY = cast(_setV, Float);
-            var36 = var35;
-            _tween = Tweenie.inlineL357(tw3, var34, var36, cast 0, yPow, d * 1000.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.shakeY;
+            }, function(_setV: Dynamic): Void {
+                this.shakeY = cast(_setV, Float);
+            }, cast 0, yPow, null, d * 1000.0);
         }
     }
 
     public function cancelShake(): Void {
-        var var4: (Void -> Float);
-        var var6: ((Float) -> Void);
-        var var11: (Void -> Float);
-        var var13: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.shakeX;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.shakeX = cast(_setV, Float);
-        var6 = var5;
-        tw2.terminate_(var4, var6, false);
-        var tw3: Tweenie = this.tw;
-        var var10: (Void -> Dynamic) = () -> this.shakeY;
-        if (var10 == null) {
-            var11 = null;
-        } else {
-            var11 = () -> cast(var10(), Float);
-        }
-        var var12: ((Dynamic) -> Void) = (_setV) -> this.shakeY = cast(_setV, Float);
-        var13 = var12;
-        tw3.terminate_(var11, var13, false);
+        this.tw.terminate_(function(): Dynamic {
+            return this.shakeX;
+        }, function(_setV: Dynamic): Void {
+            this.shakeX = cast(_setV, Float);
+        }, false);
+        this.tw.terminate_(function(): Dynamic {
+            return this.shakeY;
+        }, function(_setV: Dynamic): Void {
+            this.shakeY = cast(_setV, Float);
+        }, false);
         this.shakeX = this.shakeY = 0.0;
     }
 
     public function zoomFromTo(from: Float, to: Float, sec: Float, ease: TType): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var var24: (Void -> Float);
-        var var26: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.set_zoom(cast(_setV, Float));
-        var10 = var9;
-        tw2.terminate_(var8, var10, false);
+        this.tw.terminate_(function(): Dynamic {
+            return this.zoom;
+        }, function(_setV: Dynamic): Void {
+            this.set_zoom(cast(_setV, Float));
+        }, false);
         this.set_zoom(from);
         this.updateSizes();
-        var tw3: Tweenie = this.tw;
-        var var23: (Void -> Dynamic) = () -> this.zoom;
-        if (var23 == null) {
-            var24 = null;
-        } else {
-            var24 = () -> cast(var23(), Float);
-        }
-        var var25: ((Dynamic) -> Void) = (_setV) -> this.set_zoom(cast(_setV, Float));
-        var26 = var25;
-        var _tween: Tween = Tweenie.inlineL357(tw3, var24, var26, null, to, sec * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.zoom;
+        }, function(_setV: Dynamic): Void {
+            this.set_zoom(cast(_setV, Float));
+        }, null, to, null, sec * 1000.0);
         _tween.update(this.updateSizes);
     }
 
@@ -793,21 +734,14 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     public function closeFocus(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
         if (this.bmpFocus == null) {
             return;
         }
-        var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.bmpFocus.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.bmpFocus.alpha = cast(_setV, Float);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 200.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.bmpFocus.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.bmpFocus.alpha = cast(_setV, Float);
+        }, null, 0.0, null, 200.0);
     }
 
     public override function update(): Void {

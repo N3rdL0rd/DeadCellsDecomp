@@ -276,61 +276,40 @@ class Audio extends Process {
     }
 
     public function fadeTimeDistortEffect(tgt: Float, time: Float = 0.25): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.timeEffectMix;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.timeEffectMix = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, null, tgt, time * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.timeEffectMix;
+        }, function(_setV: Dynamic): Void {
+            this.timeEffectMix = cast(_setV, Float);
+        }, null, tgt, null, time * 1000.0);
     }
 
     public function fadeModalEffect(tgt: Float, time: Float = 0.25): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.modalEffectMix;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.modalEffectMix = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, null, tgt, time * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.modalEffectMix;
+        }, function(_setV: Dynamic): Void {
+            this.modalEffectMix = cast(_setV, Float);
+        }, null, tgt, null, time * 1000.0);
     }
 
     public function overrideMusicVolume(tgt: Float, time: Float = 0.25): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.musicVolumeOverride;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.musicVolumeOverride = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, null, tgt, time * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.musicVolumeOverride;
+        }, function(_setV: Dynamic): Void {
+            this.musicVolumeOverride = cast(_setV, Float);
+        }, null, tgt, null, time * 1000.0);
     }
 
     public function playJingle(snd: hxd.res.Sound, musicWaitTime: Float = 1.0, musicOutTime: Float = 0.25, musicInTime: Float = 4.0): hxd.snd.Channel {
         var chan: hxd.snd.Channel = snd.play(null, null, this.jingleChanGroup, null);
-        var _tween: Tween = this.tw.create_(function() {
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
             return this.jingleEffectMix;
-        }, function(v) {
+        }, function(v: Dynamic): Void {
             this.jingleEffectMix = cast(v, Float);
         }, null, 1.0, null, musicOutTime * 1000.0);
         this.delayer.addS(null, function() {
-            this.tw.create_(function() {
+            this.tw.create_(function(): Dynamic {
                 return this.jingleEffectMix;
-            }, function(v) {
+            }, function(v: Dynamic): Void {
                 this.jingleEffectMix = cast(v, Float);
             }, null, 0.0, null, musicInTime * 1000.0);
         }, musicWaitTime);

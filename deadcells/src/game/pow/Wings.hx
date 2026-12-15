@@ -2230,7 +2230,9 @@ class Wings extends Power {
 
     public function onOwnerLand(height: Float): Void {
         this.owner.removeAllAffects(61);
-        pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 0.75, null, null);
+        var lAudio = pr.Game.ME.curLevel.lAudio;
+        var sound: hxd.res.Sound = cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound);
+        lAudio.playEventOn(sound, this.owner, 0.75, null, null);
     }
 
     public function shootGround(): Void {

@@ -469,7 +469,8 @@ class TmxXmlParser {
                 var i: Int = 0;
                 var var77: Int = Std.int(decodedBytes.length / 4.0);
                 while (i < var77) {
-                    newLayer.data.push(decodedBytes.getInt32(i++ * 4));
+                    var idx: Int = i++ * 4;
+                    newLayer.data.push(decodedBytes.getInt32(idx));
                 }
             } else {
                 throw 'tmx: unsupported Tile Layer encoding "${(cast ((cast layerData : haxe.xml.Access).att.resolve("encoding")) : String)}".\n${tiled.TmxXmlParser.tileLayerFormatHelp}';
