@@ -343,30 +343,30 @@ class SewerCreature extends en.inter.Npc {
                 gc.cm.__add(() -> this.h.cancelVelocities(), 0, null);
                 gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 0.5, -this.dir, 2.0, null), 0, null);
-                gc.cm.__add(__anon_26107, 0, "walk");
-                gc.cm.__add(() -> this.h.spr.get_anim().play("interact", null, null).loop(null), 0, null);
+                gc.cm.__add(function() {}, 0, "walk");
+                gc.cm.__add(function() { this.h.spr.get_anim().play("interact", null, null).loop(null); }, 0, null);
                 if (this.willShow) {
-                    gc.cm.__add((__anon_26109).bind(__ClosureCtx_11391.Ctx(gc, this)), 0, null);
+                    gc.cm.__add(() -> __anon_26109(__ClosureCtx_11391.Ctx(gc, this)), 0, null);
                 }
-                gc.cm.__add(__anon_26111, 2000, null);
+                gc.cm.__add(function() {}, 2000, null);
                 gc.cm.__add(() -> this.h.spr.get_anim().stopWithStateAnims(), 0, null);
                 if (this.willShow) {
                     gc.cm.__add(() -> this.angryRandomPhrase(), 0, null);
                     gc.cm.__add(() -> this.h.bumpAwayFrom(this, cast 2, null), 0, null);
-                    gc.cm.__add(__anon_26115, 100, null);
+                    gc.cm.__add(function() {}, 100, null);
                     gc.cm.__add(function() {
         var loop2: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = 0.5;
         }
     }, 0, null);
-                    gc.cm.__add(() -> this.isPresent = true, 0, null);
-                    gc.cm.__add(__anon_26118, 0, "");
-                    gc.cm.__add(() -> this.h.spr.get_anim().play("fuckOff", null, null), 0, null);
-                    gc.cm.__add(__anon_26120, 1500, null);
+                    gc.cm.__add(function() { this.isPresent = true; }, 0, null);
+                    gc.cm.__add(function() {}, 0, "");
+                    gc.cm.__add(function() { this.h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
+                    gc.cm.__add(function() {}, 1500, null);
                     gc.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                     gc.cm.__add(() -> this.angryRandomEndPhrase(), 0, null);
-                    gc.cm.__add(__anon_26123, 0, "");
+                    gc.cm.__add(function() {}, 0, "");
                     gc.cm.__add(() -> this.closeAllSays(), 0, null);
                     gc.cm.__add(() -> this.leave(), 0, null);
                 } else {
@@ -416,7 +416,7 @@ class SewerCreature extends en.inter.Npc {
         }
     }, 0, null);
                 }
-                gc.cm.__add(__anon_26127, 1000, null);
+                gc.cm.__add(function() {}, 1000, null);
                 gc.cm.__add(() -> this.onEndCinematic(gc), 0, null);
                 gc.onSkip = () -> {
         this.leave();
@@ -585,10 +585,10 @@ class SewerCreature extends en.inter.Npc {
                     gc.cm.__add(() -> h.cancelVelocities(), 0, null);
                     gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                     gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 8, this.dir, 2.0, null), 0, null);
-                    gc.cm.__add((__anon_26133).bind(__ClosureCtx_11391.Ctx(gc, this)), 0, null);
-                    gc.cm.__add(__anon_26135, 0, "walk");
+                    gc.cm.__add(() -> __anon_26133(__ClosureCtx_11391.Ctx(gc, this)), 0, null);
+                    gc.cm.__add(function() {}, 0, "walk");
                     gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
-                    gc.cm.__add(__anon_26137, 200, null);
+                    gc.cm.__add(function() {}, 200, null);
                     gc.cm.__add(() -> {
         var var7: Int = (this.dir >= 0 ? 1 : -1);
         if (h.onDirChange != null && h.dir != var7) {
@@ -597,34 +597,34 @@ class SewerCreature extends en.inter.Npc {
         h.dir = var7;
         return;
     }, 0, null);
-                    gc.cm.__add(__anon_26139, 500, null);
+                    gc.cm.__add(function() {}, 500, null);
                     gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Viens voir un peu là !", null), null, null, null), 0, null);
-                    gc.cm.__add(__anon_26141, 0, "");
+                    gc.cm.__add(function() {}, 0, "");
                     gc.cm.__add(() -> this.closeAllSays(), 0, null);
                     gc.cm.__add(() -> gc.heroWalkUntilEntity(h, this, cast 48, 2.0, null), 0, null);
-                    gc.cm.__add(__anon_26144, 0, "walk");
+                    gc.cm.__add(function() {}, 0, "walk");
                     gc.cm.__add(() -> this.show(), 0, null);
-                    gc.cm.__add(__anon_26146, 500, null);
+                    gc.cm.__add(function() {}, 500, null);
                     gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Un peu lent, mais t'as l'air de comprendre ce que je dis...", null), null, null, null), 0, null);
-                    gc.cm.__add(__anon_26148, 0, "");
+                    gc.cm.__add(function() {}, 0, "");
                     gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai perdu une r... Je veux dire MA rune. Du coup, je suis coincé ici.", null), null, null, null), 0, null);
-                    gc.cm.__add(__anon_26150, 0, "");
+                    gc.cm.__add(function() {}, 0, "");
                     gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Et j'ai BESOIN de ma rune...", null), 12589080, null, null), 0, null);
-                    gc.cm.__add(__anon_26152, 0, "");
+                    gc.cm.__add(function() {}, 0, "");
                     gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tu ne voudrais pas aller me la chercher ?", null), null, null, null), 0, null);
-                    gc.cm.__add(__anon_26154, 0, "");
+                    gc.cm.__add(function() {}, 0, "");
                     gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                    gc.cm.__add(() -> h.spr.get_anim().play("me", null, null), 0, null);
-                    gc.cm.__add(__anon_26157, 800, null);
-                    gc.cm.__add(() -> h.spr.get_anim().play("remain", null, null), 0, null);
-                    gc.cm.__add(__anon_26159, 1200, null);
-                    gc.cm.__add(() -> h.spr.get_anim().play("yes", null, null), 0, null);
-                    gc.cm.__add(__anon_26161, 1000, null);
+                    gc.cm.__add(function() { h.spr.get_anim().play("me", null, null); }, 0, null);
+                    gc.cm.__add(function() {}, 800, null);
+                    gc.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
+                    gc.cm.__add(function() {}, 1200, null);
+                    gc.cm.__add(function() { h.spr.get_anim().play("yes", null, null); }, 0, null);
+                    gc.cm.__add(function() {}, 1000, null);
                     gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hé hé, merci. Elle est quelque part dans ces égouts, de ton côté de la grille.", null), null, null, null), 0, null);
-                    gc.cm.__add(__anon_26163, 0, "");
+                    gc.cm.__add(function() {}, 0, "");
                     gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Rapporte la moi vite !", null), null, null, null), 0, null);
-                    gc.cm.__add(__anon_26165, 0, "");
-                    gc.cm.__add(__anon_26166, 500, null);
+                    gc.cm.__add(function() {}, 0, "");
+                    gc.cm.__add(function() {}, 500, null);
                     gc.cm.__add(() -> this.onEndCinematic(gc), 0, null);
                     gc.onSkip = () -> {
         this.show(true);
@@ -650,27 +650,27 @@ class SewerCreature extends en.inter.Npc {
                             gc1.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                             gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                             gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ! Te revoilà !", null), null, null, null), 0, null);
-                            gc1.cm.__add(__anon_26173, 0, "");
+                            gc1.cm.__add(function() {}, 0, "");
                             gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                             gc1.cm.__add(() -> gc1.heroWalkUntilEntity(h, this, cast 48, 2.0, null), 0, null);
-                            gc1.cm.__add(__anon_26176, 0, "walk");
+                            gc1.cm.__add(function() {}, 0, "walk");
                             gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "C'est ici qu'elle se trouve ! La... MA rune se trouve un peu plus bas !", null), null, null, null), 0, null);
-                            gc1.cm.__add(__anon_26178, 0, "");
+                            gc1.cm.__add(function() {}, 0, "");
                             gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                             gc1.cm.__add(() -> gc1.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 139.2 * this.dir, -this.dir, 2.0, null), 0, null);
-                            gc1.cm.__add(__anon_26181, 0, "walk");
-                            gc1.cm.__add(() -> h.spr.get_anim().play("remain", null, null), 0, null);
-                            gc1.cm.__add(__anon_26183, 1200, null);
+                            gc1.cm.__add(function() {}, 0, "walk");
+                            gc1.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
+                            gc1.cm.__add(function() {}, 1200, null);
                             gc1.cm.__add(() -> h.lookAt(this), 0, null);
-                            gc1.cm.__add(() -> h.spr.get_anim().play("no", null, null), 0, null);
-                            gc1.cm.__add(__anon_26186, 1000, null);
+                            gc1.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
+                            gc1.cm.__add(function() {}, 1000, null);
                             gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Quoi ? Mais non, tu n'as rien à craindre !", null), null, null, null), 0, null);
-                            gc1.cm.__add(__anon_26188, 0, "");
+                            gc1.cm.__add(function() {}, 0, "");
                             gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Après être arrivé jusqu'ici, tu n'en feras qu'une bouchée !", null), null, null, null), 0, null);
-                            gc1.cm.__add(__anon_26190, 0, "");
+                            gc1.cm.__add(function() {}, 0, "");
                             gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Alors... VAS-Y !", null), 12589080, null, null), 0, null);
-                            gc1.cm.__add(__anon_26192, 0, "");
-                            gc1.cm.__add(__anon_26193, 500, null);
+                            gc1.cm.__add(function() {}, 0, "");
+                            gc1.cm.__add(function() {}, 500, null);
                             gc1.cm.__add(() -> this.onEndCinematic(gc1), 0, null);
                             gc1.onSkip = () -> this.onEndCinematic(gc1);
                         } else {
@@ -687,28 +687,28 @@ class SewerCreature extends en.inter.Npc {
                                     gc2.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                                     gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hey, par ici !", null), null, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26200, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                    gc2.cm.__add((__anon_26202).bind(__ClosureCtx_11399.Ctx(h, this, gc2)), 0, null);
-                                    gc2.cm.__add(__anon_26203, 0, "walk");
+                                    gc2.cm.__add(() -> __anon_26202(__ClosureCtx_11399.Ctx(h, this, gc2)), 0, null);
+                                    gc2.cm.__add(function() {}, 0, "walk");
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai vu ton combat, c'était plutôt impressionant.", null), null, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26205, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Est-ce que... tu l'as récupérée ?", null), null, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26207, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                    gc2.cm.__add(() -> h.spr.get_anim().play("ohYes", null, null), 0, null);
-                                    gc2.cm.__add(__anon_26210, 1000, null);
+                                    gc2.cm.__add(function() { h.spr.get_anim().play("ohYes", null, null); }, 0, null);
+                                    gc2.cm.__add(function() {}, 1000, null);
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Très bien. Maintenant, donne la moi.", null), null, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26212, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                    gc2.cm.__add(() -> h.spr.get_anim().play("remain", null, null), 0, null);
-                                    gc2.cm.__add(__anon_26215, 1200, null);
-                                    gc2.cm.__add(() -> h.spr.get_anim().play("no", null, null), 0, null);
-                                    gc2.cm.__add(__anon_26217, 1000, null);
+                                    gc2.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
+                                    gc2.cm.__add(function() {}, 1200, null);
+                                    gc2.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
+                                    gc2.cm.__add(function() {}, 1000, null);
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai dit...", null), null, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26219, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DONNE LA MOI !", null), 12589080, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26221, 100, null);
+                                    gc2.cm.__add(function() {}, 100, null);
                                     gc2.cm.__add(function() {
         var loop2: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -717,21 +717,21 @@ class SewerCreature extends en.inter.Npc {
     }, 0, null);
                                     gc2.cm.__add(() -> h.bumpAwayFrom(this, null, null), 0, null);
                                     gc2.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
-                                    gc2.cm.__add(__anon_26225, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                    gc2.cm.__add(() -> h.spr.get_anim().play("fuckOff", null, null), 0, null);
-                                    gc2.cm.__add(__anon_26228, 1500, null);
+                                    gc2.cm.__add(function() { h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
+                                    gc2.cm.__add(function() {}, 1500, null);
                                     gc2.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'en étais sûr... Tu es comme les autres, après tout...", null), null, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26231, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tu vas le regretter...", null), null, null, null), 0, null);
-                                    gc2.cm.__add(__anon_26233, 0, "");
+                                    gc2.cm.__add(function() {}, 0, "");
                                     gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                    gc2.cm.__add(() -> h.spr.get_anim().play("what", null, null), 0, null);
+                                    gc2.cm.__add(function() { h.spr.get_anim().play("what", null, null); }, 0, null);
                                     gc2.cm.__add(() -> this.leave(), 0, null);
-                                    gc2.cm.__add(__anon_26237, 1000, null);
-                                    gc2.cm.__add(this.onEndCinematic.bind(gc2), 0, null);
-                                    gc2.onSkip = (__anon_26239).bind(__ClosureCtx_11401.Ctx(this, gc2));
+                                    gc2.cm.__add(function() {}, 1000, null);
+                                    gc2.cm.__add(() -> this.onEndCinematic(gc2), 0, null);
+                                    gc2.onSkip = () -> __anon_26239(__ClosureCtx_11401.Ctx(this, gc2));
                                 }
                             }
                         }
@@ -749,28 +749,28 @@ class SewerCreature extends en.inter.Npc {
                                 gc2.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                                 gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hey, par ici !", null), null, null, null), 0, null);
-                                gc2.cm.__add(__anon_26200, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc2.cm.__add((__anon_26202).bind(__ClosureCtx_11399.Ctx(h, this, gc2)), 0, null);
-                                gc2.cm.__add(__anon_26203, 0, "walk");
+                                gc2.cm.__add(() -> __anon_26202(__ClosureCtx_11399.Ctx(h, this, gc2)), 0, null);
+                                gc2.cm.__add(function() {}, 0, "walk");
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai vu ton combat, c'était plutôt impressionant.", null), null, null, null), 0, null);
-                                gc2.cm.__add(__anon_26205, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Est-ce que... tu l'as récupérée ?", null), null, null, null), 0, null);
-                                gc2.cm.__add(__anon_26207, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc2.cm.__add(() -> h.spr.get_anim().play("ohYes", null, null), 0, null);
-                                gc2.cm.__add(__anon_26210, 1000, null);
+                                gc2.cm.__add(function() { h.spr.get_anim().play("ohYes", null, null); }, 0, null);
+                                gc2.cm.__add(function() {}, 1000, null);
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Très bien. Maintenant, donne la moi.", null), null, null, null), 0, null);
-                                gc2.cm.__add(__anon_26212, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc2.cm.__add(() -> h.spr.get_anim().play("remain", null, null), 0, null);
-                                gc2.cm.__add(__anon_26215, 1200, null);
-                                gc2.cm.__add(() -> h.spr.get_anim().play("no", null, null), 0, null);
-                                gc2.cm.__add(__anon_26217, 1000, null);
+                                gc2.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
+                                gc2.cm.__add(function() {}, 1200, null);
+                                gc2.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
+                                gc2.cm.__add(function() {}, 1000, null);
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai dit...", null), null, null, null), 0, null);
-                                gc2.cm.__add(__anon_26219, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DONNE LA MOI !", null), 12589080, null, null), 0, null);
-                                gc2.cm.__add(__anon_26221, 100, null);
+                                gc2.cm.__add(function() {}, 100, null);
                                 gc2.cm.__add(function() {
         var loop2: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -779,21 +779,21 @@ class SewerCreature extends en.inter.Npc {
     }, 0, null);
                                 gc2.cm.__add(() -> h.bumpAwayFrom(this, null, null), 0, null);
                                 gc2.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
-                                gc2.cm.__add(__anon_26225, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc2.cm.__add(() -> h.spr.get_anim().play("fuckOff", null, null), 0, null);
-                                gc2.cm.__add(__anon_26228, 1500, null);
+                                gc2.cm.__add(function() { h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
+                                gc2.cm.__add(function() {}, 1500, null);
                                 gc2.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'en étais sûr... Tu es comme les autres, après tout...", null), null, null, null), 0, null);
-                                gc2.cm.__add(__anon_26231, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tu vas le regretter...", null), null, null, null), 0, null);
-                                gc2.cm.__add(__anon_26233, 0, "");
+                                gc2.cm.__add(function() {}, 0, "");
                                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc2.cm.__add(() -> h.spr.get_anim().play("what", null, null), 0, null);
+                                gc2.cm.__add(function() { h.spr.get_anim().play("what", null, null); }, 0, null);
                                 gc2.cm.__add(() -> this.leave(), 0, null);
-                                gc2.cm.__add(__anon_26237, 1000, null);
-                                gc2.cm.__add(this.onEndCinematic.bind(gc2), 0, null);
-                                gc2.onSkip = (__anon_26239).bind(__ClosureCtx_11401.Ctx(this, gc2));
+                                gc2.cm.__add(function() {}, 1000, null);
+                                gc2.cm.__add(() -> this.onEndCinematic(gc2), 0, null);
+                                gc2.onSkip = () -> __anon_26239(__ClosureCtx_11401.Ctx(this, gc2));
                             }
                         }
                     }
@@ -817,27 +817,27 @@ class SewerCreature extends en.inter.Npc {
                         gc3.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                         gc3.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                         gc3.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ! Te revoilà !", null), null, null, null), 0, null);
-                        gc3.cm.__add(__anon_26173, 0, "");
+                        gc3.cm.__add(function() {}, 0, "");
                         gc3.cm.__add(() -> this.closeAllSays(), 0, null);
                         gc3.cm.__add(() -> gc3.heroWalkUntilEntity(h, this, cast 48, 2.0, null), 0, null);
-                        gc3.cm.__add(__anon_26176, 0, "walk");
+                        gc3.cm.__add(function() {}, 0, "walk");
                         gc3.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "C'est ici qu'elle se trouve ! La... MA rune se trouve un peu plus bas !", null), null, null, null), 0, null);
-                        gc3.cm.__add(__anon_26178, 0, "");
+                        gc3.cm.__add(function() {}, 0, "");
                         gc3.cm.__add(() -> this.closeAllSays(), 0, null);
                         gc3.cm.__add(() -> gc3.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 139.2 * this.dir, -this.dir, 2.0, null), 0, null);
-                        gc3.cm.__add(__anon_26181, 0, "walk");
-                        gc3.cm.__add(() -> h.spr.get_anim().play("remain", null, null), 0, null);
-                        gc3.cm.__add(__anon_26183, 1200, null);
+                        gc3.cm.__add(function() {}, 0, "walk");
+                        gc3.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
+                        gc3.cm.__add(function() {}, 1200, null);
                         gc3.cm.__add(() -> h.lookAt(this), 0, null);
-                        gc3.cm.__add(() -> h.spr.get_anim().play("no", null, null), 0, null);
-                        gc3.cm.__add(__anon_26186, 1000, null);
+                        gc3.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
+                        gc3.cm.__add(function() {}, 1000, null);
                         gc3.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Quoi ? Mais non, tu n'as rien à craindre !", null), null, null, null), 0, null);
-                        gc3.cm.__add(__anon_26188, 0, "");
+                        gc3.cm.__add(function() {}, 0, "");
                         gc3.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Après être arrivé jusqu'ici, tu n'en feras qu'une bouchée !", null), null, null, null), 0, null);
-                        gc3.cm.__add(__anon_26190, 0, "");
+                        gc3.cm.__add(function() {}, 0, "");
                         gc3.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Alors... VAS-Y !", null), 12589080, null, null), 0, null);
-                        gc3.cm.__add(__anon_26192, 0, "");
-                        gc3.cm.__add(__anon_26193, 500, null);
+                        gc3.cm.__add(function() {}, 0, "");
+                        gc3.cm.__add(function() {}, 500, null);
                         gc3.cm.__add(() -> this.onEndCinematic(gc3), 0, null);
                         gc3.onSkip = () -> this.onEndCinematic(gc3);
                     } else {
@@ -854,28 +854,28 @@ class SewerCreature extends en.inter.Npc {
                                 gc4.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                                 gc4.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hey, par ici !", null), null, null, null), 0, null);
-                                gc4.cm.__add(__anon_26200, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc4.cm.__add((__anon_26202).bind(__ClosureCtx_11399.Ctx(h, this, gc4)), 0, null);
-                                gc4.cm.__add(__anon_26203, 0, "walk");
+                                gc4.cm.__add(() -> __anon_26202(__ClosureCtx_11399.Ctx(h, this, gc4)), 0, null);
+                                gc4.cm.__add(function() {}, 0, "walk");
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai vu ton combat, c'était plutôt impressionant.", null), null, null, null), 0, null);
-                                gc4.cm.__add(__anon_26205, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Est-ce que... tu l'as récupérée ?", null), null, null, null), 0, null);
-                                gc4.cm.__add(__anon_26207, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc4.cm.__add(() -> h.spr.get_anim().play("ohYes", null, null), 0, null);
-                                gc4.cm.__add(__anon_26210, 1000, null);
+                                gc4.cm.__add(function() { h.spr.get_anim().play("ohYes", null, null); }, 0, null);
+                                gc4.cm.__add(function() {}, 1000, null);
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Très bien. Maintenant, donne la moi.", null), null, null, null), 0, null);
-                                gc4.cm.__add(__anon_26212, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc4.cm.__add(() -> h.spr.get_anim().play("remain", null, null), 0, null);
-                                gc4.cm.__add(__anon_26215, 1200, null);
-                                gc4.cm.__add(() -> h.spr.get_anim().play("no", null, null), 0, null);
-                                gc4.cm.__add(__anon_26217, 1000, null);
+                                gc4.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
+                                gc4.cm.__add(function() {}, 1200, null);
+                                gc4.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
+                                gc4.cm.__add(function() {}, 1000, null);
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai dit...", null), null, null, null), 0, null);
-                                gc4.cm.__add(__anon_26219, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DONNE LA MOI !", null), 12589080, null, null), 0, null);
-                                gc4.cm.__add(__anon_26221, 100, null);
+                                gc4.cm.__add(function() {}, 100, null);
                                 gc4.cm.__add(function() {
         var loop2: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -884,21 +884,21 @@ class SewerCreature extends en.inter.Npc {
     }, 0, null);
                                 gc4.cm.__add(() -> h.bumpAwayFrom(this, null, null), 0, null);
                                 gc4.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
-                                gc4.cm.__add(__anon_26225, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc4.cm.__add(() -> h.spr.get_anim().play("fuckOff", null, null), 0, null);
-                                gc4.cm.__add(__anon_26228, 1500, null);
+                                gc4.cm.__add(function() { h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
+                                gc4.cm.__add(function() {}, 1500, null);
                                 gc4.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'en étais sûr... Tu es comme les autres, après tout...", null), null, null, null), 0, null);
-                                gc4.cm.__add(__anon_26231, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tu vas le regretter...", null), null, null, null), 0, null);
-                                gc4.cm.__add(__anon_26233, 0, "");
+                                gc4.cm.__add(function() {}, 0, "");
                                 gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                                gc4.cm.__add(() -> h.spr.get_anim().play("what", null, null), 0, null);
+                                gc4.cm.__add(function() { h.spr.get_anim().play("what", null, null); }, 0, null);
                                 gc4.cm.__add(() -> this.leave(), 0, null);
-                                gc4.cm.__add(__anon_26237, 1000, null);
-                                gc4.cm.__add(this.onEndCinematic.bind(gc4), 0, null);
-                                gc4.onSkip = (__anon_26239).bind(__ClosureCtx_11401.Ctx(this, gc4));
+                                gc4.cm.__add(function() {}, 1000, null);
+                                gc4.cm.__add(() -> this.onEndCinematic(gc4), 0, null);
+                                gc4.onSkip = () -> __anon_26239(__ClosureCtx_11401.Ctx(this, gc4));
                             }
                         }
                     }
@@ -916,28 +916,28 @@ class SewerCreature extends en.inter.Npc {
                             gc4.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                             gc4.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hey, par ici !", null), null, null, null), 0, null);
-                            gc4.cm.__add(__anon_26200, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                            gc4.cm.__add((__anon_26202).bind(__ClosureCtx_11399.Ctx(h, this, gc4)), 0, null);
-                            gc4.cm.__add(__anon_26203, 0, "walk");
+                            gc4.cm.__add(() -> __anon_26202(__ClosureCtx_11399.Ctx(h, this, gc4)), 0, null);
+                            gc4.cm.__add(function() {}, 0, "walk");
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai vu ton combat, c'était plutôt impressionant.", null), null, null, null), 0, null);
-                            gc4.cm.__add(__anon_26205, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Est-ce que... tu l'as récupérée ?", null), null, null, null), 0, null);
-                            gc4.cm.__add(__anon_26207, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                            gc4.cm.__add(() -> h.spr.get_anim().play("ohYes", null, null), 0, null);
-                            gc4.cm.__add(__anon_26210, 1000, null);
+                            gc4.cm.__add(function() { h.spr.get_anim().play("ohYes", null, null); }, 0, null);
+                            gc4.cm.__add(function() {}, 1000, null);
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Très bien. Maintenant, donne la moi.", null), null, null, null), 0, null);
-                            gc4.cm.__add(__anon_26212, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                            gc4.cm.__add(() -> h.spr.get_anim().play("remain", null, null), 0, null);
-                            gc4.cm.__add(__anon_26215, 1200, null);
-                            gc4.cm.__add(() -> h.spr.get_anim().play("no", null, null), 0, null);
-                            gc4.cm.__add(__anon_26217, 1000, null);
+                            gc4.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
+                            gc4.cm.__add(function() {}, 1200, null);
+                            gc4.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
+                            gc4.cm.__add(function() {}, 1000, null);
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai dit...", null), null, null, null), 0, null);
-                            gc4.cm.__add(__anon_26219, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DONNE LA MOI !", null), 12589080, null, null), 0, null);
-                            gc4.cm.__add(__anon_26221, 100, null);
+                            gc4.cm.__add(function() {}, 100, null);
                             gc4.cm.__add(function() {
         var loop2: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -946,21 +946,21 @@ class SewerCreature extends en.inter.Npc {
     }, 0, null);
                             gc4.cm.__add(() -> h.bumpAwayFrom(this, null, null), 0, null);
                             gc4.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
-                            gc4.cm.__add(__anon_26225, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                            gc4.cm.__add(() -> h.spr.get_anim().play("fuckOff", null, null), 0, null);
-                            gc4.cm.__add(__anon_26228, 1500, null);
+                            gc4.cm.__add(function() { h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
+                            gc4.cm.__add(function() {}, 1500, null);
                             gc4.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'en étais sûr... Tu es comme les autres, après tout...", null), null, null, null), 0, null);
-                            gc4.cm.__add(__anon_26231, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tu vas le regretter...", null), null, null, null), 0, null);
-                            gc4.cm.__add(__anon_26233, 0, "");
+                            gc4.cm.__add(function() {}, 0, "");
                             gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                            gc4.cm.__add(() -> h.spr.get_anim().play("what", null, null), 0, null);
+                            gc4.cm.__add(function() { h.spr.get_anim().play("what", null, null); }, 0, null);
                             gc4.cm.__add(() -> this.leave(), 0, null);
-                            gc4.cm.__add(__anon_26237, 1000, null);
-                            gc4.cm.__add(this.onEndCinematic.bind(gc4), 0, null);
-                            gc4.onSkip = (__anon_26239).bind(__ClosureCtx_11401.Ctx(this, gc4));
+                            gc4.cm.__add(function() {}, 1000, null);
+                            gc4.cm.__add(() -> this.onEndCinematic(gc4), 0, null);
+                            gc4.onSkip = () -> __anon_26239(__ClosureCtx_11401.Ctx(this, gc4));
                         }
                     }
                 }

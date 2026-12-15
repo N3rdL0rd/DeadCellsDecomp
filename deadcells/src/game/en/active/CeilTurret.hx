@@ -1046,7 +1046,7 @@ class CeilTurret extends en.active.Turret {
         this.balloons = ([] : Array<HSprite>);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
-        Bresenham.iterateDisc(this.cx, this.cy, 4, (__anon_21598).bind(__ClosureCtx_8264.Ctx(pts, marks, this), _, _));
+        Bresenham.iterateDisc(this.cx, this.cy, 4, (__lam0: Int, __lam1: Int) -> __anon_21598(__ClosureCtx_8264.Ctx(pts, marks, this), __lam0, __lam1));
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var130 in 0...dhElementsCount) {

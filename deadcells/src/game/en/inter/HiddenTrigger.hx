@@ -1059,7 +1059,7 @@ class HiddenTrigger extends en.Interactive {
                                     }
                                     if (var924 != 1) {
                                         var928 = this._level;
-                                        this._level.delayer.addMs(null, (__anon_24061).bind(__ClosureCtx_6328.Ctx(hero, door)), 250.0);
+                                        this._level.delayer.addMs(null, () -> __anon_24061(__ClosureCtx_6328.Ctx(hero, door)), 250.0);
                                     }
                                 }
                             }
@@ -3049,11 +3049,11 @@ class HiddenTrigger extends en.Interactive {
         gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level.fx.attackAnnounce((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })), 0, null);
         gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).lookAt((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; })), 0, null);
         gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).bumpAwayFrom((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }), 1.2, null), 0, null);
-        gc.cm.__add(__anon_24065, 1500, null);
-        gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).spr.get_anim().play("what", null, null).stopOnLastFrame(), 0, null);
-        gc.cm.__add(__anon_24067, 1000, null);
+        gc.cm.__add(function() {}, 1500, null);
+        gc.cm.__add(function() { (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
+        gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(__anon_24069, 300, null);
+        gc.cm.__add(function() {}, 300, null);
         gc.cm.__add(function() {
         var var4: User;
         if ((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level == null) {
@@ -3063,7 +3063,7 @@ class HiddenTrigger extends en.Interactive {
         }
         var4.story.counters.set("cursedLevelDoorSurprise", 1);
     }, 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
     public static function __anon_24065(): Void {

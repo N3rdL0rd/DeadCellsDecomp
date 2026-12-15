@@ -50,8 +50,8 @@ class Skinner extends en.Interactive {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/skinner_exit.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
         gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0 - 72.0, null, 2.0, null), 0, null);
-        gc.cm.__add(__anon_24552, 0, "walk");
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() {}, 0, "walk");
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.disableBars();
         (pr.Level.inlineL41(this._level.entitiesByClass, 21542) : Array<Dynamic>)[0].dance();
     }
@@ -137,9 +137,9 @@ class Skinner extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, 2.0, null), 0, null);
-        gc.cm.__add(__anon_24561, 0, "walk");
+        gc.cm.__add(function() {}, 0, "walk");
         gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/skinner_enter.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.disableBars();
         gc.disableShowHUD = true;
         gc.onDisposeCb = () -> this.delayer.addS(null, () -> new SkinSelector(1, this), 0.5);

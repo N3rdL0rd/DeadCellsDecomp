@@ -546,7 +546,7 @@ class WallEgg extends en.Interactive {
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
         var var51: Int = 4;
-        Bresenham.iterateDisc(this.cx, this.cy, 4, (__anon_25022).bind(__ClosureCtx_10810.Ctx(pts, marks, this), _, _));
+        Bresenham.iterateDisc(this.cx, this.cy, 4, (__lam0: Int, __lam1: Int) -> __anon_25022(__ClosureCtx_10810.Ctx(pts, marks, this), __lam0, __lam1));
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var var49: Int = dh.elementsCount;
         for (var51 in 0...var49) {

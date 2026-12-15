@@ -57,7 +57,7 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
                 new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, null, null);
                 return;
             case "MI_BankChallenge":
-                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, __anon_23292, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0].endChallenge(true));
+                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0].endChallenge(true));
                 return;
             default:
                 this.activated = true;

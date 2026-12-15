@@ -63,20 +63,20 @@ class Maria extends en.inter.Npc {
         } else {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
-            gc.cm.__add(__anon_25928, 100, null);
+            gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_CINE_1", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25930, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_CINE_2", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25932, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_CINE_3", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25934, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_CINE_4", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25936, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DLCP_MARIA_TALK_CINE_5", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25938, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeSay(), 0, null);
             gc.cm.__add(() -> this.onEndCine(), 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         }
     }
 

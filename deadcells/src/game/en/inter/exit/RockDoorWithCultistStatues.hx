@@ -56,9 +56,9 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
             gc.cm.__add(() -> statue.open(null), 0, null);
         }
         gc.cm.__add(() -> this._level.viewport.shakeS(1.2, 1.2, 2.0), 0, null);
-        gc.cm.__add(__anon_25271, 2000, null);
+        gc.cm.__add(function() {}, 2000, null);
         gc.cm.__add(() -> this.openDoor(), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
     public function openWithoutCine(): Void {

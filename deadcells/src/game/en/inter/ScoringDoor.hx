@@ -339,19 +339,19 @@ class ScoringDoor extends en.Interactive {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
             gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 20.0, 1, 2.0, null), 0, null);
-            gc.cm.__add(__anon_24439, 0, "walk");
-            gc.cm.__add(() -> by.spr.get_anim().play("knocking", null, null).loop(null), 0, null);
-            gc.cm.__add((__anon_24441).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_24443).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_24445).bind(__ClosureCtx_10465.Ctx(by, gc, this)), 0, null);
-            gc.cm.__add((__anon_24447).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_24449).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_24451).bind(__ClosureCtx_10465.Ctx(by, gc, this)), 0, null);
-            gc.cm.__add((__anon_24453).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_24455).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_24457).bind(__ClosureCtx_10465.Ctx(by, gc, this)), 0, null);
-            gc.cm.__add(__anon_24459, 800, null);
-            gc.cm.__add(() -> this.isOpening = true, 0, null);
+            gc.cm.__add(function() {}, 0, "walk");
+            gc.cm.__add(function() { by.spr.get_anim().play("knocking", null, null).loop(null); }, 0, null);
+            gc.cm.__add(() -> __anon_24441(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24443(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24445(__ClosureCtx_10465.Ctx(by, gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24447(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24449(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24451(__ClosureCtx_10465.Ctx(by, gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24453(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24455(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_24457(__ClosureCtx_10465.Ctx(by, gc, this)), 0, null);
+            gc.cm.__add(function() {}, 800, null);
+            gc.cm.__add(function() { this.isOpening = true; }, 0, null);
             gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(function() {
         var var4: (Void -> Float);
@@ -395,7 +395,7 @@ class ScoringDoor extends en.Interactive {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, TType.TBurnOut, cast 1000);
     }, 0, null);
-            gc.cm.__add(__anon_24471, 1000, null);
+            gc.cm.__add(function() {}, 1000, null);
             gc.cm.__add(() -> Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound) : hxd.res.Sound), null), 0, null);
             gc.cm.__add(function() {
         var var4: (Void -> Float);
@@ -451,15 +451,15 @@ class ScoringDoor extends en.Interactive {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.5, TType.TBurnOut, 500.0);
     }, 0, null);
-            gc.cm.__add((__anon_24482).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add(__anon_24486, 0, "endOpening");
+            gc.cm.__add(() -> __anon_24482(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(function() {}, 0, "endOpening");
             gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 0.0, 1.0), 0, null);
-            gc.cm.__add(__anon_24488, 500, null);
+            gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0, 1, 2.0, null), 0, null);
-            gc.cm.__add(__anon_24490, 0, "walk");
-            gc.cm.__add(() -> by.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye, 0, null);
-            gc.cm.__add(() -> by.spr.get_anim().play("walkOut", null, null), 0, null);
-            gc.cm.__add(__anon_24493, 300, null);
+            gc.cm.__add(function() {}, 0, "walk");
+            gc.cm.__add(function() { by.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye; }, 0, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("walkOut", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 300, null);
             gc.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -474,9 +474,9 @@ class ScoringDoor extends en.Interactive {
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(byTw, var4, var6, cast 1, 0.0, cast 1000);
     }, 0, null);
-            gc.cm.__add(__anon_24497, 500, null);
-            gc.cm.__add(() -> by.heroHead.cineHeadMode = tool.HeadMode.None, 0, null);
-            gc.cm.__add(__anon_24499, 100, null);
+            gc.cm.__add(function() {}, 500, null);
+            gc.cm.__add(function() { by.heroHead.cineHeadMode = tool.HeadMode.None; }, 0, null);
+            gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> gc.cm.__addParallel(() -> Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/daily_doorclose.wav", hxd.res.Sound) : hxd.res.Sound), null), 300, null), 0, null);
             gc.cm.__add(function() {
         var var4: (Void -> Float);
@@ -532,8 +532,8 @@ class ScoringDoor extends en.Interactive {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, TType.TBurnOut, 500.0);
     }, 0, null);
-            gc.cm.__add((__anon_24511).bind(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
-            gc.cm.__add(__anon_24515, 0, "endOpening");
+            gc.cm.__add(() -> __anon_24511(__ClosureCtx_10467.Ctx(gc, this)), 0, null);
+            gc.cm.__add(function() {}, 0, "endOpening");
             gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 0.0, 1.0), 0, null);
             gc.cm.__add(function() {
         var var4: (Void -> Float);
@@ -577,8 +577,8 @@ class ScoringDoor extends en.Interactive {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, TType.TBurnOut, cast 1000);
     }, 0, null);
-            gc.cm.__add(__anon_24526, 1000, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function() {}, 1000, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.onDisposeCb = function() {
         var var5: LaunchMode;
         Main.ME.writeSave();

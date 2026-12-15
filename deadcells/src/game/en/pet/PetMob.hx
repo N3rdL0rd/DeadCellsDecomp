@@ -331,7 +331,7 @@ class PetMob extends en.Mob {
             this._level.lAudio.playEventAt(this.getDepopSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
         var fx2: Fx = this._level.fx;
-        var var44: Float = this.cx + this.xr;
+        var var44: Float = (this.cx + this.xr) * 24.0;
         var var56: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -340,7 +340,7 @@ class PetMob extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        fx2.dirtExplosion(var44 * 24.0, var56, 24.0, cast(flesh12, Int), cast(this._infos.flesh2, Int));
+        fx2.dirtExplosion(var44, var56, 24.0, cast(flesh12, Int), cast(this._infos.flesh2, Int));
         super.destroy();
         if ((cast this.parent : en.Hero) != null) {
             var parent2: en.Hero = (cast this.parent : en.Hero);

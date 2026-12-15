@@ -20,7 +20,7 @@ class RichterCastleExit extends en.inter.exit.BgDoor {
         var gameCine: ExitLevelStairs = new ExitLevelStairs(this._level.game, hero, this, null);
         var richterCells: Int = hero.cells;
         var tpSwordFound: Bool = hero.hasBlueprint("TPSword") && !Main.ME.user.itemMeta.hasRevealedItem("TPSword");
-        gameCine.cm.onAllComplete = (__anon_25267).bind(__ClosureCtx_11092.Ctx(richterCells, tpSwordFound));
+        gameCine.cm.onAllComplete = () -> __anon_25267(__ClosureCtx_11092.Ctx(richterCells, tpSwordFound));
     }
 
     public override function getDestName(): String {

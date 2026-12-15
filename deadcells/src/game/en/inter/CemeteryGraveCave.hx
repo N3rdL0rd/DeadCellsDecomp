@@ -308,34 +308,34 @@ class CemeteryGraveCave extends en.Interactive {
             gc.cm.__beginNewQueue();
             gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
             if (by.cx != standX) {
-                gc.cm.__add((__anon_23487).bind(__ClosureCtx_9687.Ctx(by, gc, standX)), 0, null);
-                gc.cm.__add(__anon_23488, 0, "");
+                gc.cm.__add(() -> __anon_23487(__ClosureCtx_9687.Ctx(by, gc, standX)), 0, null);
+                gc.cm.__add(function() {}, 0, "");
             }
             gc.cm.__add(() -> Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/cine/insert_cavern_key.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0), 0, null);
             gc.cm.__add(() -> by.lookAt(this), 0, null);
-            gc.cm.__add(__anon_23491, 100, null);
+            gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND), 0, null);
-            gc.cm.__add(() -> by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add((__anon_23494).bind(__ClosureCtx_9693.Ctx(by, keySpr, this)), 0, null);
-            gc.cm.__add((__anon_23497).bind(__ClosureCtx_9693.Ctx(by, keySpr, this)), 0, null);
-            gc.cm.__add(__anon_23500, 450, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(() -> __anon_23494(__ClosureCtx_9693.Ctx(by, keySpr, this)), 0, null);
+            gc.cm.__add(() -> __anon_23497(__ClosureCtx_9693.Ctx(by, keySpr, this)), 0, null);
+            gc.cm.__add(function() {}, 450, null);
             gc.cm.__add(() -> this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568), 0, null);
-            gc.cm.__add(__anon_23502, 800, null);
+            gc.cm.__add(function() {}, 800, null);
             gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add((__anon_23504).bind(__ClosureCtx_9691.Ctx(keySpr, this)), 0, null);
-            gc.cm.__add((__anon_23507).bind(__ClosureCtx_9691.Ctx(keySpr, this)), 0, null);
-            gc.cm.__add(__anon_23510, 800, null);
+            gc.cm.__add(() -> __anon_23504(__ClosureCtx_9691.Ctx(keySpr, this)), 0, null);
+            gc.cm.__add(() -> __anon_23507(__ClosureCtx_9691.Ctx(keySpr, this)), 0, null);
+            gc.cm.__add(function() {}, 800, null);
             gc.cm.__add(() -> this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568), 0, null);
             gc.cm.__add(() -> this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK), 0, null);
             gc.cm.__add(() -> this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls"), 0, null);
             gc.cm.__add(() -> this.glow.setGlowDatas(cast colorsData), 0, null);
-            gc.cm.__add((__anon_23515).bind(__ClosureCtx_9701.Ctx(glowPower, glowPowerTween, this)), 0, null);
-            gc.cm.__add((__anon_23518).bind(__ClosureCtx_9705.Ctx(glowPower, glowPowerTween, glowData, this)), 0, null);
-            gc.cm.__add(__anon_23520, 200, null);
+            gc.cm.__add(() -> __anon_23515(__ClosureCtx_9701.Ctx(glowPower, glowPowerTween, this)), 0, null);
+            gc.cm.__add(() -> __anon_23518(__ClosureCtx_9705.Ctx(glowPower, glowPowerTween, glowData, this)), 0, null);
+            gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(() -> this.openDoor(by), 0, null);
-            gc.cm.__add(__anon_23522, 500, null);
+            gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.cm.__add(() -> by.cancelVelocities(), 0, null);
             gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(function() {
@@ -368,28 +368,28 @@ class CemeteryGraveCave extends en.Interactive {
             gc1.cm.__beginNewQueue();
             gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
             if (by.cx != standX) {
-                gc1.cm.__add((__anon_23530).bind(__ClosureCtx_9687.Ctx(by, gc1, standX)), 0, null);
-                gc1.cm.__add(__anon_23531, 0, "");
+                gc1.cm.__add(() -> __anon_23530(__ClosureCtx_9687.Ctx(by, gc1, standX)), 0, null);
+                gc1.cm.__add(function() {}, 0, "");
             }
             gc1.cm.__add(() -> by.lookAt(this), 0, null);
-            gc1.cm.__add(__anon_23533, 100, null);
-            gc1.cm.__add(() -> by.spr.get_anim().play("remain", null, null).loop(null), 0, null);
+            gc1.cm.__add(function() {}, 100, null);
+            gc1.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
             gc1.cm.__add(() -> {
         var var9: String = GetText.inlineL113(Lang.t, "Drôle d'idée d'avoir placé une tombe sous terre...", null);
         this.narrate(by, var9, null);
         return;
     }, 0, null);
-            gc1.cm.__add(__anon_23536, 0, "");
-            gc1.cm.__add(() -> by.spr.get_anim().play("what", null, null).stopOnLastFrame(), 0, null);
+            gc1.cm.__add(function() {}, 0, "");
+            gc1.cm.__add(function() { by.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
             gc1.cm.__add(() -> {
         var var9: String = GetText.inlineL113(Lang.t, "Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !", null);
         this.narrate(by, var9, null);
         return;
     }, 0, null);
-            gc1.cm.__add(__anon_23539, 0, "");
+            gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(() -> this.closeSay(), 0, null);
             gc1.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
-            gc1.cm.__add(() -> gc1.destroyed = true, 0, null);
+            gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
             gc1.cm.__add(() -> by.cancelVelocities(), 0, null);
             gc1.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
             gc1.cm.__add(function() {

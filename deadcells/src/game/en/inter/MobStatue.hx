@@ -319,7 +319,7 @@ class MobStatue extends Entity {
         }
         fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
-        this._level.cm.__add(__anon_24217, 100, null);
+        this._level.cm.__add(function() {}, 100, null);
         this._level.cm.__add(function() {
         var var7: LevelMap;
         var fx2: Fx = this._level.fx;
@@ -331,7 +331,7 @@ class MobStatue extends Entity {
         }
         fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
-        this._level.cm.__add(__anon_24219, 100, null);
+        this._level.cm.__add(function() {}, 100, null);
         this._level.cm.__add(function() {
         var var7: LevelMap;
         var fx2: Fx = this._level.fx;
@@ -343,8 +343,8 @@ class MobStatue extends Entity {
         }
         fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
-        this._level.cm.__add(__anon_24221, 100, null);
-        this._level.cm.__add(__anon_24222, 200, null);
+        this._level.cm.__add(function() {}, 100, null);
+        this._level.cm.__add(function() {}, 200, null);
         this._level.cm.__add(() -> this._level.viewport.shakeS(0.0, 0.5, 0.3), 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null), 0, null);
         this._level.cm.__add(function() {

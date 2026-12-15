@@ -212,13 +212,13 @@ class RandomWeaponSpawner extends Entity {
         if (var13 == null) {
             var14 = null;
         } else {
-            var14 = (__anon_6276).bind(var13);
+            var14 = () -> __anon_6276(var13);
         }
         var var15: ((Dynamic) -> Void) = (_setV) -> t[0] = cast(_setV, Float);
         if (var15 == null) {
             var16 = null;
         } else {
-            var16 = (__anon_6278).bind(var15, _);
+            var16 = (__lam0: Float) -> __anon_6278(var15, __lam0);
         }
         var _tween: Tween = tw2.create_(var14, var16, null, 1.0, TType.TEaseOut, 700.0);
         var tw: Tween = _tween;

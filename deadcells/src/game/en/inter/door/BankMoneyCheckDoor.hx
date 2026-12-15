@@ -196,9 +196,9 @@ class BankMoneyCheckDoor extends en.inter.Door {
         if (debt <= 0) {
             return 0;
         }
-        var valueToRetrieve: Int = Std.int(Math.min(debt, this.baseMoneyValue));
+        var valueToRetrieve: Int = Std.int(Math.min(debt, (this.baseMoneyValue : UInt)));
         var moneyRetrieved: Int = this._level.game.hero.tryToSubstractMoney(valueToRetrieve);
-        this.totalRepaidAmount += moneyRetrieved;
+        totalRepaidAmount = totalRepaidAmount + moneyRetrieved;
         this._level.game.hero.substractDebt(moneyRetrieved);
         return debt - moneyRetrieved;
     }

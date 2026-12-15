@@ -213,27 +213,22 @@ class BridgeLever extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var7: User;
         var gc: GameCinematic = new GameCinematic();
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.game.user;
-        }
+        var var7: User = this._level == null ? null : this._level.game.user;
         var7.story.counters.set("activatedGardenBridge", 1);
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 30.0, this.dir, 2.0, null), 0, null);
-        gc.cm.__add(__anon_23383, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.lookAt(this), 0, null);
-        gc.cm.__add(() -> by.spr.get_anim().play("activationLevier", null, null), 0, null);
-        gc.cm.__add(__anon_23386, 865, null);
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_leverBridge.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(function() { by.spr.get_anim().play("activationLevier", null, null); }, 0, null);
+        gc.cm.__add(function() {}, 865, null);
+        gc.cm.__add(function() { this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_leverBridge.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null); }, 0, null);
         gc.cm.__add(function() {
         var play2: AnimManager = this.spr.get_anim().play("Activation", null, null);
         play2.play("End", 1, true);
         play2.stopOnLastFrame();
     }, 0, null);
-        gc.cm.__add(__anon_23389, 3000, null);
+        gc.cm.__add(function() {}, 3000, null);
         gc.cm.__add(function() {
         var arg0Bridge: en.inter.PurpleBridge = this.bridge;
         var arg0Bridge2: en.inter.PurpleBridge = this.bridge;
@@ -250,7 +245,7 @@ class BridgeLever extends en.Interactive {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_23393).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = (__lam0: Dynamic) -> __anon_23393(viewport2, __lam0);
         var9 = var8;
         tw2.create_(var7, var9, null, 0.7, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
@@ -307,7 +302,7 @@ class BridgeLever extends en.Interactive {
         }
         return;
     }, 0, null);
-        gc.cm.__add(__anon_23396, 4000, null);
+        gc.cm.__add(function() {}, 4000, null);
         gc.cm.__add(function() {
         var var11: Room;
         var var12: LevelMap;
@@ -351,11 +346,11 @@ class BridgeLever extends en.Interactive {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_23401).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = (__lam0: Dynamic) -> __anon_23401(viewport2, __lam0);
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

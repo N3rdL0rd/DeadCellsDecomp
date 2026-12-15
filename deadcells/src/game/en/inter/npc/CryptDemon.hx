@@ -240,41 +240,41 @@ class CryptDemon extends en.inter.Npc {
             gc.cm.__beginNewQueue();
             gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
             gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 3.5, -this.dir, 2.0, null), 0, null);
-            gc.cm.__add(__anon_25503, 0, "");
-            gc.cm.__add(__anon_25504, 100, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this.h.lookAt(this), 0, null);
-            gc.cm.__add(__anon_25506, 300, null);
+            gc.cm.__add(function() {}, 300, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Voici donc l'anomalie qu'elle recherche...", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25508, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(() -> this.h.spr.get_anim().play("me", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_25511, 500, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("me", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous vous êtes aventuré bien loin sous la surface, Déchu.", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25513, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Obscure est la voie que vous avez choisi d'emprunter...", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25515, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_25517, 300, null);
+            gc.cm.__add(function() {}, 300, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "La lumière des stèles gardiennes vous accompagnera.", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25519, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Mais pour combien de temps encore ?", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25521, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeSay(), 0, null);
-            gc.cm.__add(__anon_25523, 500, null);
-            gc.cm.__add(() -> this.h.spr.get_anim().play("remain", null, null), 0, null);
-            gc.cm.__add(__anon_25525, 1200, null);
-            gc.cm.__add(() -> this.h.spr.get_anim().play("what", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_25527, 1250, null);
+            gc.cm.__add(function() {}, 500, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("remain", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 1200, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 1250, null);
             gc.cm.__add(() -> this.h.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(__anon_25529, 500, null);
+            gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(() -> this._level.viewport.shakeS(0.3, 0.3, 0.6), 0, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Derrière vous, la grosse LUMIERE, juste là !", null), 9175040, null, null), 0, null);
-            gc.cm.__add(__anon_25532, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(() -> this.h.spr.get_anim().play("me", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_25535, 900, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("me", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 900, null);
             gc.cm.__add(() -> this.h.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(__anon_25537, 200, null);
+            gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
         var arg0H: en.Hero = this.h;
         var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
@@ -283,21 +283,21 @@ class CryptDemon extends en.inter.Npc {
         }
         arg0H.dir = var8;
     }, 0, null);
-            gc.cm.__add(__anon_25539, 200, null);
-            gc.cm.__add(() -> this.h.spr.get_anim().play("remain", null, null), 0, null);
-            gc.cm.__add(__anon_25541, 600, null);
+            gc.cm.__add(function() {}, 200, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("remain", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 600, null);
             gc.cm.__add(() -> this._level.fx.surprise(this.h, null), 0, null);
             gc.cm.__add(() -> this.h.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(() -> this.h.bump(-this.h.dir * 0.05, -0.2, null), 0, null);
-            gc.cm.__add(__anon_25545, 1000, null);
+            gc.cm.__add(function() {}, 1000, null);
             gc.cm.__add(() -> {
         var h2: en.Hero = this.h;
         gc.heroWalkUntil(this.h, (h2.cx + h2.xr) * 24.0 + this.h.dir * 24, this.h.dir, 2.0, null);
         return;
     }, 0, null);
-            gc.cm.__add(__anon_25547, 0, "");
-            gc.cm.__add(() -> this.h.spr.get_anim().play("show", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_25549, 1500, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() { this.h.spr.get_anim().play("show", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 1500, null);
             gc.cm.__add(function() {
         var arg0H: en.Hero = this.h;
         var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
@@ -306,11 +306,11 @@ class CryptDemon extends en.inter.Npc {
         }
         arg0H.dir = var8;
     }, 0, null);
-            gc.cm.__add(() -> this.h.spr.get_anim().play("yes", null, null), 0, null);
-            gc.cm.__add(__anon_25552, 1200, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("yes", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 1200, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "...", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25554, 0, "");
-            gc.cm.__add(() -> this.h.spr.get_anim().play("what", null, null).reverse(), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null).reverse(); }, 0, null);
             gc.cm.__add(() -> this.h.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(function() {
         var var3: User;
@@ -323,7 +323,7 @@ class CryptDemon extends en.inter.Npc {
     }, 0, null);
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.onSkip = () -> {
         var var7: User;
         this.h.spr.get_anim().stopWithStateAnims();

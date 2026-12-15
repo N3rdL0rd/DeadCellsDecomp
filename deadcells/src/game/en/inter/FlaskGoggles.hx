@@ -1354,11 +1354,11 @@ class FlaskGoggles extends en.Interactive {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
             gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, 2.0, null), 0, null);
-            gc.cm.__add(__anon_23774, 0, "walk");
-            gc.cm.__add(__anon_23775, 100, null);
-            gc.cm.__add(() -> this._level.game.hero.spr.get_anim().play("idleThink", null, null), 0, null);
-            gc.cm.__add(__anon_23777, 200, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function() {}, 0, "walk");
+            gc.cm.__add(function() {}, 100, null);
+            gc.cm.__add(function() { this._level.game.hero.spr.get_anim().play("idleThink", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 200, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.disableBars();
             gc.disableShowHUD = true;
             gc.onDisposeCb = this.enterGoggles;

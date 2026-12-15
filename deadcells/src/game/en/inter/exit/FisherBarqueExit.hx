@@ -153,25 +153,24 @@ class FisherBarqueExit extends en.inter.Exit {
     }
 
     public function onGreet(h: en.Hero): Void {
-        var var103: User;
         if (cast(this._level.game.user.story.getNpcProgress(NpcId.Fisherfish), Int) < 3) {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
             gc.cm.__add(() -> h.lookAt(this), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-            gc.cm.__add(__anon_25218, 400, null);
+            gc.cm.__add(function() {}, 400, null);
             gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.5, -this.dir, 2.0, null), 0, null);
-            gc.cm.__add(__anon_25220, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> h.lookAt(this), 0, null);
-            gc.cm.__add(__anon_25222, 100, null);
+            gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "So you came! || Fisherman second encounter, first time", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25224, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "We'll set sail as soon as you're ready.", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25226, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Be advised that what's lurking in the Shipwreck is really... unsavory, even by my standards.", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25228, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "But I'm sure you didn't come that far to get cold feet, did you?", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_25230, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> h.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(() -> this.closeSay(), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(h, null), 0, null);
@@ -184,12 +183,8 @@ class FisherBarqueExit extends en.inter.Exit {
             arg0Cd.fastCheck.remove(get2.k);
         }
     }, 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
-            if (this._level == null) {
-                var103 = null;
-            } else {
-                var103 = this._level.game.user;
-            }
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            var var103: User = this._level == null ? null : this._level.game.user;
             var103.story.incNpcProgress(NpcId.Fisherfish);
         } else {
             super.say(GetText.inlineL113(Lang.t, "Ready to go? || Fisherman asking hero before going to Shipwreck", null), null, null, null);

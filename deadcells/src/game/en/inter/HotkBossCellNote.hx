@@ -40,20 +40,20 @@ class HotkBossCellNote extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 + this.dir * 24, null, 2.0, null), 0, null);
-        gc.cm.__add(__anon_24131, 0, "walk");
-        gc.cm.__add(__anon_24132, 100, null);
+        gc.cm.__add(function() {}, 0, "walk");
+        gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(() -> by.lookAt(this), 0, null);
-        gc.cm.__add(() -> by.spr.get_anim().play("remain", null, null).loop(null), 0, null);
+        gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "\"If you read this, it means that I'm dead.\" || 5th BC clue", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24136, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "\"You need to investigate the report about the Giant's corpse having disappeared from the Prison.\"", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24138, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "\"The King entrusted him with something that mustn't fall in the wrong hands.\"", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24140, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.closeSay(), 0, null);
-        gc.cm.__add(() -> by.spr.get_anim().play("what", null, null), 0, null);
-        gc.cm.__add(__anon_24143, 600, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
+        gc.cm.__add(function() {}, 600, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

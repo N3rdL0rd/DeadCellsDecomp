@@ -370,7 +370,7 @@ class SubTeleporter extends en.Interactive {
         super.onActivate(by, lp);
         if (this.tpId == "MI_BankChallenge" && this._level.map.id == "Bank") {
             to = this.getTarget(true);
-            new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, __anon_23248, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0].endChallenge(true));
+            new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0].endChallenge(true));
             return;
         }
         to = this.getTarget();
@@ -378,7 +378,7 @@ class SubTeleporter extends en.Interactive {
             this.failed(by);
             return;
         }
-        new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, (__anon_23250).bind(__ClosureCtx_9503.Ctx(by, this, to)), null);
+        new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, () -> __anon_23250(__ClosureCtx_9503.Ctx(by, this, to)), null);
     }
 
     public override function postUpdate(): Void {

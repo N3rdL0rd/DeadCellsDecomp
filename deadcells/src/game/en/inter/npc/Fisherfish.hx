@@ -87,7 +87,7 @@ class Fisherfish extends en.inter.Npc {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 120, 2.0, null), 0, null);
-        gc.cm.__add(__anon_25583, 0, "walk");
+        gc.cm.__add(function() {}, 0, "walk");
         if (this._level == null) {
             var15 = null;
         } else {
@@ -125,73 +125,73 @@ class Fisherfish extends en.inter.Npc {
         var2.heroWalkUntil(var3, var8, var22, 2.0, null);
         return;
     }, 0, null);
-                gc.cm.__add(__anon_25586, 0, "");
-                gc.cm.__add(__anon_25587, 100, null);
-                gc.cm.__add(() -> hero.spr.get_anim().play("hey", null, null).loop(null), 0, null);
-                gc.cm.__add(__anon_25589, 500, null);
-                gc.cm.__add(() -> hero.spr.get_anim().play("heyIdle", null, null), 0, null);
+                gc.cm.__add(function() {}, 0, "");
+                gc.cm.__add(function() {}, 100, null);
+                gc.cm.__add(function() { hero.spr.get_anim().play("hey", null, null).loop(null); }, 0, null);
+                gc.cm.__add(function() {}, 500, null);
+                gc.cm.__add(function() { hero.spr.get_anim().play("heyIdle", null, null); }, 0, null);
                 gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Hello! || Fisherman first encounter dialog", null), null, null, null);
     }, 0, null);
-                gc.cm.__add(__anon_25592, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "I heard tales about a dubious yet capable being roaming around the island... I guess you’re the one?", null), null, null, null);
     }, 0, null);
-                gc.cm.__add(__anon_25594, 0, "");
-                gc.cm.__add(() -> hero.spr.get_anim().play("me", null, null), 0, null);
-                gc.cm.__add(__anon_25596, 700, null);
-                gc.cm.__add(() -> hero.spr.get_anim().play("ohYes", null, null), 0, null);
-                gc.cm.__add(__anon_25598, 1000, null);
+                gc.cm.__add(function() {}, 0, "");
+                gc.cm.__add(function() { hero.spr.get_anim().play("me", null, null); }, 0, null);
+                gc.cm.__add(function() {}, 700, null);
+                gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
+                gc.cm.__add(function() {}, 1000, null);
                 gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Well no matter what or who you are, you’re stuck in here too, right?", null), null, null, null);
     }, 0, null);
-                gc.cm.__add(__anon_25600, 0, "");
+                gc.cm.__add(function() {}, 0, "");
             } else {
-                gc.cm.__add(() -> hero.spr.get_anim().play("hey", null, null).loop(null), 0, null);
-                gc.cm.__add(__anon_25602, 500, null);
-                gc.cm.__add(() -> hero.spr.get_anim().play("heyIdle", null, null), 0, null);
+                gc.cm.__add(function() { hero.spr.get_anim().play("hey", null, null).loop(null); }, 0, null);
+                gc.cm.__add(function() {}, 500, null);
+                gc.cm.__add(function() { hero.spr.get_anim().play("heyIdle", null, null); }, 0, null);
                 gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Hey, I know you! || Fisherman first encounter dialog, if the player has seen him in BoatDock", null), null, null, null);
     }, 0, null);
-                gc.cm.__add(__anon_25605, 0, "");
-                gc.cm.__add(() -> hero.spr.get_anim().play("me", null, null), 0, null);
-                gc.cm.__add(__anon_25607, 700, null);
-                gc.cm.__add(() -> hero.spr.get_anim().play("ohYes", null, null), 0, null);
-                gc.cm.__add(__anon_25609, 1000, null);
+                gc.cm.__add(function() {}, 0, "");
+                gc.cm.__add(function() { hero.spr.get_anim().play("me", null, null); }, 0, null);
+                gc.cm.__add(function() {}, 700, null);
+                gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
+                gc.cm.__add(function() {}, 1000, null);
                 gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "We met on the docks and I...", null), null, null, null);
     }, 0, null);
-                gc.cm.__add(__anon_25611, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Yeah, sorry about all that impaling, I was only doing my job.", null), null, null, null);
     }, 0, null);
-                gc.cm.__add(__anon_25613, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Anyhow, you’re stuck in here too, right?", null), null, null, null);
     }, 0, null);
-                gc.cm.__add(__anon_25615, 0, "");
+                gc.cm.__add(function() {}, 0, "");
             }
-            gc.cm.__add(() -> hero.spr.get_anim().play("yes", null, null), 0, null);
-            gc.cm.__add(__anon_25617, 500, null);
+            gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "I may have an idea to get us out, but I need your help.", null), null, null, null);
     }, 0, null);
-            gc.cm.__add(__anon_25619, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "While I was roaming around the island, looking for a ship decent enough to go across the sea, I discovered an old extinguished lighthouse at the extreme north of the Island.", null), null, null, null);
     }, 0, null);
-            gc.cm.__add(__anon_25621, 300, null);
-            gc.cm.__add(() -> hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true), 0, null);
-            gc.cm.__add(__anon_25623, 0, "");
+            gc.cm.__add(function() {}, 300, null);
+            gc.cm.__add(function() { hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true); }, 0, null);
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "It's probably not much, but at least, that’s our best chance.", null), null, null, null);
     }, 0, null);
-            gc.cm.__add(__anon_25625, 0, "");
-            gc.cm.__add(() -> hero.spr.get_anim().play("determined", null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() { hero.spr.get_anim().play("determined", null, null); }, 0, null);
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close.", null), null, null, null);
     }, 0, null);
-            gc.cm.__add(__anon_25628, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> {
         var var1: Int;
         if (this == null) {
@@ -208,12 +208,12 @@ class Fisherfish extends en.inter.Npc {
         return;
     }, 0, null);
             gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, 2.0, null), 0, null);
-            gc.cm.__add(__anon_25631, 0, "walk");
+            gc.cm.__add(function() {}, 0, "walk");
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Oh, one last thing!", null), null, null, null);
     }, 0, null);
             gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
-            gc.cm.__add(__anon_25634, 150, null);
+            gc.cm.__add(function() {}, 150, null);
             gc.cm.__add(() -> {
         var var1: Int;
         if (this == null) {
@@ -229,25 +229,25 @@ class Fisherfish extends en.inter.Npc {
         hero.dir = var23;
         return;
     }, 0, null);
-            gc.cm.__add(__anon_25636, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?", null), null, null, null);
     }, 0, null);
-            gc.cm.__add(__anon_25638, 0, "");
-            gc.cm.__add(() -> hero.spr.get_anim().play("yes", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_25640, 0, "");
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 0, "");
         } else {
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close.", null), null, null, null);
     }, 0, null);
-            gc.cm.__add(__anon_25642, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?", null), null, null, null);
     }, 0, null);
-            gc.cm.__add(__anon_25644, 0, "");
+            gc.cm.__add(function() {}, 0, "");
         }
         gc.cm.__add(() -> onComplete(), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.onSkip = onComplete;
     }
 

@@ -108,35 +108,35 @@ class Tailor extends en.inter.Npc {
             }
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
-            gc.cm.__add(__anon_26309, 300, null);
-            gc.cm.__add(() -> hero.spr.get_anim().play("what", null, null), 0, null);
+            gc.cm.__add(function() {}, 300, null);
+            gc.cm.__add(function() { hero.spr.get_anim().play("what", null, null); }, 0, null);
             gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
-            gc.cm.__add((__anon_26312).bind(__ClosureCtx_11443.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_26314).bind(__ClosureCtx_11443.Ctx(gc, this)), 0, null);
-            gc.cm.__add(__anon_26316, 0, "");
+            gc.cm.__add(() -> __anon_26312(__ClosureCtx_11443.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_26314(__ClosureCtx_11443.Ctx(gc, this)), 0, null);
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Approchez, approchez je vais pas vous couper...", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_26319, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 96, 2.0, null), 0, null);
-            gc.cm.__add(__anon_26322, 0, "walk");
+            gc.cm.__add(function() {}, 0, "walk");
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Je suis le Tailleur. Grâce à moi, vous pourrez changer de style, juste derrière, là.", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_26324, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(() -> this.setHeadFlip(true), 0, null);
             gc.cm.__add(() -> this._level.viewport.goTo((skinner.cx + skinner.xr) * 24.0, (skinner.cy + skinner.yr) * 24.0 - skinner.hei * 0.5 - 100.0, null), 0, null);
-            gc.cm.__add(__anon_26328, 2000, null);
+            gc.cm.__add(function() {}, 2000, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur.", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_26330, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.setHeadFlip(false), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
             gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous lui apportez des schémas de tenue, et je vous les confectionne !", null), null, null, null), 0, null);
-            gc.cm.__add(__anon_26334, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(() -> this.h.spr.get_anim().play("ohYes", null, null), 0, null);
-            gc.cm.__add(__anon_26337, 1000, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("ohYes", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 1000, null);
             gc.cm.__add(() -> this.onComplete(), 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.onSkip = this.onComplete;
         } else {
             if (this.progress == 1) {
@@ -152,12 +152,12 @@ class Tailor extends en.inter.Npc {
                     gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                     gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                     gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_SCISSOR_CINE_1", null), null, null, null), 0, null);
-                    gc1.cm.__add(__anon_26343, 0, "");
+                    gc1.cm.__add(function() {}, 0, "");
                     gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_SCISSOR_CINE_2", null), null, null, null), 0, null);
-                    gc1.cm.__add(__anon_26345, 0, "");
+                    gc1.cm.__add(function() {}, 0, "");
                     gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                     gc1.cm.__add(() -> this.onComplete(), 0, null);
-                    gc1.cm.__add(() -> gc1.destroyed = true, 0, null);
+                    gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
                     gc1.onSkip = this.onComplete;
                 } else {
                     if (this.progress == 2) {
@@ -170,8 +170,8 @@ class Tailor extends en.inter.Npc {
                             gc2 = new GameCinematic();
                             gc2.cm.__beginNewQueue();
                             gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                            gc2.cm.__add((__anon_26350).bind(__ClosureCtx_11449.Ctx(by, this, gc2)), 0, null);
-                            gc2.cm.__add(__anon_26351, 0, "");
+                            gc2.cm.__add(() -> __anon_26350(__ClosureCtx_11449.Ctx(by, this, gc2)), 0, null);
+                            gc2.cm.__add(function() {}, 0, "");
                             gc2.cm.__add(function() {
         var arg0Daughter: en.inter.npc.TailorDaughter = this.daughter;
         if (arg0Daughter.onDirChange != null && arg0Daughter.dir != 1) {
@@ -181,14 +181,14 @@ class Tailor extends en.inter.Npc {
     }, 0, null);
                             gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                             gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_1", null), null, null, null), 0, null);
-                            gc2.cm.__add(__anon_26355, 0, "");
+                            gc2.cm.__add(function() {}, 0, "");
                             gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_2", null), null, null, null), 0, null);
-                            gc2.cm.__add(__anon_26357, 0, "");
+                            gc2.cm.__add(function() {}, 0, "");
                             gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_3", null), null, null, null), 0, null);
-                            gc2.cm.__add(__anon_26359, 0, "");
+                            gc2.cm.__add(function() {}, 0, "");
                             gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                             gc2.cm.__add(() -> this.onComplete(), 0, null);
-                            gc2.cm.__add((__anon_26362).bind(gc2), 0, null);
+                            gc2.cm.__add(() -> __anon_26362(gc2), 0, null);
                             gc2.onSkip = this.onComplete;
                         }
                     }
@@ -204,8 +204,8 @@ class Tailor extends en.inter.Npc {
                         gc2 = new GameCinematic();
                         gc2.cm.__beginNewQueue();
                         gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                        gc2.cm.__add((__anon_26350).bind(__ClosureCtx_11449.Ctx(by, this, gc2)), 0, null);
-                        gc2.cm.__add(__anon_26351, 0, "");
+                        gc2.cm.__add(() -> __anon_26350(__ClosureCtx_11449.Ctx(by, this, gc2)), 0, null);
+                        gc2.cm.__add(function() {}, 0, "");
                         gc2.cm.__add(function() {
         var arg0Daughter: en.inter.npc.TailorDaughter = this.daughter;
         if (arg0Daughter.onDirChange != null && arg0Daughter.dir != 1) {
@@ -215,14 +215,14 @@ class Tailor extends en.inter.Npc {
     }, 0, null);
                         gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                         gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_1", null), null, null, null), 0, null);
-                        gc2.cm.__add(__anon_26355, 0, "");
+                        gc2.cm.__add(function() {}, 0, "");
                         gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_2", null), null, null, null), 0, null);
-                        gc2.cm.__add(__anon_26357, 0, "");
+                        gc2.cm.__add(function() {}, 0, "");
                         gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_3", null), null, null, null), 0, null);
-                        gc2.cm.__add(__anon_26359, 0, "");
+                        gc2.cm.__add(function() {}, 0, "");
                         gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                         gc2.cm.__add(() -> this.onComplete(), 0, null);
-                        gc2.cm.__add(() -> gc2.destroyed = true, 0, null);
+                        gc2.cm.__add(function() { gc2.destroyed = true; }, 0, null);
                         gc2.onSkip = this.onComplete;
                     }
                 }

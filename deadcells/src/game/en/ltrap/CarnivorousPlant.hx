@@ -111,7 +111,7 @@ class CarnivorousPlant extends en.LevelTrap {
             this.nrmShader = new NormalMap(nrmTex);
             (cast spr.addShader(this.nrmShader) : NormalMap);
             if (spr.lib.pages.length > 1) {
-                spr.onFrameChange = (__anon_26690).bind(__ClosureCtx_11708.Ctx(this.syncNormalTextureFor, spr, this.nrmShader));
+                spr.onFrameChange = () -> __anon_26690(__ClosureCtx_11708.Ctx(this.syncNormalTextureFor, spr, this.nrmShader));
                 spr.onFrameChange();
             }
         }

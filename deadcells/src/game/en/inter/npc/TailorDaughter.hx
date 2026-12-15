@@ -500,7 +500,7 @@ class TailorDaughter extends en.inter.Npc {
         }
         var t: Int = 0;
         for (newHead in newHeads) {
-            var27 = this.giveHeadFeedback.bind(newHead);
+            var27 = () -> this.giveHeadFeedback(newHead);
             var31 = t;
             this.delayer.addS(null, var27, var31);
             t += 2;

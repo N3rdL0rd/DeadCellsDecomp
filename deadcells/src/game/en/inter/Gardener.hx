@@ -88,8 +88,8 @@ class Gardener extends en.Interactive {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         if (!reachedGH) {
-            gc.cm.__add(() -> by.spr.get_anim().play("remain", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_23911, 500, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -134,11 +134,11 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-            gc.cm.__add(__anon_23913, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_23915, 500, null);
+            gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(__anon_23917, 200, null);
+            gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -183,7 +183,7 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-            gc.cm.__add(__anon_23919, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
@@ -229,11 +229,11 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-            gc.cm.__add(__anon_23922, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_23924, 200, null);
-            gc.cm.__add(() -> by.spr.get_anim().play("crouchInteract", null, null).loop(null), 0, null);
-            gc.cm.__add(__anon_23926, 400, null);
+            gc.cm.__add(function() {}, 200, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("crouchInteract", null, null).loop(null); }, 0, null);
+            gc.cm.__add(function() {}, 400, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -279,9 +279,9 @@ class Gardener extends en.Interactive {
         }
     }, 0, null);
             gc.cm.__add(() -> this.dropKey(), 0, null);
-            gc.cm.__add(__anon_23929, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_23931, 200, null);
+            gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -326,10 +326,10 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-            gc.cm.__add(__anon_23933, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_23935, 200, null);
-            gc.cm.__add(__anon_23936, 400, null);
+            gc.cm.__add(function() {}, 200, null);
+            gc.cm.__add(function() {}, 400, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -378,9 +378,9 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-            gc.cm.__add(__anon_23938, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_23940, 200, null);
+            gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -429,9 +429,9 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-            gc.cm.__add(__anon_23942, 0, "");
+            gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_23944, 200, null);
+            gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -480,12 +480,12 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-            gc.cm.__add(__anon_23946, 0, "");
+            gc.cm.__add(function() {}, 0, "");
         }
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(__anon_23948, 500, null);
-        gc.cm.__add(() -> by.spr.get_anim().play("idle", null, null).stopOnLastFrame(), 0, null);
-        gc.cm.__add(__anon_23950, 200, null);
+        gc.cm.__add(function() {}, 500, null);
+        gc.cm.__add(function() { by.spr.get_anim().play("idle", null, null).stopOnLastFrame(); }, 0, null);
+        gc.cm.__add(function() {}, 200, null);
         gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -530,12 +530,12 @@ class Gardener extends en.Interactive {
             }
         }
     }, 0, null);
-        gc.cm.__add(__anon_23952, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         if (!hasBP) {
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(__anon_23954, 200, null);
-            gc.cm.__add(() -> by.spr.get_anim().play("idle", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_23956, 200, null);
+            gc.cm.__add(function() {}, 200, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("idle", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
@@ -581,12 +581,12 @@ class Gardener extends en.Interactive {
         }
     }, 0, null);
             gc.cm.__add(() -> this.dropSkin(), 0, null);
-            gc.cm.__add(__anon_23959, 0, "");
+            gc.cm.__add(function() {}, 0, "");
         }
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
         gc.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
     public override function minimapTracking(): Void {

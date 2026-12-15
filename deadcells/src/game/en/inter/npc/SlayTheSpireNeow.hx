@@ -153,7 +153,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = var31;
         }
-        play2.onEnd(() -> this.eyes[i].get_anim().setFrame(0));
+        play2.onEnd(function() { this.eyes[i].get_anim().setFrame(0); });
         this.delayer.addS("blinkEye", this.blinkEye, 0.3 + Math.random() * 0.7);
     }
 
@@ -166,7 +166,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = var26;
             }
-            play2.onEnd(() -> n.get_anim().setFrame(0));
+            play2.onEnd(function() { n.get_anim().setFrame(0); });
         }
         this.delayer.addS("breath", this.breath, 1.5 + Math.random() * 1.5);
     }
@@ -254,17 +254,17 @@ class SlayTheSpireNeow extends en.inter.Npc {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_1", null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(__anon_26267, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_2", null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(__anon_26271, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(() -> this.dropItem(), 0, null);
         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_3", null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(__anon_26276, 800, null);
-        gc.cm.__add(__anon_26277, 0, "");
+        gc.cm.__add(function() {}, 800, null);
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(function() {
         var var7: Int = (hero.dir * -1 >= 0 ? 1 : -1);
@@ -273,8 +273,8 @@ class SlayTheSpireNeow extends en.inter.Npc {
         }
         hero.dir = var7;
     }, 0, null);
-        gc.cm.__add((__anon_26280).bind(__ClosureCtx_9656.Ctx(hero, gc)), 0, null);
-        gc.cm.__add(__anon_26282, 0, "anim");
+        gc.cm.__add(() -> __anon_26280(__ClosureCtx_9656.Ctx(hero, gc)), 0, null);
+        gc.cm.__add(function() {}, 0, "anim");
         gc.cm.__add(function() {
         var var7: Int = (hero.dir * -1 >= 0 ? 1 : -1);
         if (hero.onDirChange != null && hero.dir != var7) {
@@ -282,18 +282,18 @@ class SlayTheSpireNeow extends en.inter.Npc {
         }
         hero.dir = var7;
     }, 0, null);
-        gc.cm.__add(__anon_26284, 1000, null);
+        gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_4", null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(__anon_26288, 200, null);
-        gc.cm.__add(__anon_26289, 0, "");
+        gc.cm.__add(function() {}, 200, null);
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add((__anon_26291).bind(__ClosureCtx_9656.Ctx(hero, gc)), 0, null);
-        gc.cm.__add(__anon_26293, 0, "anim");
+        gc.cm.__add(() -> __anon_26291(__ClosureCtx_9656.Ctx(hero, gc)), 0, null);
+        gc.cm.__add(function() {}, 0, "anim");
         gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
         gc.cm.__add(() -> this._level.viewport.track(hero, null), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.onSkip = onComplete;
     }
 
@@ -312,7 +312,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = var44;
         }
-        anim.onEnd(() -> this.mouth.get_anim().setFrame(0));
+        anim.onEnd(function() { this.mouth.get_anim().setFrame(0); });
         if (this.speechSfx == null) {
             return;
         }

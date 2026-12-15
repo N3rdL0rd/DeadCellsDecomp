@@ -29,9 +29,9 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
     }
 
     public override function canTrigger(): Bool {
-        var var19: Bool;
         var var1: Array<en.Mob> = ([] : Array<en.Mob>);
         for (var12 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var var19: Bool;
             if (var12.isOnScreen) {
                 if (var12._infos == null) {
                     var12._infos = Data.mob.byId.get(var12.type);

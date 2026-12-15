@@ -402,8 +402,8 @@ class MonsterDoor extends en.inter.ZDoor {
                 e1.tickS = 0.06;
                 e1.padding = 100;
                 fx3.emitters.push(e1);
-                e1.activeCond = (__anon_24232).bind(__ClosureCtx_5315.Ctx(fx3, e1));
-                e1.onUpdate = (__anon_24233).bind(__ClosureCtx_10273.Ctx(this, e1));
+                e1.activeCond = () -> __anon_24232(__ClosureCtx_5315.Ctx(fx3, e1));
+                e1.onUpdate = () -> __anon_24233(__ClosureCtx_10273.Ctx(this, e1));
             } else {
                 fx4 = this._level.fx;
                 var390 = (this.cx + this.xr) * 24.0;
@@ -418,8 +418,8 @@ class MonsterDoor extends en.inter.ZDoor {
                 e1.tickS = 0.12;
                 e1.padding = 100;
                 fx4.emitters.push(e1);
-                e1.activeCond = (__anon_24234).bind(__ClosureCtx_5315.Ctx(fx4, e1));
-                e1.onUpdate = (__anon_24235).bind(__ClosureCtx_10273.Ctx(this, e1));
+                e1.activeCond = () -> __anon_24234(__ClosureCtx_5315.Ctx(fx4, e1));
+                e1.onUpdate = () -> __anon_24235(__ClosureCtx_10273.Ctx(this, e1));
                 fx5 = this._level.fx;
                 var418 = (this.cx + this.xr) * 24.0;
                 var425 = (this.cy + this.yr) * 24.0;

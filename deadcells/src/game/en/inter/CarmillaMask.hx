@@ -107,9 +107,9 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 24.0, this.dir, 2.0, null), 0, null);
-        gc.cm.__add(__anon_23431, 0, "");
-        gc.cm.__add(() -> h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true), 0, null);
-        gc.cm.__add(__anon_23433, 850, null);
+        gc.cm.__add(function() {}, 0, "");
+        gc.cm.__add(function() { h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true); }, 0, null);
+        gc.cm.__add(function() {}, 850, null);
         gc.cm.__add(function() {
         var play2: AnimManager = blood.get_anim().play(blood.groupName, 1, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -123,13 +123,13 @@ class CarmillaMask extends en.Interactive {
         bloodPivot.usingFactor = true;
         bloodPivot.isUndefined = false;
     }, 0, null);
-        gc.cm.__add((__anon_23436).bind(__ClosureCtx_9652.Ctx(loreAtlas, blood, this)), 0, null);
-        gc.cm.__add((__anon_23438).bind(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
-        gc.cm.__add((__anon_23439).bind(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
+        gc.cm.__add(() -> __anon_23436(__ClosureCtx_9652.Ctx(loreAtlas, blood, this)), 0, null);
+        gc.cm.__add(() -> __anon_23438(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
+        gc.cm.__add(() -> __anon_23439(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
         gc.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/purpleDLC_bloodFountain_active.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
-        gc.cm.__add(__anon_23441, 300, null);
+        gc.cm.__add(function() {}, 300, null);
         gc.cm.__add(() -> this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/inter/purpleDLC_bloodFountain_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
-        gc.cm.__add((__anon_23443).bind(__ClosureCtx_9656.Ctx(h, gc)), 0, null);
+        gc.cm.__add(() -> __anon_23443(__ClosureCtx_9656.Ctx(h, gc)), 0, null);
         gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
         gc.cm.__add(() -> {
         var var4: Int;
@@ -143,9 +143,9 @@ class CarmillaMask extends en.Interactive {
         var2.bump(var4 * 0.5, -0.3, null);
         return;
     }, 0, null);
-        gc.cm.__add(__anon_23447, 0, "anim");
-        gc.cm.__add((__anon_23448).bind(__ClosureCtx_9656.Ctx(h, gc)), 0, null);
-        gc.cm.__add(__anon_23450, 0, "anim1");
+        gc.cm.__add(function() {}, 0, "anim");
+        gc.cm.__add(() -> __anon_23448(__ClosureCtx_9656.Ctx(h, gc)), 0, null);
+        gc.cm.__add(function() {}, 0, "anim1");
         if (this._level == null) {
             var40 = null;
         } else {
@@ -172,7 +172,7 @@ class CarmillaMask extends en.Interactive {
             }
         }
         gc.cm.__add(() -> this._level.viewport.track(h, null), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.disableBars();
         this.activated = true;
     }

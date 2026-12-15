@@ -46,25 +46,25 @@ class TentacleNote extends en.Interactive {
         gc.allowAutoSkipOption = false;
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + 1) * 24, -1, 2.0, null), 0, null);
-        gc.cm.__add(__anon_24687, 0, "");
-        gc.cm.__add(__anon_24688, 200, null);
+        gc.cm.__add(function() {}, 0, "");
+        gc.cm.__add(function() {}, 200, null);
         gc.cm.__add(() -> this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
         gc.cm.__add(() -> by.lookAt(this), 0, null);
-        gc.cm.__add(() -> by.spr.get_anim().play("crouchInteract", null, null).loop(null), 0, null);
+        gc.cm.__add(function() { by.spr.get_anim().play("crouchInteract", null, null).loop(null); }, 0, null);
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Dear prisonner, || Fisherman's Letter", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24693, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Tired of killing the same monsters over and over?", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24695, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Bored by the landscapes of this small island?", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24697, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Well, I definitely am.", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24699, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "I think we can help each other.", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24701, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Meet me in the sewers, where I’m restocking for food.", null), null, null, null), 0, null);
-        gc.cm.__add(__anon_24703, 0, "");
+        gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.onCompleteCine(), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.onSkip = this.onCompleteCine;
     }
 

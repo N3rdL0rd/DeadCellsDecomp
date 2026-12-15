@@ -556,7 +556,8 @@ class Elevator extends en.Interactive {
         this._level.lAudio.playEventAt(this.sfxElevatorStop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         var viewport2: Viewport = this._level.viewport;
         var var54: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
-        if (((viewport2.wid >> 1) + 100 : Float) >= (var54 < 0.0 ? -var54 : var54)) {
+        var _abs54: Float = var54 < 0.0 ? -var54 : var54;
+        if (((viewport2.wid >> 1) + 100 : Float) >= _abs54) {
             var var72: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
             var19 = (var72 < 0.0 ? -var72 : var72) <= ((viewport2.hei >> 1) + 100 : Float);
         } else {

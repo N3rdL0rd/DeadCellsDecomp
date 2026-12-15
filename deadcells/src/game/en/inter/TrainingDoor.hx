@@ -199,7 +199,7 @@ class TrainingDoor extends en.Interactive {
         super.onActivate(by, longPress);
         if (this.isOpen) {
             Audio.ME.stopMusic(cast 1);
-            (new UseZDoor(by, this, __anon_24779)).onDisposeCb = function() {
+            (new UseZDoor(by, this, function() {})).onDisposeCb = function() {
         var var5: LaunchMode;
         Main.ME.writeSave();
         var var14: Main = Main.ME;

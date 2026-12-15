@@ -319,7 +319,7 @@ class BossRushDoor extends en.Interactive {
             }
         } else {
             Audio.ME.stopMusic(cast 1);
-            (new UseBRDoor(by, this, __anon_25113)).onDisposeCb = function() {
+            (new UseBRDoor(by, this, function() {})).onDisposeCb = function() {
         Main.ME.writeSave();
         var length: tool.bossRush.BossRushModeLength = tool.bossRush.BossRushModeLength.Short;
         var difficulty: tool.bossRush.BossRushModeDifficulty = tool.bossRush.BossRushModeDifficulty.Simple;

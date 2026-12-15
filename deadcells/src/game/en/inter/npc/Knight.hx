@@ -201,28 +201,28 @@ class Knight extends en.inter.Npc {
                 gc.cm.__beginNewQueue();
                 gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
-                gc.cm.__add(__anon_25761, 0, "");
-                gc.cm.__add(__anon_25762, 100, null);
+                gc.cm.__add(function() {}, 0, "");
+                gc.cm.__add(function() {}, 100, null);
                 gc.cm.__add(() -> this.h.lookAt(this), 0, null);
-                gc.cm.__add(__anon_25764, 300, null);
+                gc.cm.__add(function() {}, 300, null);
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne seriez pas le prisonnier décapité, vous ?", null), null, null, null), 0, null);
-                gc.cm.__add(__anon_25766, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeSay(), 0, null);
-                gc.cm.__add(__anon_25768, 150, null);
-                gc.cm.__add(() -> this.h.spr.get_anim().play("me", null, null), 0, null);
-                gc.cm.__add(__anon_25770, 1000, null);
-                gc.cm.__add(() -> this.h.spr.get_anim().play("yes", null, null), 0, null);
-                gc.cm.__add(__anon_25772, 1250, null);
+                gc.cm.__add(function() {}, 150, null);
+                gc.cm.__add(function() { this.h.spr.get_anim().play("me", null, null); }, 0, null);
+                gc.cm.__add(function() {}, 1000, null);
+                gc.cm.__add(function() { this.h.spr.get_anim().play("yes", null, null); }, 0, null);
+                gc.cm.__add(function() {}, 1250, null);
                 gc.cm.__add(() -> this.say("...", null, null, null), 0, null);
-                gc.cm.__add(__anon_25774, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez perdu votre langue ?", null), null, null, null), 0, null);
-                gc.cm.__add(__anon_25776, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.", null), 12589080, null, null), 0, null);
-                gc.cm.__add(__anon_25778, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(__anon_25780, 400, null);
+                gc.cm.__add(function() {}, 400, null);
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Cela doit être étrange de revenir d'entre les morts.", null), null, null, null), 0, null);
-                gc.cm.__add(__anon_25782, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc.cm.__add(function() {
         var play2: AnimManager = this.h.spr.get_anim().play("what", null, null);
@@ -230,50 +230,50 @@ class Knight extends en.inter.Npc {
             play2.stack[play2.stack.length - 1].speed = 1.5;
         }
     }, 0, null);
-                gc.cm.__add(__anon_25785, 600, null);
+                gc.cm.__add(function() {}, 600, null);
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez sûrement remarqué non ?", null), null, null, null), 0, null);
-                gc.cm.__add(__anon_25787, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(__anon_25789, 200, null);
+                gc.cm.__add(function() {}, 200, null);
                 gc.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc.cm.__add(__anon_25791, 600, null);
+                gc.cm.__add(function() {}, 600, null);
                 gc.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc.cm.__add(__anon_25793, 200, null);
+                gc.cm.__add(function() {}, 200, null);
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne pouvez plus mourir.", null), 12589080, null, null), 0, null);
-                gc.cm.__add(__anon_25795, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ignore pourquoi...", null), null, null, null), 0, null);
-                gc.cm.__add(__anon_25797, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...", null), null, null, null), 0, null);
-                gc.cm.__add(__anon_25799, 0, "");
+                gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add((__anon_25801).bind(__ClosureCtx_11316.Ctx(this, gc)), 0, null);
-                gc.cm.__add(__anon_25803, 0, "anim");
+                gc.cm.__add(() -> __anon_25801(__ClosureCtx_11316.Ctx(this, gc)), 0, null);
+                gc.cm.__add(function() {}, 0, "anim");
                 gc.cm.__add(() -> onComplete(), 0, null);
-                gc.cm.__add(() -> gc.destroyed = true, 0, null);
+                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
                 gc.onSkip = onComplete;
             case 1:
                 var gc1: GameCinematic = new GameCinematic();
                 gc1.cm.__beginNewQueue();
                 gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc1.cm.__add(() -> gc1.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
-                gc1.cm.__add(__anon_25808, 0, "");
-                gc1.cm.__add(__anon_25809, 100, null);
+                gc1.cm.__add(function() {}, 0, "");
+                gc1.cm.__add(function() {}, 100, null);
                 gc1.cm.__add(() -> this.h.lookAt(this), 0, null);
-                gc1.cm.__add(__anon_25811, 200, null);
+                gc1.cm.__add(function() {}, 200, null);
                 gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Déjà de retour ?", null), null, null, null), 0, null);
-                gc1.cm.__add(__anon_25813, 0, "");
+                gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca n'a pas l'air de s'être très bien passé pour vous on dirait.", null), null, null, null), 0, null);
-                gc1.cm.__add(__anon_25815, 0, "");
+                gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc1.cm.__add(__anon_25817, 100, null);
-                gc1.cm.__add(() -> this.h.spr.get_anim().play("no", null, null), 0, null);
-                gc1.cm.__add(__anon_25819, 1500, null);
+                gc1.cm.__add(function() {}, 100, null);
+                gc1.cm.__add(function() { this.h.spr.get_anim().play("no", null, null); }, 0, null);
+                gc1.cm.__add(function() {}, 1500, null);
                 gc1.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc1.cm.__add(__anon_25821, 1200, null);
+                gc1.cm.__add(function() {}, 1200, null);
                 gc1.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc1.cm.__add(__anon_25823, 600, null);
+                gc1.cm.__add(function() {}, 600, null);
                 gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez remarqué que tout semble différent à chaque fois ?", null), null, null, null), 0, null);
-                gc1.cm.__add(__anon_25825, 0, "");
+                gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc1.cm.__add(function() {
         var arg0H: en.Hero = this.h;
@@ -283,7 +283,7 @@ class Knight extends en.inter.Npc {
         }
         arg0H.dir = var8;
     }, 0, null);
-                gc1.cm.__add(__anon_25828, 700, null);
+                gc1.cm.__add(function() {}, 700, null);
                 gc1.cm.__add(function() {
         var arg0H: en.Hero = this.h;
         var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
@@ -292,70 +292,70 @@ class Knight extends en.inter.Npc {
         }
         arg0H.dir = var8;
     }, 0, null);
-                gc1.cm.__add(__anon_25830, 500, null);
+                gc1.cm.__add(function() {}, 500, null);
                 gc1.cm.__add(function() {
         var play2: AnimManager = this.h.spr.get_anim().play("what", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 1.5;
         }
     }, 0, null);
-                gc1.cm.__add(__anon_25832, 600, null);
+                gc1.cm.__add(function() {}, 600, null);
                 gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "On croirait presque que cette île est vivante.", null), 12589080, null, null), 0, null);
-                gc1.cm.__add(__anon_25834, 0, "");
+                gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "C'est ridicule, n'est-ce pas ?", null), null, null, null), 0, null);
-                gc1.cm.__add(__anon_25836, 0, "");
+                gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> onComplete(), 0, null);
-                gc1.cm.__add(() -> gc1.destroyed = true, 0, null);
+                gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
                 gc1.onSkip = onComplete;
             case 2:
                 var gc2: GameCinematic = new GameCinematic();
                 gc2.cm.__beginNewQueue();
                 gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc2.cm.__add(() -> gc2.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 2.4, this.dir, 2.0, null), 0, null);
-                gc2.cm.__add(__anon_25841, 0, "");
-                gc2.cm.__add(__anon_25842, 100, null);
+                gc2.cm.__add(function() {}, 0, "");
+                gc2.cm.__add(function() {}, 100, null);
                 gc2.cm.__add(() -> this.h.lookAt(this), 0, null);
-                gc2.cm.__add(__anon_25844, 100, null);
+                gc2.cm.__add(function() {}, 100, null);
                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Drôle d'endroit, tout de même.", null), null, null, null), 0, null);
-                gc2.cm.__add(__anon_25846, 0, "");
+                gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca sera sûrement très joli, quand toutes ces flasques seront remplies avec l'aide du Collecteur.", null), null, null, null), 0, null);
-                gc2.cm.__add(__anon_25848, 0, "");
-                gc2.cm.__add(__anon_25849, 100, null);
+                gc2.cm.__add(function() {}, 0, "");
+                gc2.cm.__add(function() {}, 100, null);
                 gc2.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc2.cm.__add(__anon_25851, 200, null);
-                gc2.cm.__add(() -> this.h.spr.get_anim().play("yes", null, null), 0, null);
-                gc2.cm.__add(__anon_25853, 1200, null);
+                gc2.cm.__add(function() {}, 200, null);
+                gc2.cm.__add(function() { this.h.spr.get_anim().play("yes", null, null); }, 0, null);
+                gc2.cm.__add(function() {}, 1200, null);
                 gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc2.cm.__add(__anon_25855, 300, null);
+                gc2.cm.__add(function() {}, 300, null);
                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous y travaillez, n'est-ce pas ?", null), null, null, null), 0, null);
-                gc2.cm.__add(__anon_25857, 0, "");
+                gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc2.cm.__add(__anon_25859, 100, null);
+                gc2.cm.__add(function() {}, 100, null);
                 gc2.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc2.cm.__add(__anon_25861, 700, null);
+                gc2.cm.__add(function() {}, 700, null);
                 gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc2.cm.__add(__anon_25863, 100, null);
+                gc2.cm.__add(function() {}, 100, null);
                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ah, oui... Evidemment que vous y travaillez.", null), null, null, null), 0, null);
-                gc2.cm.__add(__anon_25865, 0, "");
+                gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc2.cm.__add(__anon_25867, 500, null);
+                gc2.cm.__add(function() {}, 500, null);
                 gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Comme tous les autres.", null), null, null, null), 0, null);
-                gc2.cm.__add(__anon_25869, 0, "");
+                gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc2.cm.__add(() -> this.h.spr.get_anim().play("what", null, null), 0, null);
-                gc2.cm.__add(__anon_25872, 1000, null);
+                gc2.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
+                gc2.cm.__add(function() {}, 1000, null);
                 gc2.cm.__add(() -> onComplete(), 0, null);
-                gc2.cm.__add(() -> gc2.destroyed = true, 0, null);
+                gc2.cm.__add(function() { gc2.destroyed = true; }, 0, null);
                 gc2.onSkip = onComplete;
             case 3:
                 var gc3: GameCinematic = new GameCinematic();
                 gc3.cm.__beginNewQueue();
                 gc3.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, 2.0, null), 0, null);
-                gc3.cm.__add(__anon_25877, 0, "");
-                gc3.cm.__add(__anon_25878, 100, null);
+                gc3.cm.__add(function() {}, 0, "");
+                gc3.cm.__add(function() {}, 100, null);
                 gc3.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
-                gc3.cm.__add(__anon_25880, 500, null);
+                gc3.cm.__add(function() {}, 500, null);
                 gc3.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
@@ -401,10 +401,10 @@ class Knight extends en.inter.Npc {
             }
         }
     }, 0, null);
-                gc3.cm.__add(__anon_25882, 0, "");
+                gc3.cm.__add(function() {}, 0, "");
                 gc3.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc3.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
-                gc3.cm.__add(__anon_25885, 600, null);
+                gc3.cm.__add(function() {}, 600, null);
                 gc3.cm.__add(function() {
         var arg0H: en.Hero = this.h;
         var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
@@ -413,7 +413,7 @@ class Knight extends en.inter.Npc {
         }
         arg0H.dir = var8;
     }, 0, null);
-                gc3.cm.__add(__anon_25887, 500, null);
+                gc3.cm.__add(function() {}, 500, null);
                 gc3.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
@@ -459,7 +459,7 @@ class Knight extends en.inter.Npc {
             }
         }
     }, 0, null);
-                gc3.cm.__add(__anon_25889, 0, "");
+                gc3.cm.__add(function() {}, 0, "");
                 gc3.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc3.cm.__add(function() {
         var arg0H: en.Hero = this.h;
@@ -469,13 +469,13 @@ class Knight extends en.inter.Npc {
         }
         arg0H.dir = var8;
     }, 0, null);
-                gc3.cm.__add(__anon_25892, 700, null);
-                gc3.cm.__add(() -> this.h.spr.get_anim().play("what", null, null), 0, null);
-                gc3.cm.__add(__anon_25894, 1500, null);
+                gc3.cm.__add(function() {}, 700, null);
+                gc3.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
+                gc3.cm.__add(function() {}, 1500, null);
                 gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24, -this.dir, 2.0, null), 0, null);
-                gc3.cm.__add(__anon_25896, 0, "");
-                gc3.cm.__add(() -> this.h.spr.get_anim().play("kickChest", null, null), 0, null);
-                gc3.cm.__add(__anon_25898, 600, null);
+                gc3.cm.__add(function() {}, 0, "");
+                gc3.cm.__add(function() { this.h.spr.get_anim().play("kickChest", null, null); }, 0, null);
+                gc3.cm.__add(function() {}, 600, null);
                 gc3.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null), 0, null);
                 gc3.cm.__add(() -> this._level.fx.footKick(this.h), 0, null);
                 gc3.cm.__add(() -> this.h.bump(this.dir * 0.1, 0.0, null), 0, null);
@@ -493,7 +493,7 @@ class Knight extends en.inter.Npc {
         this._level.fx.customMask(7628340, cast(var2, Float), 0.04, cast(h2, Float), cast(h2, Float) * 1.5, null);
     }, 0, null);
                 gc3.cm.__add(() -> this.dropLoot(), 0, null);
-                gc3.cm.__add(__anon_25906, 800, null);
+                gc3.cm.__add(function() {}, 800, null);
                 gc3.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
@@ -539,10 +539,10 @@ class Knight extends en.inter.Npc {
             }
         }
     }, 0, null);
-                gc3.cm.__add(__anon_25908, 0, "");
+                gc3.cm.__add(function() {}, 0, "");
                 gc3.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc3.cm.__add(() -> onComplete(), 0, null);
-                gc3.cm.__add(() -> gc3.destroyed = true, 0, null);
+                gc3.cm.__add(function() { gc3.destroyed = true; }, 0, null);
                 gc3.onSkip = () -> {
         this.dropLoot();
         onComplete();
@@ -553,10 +553,10 @@ class Knight extends en.inter.Npc {
                 gc4.cm.__beginNewQueue();
                 gc4.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc4.cm.__add(() -> gc4.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.6, -this.dir, 2.0, null), 0, null);
-                gc4.cm.__add(__anon_25915, 0, "");
-                gc4.cm.__add(__anon_25916, 100, null);
+                gc4.cm.__add(function() {}, 0, "");
+                gc4.cm.__add(function() {}, 100, null);
                 gc4.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
-                gc4.cm.__add(__anon_25918, 500, null);
+                gc4.cm.__add(function() {}, 500, null);
                 gc4.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
@@ -602,7 +602,7 @@ class Knight extends en.inter.Npc {
             }
         }
     }, 0, null);
-                gc4.cm.__add(__anon_25920, 0, "");
+                gc4.cm.__add(function() {}, 0, "");
                 gc4.cm.__add(() -> this.closeAllSays(), 0, null);
                 if (this._level == null) {
                     var35 = null;
@@ -613,9 +613,9 @@ class Knight extends en.inter.Npc {
                     gc4.cm.__add(() -> (new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword")).init(), 0, null);
                 }
                 gc4.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
-                gc4.cm.__add(__anon_25924, 600, null);
+                gc4.cm.__add(function() {}, 600, null);
                 gc4.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
-                gc4.cm.__add(() -> gc4.destroyed = true, 0, null);
+                gc4.cm.__add(function() { gc4.destroyed = true; }, 0, null);
         }
         var cd8: tool.Cooldown = this.cd;
         var var820: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;

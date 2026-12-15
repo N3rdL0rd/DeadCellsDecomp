@@ -523,7 +523,7 @@ class PressurePlate extends en.Interactive {
                     all1.push(var34);
                 }
             }
-            toggleAt = (__anon_24341).bind(all1, _);
+            toggleAt = (__lam0: Int) -> __anon_24341(all1, __lam0);
             x = pe1.cx + 1;
             while (toggleAt(x)) {
                 x++;

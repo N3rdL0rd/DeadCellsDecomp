@@ -163,7 +163,7 @@ class TriggerTorch extends en.Deco {
         }
         e.padding = 50;
         e.tickS = 0.3;
-        e.onUpdate = (__anon_22619).bind(__ClosureCtx_9109.Ctx(fx.torchFlame, e.x, e.y));
+        e.onUpdate = () -> __anon_22619(__ClosureCtx_9109.Ctx(fx.torchFlame, e.x, e.y));
     }
 
     public override function initGfx(): Void {

@@ -93,7 +93,7 @@ class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteracti
         var propsCount: Null<Int> = (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).props.count;
         for (i in 0...cast(propsCount, Int)) {
             parentDelayer = this.parent.delayer;
-            var27 = (__anon_22759).bind(__ClosureCtx_9191.Ctx(cx, cy, shootAng, i, this));
+            var27 = () -> __anon_22759(__ClosureCtx_9191.Ctx(cx, cy, shootAng, i, this));
             dataDookuInteraction = Data.dookuInteraction;
             byId2 = dataDookuInteraction.byId;
             get2 = dataDookuInteraction.byId.get(this.type);

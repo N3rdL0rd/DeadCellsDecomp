@@ -280,7 +280,7 @@ class WreckingBallHero extends en.Bullet {
         var43.setF64(0 << 3, var52);
         var sdr: Array<Float> = cast hl.types.ArrayBase.allocF64(var43, 1);
         var t: Array<Float> = [60.0 * (0.4 + Math.random() * 0.19999999999999996)];
-        this._level.game.createChildProcess((__anon_22284).bind(__ClosureCtx_8858.Ctx(s, sdx, sdy, sdr, t, this), _), function(_arg: Process) {
+        this._level.game.createChildProcess((__lam0: Process) -> __anon_22284(__ClosureCtx_8858.Ctx(s, sdx, sdy, sdr, t, this), __lam0), function(_arg: Process) {
         if (s != null && s.parent != null) {
             s.parent.removeChild(s);
         }

@@ -123,7 +123,7 @@ class BossRushNPC extends en.inter.Npc {
         } else {
             text = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_CONFIRMATION_QUIT", null);
         }
-        new Confirmation(null, text, doLoad, __anon_25394, null, null, null);
+        new Confirmation(null, text, doLoad, function() {}, null, null, null);
     }
 
     public function checkForCine(hero: en.Hero): Void {
