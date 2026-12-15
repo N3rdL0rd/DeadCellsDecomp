@@ -451,7 +451,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
                         }
                         e.bump(var77 * var78 * 0.5, 0.0, null);
                     }
-                    e.setAffectS(8, cast(this.itemInf.props.duration, Float), 0.0, null);
+                    e.setAffectS(8, cast(this.itemInf.props.duration, Float));
                 }
             }
         }

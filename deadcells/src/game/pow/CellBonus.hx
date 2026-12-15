@@ -59,7 +59,7 @@ class CellBonus extends Power {
             }
             var8 = item3._itemData;
         }
-        h.setAffectS(39, cast(var8.props.duration, Float), 0.0, null);
+        h.setAffectS(39, cast(var8.props.duration, Float));
         this.owner._level.fx.pickUpUpgrade(h, this.col, null);
         h.setHeadMode(tool.HeadMode.Electric(this.col, this.col), 0.5, null);
         var var64: Null<Float> = 0.2;

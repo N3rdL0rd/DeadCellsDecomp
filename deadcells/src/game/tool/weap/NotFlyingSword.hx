@@ -76,7 +76,7 @@ class NotFlyingSword extends tool.Cooldown.Weapon {
                 }
             }
             if (e.countAffect(127) < cast(this.itemInf.props.maxNumberOfMarks, Int)) {
-                e.setAffectS(127, cast(this.itemInf.props.duration, Float), 0.0, null);
+                e.setAffectS(127, cast(this.itemInf.props.duration, Float));
             }
             var isFullMark: Bool = e.countAffect(127) >= cast(this.itemInf.props.maxNumberOfMarks, Int);
             if (this.swordPet != null) {

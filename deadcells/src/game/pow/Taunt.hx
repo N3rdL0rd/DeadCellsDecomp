@@ -90,7 +90,7 @@ class Taunt extends Power {
             }
             var7 = item3._itemData;
         }
-        owner2.setAffectS(63, cast(var7.props.duration, Float), 0.0, null);
+        owner2.setAffectS(63, cast(var7.props.duration, Float));
         if (this.item == null) {
             var21 = null;
         } else {
@@ -617,7 +617,7 @@ class Taunt extends Power {
                 var11 = item3._itemData;
             }
             duration = super.getModifiedDuration(cast(var11.props.duration2, Float));
-            m.setAffectS(85, duration, 0.0, null);
+            m.setAffectS(85, duration);
             m.addAllAffixesFrom(this.item, duration);
             mCd = m.cd;
             var69 = Math.ffloor(duration * m.cd.baseFps * 1000.0) / 1000.0;

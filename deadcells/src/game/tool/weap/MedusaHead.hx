@@ -91,7 +91,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
             return;
         }
         b.bump(this_.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
-        b.setAffectS(46, cast(this.get_curSkillInf().props.duration, Float), 0.0, null);
+        b.setAffectS(46, cast(this.get_curSkillInf().props.duration, Float));
         this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_MedusaHead_Petrification.wav", hxd.res.Sound) : hxd.res.Sound), (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, null, null, null);
         return;
     };

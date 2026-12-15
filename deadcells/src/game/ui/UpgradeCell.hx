@@ -42,7 +42,7 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.proc = p.createChildProcess(null, null, null);
         this.proc.onUpdateCb = this.update;
         this.id = Std.random(999);
-        this.radius = Assets.gameElements.getTile("cytoplasm", 0, 0.0, 0.0, null).width;
+        this.radius = Assets.gameElements.getTile("cytoplasm", 0, (null : libs.heaps.slib.TileFlipMode)).width;
         var var15: Int = Color.brightnessInt(8060927, 0.2);
         this.coreColor = var15;
         if (colorOverride == null) {

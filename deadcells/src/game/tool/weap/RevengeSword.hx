@@ -168,9 +168,9 @@ class RevengeSword extends tool.Cooldown.Weapon {
         atk.setTag(2, this.cd.fastCheck.exists(1272971264) || this.owner.curseCounter > 0);
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && super.get_curSkillInf().props.bump != null) {
-            e.setAffectS(17, 3.0, 0.0, null);
-            e.setAffectS(9, 0.25, 0.0, null);
-            e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(43, 1, 2, null), 0.0, null);
+            e.setAffectS(17, 3.0);
+            e.setAffectS(9, 0.25);
+            e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(43, 1, 2, null));
             e.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, -0.2, null);
         }
     }

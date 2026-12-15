@@ -708,7 +708,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     }
                 }
             case 92:
-                e.setAffectS(15, 0.4, 0.0, null);
+                e.setAffectS(15, 0.4);
                 var eCd4: tool.Cooldown = e.cd;
                 var var148: Int = 348127232 | (this.a & 2097151);
                 var26 = Math.ffloor(0.2 * e.cd.baseFps * 1000.0);

@@ -205,7 +205,7 @@ class QueenArena extends BiomeDisp {
                 this.frontInf = inf;
                 this.sbFireFront = spriteBatch;
             }
-            var width: Float = fxLevelFire.getTile(inf.tileName, 0, 0.0, 0.0, null).width * cast(inf.scaling.scaleX, Float) / cast(inf.fill.densityX, Float);
+            var width: Float = fxLevelFire.getTile(inf.tileName, 0, (null : libs.heaps.slib.TileFlipMode)).width * cast(inf.scaling.scaleX, Float) / cast(inf.fill.densityX, Float);
             var parallax_Bounds: h2d.col.Bounds = parallax_.bounds;
             var parallax_Bounds2: h2d.col.Bounds = parallax_.bounds;
             var boundsWidth: Float = (parallax_Bounds.xMax - parallax_Bounds.xMin) * cast(inf.fill.toX, Float) - (parallax_Bounds2.xMax - parallax_Bounds2.xMin) * cast(inf.fill.fromX, Float);
@@ -607,7 +607,7 @@ class QueenArena extends BiomeDisp {
                     var80 += rnd(0.0, 15.0, var84);
                     var81 = y1;
                     var81 -= rnd(30.0, 35.0);
-                    p = fx.allocExternal(sbFireFront, tile2, var80, var81, false, null);
+                    p = fx.allocExternal(sbFireFront, tile2, var80, var81, (null : { var __alloc: Int; }));
                     frontInfColor = cast(frontInf.color, Int);
                     var81 = 16777215 >>> 16;
                     var170 = frontInfColor >>> 16;
@@ -654,7 +654,7 @@ class QueenArena extends BiomeDisp {
                     var107 = true;
                     var236 = new hl.Ref(var107);
                     var81 = rnd(0.0, 4.0, var107);
-                    p = fx.allocExternal(fxBgDisplaceSb, t, rx + var81, ry - rnd(50.0, 75.0), false, null);
+                    p = fx.allocExternal(fxBgDisplaceSb, t, rx + var81, ry - rnd(50.0, 75.0), (null : { var __alloc: Int; }));
                     p.setFadeS(rnd(0.07, 0.09), 0.5, 0.5);
                     p.rotation = rnd(0.0, 6.28);
                     var108 = true;
@@ -726,7 +726,7 @@ class QueenArena extends BiomeDisp {
                 x = rnd(0.0, width * 0.5, var9);
                 y = rnd(0.0, height);
                 id = inf.tileName;
-                p = fx.allocExternal(sb, fx.getTile(id, inf.pivotX, inf.pivotY), x, y, false, null);
+                p = fx.allocExternal(sb, fx.getTile(id, inf.pivotX, inf.pivotY), x, y, (null : { var __alloc: Int; }));
                 var81 = rnd(0.5, 1.0);
                 p.setScale(var81);
                 p.a = rnd(0.4, 0.7);

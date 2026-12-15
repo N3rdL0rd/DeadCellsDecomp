@@ -89,7 +89,7 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
             var11 -= (switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).hei * 0.5;
             fx2.bloodHitFree(var27 * 24.0, var11, (switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).dir);
             b.bump((switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).dir * cast((switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).get_curSkillInf().props.bump, Float), 0.0, null);
-            b.setAffectS(8, cast((switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).get_curSkillInf().props.duration, Float) * b.getDiminishingFactor(23, 1, 5, null), 0.0, null);
+            b.setAffectS(8, cast((switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).get_curSkillInf().props.duration, Float) * b.getDiminishingFactor(23, 1, 5, null));
             var propsDuration: Float = cast((switch (inf) { case __ClosureCtx_22738.Ctx(__param, _, _): __param; }).props.duration, Float);
             var11 = Const.scaleHeroValueToTier((switch (inf) { case __ClosureCtx_22738.Ctx(__param, _, _): __param; }).props.dps, (switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).owner.getRelevantTierFor((switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).item));
             var11 *= 1.0 + (switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).item.getDamageBonus();

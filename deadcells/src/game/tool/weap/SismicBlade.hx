@@ -162,7 +162,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
             var25 = false;
         }
         if (var25) {
-            e.setAffectS(15, cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e.getDiminishingFactor(47, 8, 20, null)), 0.0, null);
+            e.setAffectS(15, cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e.getDiminishingFactor(47, 8, 20, null)));
         }
     }
 
@@ -360,7 +360,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                         tool.atk.AttackUtils.hit(a, e1);
                         if (a.isSuccess()) {
                             var349 = cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e1.getDiminishingFactor(47, 8, 20, null));
-                            e1.setAffectS(15, var349, 0.0, null);
+                            e1.setAffectS(15, var349);
                         }
                     }
                 }

@@ -55,7 +55,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var var78: LevelMap;
         var var80: Int;
         var var81: Int;
-        e.setAffectS(9, e.getDiminishingFactor(30, 10, 30, null) * 0.06, 0.0, null);
+        e.setAffectS(9, e.getDiminishingFactor(30, 10, 30, null) * 0.06);
         var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
         if (propsBump > 0.0) {
             var var40: Float = b.dir * cast(this.get_curSkillInf().props.bump, Float);

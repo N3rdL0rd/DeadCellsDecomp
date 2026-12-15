@@ -14,8 +14,8 @@ class BumpShield extends tool.weap.BaseShield {
         super.onShieldCounterSuccessful(sourceAtk, fullParry);
         var sourceAtkSource: Entity = sourceAtk.source;
         var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
-        sourceAtkSource.setAffectS(8, propsDuration * (fullParry ? 1.0 : 0.35), 0.0, null);
-        sourceAtk.source.setAffectS(17, 3.0, 0.0, null);
+        sourceAtkSource.setAffectS(8, propsDuration * (fullParry ? 1.0 : 0.35));
+        sourceAtk.source.setAffectS(17, 3.0);
         if (this.item.hasAffix("SuperBump")) {
             var sourceAtkSource2: Entity = sourceAtk.source;
             var ownerDir: Int = this.owner.dir;

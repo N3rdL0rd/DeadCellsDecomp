@@ -403,7 +403,7 @@ class ExtraHeal extends Power {
                 var44 = item7._itemData;
             }
             owner3.setAffectS(120, duration, var44.props.prct2, null);
-            this.owner.setAffectS(77, duration, 0.0, null);
+            this.owner.setAffectS(77, duration);
             var owner4: Entity = this.owner;
             if (this.item == null) {
                 var46 = null;
@@ -444,7 +444,7 @@ class ExtraHeal extends Power {
                 }
                 var46 = item8._itemData;
             }
-            owner4.setAffectS(28, cast(var46.props.duration2, Float), 0.0, null);
+            owner4.setAffectS(28, cast(var46.props.duration2, Float));
             var anim: AnimManager = this.owner.spr.get_anim();
             var secToFrames2: Float = super.secToFrames(0.2);
             if (secToFrames2 > 0.0) {

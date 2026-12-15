@@ -1501,7 +1501,7 @@ class Shockwave extends Power {
                 tool.atk.AttackUtils.hit(a, e11);
                 var56 = a.isSuccess();
                 if (var56) {
-                    e11.setAffectS(17, 5.0, 0.0, null);
+                    e11.setAffectS(17, 5.0);
                     if (this.item == null) {
                         var108 = null;
                     } else {
@@ -1545,7 +1545,7 @@ class Shockwave extends Power {
                     props5 = var108.props;
                     propsDuration = cast(var108.props.duration, Float);
                     diminishingFactor = e11.getDiminishingFactor(22, 3, 10, null);
-                    e11.setAffectS(8, propsDuration * diminishingFactor, 0.0, null);
+                    e11.setAffectS(8, propsDuration * diminishingFactor);
                     if (this.item == null) {
                         var109 = null;
                     } else {

@@ -23,7 +23,7 @@ class HeartCounter extends h2d.Layers {
 
     public function new(p: h2d.Object<Dynamic>, ctrlBg: Bool = true) {
         super(p);
-        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", 0, 0.0, 0.0, null), 2, 2, null);
+        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", 0, (null : libs.heaps.slib.TileFlipMode)), 2, 2, null);
         super.addChildAt(this.bg, HeartCounter.DP_BG);
         this.setIcon();
         this.setCount(0);
@@ -37,7 +37,7 @@ class HeartCounter extends h2d.Layers {
                 icon2.parent.removeChild(icon2);
             }
         }
-        var tile: h2d.Tile = Assets.gameElements.getTile("RichterHeart", 0, 0.0, 0.0, null);
+        var tile: h2d.Tile = Assets.gameElements.getTile("RichterHeart", 0, (null : libs.heaps.slib.TileFlipMode));
         tile.dx = -Std.int(0.5 * tile.width);
         tile.dy = -Std.int(0.5 * tile.height);
         this.icon = new h2d.Bitmap(tile, null);

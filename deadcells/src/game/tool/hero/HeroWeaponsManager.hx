@@ -1069,7 +1069,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                 var635 = false;
             }
             if (var635 && w.wInfos.allowCrouch) {
-                this.hero.setAffectS(0, 0.05, 0.0, null);
+                this.hero.setAffectS(0, 0.05);
             } else {
                 this.hero.removeAllAffects(0);
             }

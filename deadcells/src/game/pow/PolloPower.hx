@@ -77,8 +77,8 @@ class PolloPower extends Entity {
         this.pHero.visible = false;
         this.pHero.hasGravity = false;
         this.pHero.heroHead.heroHasHead = false;
-        this.pHero.setAffectS(5, cast(this.baseInf.props.duration, Float), 0.0, null);
-        this.pHero.setAffectS(13, cast(this.baseInf.props.duration, Float), 0.0, null);
+        this.pHero.setAffectS(5, cast(this.baseInf.props.duration, Float));
+        this.pHero.setAffectS(13, cast(this.baseInf.props.duration, Float));
         this.pHero.disableRepellingForS(cast(this.baseInf.props.duration, Float), null);
         var cd2: tool.Cooldown = this.cd;
         var var61: Float = Math.ffloor(cast(this.baseInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
@@ -202,7 +202,7 @@ class PolloPower extends Entity {
         this.pHero.hasGravity = true;
         if (this.pHero.affects[124].length > 0) {
             this.pHero.initIceClones();
-            this.pHero.setAffectS(23, this.pHero.getHighestAffectDurationS(23), 0.0, null);
+            this.pHero.setAffectS(23, this.pHero.getHighestAffectDurationS(23));
             var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; } = null;
             for (c_it in this.iceClones) {
                 c = c_it;
@@ -289,7 +289,7 @@ class PolloPower extends Entity {
             var18 = false;
         }
         return var18 && this.dir != 0 && this.dx != 0.0;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("chicken_jump", 3, null, function(): Bool {
         var var2: LevelMap;
         var var24: LevelMap;
@@ -361,15 +361,15 @@ class PolloPower extends Entity {
             var18 = false;
         }
         return !var18;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("chicken_idle", 0, 0.6, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("chicken_idle", 0, 0.6, null);
         if (this.pHero == null) {
             this.pHero = this._level.game.hero;
         }
         if (this.pHero.affects[124].length > 0) {
             super.initIceClones();
             this.pHero.removeAllAffects(23);
-            super.setAffectS(23, this.pHero.getHighestAffectDurationS(23), 0.0, null);
+            super.setAffectS(23, this.pHero.getHighestAffectDurationS(23));
             var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; } = null;
             for (c_it in this.iceClones) {
                 c = c_it;
@@ -1007,7 +1007,7 @@ class PolloPower extends Entity {
         } else {
             var54 = get2.frames;
         }
-        pHero2.setAffectS(5, var54 / this.pHero.cd.baseFps, 0.0, null);
+        pHero2.setAffectS(5, var54 / this.pHero.cd.baseFps);
         if (heroAtk.isSuccess() && a.isSuccess()) {
             this._level.fx.chickenHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
             this._level.lAudio.playEventAt(this.hitSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

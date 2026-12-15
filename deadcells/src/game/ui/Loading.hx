@@ -177,7 +177,7 @@ class Loading extends h2d.Layers {
             throw "Cannot access tile when there is multiple pages";
         }
         this.tgCorners = new h2d.TileGroup(assetsUi.pages[0], this.lvlContent);
-        var t: h2d.Tile = Assets.ui.getTile("gradientCorner", 0, 0.0, 0.0, null);
+        var t: h2d.Tile = Assets.ui.getTile("gradientCorner", 0, (null : libs.heaps.slib.TileFlipMode));
         this.cornerTile = t;
         var tgCorners2: h2d.TileGroup = this.tgCorners;
         tgCorners2.content.addTransform(0, 0, 1.0, 1.0, 0.0, tgCorners2.curColor, t);

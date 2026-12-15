@@ -98,7 +98,7 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         if (this.stunS == 0.0) {
             return;
         }
-        e.setAffectS(8, this.stunS, 0.0, null);
+        e.setAffectS(8, this.stunS);
     }
 
     public function getEntitiesFromTarget(target: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }): Array<Entity> {

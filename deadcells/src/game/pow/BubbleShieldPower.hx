@@ -187,7 +187,7 @@ class BubbleShieldPower extends Power {
             } else {
                 t = _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)];
             }
-            p = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, false, null);
+            p = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, (null : { var __alloc: Int; }));
             var203 = 16777215 >>> 16;
             var207 = ((c >>> 16) - var203) * 1.0;
             var208 = var203 + var207;
@@ -338,9 +338,9 @@ class BubbleShieldPower extends Power {
         var kind2: tool.InventItemKind;
         var var15: String = "";
         super.setDurationS(duration);
-        (cast this.owner : en.Hero).setAffectS(13, duration, 0.0, null);
-        (cast this.owner : en.Hero).setAffectS(80, duration, 0.0, null);
-        (cast this.owner : en.Hero).setAffectS(4, duration, 0.0, null);
+        (cast this.owner : en.Hero).setAffectS(13, duration);
+        (cast this.owner : en.Hero).setAffectS(80, duration);
+        (cast this.owner : en.Hero).setAffectS(4, duration);
         var owner2: en.Hero = (cast this.owner : en.Hero);
         if (this.item == null) {
             var10 = null;
@@ -381,7 +381,7 @@ class BubbleShieldPower extends Power {
             }
             var10 = item3._itemData;
         }
-        owner2.setAffectS(29, duration + cast(var10.commonProps.deployTimer, Float), 0.0, null);
+        owner2.setAffectS(29, duration + cast(var10.commonProps.deployTimer, Float));
     }
 
     public override function onEnd(): Void {
@@ -1390,7 +1390,7 @@ class BubbleShieldPower extends Power {
             }
             var6 = item3._itemData;
         }
-        owner4.setAffectS(28, cast(var6.commonProps.deployTimer, Float), 0.0, null);
+        owner4.setAffectS(28, cast(var6.commonProps.deployTimer, Float));
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
         var sin: ((Float) -> Float) = Math.sin;
@@ -1541,7 +1541,7 @@ class BubbleShieldPower extends Power {
             var96 = var93[random2];
             var277 = cos(a1);
             var98 = sin(a1);
-            p = fx.allocTop(var96, x + var277 * r1, y + var98 * r1, false, null);
+            p = fx.allocTop(var96, x + var277 * r1, y + var98 * r1, (null : { var __alloc: Int; }));
             var286 = irnd(0, 2);
             if (var286 == 0) {
                 var288 = c0;
@@ -1587,7 +1587,7 @@ class BubbleShieldPower extends Power {
                 }
                 var399 = cos(a1);
                 var402 = sin(a1);
-                p = fx.allocTop(var389, x + var399 * r, y + var402 * r, false, null);
+                p = fx.allocTop(var389, x + var399 * r, y + var402 * r, (null : { var __alloc: Int; }));
                 var411 = irnd(0, 2);
                 if (var411 == 0) {
                     var413 = c01;
@@ -2165,7 +2165,7 @@ class BubbleShieldPower extends Power {
                     var1253 = item7._itemData;
                 }
                 var props2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; } = var1253.props;
-                e.setAffectS(8, cast(var1253.props.duration2, Float), 0.0, null);
+                e.setAffectS(8, cast(var1253.props.duration2, Float));
                 var owner9: Entity = this.owner;
                 if (this.item == null) {
                     var137 = null;
@@ -3457,7 +3457,7 @@ class BubbleShieldPower extends Power {
             var _assetsTiles: tool.FxTileCache = assetsFxTile;
             var _update: ((HParticle) -> Void) = this._killParticlesOnEndUpdate;
             rx *= 3.0;
-            var p: HParticle = fx.allocMid(_assetsTiles._fxShieldBubble[Std.random(_assetsTiles._fxShieldBubble.length)], x, y, false, null);
+            var p: HParticle = fx.allocMid(_assetsTiles._fxShieldBubble[Std.random(_assetsTiles._fxShieldBubble.length)], x, y, (null : { var __alloc: Int; }));
             var var161: Int = cast(color, Int);
             var var165: Float = 16777215 >>> 16;
             var var90: Float = var165 + ((var161 >>> 16) - var165) * 1.0;
@@ -3482,7 +3482,7 @@ class BubbleShieldPower extends Power {
                 } else {
                     t = _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)];
                 }
-                p = fx.allocMid(t, x + cos(a) * rx * 0.9 * sin(1.57 + time), y + sin(a) * ry * 0.9, false, null);
+                p = fx.allocMid(t, x + cos(a) * rx * 0.9 * sin(1.57 + time), y + sin(a) * ry * 0.9, (null : { var __alloc: Int; }));
                 var299 = cast(color, Int);
                 var303 = 16777215 >>> 16;
                 var306 = var299 >>> 16;
@@ -3634,7 +3634,7 @@ class BubbleShieldPower extends Power {
                     }
                     var28 = item4._itemData;
                 }
-                aSource4.setAffectS(8, cast(var28.props.duration2, Float), 0.0, null);
+                aSource4.setAffectS(8, cast(var28.props.duration2, Float));
             }
         }
         var var120: Null<Float> = 0.2;

@@ -618,7 +618,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 }
             }
         }
-        this.hero.setAffectS(11, 99999.0, 0.0, null);
+        this.hero.setAffectS(11, 99999.0);
         var hero3: en.Hero = this.hero;
         if (hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab) {
             this.hero.stopClimbing();
@@ -1210,7 +1210,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             return;
         }
         this.hero.removeAllAffects(11);
-        this.hero.setAffectS(63, 99999.0, 0.0, null);
+        this.hero.setAffectS(63, 99999.0);
         this.hero.enableRepelling();
         var high: Bool = height >= 1.0;
         var hasMeta: Bool = this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey");
@@ -2703,7 +2703,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 var1204 = false;
             }
             if (var1204) {
-                e2.setAffectS(16, 0.7, 0.0, null);
+                e2.setAffectS(16, 0.7);
                 var hero28: en.Hero = this.hero;
                 if (e2 == null) {
                     var1807 = hero28.dir;
@@ -2753,7 +2753,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     affect2 = skillInfosProps.affect;
                     affect3 = cast(skillInfosProps.affect, Float);
                     diminishingFactor = e2.getDiminishingFactor(9, 3, 6, null);
-                    e2.setAffectS(8, affect3 * diminishingFactor, 0.0, null);
+                    e2.setAffectS(8, affect3 * diminishingFactor);
                 }
             }
         }
@@ -2985,7 +2985,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 tool.atk.AttackUtils.createFromHeroAndHit(this.hero, 1, null, e1);
             }
         }
-        this.hero.setAffectS(67, 0.05, 0.0, null);
+        this.hero.setAffectS(67, 0.05);
         this.hero.heroSignals.diveAttackLandSignal.dispatch();
         super.end();
     }

@@ -165,7 +165,7 @@ class Consume {
         var ptsLength: Int = pts.length;
         for (i in 0...ptsLength) {
             pt = pts[i];
-            p = this.parts.alloc(this.batch, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("consumePart", 0, 0.0, 0.0, null)), Std.int(pt.x), Std.int(pt.y), false, null, null);
+            p = this.parts.alloc(this.batch, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("consumePart", 0, (null : libs.heaps.slib.TileFlipMode))), Std.int(pt.x), Std.int(pt.y), false, null, null);
             p.playAnimAndStop(Assets.fx, "consumePart", animationSpeed);
             pT = p.t;
             width2 = pT.width;

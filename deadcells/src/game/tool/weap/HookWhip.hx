@@ -105,7 +105,7 @@ class HookWhip extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             var t: Float = cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(41, 1, 2, null);
-            e.setAffectS(9, t, 0.0, null);
+            e.setAffectS(9, t);
             if (Std.is(e, en.Mob)) {
                 var22 = (cast e : en.Mob);
                 if (var22._infos == null) {

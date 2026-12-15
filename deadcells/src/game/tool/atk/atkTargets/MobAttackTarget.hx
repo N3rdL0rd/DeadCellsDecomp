@@ -235,11 +235,11 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl {
             }
             if (atk.hasAffix("FrostShield")) {
                 inf = Data.affix.byId.get("FrostShield");
-                (cast this.parent : en.Mob).setAffectS(23, cast(inf.props.duration, Float), 0.0, null);
+                (cast this.parent : en.Mob).setAffectS(23, cast(inf.props.duration, Float));
             }
             if (atk.hasAffix("StunShield")) {
                 inf = Data.affix.byId.get("StunShield");
-                (cast this.parent : en.Mob).setAffectS(8, cast(inf.props.duration, Float), 0.0, null);
+                (cast this.parent : en.Mob).setAffectS(8, cast(inf.props.duration, Float));
             }
         }
         if (atk.hitResult != HitResult.Miss && atk.hitResult != HitResult.Block && (atk.hasTag(18) || atk.source != null && Std.is(atk.source, en.Hero) && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && atk.dmgType == DamageType.Physical) {
@@ -278,16 +278,16 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl {
                     }
                     var191 = parent4._infos.props.directHitStunDuration;
                 }
-                parent9.setAffectS(8, cast(var191, Float) * f, 0.0, null);
+                parent9.setAffectS(8, cast(var191, Float) * f);
             }
         }
         if (atk.isSuccess()) {
             if (atk.hasAffix("HeavyStun")) {
-                (cast this.parent : en.Mob).setAffectS(8, cast((cast Data.affix.byId.get("HeavyStun") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float) * (cast this.parent : en.Mob).getDiminishingFactor(6, 5, 12, null), 0.0, null);
+                (cast this.parent : en.Mob).setAffectS(8, cast((cast Data.affix.byId.get("HeavyStun") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float) * (cast this.parent : en.Mob).getDiminishingFactor(6, 5, 12, null));
             }
             if (atk.hasAffix("RootOnHit")) {
                 var248 = cast((cast Data.affix.byId.get("RootOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float) * (cast this.parent : en.Mob).getDiminishingFactor(73, 5, 12, null);
-                (cast this.parent : en.Mob).setAffectS(15, var248, 0.0, null);
+                (cast this.parent : en.Mob).setAffectS(15, var248);
                 (cast this.parent : en.Mob)._level.fx.roots((cast this.parent : en.Mob), var248, 5290069);
             }
         }

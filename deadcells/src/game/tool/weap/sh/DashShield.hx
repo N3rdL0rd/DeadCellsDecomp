@@ -54,7 +54,7 @@ class DashShield extends tool.weap.BaseShield {
     }
 
     public function push(e: Entity): Void {
-        e.setAffectS(17, 3.0, 0.0, null);
+        e.setAffectS(17, 3.0);
         e.cancelVelocities();
         var ownerDir: Int = this.owner.dir;
         var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
@@ -2043,7 +2043,7 @@ class DashShield extends tool.weap.BaseShield {
                             owner13 = this.owner;
                             fx2.hitLines(var1500 * 24.0, var1506 * 24.0 - var1511, this.owner.dir, 8283087, null);
                             diminishingFactor = e2.getDiminishingFactor(45, 3, 10, null);
-                            e2.setAffectS(8, 0.1 * diminishingFactor, 0.0, null);
+                            e2.setAffectS(8, 0.1 * diminishingFactor);
                             dashingF2 = this.dashingF;
                             var1528 = this.dashingF * 0.7;
                             this.dashingF = var1528;

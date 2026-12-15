@@ -248,7 +248,7 @@ class ReplaceItemWithDual extends Process {
             hSprite2.smooth = null;
         }
         this.redCrossBis = hSprite2;
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.wrapper.addChild(this.selection);
         var var287: Null<Float> = 0.5;
         var var83: Null<Float> = 0.5;
@@ -340,7 +340,7 @@ class ReplaceItemWithDual extends Process {
         this.arrowRight = hSprite6;
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
-        var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, 0.0, 0.0, null);
+        var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
         var var115: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {

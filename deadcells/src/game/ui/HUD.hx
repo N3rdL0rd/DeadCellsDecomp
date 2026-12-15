@@ -181,7 +181,7 @@ class HUD extends Process {
         this.aboveMapFlow.set_verticalAlign(h2d.FlowAlign.Bottom);
         this.gameTime = new Text(this.aboveMapFlow, true, null, 1.0, null, null);
         this.gameTime.set_textAlign(h2d.Align.Right);
-        this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud", 0, 0.0, 0.0, null), null);
+        this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud", 0, (null : libs.heaps.slib.TileFlipMode)), null);
         this.bossCellCount.text.set_textColor(16412813);
         var bossCellCount3: Count = this.bossCellCount;
         var var260: Float = bossCellCount3.widTile * bossCellCount3.icon.scaleX;
@@ -225,11 +225,11 @@ class HUD extends Process {
         this.moneyFlowL.set_horizontalAlign(h2d.FlowAlign.Right);
         this.moneyFlowL.set_verticalAlign(h2d.FlowAlign.Middle);
         this.moneyFlowL.set_horizontalSpacing(20);
-        this.moneyCount = new Count(Assets.fx.getTile("iconGold", 0, 0.0, 0.0, null), this.moneyFlowL);
+        this.moneyCount = new Count(Assets.fx.getTile("iconGold", 0, (null : libs.heaps.slib.TileFlipMode)), this.moneyFlowL);
         var moneyCount2: Count = this.moneyCount;
         var get5: Int = cast(Text.COLORS.get("GO"), Int);
         moneyCount2.text.set_textColor(get5);
-        this.goldCombo = new Count(Assets.fx.getTile("goldSpeedTime", 0, 0.0, 0.0, null), this.moneyFlowL);
+        this.goldCombo = new Count(Assets.fx.getTile("goldSpeedTime", 0, (null : libs.heaps.slib.TileFlipMode)), this.moneyFlowL);
         var goldCombo2: Count = this.goldCombo;
         goldCombo2.posChanged = true;
         goldCombo2.scaleX *= 0.75;
@@ -238,15 +238,15 @@ class HUD extends Process {
         var goldCombo3: Count = this.goldCombo;
         var get6: Int = cast(Text.COLORS.get("LE"), Int);
         goldCombo3.text.set_textColor(get6);
-        this.debtCount = new Count(Assets.fx.getTile("deficit", 0, 0.0, 0.0, null), this.rightFlowL);
+        this.debtCount = new Count(Assets.fx.getTile("deficit", 0, (null : libs.heaps.slib.TileFlipMode)), this.rightFlowL);
         var debtCount2: Count = this.debtCount;
         var get7: Int = cast(Text.COLORS.get("LO"), Int);
         debtCount2.text.set_textColor(get7);
-        this.cellsCount = new Count(Assets.fx.getTile("iconCell", 0, 0.0, 0.0, null), this.rightFlowL);
+        this.cellsCount = new Count(Assets.fx.getTile("iconCell", 0, (null : libs.heaps.slib.TileFlipMode)), this.rightFlowL);
         var cellsCount2: Count = this.cellsCount;
         var get8: Int = cast(Text.COLORS.get("CE"), Int);
         cellsCount2.text.set_textColor(get8);
-        this.killCount = new Count(Assets.fx.getTile("iconPerfect0", 0, 0.0, 0.0, null), this.rightFlowL);
+        this.killCount = new Count(Assets.fx.getTile("iconPerfect0", 0, (null : libs.heaps.slib.TileFlipMode)), this.rightFlowL);
         this.keyStock = new h2d.Flow(this.rightFlowL);
         this.keyStock.set_horizontalSpacing(1);
         this.keyStock.set_verticalAlign(h2d.FlowAlign.Middle);
@@ -329,7 +329,7 @@ class HUD extends Process {
             this.skillBackpack = new Skill(null, this.leftFlowT, true, true);
         }
         this.skillBackpack.get_pixelScale = this.get_pixelScale;
-        var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, 0.0, 0.0, null);
+        var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
         backpackTile.dx = -Std.int(0.5 * backpackTile.width);
         backpackTile.dy = -Std.int(0.5 * backpackTile.height);
         this.skillBackpack.setCustomIcon(backpackTile);
@@ -811,7 +811,7 @@ class HUD extends Process {
             if (inv.getEquippedWeaponOn(i) != null && inv.getEquippedWeaponOn(i).isAffectedByTier(hero, tier)) {
                 var14 = this.skillWeapons[i];
                 var28 = new hl.NativeArray<h2d.Tile>(1);
-                var28[0] = Assets.gameElements.getTile("buffLow", 0, 0.0, 0.0, null);
+                var28[0] = Assets.gameElements.getTile("buffLow", 0, (null : libs.heaps.slib.TileFlipMode));
                 var14.showBuff(cast hl.types.ArrayObj.alloc(var28));
             }
         }
@@ -820,20 +820,20 @@ class HUD extends Process {
             if (inv.getActiveOn(i) != null && inv.getActiveOn(i).isAffectedByTier(hero, tier)) {
                 var39 = this.skillPowers[i];
                 var44 = new hl.NativeArray<h2d.Tile>(1);
-                var44[0] = Assets.gameElements.getTile("buffLow", 0, 0.0, 0.0, null);
+                var44[0] = Assets.gameElements.getTile("buffLow", 0, (null : libs.heaps.slib.TileFlipMode));
                 var39.showBuff(cast hl.types.ArrayObj.alloc(var44));
             }
         }
         if (inv.getBackpackWeapon() != null && inv.getBackpackWeapon().isAffectedByTier(hero, tier)) {
             var skillBackpack2: Skill = this.skillBackpack;
             var var61: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-            var61[0] = Assets.gameElements.getTile("buffLow", 0, 0.0, 0.0, null);
+            var61[0] = Assets.gameElements.getTile("buffLow", 0, (null : libs.heaps.slib.TileFlipMode));
             skillBackpack2.showBuff(cast hl.types.ArrayObj.alloc(var61));
         }
         if (Const.hasLifeUpgradeAtTier(tier, hero.getTierValueFromTierId(tier))) {
             var heroLifeBar2: LifeBar = this.heroLifeBar;
             var var76: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-            var76[0] = Assets.gameElements.getTile("buffLow", 0, 0.0, 0.0, null);
+            var76[0] = Assets.gameElements.getTile("buffLow", 0, (null : libs.heaps.slib.TileFlipMode));
             heroLifeBar2.showBuff(cast hl.types.ArrayObj.alloc(var76));
         }
     }
@@ -1279,7 +1279,7 @@ class HUD extends Process {
                 } else {
                     var18 = var44;
                 }
-                var13 = assetsUi.getTile(k, var18, 0.0, 0.0, null);
+                var13 = assetsUi.getTile(k, var18, (null : libs.heaps.slib.TileFlipMode));
             }
             skillPotion2.setIcon(var13);
         }
@@ -1389,11 +1389,11 @@ class HUD extends Process {
         this.cellsCount.setValue(hero.cells, false);
         var var139: Int = this.game.data.killCount;
         if (this.game.data.maxKillCount >= Std.int(Std.int(cast 60))) {
-            this.killCount.setIcon(Assets.fx.getTile("iconPerfect60", 0, 0.0, 0.0, null));
+            this.killCount.setIcon(Assets.fx.getTile("iconPerfect60", 0, (null : libs.heaps.slib.TileFlipMode)));
             this.killCount.onResize();
         } else {
             if (this.game.data.maxKillCount >= Std.int(Std.int(cast 60) * 0.5)) {
-                this.killCount.setIcon(Assets.fx.getTile("iconPerfect30", 0, 0.0, 0.0, null));
+                this.killCount.setIcon(Assets.fx.getTile("iconPerfect30", 0, (null : libs.heaps.slib.TileFlipMode)));
                 this.killCount.onResize();
             }
         }

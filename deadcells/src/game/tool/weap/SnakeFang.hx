@@ -656,8 +656,8 @@ class SnakeFang extends tool.Cooldown.Weapon {
         if (!var18) {
             tcy++;
         }
-        this.owner.setAffectS(13, super.get_curSkillInf().lockCtrlAfter, 0.0, null);
-        var t: h2d.Tile = this.owner.spr.lib.getTile(super.get_curSkillInf().animId, super.get_curSkillInf().hitFrame - 1, 0.0, 0.0, null).clone();
+        this.owner.setAffectS(13, super.get_curSkillInf().lockCtrlAfter);
+        var t: h2d.Tile = this.owner.spr.lib.getTile(super.get_curSkillInf().animId, super.get_curSkillInf().hitFrame - 1, (null : libs.heaps.slib.TileFlipMode)).clone();
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(t.height);
         var s: tool.OnionSkin = tool.OnionSkin.fromEntity(this.owner, null, super.get_curSkillInf().props.color, 1.0, cast 1);

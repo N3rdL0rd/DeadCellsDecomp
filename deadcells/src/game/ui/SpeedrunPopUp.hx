@@ -263,7 +263,7 @@ class SpeedrunPopUp extends Process {
             var40 = hxd.Window.getInstance().get_width();
         }
         fl_title.set_minWidth(fl_title.set_maxWidth(Std.int(var40 * this.lineWidth)));
-        this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud", 0, 0.0, 0.0, null), null);
+        this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud", 0, (null : libs.heaps.slib.TileFlipMode)), null);
         this.bossCellCount.text.set_textColor(16412813);
         fl_title.addChild(this.bossCellCount);
         fl_title.getProperties(this.bossCellCount).horizontalAlign = h2d.FlowAlign.Right;

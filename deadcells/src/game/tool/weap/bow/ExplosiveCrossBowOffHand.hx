@@ -133,7 +133,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
                 }
                 if (a.isSuccess()) {
                     var145 = cast(super.get_curSkillInf().props.duration, Float) * e1.getDiminishingFactor(26, 1, 3, null);
-                    e1.setAffectS(8, var145, 0.0, null);
+                    e1.setAffectS(8, var145);
                 }
             }
         }

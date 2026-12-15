@@ -886,7 +886,7 @@ class AreaShield extends tool.weap.BaseShield {
                     if (f > 0.0) {
                         curSkillInf3 = super.get_curSkillInf();
                         props4 = curSkillInf3.props;
-                        e1.setAffectS(8, f * cast(curSkillInf3.props.duration2, Float), 0.0, null);
+                        e1.setAffectS(8, f * cast(curSkillInf3.props.duration2, Float));
                     }
                     if (e1.life <= 0) {
                         areaEffectHasKilled = true;

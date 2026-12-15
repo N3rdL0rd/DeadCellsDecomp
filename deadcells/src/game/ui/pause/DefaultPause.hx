@@ -1252,7 +1252,7 @@ class DefaultPause extends Pause {
             if (pr.Game.ME.hero.inventory.hasWeaponInBackpack()) {
                 this.skillBackpack.useItem(item);
             }
-            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, 0.0, 0.0, null);
+            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
             backpackTile.dx = -Std.int(0.5 * backpackTile.width);
             backpackTile.dy = -Std.int(0.5 * backpackTile.height);
             this.skillBackpack.setCustomIcon(backpackTile);

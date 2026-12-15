@@ -45,7 +45,7 @@ class HealFlask extends tool.mainSkills.Heal {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = var9;
         }
-        this.hero.setAffectS(16, this.duration, 0.0, null);
+        this.hero.setAffectS(16, this.duration);
     }
 
     public override function onEnd(): Void {

@@ -88,7 +88,7 @@ class CustomItemManager extends Process {
         this.fbItems.set_verticalAlign(h2d.FlowAlign.Middle);
         this.fbItems.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.root.addChildAt(this.fbItems, 1);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
         var var49: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
         var49[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: () -> group != null };

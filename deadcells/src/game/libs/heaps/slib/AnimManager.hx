@@ -481,7 +481,7 @@ class AnimManager {
         return null;
     }
 
-    public function registerStateAnim(group: String, priority: Int, spd: Null<Float> = 1.0, condition: (Void -> Bool), loop: Bool = true, onEnd: (Void -> Void)): Void {
+    public function registerStateAnim(group: String, priority: Int, spd: Null<Float> = 1.0, condition: (Void -> Bool), loop: Bool = true, onEnd: (Void -> Void) = null): Void {
         var var15: ((Dynamic, Dynamic) -> Int);
         if (condition == null) {
             condition = () -> true;
@@ -1308,7 +1308,7 @@ class SpriteLib {
     }
 
     public function be_get(sb: h2d.SpriteBatch, k: String, f: Int = 0, xr: Float = 0.0, yr: Float = 0.0): h2d.SpriteBatch.BatchElement {
-        var e: h2d.SpriteBatch.BatchElement = new h2d.SpriteBatch.BatchElement(this.getTile(k, f, 0.0, 0.0, null));
+        var e: h2d.SpriteBatch.BatchElement = new h2d.SpriteBatch.BatchElement(this.getTile(k, f, (null : libs.heaps.slib.TileFlipMode)));
         var eT: h2d.Tile = e.t;
         eT.dx = -Std.int(xr * eT.width);
         eT.dy = -Std.int(yr * eT.height);

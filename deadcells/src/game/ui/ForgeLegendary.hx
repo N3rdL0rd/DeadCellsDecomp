@@ -130,7 +130,7 @@ class ForgeLegendary extends Process {
         }
         this.line.alpha = cast(v02, Float);
         this.subText = Assets.makeText(null, null, true, this.fb);
-        this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         var var177: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         var177[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
         var177[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
@@ -138,7 +138,7 @@ class ForgeLegendary extends Process {
         this.fCount = new h2d.Flow(null);
         this.fCount.set_horizontalAlign(h2d.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
-        this.count = new Count(Assets.ui.getTile("iconCell", 0, 0.0, 0.0, null), this.fCount);
+        this.count = new Count(Assets.ui.getTile("iconCell", 0, (null : libs.heaps.slib.TileFlipMode)), this.fCount);
         this.choices = ([] : Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>);
         this.fBars = new h2d.Flow(this.fb);
         this.fBars.set_isVertical(true);
@@ -1034,9 +1034,9 @@ class ForgeLegendary extends Process {
         if (this.choices[this.currentIdx] != null) {
             var pt: h2d.col.Point = this.cursor.parent.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null));
             if (Main.ME.user.itemMeta.f_canInvestOn(this.choices[this.currentIdx].upLevel)) {
-                var24 = Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null);
+                var24 = Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode));
             } else {
-                var24 = Assets.ui.getTile("boxSelectRed", 0, 0.0, 0.0, null);
+                var24 = Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode));
             }
             this.cursor.tile = var24;
             var cursor3: h2d.TileGroup.ScaleGrid = this.cursor;
@@ -1129,7 +1129,7 @@ class ForgeLegendary extends Process {
             var from: h2d.col.Point = this.root.globalToLocal(this.count.icon.localToGlobal(null));
             var to: h2d.col.Point = this.root.globalToLocal(bar.localToGlobal(null));
             var tx: Float = to.x + bar.padX + bar.innerWid * bar.primaryPos.to;
-            var icon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile("iconCell", 0, 0.0, 0.0, null), null);
+            var icon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile("iconCell", 0, (null : libs.heaps.slib.TileFlipMode)), null);
             var pixelScale2: Float = this.get_pixelScale();
             icon.posChanged = true;
             icon.scaleX = pixelScale2;

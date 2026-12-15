@@ -387,8 +387,8 @@ class Trident extends tool.Cooldown.Weapon {
             super.setCritFeedback(cast 99999);
         }
         if (!this.isDoingCharge) {
-            this.owner.setAffectS(13, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
-            this.owner.setAffectS(80, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
+            this.owner.setAffectS(13, cast(super.get_curSkillInf().props.duration, Float));
+            this.owner.setAffectS(80, cast(super.get_curSkillInf().props.duration, Float));
             if (inf.animId != null) {
                 a = this.owner.spr.get_anim().play(inf.animId, null, null).loop(null);
                 if (inf.animSpd != null) {
@@ -871,7 +871,7 @@ class Trident extends tool.Cooldown.Weapon {
                     owner8 = this.owner;
                     e1.bump(propsBump * this.owner.dir, 0.0, null);
                     infProps4 = inf.props;
-                    e1.setAffectS(9, cast(inf.props.tick, Float), 0.0, null);
+                    e1.setAffectS(9, cast(inf.props.tick, Float));
                     e1Dx = e1.dx;
                     var1129 = Math.abs(e1.bdx + e1.dx) * 0.9;
                     owner9 = this.owner;

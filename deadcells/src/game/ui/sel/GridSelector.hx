@@ -72,7 +72,7 @@ class GridSelector extends Process {
         this.fbItems.addChild(this.mask);
         this.wrapperItem = new h2d.Object<Dynamic>(null);
         this.mask.addChild(this.wrapperItem);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.mask.addChild(this.selectionSG);
         this.inter = new h2d.Interactive(this.mask.width, this.mask.height, this.mask, null);
         this.inter.propagateEvents = true;

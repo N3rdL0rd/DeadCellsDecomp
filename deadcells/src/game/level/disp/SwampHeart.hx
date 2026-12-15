@@ -773,7 +773,7 @@ class SwampHeart extends BiomeDisp {
             var levelViewport: Viewport = this.level.viewport;
             var py: Float = levelViewport.realY - levelViewport.hei * 0.5 - 24.0 + this.level.viewport.dy * 65.0;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var p: HParticle = this.level.fx.allocExternal(this.sbPollenFx, assetsFxTile._Swamp_Pollen[Std.random(assetsFxTile._Swamp_Pollen.length)], px, py, false, null);
+            var p: HParticle = this.level.fx.allocExternal(this.sbPollenFx, assetsFxTile._Swamp_Pollen[Std.random(assetsFxTile._Swamp_Pollen.length)], px, py, (null : { var __alloc: Int; }));
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);

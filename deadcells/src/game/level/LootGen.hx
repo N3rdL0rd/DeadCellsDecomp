@@ -7340,7 +7340,7 @@ class LootGen {
                             var4166 = var4165;
                             var145 = Assets.gameElements;
                             var74 = up - 1;
-                            var4170 = var145.getTile("itemUpgrade", var74, 0.0, 0.0, null);
+                            var4170 = var145.getTile("itemUpgrade", var74, (null : libs.heaps.slib.TileFlipMode));
                             var4172 = 16773905;
                             if (var4172 == null) {
                                 var4172 = 16777215;
@@ -7542,7 +7542,7 @@ class LootGen {
                     var4166 = var4165;
                     var145 = Assets.gameElements;
                     var74 = up - 1;
-                    var4170 = var145.getTile("itemUpgrade", var74, 0.0, 0.0, null);
+                    var4170 = var145.getTile("itemUpgrade", var74, (null : libs.heaps.slib.TileFlipMode));
                     var4172 = 16773905;
                     if (var4172 == null) {
                         var4172 = 16777215;

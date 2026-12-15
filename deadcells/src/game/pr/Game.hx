@@ -1842,8 +1842,8 @@ class Game extends Process implements hxbit.Serializable {
                             mobDmgTier2 = curLevelMap.mobDmgTier;
                             e = en.Mob.create("Fly", this.curLevel, boss.cx, boss.cy, curLevelMap.mobDmgTier);
                             e.bump((0.3 + Math.random() * 0.5) * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.2), null);
-                            e.setAffectS(63, 3.0, 0.0, null);
-                            e.setAffectS(8, 0.7 + Math.random() * 0.8, 0.0, null);
+                            e.setAffectS(63, 3.0);
+                            e.setAffectS(8, 0.7 + Math.random() * 0.8);
                             e.setNemesisTarget(this.hero);
                         }
                     case "rain":
@@ -1880,8 +1880,8 @@ class Game extends Process implements hxbit.Serializable {
                             mobDmgTier4 = curLevelMap3.mobDmgTier;
                             e = en.Mob.create("Zombie", this.curLevel, boss.cx, boss.cy, curLevelMap3.mobDmgTier);
                             e.bump((0.3 + Math.random() * 0.5) * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.2), null);
-                            e.setAffectS(63, 3.0, 0.0, null);
-                            e.setAffectS(8, 0.7 + Math.random() * 0.8, 0.0, null);
+                            e.setAffectS(63, 3.0);
+                            e.setAffectS(8, 0.7 + Math.random() * 0.8);
                             e.setNemesisTarget(this.hero);
                         }
                     default:
@@ -2442,7 +2442,7 @@ class Game extends Process implements hxbit.Serializable {
                     this.data.gameFlags.set("FlawlessBiome", 1);
                 }
                 var80 = HUD.ME;
-                var80.killCount.setIcon(Assets.fx.getTile("iconPerfect", 0, 0.0, 0.0, null));
+                var80.killCount.setIcon(Assets.fx.getTile("iconPerfect", 0, (null : libs.heaps.slib.TileFlipMode)));
                 var80.killCount.setValue(0, false);
                 var80.killCount.onResize();
             } else {

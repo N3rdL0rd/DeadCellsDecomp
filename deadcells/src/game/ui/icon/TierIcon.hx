@@ -12,7 +12,7 @@ class TierIcon extends h2d.Bitmap {
         super(null, parent);
         this.tierKind = tierKind;
         this.initTierIcon();
-        this.tile = Assets.ui.getTile(this.tileName, 0, 0.0, 0.0, null);
+        this.tile = Assets.ui.getTile(this.tileName, 0, (null : libs.heaps.slib.TileFlipMode));
     }
 
     public function initTierIcon(): Void {

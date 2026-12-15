@@ -1617,7 +1617,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             for (p in this.bubblePowers) {
                 (cast p : pow.BubbleShieldPower).applyOwnerAttackResult(a);
             }
-            this.hero.setAffectS(29, 0.05, 0.0, null);
+            this.hero.setAffectS(29, 0.05);
             return false;
         }
         if (this.applyAttackResultOnIceArmor(a)) {

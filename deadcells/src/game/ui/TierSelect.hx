@@ -2688,7 +2688,7 @@ class TierSelect extends Process {
         var45[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var45));
         this.fTier = new h2d.Flow(this.fb);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         var iiKind: tool.InventItemKind = this.ii.kind;
         switch (iiKind) {
             case Weapon(enumParam381):

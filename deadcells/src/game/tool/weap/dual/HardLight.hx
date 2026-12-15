@@ -39,7 +39,7 @@ class HardLightSword extends tool.Cooldown.Weapon {
         var duration4: Float;
         var var33: Float;
         if (e.countAffect(128) < cast(this.itemInf.props.maxNumberOfMarks, Int)) {
-            e.setAffectS(128, cast(this.itemInf.props.duration, Float), 0.0, null);
+            e.setAffectS(128, cast(this.itemInf.props.duration, Float));
         }
         var affectsInfoToRemove: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast e.affects[128];
         if (affectsInfoToRemove == null) {

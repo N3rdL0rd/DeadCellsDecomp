@@ -1168,7 +1168,7 @@ class Pokecharge extends Power {
                     super.setDurationS(cast(ct, Float) + 0.15);
                     this.target.popError(GetText.inlineL113(Lang.t, "Trop de vie!", null), 16764994);
                 } else {
-                    this.target.setAffectS(8, 0.6, 0.0, null);
+                    this.target.setAffectS(8, 0.6);
                     this.ok = true;
                 }
             }

@@ -88,7 +88,7 @@ class SaveChoice extends Process {
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var101));
         this.saveMask = new h2d.Mask(0, 0, this.fb);
         this.fSave = new h2d.Flow(this.saveMask);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.fSave.onBeforeReflow = function() {
         var var33: Int;
         var sw: SaveWindow;

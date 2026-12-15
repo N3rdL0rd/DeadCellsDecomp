@@ -473,12 +473,12 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         if (this_.isSuccess() && Std.is(b, en.Mob)) {
             (switch (inf) { case __ClosureCtx_23214.Ctx(_, __param, _): __param; }).touchedEnnemy = true;
             b.bump((switch (inf) { case __ClosureCtx_23214.Ctx(_, __param, _): __param; }).dir * cast((switch (inf) { case __ClosureCtx_23214.Ctx(_, _, __param): __param; }).get_curSkillInf().props.bump, Float), 0.0, null);
-            b.setAffectS(17, 3.0, 0.0, null);
+            b.setAffectS(17, 3.0);
             var propsDuration2: Float = cast((switch (inf) { case __ClosureCtx_23214.Ctx(__param, _, _): __param; }).props.duration2, Float);
             var var13: Float = Const.scaleHeroValueToTier((switch (inf) { case __ClosureCtx_23214.Ctx(__param, _, _): __param; }).props.power2, (switch (inf) { case __ClosureCtx_23214.Ctx(_, _, __param): __param; }).owner.getRelevantTierFor((switch (inf) { case __ClosureCtx_23214.Ctx(_, _, __param): __param; }).item));
             var13 *= 1.0 + (switch (inf) { case __ClosureCtx_23214.Ctx(_, _, __param): __param; }).item.getDamageBonus();
             b.setAffectS(104, propsDuration2, var13, null);
-            b.setAffectS(8, cast((switch (inf) { case __ClosureCtx_23214.Ctx(_, _, __param): __param; }).get_curSkillInf().props.duration, Float) * b.getDiminishingFactor(53, 1, 3, null), 0.0, null);
+            b.setAffectS(8, cast((switch (inf) { case __ClosureCtx_23214.Ctx(_, _, __param): __param; }).get_curSkillInf().props.duration, Float) * b.getDiminishingFactor(53, 1, 3, null));
         }
     }
 }

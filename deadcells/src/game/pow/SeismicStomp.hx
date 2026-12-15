@@ -349,8 +349,8 @@ class SeismicStomp extends Power {
                 }
                 var357 = item6._itemData;
             }
-            o.setAffectS(13, cast(var357.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) + 0.5, 0.0, null);
-            (cast this.owner : en.Hero).setAffectS(22, 4.0, 0.0, null);
+            o.setAffectS(13, cast(var357.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) + 0.5);
+            (cast this.owner : en.Hero).setAffectS(22, 4.0);
         }
         var diveAttackData: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } = this.getDiveAttackData();
         this.diveSkill = new tool.mainSkills.ForcedDiveAttack((cast this.owner : en.Hero), this.owner._level.game, diveAttackData);
@@ -474,7 +474,7 @@ class SeismicStomp extends Power {
             }
             var34 = item3._itemData;
         }
-        owner2.setAffectS(22, cast(var34.props.buff, Float), 0.0, null);
+        owner2.setAffectS(22, cast(var34.props.buff, Float));
     }
 
     public override function fixedUpdate(): Void {
@@ -688,7 +688,7 @@ class SeismicStomp extends Power {
                 }
                 var31 = item5._itemData;
             }
-            owner3.setAffectS(11, cast(var31.props.duration2, Float), 0.0, null);
+            owner3.setAffectS(11, cast(var31.props.duration2, Float));
             var owner4: en.Hero = (cast this.owner : en.Hero);
             if (this.item == null) {
                 var34 = null;
@@ -729,7 +729,7 @@ class SeismicStomp extends Power {
                 }
                 var34 = item6._itemData;
             }
-            owner4.setAffectS(12, cast(var34.props.duration2, Float), 0.0, null);
+            owner4.setAffectS(12, cast(var34.props.duration2, Float));
             this.owner.dx = prevDx;
             var owner6: Entity = this.owner;
             if (this.item == null) {

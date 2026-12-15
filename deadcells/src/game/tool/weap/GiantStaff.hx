@@ -54,7 +54,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
                 aSource2.dy *= 0.5;
                 a.source.bump(this.owner.dir * 0.05, 0.0, null);
                 if (!a.hasTag(22)) {
-                    a.source.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
+                    a.source.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float));
                 }
             }
             this.owner._level.fx.frontShieldHit(this.owner, 6921449);
@@ -81,7 +81,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
                     tool.atk.AttackUtils.hit(atk, e1);
                 }
             }
-            this.owner.setAffectS(9, cast(this.itemInf.props.frict, Float), 0.0, null);
+            this.owner.setAffectS(9, cast(this.itemInf.props.frict, Float));
             this.owner.addTimeToAffect(blockAffect, cast(this.itemInf.props.frict, Float));
             var var135: Float = 60.0 * cast(this.itemInf.props.frict, Float);
             this.owner.spr.get_anim().suspendForF(var135);

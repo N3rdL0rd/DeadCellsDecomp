@@ -121,7 +121,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
             while (e.hasNext()) {
                 e1 = e.next();
                 if (super.canHit(e1, null)) {
-                    e1.setAffectS(17, 3.0, 0.0, null);
+                    e1.setAffectS(17, 3.0);
                     var16 = Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item));
                     var16 *= 1.0 + this.item.getDamageBonus();
                     e1.setAffectS(104, 0.66, var16, null);
@@ -189,7 +189,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
             }
         }
         if (atk.isSuccess() && super.get_curSkillInf().props.duration != null) {
-            e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(42, 5, 40, null), 0.0, null);
+            e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(42, 5, 40, null));
         }
     }
 }

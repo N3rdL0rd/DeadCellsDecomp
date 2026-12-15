@@ -403,7 +403,7 @@ class CollectorSpin extends Power {
                 }
                 var245 = item8._itemData;
             }
-            owner3.setAffectS(62, cast(propsCastTime2, Float) + cast(var245.props.duration, Float) + 1.0, 0.0, null);
+            owner3.setAffectS(62, cast(propsCastTime2, Float) + cast(var245.props.duration, Float) + 1.0);
             var owner2: en.Hero = (cast this.owner : en.Hero);
             if (this.item == null) {
                 var45 = null;
@@ -484,7 +484,7 @@ class CollectorSpin extends Power {
                 }
                 var46 = item10._itemData;
             }
-            owner2.setAffectS(13, cast(propsCastTime3, Float) + cast(var46.props.duration, Float) + 1.0, 0.0, null);
+            owner2.setAffectS(13, cast(propsCastTime3, Float) + cast(var46.props.duration, Float) + 1.0);
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             if (this.item == null) {
@@ -854,7 +854,7 @@ class CollectorSpin extends Power {
                 }
                 var623 = item17._itemData;
             }
-            owner5.setAffectS(62, timeLeft + cast(var623.props.duration, Float) + 1.0, 0.0, null);
+            owner5.setAffectS(62, timeLeft + cast(var623.props.duration, Float) + 1.0);
             var owner6: en.Hero = (cast this.owner : en.Hero);
             if (this.item == null) {
                 var658 = null;
@@ -895,7 +895,7 @@ class CollectorSpin extends Power {
                 }
                 var658 = item18._itemData;
             }
-            owner6.setAffectS(13, timeLeft + cast(var658.props.duration, Float) + 1.0, 0.0, null);
+            owner6.setAffectS(13, timeLeft + cast(var658.props.duration, Float) + 1.0);
             var cd6: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd7: tool.Cooldown = (cast this.owner : en.Hero).cd;
             if (this.item == null) {

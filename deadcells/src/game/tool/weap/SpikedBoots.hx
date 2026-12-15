@@ -66,7 +66,7 @@ class SpikedBoots extends tool.Cooldown.Weapon {
         }
         if (super.get_cycle() == 1) {
             this.owner.bump(0.0, -cast(this.itemInf.props.bump, Float), null);
-            this.owner.setAffectS(13, 0.75, 0.0, null);
+            this.owner.setAffectS(13, 0.75);
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
@@ -92,7 +92,7 @@ class SpikedBoots extends tool.Cooldown.Weapon {
         atk.setTag(2, Std.is(e, en.Mob) && (cast e : en.Mob).hasSkillCharging());
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && atk.hasTag(2) && super.get_curSkillInf().props.duration != null) {
-            e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(51, 1, 3, null), 0.0, null);
+            e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(51, 1, 3, null));
         }
         e.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir * e.getDiminishingFactor(50, 5, 40, null), 0.0, null);
     }

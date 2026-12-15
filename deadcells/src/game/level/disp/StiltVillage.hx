@@ -783,7 +783,7 @@ class StiltVillage extends BiomeDisp {
         }
         p2.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("bg/linearGradientAlpha", 0, 0.0, 0.0, null), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("bg/linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
         e.posChanged = true;
         e.y = -1.0;
         var var81: Float = p.vwid;

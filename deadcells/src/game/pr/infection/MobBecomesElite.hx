@@ -113,7 +113,7 @@ class MobBecomesElite extends pr.InfectionRule {
                     }
                     if (var41 && mob.getLifeRatio() > 0.5 && !mob.cd.fastCheck.exists(322961408) && !mob.hidden) {
                         this.currentMobTransformed = mob;
-                        mob.setAffectS(8, this.infectionDelay, 0.0, null);
+                        mob.setAffectS(8, this.infectionDelay);
                         mobCd = mob.cd;
                         var170 = Math.ffloor(this.infectionDelay * mob.cd.baseFps * 1000.0) / 1000.0;
                         get2 = mobCd.fastCheck.get(1134559232);

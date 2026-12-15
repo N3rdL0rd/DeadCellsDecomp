@@ -3124,7 +3124,7 @@ class Skill extends h2d.Layers {
 
     public function setCooldown(t: Float, r: Float): Void {
         if (this.cdOvl == null) {
-            this.cdOvl = new h2d.Bitmap(Assets.ui.getTile("walterWhite", 0, 0.0, 0.0, null), null);
+            this.cdOvl = new h2d.Bitmap(Assets.ui.getTile("walterWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null);
             var cdOvlColor: h3d.Vector = this.cdOvl.color;
             cdOvlColor.x = 0.0;
             cdOvlColor.y = 0.0;
@@ -3162,8 +3162,8 @@ class Skill extends h2d.Layers {
     }
 
     public function playMirroredFx(fxName: String): Void {
-        var p1: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName, 0, 0.0, 0.0, null), null, null, null);
-        var p2: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName, 0, 0.0, 0.0, null), null, null, null);
+        var p1: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName, 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
+        var p2: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName, 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
         var tmpPoint2: h2d.col.Point = this.tmpPoint;
         var var18: Int = Skill.ICONBG_SIZE;
         var var21: Float = this.get_pixelScale();

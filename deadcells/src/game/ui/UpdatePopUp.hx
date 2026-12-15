@@ -126,7 +126,7 @@ class UpdatePopUp extends Process {
         this.line = hSprite2;
         this.line.alpha = 0.2;
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.bmp = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile("updateBanner", 0, 0.0, 0.0, null), this.fb);
+        this.bmp = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile("updateBanner", 0, (null : libs.heaps.slib.TileFlipMode)), this.fb);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
         this.text = Assets.makeText(GetText.inlineL113(Lang.t, "UPDATE_POPUP_DESC", null), 13421772, false, this.fb);
         this.text.set_textAlign(h2d.Align.MultilineCenter);

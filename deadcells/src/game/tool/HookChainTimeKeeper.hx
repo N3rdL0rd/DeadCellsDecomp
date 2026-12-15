@@ -866,7 +866,7 @@ class HookChainTimeKeeper extends Process {
                     }
                 }
             }
-            this.hooked.setAffectS(16, 0.1, 0.0, null);
+            this.hooked.setAffectS(16, 0.1);
         }
         if (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null) {
             var888 = cast 1;

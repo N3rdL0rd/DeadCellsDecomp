@@ -74,7 +74,7 @@ class ReplaceSingleItem extends Process {
         }
         this.line.alpha = cast(v02, Float);
         if (isBackpack) {
-            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, 0.0, 0.0, null);
+            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
             backpackTile.dx = -Std.int(1.25 * backpackTile.width);
             backpackTile.dy = -Std.int(0.1 * backpackTile.height);
             this.backPackSprite = new h2d.Bitmap(backpackTile, this.wrapper);
@@ -113,7 +113,7 @@ class ReplaceSingleItem extends Process {
             hSprite3.smooth = null;
         }
         this.redCross = hSprite3;
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.wrapper.addChild(this.selection);
         var var167: Null<Float> = 0.5;
         var var67: Null<Float> = 0.5;

@@ -235,7 +235,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                 te.bump(var134, -var139 * propsBump, null);
             }
             if (a.isSuccess()) {
-                te.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * te.getDiminishingFactor(26, 1, 2, null), 0.0, null);
+                te.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * te.getDiminishingFactor(26, 1, 2, null));
             }
         }
         var owner2: en.Hero = this.owner;
@@ -885,7 +885,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                 if (a.isSuccess()) {
                     curSkillInf5 = super.get_curSkillInf();
                     props6 = curSkillInf5.props;
-                    e1.setAffectS(8, cast(curSkillInf5.props.duration2, Float) * e1.getDiminishingFactor(26, 1, 3, null), 0.0, null);
+                    e1.setAffectS(8, cast(curSkillInf5.props.duration2, Float) * e1.getDiminishingFactor(26, 1, 3, null));
                 }
             }
         }

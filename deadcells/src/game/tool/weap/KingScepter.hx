@@ -14,7 +14,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         super(o, i);
         this.reset();
         if (this.owner != null && this.owner.spr != null && this.owner.spr.get_anim() != null) {
-            this.owner.spr.get_anim().registerStateAnim("AtkKingScepterSpin", 17, null, () -> this.spinning, true, null);
+            this.owner.spr.get_anim().registerStateAnim("AtkKingScepterSpin", 17, null, () -> this.spinning);
         }
         this.owner.heroSignals.dodgeSignal.add(this.onDodge, null, null, null);
         this.owner.heroSignals.touchSignal.add(this.onOwnerTouch, null, null, null);
@@ -87,7 +87,7 @@ class KingScepter extends tool.Cooldown.Weapon {
     }
 
     public function push(e: Entity): Void {
-        e.setAffectS(17, 3.0, 0.0, null);
+        e.setAffectS(17, 3.0);
         e.cancelVelocities();
         var ownerDir: Int = this.owner.dir;
         var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
@@ -124,7 +124,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         this.spinning = true;
         this.spinCount = Std.int(cast(this.itemInf.props.effectCharge, Float));
         this.owner.spr.get_anim().play("AtkKingScepterSpin", null, null).loop(null);
-        this.owner.setAffectS(13, 10.0, 0.0, null);
+        this.owner.setAffectS(13, 10.0);
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var78: Float = Math.ffloor(10.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1264582656);
@@ -935,7 +935,7 @@ class KingScepter extends tool.Cooldown.Weapon {
             this.cancelAll();
         }
         if (this.spinning) {
-            this.owner.setAffectS(63, 0.5, 0.0, null);
+            this.owner.setAffectS(63, 0.5);
             var owner2: en.Hero = this.owner;
             owner2.dy *= cast(this.itemInf.props.speed, Float);
         }
@@ -972,7 +972,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         }
         if (var74) {
             if (this.item.hasAffix("SpinToWin")) {
-                this.owner.setAffectS(5, cast(this.itemInf.props.tick, Float) * 2.0, 0.0, null);
+                this.owner.setAffectS(5, cast(this.itemInf.props.tick, Float) * 2.0);
             }
             this.owner._level.fx.playWeaponFx(this.owner, "fxKingScepterSpin", cast 1, null, null, null);
         }

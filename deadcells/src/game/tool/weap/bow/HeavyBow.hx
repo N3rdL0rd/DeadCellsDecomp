@@ -215,7 +215,7 @@ class HeavyBow extends tool.weap.BaseBow {
         if (!(cx < 0 || cx >= map4.wid || cy - 1 < 0 || cy - 1 >= map4.hei || map4.collisions[cx + (cy - 1) * map4.wid] & 1 != 0)) {
             setPosFluid(attachedEntity[0], targetX, targetY);
         }
-        attachedEntity[0].setAffectS(9, 0.016666666666666666, 0.0, null);
+        attachedEntity[0].setAffectS(9, 0.016666666666666666);
         var life2: Int = attachedEntity[0].life;
         if (life2 > 0) {
             var var148: en.Mob = attachedEntity[0];
@@ -346,7 +346,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 var23 /= 4.0;
                 var23 *= 0.95 + Math.random() * 0.15000000000000013;
                 e.bump(var94, var23, null);
-                e.setAffectS(65, 5.0, 0.0, null);
+                e.setAffectS(65, 5.0);
                 curSkillInf3 = (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).get_curSkillInf();
                 props4 = curSkillInf3.props;
                 propsPower2 = curSkillInf3.props.power2;
@@ -471,7 +471,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 if (!Std.is(attachedEntity, en.mob.Boss) && !Std.is(attachedEntity, en.mob.boss.giant.Hand)) {
                     (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].interruptSkills();
                 }
-                (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].setAffectS(8, 0.1, 0.0, null);
+                (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].setAffectS(8, 0.1);
                 cd2 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd;
                 var114 = Math.ffloor((switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(713031680);

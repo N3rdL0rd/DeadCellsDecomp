@@ -20,7 +20,7 @@ class TierBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         super(p);
         this.widAsk = wid;
         this.heiAsk = hei;
-        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", 0, 0.0, 0.0, null), 2, 2, this);
+        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", 0, (null : libs.heaps.slib.TileFlipMode)), 2, 2, this);
         this.brutalityTier = new Tier("Brutality", bigText, this);
         this.tacticTier = new Tier("Tactic", bigText, this);
         this.survivalTier = new Tier("Survival", bigText, this);

@@ -70,8 +70,8 @@ class GardenerSicklesPower extends Power {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = var76;
         }
-        this.owner.setAffectS(5, cast(castTime, Float), 0.0, null);
-        this.owner.setAffectS(4, cast(castTime, Float), 0.0, null);
+        this.owner.setAffectS(5, cast(castTime, Float));
+        this.owner.setAffectS(4, cast(castTime, Float));
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
         var cd2: tool.Cooldown = this.cd;
         var var101: Float = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;

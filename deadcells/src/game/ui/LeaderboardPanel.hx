@@ -101,7 +101,7 @@ class LeaderboardPanel extends Process {
         var lblName: Text = Assets.makeText(Std.string(name), color, true, line);
         lblName.autoCharset(null);
         var lblScore: Text = Assets.makeText(Std.string(score), color, true, line);
-        var stateIcon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(icon, 0, 0.0, 0.0, null), line);
+        var stateIcon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(icon, 0, (null : libs.heaps.slib.TileFlipMode)), line);
         var var61: Float = this.get_pixelScale() * 0.5;
         stateIcon.posChanged = true;
         stateIcon.scaleX = var61;

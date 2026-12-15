@@ -107,7 +107,7 @@ class GardenerStage extends Cliff {
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         w.shader.normal__ = t;
-        var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater", 0, 0.0, 0.0, null).clone();
+        var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater", 0, (null : libs.heaps.slib.TileFlipMode)).clone();
         var gStretch: h2d.Bitmap = new h2d.Bitmap(tileBackStretch, w);
         gStretch.posChanged = true;
         gStretch.x = 0.0;
@@ -123,7 +123,7 @@ class GardenerStage extends Cliff {
         gStretch.x = 0.0;
         gStretch.set_tileWrap(true);
         gStretch.blendMode = h2d.BlendMode.None;
-        var tile: h2d.Tile = this.level.slib.getTile("bridgeWaterGradient", 0, 0.0, 0.0, null).clone();
+        var tile: h2d.Tile = this.level.slib.getTile("bridgeWaterGradient", 0, (null : libs.heaps.slib.TileFlipMode)).clone();
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
         g.posChanged = true;
         g.x = 0.0;

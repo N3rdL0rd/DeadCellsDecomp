@@ -216,7 +216,7 @@ class Comb extends tool.Cooldown.Weapon {
         }
         atk.setTag(2, !var25);
         atk.setTag(15, true);
-        e.setAffectS(63, 3.0, 0.0, null);
+        e.setAffectS(63, 3.0);
         if (e._level != null) {
             if (e._level == null) {
                 var131 = null;

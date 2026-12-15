@@ -819,7 +819,7 @@ class HeroHead implements hxbit.Serializable {
             }
             for (anim in (cast props.anims : Array<{ var mode: Int; var states: Array<Dynamic>; var transitions: Array<Dynamic>; }>)) {
                 for (state in (cast anim.states : Array<{ var animId: String; var animSpd: Float; var state: Int; }>)) {
-                    spr.get_anim().registerStateAnim(state.animId, getStateAnimPrio(anim.mode, state.state), state.animSpd, getStateAnimCond(anim.mode, state.state), true, null);
+                    spr.get_anim().registerStateAnim(state.animId, getStateAnimPrio(anim.mode, state.state), state.animSpd, getStateAnimCond(anim.mode, state.state));
                     if (state.state == 0) {
                         spr.get_anim().play(state.animId, null, null).loop(null).onEnd(spr.get_anim().stopWithStateAnims);
                         this.isPlayingInitialAnim = true;
@@ -2423,7 +2423,7 @@ class HeroHead implements hxbit.Serializable {
             d = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
             ang = atan2(ty - fy, tx - fx);
             if (d >= 1.0) {
-                p = fxClass.allocMid(fxLineWhite, fx + this.eyeDir * 4.0, fy, false, null);
+                p = fxClass.allocMid(fxLineWhite, fx + this.eyeDir * 4.0, fy, (null : { var __alloc: Int; }));
                 pT = p.t;
                 pT.dx = -Std.int(0.0 * pT.width);
                 pT.dy = -Std.int(0.5 * pT.height);
@@ -2499,7 +2499,7 @@ class HeroHead implements hxbit.Serializable {
         d = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         ang = atan2(ty - fy, tx - fx);
         if (d >= 1.0) {
-            p = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, false, null);
+            p = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, (null : { var __alloc: Int; }));
             var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.0 * pT2.width);
             pT2.dy = -Std.int(0.5 * pT2.height);
@@ -2531,7 +2531,7 @@ class HeroHead implements hxbit.Serializable {
             var360 = fy + sin(ang) * d1;
             var95 = true;
             var365 = new hl.Ref(var95);
-            p = fxClass.allocBgNormal(fxDotWhite, var357, var360 - 3.0 + rnd(0.0, 2.0, var95), false, null);
+            p = fxClass.allocBgNormal(fxDotWhite, var357, var360 - 3.0 + rnd(0.0, 2.0, var95), (null : { var __alloc: Int; }));
             var373 = 16777215 >>> 16;
             var378 = ((c >>> 16) - var373) * 1.0;
             var379 = var373 + var378;
@@ -2669,7 +2669,7 @@ class HeroHead implements hxbit.Serializable {
         var d: Float = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         var ang: Float = atan2(ty - fy, tx - fx);
         if (d >= 1.0) {
-            p = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, false, null);
+            p = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, (null : { var __alloc: Int; }));
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.0 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -2694,7 +2694,7 @@ class HeroHead implements hxbit.Serializable {
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
             d = d * i / n;
-            p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), false, null);
+            p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
             var250 = 16777215 >>> 16;
             var255 = ((c >>> 16) - var250) * 1.0;
             var256 = var250 + var255;

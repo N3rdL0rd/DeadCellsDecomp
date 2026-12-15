@@ -3489,15 +3489,15 @@ class StatsPanel extends Process {
         flow.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement2 ? 1 : 0), 0.0, 0.0, null);
+                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement2 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement2 ? 2 : 0), 0.0, 0.0, null);
+                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement2 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement2 ? 3 : 0), 0.0, 0.0, null);
+                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement2 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement2 ? 4 : 0), 0.0, 0.0, null);
+                var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement2 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11 = Assets.achievements.getTile(Std.string(var1) + (hasAchievement2 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11 = Assets.achievements.getTile(Std.string(var1) + (hasAchievement2 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap: h2d.Bitmap = new h2d.Bitmap(var11, flow);
         var var565: Float = this.get_pixelScale() * 0.5;
@@ -3538,15 +3538,15 @@ class StatsPanel extends Process {
         flow3.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var605) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement3 ? 1 : 0), 0.0, 0.0, null);
+                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement3 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement3 ? 2 : 0), 0.0, 0.0, null);
+                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement3 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement3 ? 3 : 0), 0.0, 0.0, null);
+                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement3 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement3 ? 4 : 0), 0.0, 0.0, null);
+                var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement3 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var624 = Assets.achievements.getTile(Std.string(var605) + (hasAchievement3 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var624 = Assets.achievements.getTile(Std.string(var605) + (hasAchievement3 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap2: h2d.Bitmap = new h2d.Bitmap(var624, flow3);
         var var657: Float = this.get_pixelScale() * 0.5;
@@ -3587,15 +3587,15 @@ class StatsPanel extends Process {
         flow5.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var710) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement4 ? 1 : 0), 0.0, 0.0, null);
+                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement4 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement4 ? 2 : 0), 0.0, 0.0, null);
+                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement4 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement4 ? 3 : 0), 0.0, 0.0, null);
+                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement4 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement4 ? 4 : 0), 0.0, 0.0, null);
+                var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement4 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var729 = Assets.achievements.getTile(Std.string(var710) + (hasAchievement4 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var729 = Assets.achievements.getTile(Std.string(var710) + (hasAchievement4 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap3: h2d.Bitmap = new h2d.Bitmap(var729, flow5);
         var var762: Float = this.get_pixelScale() * 0.5;
@@ -3636,15 +3636,15 @@ class StatsPanel extends Process {
         flow7.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var815) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement5 ? 1 : 0), 0.0, 0.0, null);
+                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement5 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement5 ? 2 : 0), 0.0, 0.0, null);
+                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement5 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement5 ? 3 : 0), 0.0, 0.0, null);
+                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement5 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement5 ? 4 : 0), 0.0, 0.0, null);
+                var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement5 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var834 = Assets.achievements.getTile(Std.string(var815) + (hasAchievement5 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var834 = Assets.achievements.getTile(Std.string(var815) + (hasAchievement5 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap4: h2d.Bitmap = new h2d.Bitmap(var834, flow7);
         var var867: Float = this.get_pixelScale() * 0.5;
@@ -3685,15 +3685,15 @@ class StatsPanel extends Process {
         flow9.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var920) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement6 ? 1 : 0), 0.0, 0.0, null);
+                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement6 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement6 ? 2 : 0), 0.0, 0.0, null);
+                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement6 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement6 ? 3 : 0), 0.0, 0.0, null);
+                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement6 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement6 ? 4 : 0), 0.0, 0.0, null);
+                var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement6 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var939 = Assets.achievements.getTile(Std.string(var920) + (hasAchievement6 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var939 = Assets.achievements.getTile(Std.string(var920) + (hasAchievement6 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap5: h2d.Bitmap = new h2d.Bitmap(var939, flow9);
         var var972: Float = this.get_pixelScale() * 0.5;
@@ -3734,15 +3734,15 @@ class StatsPanel extends Process {
         flow11.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1025) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement7 ? 1 : 0), 0.0, 0.0, null);
+                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement7 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement7 ? 2 : 0), 0.0, 0.0, null);
+                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement7 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement7 ? 3 : 0), 0.0, 0.0, null);
+                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement7 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement7 ? 4 : 0), 0.0, 0.0, null);
+                var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement7 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1044 = Assets.achievements.getTile(Std.string(var1025) + (hasAchievement7 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1044 = Assets.achievements.getTile(Std.string(var1025) + (hasAchievement7 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap6: h2d.Bitmap = new h2d.Bitmap(var1044, flow11);
         var var1077: Float = this.get_pixelScale() * 0.5;
@@ -3783,15 +3783,15 @@ class StatsPanel extends Process {
         flow13.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1130) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement8 ? 1 : 0), 0.0, 0.0, null);
+                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement8 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement8 ? 2 : 0), 0.0, 0.0, null);
+                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement8 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement8 ? 3 : 0), 0.0, 0.0, null);
+                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement8 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement8 ? 4 : 0), 0.0, 0.0, null);
+                var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement8 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1149 = Assets.achievements.getTile(Std.string(var1130) + (hasAchievement8 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1149 = Assets.achievements.getTile(Std.string(var1130) + (hasAchievement8 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap7: h2d.Bitmap = new h2d.Bitmap(var1149, flow13);
         var var1182: Float = this.get_pixelScale() * 0.5;
@@ -3832,15 +3832,15 @@ class StatsPanel extends Process {
         flow15.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1235) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement9 ? 1 : 0), 0.0, 0.0, null);
+                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement9 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement9 ? 2 : 0), 0.0, 0.0, null);
+                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement9 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement9 ? 3 : 0), 0.0, 0.0, null);
+                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement9 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement9 ? 4 : 0), 0.0, 0.0, null);
+                var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement9 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1254 = Assets.achievements.getTile(Std.string(var1235) + (hasAchievement9 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1254 = Assets.achievements.getTile(Std.string(var1235) + (hasAchievement9 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap8: h2d.Bitmap = new h2d.Bitmap(var1254, flow15);
         var var1287: Float = this.get_pixelScale() * 0.5;
@@ -3881,15 +3881,15 @@ class StatsPanel extends Process {
         flow17.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1340) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement10 ? 1 : 0), 0.0, 0.0, null);
+                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement10 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement10 ? 2 : 0), 0.0, 0.0, null);
+                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement10 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement10 ? 3 : 0), 0.0, 0.0, null);
+                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement10 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement10 ? 4 : 0), 0.0, 0.0, null);
+                var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement10 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1359 = Assets.achievements.getTile(Std.string(var1340) + (hasAchievement10 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1359 = Assets.achievements.getTile(Std.string(var1340) + (hasAchievement10 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap9: h2d.Bitmap = new h2d.Bitmap(var1359, flow17);
         var var1392: Float = this.get_pixelScale() * 0.5;
@@ -3930,15 +3930,15 @@ class StatsPanel extends Process {
         flow19.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1445) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement11 ? 1 : 0), 0.0, 0.0, null);
+                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement11 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement11 ? 2 : 0), 0.0, 0.0, null);
+                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement11 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement11 ? 3 : 0), 0.0, 0.0, null);
+                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement11 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement11 ? 4 : 0), 0.0, 0.0, null);
+                var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement11 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1464 = Assets.achievements.getTile(Std.string(var1445) + (hasAchievement11 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1464 = Assets.achievements.getTile(Std.string(var1445) + (hasAchievement11 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap10: h2d.Bitmap = new h2d.Bitmap(var1464, flow19);
         var var1497: Float = this.get_pixelScale() * 0.5;
@@ -3979,15 +3979,15 @@ class StatsPanel extends Process {
         flow21.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1550) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement12 ? 1 : 0), 0.0, 0.0, null);
+                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement12 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement12 ? 2 : 0), 0.0, 0.0, null);
+                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement12 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement12 ? 3 : 0), 0.0, 0.0, null);
+                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement12 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement12 ? 4 : 0), 0.0, 0.0, null);
+                var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement12 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1569 = Assets.achievements.getTile(Std.string(var1550) + (hasAchievement12 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1569 = Assets.achievements.getTile(Std.string(var1550) + (hasAchievement12 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap11: h2d.Bitmap = new h2d.Bitmap(var1569, flow21);
         var var1602: Float = this.get_pixelScale() * 0.5;
@@ -4028,15 +4028,15 @@ class StatsPanel extends Process {
         flow23.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1655) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement13 ? 1 : 0), 0.0, 0.0, null);
+                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement13 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement13 ? 2 : 0), 0.0, 0.0, null);
+                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement13 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement13 ? 3 : 0), 0.0, 0.0, null);
+                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement13 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement13 ? 4 : 0), 0.0, 0.0, null);
+                var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement13 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1674 = Assets.achievements.getTile(Std.string(var1655) + (hasAchievement13 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1674 = Assets.achievements.getTile(Std.string(var1655) + (hasAchievement13 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap12: h2d.Bitmap = new h2d.Bitmap(var1674, flow23);
         var var1707: Float = this.get_pixelScale() * 0.5;
@@ -4077,15 +4077,15 @@ class StatsPanel extends Process {
         flow25.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1760) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement14 ? 1 : 0), 0.0, 0.0, null);
+                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement14 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement14 ? 2 : 0), 0.0, 0.0, null);
+                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement14 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement14 ? 3 : 0), 0.0, 0.0, null);
+                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement14 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement14 ? 4 : 0), 0.0, 0.0, null);
+                var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement14 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1779 = Assets.achievements.getTile(Std.string(var1760) + (hasAchievement14 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1779 = Assets.achievements.getTile(Std.string(var1760) + (hasAchievement14 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap13: h2d.Bitmap = new h2d.Bitmap(var1779, flow25);
         var var1812: Float = this.get_pixelScale() * 0.5;
@@ -4126,15 +4126,15 @@ class StatsPanel extends Process {
         flow27.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1865) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement15 ? 1 : 0), 0.0, 0.0, null);
+                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement15 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement15 ? 2 : 0), 0.0, 0.0, null);
+                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement15 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement15 ? 3 : 0), 0.0, 0.0, null);
+                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement15 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement15 ? 4 : 0), 0.0, 0.0, null);
+                var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement15 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1884 = Assets.achievements.getTile(Std.string(var1865) + (hasAchievement15 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1884 = Assets.achievements.getTile(Std.string(var1865) + (hasAchievement15 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap14: h2d.Bitmap = new h2d.Bitmap(var1884, flow27);
         var var1917: Float = this.get_pixelScale() * 0.5;
@@ -4175,15 +4175,15 @@ class StatsPanel extends Process {
         flow29.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var1970) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement16 ? 1 : 0), 0.0, 0.0, null);
+                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement16 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement16 ? 2 : 0), 0.0, 0.0, null);
+                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement16 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement16 ? 3 : 0), 0.0, 0.0, null);
+                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement16 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement16 ? 4 : 0), 0.0, 0.0, null);
+                var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement16 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var1989 = Assets.achievements.getTile(Std.string(var1970) + (hasAchievement16 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var1989 = Assets.achievements.getTile(Std.string(var1970) + (hasAchievement16 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap15: h2d.Bitmap = new h2d.Bitmap(var1989, flow29);
         var var2022: Float = this.get_pixelScale() * 0.5;
@@ -4224,15 +4224,15 @@ class StatsPanel extends Process {
         flow31.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2075) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement17 ? 1 : 0), 0.0, 0.0, null);
+                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement17 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement17 ? 2 : 0), 0.0, 0.0, null);
+                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement17 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement17 ? 3 : 0), 0.0, 0.0, null);
+                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement17 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement17 ? 4 : 0), 0.0, 0.0, null);
+                var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement17 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2094 = Assets.achievements.getTile(Std.string(var2075) + (hasAchievement17 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2094 = Assets.achievements.getTile(Std.string(var2075) + (hasAchievement17 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap16: h2d.Bitmap = new h2d.Bitmap(var2094, flow31);
         var var2127: Float = this.get_pixelScale() * 0.5;
@@ -4273,15 +4273,15 @@ class StatsPanel extends Process {
         flow33.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2180) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement18 ? 1 : 0), 0.0, 0.0, null);
+                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement18 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement18 ? 2 : 0), 0.0, 0.0, null);
+                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement18 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement18 ? 3 : 0), 0.0, 0.0, null);
+                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement18 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement18 ? 4 : 0), 0.0, 0.0, null);
+                var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement18 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2199 = Assets.achievements.getTile(Std.string(var2180) + (hasAchievement18 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2199 = Assets.achievements.getTile(Std.string(var2180) + (hasAchievement18 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap17: h2d.Bitmap = new h2d.Bitmap(var2199, flow33);
         var var2232: Float = this.get_pixelScale() * 0.5;
@@ -4322,15 +4322,15 @@ class StatsPanel extends Process {
         flow35.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2285) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement19 ? 1 : 0), 0.0, 0.0, null);
+                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement19 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement19 ? 2 : 0), 0.0, 0.0, null);
+                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement19 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement19 ? 3 : 0), 0.0, 0.0, null);
+                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement19 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement19 ? 4 : 0), 0.0, 0.0, null);
+                var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement19 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2304 = Assets.achievements.getTile(Std.string(var2285) + (hasAchievement19 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2304 = Assets.achievements.getTile(Std.string(var2285) + (hasAchievement19 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap18: h2d.Bitmap = new h2d.Bitmap(var2304, flow35);
         var var2337: Float = this.get_pixelScale() * 0.5;
@@ -4371,15 +4371,15 @@ class StatsPanel extends Process {
         flow37.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2390) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement20 ? 1 : 0), 0.0, 0.0, null);
+                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement20 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement20 ? 2 : 0), 0.0, 0.0, null);
+                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement20 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement20 ? 3 : 0), 0.0, 0.0, null);
+                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement20 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement20 ? 4 : 0), 0.0, 0.0, null);
+                var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement20 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2409 = Assets.achievements.getTile(Std.string(var2390) + (hasAchievement20 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2409 = Assets.achievements.getTile(Std.string(var2390) + (hasAchievement20 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap19: h2d.Bitmap = new h2d.Bitmap(var2409, flow37);
         var var2442: Float = this.get_pixelScale() * 0.5;
@@ -4420,15 +4420,15 @@ class StatsPanel extends Process {
         flow39.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2495) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement21 ? 1 : 0), 0.0, 0.0, null);
+                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement21 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement21 ? 2 : 0), 0.0, 0.0, null);
+                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement21 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement21 ? 3 : 0), 0.0, 0.0, null);
+                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement21 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement21 ? 4 : 0), 0.0, 0.0, null);
+                var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement21 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2514 = Assets.achievements.getTile(Std.string(var2495) + (hasAchievement21 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2514 = Assets.achievements.getTile(Std.string(var2495) + (hasAchievement21 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap20: h2d.Bitmap = new h2d.Bitmap(var2514, flow39);
         var var2547: Float = this.get_pixelScale() * 0.5;
@@ -4469,15 +4469,15 @@ class StatsPanel extends Process {
         flow41.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2600) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement22 ? 1 : 0), 0.0, 0.0, null);
+                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement22 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement22 ? 2 : 0), 0.0, 0.0, null);
+                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement22 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement22 ? 3 : 0), 0.0, 0.0, null);
+                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement22 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement22 ? 4 : 0), 0.0, 0.0, null);
+                var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement22 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2619 = Assets.achievements.getTile(Std.string(var2600) + (hasAchievement22 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2619 = Assets.achievements.getTile(Std.string(var2600) + (hasAchievement22 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap21: h2d.Bitmap = new h2d.Bitmap(var2619, flow41);
         var var2652: Float = this.get_pixelScale() * 0.5;
@@ -4518,15 +4518,15 @@ class StatsPanel extends Process {
         flow43.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2705) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement23 ? 1 : 0), 0.0, 0.0, null);
+                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement23 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement23 ? 2 : 0), 0.0, 0.0, null);
+                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement23 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement23 ? 3 : 0), 0.0, 0.0, null);
+                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement23 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement23 ? 4 : 0), 0.0, 0.0, null);
+                var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement23 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2724 = Assets.achievements.getTile(Std.string(var2705) + (hasAchievement23 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2724 = Assets.achievements.getTile(Std.string(var2705) + (hasAchievement23 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap22: h2d.Bitmap = new h2d.Bitmap(var2724, flow43);
         var var2757: Float = this.get_pixelScale() * 0.5;
@@ -4567,15 +4567,15 @@ class StatsPanel extends Process {
         flow45.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2810) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement24 ? 1 : 0), 0.0, 0.0, null);
+                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement24 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement24 ? 2 : 0), 0.0, 0.0, null);
+                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement24 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement24 ? 3 : 0), 0.0, 0.0, null);
+                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement24 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement24 ? 4 : 0), 0.0, 0.0, null);
+                var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement24 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2829 = Assets.achievements.getTile(Std.string(var2810) + (hasAchievement24 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2829 = Assets.achievements.getTile(Std.string(var2810) + (hasAchievement24 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap23: h2d.Bitmap = new h2d.Bitmap(var2829, flow45);
         var var2862: Float = this.get_pixelScale() * 0.5;
@@ -4616,15 +4616,15 @@ class StatsPanel extends Process {
         flow47.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var2915) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement25 ? 1 : 0), 0.0, 0.0, null);
+                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement25 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement25 ? 2 : 0), 0.0, 0.0, null);
+                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement25 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement25 ? 3 : 0), 0.0, 0.0, null);
+                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement25 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement25 ? 4 : 0), 0.0, 0.0, null);
+                var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement25 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var2934 = Assets.achievements.getTile(Std.string(var2915) + (hasAchievement25 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var2934 = Assets.achievements.getTile(Std.string(var2915) + (hasAchievement25 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap24: h2d.Bitmap = new h2d.Bitmap(var2934, flow47);
         var var2967: Float = this.get_pixelScale() * 0.5;
@@ -4665,15 +4665,15 @@ class StatsPanel extends Process {
         flow49.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3020) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement26 ? 1 : 0), 0.0, 0.0, null);
+                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement26 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement26 ? 2 : 0), 0.0, 0.0, null);
+                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement26 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement26 ? 3 : 0), 0.0, 0.0, null);
+                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement26 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement26 ? 4 : 0), 0.0, 0.0, null);
+                var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement26 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3039 = Assets.achievements.getTile(Std.string(var3020) + (hasAchievement26 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3039 = Assets.achievements.getTile(Std.string(var3020) + (hasAchievement26 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap25: h2d.Bitmap = new h2d.Bitmap(var3039, flow49);
         var var3072: Float = this.get_pixelScale() * 0.5;
@@ -4714,15 +4714,15 @@ class StatsPanel extends Process {
         flow51.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3125) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement27 ? 1 : 0), 0.0, 0.0, null);
+                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement27 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement27 ? 2 : 0), 0.0, 0.0, null);
+                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement27 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement27 ? 3 : 0), 0.0, 0.0, null);
+                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement27 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement27 ? 4 : 0), 0.0, 0.0, null);
+                var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement27 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3144 = Assets.achievements.getTile(Std.string(var3125) + (hasAchievement27 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3144 = Assets.achievements.getTile(Std.string(var3125) + (hasAchievement27 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap26: h2d.Bitmap = new h2d.Bitmap(var3144, flow51);
         var var3177: Float = this.get_pixelScale() * 0.5;
@@ -4763,15 +4763,15 @@ class StatsPanel extends Process {
         flow53.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3230) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement28 ? 1 : 0), 0.0, 0.0, null);
+                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement28 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement28 ? 2 : 0), 0.0, 0.0, null);
+                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement28 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement28 ? 3 : 0), 0.0, 0.0, null);
+                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement28 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement28 ? 4 : 0), 0.0, 0.0, null);
+                var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement28 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3249 = Assets.achievements.getTile(Std.string(var3230) + (hasAchievement28 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3249 = Assets.achievements.getTile(Std.string(var3230) + (hasAchievement28 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap27: h2d.Bitmap = new h2d.Bitmap(var3249, flow53);
         var var3282: Float = this.get_pixelScale() * 0.5;
@@ -4812,15 +4812,15 @@ class StatsPanel extends Process {
         flow55.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3333) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement29 ? 1 : 0), 0.0, 0.0, null);
+                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement29 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement29 ? 2 : 0), 0.0, 0.0, null);
+                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement29 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement29 ? 3 : 0), 0.0, 0.0, null);
+                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement29 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement29 ? 4 : 0), 0.0, 0.0, null);
+                var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement29 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3352 = Assets.achievements.getTile(Std.string(var3333) + (hasAchievement29 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3352 = Assets.achievements.getTile(Std.string(var3333) + (hasAchievement29 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap28: h2d.Bitmap = new h2d.Bitmap(var3352, flow55);
         var var3385: Float = this.get_pixelScale() * 0.5;
@@ -4861,15 +4861,15 @@ class StatsPanel extends Process {
         flow57.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3436) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement30 ? 1 : 0), 0.0, 0.0, null);
+                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement30 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement30 ? 2 : 0), 0.0, 0.0, null);
+                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement30 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement30 ? 3 : 0), 0.0, 0.0, null);
+                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement30 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement30 ? 4 : 0), 0.0, 0.0, null);
+                var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement30 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3455 = Assets.achievements.getTile(Std.string(var3436) + (hasAchievement30 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3455 = Assets.achievements.getTile(Std.string(var3436) + (hasAchievement30 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap29: h2d.Bitmap = new h2d.Bitmap(var3455, flow57);
         var var3488: Float = this.get_pixelScale() * 0.5;
@@ -4910,15 +4910,15 @@ class StatsPanel extends Process {
         flow59.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3541) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement31 ? 1 : 0), 0.0, 0.0, null);
+                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement31 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement31 ? 2 : 0), 0.0, 0.0, null);
+                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement31 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement31 ? 3 : 0), 0.0, 0.0, null);
+                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement31 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement31 ? 4 : 0), 0.0, 0.0, null);
+                var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement31 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3560 = Assets.achievements.getTile(Std.string(var3541) + (hasAchievement31 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3560 = Assets.achievements.getTile(Std.string(var3541) + (hasAchievement31 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap30: h2d.Bitmap = new h2d.Bitmap(var3560, flow59);
         var var3593: Float = this.get_pixelScale() * 0.5;
@@ -4959,15 +4959,15 @@ class StatsPanel extends Process {
         flow61.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3646) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement32 ? 1 : 0), 0.0, 0.0, null);
+                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement32 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement32 ? 2 : 0), 0.0, 0.0, null);
+                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement32 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement32 ? 3 : 0), 0.0, 0.0, null);
+                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement32 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement32 ? 4 : 0), 0.0, 0.0, null);
+                var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement32 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3665 = Assets.achievements.getTile(Std.string(var3646) + (hasAchievement32 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3665 = Assets.achievements.getTile(Std.string(var3646) + (hasAchievement32 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap31: h2d.Bitmap = new h2d.Bitmap(var3665, flow61);
         var var3698: Float = this.get_pixelScale() * 0.5;
@@ -5008,15 +5008,15 @@ class StatsPanel extends Process {
         flow63.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3751) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement33 ? 1 : 0), 0.0, 0.0, null);
+                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement33 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement33 ? 2 : 0), 0.0, 0.0, null);
+                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement33 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement33 ? 3 : 0), 0.0, 0.0, null);
+                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement33 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement33 ? 4 : 0), 0.0, 0.0, null);
+                var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement33 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3770 = Assets.achievements.getTile(Std.string(var3751) + (hasAchievement33 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3770 = Assets.achievements.getTile(Std.string(var3751) + (hasAchievement33 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap32: h2d.Bitmap = new h2d.Bitmap(var3770, flow63);
         var var3803: Float = this.get_pixelScale() * 0.5;
@@ -5057,15 +5057,15 @@ class StatsPanel extends Process {
         flow65.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3856) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement34 ? 1 : 0), 0.0, 0.0, null);
+                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement34 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement34 ? 2 : 0), 0.0, 0.0, null);
+                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement34 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement34 ? 3 : 0), 0.0, 0.0, null);
+                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement34 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement34 ? 4 : 0), 0.0, 0.0, null);
+                var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement34 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3875 = Assets.achievements.getTile(Std.string(var3856) + (hasAchievement34 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3875 = Assets.achievements.getTile(Std.string(var3856) + (hasAchievement34 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap33: h2d.Bitmap = new h2d.Bitmap(var3875, flow65);
         var var3908: Float = this.get_pixelScale() * 0.5;
@@ -5106,15 +5106,15 @@ class StatsPanel extends Process {
         flow67.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var3961) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement35 ? 1 : 0), 0.0, 0.0, null);
+                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement35 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement35 ? 2 : 0), 0.0, 0.0, null);
+                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement35 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement35 ? 3 : 0), 0.0, 0.0, null);
+                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement35 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement35 ? 4 : 0), 0.0, 0.0, null);
+                var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement35 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var3980 = Assets.achievements.getTile(Std.string(var3961) + (hasAchievement35 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var3980 = Assets.achievements.getTile(Std.string(var3961) + (hasAchievement35 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap34: h2d.Bitmap = new h2d.Bitmap(var3980, flow67);
         var var4013: Float = this.get_pixelScale() * 0.5;
@@ -5155,15 +5155,15 @@ class StatsPanel extends Process {
         flow69.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4064) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement36 ? 1 : 0), 0.0, 0.0, null);
+                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement36 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement36 ? 2 : 0), 0.0, 0.0, null);
+                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement36 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement36 ? 3 : 0), 0.0, 0.0, null);
+                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement36 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement36 ? 4 : 0), 0.0, 0.0, null);
+                var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement36 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4083 = Assets.achievements.getTile(Std.string(var4064) + (hasAchievement36 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4083 = Assets.achievements.getTile(Std.string(var4064) + (hasAchievement36 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap35: h2d.Bitmap = new h2d.Bitmap(var4083, flow69);
         var var4116: Float = this.get_pixelScale() * 0.5;
@@ -5204,15 +5204,15 @@ class StatsPanel extends Process {
         flow71.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4169) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement37 ? 1 : 0), 0.0, 0.0, null);
+                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement37 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement37 ? 2 : 0), 0.0, 0.0, null);
+                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement37 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement37 ? 3 : 0), 0.0, 0.0, null);
+                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement37 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement37 ? 4 : 0), 0.0, 0.0, null);
+                var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement37 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4188 = Assets.achievements.getTile(Std.string(var4169) + (hasAchievement37 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4188 = Assets.achievements.getTile(Std.string(var4169) + (hasAchievement37 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap36: h2d.Bitmap = new h2d.Bitmap(var4188, flow71);
         var var4221: Float = this.get_pixelScale() * 0.5;
@@ -5253,15 +5253,15 @@ class StatsPanel extends Process {
         flow73.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4274) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement38 ? 1 : 0), 0.0, 0.0, null);
+                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement38 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement38 ? 2 : 0), 0.0, 0.0, null);
+                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement38 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement38 ? 3 : 0), 0.0, 0.0, null);
+                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement38 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement38 ? 4 : 0), 0.0, 0.0, null);
+                var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement38 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4293 = Assets.achievements.getTile(Std.string(var4274) + (hasAchievement38 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4293 = Assets.achievements.getTile(Std.string(var4274) + (hasAchievement38 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap37: h2d.Bitmap = new h2d.Bitmap(var4293, flow73);
         var var4326: Float = this.get_pixelScale() * 0.5;
@@ -5302,15 +5302,15 @@ class StatsPanel extends Process {
         flow75.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4379) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement39 ? 1 : 0), 0.0, 0.0, null);
+                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement39 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement39 ? 2 : 0), 0.0, 0.0, null);
+                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement39 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement39 ? 3 : 0), 0.0, 0.0, null);
+                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement39 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement39 ? 4 : 0), 0.0, 0.0, null);
+                var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement39 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4398 = Assets.achievements.getTile(Std.string(var4379) + (hasAchievement39 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4398 = Assets.achievements.getTile(Std.string(var4379) + (hasAchievement39 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap38: h2d.Bitmap = new h2d.Bitmap(var4398, flow75);
         var var4431: Float = this.get_pixelScale() * 0.5;
@@ -5351,15 +5351,15 @@ class StatsPanel extends Process {
         flow77.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4484) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement40 ? 1 : 0), 0.0, 0.0, null);
+                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement40 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement40 ? 2 : 0), 0.0, 0.0, null);
+                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement40 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement40 ? 3 : 0), 0.0, 0.0, null);
+                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement40 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement40 ? 4 : 0), 0.0, 0.0, null);
+                var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement40 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4503 = Assets.achievements.getTile(Std.string(var4484) + (hasAchievement40 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4503 = Assets.achievements.getTile(Std.string(var4484) + (hasAchievement40 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap39: h2d.Bitmap = new h2d.Bitmap(var4503, flow77);
         var var4536: Float = this.get_pixelScale() * 0.5;
@@ -5400,15 +5400,15 @@ class StatsPanel extends Process {
         flow79.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4587) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement41 ? 1 : 0), 0.0, 0.0, null);
+                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement41 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement41 ? 2 : 0), 0.0, 0.0, null);
+                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement41 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement41 ? 3 : 0), 0.0, 0.0, null);
+                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement41 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement41 ? 4 : 0), 0.0, 0.0, null);
+                var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement41 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4606 = Assets.achievements.getTile(Std.string(var4587) + (hasAchievement41 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4606 = Assets.achievements.getTile(Std.string(var4587) + (hasAchievement41 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap40: h2d.Bitmap = new h2d.Bitmap(var4606, flow79);
         var var4639: Float = this.get_pixelScale() * 0.5;
@@ -5449,15 +5449,15 @@ class StatsPanel extends Process {
         flow81.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4690) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement42 ? 1 : 0), 0.0, 0.0, null);
+                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement42 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement42 ? 2 : 0), 0.0, 0.0, null);
+                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement42 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement42 ? 3 : 0), 0.0, 0.0, null);
+                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement42 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement42 ? 4 : 0), 0.0, 0.0, null);
+                var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement42 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4709 = Assets.achievements.getTile(Std.string(var4690) + (hasAchievement42 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4709 = Assets.achievements.getTile(Std.string(var4690) + (hasAchievement42 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap41: h2d.Bitmap = new h2d.Bitmap(var4709, flow81);
         var var4742: Float = this.get_pixelScale() * 0.5;
@@ -5498,15 +5498,15 @@ class StatsPanel extends Process {
         flow83.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4793) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement43 ? 1 : 0), 0.0, 0.0, null);
+                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement43 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement43 ? 2 : 0), 0.0, 0.0, null);
+                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement43 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement43 ? 3 : 0), 0.0, 0.0, null);
+                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement43 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement43 ? 4 : 0), 0.0, 0.0, null);
+                var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement43 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4812 = Assets.achievements.getTile(Std.string(var4793) + (hasAchievement43 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4812 = Assets.achievements.getTile(Std.string(var4793) + (hasAchievement43 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap42: h2d.Bitmap = new h2d.Bitmap(var4812, flow83);
         var var4845: Float = this.get_pixelScale() * 0.5;
@@ -5547,15 +5547,15 @@ class StatsPanel extends Process {
         flow85.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4896) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement44 ? 1 : 0), 0.0, 0.0, null);
+                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement44 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement44 ? 2 : 0), 0.0, 0.0, null);
+                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement44 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement44 ? 3 : 0), 0.0, 0.0, null);
+                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement44 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement44 ? 4 : 0), 0.0, 0.0, null);
+                var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement44 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var4915 = Assets.achievements.getTile(Std.string(var4896) + (hasAchievement44 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var4915 = Assets.achievements.getTile(Std.string(var4896) + (hasAchievement44 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap43: h2d.Bitmap = new h2d.Bitmap(var4915, flow85);
         var var4948: Float = this.get_pixelScale() * 0.5;
@@ -5596,15 +5596,15 @@ class StatsPanel extends Process {
         flow87.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var4999) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement45 ? 1 : 0), 0.0, 0.0, null);
+                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement45 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement45 ? 2 : 0), 0.0, 0.0, null);
+                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement45 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement45 ? 3 : 0), 0.0, 0.0, null);
+                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement45 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement45 ? 4 : 0), 0.0, 0.0, null);
+                var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement45 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5018 = Assets.achievements.getTile(Std.string(var4999) + (hasAchievement45 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5018 = Assets.achievements.getTile(Std.string(var4999) + (hasAchievement45 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap44: h2d.Bitmap = new h2d.Bitmap(var5018, flow87);
         var var5051: Float = this.get_pixelScale() * 0.5;
@@ -5645,15 +5645,15 @@ class StatsPanel extends Process {
         flow89.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5102) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement46 ? 1 : 0), 0.0, 0.0, null);
+                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement46 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement46 ? 2 : 0), 0.0, 0.0, null);
+                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement46 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement46 ? 3 : 0), 0.0, 0.0, null);
+                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement46 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement46 ? 4 : 0), 0.0, 0.0, null);
+                var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement46 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5121 = Assets.achievements.getTile(Std.string(var5102) + (hasAchievement46 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5121 = Assets.achievements.getTile(Std.string(var5102) + (hasAchievement46 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap45: h2d.Bitmap = new h2d.Bitmap(var5121, flow89);
         var var5154: Float = this.get_pixelScale() * 0.5;
@@ -5694,15 +5694,15 @@ class StatsPanel extends Process {
         flow91.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5207) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement47 ? 1 : 0), 0.0, 0.0, null);
+                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement47 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement47 ? 2 : 0), 0.0, 0.0, null);
+                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement47 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement47 ? 3 : 0), 0.0, 0.0, null);
+                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement47 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement47 ? 4 : 0), 0.0, 0.0, null);
+                var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement47 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5226 = Assets.achievements.getTile(Std.string(var5207) + (hasAchievement47 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5226 = Assets.achievements.getTile(Std.string(var5207) + (hasAchievement47 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap46: h2d.Bitmap = new h2d.Bitmap(var5226, flow91);
         var var5259: Float = this.get_pixelScale() * 0.5;
@@ -5743,15 +5743,15 @@ class StatsPanel extends Process {
         flow93.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5310) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement48 ? 1 : 0), 0.0, 0.0, null);
+                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement48 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement48 ? 2 : 0), 0.0, 0.0, null);
+                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement48 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement48 ? 3 : 0), 0.0, 0.0, null);
+                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement48 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement48 ? 4 : 0), 0.0, 0.0, null);
+                var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement48 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5329 = Assets.achievements.getTile(Std.string(var5310) + (hasAchievement48 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5329 = Assets.achievements.getTile(Std.string(var5310) + (hasAchievement48 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap47: h2d.Bitmap = new h2d.Bitmap(var5329, flow93);
         var var5362: Float = this.get_pixelScale() * 0.5;
@@ -5815,15 +5815,15 @@ class StatsPanel extends Process {
         flow95.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5439) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement49 ? 1 : 0), 0.0, 0.0, null);
+                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement49 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement49 ? 2 : 0), 0.0, 0.0, null);
+                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement49 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement49 ? 3 : 0), 0.0, 0.0, null);
+                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement49 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement49 ? 4 : 0), 0.0, 0.0, null);
+                var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement49 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5458 = Assets.achievements.getTile(Std.string(var5439) + (hasAchievement49 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5458 = Assets.achievements.getTile(Std.string(var5439) + (hasAchievement49 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap48: h2d.Bitmap = new h2d.Bitmap(var5458, flow95);
         var var5491: Float = this.get_pixelScale() * 0.5;
@@ -5864,15 +5864,15 @@ class StatsPanel extends Process {
         flow97.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5544) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement50 ? 1 : 0), 0.0, 0.0, null);
+                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement50 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement50 ? 2 : 0), 0.0, 0.0, null);
+                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement50 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement50 ? 3 : 0), 0.0, 0.0, null);
+                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement50 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement50 ? 4 : 0), 0.0, 0.0, null);
+                var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement50 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5563 = Assets.achievements.getTile(Std.string(var5544) + (hasAchievement50 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5563 = Assets.achievements.getTile(Std.string(var5544) + (hasAchievement50 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap49: h2d.Bitmap = new h2d.Bitmap(var5563, flow97);
         var var5596: Float = this.get_pixelScale() * 0.5;
@@ -5913,15 +5913,15 @@ class StatsPanel extends Process {
         flow99.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5649) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement51 ? 1 : 0), 0.0, 0.0, null);
+                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement51 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement51 ? 2 : 0), 0.0, 0.0, null);
+                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement51 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement51 ? 3 : 0), 0.0, 0.0, null);
+                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement51 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement51 ? 4 : 0), 0.0, 0.0, null);
+                var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement51 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5668 = Assets.achievements.getTile(Std.string(var5649) + (hasAchievement51 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5668 = Assets.achievements.getTile(Std.string(var5649) + (hasAchievement51 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap50: h2d.Bitmap = new h2d.Bitmap(var5668, flow99);
         var var5701: Float = this.get_pixelScale() * 0.5;
@@ -5962,15 +5962,15 @@ class StatsPanel extends Process {
         flow101.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5754) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement52 ? 1 : 0), 0.0, 0.0, null);
+                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement52 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement52 ? 2 : 0), 0.0, 0.0, null);
+                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement52 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement52 ? 3 : 0), 0.0, 0.0, null);
+                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement52 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement52 ? 4 : 0), 0.0, 0.0, null);
+                var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement52 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5773 = Assets.achievements.getTile(Std.string(var5754) + (hasAchievement52 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5773 = Assets.achievements.getTile(Std.string(var5754) + (hasAchievement52 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap51: h2d.Bitmap = new h2d.Bitmap(var5773, flow101);
         var var5806: Float = this.get_pixelScale() * 0.5;
@@ -6011,15 +6011,15 @@ class StatsPanel extends Process {
         flow103.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5859) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement53 ? 1 : 0), 0.0, 0.0, null);
+                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement53 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement53 ? 2 : 0), 0.0, 0.0, null);
+                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement53 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement53 ? 3 : 0), 0.0, 0.0, null);
+                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement53 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement53 ? 4 : 0), 0.0, 0.0, null);
+                var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement53 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var5878 = Assets.achievements.getTile(Std.string(var5859) + (hasAchievement53 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var5878 = Assets.achievements.getTile(Std.string(var5859) + (hasAchievement53 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap52: h2d.Bitmap = new h2d.Bitmap(var5878, flow103);
         var var5911: Float = this.get_pixelScale() * 0.5;
@@ -6083,15 +6083,15 @@ class StatsPanel extends Process {
         flow105.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var5995) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement54 ? 1 : 0), 0.0, 0.0, null);
+                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement54 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement54 ? 2 : 0), 0.0, 0.0, null);
+                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement54 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement54 ? 3 : 0), 0.0, 0.0, null);
+                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement54 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement54 ? 4 : 0), 0.0, 0.0, null);
+                var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement54 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6014 = Assets.achievements.getTile(Std.string(var5995) + (hasAchievement54 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6014 = Assets.achievements.getTile(Std.string(var5995) + (hasAchievement54 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap53: h2d.Bitmap = new h2d.Bitmap(var6014, flow105);
         var var6047: Float = this.get_pixelScale() * 0.5;
@@ -6132,15 +6132,15 @@ class StatsPanel extends Process {
         flow107.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6100) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement55 ? 1 : 0), 0.0, 0.0, null);
+                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement55 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement55 ? 2 : 0), 0.0, 0.0, null);
+                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement55 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement55 ? 3 : 0), 0.0, 0.0, null);
+                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement55 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement55 ? 4 : 0), 0.0, 0.0, null);
+                var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement55 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6119 = Assets.achievements.getTile(Std.string(var6100) + (hasAchievement55 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6119 = Assets.achievements.getTile(Std.string(var6100) + (hasAchievement55 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap54: h2d.Bitmap = new h2d.Bitmap(var6119, flow107);
         var var6152: Float = this.get_pixelScale() * 0.5;
@@ -6181,15 +6181,15 @@ class StatsPanel extends Process {
         flow109.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6203) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement56 ? 1 : 0), 0.0, 0.0, null);
+                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement56 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement56 ? 2 : 0), 0.0, 0.0, null);
+                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement56 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement56 ? 3 : 0), 0.0, 0.0, null);
+                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement56 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement56 ? 4 : 0), 0.0, 0.0, null);
+                var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement56 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6222 = Assets.achievements.getTile(Std.string(var6203) + (hasAchievement56 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6222 = Assets.achievements.getTile(Std.string(var6203) + (hasAchievement56 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap55: h2d.Bitmap = new h2d.Bitmap(var6222, flow109);
         var var6255: Float = this.get_pixelScale() * 0.5;
@@ -6230,15 +6230,15 @@ class StatsPanel extends Process {
         flow111.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6306) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement57 ? 1 : 0), 0.0, 0.0, null);
+                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement57 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement57 ? 2 : 0), 0.0, 0.0, null);
+                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement57 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement57 ? 3 : 0), 0.0, 0.0, null);
+                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement57 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement57 ? 4 : 0), 0.0, 0.0, null);
+                var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement57 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6325 = Assets.achievements.getTile(Std.string(var6306) + (hasAchievement57 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6325 = Assets.achievements.getTile(Std.string(var6306) + (hasAchievement57 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap56: h2d.Bitmap = new h2d.Bitmap(var6325, flow111);
         var var6358: Float = this.get_pixelScale() * 0.5;
@@ -6279,15 +6279,15 @@ class StatsPanel extends Process {
         flow113.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6409) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement58 ? 1 : 0), 0.0, 0.0, null);
+                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement58 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement58 ? 2 : 0), 0.0, 0.0, null);
+                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement58 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement58 ? 3 : 0), 0.0, 0.0, null);
+                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement58 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement58 ? 4 : 0), 0.0, 0.0, null);
+                var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement58 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6428 = Assets.achievements.getTile(Std.string(var6409) + (hasAchievement58 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6428 = Assets.achievements.getTile(Std.string(var6409) + (hasAchievement58 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap57: h2d.Bitmap = new h2d.Bitmap(var6428, flow113);
         var var6461: Float = this.get_pixelScale() * 0.5;
@@ -6328,15 +6328,15 @@ class StatsPanel extends Process {
         flow115.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6514) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement59 ? 1 : 0), 0.0, 0.0, null);
+                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement59 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement59 ? 2 : 0), 0.0, 0.0, null);
+                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement59 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement59 ? 3 : 0), 0.0, 0.0, null);
+                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement59 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement59 ? 4 : 0), 0.0, 0.0, null);
+                var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement59 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6533 = Assets.achievements.getTile(Std.string(var6514) + (hasAchievement59 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6533 = Assets.achievements.getTile(Std.string(var6514) + (hasAchievement59 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap58: h2d.Bitmap = new h2d.Bitmap(var6533, flow115);
         var var6566: Float = this.get_pixelScale() * 0.5;
@@ -6377,15 +6377,15 @@ class StatsPanel extends Process {
         flow117.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6619) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement60 ? 1 : 0), 0.0, 0.0, null);
+                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement60 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement60 ? 2 : 0), 0.0, 0.0, null);
+                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement60 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement60 ? 3 : 0), 0.0, 0.0, null);
+                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement60 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement60 ? 4 : 0), 0.0, 0.0, null);
+                var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement60 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6638 = Assets.achievements.getTile(Std.string(var6619) + (hasAchievement60 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6638 = Assets.achievements.getTile(Std.string(var6619) + (hasAchievement60 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap59: h2d.Bitmap = new h2d.Bitmap(var6638, flow117);
         var var6671: Float = this.get_pixelScale() * 0.5;
@@ -6426,15 +6426,15 @@ class StatsPanel extends Process {
         flow119.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6722) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement61 ? 1 : 0), 0.0, 0.0, null);
+                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement61 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement61 ? 2 : 0), 0.0, 0.0, null);
+                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement61 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement61 ? 3 : 0), 0.0, 0.0, null);
+                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement61 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement61 ? 4 : 0), 0.0, 0.0, null);
+                var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement61 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6741 = Assets.achievements.getTile(Std.string(var6722) + (hasAchievement61 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6741 = Assets.achievements.getTile(Std.string(var6722) + (hasAchievement61 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap60: h2d.Bitmap = new h2d.Bitmap(var6741, flow119);
         var var6774: Float = this.get_pixelScale() * 0.5;
@@ -6475,15 +6475,15 @@ class StatsPanel extends Process {
         flow121.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6827) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement62 ? 1 : 0), 0.0, 0.0, null);
+                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement62 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement62 ? 2 : 0), 0.0, 0.0, null);
+                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement62 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement62 ? 3 : 0), 0.0, 0.0, null);
+                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement62 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement62 ? 4 : 0), 0.0, 0.0, null);
+                var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement62 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6846 = Assets.achievements.getTile(Std.string(var6827) + (hasAchievement62 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6846 = Assets.achievements.getTile(Std.string(var6827) + (hasAchievement62 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap61: h2d.Bitmap = new h2d.Bitmap(var6846, flow121);
         var var6879: Float = this.get_pixelScale() * 0.5;
@@ -6524,15 +6524,15 @@ class StatsPanel extends Process {
         flow123.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var6930) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement63 ? 1 : 0), 0.0, 0.0, null);
+                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement63 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement63 ? 2 : 0), 0.0, 0.0, null);
+                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement63 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement63 ? 3 : 0), 0.0, 0.0, null);
+                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement63 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement63 ? 4 : 0), 0.0, 0.0, null);
+                var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement63 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var6949 = Assets.achievements.getTile(Std.string(var6930) + (hasAchievement63 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var6949 = Assets.achievements.getTile(Std.string(var6930) + (hasAchievement63 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap62: h2d.Bitmap = new h2d.Bitmap(var6949, flow123);
         var var6982: Float = this.get_pixelScale() * 0.5;
@@ -6573,15 +6573,15 @@ class StatsPanel extends Process {
         flow125.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7035) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement64 ? 1 : 0), 0.0, 0.0, null);
+                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement64 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement64 ? 2 : 0), 0.0, 0.0, null);
+                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement64 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement64 ? 3 : 0), 0.0, 0.0, null);
+                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement64 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement64 ? 4 : 0), 0.0, 0.0, null);
+                var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement64 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7054 = Assets.achievements.getTile(Std.string(var7035) + (hasAchievement64 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7054 = Assets.achievements.getTile(Std.string(var7035) + (hasAchievement64 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap63: h2d.Bitmap = new h2d.Bitmap(var7054, flow125);
         var var7087: Float = this.get_pixelScale() * 0.5;
@@ -6622,15 +6622,15 @@ class StatsPanel extends Process {
         flow127.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7138) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement65 ? 1 : 0), 0.0, 0.0, null);
+                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement65 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement65 ? 2 : 0), 0.0, 0.0, null);
+                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement65 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement65 ? 3 : 0), 0.0, 0.0, null);
+                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement65 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement65 ? 4 : 0), 0.0, 0.0, null);
+                var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement65 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7157 = Assets.achievements.getTile(Std.string(var7138) + (hasAchievement65 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7157 = Assets.achievements.getTile(Std.string(var7138) + (hasAchievement65 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap64: h2d.Bitmap = new h2d.Bitmap(var7157, flow127);
         var var7190: Float = this.get_pixelScale() * 0.5;
@@ -6671,15 +6671,15 @@ class StatsPanel extends Process {
         flow129.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7243) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement66 ? 1 : 0), 0.0, 0.0, null);
+                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement66 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement66 ? 2 : 0), 0.0, 0.0, null);
+                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement66 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement66 ? 3 : 0), 0.0, 0.0, null);
+                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement66 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement66 ? 4 : 0), 0.0, 0.0, null);
+                var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement66 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7262 = Assets.achievements.getTile(Std.string(var7243) + (hasAchievement66 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7262 = Assets.achievements.getTile(Std.string(var7243) + (hasAchievement66 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap65: h2d.Bitmap = new h2d.Bitmap(var7262, flow129);
         var var7295: Float = this.get_pixelScale() * 0.5;
@@ -6720,15 +6720,15 @@ class StatsPanel extends Process {
         flow131.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7346) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement67 ? 1 : 0), 0.0, 0.0, null);
+                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement67 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement67 ? 2 : 0), 0.0, 0.0, null);
+                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement67 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement67 ? 3 : 0), 0.0, 0.0, null);
+                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement67 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement67 ? 4 : 0), 0.0, 0.0, null);
+                var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement67 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7365 = Assets.achievements.getTile(Std.string(var7346) + (hasAchievement67 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7365 = Assets.achievements.getTile(Std.string(var7346) + (hasAchievement67 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap66: h2d.Bitmap = new h2d.Bitmap(var7365, flow131);
         var var7398: Float = this.get_pixelScale() * 0.5;
@@ -6769,15 +6769,15 @@ class StatsPanel extends Process {
         flow133.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7451) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement68 ? 1 : 0), 0.0, 0.0, null);
+                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement68 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement68 ? 2 : 0), 0.0, 0.0, null);
+                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement68 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement68 ? 3 : 0), 0.0, 0.0, null);
+                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement68 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement68 ? 4 : 0), 0.0, 0.0, null);
+                var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement68 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7470 = Assets.achievements.getTile(Std.string(var7451) + (hasAchievement68 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7470 = Assets.achievements.getTile(Std.string(var7451) + (hasAchievement68 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap67: h2d.Bitmap = new h2d.Bitmap(var7470, flow133);
         var var7503: Float = this.get_pixelScale() * 0.5;
@@ -6818,15 +6818,15 @@ class StatsPanel extends Process {
         flow135.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7554) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement69 ? 1 : 0), 0.0, 0.0, null);
+                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement69 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement69 ? 2 : 0), 0.0, 0.0, null);
+                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement69 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement69 ? 3 : 0), 0.0, 0.0, null);
+                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement69 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement69 ? 4 : 0), 0.0, 0.0, null);
+                var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement69 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7573 = Assets.achievements.getTile(Std.string(var7554) + (hasAchievement69 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7573 = Assets.achievements.getTile(Std.string(var7554) + (hasAchievement69 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap68: h2d.Bitmap = new h2d.Bitmap(var7573, flow135);
         var var7606: Float = this.get_pixelScale() * 0.5;
@@ -6867,15 +6867,15 @@ class StatsPanel extends Process {
         flow137.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7657) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement70 ? 1 : 0), 0.0, 0.0, null);
+                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement70 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement70 ? 2 : 0), 0.0, 0.0, null);
+                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement70 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement70 ? 3 : 0), 0.0, 0.0, null);
+                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement70 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement70 ? 4 : 0), 0.0, 0.0, null);
+                var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement70 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7676 = Assets.achievements.getTile(Std.string(var7657) + (hasAchievement70 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7676 = Assets.achievements.getTile(Std.string(var7657) + (hasAchievement70 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap69: h2d.Bitmap = new h2d.Bitmap(var7676, flow137);
         var var7709: Float = this.get_pixelScale() * 0.5;
@@ -6916,15 +6916,15 @@ class StatsPanel extends Process {
         flow139.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7760) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement71 ? 1 : 0), 0.0, 0.0, null);
+                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement71 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement71 ? 2 : 0), 0.0, 0.0, null);
+                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement71 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement71 ? 3 : 0), 0.0, 0.0, null);
+                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement71 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement71 ? 4 : 0), 0.0, 0.0, null);
+                var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement71 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7779 = Assets.achievements.getTile(Std.string(var7760) + (hasAchievement71 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7779 = Assets.achievements.getTile(Std.string(var7760) + (hasAchievement71 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap70: h2d.Bitmap = new h2d.Bitmap(var7779, flow139);
         var var7812: Float = this.get_pixelScale() * 0.5;
@@ -6965,15 +6965,15 @@ class StatsPanel extends Process {
         flow141.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7865) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement72 ? 1 : 0), 0.0, 0.0, null);
+                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement72 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement72 ? 2 : 0), 0.0, 0.0, null);
+                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement72 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement72 ? 3 : 0), 0.0, 0.0, null);
+                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement72 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement72 ? 4 : 0), 0.0, 0.0, null);
+                var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement72 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7884 = Assets.achievements.getTile(Std.string(var7865) + (hasAchievement72 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7884 = Assets.achievements.getTile(Std.string(var7865) + (hasAchievement72 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap71: h2d.Bitmap = new h2d.Bitmap(var7884, flow141);
         var var7917: Float = this.get_pixelScale() * 0.5;
@@ -7014,15 +7014,15 @@ class StatsPanel extends Process {
         flow143.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var7968) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement73 ? 1 : 0), 0.0, 0.0, null);
+                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement73 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement73 ? 2 : 0), 0.0, 0.0, null);
+                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement73 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement73 ? 3 : 0), 0.0, 0.0, null);
+                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement73 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement73 ? 4 : 0), 0.0, 0.0, null);
+                var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement73 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var7987 = Assets.achievements.getTile(Std.string(var7968) + (hasAchievement73 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var7987 = Assets.achievements.getTile(Std.string(var7968) + (hasAchievement73 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap72: h2d.Bitmap = new h2d.Bitmap(var7987, flow143);
         var var8020: Float = this.get_pixelScale() * 0.5;
@@ -7063,15 +7063,15 @@ class StatsPanel extends Process {
         flow145.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8071) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement74 ? 1 : 0), 0.0, 0.0, null);
+                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement74 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement74 ? 2 : 0), 0.0, 0.0, null);
+                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement74 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement74 ? 3 : 0), 0.0, 0.0, null);
+                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement74 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement74 ? 4 : 0), 0.0, 0.0, null);
+                var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement74 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8090 = Assets.achievements.getTile(Std.string(var8071) + (hasAchievement74 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8090 = Assets.achievements.getTile(Std.string(var8071) + (hasAchievement74 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap73: h2d.Bitmap = new h2d.Bitmap(var8090, flow145);
         var var8123: Float = this.get_pixelScale() * 0.5;
@@ -7112,15 +7112,15 @@ class StatsPanel extends Process {
         flow147.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8174) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement75 ? 1 : 0), 0.0, 0.0, null);
+                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement75 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement75 ? 2 : 0), 0.0, 0.0, null);
+                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement75 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement75 ? 3 : 0), 0.0, 0.0, null);
+                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement75 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement75 ? 4 : 0), 0.0, 0.0, null);
+                var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement75 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8193 = Assets.achievements.getTile(Std.string(var8174) + (hasAchievement75 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8193 = Assets.achievements.getTile(Std.string(var8174) + (hasAchievement75 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap74: h2d.Bitmap = new h2d.Bitmap(var8193, flow147);
         var var8226: Float = this.get_pixelScale() * 0.5;
@@ -7161,15 +7161,15 @@ class StatsPanel extends Process {
         flow149.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8277) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement76 ? 1 : 0), 0.0, 0.0, null);
+                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement76 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement76 ? 2 : 0), 0.0, 0.0, null);
+                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement76 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement76 ? 3 : 0), 0.0, 0.0, null);
+                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement76 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement76 ? 4 : 0), 0.0, 0.0, null);
+                var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement76 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8296 = Assets.achievements.getTile(Std.string(var8277) + (hasAchievement76 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8296 = Assets.achievements.getTile(Std.string(var8277) + (hasAchievement76 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap75: h2d.Bitmap = new h2d.Bitmap(var8296, flow149);
         var var8329: Float = this.get_pixelScale() * 0.5;
@@ -7210,15 +7210,15 @@ class StatsPanel extends Process {
         flow151.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8382) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement77 ? 1 : 0), 0.0, 0.0, null);
+                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement77 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement77 ? 2 : 0), 0.0, 0.0, null);
+                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement77 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement77 ? 3 : 0), 0.0, 0.0, null);
+                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement77 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement77 ? 4 : 0), 0.0, 0.0, null);
+                var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement77 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8401 = Assets.achievements.getTile(Std.string(var8382) + (hasAchievement77 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8401 = Assets.achievements.getTile(Std.string(var8382) + (hasAchievement77 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap76: h2d.Bitmap = new h2d.Bitmap(var8401, flow151);
         var var8434: Float = this.get_pixelScale() * 0.5;
@@ -7259,15 +7259,15 @@ class StatsPanel extends Process {
         flow153.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8485) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement78 ? 1 : 0), 0.0, 0.0, null);
+                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement78 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement78 ? 2 : 0), 0.0, 0.0, null);
+                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement78 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement78 ? 3 : 0), 0.0, 0.0, null);
+                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement78 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement78 ? 4 : 0), 0.0, 0.0, null);
+                var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement78 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8504 = Assets.achievements.getTile(Std.string(var8485) + (hasAchievement78 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8504 = Assets.achievements.getTile(Std.string(var8485) + (hasAchievement78 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap77: h2d.Bitmap = new h2d.Bitmap(var8504, flow153);
         var var8537: Float = this.get_pixelScale() * 0.5;
@@ -7331,15 +7331,15 @@ class StatsPanel extends Process {
         flow155.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8621) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement79 ? 1 : 0), 0.0, 0.0, null);
+                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement79 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement79 ? 2 : 0), 0.0, 0.0, null);
+                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement79 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement79 ? 3 : 0), 0.0, 0.0, null);
+                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement79 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement79 ? 4 : 0), 0.0, 0.0, null);
+                var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement79 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8640 = Assets.achievements.getTile(Std.string(var8621) + (hasAchievement79 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8640 = Assets.achievements.getTile(Std.string(var8621) + (hasAchievement79 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap78: h2d.Bitmap = new h2d.Bitmap(var8640, flow155);
         var var8673: Float = this.get_pixelScale() * 0.5;
@@ -7380,15 +7380,15 @@ class StatsPanel extends Process {
         flow157.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8726) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement80 ? 1 : 0), 0.0, 0.0, null);
+                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement80 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement80 ? 2 : 0), 0.0, 0.0, null);
+                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement80 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement80 ? 3 : 0), 0.0, 0.0, null);
+                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement80 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement80 ? 4 : 0), 0.0, 0.0, null);
+                var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement80 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8745 = Assets.achievements.getTile(Std.string(var8726) + (hasAchievement80 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8745 = Assets.achievements.getTile(Std.string(var8726) + (hasAchievement80 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap79: h2d.Bitmap = new h2d.Bitmap(var8745, flow157);
         var var8778: Float = this.get_pixelScale() * 0.5;
@@ -7429,15 +7429,15 @@ class StatsPanel extends Process {
         flow159.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8831) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement81 ? 1 : 0), 0.0, 0.0, null);
+                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement81 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement81 ? 2 : 0), 0.0, 0.0, null);
+                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement81 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement81 ? 3 : 0), 0.0, 0.0, null);
+                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement81 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement81 ? 4 : 0), 0.0, 0.0, null);
+                var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement81 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8850 = Assets.achievements.getTile(Std.string(var8831) + (hasAchievement81 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8850 = Assets.achievements.getTile(Std.string(var8831) + (hasAchievement81 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap80: h2d.Bitmap = new h2d.Bitmap(var8850, flow159);
         var var8883: Float = this.get_pixelScale() * 0.5;
@@ -7478,15 +7478,15 @@ class StatsPanel extends Process {
         flow161.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var8934) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement82 ? 1 : 0), 0.0, 0.0, null);
+                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement82 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement82 ? 2 : 0), 0.0, 0.0, null);
+                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement82 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement82 ? 3 : 0), 0.0, 0.0, null);
+                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement82 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement82 ? 4 : 0), 0.0, 0.0, null);
+                var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement82 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var8953 = Assets.achievements.getTile(Std.string(var8934) + (hasAchievement82 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var8953 = Assets.achievements.getTile(Std.string(var8934) + (hasAchievement82 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap81: h2d.Bitmap = new h2d.Bitmap(var8953, flow161);
         var var8986: Float = this.get_pixelScale() * 0.5;
@@ -7527,15 +7527,15 @@ class StatsPanel extends Process {
         flow163.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9037) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement83 ? 1 : 0), 0.0, 0.0, null);
+                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement83 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement83 ? 2 : 0), 0.0, 0.0, null);
+                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement83 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement83 ? 3 : 0), 0.0, 0.0, null);
+                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement83 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement83 ? 4 : 0), 0.0, 0.0, null);
+                var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement83 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9056 = Assets.achievements.getTile(Std.string(var9037) + (hasAchievement83 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9056 = Assets.achievements.getTile(Std.string(var9037) + (hasAchievement83 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap82: h2d.Bitmap = new h2d.Bitmap(var9056, flow163);
         var var9089: Float = this.get_pixelScale() * 0.5;
@@ -7576,15 +7576,15 @@ class StatsPanel extends Process {
         flow165.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9142) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement84 ? 1 : 0), 0.0, 0.0, null);
+                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement84 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement84 ? 2 : 0), 0.0, 0.0, null);
+                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement84 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement84 ? 3 : 0), 0.0, 0.0, null);
+                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement84 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement84 ? 4 : 0), 0.0, 0.0, null);
+                var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement84 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9161 = Assets.achievements.getTile(Std.string(var9142) + (hasAchievement84 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9161 = Assets.achievements.getTile(Std.string(var9142) + (hasAchievement84 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap83: h2d.Bitmap = new h2d.Bitmap(var9161, flow165);
         var var9194: Float = this.get_pixelScale() * 0.5;
@@ -7625,15 +7625,15 @@ class StatsPanel extends Process {
         flow167.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9247) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement85 ? 1 : 0), 0.0, 0.0, null);
+                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement85 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement85 ? 2 : 0), 0.0, 0.0, null);
+                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement85 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement85 ? 3 : 0), 0.0, 0.0, null);
+                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement85 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement85 ? 4 : 0), 0.0, 0.0, null);
+                var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement85 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9266 = Assets.achievements.getTile(Std.string(var9247) + (hasAchievement85 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9266 = Assets.achievements.getTile(Std.string(var9247) + (hasAchievement85 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap84: h2d.Bitmap = new h2d.Bitmap(var9266, flow167);
         var var9299: Float = this.get_pixelScale() * 0.5;
@@ -7674,15 +7674,15 @@ class StatsPanel extends Process {
         flow169.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9352) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement86 ? 1 : 0), 0.0, 0.0, null);
+                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement86 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement86 ? 2 : 0), 0.0, 0.0, null);
+                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement86 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement86 ? 3 : 0), 0.0, 0.0, null);
+                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement86 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement86 ? 4 : 0), 0.0, 0.0, null);
+                var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement86 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9371 = Assets.achievements.getTile(Std.string(var9352) + (hasAchievement86 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9371 = Assets.achievements.getTile(Std.string(var9352) + (hasAchievement86 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap85: h2d.Bitmap = new h2d.Bitmap(var9371, flow169);
         var var9404: Float = this.get_pixelScale() * 0.5;
@@ -7723,15 +7723,15 @@ class StatsPanel extends Process {
         flow171.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9455) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement87 ? 1 : 0), 0.0, 0.0, null);
+                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement87 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement87 ? 2 : 0), 0.0, 0.0, null);
+                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement87 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement87 ? 3 : 0), 0.0, 0.0, null);
+                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement87 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement87 ? 4 : 0), 0.0, 0.0, null);
+                var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement87 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9474 = Assets.achievements.getTile(Std.string(var9455) + (hasAchievement87 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9474 = Assets.achievements.getTile(Std.string(var9455) + (hasAchievement87 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap86: h2d.Bitmap = new h2d.Bitmap(var9474, flow171);
         var var9507: Float = this.get_pixelScale() * 0.5;
@@ -7772,15 +7772,15 @@ class StatsPanel extends Process {
         flow173.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9558) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement88 ? 1 : 0), 0.0, 0.0, null);
+                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement88 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement88 ? 2 : 0), 0.0, 0.0, null);
+                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement88 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement88 ? 3 : 0), 0.0, 0.0, null);
+                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement88 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement88 ? 4 : 0), 0.0, 0.0, null);
+                var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement88 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9577 = Assets.achievements.getTile(Std.string(var9558) + (hasAchievement88 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9577 = Assets.achievements.getTile(Std.string(var9558) + (hasAchievement88 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap87: h2d.Bitmap = new h2d.Bitmap(var9577, flow173);
         var var9610: Float = this.get_pixelScale() * 0.5;
@@ -7821,15 +7821,15 @@ class StatsPanel extends Process {
         flow175.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9661) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement89 ? 1 : 0), 0.0, 0.0, null);
+                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement89 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement89 ? 2 : 0), 0.0, 0.0, null);
+                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement89 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement89 ? 3 : 0), 0.0, 0.0, null);
+                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement89 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement89 ? 4 : 0), 0.0, 0.0, null);
+                var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement89 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9680 = Assets.achievements.getTile(Std.string(var9661) + (hasAchievement89 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9680 = Assets.achievements.getTile(Std.string(var9661) + (hasAchievement89 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap88: h2d.Bitmap = new h2d.Bitmap(var9680, flow175);
         var var9713: Float = this.get_pixelScale() * 0.5;
@@ -7870,15 +7870,15 @@ class StatsPanel extends Process {
         flow177.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9764) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement90 ? 1 : 0), 0.0, 0.0, null);
+                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement90 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement90 ? 2 : 0), 0.0, 0.0, null);
+                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement90 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement90 ? 3 : 0), 0.0, 0.0, null);
+                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement90 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement90 ? 4 : 0), 0.0, 0.0, null);
+                var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement90 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9783 = Assets.achievements.getTile(Std.string(var9764) + (hasAchievement90 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9783 = Assets.achievements.getTile(Std.string(var9764) + (hasAchievement90 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap89: h2d.Bitmap = new h2d.Bitmap(var9783, flow177);
         var var9816: Float = this.get_pixelScale() * 0.5;
@@ -7942,15 +7942,15 @@ class StatsPanel extends Process {
         flow179.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var9898) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement91 ? 1 : 0), 0.0, 0.0, null);
+                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement91 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement91 ? 2 : 0), 0.0, 0.0, null);
+                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement91 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement91 ? 3 : 0), 0.0, 0.0, null);
+                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement91 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement91 ? 4 : 0), 0.0, 0.0, null);
+                var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement91 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var9917 = Assets.achievements.getTile(Std.string(var9898) + (hasAchievement91 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var9917 = Assets.achievements.getTile(Std.string(var9898) + (hasAchievement91 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap90: h2d.Bitmap = new h2d.Bitmap(var9917, flow179);
         var var9950: Float = this.get_pixelScale() * 0.5;
@@ -7991,15 +7991,15 @@ class StatsPanel extends Process {
         flow181.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10001) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement92 ? 1 : 0), 0.0, 0.0, null);
+                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement92 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement92 ? 2 : 0), 0.0, 0.0, null);
+                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement92 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement92 ? 3 : 0), 0.0, 0.0, null);
+                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement92 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement92 ? 4 : 0), 0.0, 0.0, null);
+                var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement92 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10020 = Assets.achievements.getTile(Std.string(var10001) + (hasAchievement92 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10020 = Assets.achievements.getTile(Std.string(var10001) + (hasAchievement92 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap91: h2d.Bitmap = new h2d.Bitmap(var10020, flow181);
         var var10053: Float = this.get_pixelScale() * 0.5;
@@ -8040,15 +8040,15 @@ class StatsPanel extends Process {
         flow183.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10104) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement93 ? 1 : 0), 0.0, 0.0, null);
+                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement93 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement93 ? 2 : 0), 0.0, 0.0, null);
+                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement93 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement93 ? 3 : 0), 0.0, 0.0, null);
+                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement93 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement93 ? 4 : 0), 0.0, 0.0, null);
+                var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement93 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10123 = Assets.achievements.getTile(Std.string(var10104) + (hasAchievement93 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10123 = Assets.achievements.getTile(Std.string(var10104) + (hasAchievement93 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap92: h2d.Bitmap = new h2d.Bitmap(var10123, flow183);
         var var10156: Float = this.get_pixelScale() * 0.5;
@@ -8089,15 +8089,15 @@ class StatsPanel extends Process {
         flow185.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10207) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement94 ? 1 : 0), 0.0, 0.0, null);
+                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement94 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement94 ? 2 : 0), 0.0, 0.0, null);
+                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement94 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement94 ? 3 : 0), 0.0, 0.0, null);
+                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement94 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement94 ? 4 : 0), 0.0, 0.0, null);
+                var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement94 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10226 = Assets.achievements.getTile(Std.string(var10207) + (hasAchievement94 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10226 = Assets.achievements.getTile(Std.string(var10207) + (hasAchievement94 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap93: h2d.Bitmap = new h2d.Bitmap(var10226, flow185);
         var var10259: Float = this.get_pixelScale() * 0.5;
@@ -8161,15 +8161,15 @@ class StatsPanel extends Process {
         flow187.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10341) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement95 ? 1 : 0), 0.0, 0.0, null);
+                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement95 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement95 ? 2 : 0), 0.0, 0.0, null);
+                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement95 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement95 ? 3 : 0), 0.0, 0.0, null);
+                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement95 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement95 ? 4 : 0), 0.0, 0.0, null);
+                var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement95 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10360 = Assets.achievements.getTile(Std.string(var10341) + (hasAchievement95 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10360 = Assets.achievements.getTile(Std.string(var10341) + (hasAchievement95 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap94: h2d.Bitmap = new h2d.Bitmap(var10360, flow187);
         var var10393: Float = this.get_pixelScale() * 0.5;
@@ -8210,15 +8210,15 @@ class StatsPanel extends Process {
         flow189.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10446) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement96 ? 1 : 0), 0.0, 0.0, null);
+                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement96 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement96 ? 2 : 0), 0.0, 0.0, null);
+                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement96 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement96 ? 3 : 0), 0.0, 0.0, null);
+                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement96 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement96 ? 4 : 0), 0.0, 0.0, null);
+                var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement96 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10465 = Assets.achievements.getTile(Std.string(var10446) + (hasAchievement96 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10465 = Assets.achievements.getTile(Std.string(var10446) + (hasAchievement96 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap95: h2d.Bitmap = new h2d.Bitmap(var10465, flow189);
         var var10498: Float = this.get_pixelScale() * 0.5;
@@ -8259,15 +8259,15 @@ class StatsPanel extends Process {
         flow191.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10549) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement97 ? 1 : 0), 0.0, 0.0, null);
+                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement97 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement97 ? 2 : 0), 0.0, 0.0, null);
+                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement97 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement97 ? 3 : 0), 0.0, 0.0, null);
+                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement97 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement97 ? 4 : 0), 0.0, 0.0, null);
+                var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement97 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10568 = Assets.achievements.getTile(Std.string(var10549) + (hasAchievement97 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10568 = Assets.achievements.getTile(Std.string(var10549) + (hasAchievement97 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap96: h2d.Bitmap = new h2d.Bitmap(var10568, flow191);
         var var10601: Float = this.get_pixelScale() * 0.5;
@@ -8308,15 +8308,15 @@ class StatsPanel extends Process {
         flow193.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10654) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement98 ? 1 : 0), 0.0, 0.0, null);
+                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement98 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement98 ? 2 : 0), 0.0, 0.0, null);
+                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement98 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement98 ? 3 : 0), 0.0, 0.0, null);
+                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement98 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement98 ? 4 : 0), 0.0, 0.0, null);
+                var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement98 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10673 = Assets.achievements.getTile(Std.string(var10654) + (hasAchievement98 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10673 = Assets.achievements.getTile(Std.string(var10654) + (hasAchievement98 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap97: h2d.Bitmap = new h2d.Bitmap(var10673, flow193);
         var var10706: Float = this.get_pixelScale() * 0.5;
@@ -8357,15 +8357,15 @@ class StatsPanel extends Process {
         flow195.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10757) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement99 ? 1 : 0), 0.0, 0.0, null);
+                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement99 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement99 ? 2 : 0), 0.0, 0.0, null);
+                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement99 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement99 ? 3 : 0), 0.0, 0.0, null);
+                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement99 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement99 ? 4 : 0), 0.0, 0.0, null);
+                var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement99 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10776 = Assets.achievements.getTile(Std.string(var10757) + (hasAchievement99 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10776 = Assets.achievements.getTile(Std.string(var10757) + (hasAchievement99 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap98: h2d.Bitmap = new h2d.Bitmap(var10776, flow195);
         var var10809: Float = this.get_pixelScale() * 0.5;
@@ -8406,15 +8406,15 @@ class StatsPanel extends Process {
         flow197.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10860) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement100 ? 1 : 0), 0.0, 0.0, null);
+                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement100 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement100 ? 2 : 0), 0.0, 0.0, null);
+                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement100 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement100 ? 3 : 0), 0.0, 0.0, null);
+                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement100 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement100 ? 4 : 0), 0.0, 0.0, null);
+                var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement100 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10879 = Assets.achievements.getTile(Std.string(var10860) + (hasAchievement100 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10879 = Assets.achievements.getTile(Std.string(var10860) + (hasAchievement100 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap99: h2d.Bitmap = new h2d.Bitmap(var10879, flow197);
         var var10912: Float = this.get_pixelScale() * 0.5;
@@ -8455,15 +8455,15 @@ class StatsPanel extends Process {
         flow199.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var10963) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement101 ? 1 : 0), 0.0, 0.0, null);
+                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement101 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement101 ? 2 : 0), 0.0, 0.0, null);
+                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement101 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement101 ? 3 : 0), 0.0, 0.0, null);
+                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement101 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement101 ? 4 : 0), 0.0, 0.0, null);
+                var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement101 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var10982 = Assets.achievements.getTile(Std.string(var10963) + (hasAchievement101 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var10982 = Assets.achievements.getTile(Std.string(var10963) + (hasAchievement101 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap100: h2d.Bitmap = new h2d.Bitmap(var10982, flow199);
         var var11015: Float = this.get_pixelScale() * 0.5;
@@ -8504,15 +8504,15 @@ class StatsPanel extends Process {
         flow201.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11068) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement102 ? 1 : 0), 0.0, 0.0, null);
+                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement102 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement102 ? 2 : 0), 0.0, 0.0, null);
+                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement102 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement102 ? 3 : 0), 0.0, 0.0, null);
+                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement102 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement102 ? 4 : 0), 0.0, 0.0, null);
+                var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement102 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11087 = Assets.achievements.getTile(Std.string(var11068) + (hasAchievement102 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11087 = Assets.achievements.getTile(Std.string(var11068) + (hasAchievement102 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap101: h2d.Bitmap = new h2d.Bitmap(var11087, flow201);
         var var11120: Float = this.get_pixelScale() * 0.5;
@@ -8553,15 +8553,15 @@ class StatsPanel extends Process {
         flow203.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11173) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement103 ? 1 : 0), 0.0, 0.0, null);
+                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement103 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement103 ? 2 : 0), 0.0, 0.0, null);
+                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement103 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement103 ? 3 : 0), 0.0, 0.0, null);
+                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement103 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement103 ? 4 : 0), 0.0, 0.0, null);
+                var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement103 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11192 = Assets.achievements.getTile(Std.string(var11173) + (hasAchievement103 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11192 = Assets.achievements.getTile(Std.string(var11173) + (hasAchievement103 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap102: h2d.Bitmap = new h2d.Bitmap(var11192, flow203);
         var var11225: Float = this.get_pixelScale() * 0.5;
@@ -8602,15 +8602,15 @@ class StatsPanel extends Process {
         flow205.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11276) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement104 ? 1 : 0), 0.0, 0.0, null);
+                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement104 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement104 ? 2 : 0), 0.0, 0.0, null);
+                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement104 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement104 ? 3 : 0), 0.0, 0.0, null);
+                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement104 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement104 ? 4 : 0), 0.0, 0.0, null);
+                var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement104 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11295 = Assets.achievements.getTile(Std.string(var11276) + (hasAchievement104 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11295 = Assets.achievements.getTile(Std.string(var11276) + (hasAchievement104 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap103: h2d.Bitmap = new h2d.Bitmap(var11295, flow205);
         var var11328: Float = this.get_pixelScale() * 0.5;
@@ -8651,15 +8651,15 @@ class StatsPanel extends Process {
         flow207.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11379) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement105 ? 1 : 0), 0.0, 0.0, null);
+                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement105 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement105 ? 2 : 0), 0.0, 0.0, null);
+                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement105 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement105 ? 3 : 0), 0.0, 0.0, null);
+                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement105 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement105 ? 4 : 0), 0.0, 0.0, null);
+                var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement105 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11398 = Assets.achievements.getTile(Std.string(var11379) + (hasAchievement105 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11398 = Assets.achievements.getTile(Std.string(var11379) + (hasAchievement105 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap104: h2d.Bitmap = new h2d.Bitmap(var11398, flow207);
         var var11431: Float = this.get_pixelScale() * 0.5;
@@ -8700,15 +8700,15 @@ class StatsPanel extends Process {
         flow209.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11484) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement106 ? 1 : 0), 0.0, 0.0, null);
+                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement106 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement106 ? 2 : 0), 0.0, 0.0, null);
+                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement106 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement106 ? 3 : 0), 0.0, 0.0, null);
+                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement106 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement106 ? 4 : 0), 0.0, 0.0, null);
+                var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement106 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11503 = Assets.achievements.getTile(Std.string(var11484) + (hasAchievement106 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11503 = Assets.achievements.getTile(Std.string(var11484) + (hasAchievement106 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap105: h2d.Bitmap = new h2d.Bitmap(var11503, flow209);
         var var11536: Float = this.get_pixelScale() * 0.5;
@@ -8749,15 +8749,15 @@ class StatsPanel extends Process {
         flow211.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11587) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement107 ? 1 : 0), 0.0, 0.0, null);
+                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement107 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement107 ? 2 : 0), 0.0, 0.0, null);
+                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement107 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement107 ? 3 : 0), 0.0, 0.0, null);
+                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement107 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement107 ? 4 : 0), 0.0, 0.0, null);
+                var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement107 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11606 = Assets.achievements.getTile(Std.string(var11587) + (hasAchievement107 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11606 = Assets.achievements.getTile(Std.string(var11587) + (hasAchievement107 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap106: h2d.Bitmap = new h2d.Bitmap(var11606, flow211);
         var var11639: Float = this.get_pixelScale() * 0.5;
@@ -8798,15 +8798,15 @@ class StatsPanel extends Process {
         flow213.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11692) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement108 ? 1 : 0), 0.0, 0.0, null);
+                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement108 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement108 ? 2 : 0), 0.0, 0.0, null);
+                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement108 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement108 ? 3 : 0), 0.0, 0.0, null);
+                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement108 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement108 ? 4 : 0), 0.0, 0.0, null);
+                var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement108 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11711 = Assets.achievements.getTile(Std.string(var11692) + (hasAchievement108 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11711 = Assets.achievements.getTile(Std.string(var11692) + (hasAchievement108 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap107: h2d.Bitmap = new h2d.Bitmap(var11711, flow213);
         var var11744: Float = this.get_pixelScale() * 0.5;
@@ -8847,15 +8847,15 @@ class StatsPanel extends Process {
         flow215.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11797) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement109 ? 1 : 0), 0.0, 0.0, null);
+                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement109 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement109 ? 2 : 0), 0.0, 0.0, null);
+                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement109 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement109 ? 3 : 0), 0.0, 0.0, null);
+                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement109 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement109 ? 4 : 0), 0.0, 0.0, null);
+                var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement109 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11816 = Assets.achievements.getTile(Std.string(var11797) + (hasAchievement109 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11816 = Assets.achievements.getTile(Std.string(var11797) + (hasAchievement109 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap108: h2d.Bitmap = new h2d.Bitmap(var11816, flow215);
         var var11849: Float = this.get_pixelScale() * 0.5;
@@ -8896,15 +8896,15 @@ class StatsPanel extends Process {
         flow217.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var11902) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement110 ? 1 : 0), 0.0, 0.0, null);
+                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement110 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement110 ? 2 : 0), 0.0, 0.0, null);
+                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement110 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement110 ? 3 : 0), 0.0, 0.0, null);
+                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement110 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement110 ? 4 : 0), 0.0, 0.0, null);
+                var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement110 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var11921 = Assets.achievements.getTile(Std.string(var11902) + (hasAchievement110 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var11921 = Assets.achievements.getTile(Std.string(var11902) + (hasAchievement110 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap109: h2d.Bitmap = new h2d.Bitmap(var11921, flow217);
         var var11954: Float = this.get_pixelScale() * 0.5;
@@ -8945,15 +8945,15 @@ class StatsPanel extends Process {
         flow219.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12005) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement111 ? 1 : 0), 0.0, 0.0, null);
+                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement111 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement111 ? 2 : 0), 0.0, 0.0, null);
+                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement111 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement111 ? 3 : 0), 0.0, 0.0, null);
+                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement111 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement111 ? 4 : 0), 0.0, 0.0, null);
+                var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement111 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12024 = Assets.achievements.getTile(Std.string(var12005) + (hasAchievement111 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12024 = Assets.achievements.getTile(Std.string(var12005) + (hasAchievement111 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap110: h2d.Bitmap = new h2d.Bitmap(var12024, flow219);
         var var12057: Float = this.get_pixelScale() * 0.5;
@@ -8994,15 +8994,15 @@ class StatsPanel extends Process {
         flow221.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12110) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement112 ? 1 : 0), 0.0, 0.0, null);
+                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement112 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement112 ? 2 : 0), 0.0, 0.0, null);
+                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement112 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement112 ? 3 : 0), 0.0, 0.0, null);
+                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement112 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement112 ? 4 : 0), 0.0, 0.0, null);
+                var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement112 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12129 = Assets.achievements.getTile(Std.string(var12110) + (hasAchievement112 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12129 = Assets.achievements.getTile(Std.string(var12110) + (hasAchievement112 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap111: h2d.Bitmap = new h2d.Bitmap(var12129, flow221);
         var var12162: Float = this.get_pixelScale() * 0.5;
@@ -9043,15 +9043,15 @@ class StatsPanel extends Process {
         flow223.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12215) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement113 ? 1 : 0), 0.0, 0.0, null);
+                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement113 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement113 ? 2 : 0), 0.0, 0.0, null);
+                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement113 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement113 ? 3 : 0), 0.0, 0.0, null);
+                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement113 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement113 ? 4 : 0), 0.0, 0.0, null);
+                var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement113 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12234 = Assets.achievements.getTile(Std.string(var12215) + (hasAchievement113 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12234 = Assets.achievements.getTile(Std.string(var12215) + (hasAchievement113 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap112: h2d.Bitmap = new h2d.Bitmap(var12234, flow223);
         var var12267: Float = this.get_pixelScale() * 0.5;
@@ -9092,15 +9092,15 @@ class StatsPanel extends Process {
         flow225.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12320) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement114 ? 1 : 0), 0.0, 0.0, null);
+                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement114 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement114 ? 2 : 0), 0.0, 0.0, null);
+                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement114 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement114 ? 3 : 0), 0.0, 0.0, null);
+                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement114 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement114 ? 4 : 0), 0.0, 0.0, null);
+                var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement114 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12339 = Assets.achievements.getTile(Std.string(var12320) + (hasAchievement114 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12339 = Assets.achievements.getTile(Std.string(var12320) + (hasAchievement114 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap113: h2d.Bitmap = new h2d.Bitmap(var12339, flow225);
         var var12372: Float = this.get_pixelScale() * 0.5;
@@ -9141,15 +9141,15 @@ class StatsPanel extends Process {
         flow227.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12423) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement115 ? 1 : 0), 0.0, 0.0, null);
+                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement115 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement115 ? 2 : 0), 0.0, 0.0, null);
+                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement115 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement115 ? 3 : 0), 0.0, 0.0, null);
+                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement115 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement115 ? 4 : 0), 0.0, 0.0, null);
+                var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement115 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12442 = Assets.achievements.getTile(Std.string(var12423) + (hasAchievement115 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12442 = Assets.achievements.getTile(Std.string(var12423) + (hasAchievement115 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap114: h2d.Bitmap = new h2d.Bitmap(var12442, flow227);
         var var12475: Float = this.get_pixelScale() * 0.5;
@@ -9190,15 +9190,15 @@ class StatsPanel extends Process {
         flow229.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12528) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement116 ? 1 : 0), 0.0, 0.0, null);
+                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement116 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement116 ? 2 : 0), 0.0, 0.0, null);
+                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement116 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement116 ? 3 : 0), 0.0, 0.0, null);
+                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement116 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement116 ? 4 : 0), 0.0, 0.0, null);
+                var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement116 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12547 = Assets.achievements.getTile(Std.string(var12528) + (hasAchievement116 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12547 = Assets.achievements.getTile(Std.string(var12528) + (hasAchievement116 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap115: h2d.Bitmap = new h2d.Bitmap(var12547, flow229);
         var var12580: Float = this.get_pixelScale() * 0.5;
@@ -9239,15 +9239,15 @@ class StatsPanel extends Process {
         flow231.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12633) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement117 ? 1 : 0), 0.0, 0.0, null);
+                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement117 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement117 ? 2 : 0), 0.0, 0.0, null);
+                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement117 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement117 ? 3 : 0), 0.0, 0.0, null);
+                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement117 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement117 ? 4 : 0), 0.0, 0.0, null);
+                var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement117 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12652 = Assets.achievements.getTile(Std.string(var12633) + (hasAchievement117 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12652 = Assets.achievements.getTile(Std.string(var12633) + (hasAchievement117 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap116: h2d.Bitmap = new h2d.Bitmap(var12652, flow231);
         var var12685: Float = this.get_pixelScale() * 0.5;
@@ -9288,15 +9288,15 @@ class StatsPanel extends Process {
         flow233.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12738) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement118 ? 1 : 0), 0.0, 0.0, null);
+                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement118 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement118 ? 2 : 0), 0.0, 0.0, null);
+                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement118 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement118 ? 3 : 0), 0.0, 0.0, null);
+                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement118 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement118 ? 4 : 0), 0.0, 0.0, null);
+                var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement118 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12757 = Assets.achievements.getTile(Std.string(var12738) + (hasAchievement118 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12757 = Assets.achievements.getTile(Std.string(var12738) + (hasAchievement118 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap117: h2d.Bitmap = new h2d.Bitmap(var12757, flow233);
         var var12790: Float = this.get_pixelScale() * 0.5;
@@ -9337,15 +9337,15 @@ class StatsPanel extends Process {
         flow235.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12843) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement119 ? 1 : 0), 0.0, 0.0, null);
+                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement119 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement119 ? 2 : 0), 0.0, 0.0, null);
+                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement119 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement119 ? 3 : 0), 0.0, 0.0, null);
+                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement119 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement119 ? 4 : 0), 0.0, 0.0, null);
+                var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement119 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12862 = Assets.achievements.getTile(Std.string(var12843) + (hasAchievement119 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12862 = Assets.achievements.getTile(Std.string(var12843) + (hasAchievement119 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap118: h2d.Bitmap = new h2d.Bitmap(var12862, flow235);
         var var12895: Float = this.get_pixelScale() * 0.5;
@@ -9386,15 +9386,15 @@ class StatsPanel extends Process {
         flow237.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var12948) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement120 ? 1 : 0), 0.0, 0.0, null);
+                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement120 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement120 ? 2 : 0), 0.0, 0.0, null);
+                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement120 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement120 ? 3 : 0), 0.0, 0.0, null);
+                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement120 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement120 ? 4 : 0), 0.0, 0.0, null);
+                var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement120 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var12967 = Assets.achievements.getTile(Std.string(var12948) + (hasAchievement120 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var12967 = Assets.achievements.getTile(Std.string(var12948) + (hasAchievement120 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap119: h2d.Bitmap = new h2d.Bitmap(var12967, flow237);
         var var13000: Float = this.get_pixelScale() * 0.5;
@@ -9435,15 +9435,15 @@ class StatsPanel extends Process {
         flow239.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var13053) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement121 ? 1 : 0), 0.0, 0.0, null);
+                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement121 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement121 ? 2 : 0), 0.0, 0.0, null);
+                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement121 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement121 ? 3 : 0), 0.0, 0.0, null);
+                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement121 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement121 ? 4 : 0), 0.0, 0.0, null);
+                var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement121 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var13072 = Assets.achievements.getTile(Std.string(var13053) + (hasAchievement121 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var13072 = Assets.achievements.getTile(Std.string(var13053) + (hasAchievement121 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap120: h2d.Bitmap = new h2d.Bitmap(var13072, flow239);
         var var13105: Float = this.get_pixelScale() * 0.5;
@@ -9484,15 +9484,15 @@ class StatsPanel extends Process {
         flow241.set_verticalAlign(h2d.FlowAlign.Middle);
         switch (var13158) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement122 ? 1 : 0), 0.0, 0.0, null);
+                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement122 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement122 ? 2 : 0), 0.0, 0.0, null);
+                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_2Off"), (hasAchievement122 ? 2 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement122 ? 3 : 0), 0.0, 0.0, null);
+                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_3Off"), (hasAchievement122 ? 3 : 0), (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement122 ? 4 : 0), 0.0, 0.0, null);
+                var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_4Off"), (hasAchievement122 ? 4 : 0), (null : libs.heaps.slib.TileFlipMode));
             default:
-                var13177 = Assets.achievements.getTile(Std.string(var13158) + (hasAchievement122 ? "" : "Off"), 0, 0.0, 0.0, null);
+                var13177 = Assets.achievements.getTile(Std.string(var13158) + (hasAchievement122 ? "" : "Off"), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         var bitmap121: h2d.Bitmap = new h2d.Bitmap(var13177, flow241);
         var var13210: Float = this.get_pixelScale() * 0.5;

@@ -86,7 +86,7 @@ class HeavyAxe extends tool.Cooldown.Weapon {
                         var59 = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
                         e.bump(var59 * 0.5, 0.0, null);
                     }
-                    e.setAffectS(8, cast(this.itemInf.props.duration, Float), 0.0, null);
+                    e.setAffectS(8, cast(this.itemInf.props.duration, Float));
                 }
             }
         }

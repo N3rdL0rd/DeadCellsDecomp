@@ -66,7 +66,7 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
         }
         snapped.bump(var20 * cast(this.itemInf.props.bump, Float), 0.0, null);
         var var44: Float = cast(this.itemInf.props.lock, Float) * snapped.getDiminishingFactor(40, 2, 8, null);
-        snapped.setAffectS(8, var44, 0.0, null);
+        snapped.setAffectS(8, var44);
         a.addTag(7);
         tool.atk.AttackUtils.hit(a, snapped);
     }

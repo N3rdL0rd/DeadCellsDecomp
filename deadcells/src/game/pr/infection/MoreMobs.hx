@@ -530,7 +530,7 @@ class MoreMobs extends pr.InfectionRule {
             mob.setAttackTarget(game.hero);
             mob._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/malaise_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             super.get_game().curLevel.fx.risingMob((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0, 0.5, 14305573, 1501552);
-            mob.setAffectS(8, 0.5, 0.0, null);
+            mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {
                 var165 = GetText.inlineL113(Lang.t, "Coucou toi!", null);

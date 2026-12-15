@@ -124,7 +124,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
     };
         b.onBulletHit = function(e: Entity, atk: tool.atk.AttackData) {
         if (atk.isSuccess()) {
-            e.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(39, 4, 9, null), 0.0, null);
+            e.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(39, 4, 9, null));
         }
     };
         if (!this.disableSounds) {
@@ -201,7 +201,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var var73: Int;
         var ammoSnappedEnt: Entity;
         var var127: Bool;
-        e.setAffectS(9, e.getDiminishingFactor(29, 10, 30, null) * 0.06, 0.0, null);
+        e.setAffectS(9, e.getDiminishingFactor(29, 10, 30, null) * 0.06);
         if (e._level != null) {
             if (e._level == null) {
                 var15 = null;

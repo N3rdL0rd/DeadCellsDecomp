@@ -1202,7 +1202,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
 
     public function onBossPreventDeath(boss: en.mob.Boss, a: tool.atk.AttackData): Void {
         if (!Std.is(boss, en.mob.boss.Collector)) {
-            this.owner.setAffectS(86, 99999.0, 0.0, null);
+            this.owner.setAffectS(86, 99999.0);
         }
     }
 

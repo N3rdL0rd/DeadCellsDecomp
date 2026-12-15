@@ -255,7 +255,7 @@ class LightningRod extends Power {
         var color: Int = 4871097;
         var x: Float = var256 * 24.0;
         var y: Float = var267;
-        var p: HParticle = fx.allocTop(fxLethalFall, x, y + 20.0, false, null);
+        var p: HParticle = fx.allocTop(fxLethalFall, x, y + 20.0, (null : { var __alloc: Int; }));
         var var269: Float = 16777215 >>> 16;
         var var274: Float = var269 + ((color >>> 16) - var269) * 1.0;
         p.r = Std.int((var274 > 0.0 ? var274 + 0.5 : (var274 < 0.0 ? var274 - 0.5 : 0.0))) / 255.0;
@@ -276,7 +276,7 @@ class LightningRod extends Power {
         var i: Int = 0;
         while (i < n) {
             i++;
-            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 3.0, true), y + rnd(0.0, 15.0), false, null);
+            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 3.0, true), y + rnd(0.0, 15.0), (null : { var __alloc: Int; }));
             var var352: Float = rnd(0.4, 0.6);
             if (var352 < p.a) {
                 p.a = var352;
@@ -315,7 +315,7 @@ class LightningRod extends Power {
         i = 0;
         while (i < n) {
             i++;
-            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 2.0, true), y - rnd(1.0, 4.0), false, null);
+            p = fx.allocTop(fxLineWhite, x + rnd(0.0, 2.0, true), y - rnd(1.0, 4.0), (null : { var __alloc: Int; }));
             var var470: Float = 16777215 >>> 16;
             var var475: Float = ((color >>> 16) - var470) * 1.0;
             var var476: Float = var470 + var475;

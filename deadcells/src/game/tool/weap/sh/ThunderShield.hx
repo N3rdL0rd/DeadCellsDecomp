@@ -1116,7 +1116,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     itemInf6 = this.itemInf;
                     itemInfProps2 = this.itemInf.props;
                     duration22 = itemInfProps2.duration2;
-                    e1.setAffectS(8, cast(itemInfProps2.duration2, Float), 0.0, null);
+                    e1.setAffectS(8, cast(itemInfProps2.duration2, Float));
                     var893 = cast 3;
                     itemInf7 = this.itemInf;
                     propsDps2 = this.itemInf.props.dps;

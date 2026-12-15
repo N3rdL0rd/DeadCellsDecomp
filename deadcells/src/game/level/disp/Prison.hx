@@ -621,8 +621,8 @@ class Prison extends BiomeDisp {
         var seed2: Float;
         var var118: Float;
         var var3: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(2);
-        var3[0] = this.level.slib.getTile("shelf", 0, 0.0, 0.0, null);
-        var3[1] = this.level.slib.getTile("shelf", 1, 0.0, 0.0, null);
+        var3[0] = this.level.slib.getTile("shelf", 0, (null : libs.heaps.slib.TileFlipMode));
+        var3[1] = this.level.slib.getTile("shelf", 1, (null : libs.heaps.slib.TileFlipMode));
         var tiles: Array<h2d.Tile> = cast hl.types.ArrayObj.alloc(var3);
         var twid: Float = 0.0;
         var thei: Float = 0.0;

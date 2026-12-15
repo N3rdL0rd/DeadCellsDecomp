@@ -193,7 +193,7 @@ class BulletKiller extends Power {
             }
             var17 = item4._itemData;
         }
-        e.setAffectS(8, cast(var17.props.duration, Float), 0.0, null);
+        e.setAffectS(8, cast(var17.props.duration, Float));
     }
 
     public override function fixedUpdate(): Void {

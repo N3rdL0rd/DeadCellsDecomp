@@ -134,7 +134,7 @@ class ForgeUnderground extends Process {
         }
         this.line.alpha = cast(v02, Float);
         this.subText = Assets.makeText(null, null, true, this.fb);
-        this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         var var176: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         var176[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: function(): Bool {
         var var11: Bool;
@@ -156,7 +156,7 @@ class ForgeUnderground extends Process {
         this.fCount = new h2d.Flow(null);
         this.fCount.set_horizontalAlign(h2d.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
-        this.count = new Count(Assets.ui.getTile("iconGold", 0, 0.0, 0.0, null), this.fCount);
+        this.count = new Count(Assets.ui.getTile("iconGold", 0, (null : libs.heaps.slib.TileFlipMode)), this.fCount);
         this.choices = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
         this.fBars = new h2d.Flow(this.fb);
         this.fBars.set_isVertical(true);
@@ -895,9 +895,9 @@ class ForgeUnderground extends Process {
         if (this.choices[this.currentIdx] != null) {
             var pt: h2d.col.Point = this.cursor.parent.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null));
             if (this.choices[this.currentIdx].canBeUsed()) {
-                var24 = Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null);
+                var24 = Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode));
             } else {
-                var24 = Assets.ui.getTile("boxSelectRed", 0, 0.0, 0.0, null);
+                var24 = Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode));
             }
             this.cursor.tile = var24;
             var cursor4: h2d.TileGroup.ScaleGrid = this.cursor;

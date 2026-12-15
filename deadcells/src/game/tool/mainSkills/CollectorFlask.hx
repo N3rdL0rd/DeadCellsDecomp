@@ -40,7 +40,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = var13;
         }
-        this.hero.setAffectS(16, this.duration, 0.0, null);
+        this.hero.setAffectS(16, this.duration);
     }
 
     public override function onEnd(): Void {
@@ -88,7 +88,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             }
         }
         this.hero.lockControlsS(0.8 / this.getHealingSpeedMul());
-        this.hero.setAffectS(44, 99999.0, 0.0, null);
+        this.hero.setAffectS(44, 99999.0);
         this.hero.inventory.removeAll("SpecialFlask");
         new pow.Heal(this.hero, this.hero.maxLife - this.hero.life, cast 1, null);
         HUD.ME.setHealings(super.get_healings(), super.get_maxHealings());

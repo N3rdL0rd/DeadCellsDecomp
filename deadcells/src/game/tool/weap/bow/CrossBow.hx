@@ -172,9 +172,9 @@ class CrossBow extends tool.weap.BaseBow {
             e.bump(var113, 0.0, null);
         }
         var var127: Float = cast(this.get_curSkillInf().props.duration, Float) * (0.2 + 0.8 * e.getDiminishingFactor(24, 5, 15, null));
-        e.setAffectS(9, var127, 0.0, null);
+        e.setAffectS(9, var127);
         var var139: Float = cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(25, 1, 5, null);
-        e.setAffectS(15, var139, 0.0, null);
+        e.setAffectS(15, var139);
         e.disableRepellingForS(this.get_curSkillInf().charge, true);
         this.owner._level.fx.hookGrab(e, 3247327);
         var fx2: Fx = this.owner._level.fx;

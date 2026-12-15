@@ -94,7 +94,7 @@ class CustomItemChooser extends Process {
         this.fbItems.set_verticalAlign(h2d.FlowAlign.Middle);
         this.fbItems.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.root.addChildAt(this.fbItems, 1);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>);
         this.mask = new h2d.Mask(0, 0, null);

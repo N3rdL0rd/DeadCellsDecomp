@@ -1434,7 +1434,7 @@ class OptionsBase extends Process {
         var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (scrollerFlow != null ? scrollerFlow : this.mainFlow));
         optionWidget.isInScroller = scrollerFlow != null;
         this.widgets.push(optionWidget);
-        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, 0.0, 0.0, null), optionWidget);
+        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, (null : libs.heaps.slib.TileFlipMode)), optionWidget);
         var pixelScale: Float = this.get_pixelScale();
         bitmap.posChanged = true;
         bitmap.scaleX = pixelScale;
@@ -1476,7 +1476,7 @@ class OptionsBase extends Process {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
         ow.isInScroller = true;
         this.widgets.push(ow);
-        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, 0.0, 0.0, null), ow);
+        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, (null : libs.heaps.slib.TileFlipMode)), ow);
         var pixelScale: Float = this.get_pixelScale();
         bitmap.posChanged = true;
         bitmap.scaleX = pixelScale;

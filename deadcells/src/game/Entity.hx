@@ -126,7 +126,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var baseWeight: Float;
     public var collisionMode: CollisionMode;
     public var hasEntityTouchChecks: Bool;
-    public var affects: Array<Array<Dynamic>>;
+    public var affects: Array<Dynamic>;
     public var customStatuses: Array<String>;
     public var affectResists: Array<Float>;
     public var icons: Array<StatusIcon>;
@@ -6040,10 +6040,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function canBeHit(): Bool {
-        if (this.destroyed) {
+        var var7: Array<Dynamic>;
+        if (!this.destroyed) {
+            var7 = this.affects[5];
+        } else {
             return false;
         }
-        return this.affects[5].length <= 0;
+        return var7.length <= 0;
     }
 
     public function canBeHitBy(by: Entity): Bool {

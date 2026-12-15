@@ -266,7 +266,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var37 = false;
         }
         if (!var37) {
-            this.owner.setAffectS(4, super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter, 0.0, null);
+            this.owner.setAffectS(4, super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter);
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
@@ -356,7 +356,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             return false;
         }
         this.owner.bump(this.owner.dir * cast(this.itemInf.props.bump, Float), 0.0, null);
-        this.owner.setAffectS(4, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
+        this.owner.setAffectS(4, cast(super.get_curSkillInf().props.duration, Float));
         return false;
     }
 
@@ -1585,9 +1585,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var29 = false;
         }
         if (!var29) {
-            this.owner.setAffectS(4, t, 0.0, null);
+            this.owner.setAffectS(4, t);
         }
-        this.owner.setAffectS(5, t, 0.0, null);
+        this.owner.setAffectS(5, t);
         var anim: AnimManager = this.owner.spr.get_anim();
         if (60.0 * t > 0.0) {
             anim.play("PullTentacleWhip", null, null).loop(null);

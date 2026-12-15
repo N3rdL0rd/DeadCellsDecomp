@@ -64,8 +64,8 @@ class Wings extends Power {
             var9 = item3._itemData;
         }
         var d: Float = super.getModifiedDuration(cast(var9.props.duration, Float));
-        owner.setAffectS(61, d, 0.0, null);
-        owner.setAffectS(13, d, 0.0, null);
+        owner.setAffectS(61, d);
+        owner.setAffectS(13, d);
         super.setDurationS(d);
         (cast this.owner : en.Hero).resetCooldownForItem(i);
         Boot.ME.slowMo(0.4, 0.3, null, null);
@@ -2211,7 +2211,7 @@ class Wings extends Power {
         } else {
             var41 = get3.frames;
         }
-        owner2.setAffectS(61, var41 / this.cd.baseFps, 0.0, null);
+        owner2.setAffectS(61, var41 / this.cd.baseFps);
         this.shootGround();
     }
 

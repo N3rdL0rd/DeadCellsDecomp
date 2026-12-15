@@ -131,7 +131,7 @@ class MiniMap extends Process {
             this.controller.leftDeadZone = Main.ME.options.leftStickDeadzone;
             this.controller.rightDeadZone = Main.ME.options.rightStickDeadzone;
         }
-        this.target = new MMTarget(null, null, null, new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null), new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("miniMapLineBox", 0, 0.0, 0.0, null), 10, 1, null), null);
+        this.target = new MMTarget(null, null, null, new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null), new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("miniMapLineBox", 0, (null : libs.heaps.slib.TileFlipMode)), 10, 1, null), null);
         this.fgContainer.addChild(this.target.line);
         this.map.addChildAt(this.target.highlight, 3);
         var targetHighlight: h2d.TileGroup.ScaleGrid = this.target.highlight;
@@ -685,7 +685,7 @@ class MiniMap extends Process {
                     switch (itemKind) {
                         case "AllUp", "BSUp", "BTUp", "BrutalityStuff", "BrutalityUp", "SurvivalStuff", "SurvivalUp", "TSUp", "TacticStuff", "TacticUp":
                             icon = this.sbIconWithShader.alloc(t);
-                            bgTile = Assets.gameElements.getTile("scrollUpBg", 0, 0.0, 0.0, null);
+                            bgTile = Assets.gameElements.getTile("scrollUpBg", 0, (null : libs.heaps.slib.TileFlipMode));
                             bgTile.dx = -Std.int(0.5 * bgTile.width);
                             bgTile.dy = -Std.int(1.0 * bgTile.height);
                             bgIcon = this.sbGame.alloc(bgTile);
@@ -5206,7 +5206,7 @@ class MiniMap extends Process {
         var fX: Float = (this.level.map.wid - fW) * 0.5;
         var fY: Float = (this.level.map.hei - fH) * 0.5;
         var z: Float = Math.random() * 0.5;
-        var p: HParticle = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke", 0, 0.0, 0.0, null)), fX + Math.random() * (fX + fW - fX), fY + Math.random() * (fY + fH - fY), false, null, null);
+        var p: HParticle = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke", 0, (null : libs.heaps.slib.TileFlipMode))), fX + Math.random() * (fX + fW - fX), fY + Math.random() * (fY + fH - fY), false, null, null);
         var var65: Int = (Std.random(2) == 0 ? 1044884 : 7412698);
         var var69: Float = 16777215 >>> 16;
         var var75: Float = var69 + ((var65 >>> 16) - var69) * 1.0;
@@ -5226,7 +5226,7 @@ class MiniMap extends Process {
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
         p.set_lifeS(2.0 + Math.random() * 2.0);
         z = Math.random() * 0.5;
-        p = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke", 0, 0.0, 0.0, null)), fX + Math.random() * (fX + fW - fX), fY + Math.random() * (fY + fH - fY), false, null, null);
+        p = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke", 0, (null : libs.heaps.slib.TileFlipMode))), fX + Math.random() * (fX + fW - fX), fY + Math.random() * (fY + fH - fY), false, null, null);
         var var224: Int = (Std.random(2) == 0 ? 1044884 : 7412698);
         var var229: Float = 16777215 >>> 16;
         var var235: Float = var229 + ((var224 >>> 16) - var229) * 1.0;

@@ -369,7 +369,7 @@ class Scissor extends tool.Cooldown.Weapon {
         }
         (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; })._level.freezeEntities(cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 1.3, null, [en.Hero, en.SlicePart], true);
         (switch (e) { case __ClosureCtx_23091.Ctx(__param, _, _): __param; })._level.freezeEntities(cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 0.6, [en.SlicePart], null, true);
-        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.setAffectS(28, cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 1.3, 0.0, null);
+        (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.setAffectS(28, cast((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).itemInf.props.duration, Float) * 1.3);
         (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).setRandomFrame();
         var owner2: en.Hero = (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner;
         var ownerSpr: HSprite = (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.spr;

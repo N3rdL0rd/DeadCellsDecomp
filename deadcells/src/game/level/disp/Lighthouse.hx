@@ -1076,7 +1076,7 @@ class Lighthouse extends DynamicBiomeDisp {
             assetsFxTile = Assets.fxTile;
             levelFx = this.level.fx;
             var478 = assetsFxTile._fxDotLarge;
-            p = levelFx.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], cx * 24 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), cy * 24 - (40.0 + Math.random() * 30.0), false, null);
+            p = levelFx.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], cx * 24 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), cy * 24 - (40.0 + Math.random() * 30.0), (null : { var __alloc: Int; }));
             var511 = 16777215 >>> 16;
             var517 = ((65509 >>> 16) - var511) * 1.0;
             var518 = var511 + var517;
@@ -1108,7 +1108,7 @@ class Lighthouse extends DynamicBiomeDisp {
         while (i < n) {
             i++;
             var t: tool.FxTileCache.FxTile = this.level.fx.getDisplaceTile("dispFire");
-            p = this.level.fx.allocExternal(this.level.fx.topDisplaceSb, t, cx * 24 + Math.random() * 4.0 * (Std.random(2) * 2 - 1), cy * 24 - (80.0 + Math.random() * 40.0), false, null);
+            p = this.level.fx.allocExternal(this.level.fx.topDisplaceSb, t, cx * 24 + Math.random() * 4.0 * (Std.random(2) * 2 - 1), cy * 24 - (80.0 + Math.random() * 40.0), (null : { var __alloc: Int; }));
             p.setFadeS(0.07 + Math.random() * 0.01999999999999999, 0.5, 0.5);
             p.rotation = Math.random() * 6.28;
             p.dr = (0.02 + Math.random() * 0.009999999999999998) * (Std.random(2) * 2 - 1);
@@ -2656,7 +2656,7 @@ class Lighthouse extends DynamicBiomeDisp {
                     var40 = atlas.groups.get(var99);
                 }
                 for (var105 in var40.anim) {
-                    var102.push(atlas.getTile(var99, var105, 0.0, 0.0, null));
+                    var102.push(atlas.getTile(var99, var105, (null : libs.heaps.slib.TileFlipMode)));
                 }
                 cloudTiles = var102;
                 cloudAvgArea = 0.0;

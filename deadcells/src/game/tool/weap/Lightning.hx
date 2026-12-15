@@ -280,7 +280,7 @@ class Lightning extends tool.Cooldown.Weapon {
                 e.setAffectS(91, cast 3, dotDmg, null);
                 if (!e.cd.fastCheck.exists(1283457024)) {
                     d1 = 0.1 + Math.random() * 0.19999999999999998;
-                    e.setAffectS(16, d1, 0.0, null);
+                    e.setAffectS(16, d1);
                     eCd = e.cd;
                     var294 = Math.ffloor((d1 + 0.2) * e.cd.baseFps * 1000.0) / 1000.0;
                     get3 = eCd.fastCheck.get(1283457024);

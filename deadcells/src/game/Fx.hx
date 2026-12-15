@@ -334,11 +334,11 @@ class Fx extends Process {
     }
 
     public function getDisplaceTile(id: String): tool.FxTileCache.FxTile {
-        return this.makeFxTile(Assets.fxDisplace.getTileRandom(id, null, null, null, null), null);
+        return this.makeFxTile(Assets.fxDisplace.getTileRandom(id, 0.0, 0.0, null, null), null);
     }
 
     public function getEnemyTile(id: String): tool.FxTileCache.FxTile {
-        return this.makeFxTile(Assets.fxEnemy.getTileRandom(id, null, null, null, null), null);
+        return this.makeFxTile(Assets.fxEnemy.getTileRandom(id, 0.0, 0.0, null, null), null);
     }
 
     public function makeFxTile(t: h2d.Tile, id: Null<Int>): tool.FxTileCache.FxTile {

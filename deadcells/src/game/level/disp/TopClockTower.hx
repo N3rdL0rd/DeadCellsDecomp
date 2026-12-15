@@ -634,7 +634,7 @@ class TopClockTower extends BiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "sky", 0, 0.0, 0.0, null), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "sky", 0, (null : libs.heaps.slib.TileFlipMode)), p);
         e.posChanged = true;
         e.y = -1.0;
         var var14: Float = p.vwid;

@@ -129,7 +129,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
             if (props2.duration != null) {
                 propsDuration = cast(super.get_curSkillInf().props.duration, Float);
-                e.setAffectS(8, propsDuration, 0.0, null);
+                e.setAffectS(8, propsDuration);
             }
         }
         if (this.item.hasAffix("RebuildOnKill") && e.life <= 0) {
@@ -247,7 +247,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         var i: Int = 0;
         while (i < n) {
             i++;
-            var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 300.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + rnd(0.0, 150.0, true), false, null);
+            var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 300.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + rnd(0.0, 150.0, true), (null : { var __alloc: Int; }));
             var var101: Float = rnd(0.0, 0.4);
             var var105: Float = 16777215 >>> 16;
             var var111: Float = ((0 >>> 16) - var105) * var101;
@@ -317,7 +317,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         var i: Int = 0;
         while (i < 55) {
             i++;
-            p = fx.allocMid(fxTile._fxLongLine[Std.random(fxTile._fxLongLine.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 25.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * rnd(0.2, 0.8), false, null);
+            p = fx.allocMid(fxTile._fxLongLine[Std.random(fxTile._fxLongLine.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 25.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * rnd(0.2, 0.8), (null : { var __alloc: Int; }));
             p.setFadeS(rnd(0.4, 0.8), 0.1, 0.2);
             var var113: Float = 16777215 >>> 16;
             var var119: Float = ((6699527 >>> 16) - var113) * 1.0;
@@ -342,7 +342,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         i = 0;
         while (i < 20) {
             i++;
-            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 30.0, true), (hero.cy + hero.yr) * 24.0 - rnd(6.0, 8.0), false, null);
+            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 30.0, true), (hero.cy + hero.yr) * 24.0 - rnd(6.0, 8.0), (null : { var __alloc: Int; }));
             p.setFadeS(rnd(0.4, 0.8), 0.1, 0.2);
             var var233: Float = 16777215 >>> 16;
             var var238: Float = ((c >>> 16) - var233) * 1.0;
@@ -372,7 +372,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         i = 0;
         while (i < 30) {
             i++;
-            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 15.0, true), (hero.cy + hero.yr) * 24.0 - rnd(1.0, 3.0), false, null);
+            p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 15.0, true), (hero.cy + hero.yr) * 24.0 - rnd(1.0, 3.0), (null : { var __alloc: Int; }));
             var var378: Float = rnd(0.4, 0.6);
             if (var378 < p.a) {
                 p.a = var378;

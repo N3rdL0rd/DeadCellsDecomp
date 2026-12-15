@@ -323,7 +323,7 @@ class LeechBuff extends PassivePower {
                 }
                 var38 = item7._itemData;
             }
-            owner5.setAffectS(28, cast(var38.props.duration, Float), 0.0, null);
+            owner5.setAffectS(28, cast(var38.props.duration, Float));
             var owner2: Entity = this.owner;
             if (this.item == null) {
                 var41 = null;
@@ -364,7 +364,7 @@ class LeechBuff extends PassivePower {
                 }
                 var41 = item8._itemData;
             }
-            owner2.setAffectS(78, cast(var41.props.duration2, Float), 0.0, null);
+            owner2.setAffectS(78, cast(var41.props.duration2, Float));
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             if (this.item == null) {
@@ -511,7 +511,7 @@ class LeechBuff extends PassivePower {
         var cdInst2: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(243269632) && this.item.hasAffix("EternalHunger") && target.life <= 0 && Std.is(target, en.Mob) && !(cast target : en.Mob).isTrashMob()) {
             var affInf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; } = Data.affix.byId.get("EternalHunger");
-            this.owner.setAffectS(78, this.owner.getHighestAffectDurationS(78) + cast(affInf.props.duration, Float), 0.0, null);
+            this.owner.setAffectS(78, this.owner.getHighestAffectDurationS(78) + cast(affInf.props.duration, Float));
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var get2: tool.Cooldown.CdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);

@@ -57,7 +57,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         barrel.dir = var35;
         barrel.bounce(true, false);
         barrel.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, 0.2, null);
-        barrel.setAffectS(5, 0.1, 0.0, null);
+        barrel.setAffectS(5, 0.1);
         this.owner.bump(-this.owner.dir * cast(this.itemInf.props.bump, Float), 0.0, null);
         this.owner._level.viewport.shakeS(0.5, 0.0, 0.5);
         this.owner._level.fx.simpleSmoke(this.get_shootX(), this.get_shootY(), 16777215);

@@ -59,7 +59,7 @@ class Indulgence extends Power {
             }
             var8 = item3._itemData;
         }
-        owner2.setAffectS(63, cast(var8.props.duration, Float), 0.0, null);
+        owner2.setAffectS(63, cast(var8.props.duration, Float));
         this.start();
     }
 

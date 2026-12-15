@@ -170,21 +170,21 @@ class TimeDistorsion extends Power {
         }
         var d: Float = cast(var71.props.tick, Float) + 0.1;
         for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            e.setAffectS(24, d, 0.0, null);
+            e.setAffectS(24, d);
         }
         for (e1 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
             if (e1.parent != null && Std.is(e1.parent, en.Mob)) {
-                e1.setAffectS(24, d, 0.0, null);
+                e1.setAffectS(24, d);
             }
         }
         for (e2 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
             if (e2.parent != null && Std.is(e2.parent, en.Mob)) {
-                e2.setAffectS(24, d, 0.0, null);
+                e2.setAffectS(24, d);
             }
         }
         for (e3 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
             if (e3.parent != null && Std.is(e3.parent, en.Mob)) {
-                e3.setAffectS(24, d, 0.0, null);
+                e3.setAffectS(24, d);
             }
         }
     }

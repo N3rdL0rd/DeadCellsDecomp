@@ -175,7 +175,7 @@ class DLCWindow extends h2d.Layers {
         imageSlot.set_maxWidth(wid - pixel(4.0));
         imageSlot.set_verticalAlign(h2d.FlowAlign.Bottom);
         imageSlot.set_padding(pixel(5.0));
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile(dlcInfo.img, 0, 0.0, 0.0, null), imageSlot);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile(dlcInfo.img, 0, (null : libs.heaps.slib.TileFlipMode)), imageSlot);
         bmp.alpha = 0.3;
         imageSlot.onAfterReflow = () -> {
         bmp.tile.scaleToSize(imageSlot.get_innerWidth(), imageSlot.get_innerHeight());

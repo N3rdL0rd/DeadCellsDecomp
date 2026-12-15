@@ -1263,7 +1263,7 @@ class GiantWhistle extends Power {
                         var89 = item9._itemData;
                     }
                     oth1.bump(var573, -cast(var89.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
-                    oth1.setAffectS(8, 0.5, 0.0, null);
+                    oth1.setAffectS(8, 0.5);
                 }
             }
             if (this.owner._level != null) {

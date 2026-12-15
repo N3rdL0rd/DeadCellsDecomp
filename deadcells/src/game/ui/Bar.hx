@@ -31,7 +31,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public function new(idPrimary: String = "cell", p: h2d.Object<Dynamic>) {
         super(p);
         this.wrapperBar = new h2d.Object<Dynamic>(this);
-        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxMain", 0, 0.0, 0.0, null), 3, 3, this.wrapperBar);
+        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxMain", 0, (null : libs.heaps.slib.TileFlipMode)), 3, 3, this.wrapperBar);
         var bgColor: h3d.Vector = this.bg.color;
         var var14: Int = Std.int(255.0) << 24 | 0;
         bgColor.x = (var14 >> 16 & 255) / 255.0;

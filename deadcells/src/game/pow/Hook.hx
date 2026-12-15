@@ -74,7 +74,7 @@ class Hook extends Power {
         (cast this.owner : en.Hero).spr.get_anim().play("throw", null, null);
         (cast this.owner : en.Hero).cancelVelocities();
         (cast this.owner : en.Hero).airControl();
-        this.owner.setAffectS(4, 0.4, 0.0, null);
+        this.owner.setAffectS(4, 0.4);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, 1, this.owner.getRelevantTierFor(this.item));
         a.useItemAffixes(this.item);
         a.addTag(14);
@@ -179,8 +179,8 @@ class Hook extends Power {
                 var25 = item3._itemData;
             }
             var var113: Float = cast(var25.props.duration, Float) * this_.getDiminishingFactor(21, 1, 5, null);
-            this_.setAffectS(9, var113, 0.0, null);
-            this_.setAffectS(8, stunDuration, 0.0, null);
+            this_.setAffectS(9, var113);
+            this_.setAffectS(8, stunDuration);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             if (this.item == null) {
@@ -527,7 +527,7 @@ class Hook extends Power {
             var54 = item10._itemData;
         }
         var var407: Float = cast(var54.props.lock, Float) * this_.getDiminishingFactor(21, 3, 10, null);
-        this_.setAffectS(9, var407, 0.0, null);
+        this_.setAffectS(9, var407);
         return;
     };
         chain.onRetractComplete = (this_) -> {
@@ -577,7 +577,7 @@ class Hook extends Power {
                 }
                 var6 = item3._itemData;
             }
-            hookedEntity2.setAffectS(8, cast(var6.props.duration, Float) * this.hookedEntity.getDiminishingFactor(4, 1, 5, null), 0.0, null);
+            hookedEntity2.setAffectS(8, cast(var6.props.duration, Float) * this.hookedEntity.getDiminishingFactor(4, 1, 5, null));
         }
         this.hookedEntity = null;
         this.destroyChain(chain);

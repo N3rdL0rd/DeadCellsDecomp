@@ -385,7 +385,7 @@ class CustomGame extends Process {
         }
         this.selection = hSprite2;
         this.mask.addChildAt(this.selection, 0);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.mask.addChildAt(this.selectionSG, 0);
         this.cgData = CustomGameData.load(false, null);
         this.widgets = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
@@ -1114,7 +1114,7 @@ class CustomGame extends Process {
         } else {
             if (this.curPage == CGPage.CGItems) {
                 this.createSimpleText(null, GetText.inlineL113(Lang.t, "Enlever trop d'objets peut entrainer des cas étranges tel que l'absence de coffres, ou des étals vides chez vos marchands préférés !", null), Text.COLORS.get("ST"));
-                this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, 0.0, 0.0, null), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
+                this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
                 this.createSimpleText(null, GetText.inlineL113(Lang.t, "Équipement de départ", null));
                 this.createBaseEquipmentWidget().disableAchievement();
                 for (g in this.arItemGroups) {
@@ -1169,7 +1169,7 @@ class CustomGame extends Process {
             } else {
                 if (this.curPage == CGPage.CGDetails) {
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Si une option est décoché, le jeu se basera sur la progression de la sauvegarde en cours.", null), Text.COLORS.get("ST"));
-                    this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, 0.0, 0.0, null), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
+                    this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Modifications Méta", null));
                     var751 = GetText.inlineL113(Lang.t, "Nombre de potions maximum", null);
                     var762 = [Assets.getItem("Flask1"), Assets.getItem("Flask2"), Assets.getItem("Flask3"), Assets.getItem("Flask4")];
@@ -1675,7 +1675,7 @@ class CustomGame extends Process {
                 } else {
                     if (this.curPage == CGPage.CGBindings) {
                         this.createSimpleText(null, GetText.inlineL113(Lang.t, "Alternate binding profile can only be used in Custom Mode, if the corresponding option is active. It enables binding multiple actions on the same button. || Alt binding desc", null), Text.COLORS.get("ST"));
-                        this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, 0.0, 0.0, null), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
+                        this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
                         get20 = Lang.t.get("Use alternate binding profile || Alt binding custom", null);
                         cgDataUseCustomBindings = this.cgData.useCustomBindings;
                         var1712 = function(b: Bool): Bool {
@@ -1993,7 +1993,7 @@ class CustomGame extends Process {
             var9 = value;
         }
         value = var9;
-        tiles.unshift(Assets.gameElements.getTile("forbidden", 0, 0.0, 0.0, null));
+        tiles.unshift(Assets.gameElements.getTile("forbidden", 0, (null : libs.heaps.slib.TileFlipMode)));
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
         cgw.isSlider = true;
         cgw.set_verticalAlign(h2d.FlowAlign.Middle);
@@ -3602,7 +3602,7 @@ class CustomGame extends Process {
         numFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var nums: Array<Text> = ([] : Array<Text>);
         var curNum: Array<Int> = [0];
-        var sel: h2d.TileGroup.ScaleGrid = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null), 8, 8, null);
+        var sel: h2d.TileGroup.ScaleGrid = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         numFlow.addChild(sel);
         numFlow.getProperties(sel).set_isAbsolute(true);
         sel.set_width(Std.int(this.get_pixelScale() * 12.0));

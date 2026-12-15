@@ -55,7 +55,7 @@ class Rampart extends tool.weap.BaseShield {
                 item2._itemData = dataItem.byId.get(var13);
             }
             var d: Null<Float> = item2._itemData.props.duration;
-            this.owner.setAffectS(28, cast(d, Float), 0.0, null);
+            this.owner.setAffectS(28, cast(d, Float));
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var53: Float = Math.ffloor(cast(d, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1497366528);

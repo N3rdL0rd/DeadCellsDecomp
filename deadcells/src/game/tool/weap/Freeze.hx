@@ -86,7 +86,7 @@ class Freeze extends tool.Cooldown.Weapon {
                 e1.addAllAffixesFrom(this.item);
                 var f: Float = e1.getDiminishingFactor(3, 1, 8, null);
                 var var153: Float = cast(super.get_curSkillInf().props.duration, Float) * f;
-                e1.setAffectS(23, var153, 0.0, null);
+                e1.setAffectS(23, var153);
                 if (f > 0.0) {
                     e1Cd = e1.cd;
                     var163 = Math.ffloor(18.0 * e1.cd.baseFps * 1000.0) / 1000.0;

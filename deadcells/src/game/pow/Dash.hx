@@ -544,7 +544,7 @@ class Dash extends Power {
             }
             var91 = item6._itemData;
         }
-        owner6.setAffectS(13, cast(var91.props.cooldown, Float), 0.0, null);
+        owner6.setAffectS(13, cast(var91.props.cooldown, Float));
         var owner4: en.Hero = (cast this.owner : en.Hero);
         if (this.item == null) {
             var93 = null;
@@ -585,7 +585,7 @@ class Dash extends Power {
             }
             var93 = item7._itemData;
         }
-        owner4.setAffectS(4, cast(var93.props.cooldown, Float), 0.0, null);
+        owner4.setAffectS(4, cast(var93.props.cooldown, Float));
         (cast this.owner : en.Hero).hasGravity = false;
         if (this.item == null) {
             var95 = null;
@@ -708,7 +708,7 @@ class Dash extends Power {
             }
             var97 = item10._itemData;
         }
-        owner7.setAffectS(22, var607 + cast(var97.props.buff, Float), 0.0, null);
+        owner7.setAffectS(22, var607 + cast(var97.props.buff, Float));
         this.isDashing = true;
         if (isBack) {
             Boot.ME.cancelSlowMo();

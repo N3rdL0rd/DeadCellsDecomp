@@ -62,7 +62,7 @@ class TPSword extends tool.Cooldown.Weapon {
         if (HUD.ME != null) {
             var alucardShield: tool.Cooldown.Weapon = owner.weaponsManager.findItemKindInMain("AlucardShield");
             if (this.owner.inventory.getBackpackWeapon() != this.item && alucardShield != null) {
-                tile = Assets.ui.getTile("skillSlotAlucard", 0, 0.0, 0.0, null);
+                tile = Assets.ui.getTile("skillSlotAlucard", 0, (null : libs.heaps.slib.TileFlipMode));
                 HUD.ME.setCustomWeaponsFg(tile);
             } else {
                 HUD.ME.setCustomWeaponsFg(null);
@@ -1235,8 +1235,8 @@ class TPSword extends tool.Cooldown.Weapon {
             }
             tcx -= dirToE;
         }
-        this.owner.setAffectS(13, super.get_curSkillInf().lockCtrlAfter, 0.0, null);
-        this.owner.setAffectS(5, 0.5, 0.0, null);
+        this.owner.setAffectS(13, super.get_curSkillInf().lockCtrlAfter);
+        this.owner.setAffectS(5, 0.5);
         var viewport2: Viewport = this.owner._level.viewport;
         var var41: Null<Float> = 0.45;
         if (var41 == null) {

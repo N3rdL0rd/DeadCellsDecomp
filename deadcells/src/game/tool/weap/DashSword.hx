@@ -47,7 +47,7 @@ class DashSword extends tool.Cooldown.Weapon {
                     }
                 }
             }
-            this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
+            this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float));
         } else {
             var owner2: en.Hero = this.owner;
             var var96: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
@@ -157,7 +157,7 @@ class DashSword extends tool.Cooldown.Weapon {
             var9 = false;
         }
         if (var9) {
-            this.owner.setAffectS(4, 0.1, 0.0, null);
+            this.owner.setAffectS(4, 0.1);
             tool.OnionSkin.fromEntity(this.owner, null, 12851455, cast 1, 0.3, false);
             this.owner._level.fx.tailLine(this.owner, 12851455, 0.6, 2.5, null);
         }

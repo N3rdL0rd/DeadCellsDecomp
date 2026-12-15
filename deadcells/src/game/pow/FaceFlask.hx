@@ -54,7 +54,7 @@ class FaceFlask extends Power {
             }
             var7 = item3._itemData;
         }
-        owner2.setAffectS(63, cast(var7.props.duration, Float), 0.0, null);
+        owner2.setAffectS(63, cast(var7.props.duration, Float));
         this.startPrepare();
     }
 

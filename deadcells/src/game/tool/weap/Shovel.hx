@@ -143,7 +143,7 @@ class Shovel extends tool.Cooldown.Weapon {
             if (super.isLastCycle()) {
                 f = e.getDiminishingFactor(48, 4, 20, null);
                 e.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir * f, -0.37, null);
-                e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(49, 4, 15, null), 0.0, null);
+                e.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(49, 4, 15, null));
                 this.owner._level.viewport.shakeS(1.0, 0.3, 0.6);
             }
         }

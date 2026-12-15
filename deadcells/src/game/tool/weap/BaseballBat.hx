@@ -1621,7 +1621,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         var114 = Math.sqrt(var116);
                     }
                     if (var114 < this.legRadius && mob.canBeHitBy(this.owner) && this.owner._team != mob._team) {
-                        mob.setAffectS(8, this.legStun, 0.0, null);
+                        mob.setAffectS(8, this.legStun);
                     }
                 }
             }

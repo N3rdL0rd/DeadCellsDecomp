@@ -33,7 +33,7 @@ class Melee extends tool.skill.OldMobSkill {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(this.infos.execAnimSpd, Float);
         }
-        super.playReleaseSfx(null, null, false, 0.0, null);
+        super.playReleaseSfx(null, null);
     }
 
     public override dynamic function dynOnChargeStart(): Void {
@@ -41,6 +41,6 @@ class Melee extends tool.skill.OldMobSkill {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(this.infos.chargeAnimSpd, Float);
         }
-        super.playChargeSfx(null, null, false, 0.0, null);
+        super.playChargeSfx(null, null);
     }
 }

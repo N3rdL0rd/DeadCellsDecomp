@@ -114,7 +114,7 @@ class MachetePistol extends tool.Cooldown.Weapon {
         if (atk.isSuccess() && super.isLastCycle()) {
             var var37: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
             e.bump(var37, -0.2, null);
-            e.setAffectS(8, cast(super.get_curSkillInf().props.duration2, Float), 0.0, null);
+            e.setAffectS(8, cast(super.get_curSkillInf().props.duration2, Float));
             var fireDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps2, e, null);
             e.setAffectS(88, cast(this.itemInf.props.duration, Float), fireDmg, null);
         }

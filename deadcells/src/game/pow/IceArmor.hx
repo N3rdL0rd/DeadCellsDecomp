@@ -98,7 +98,7 @@ class IceArmor extends Power {
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = var102;
                 }
-                this.owner.setAffectS(5, cast(castTime, Float), 0.0, null);
+                this.owner.setAffectS(5, cast(castTime, Float));
                 (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
                 cd2 = this.cd;
                 var125 = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;

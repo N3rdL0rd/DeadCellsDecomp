@@ -228,7 +228,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var diminishingFactor: Float = atk.getDiminishingFactor(32, 2, 5, null);
             array2[0] = var12 * diminishingFactor;
             var var50: Float = cast((switch (rootDuration) { case __ClosureCtx_23431.Ctx(__param, _, _, _): __param; })[0], Float);
-            atk.setAffectS(15, var50, 0.0, null);
+            atk.setAffectS(15, var50);
             var trueRootDuration: Float = atk.getHighestAffectDurationS(15);
             var atkCd: tool.Cooldown = atk.cd;
             var cdBaseFps: Float = atk.cd.baseFps;

@@ -380,7 +380,7 @@ class HoldShield extends tool.weap.BaseShield {
                 if (!var126) {
                     super.playReleaseSfx(null, null, false, null, null);
                 }
-                this.owner.setAffectS(28, 0.1, 0.0, null);
+                this.owner.setAffectS(28, 0.1);
                 if (pr.Game.ME == null) {
                     var156 = 1.0;
                 } else {

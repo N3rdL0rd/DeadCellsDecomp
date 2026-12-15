@@ -962,7 +962,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
     public function extendDodgeRoll(sec: Float): Void {
         var cdInst: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        this.hero.setAffectS(3, sec, 0.0, null);
+        this.hero.setAffectS(3, sec);
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);

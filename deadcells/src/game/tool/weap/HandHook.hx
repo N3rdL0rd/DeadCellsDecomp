@@ -137,7 +137,7 @@ class HandHook extends tool.Cooldown.Weapon {
             this.owner.spr.get_anim().play("AtkHookDPull", null, null);
             for (e in this.enemiesToDrag) {
                 if (e.life > 0 && !e.destroyed) {
-                    e.setAffectS(74, 0.1, 0.0, null);
+                    e.setAffectS(74, 0.1);
                     item2 = this.item;
                     if (item2._itemData == null) {
                         dataItem = Data.item;
@@ -176,7 +176,7 @@ class HandHook extends tool.Cooldown.Weapon {
                     var29 *= 1.0 + this.item.getDamageBonus();
                     e.setAffectS(104, 0.66, var29, null);
                     var90 = cast(super.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(70, 1, 8, null);
-                    e.setAffectS(8, var90, 0.0, null);
+                    e.setAffectS(8, var90);
                     e.bump(-this.owner.dir * cast(this.wInfos.strikeChain[1].props.bump, Float), -0.4, null);
                     this.owner._level.fx.tailLineFree((e.cx + e.xr) * 24.0 - this.owner.dir * 24, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (e.cx + e.xr) * 24.0 - this.owner.dir * 206, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16717848, 0.6, 1.5, 0.6);
                     eCd = e.cd;

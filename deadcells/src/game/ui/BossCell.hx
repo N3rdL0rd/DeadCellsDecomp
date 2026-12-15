@@ -46,7 +46,7 @@ class BossCell extends Pkg_libs_Process {
         super(p);
         super.createRoot(null);
         this.id = Std.random(9999);
-        this.wid = Assets.gameElements.getTile("cytoplasm", 0, 0.0, 0.0, null).width;
+        this.wid = Assets.gameElements.getTile("cytoplasm", 0, (null : libs.heaps.slib.TileFlipMode)).width;
         var coreColor: Int = 5645459;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {

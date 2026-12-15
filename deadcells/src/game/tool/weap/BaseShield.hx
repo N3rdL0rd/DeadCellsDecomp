@@ -1877,7 +1877,7 @@ class BaseShield extends tool.Cooldown.Weapon {
             aSource2.dy *= 0.5;
             a.source.bump(this.owner.dir * 0.05, 0.0, null);
             if (!a.hasTag(22)) {
-                a.source.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
+                a.source.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float));
             }
         }
     }

@@ -68,7 +68,7 @@ class SmokeBomb extends Power {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = var73;
         }
-        this.owner.setAffectS(5, cast(castTime, Float), 0.0, null);
+        this.owner.setAffectS(5, cast(castTime, Float));
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
         var cd2: tool.Cooldown = this.cd;
         var var94: Float = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
@@ -1785,7 +1785,7 @@ class SmokeBomb extends Power {
                         var103 = item6._itemData;
                     }
                     props3 = var103.props;
-                    e1.setAffectS(8, cast(var103.props.duration2, Float), 0.0, null);
+                    e1.setAffectS(8, cast(var103.props.duration2, Float));
                     owner13 = this.owner;
                     if (e1 == null) {
                         var1492 = owner13.dir;
@@ -2060,9 +2060,9 @@ class SmokeBomb extends Power {
             }
         }
         this.owner.setAffectS(123, duration, dmgBuff, null);
-        this.owner.setAffectS(48, duration, 0.0, null);
+        this.owner.setAffectS(48, duration);
         if (this.item.hasAffix("Assassin")) {
-            this.owner.setAffectS(136, duration, 0.0, null);
+            this.owner.setAffectS(136, duration);
         }
     }
 

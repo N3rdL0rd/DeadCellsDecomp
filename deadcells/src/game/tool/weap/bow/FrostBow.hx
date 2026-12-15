@@ -318,7 +318,7 @@ class FrostBow extends tool.weap.BaseBow {
         (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).owner._level.fx.smallIceExplosion(((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cx + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cy + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).hei * 0.5, (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).getTailColor());
         if (e.isSuccess()) {
             var f: Float = this_.getDiminishingFactor(27, 5, 30, null);
-            this_.setAffectS(23, cast((switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).get_curSkillInf().props.duration, Float) * f, 0.0, null);
+            this_.setAffectS(23, cast((switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).get_curSkillInf().props.duration, Float) * f);
             var owner2: en.Hero = (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).owner;
             if (owner2._team == null) {
                 ee = null;
@@ -956,7 +956,7 @@ class FrostBow extends tool.weap.BaseBow {
                     f = ee1.getDiminishingFactor(27, 5, 30, null);
                     curSkillInf2 = (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).get_curSkillInf();
                     props3 = curSkillInf2.props;
-                    ee1.setAffectS(23, cast(curSkillInf2.props.duration, Float) * f, 0.0, null);
+                    ee1.setAffectS(23, cast(curSkillInf2.props.duration, Float) * f);
                 }
             }
             Bresenham.iterateDisc((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cx, (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cy, 2, function(this_: Int, x: Int) {

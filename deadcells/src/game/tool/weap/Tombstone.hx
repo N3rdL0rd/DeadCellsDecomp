@@ -499,7 +499,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                 } else {
                     var48 = 0.0;
                 }
-                owner3.setAffectS(4, var48, 0.0, null);
+                owner3.setAffectS(4, var48);
                 var50 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, __param, _): __param; });
                 var50[0] = true;
             }

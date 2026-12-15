@@ -81,13 +81,13 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.curState = new Pkg_ui_hud_LifeBar_State();
         this.oldState = new Pkg_ui_hud_LifeBar_State();
         this.colorMode = colorMode;
-        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", 0, 0.0, 0.0, null), 2, 2, this);
+        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", 0, (null : libs.heaps.slib.TileFlipMode)), 2, 2, this);
         var v02: Null<Float> = (cast Data.gui.byId.get("hud_bgOpacity") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "hud_bgOpacity";
         }
         this.bg.alpha = cast(v02, Float);
-        this.border = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(this.getBoxName(), 0, 0.0, 0.0, null), 2, 2, this);
+        this.border = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(this.getBoxName(), 0, (null : libs.heaps.slib.TileFlipMode)), 2, 2, this);
         var assetsUi10: SpriteLib = Assets.ui;
         if (assetsUi10.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -280,7 +280,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.colorMode = colorMode;
         var assetsUi: SpriteLib = Assets.ui;
         var boxName: String = this.getBoxName();
-        this.border.tile = assetsUi.getTile(boxName, 0, 0.0, 0.0, null);
+        this.border.tile = assetsUi.getTile(boxName, 0, (null : libs.heaps.slib.TileFlipMode));
         var beLeft2: HSpriteBE = this.beLeft;
         var startEndName: String = this.getStartEndName();
         var var16: Bool = false;
@@ -606,7 +606,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         }
         if (this.visible) {
             var pt: h2d.col.Point = Main.ME.localToGlobal(this, this.sb.x + this.beFull.x + this.beFull.scaleX, this.sb.y + this.beFull.y);
-            var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxLineGreen", 0, 0.0, 0.0, null), null, null, null);
+            var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxLineGreen", 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -630,7 +630,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public function onDamage(oldLife: Float, newLife: Float): Void {
         if (this.visible) {
             var pt: h2d.col.Point = Main.ME.localToGlobal(this, this.sb.x + this.beFull.x + this.beFull.scaleX + this.get_pixelScale(), this.sb.y + this.beFull.y);
-            var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxPixelWhite", 0, 0.0, 0.0, null), null, null, null);
+            var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxPixelWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
             var oldStateOuterHei: Float = this.oldState.outerHei;
             p.scaleY = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
             var oldStateOuterWid: Float = this.oldState.outerWid;
@@ -642,7 +642,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             p.gy = 0.1;
             p.set_lifeF(0.0);
             p.setFadeS(1.0, 0.0, 0.75);
-            p = HUD.ME.createPart(Assets.fx.getTile("fxLineRed", 0, 0.0, 0.0, null), null, null, null);
+            p = HUD.ME.createPart(Assets.fx.getTile("fxLineRed", 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -678,7 +678,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             } else {
                 displayedMaxLife = var86;
             }
-            var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxPixelWhite", 0, 0.0, 0.0, null), null, null, null);
+            var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxPixelWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
             var oldStateOuterHei: Float = this.oldState.outerHei;
             p.scaleY = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
             var oldStateOuterWid: Float = this.oldState.outerWid;
@@ -688,7 +688,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             p.gy = 0.1;
             p.set_lifeF(0.0);
             p.setFadeS(1.0, 0.0, 0.75);
-            p = HUD.ME.createPart(Assets.fx.getTile("fxLineRed", 0, 0.0, 0.0, null), null, null, null);
+            p = HUD.ME.createPart(Assets.fx.getTile("fxLineRed", 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);

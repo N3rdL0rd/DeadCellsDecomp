@@ -2364,7 +2364,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 itemInf3 = this.itemInf;
                 itemInfProps2 = this.itemInf.props;
                 duration4 = itemInfProps2.duration;
-                e2.setAffectS(8, cast(itemInfProps2.duration, Float), 0.0, null);
+                e2.setAffectS(8, cast(itemInfProps2.duration, Float));
                 owner4 = this.owner;
                 curSkillInf = super.get_curSkillInf();
                 props2 = curSkillInf.props;

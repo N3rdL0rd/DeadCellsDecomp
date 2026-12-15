@@ -361,7 +361,7 @@ class OldSkill extends Process {
         }
     }
 
-    public function playChargeSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float>): Void {
+    public function playChargeSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float> = null): Void {
         var var18: Float;
         if (holdCond == null && this.owner != null && Std.is(this.owner, en.Mob)) {
             holdCond = function(): Bool {
@@ -381,7 +381,7 @@ class OldSkill extends Process {
         this.playSfx(this.sfxCharge, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
     }
 
-    public function playReleaseSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float>): Void {
+    public function playReleaseSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float> = null): Void {
         this.playSfx(this.sfxRelease, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
     }
 

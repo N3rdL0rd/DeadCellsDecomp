@@ -1196,7 +1196,7 @@ class BackBlink extends Power {
             tool.atk.AttackUtils.hit(a, e);
             e.xr = (posDir == 1 ? 0.05 : 0.95);
             e.bump(-posDir * 0.3, 0.0, null);
-            e.setAffectS(15, 0.5, 0.0, null);
+            e.setAffectS(15, 0.5);
             if (this.item == null) {
                 var1040 = null;
             } else {
@@ -1294,7 +1294,7 @@ class BackBlink extends Power {
                     var1138 = false;
                 }
                 if (var1138) {
-                    other1.setAffectS(25, 2.0, 0.0, null);
+                    other1.setAffectS(25, 2.0);
                 }
             }
             var owner12: Entity = this.owner;

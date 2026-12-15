@@ -377,7 +377,7 @@ class Distillery extends BiomeDisp {
         var minWidth: Float = Math.POSITIVE_INFINITY;
         var minHeight: Float = Math.POSITIVE_INFINITY;
         for (i in 0...archCount) {
-            tile = this.level.slib.getTile("arche", i, 0.0, 0.0, null);
+            tile = this.level.slib.getTile("arche", i, (null : libs.heaps.slib.TileFlipMode));
             var88 = tile.width / 24.0;
             info = { w: var88, h: tile.height / 24.0, frame: i };
             this.archInfo.push(info);
@@ -958,7 +958,7 @@ class Distillery extends BiomeDisp {
         var name: String = 'web$size$suffix';
         switch (type) {
             case TopLeft:
-                t = this.level.slib.getTile(name, 0, 0.0, 0.0, null);
+                t = this.level.slib.getTile(name, 0, (null : libs.heaps.slib.TileFlipMode));
             case TopRight:
                 t = this.level.slib.getTile(name, 0, 1.0, 0.0, null);
                 cx++;

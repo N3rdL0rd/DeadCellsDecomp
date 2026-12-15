@@ -1140,7 +1140,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                     e.bump(cast(super.get_curSkillInf().props.bump2, Float) * this.owner.dir, -0.37, null);
                 }
             } else {
-                e.setAffectS(8, 0.1, 0.0, null);
+                e.setAffectS(8, 0.1);
             }
         }
         this.oneCrit = this.oneCrit || atk.hasTag(2);

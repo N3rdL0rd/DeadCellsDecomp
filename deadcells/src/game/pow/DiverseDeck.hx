@@ -924,7 +924,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
 
     public function addBonusLife(amount: Float, duration: Float): Void {
         var offset: Array<Int> = [0, Std.int(-this.owner.hei * 0.5)];
-        this.owner._level.fx.playWeaponFx(this.owner, "fxShield", 1.0, offset, null, null);
+        this.owner._level.fx.playWeaponFx(this.owner, "fxShield", offset, null, null);
         this.owner.setAffectS(125, duration, amount, null);
     }
 
@@ -938,7 +938,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        (cast this.owner : en.Hero).setAffectS(82, 99999.0, 0.0, null);
+        (cast this.owner : en.Hero).setAffectS(82, 99999.0);
         var owner2: en.Hero = (cast this.owner : en.Hero);
         owner2.customStatuses.remove("affectMortalPoisonMax");
         owner2.refreshIcons();
@@ -1401,7 +1401,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
         } else {
             return true;
         }
-        owner8.setAffectS(28, cast(var31.props.duration2, Float), 0.0, null);
+        owner8.setAffectS(28, cast(var31.props.duration2, Float));
         var owner9: Entity = this.owner;
         var owner10: Entity = this.owner;
         FlashLight.create(this.owner._level, (owner9.cx + owner9.xr) * 24.0, (owner10.cy + owner10.yr) * 24.0 - owner10.hei * 0.5, 9338051, 60.0, 2.5, 1.5, null);
@@ -1489,7 +1489,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
             }
             var5 = item3._itemData;
         }
-        owner2.setAffectS(28, cast(var5.props.duration, Float), 0.0, null);
+        owner2.setAffectS(28, cast(var5.props.duration, Float));
         var owner3: en.Hero = (cast this.owner : en.Hero);
         if (this.item == null) {
             var20 = null;

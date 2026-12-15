@@ -19,7 +19,7 @@ class IceShield extends tool.weap.BaseShield {
     }
 
     public function addIceClonesOn(e: Entity): Void {
-        e.setAffectS(23, 10.0, 0.0, null);
+        e.setAffectS(23, 10.0);
     }
 
     public override function counterGrenade(source: en.Grenade): Void {
@@ -31,7 +31,7 @@ class IceShield extends tool.weap.BaseShield {
                 this.addIceClonesOn(e);
                 (cast e : en.gr.RepeledGrenade).onAfterHit = (this_, target) -> {
         if (target.isSuccess()) {
-            this_.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null), 0.0, null);
+            this_.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null));
         }
         return;
     };
@@ -57,7 +57,7 @@ class IceShield extends tool.weap.BaseShield {
             this.addIceClonesOn(b);
             b.onBulletHit = function(e: Entity, atk: tool.atk.AttackData) {
         if (atk.isSuccess()) {
-            e.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null), 0.0, null);
+            e.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null));
         }
     };
             this.parriedSomething = true;
@@ -214,7 +214,7 @@ class IceShield extends tool.weap.BaseShield {
             atk.addTag(12);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
-                e.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null), 0.0, null);
+                e.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null));
                 if (e.hasGravity) {
                     owner3 = this.owner;
                     if (e == null) {

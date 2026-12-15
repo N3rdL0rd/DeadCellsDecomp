@@ -241,7 +241,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         }
         var k: String = Assets.getControlId(id);
         if (k != null) {
-            var t: h2d.Tile = Assets.ui.getTile(k, 0, 0.0, 0.0, null);
+            var t: h2d.Tile = Assets.ui.getTile(k, 0, (null : libs.heaps.slib.TileFlipMode));
             var var3: Float = this.yr;
             t.dx = -Std.int(this.xr * t.width);
             t.dy = -Std.int(var3 * t.height);
@@ -351,7 +351,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     tileGroup.content.addTransform(width2, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile3);
                     if (this.width > 16.0) {
                         var163 = this.width - 16.0;
-                        tile4 = Assets.ui.getTile(middleName, 0, 0.0, 0.0, null);
+                        tile4 = Assets.ui.getTile(middleName, 0, (null : libs.heaps.slib.TileFlipMode));
                         tileGroup.content.addTransform(8, 0, var163, 1.0, 0.0, tileGroup.curColor, tile4);
                     }
                     super.addChild(tf1);

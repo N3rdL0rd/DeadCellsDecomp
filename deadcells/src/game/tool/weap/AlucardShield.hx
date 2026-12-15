@@ -56,7 +56,7 @@ class AlucardShield extends tool.weap.BaseShield {
         if (HUD.ME != null) {
             var tpSword: tool.Cooldown.Weapon = this.owner.weaponsManager.findItemKindInMain("TPSword");
             if (this.owner.inventory.getBackpackWeapon() != this.item && tpSword != null) {
-                tile = Assets.ui.getTile("skillSlotAlucard", 0, 0.0, 0.0, null);
+                tile = Assets.ui.getTile("skillSlotAlucard", 0, (null : libs.heaps.slib.TileFlipMode));
                 HUD.ME.setCustomWeaponsFg(tile);
             } else {
                 HUD.ME.setCustomWeaponsFg(null);

@@ -256,7 +256,7 @@ class LevelCard {
         if (achievement_id == null) {
             return null;
         }
-        var tile: h2d.Tile = Assets.achievements.getTile(Std.string(achievement_id), 0, 0.0, 0.0, null);
+        var tile: h2d.Tile = Assets.achievements.getTile(Std.string(achievement_id), 0, (null : libs.heaps.slib.TileFlipMode));
         tile.dx = -Std.int(0.5 * tile.width);
         tile.dy = -Std.int(0.5 * tile.height);
         var bmp: h2d.Bitmap = new h2d.Bitmap(tile, null);

@@ -209,7 +209,7 @@ class Katana extends tool.Cooldown.Weapon {
                                 this.mobsToHit.push((cast e1 : en.Mob));
                                 this.hitMobEveryF = (this.owner.hasSkin(null, "KatanaZero") ? 0 : 10);
                             }
-                            this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
+                            this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float));
                             anyHit = true;
                         }
                     }
@@ -1209,7 +1209,7 @@ class Katana extends tool.Cooldown.Weapon {
             }
         }
         if (this.owner.cd.fastCheck.exists(1038090240)) {
-            this.owner.setAffectS(4, 0.1, 0.0, null);
+            this.owner.setAffectS(4, 0.1);
             tool.OnionSkin.fromEntity(this.owner, null, 12851455, cast 1, 0.3, false);
             this.owner._level.fx.tailLine(this.owner, 12851455, 0.6, 2.5, null);
         }

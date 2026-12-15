@@ -1446,7 +1446,7 @@ class DookuCastle extends BiomeDisp {
             }
             curColumnX = xmin - 4;
         }
-        var fogTile: h2d.Tile = this.level.slib.getTile("bigRoomFog", 0, 0.0, 0.0, null);
+        var fogTile: h2d.Tile = this.level.slib.getTile("bigRoomFog", 0, (null : libs.heaps.slib.TileFlipMode));
         var fogParallax: ParallaxGroup = new ParallaxGroup(fogTile, roomBounds, this.level.viewport, null, null, null, null, null, null, null);
         fogParallax.hfill([fogTile], ymax * 24 - fogTile.height, null, null, null, null, null);
         fogParallax.autoScrollX = -0.05;
