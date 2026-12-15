@@ -56,33 +56,99 @@ class EndCollectorPostSmashKS extends GameCinematic {
         }
         this.roomCenterX = (x2 + var45.x + var45.wid) * 0.5 * 24.0;
         this.exitDir = ((this.hero.cx + this.hero.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
-        this.collectorCorpse = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 36999) : Array<Dynamic>)[0];
+        this.collectorCorpse = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 36999) : Array<en.CollectorCorpse>)[0];
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
         super.showGameTime();
         this.onResize();
         this.cm.__beginNewQueue();
-        this.cm.__add(__anon_16988, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, true), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null), 0, null);
-        this.cm.__add(__anon_16993, 2000, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !", null), null, null, null), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(__anon_16996, 1000, null);
-        this.cm.__add(__anon_16997, 0, "");
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Le remède...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16999, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("lookAtHimself", null, null), 0, null);
-        this.cm.__add(__anon_17002, 2500, null);
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Malgrès le peu que j'en ai bu...On dirait qu'il fonctionne !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17005, 0, "");
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Mon enveloppe semble enfin à nouveau lié à mon esprit...", null), null, null, null), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("determined", null, null), 0, null);
-        this.cm.__add(__anon_17008, 1000, null);
-        this.cm.__add(__anon_17009, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().stopWithStateAnims(), 0, null);
+        this.cm.__add(function(): Void {
+
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = curLevelViewport.tw;
+        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
+        var10 = var9;
+        tw2.create_(var8, var10, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Le remède...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("lookAtHimself", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2500, null);
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Malgrès le peu que j'en ai bu...On dirait qu'il fonctionne !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Mon enveloppe semble enfin à nouveau lié à mon esprit...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("determined", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
         this.cm.__add(function() {
         var var24: Float;
         var var28: Int;
@@ -109,10 +175,34 @@ class EndCollectorPostSmashKS extends GameCinematic {
         }
         this.walkUntil(arg0Hero, var20 * 24.0 + (var24 - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
     }, 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_17014).bind(this), 500, null), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> Audio.ME.stopMusic(2.4), 500, null), 0, null);
-        this.cm.__add(__anon_17019, 3000, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var var4: (Void -> Float);
+        var var6: ((Float) -> Void);
+        var arg0Tw: Tweenie = (this).tw;
+        var var3: (Void -> Dynamic) = () -> (this).endMask.alpha;
+        if (var3 == null) {
+            var4 = null;
+        } else {
+            var4 = () -> cast(var3(), Float);
+        }
+        var var5: ((Dynamic) -> Void) = (_setV) -> (this).endMask.alpha = cast(_setV, Float);
+        var6 = var5;
+        var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, cast 2000);
+    
+        }, 500, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> Audio.ME.stopMusic(2.4), 500, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 3000, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         this.onDisposeCb = function() {
         pr.Game.ME.user.itemMeta.unlockItem("KingDefault");
         pr.Game.ME.user.story.counters.set("kickedBackByBerserk", 0);
@@ -228,69 +318,16 @@ class EndCollectorPostSmashKS extends GameCinematic {
         }
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 
-    public static function __anon_16988(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
-    }
 
-    public static function __anon_16993(): Void {
-    }
 
-    public static function __anon_16996(): Void {
-    }
 
-    public static function __anon_16997(): Void {
-    }
 
-    public static function __anon_16999(): Void {
-    }
 
-    public static function __anon_17002(): Void {
-    }
 
-    public static function __anon_17005(): Void {
-    }
 
-    public static function __anon_17008(): Void {
-    }
 
-    public static function __anon_17009(): Void {
-    }
 
-    public static function __anon_17014(arg0: EndCollectorPostSmashKS): Void {
-        var var4: (Void -> Float);
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = arg0.tw;
-        var var3: (Void -> Dynamic) = () -> arg0.endMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> arg0.endMask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, cast 2000);
-    }
 
-    public static function __anon_17019(): Void {
-    }
 }

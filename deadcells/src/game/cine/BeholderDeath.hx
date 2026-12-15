@@ -43,73 +43,265 @@ class BeholderDeath extends GameCinematic {
         Boot.ME.slowMo(0.8, 0.3, true, false);
         b._level.scroller.decalAlpha = 0.15;
         this.cm.__beginNewQueue();
-        this.cm.__add(__anon_10024, 1000, null);
-        this.cm.__add(() -> this.eyeRolling(0), 0, null);
-        this.cm.__add(__anon_10026, 150, null);
-        this.cm.__add(() -> this.eyeRolling(1), 0, null);
-        this.cm.__add(__anon_10028, 150, null);
-        this.cm.__add(() -> this.eyeRolling(2), 0, null);
-        this.cm.__add(__anon_10030, 150, null);
-        this.cm.__add(() -> this.eyeRolling(3), 0, null);
-        this.cm.__add(__anon_10032, 150, null);
-        this.cm.__add(() -> this.eyeRolling(4), 0, null);
-        this.cm.__add(__anon_10034, 150, null);
-        this.cm.__add(__anon_10035, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> this.ghostA = true, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.6, 0.2), 0, null);
-        this.cm.__add(() -> this.eyeRolling(0), 0, null);
-        this.cm.__add(__anon_10040, 100, null);
-        this.cm.__add(() -> this.eyeRolling(1), 0, null);
-        this.cm.__add(__anon_10042, 100, null);
-        this.cm.__add(() -> this.eyeRolling(2), 0, null);
-        this.cm.__add(__anon_10044, 100, null);
-        this.cm.__add(() -> this.eyeRolling(3), 0, null);
-        this.cm.__add(__anon_10046, 100, null);
-        this.cm.__add(() -> this.eyeRolling(4), 0, null);
-        this.cm.__add(__anon_10048, 100, null);
-        this.cm.__add(() -> this.eyeRolling(5), 0, null);
-        this.cm.__add(__anon_10050, 100, null);
-        this.cm.__add(() -> this.eyeRolling(6), 0, null);
-        this.cm.__add(__anon_10052, 100, null);
-        this.cm.__add(() -> this.eyeRolling(7), 0, null);
-        this.cm.__add(__anon_10054, 100, null);
-        this.cm.__add(() -> this.eyeRolling(8), 0, null);
-        this.cm.__add(__anon_10056, 100, null);
-        this.cm.__add(() -> this.eyeRolling(9), 0, null);
-        this.cm.__add(__anon_10058, 100, null);
-        this.cm.__add(__anon_10059, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> this.ghostB = true, 0, null);
-        this.cm.__add(() -> this.multGhost = 0.02, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.9, 0.2), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(1);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(2);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(3);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(4);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+
+        var var1: Null<Float> = 0.5;
+        var var3: Null<Float> = 0.05;
+        if (var3 == null) {
+            var3 = 0.1;
+        }
+        if (var1 == null) {
+            var1 = 0.35;
+        }
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.ghostA = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.6, 0.2);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(1);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(2);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(3);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(4);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(6);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(7);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(8);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.eyeRolling(9);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+
+        var var1: Null<Float> = 0.5;
+        var var3: Null<Float> = 0.05;
+        if (var3 == null) {
+            var3 = 0.1;
+        }
+        if (var1 == null) {
+            var1 = 0.35;
+        }
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.ghostB = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.multGhost = 0.02;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.9, 0.2);
+    }, 0, null);
         for (i in 0...15) {
-            this.cm.__add(() -> this.eyeRolling(i), 0, null);
-            this.cm.__add(__anon_10065, 50, null);
+            this.cm.__add(function(): Void {
+        this.eyeRolling(i);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 50, null);
         }
-        this.cm.__add(__anon_10066, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> this.ghostC = true, 0, null);
-        this.cm.__add(() -> this.multGhost = 0.05, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.2, 0.2), 0, null);
+        this.cm.__add(function(): Void {
+
+        var var1: Null<Float> = 0.5;
+        var var3: Null<Float> = 0.05;
+        if (var3 == null) {
+            var3 = 0.1;
+        }
+        if (var1 == null) {
+            var1 = 0.35;
+        }
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.ghostC = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.multGhost = 0.05;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.2, 0.2);
+    }, 0, null);
         for (i1 in 0...25) {
-            this.cm.__add(() -> this.eyeRolling(i1), 0, null);
-            this.cm.__add(__anon_10072, 30, null);
+            this.cm.__add(function(): Void {
+        this.eyeRolling(i1);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 30, null);
         }
-        this.cm.__add(() -> this.bodyExplosion(), 0, null);
-        this.cm.__add(__anon_10074, 50, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.15, 0.1, 0.5, null), 0, null);
-        this.cm.__add(__anon_10076, 200, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> this.bodyPartExplosion(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.5, 2.0, 2.0), 0, null);
-        this.cm.__add(__anon_10080, 200, null);
-        this.cm.__add(() -> b.kill(), 0, null);
-        this.cm.__add(() -> b._level.scroller.decalAlpha = 0.0, 0, null);
-        this.cm.__add(__anon_10083, 2000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null), 0, null);
-        this.cm.__add(__anon_10085, 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.bodyExplosion();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 50, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.15, 0.1, 0.5, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.bodyPartExplosion();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.5, 2.0, 2.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        b.kill();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        b._level.scroller.decalAlpha = 0.0;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = curLevelViewport.tw;
+        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
+        var10 = var9;
+        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         this.onSkip = () -> {
         var var14: (Void -> Float);
         var var16: ((Float) -> Void);
@@ -125,13 +317,21 @@ class BeholderDeath extends GameCinematic {
         if (var13 == null) {
             var14 = null;
         } else {
-            var14 = (__anon_6276).bind(var13);
+            var14 = function(): Float {
+
+        return cast((var13)(), Float);
+    
+        };
         }
         var var15: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         if (var15 == null) {
             var16 = null;
         } else {
-            var16 = (__anon_6278).bind(var15, _);
+            var16 = function(var1: Float): Void {
+
+        (var15)(var1);
+    
+        };
         }
         tw2.create_(var14, var16, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         this.destroyed = true;
@@ -441,129 +641,31 @@ class BeholderDeath extends GameCinematic {
         }
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 
-    public static function __anon_10024(): Void {
-    }
 
-    public static function __anon_10026(): Void {
-    }
 
-    public static function __anon_10028(): Void {
-    }
 
-    public static function __anon_10030(): Void {
-    }
 
-    public static function __anon_10032(): Void {
-    }
 
-    public static function __anon_10034(): Void {
-    }
 
-    public static function __anon_10035(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.05;
-        if (var3 == null) {
-            var3 = 0.1;
-        }
-        if (var1 == null) {
-            var1 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    }
 
-    public static function __anon_10040(): Void {
-    }
 
-    public static function __anon_10042(): Void {
-    }
 
-    public static function __anon_10044(): Void {
-    }
 
-    public static function __anon_10046(): Void {
-    }
 
-    public static function __anon_10048(): Void {
-    }
 
-    public static function __anon_10050(): Void {
-    }
 
-    public static function __anon_10052(): Void {
-    }
 
-    public static function __anon_10054(): Void {
-    }
 
-    public static function __anon_10056(): Void {
-    }
 
-    public static function __anon_10058(): Void {
-    }
 
-    public static function __anon_10059(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.05;
-        if (var3 == null) {
-            var3 = 0.1;
-        }
-        if (var1 == null) {
-            var1 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    }
 
-    public static function __anon_10065(): Void {
-    }
 
-    public static function __anon_10066(): Void {
-        var var1: Null<Float> = 0.5;
-        var var3: Null<Float> = 0.05;
-        if (var3 == null) {
-            var3 = 0.1;
-        }
-        if (var1 == null) {
-            var1 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    }
 
-    public static function __anon_10072(): Void {
-    }
 
-    public static function __anon_10074(): Void {
-    }
 
-    public static function __anon_10076(): Void {
-    }
 
-    public static function __anon_10080(): Void {
-    }
 
-    public static function __anon_10083(): Void {
-    }
 
-    public static function __anon_10085(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    }
 }

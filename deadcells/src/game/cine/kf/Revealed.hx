@@ -14,7 +14,7 @@ class Revealed extends GameCinematic {
         var var24: ((Float) -> Void);
         super();
         this.hero = pr.Game.ME.hero;
-        var throne: en.inter.Throne = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 7136) : Array<Dynamic>)[0];
+        var throne: en.inter.Throne = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 7136) : Array<en.inter.Throne>)[0];
         (new en.UsableBody(this.hero._level, throne.cx - 3, throne.cy, 1, pr.Game.ME.user.heroSkin)).init();
         pr.Game.ME.hero.applySkin("KingDefault");
         this.hero.setPosCase(throne.cx, throne.cy - 5, null, null);
@@ -39,21 +39,92 @@ class Revealed extends GameCinematic {
         curLevelViewport.updateSizes();
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
         this.cm.__beginNewQueue();
-        this.cm.__add(__anon_17962, 2000, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("lookAtHimself", null, null), 0, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Wooo, regardez moi ça...Mon corps est tellement bien conservé !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17965, 2500, null);
-        this.cm.__add(__anon_17966, 0, "next");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("kickChest", null, null), 0, null);
-        this.cm.__add(__anon_17969, 1750, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Woooooo ! Et cette armure ! Ca va être tellement plus stylé de casser du monstre maintenant, c'est moi qui t'le dit !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17971, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("dragonPunchLoad", null, null).play("dragonPunchLoop", 99999, true), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> this.doHeroJump(), 270, null), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_17977).bind(this), 300, null), 0, null);
-        this.cm.__add(__anon_17978, 0, "startFall");
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("lookAtHimself", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Wooo, regardez moi ça...Mon corps est tellement bien conservé !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "next");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("kickChest", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1750, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Woooooo ! Et cette armure ! Ca va être tellement plus stylé de casser du monstre maintenant, c'est moi qui t'le dit !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("dragonPunchLoad", null, null).play("dragonPunchLoop", 99999, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> this.doHeroJump(), 270, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var var40: CdInst;
+        var arg0Cd: Cooldown = (this).cd;
+        var var24: Float = Math.ffloor(99999.0 * (this).cd.baseFps * 1000.0) / 1000.0;
+        var var8: CdInst = arg0Cd._getCdObject(591396864);
+        if (var8 == null || var24 >= var8.frames || !false) {
+            if (var24 <= 0.0) {
+                if (var8 != null) {
+                    arg0Cd.cdList.remove(var8);
+                    var8.frames = 0.0;
+                    var8.cb = null;
+                    arg0Cd.fastCheck.remove(var8.k);
+                }
+            } else {
+                arg0Cd.fastCheck.set(591396864, true);
+                if (var8 != null) {
+                    var8.frames = var24;
+                } else {
+                    arg0Cd.cdList.push(new CdInst(591396864, var24));
+                }
+            }
+            if (null != null) {
+                if (var24 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var40 = arg0Cd._getCdObject(591396864);
+                    if (var40 == null) {
+                        throw 'cannot bind onComplete(${591396864}): cooldown ${591396864} isn\'t running';
+                    }
+                    var40.cb = null;
+                }
+            }
+        }
+    
+        }, 300, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "startFall");
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
@@ -88,34 +159,113 @@ class Revealed extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> this.hero.spr.get_anim().stopWithStateAnims(), 200, null), 0, null);
-        this.cm.__add(__anon_17982, 0, "touchGround");
-        this.cm.__add(__anon_17983, 300, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("WOOOOOOOOOOOOOO !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17985, 0, "");
-        this.cm.__add(() -> this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true), 0, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("J'avais complètement oublié que je pouvais faire ça...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17988, 0, "");
-        this.cm.__add(() -> this.hero.spr.get_anim().play("yes", null, null), 0, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Vive la mémoire musculaire !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17991, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("snif", null, null), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 300, null), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 600, null), 0, null);
-        this.cm.__add(__anon_17998, 2000, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Oumpf ! Par contre, je sens que mon corps commence déja à se dégrader à cause de la corruption du Mal-Être environnant...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_18000, 0, "");
-        this.cm.__add(() -> this.hero.spr.get_anim().play("determined", null, null), 0, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("À cause de MA corruption...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_18003, 0, "");
-        this.cm.__add(() -> this.hero.spr.get_anim().play("yes", null, null), 0, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("Je dois chercher un moyen de le conserver définitivement !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_18006, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
-        this.onDisposeCb = __anon_18010;
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> this.hero.spr.get_anim().stopWithStateAnims(), 200, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "touchGround");
+        this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("WOOOOOOOOOOOOOO !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("J'avais complètement oublié que je pouvais faire ça...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("yes", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Vive la mémoire musculaire !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("snif", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 300, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 600, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Oumpf ! Par contre, je sens que mon corps commence déja à se dégrader à cause de la corruption du Mal-Être environnant...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("determined", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("À cause de MA corruption...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("yes", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("Je dois chercher un moyen de le conserver définitivement !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
+        this.onDisposeCb = function(): Void {
+
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = curLevelViewport.tw;
+        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
+        var10 = var9;
+        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+    
+        };
     }
 
     public function doHeroJump(): Void {
@@ -229,99 +379,20 @@ class Revealed extends GameCinematic {
         }
     }
 
-    public static function __anon_17962(): Void {
-    }
 
-    public static function __anon_17965(): Void {
-    }
 
-    public static function __anon_17966(): Void {
-    }
 
-    public static function __anon_17969(): Void {
-    }
 
-    public static function __anon_17971(): Void {
-    }
 
-    public static function __anon_17977(arg0: Revealed): Void {
-        var var40: CdInst;
-        var arg0Cd: Cooldown = arg0.cd;
-        var var24: Float = Math.ffloor(99999.0 * arg0.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(591396864);
-        if (var8 == null || var24 >= var8.frames || !false) {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(591396864, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(591396864, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(591396864);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${591396864}): cooldown ${591396864} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
-    }
 
-    public static function __anon_17978(): Void {
-    }
 
-    public static function __anon_17982(): Void {
-    }
 
-    public static function __anon_17983(): Void {
-    }
 
-    public static function __anon_17985(): Void {
-    }
 
-    public static function __anon_17988(): Void {
-    }
 
-    public static function __anon_17991(): Void {
-    }
 
-    public static function __anon_17998(): Void {
-    }
 
-    public static function __anon_18000(): Void {
-    }
 
-    public static function __anon_18003(): Void {
-    }
 
-    public static function __anon_18006(): Void {
-    }
 
-    public static function __anon_18010(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    }
 }

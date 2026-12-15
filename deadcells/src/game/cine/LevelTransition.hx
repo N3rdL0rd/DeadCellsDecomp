@@ -98,7 +98,9 @@ class LevelTransition extends GameCinematic {
         hl.Gc.major();
         var hasALevelTransitionCine: Bool = this.walk != null || this.jump != null || this.climb != null;
         if (this.get_isADlcPLevel()) {
-            this.onEnteredLevel = () -> new PurpleLevelIntro(this.mainId, pr.Game.ME.hero);
+            this.onEnteredLevel = function() {
+                new PurpleLevelIntro(this.mainId, pr.Game.ME.hero);
+            };
         }
         Main.ME.fadeOut(this.multFade);
         this.afterTransitionCine();
@@ -139,18 +141,37 @@ class LevelTransition extends GameCinematic {
             hero.setPosCase(this.walk.from, hero.cy, null, null);
             hero.onTeleportation();
             this.cm.__beginNewQueue();
-            this.cm.__add(() -> Main.ME.fadeOut(this.multFade), 0, null);
-            this.cm.__add(() -> hero.collisionMode = CollisionMode.IgnoreWalls, 0, null);
-            this.cm.__add((__anon_14450).bind(__ClosureCtx_6719.Ctx(hero, this)), 0, null);
-            this.cm.__add(__anon_14452, 0, "");
+            this.cm.__add(function(): Void {
+        Main.ME.fadeOut(this.multFade);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        hero.collisionMode = CollisionMode.IgnoreWalls;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+        this.heroWalkUntil(hero, this.walk.to * 24, null, () -> this.cm.signal(null));
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
             if (this.walk.exit != null) {
-                this.cm.__add(() -> this.walk.exit.close(), 0, null);
+                this.cm.__add(function(): Void {
+        this.walk.exit.close();
+    }, 0, null);
             }
-            this.cm.__add(() -> hero.collisionMode = CollisionMode.Normal, 0, null);
+            this.cm.__add(function(): Void {
+        hero.collisionMode = CollisionMode.Normal;
+    }, 0, null);
             if (this.onEnteredLevel != null) {
-                this.cm.__add(() -> this.onEnteredLevel(), 0, null);
+                this.cm.__add(function(): Void {
+        this.onEnteredLevel();
+    }, 0, null);
             }
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         } else {
             if (this.jump != null) {
                 hero1 = pr.Game.ME.hero;
@@ -183,15 +204,41 @@ class LevelTransition extends GameCinematic {
                 lastTw = ([] : Array<Tween>);
                 setIsAlwaysUpdated = (value) -> hero1.isAlwaysUpdated = value;
                 this.cm.__beginNewQueue();
-                this.cm.__add(() -> hero1.heroHead.cineHeadMode = tool.HeadMode.Normal, 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.viewport.stopTracking(), 0, null);
-                this.cm.__add(__anon_14460, 0, null);
-                this.cm.__add(() -> hero1.hasGravity = false, 0, null);
-                this.cm.__add(() -> setIsAlwaysUpdated(true), 0, null);
-                this.cm.__add(() -> hero1.setPosCase(this.jump.startCx, this.jump.startCy, null, null), 0, null);
-                this.cm.__add(() -> Main.ME.fadeOut(this.multFade), 0, null);
-                this.cm.__add(() -> pr.Game.ME.hud.hide(true), 0, null);
-                this.cm.__add(() -> this.topBar.set_visible(this.bottomBar.set_visible(true)), 0, null);
+                this.cm.__add(function(): Void {
+        hero1.heroHead.cineHeadMode = tool.HeadMode.Normal;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.stopTracking();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        curLevelViewport.x = curLevelViewport.tx = 758.0;
+        curLevelViewport.y = curLevelViewport.ty = 570.0;
+        curLevelViewport.dx = curLevelViewport.dy = 0.0;
+        curLevelViewport.updateRealPos();
+        curLevelViewport.oldRealX = curLevelViewport.realX;
+        curLevelViewport.oldRealY = curLevelViewport.realY;
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+        hero1.hasGravity = false;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        setIsAlwaysUpdated(true);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        hero1.setPosCase(this.jump.startCx, this.jump.startCy, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        Main.ME.fadeOut(this.multFade);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.hud.hide(true);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.topBar.set_visible(this.bottomBar.set_visible(true));
+    }, 0, null);
                 this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -206,64 +253,308 @@ class LevelTransition extends GameCinematic {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, TType.TEaseOut, 400.0);
     }, 0, null);
-                this.cm.__add(__anon_14470, 500, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
                 if (this.jump.delay != null) {
-                    this.cm.__add(() -> this.delayer.addS(null, () -> this.cm.signal("beginDelay"), cast(this.jump.delay, Int)), 0, null);
-                    this.cm.__add(__anon_14473, 0, "beginDelay");
+                    this.cm.__add(function(): Void {
+        this.delayer.addS(null, () -> this.cm.signal("beginDelay"), cast(this.jump.delay, Int));
+    }, 0, null);
+                    this.cm.__add(function(): Void {
+
+    
+        }, 0, "beginDelay");
                 }
                 if (moonwalkEasterEgg) {
-                    this.cm.__add(() -> hero1.spr.get_anim().playOverlap("moonwalk", 1.0), 0, null);
+                    this.cm.__add(function(): Void {
+        hero1.spr.get_anim().playOverlap("moonwalk", 1.0);
+    }, 0, null);
                 }
-                this.cm.__add(() -> hero1.collisionMode = CollisionMode.Normal, 0, null);
-                this.cm.__add(() -> hero1.hasGravity = true, 0, null);
-                this.cm.__add(() -> hero1.dy = -2.0, 0, null);
-                this.cm.__add((__anon_14478).bind(__ClosureCtx_6722.Ctx(this, hero1)), 0, null);
-                this.cm.__add((__anon_14481).bind(__ClosureCtx_6722.Ctx(this, hero1)), 0, null);
-                this.cm.__add(__anon_14484, 500, null);
-                this.cm.__add((__anon_14485).bind(__ClosureCtx_6728.Ctx(this, hero1, lastTw)), 0, null);
-                this.cm.__add((__anon_14488).bind(__ClosureCtx_6732.Ctx(this, hero1, moonwalkEasterEgg, lastTw)), 0, null);
-                this.cm.__add(__anon_14490, 0, "touchGround");
-                this.cm.__add(__anon_14491, 500, null);
-                this.cm.__add((__anon_14492).bind(hero1), 0, null);
-                this.cm.__add(() -> setIsAlwaysUpdated(false), 0, null);
-                this.cm.__add((__anon_14494).bind(__ClosureCtx_6722.Ctx(this, hero1)), 0, null);
+                this.cm.__add(function(): Void {
+        hero1.collisionMode = CollisionMode.Normal;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        hero1.hasGravity = true;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        hero1.dy = -2.0;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> hero1.gravity;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (hero) -> hero1.gravity = cast(hero, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, TType.TLoop, cast 750);
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> hero1.dx;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (hero) -> hero1.dx = cast(hero, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, cast 0, 0.35, TType.TEase, cast 500);
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+                this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> hero1.dx;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (hero) -> hero1.dx = cast(hero, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, 0.35, 0.0, TType.TEase, cast 1500);
+        var var16: Array<Dynamic> = lastTw;
+        var16[0] = _tween;
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+        lastTw[0].update(function() {
+        var var4: LevelMap;
+        var var49: LevelMap;
+        var cx2: Int;
+        var var54: Int;
+        var yr2: Float;
+        var var10: LevelMap;
+        var cx3: Int;
+        var cy2: Int;
+        var var15: Float;
+        var dy2: Float;
+        var var88: LevelMap;
+        var var92: Int;
+        var var94: Int;
+        var var20: Bool;
+        if (hero1._level != null) {
+            if (hero1._level == null) {
+                var4 = null;
+            } else {
+                var4 = hero1._level.map;
+            }
+            if (var4 != null) {
+                if (hero1._level == null) {
+                    var49 = null;
+                } else {
+                    var49 = hero1._level.map;
+                }
+                cx2 = hero1.cx;
+                var54 = hero1.cy + 1;
+                if (cx2 < 0 || cx2 >= var49.wid || var54 < 0 || var54 >= var49.hei || var49.collisions[cx2 + var54 * var49.wid] & 1 != 0) {
+                    yr2 = hero1.yr;
+                    if (hero1._level == null) {
+                        var10 = null;
+                    } else {
+                        var10 = hero1._level.map;
+                    }
+                    cx3 = hero1.cx;
+                    cy2 = hero1.cy;
+                    var15 = hero1.xr;
+                    var15 = var10.getGroundYr(cx3, cy2, var15, hero1.yr);
+                    if (yr2 >= var15) {
+                        dy2 = hero1.dy;
+                        if (dy2 != 0.0) {
+                            if (!hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1) {
+                                if (hero1._level == null) {
+                                    var88 = null;
+                                } else {
+                                    var88 = hero1._level.map;
+                                }
+                                var92 = hero1.cx;
+                                var94 = hero1.cy;
+                                var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
+                            } else {
+                                var20 = false;
+                            }
+                        } else {
+                            var20 = true;
+                        }
+                    } else {
+                        if (!hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1) {
+                            if (hero1._level == null) {
+                                var88 = null;
+                            } else {
+                                var88 = hero1._level.map;
+                            }
+                            var92 = hero1.cx;
+                            var94 = hero1.cy;
+                            var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
+                        } else {
+                            var20 = false;
+                        }
+                    }
+                } else {
+                    if (!hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1) {
+                        if (hero1._level == null) {
+                            var88 = null;
+                        } else {
+                            var88 = hero1._level.map;
+                        }
+                        var92 = hero1.cx;
+                        var94 = hero1.cy;
+                        var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
+                    } else {
+                        var20 = false;
+                    }
+                }
+            } else {
+                var20 = false;
+            }
+        } else {
+            var20 = false;
+        }
+        if (var20) {
+            lastTw[0].endWithoutCallbacks();
+            if (moonwalkEasterEgg) {
+                hero1.spr.get_anim().clearOverlapAnim();
+                if (hero1.onDirChange != null && hero1.dir != -1) {
+                    hero1.onDirChange(-1);
+                }
+                hero1.dir = -1;
+            }
+            pr.Game.ME.curLevel.fx.landSmoke((hero1.cx + hero1.xr) * 24.0, (hero1.cy + hero1.yr) * 24.0, 20);
+            hero1.spr.get_anim().play("land", null, null).stopOnLastFrame();
+            hero1.gravity = 0.065;
+            pr.Game.ME.curLevel.viewport.bumpAng(-Math.PI * 0.5, cast 1);
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
+            this.cm.signal("touchGround");
+        }
+    });
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "touchGround");
+                this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+                this.cm.__add(function(): Void {
+
+        var play2: AnimManager = (hero1).spr.get_anim().play("rise", null, null);
+        if (!play2.destroyed && play2.stack.length > 0) {
+            play2.stack[play2.stack.length - 1].speed = 0.75;
+        }
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+        setIsAlwaysUpdated(false);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+        this.hideBars(function() {
+        var cd2: tool.Cooldown = hero1.cd;
+        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(815792128);
+        if (get2 != null) {
+            cd2.cdList.remove(get2);
+            get2.frames = 0.0;
+            cd2.fastCheck.remove(get2.k);
+        }
+        pr.Game.ME.hud.show(null);
+        pr.Game.ME.curLevel.viewport.track(hero1, null);
+        if (this.onEnteredLevel != null) {
+            this.onEnteredLevel();
+        }
+        this.destroyed = true;
+    });
+    
+        }, 0, null);
             } else {
                 if (this.climb != null) {
                     hero2 = pr.Game.ME.hero;
                     hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
                     hero2.onTeleportation();
                     this.cm.__beginNewQueue();
-                    this.cm.__add(() -> hero2.setPosCase(this.climb.cx, this.climb.cy + 3, null, null), 0, null);
-                    this.cm.__add(() -> hero2.collisionMode = CollisionMode.None, 0, null);
-                    this.cm.__add(() -> Main.ME.fadeOut(this.multFade), 0, null);
-                    this.cm.__add(__anon_14499, 1000, null);
-                    this.cm.__add(() -> hero2.setPosCase(this.climb.cx, this.climb.cy, null, null), 0, null);
+                    this.cm.__add(function(): Void {
+        hero2.setPosCase(this.climb.cx, this.climb.cy + 3, null, null);
+    }, 0, null);
+                    this.cm.__add(function(): Void {
+        hero2.collisionMode = CollisionMode.None;
+    }, 0, null);
+                    this.cm.__add(function(): Void {
+        Main.ME.fadeOut(this.multFade);
+    }, 0, null);
+                    this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+                    this.cm.__add(function(): Void {
+        hero2.setPosCase(this.climb.cx, this.climb.cy, null, null);
+    }, 0, null);
                     this.cm.__add(() -> {
         var play2: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
         }
-        play2.onEnd((__anon_14502).bind(this.cm.signal));
+        play2.onEnd(function(): Void {
+
+        (this.cm.signal)("climb");
+    
+        });
         return;
     }, 0, null);
-                    this.cm.__add(__anon_14503, 0, "climb");
+                    this.cm.__add(function(): Void {
+
+    
+        }, 0, "climb");
                     this.cm.__add(() -> {
         var play2: AnimManager = hero2.spr.get_anim().play("rise", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
         }
-        play2.onEnd((__anon_14505).bind(this.cm.signal));
+        play2.onEnd(function(): Void {
+
+        (this.cm.signal)("rise");
+    
+        });
         return;
     }, 0, null);
-                    this.cm.__add(__anon_14506, 0, "rise");
+                    this.cm.__add(function(): Void {
+
+    
+        }, 0, "rise");
                     if (this.climb.exit != null) {
-                        this.cm.__add(() -> this.climb.exit.close(), 0, null);
+                        this.cm.__add(function(): Void {
+        this.climb.exit.close();
+    }, 0, null);
                     }
-                    this.cm.__add(() -> hero2.collisionMode = CollisionMode.Normal, 0, null);
+                    this.cm.__add(function(): Void {
+        hero2.collisionMode = CollisionMode.Normal;
+    }, 0, null);
                     if (this.onEnteredLevel != null) {
-                        this.cm.__add(() -> this.onEnteredLevel(), 0, null);
+                        this.cm.__add(function(): Void {
+        this.onEnteredLevel();
+    }, 0, null);
                     }
-                    this.cm.__add(() -> this.destroyed = true, 0, null);
+                    this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
                 } else {
                     this.destroyed = true;
                 }
@@ -279,236 +570,22 @@ class LevelTransition extends GameCinematic {
         this.jump = { startCx: startCx, startCy: startCy, exit: exit, delay: 2 };
     }
 
-    public static function __anon_14450(hero: __ClosureCtx_6719): Void {
-        (switch (hero) { case __ClosureCtx_6719.Ctx(_, __param): __param; }).heroWalkUntil((switch (hero) { case __ClosureCtx_6719.Ctx(__param, _): __param; }), (switch (hero) { case __ClosureCtx_6719.Ctx(_, __param): __param; }).walk.to * 24, null, () -> (switch (hero) { case __ClosureCtx_6719.Ctx(_, __param): __param; }).cm.signal(null));
-    }
 
-    public static function __anon_14452(): Void {
-    }
 
-    public static function __anon_14460(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.x = curLevelViewport.tx = 758.0;
-        curLevelViewport.y = curLevelViewport.ty = 570.0;
-        curLevelViewport.dx = curLevelViewport.dy = 0.0;
-        curLevelViewport.updateRealPos();
-        curLevelViewport.oldRealX = curLevelViewport.realX;
-        curLevelViewport.oldRealY = curLevelViewport.realY;
-    }
 
-    public static function __anon_14470(): Void {
-    }
 
-    public static function __anon_14473(): Void {
-    }
 
-    public static function __anon_14478(arg0: __ClosureCtx_6722): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_6722.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_6722.Ctx(_, __param): __param; }).gravity;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (hero) -> (switch (arg0) { case __ClosureCtx_6722.Ctx(_, __param): __param; }).gravity = cast(hero, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, TType.TLoop, cast 750);
-    }
 
-    public static function __anon_14481(arg0: __ClosureCtx_6722): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_6722.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_6722.Ctx(_, __param): __param; }).dx;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (hero) -> (switch (arg0) { case __ClosureCtx_6722.Ctx(_, __param): __param; }).dx = cast(hero, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 0.35, TType.TEase, cast 500);
-    }
 
-    public static function __anon_14484(): Void {
-    }
 
-    public static function __anon_14485(arg0: __ClosureCtx_6728): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_6728.Ctx(__param, _, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_6728.Ctx(_, __param, _): __param; }).dx;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (hero) -> (switch (arg0) { case __ClosureCtx_6728.Ctx(_, __param, _): __param; }).dx = cast(hero, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, 0.35, 0.0, TType.TEase, cast 1500);
-        var var16: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_6728.Ctx(_, _, __param): __param; });
-        var16[0] = _tween;
-    }
 
-    public static function __anon_14488(arg0: __ClosureCtx_6732): Void {
-        (switch (arg0) { case __ClosureCtx_6732.Ctx(_, _, _, __param): __param; })[0].update(function() {
-        var var4: LevelMap;
-        var var49: LevelMap;
-        var cx2: Int;
-        var var54: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var var15: Float;
-        var dy2: Float;
-        var var88: LevelMap;
-        var var92: Int;
-        var var94: Int;
-        var var20: Bool;
-        if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level != null) {
-            if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level == null) {
-                var4 = null;
-            } else {
-                var4 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level.map;
-            }
-            if (var4 != null) {
-                if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level == null) {
-                    var49 = null;
-                } else {
-                    var49 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level.map;
-                }
-                cx2 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cx;
-                var54 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cy + 1;
-                if (cx2 < 0 || cx2 >= var49.wid || var54 < 0 || var54 >= var49.hei || var49.collisions[cx2 + var54 * var49.wid] & 1 != 0) {
-                    yr2 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).yr;
-                    if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level.map;
-                    }
-                    cx3 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cx;
-                    cy2 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cy;
-                    var15 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).xr;
-                    var15 = var10.getGroundYr(cx3, cy2, var15, (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).yr);
-                    if (yr2 >= var15) {
-                        dy2 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).dy;
-                        if (dy2 != 0.0) {
-                            if (!(switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).ignoreSlopes && Math.abs((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).dy) < 0.1) {
-                                if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level == null) {
-                                    var88 = null;
-                                } else {
-                                    var88 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level.map;
-                                }
-                                var92 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cx;
-                                var94 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cy;
-                                var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        } else {
-                            var20 = true;
-                        }
-                    } else {
-                        if (!(switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).ignoreSlopes && Math.abs((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).dy) < 0.1) {
-                            if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level == null) {
-                                var88 = null;
-                            } else {
-                                var88 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level.map;
-                            }
-                            var92 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cx;
-                            var94 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cy;
-                            var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
-                    }
-                } else {
-                    if (!(switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).ignoreSlopes && Math.abs((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).dy) < 0.1) {
-                        if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level == null) {
-                            var88 = null;
-                        } else {
-                            var88 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; })._level.map;
-                        }
-                        var92 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cx;
-                        var94 = (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cy;
-                        var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
-                    } else {
-                        var20 = false;
-                    }
-                }
-            } else {
-                var20 = false;
-            }
-        } else {
-            var20 = false;
-        }
-        if (var20) {
-            (switch (arg0) { case __ClosureCtx_6732.Ctx(_, _, _, __param): __param; })[0].endWithoutCallbacks();
-            if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, _, __param, _): __param; })) {
-                (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).spr.get_anim().clearOverlapAnim();
-                if ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).onDirChange != null && (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).dir != -1) {
-                    (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).onDirChange(-1);
-                }
-                (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).dir = -1;
-            }
-            pr.Game.ME.curLevel.fx.landSmoke(((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).yr) * 24.0, 20);
-            (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).spr.get_anim().play("land", null, null).stopOnLastFrame();
-            (switch (arg0) { case __ClosureCtx_6732.Ctx(_, __param, _, _): __param; }).gravity = 0.065;
-            pr.Game.ME.curLevel.viewport.bumpAng(-Math.PI * 0.5, cast 1);
-            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
-            (switch (arg0) { case __ClosureCtx_6732.Ctx(__param, _, _, _): __param; }).cm.signal("touchGround");
-        }
-    });
-    }
 
-    public static function __anon_14490(): Void {
-    }
 
-    public static function __anon_14491(): Void {
-    }
 
-    public static function __anon_14492(hero: en.Hero): Void {
-        var play2: AnimManager = hero.spr.get_anim().play("rise", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.75;
-        }
-    }
 
-    public static function __anon_14494(arg0: __ClosureCtx_6722): Void {
-        (switch (arg0) { case __ClosureCtx_6722.Ctx(__param, _): __param; }).hideBars(function() {
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_6722.Ctx(_, __param): __param; }).cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(815792128);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
-        pr.Game.ME.hud.show(null);
-        pr.Game.ME.curLevel.viewport.track((switch (arg0) { case __ClosureCtx_6722.Ctx(_, __param): __param; }), null);
-        if ((switch (arg0) { case __ClosureCtx_6722.Ctx(__param, _): __param; }).onEnteredLevel != null) {
-            (switch (arg0) { case __ClosureCtx_6722.Ctx(__param, _): __param; }).onEnteredLevel();
-        }
-        (switch (arg0) { case __ClosureCtx_6722.Ctx(__param, _): __param; }).destroyed = true;
-    });
-    }
 
-    public static function __anon_14499(): Void {
-    }
 
-    public static function __anon_14502(f: ((String) -> Void)): Void {
-        f("climb");
-    }
 
-    public static function __anon_14503(): Void {
-    }
 
-    public static function __anon_14505(f: ((String) -> Void)): Void {
-        f("rise");
-    }
 
-    public static function __anon_14506(): Void {
-    }
 }

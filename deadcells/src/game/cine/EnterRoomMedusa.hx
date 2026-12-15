@@ -25,8 +25,12 @@ class EnterRoomMedusa extends GameCinematic {
         }
         var name: String = langT.get(medusa._infos.name, null);
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> medusa.lookAt(hero), 0, null);
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
+        this.cm.__add(function(): Void {
+        medusa.lookAt(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
         if (medusa._infos == null) {
             medusa._infos = Data.mob.byId.get(medusa.type);
         }
@@ -43,7 +47,10 @@ class EnterRoomMedusa extends GameCinematic {
         var1.overrideMusic(get2, tool.MusicManager.get(medusa._infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
-        this.cm.__add(__anon_12254, 500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         this.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -55,21 +62,46 @@ class EnterRoomMedusa extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_12257).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(medusa, false), 0, null);
-        this.cm.__add(__anon_12259, 500, null);
-        this.cm.__add(__anon_12260, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(medusa, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
         for (e1 in bossDoors) {
-            this.cm.__add(() -> e1.closeAndLock(null), 0, null);
+            this.cm.__add(function(): Void {
+        e1.closeAndLock(null);
+    }, 0, null);
         }
-        this.cm.__add(__anon_12262, 500, null);
-        this.cm.__add(() -> hero.lookAt(medusa), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, false), 0, null);
-        this.cm.__add(() -> HUD.ME.show(null), 0, null);
-        this.cm.__add(() -> medusa.setNemesisTarget(hero), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(medusa);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        medusa.setNemesisTarget(hero);
+    }, 0, null);
         this.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -81,33 +113,31 @@ class EnterRoomMedusa extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_12269).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-        this.cm.__add(() -> medusa.unlockAi(), 0, null);
-        this.cm.__add(() -> medusa.setReady(), 0, null);
-        this.cm.__add(() -> medusa.removeAllAffects(5), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        medusa.unlockAi();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        medusa.setReady();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        medusa.removeAllAffects(5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_12254(): Void {
-    }
 
-    public static function __anon_12257(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    public static function __anon_12259(): Void {
-    }
 
-    public static function __anon_12260(): Void {
-    }
 
-    public static function __anon_12262(): Void {
-    }
 
-    public static function __anon_12269(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 }

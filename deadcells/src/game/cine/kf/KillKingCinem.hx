@@ -15,9 +15,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_7336 {
-    Ctx(arg0: (Void -> Void), arg1: KillKingCinem);
-}
 
 class KillKingCinem extends KeyframesCinematic {
     public var endMask: h2d.Graphics;
@@ -42,7 +39,29 @@ class KillKingCinem extends KeyframesCinematic {
         var var24: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
         var25 = var24;
         var _tween: Tween = tw2.create_(var23, var25, cast 0, 1.0, null, 1000.0);
-        _tween.end((__anon_17945).bind(__ClosureCtx_7336.Ctx(onStarted, this)));
+        _tween.end(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> this.endMask.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> this.endMask.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, 500.0);
+        var var16: Audio = Audio.ME;
+        var get2: hxd.res.Sound = tool.MusicManager.get("ending_cutscene", null);
+        this.music = var16.playUIEvent(get2, null);
+        if (onStarted != null) {
+            onStarted();
+        }
+        this.next();
+    
+        });
     }
 
     public override function onResize(): Void {
@@ -1044,25 +1063,4 @@ class KillKingCinem extends KeyframesCinematic {
         p.set_lifeS(1.0 + Math.random() * 2.0);
     }
 
-    public static function __anon_17945(onStarted: __ClosureCtx_7336): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (onStarted) { case __ClosureCtx_7336.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (onStarted) { case __ClosureCtx_7336.Ctx(_, __param): __param; }).endMask.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (onStarted) { case __ClosureCtx_7336.Ctx(_, __param): __param; }).endMask.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, 500.0);
-        var var16: Audio = Audio.ME;
-        var get2: hxd.res.Sound = tool.MusicManager.get("ending_cutscene", null);
-        (switch (onStarted) { case __ClosureCtx_7336.Ctx(_, __param): __param; }).music = var16.playUIEvent(get2, null);
-        if ((switch (onStarted) { case __ClosureCtx_7336.Ctx(__param, _): __param; }) != null) {
-            (switch (onStarted) { case __ClosureCtx_7336.Ctx(__param, _): __param; })();
-        }
-        (switch (onStarted) { case __ClosureCtx_7336.Ctx(_, __param): __param; }).next();
-    }
 }

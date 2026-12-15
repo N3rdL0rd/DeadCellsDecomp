@@ -11,109 +11,30 @@ class AfterCredits extends GameCinematic {
 
     public function new() {
         super();
-        var pile: en.inter.RockPile = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 3848) : Array<Dynamic>)[0];
+        var pile: en.inter.RockPile = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 3848) : Array<en.inter.RockPile>)[0];
         if (pile == null) {
             throw "Pile not found!";
         }
-        this.hom = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 17969) : Array<Dynamic>)[0];
+        this.hom = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 17969) : Array<en.Homunculus>)[0];
         if (this.hom == null) {
             throw "Homunculus not found!";
         }
         this.hom.hasMoveSounds = true;
         this.hom.visible = false;
         this.hom.setPosCase(pile.cx, pile.cy, 0.5, cast 1);
-        var throne: en.inter.Throne = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 7136) : Array<Dynamic>)[0];
+        var throne: en.inter.Throne = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 7136) : Array<en.inter.Throne>)[0];
         if (throne == null) {
             throw "Throne not found!";
         }
         pr.Game.ME.curLevel.playMusic();
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 200.0, true), 0, null);
-        this.cm.__add(__anon_9670, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5, null), 0, null);
-        this.cm.__add(__anon_9672, 3000, null);
-        this.cm.__add(() -> pile.shakeForS(0.3), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), 0.2, null, null), 0, null);
-        this.cm.__add(__anon_9675, 2000, null);
-        this.cm.__add(() -> pile.shakeForS(0.6), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 5, 0.3), 0, null);
-        this.cm.__add(__anon_9679, 600, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(pile, null), 0, null);
-        this.cm.__add(__anon_9681, 0, null);
-        this.cm.__add(__anon_9684, 3000, null);
-        this.cm.__add(() -> pile.shakeForS(1.5), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 15, 0.4), 0, null);
-        this.cm.__add(__anon_9688, 3000, null);
-        this.cm.__add(() -> pile.shakeForS(2.0), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 25, 1.0), 0, null);
-        this.cm.__add(__anon_9692, 1000, null);
-        this.cm.__add(() -> pile.explode(), 0, null);
-        this.cm.__add(() -> this.hom.visible = true, 0, null);
-        this.cm.__add(() -> this.hom.setPosPixel(pile.hole.x, pile.hole.y), 0, null);
-        this.cm.__add(() -> this.hom.bump(-0.6, -0.5, null), 0, null);
-        this.cm.__add(() -> this.hom.bodyScale = 0.2, 0, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var homCd: tool.Cooldown = this.hom.cd;
-        var var20: Float = Math.ffloor(0.4 * this.hom.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = homCd.fastCheck.get(255852544);
-        if (get2 == null || var20 >= get2.frames || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    homCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    homCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(255852544, var20);
-                    homCd.fastCheck.set(255852544, cdInst);
-                    homCd.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-        this.cm.__add(() -> {
-        var hom2: en.Homunculus = this.hom;
-        var hom3: en.Homunculus = this.hom;
-        pr.Game.ME.curLevel.fx.thronePileExtraction((hom2.cx + hom2.xr) * 24.0, (hom3.cy + hom3.yr) * 24.0 - hom3.hei * 0.5, 72.0, pile.rockColor, this.hom.color);
-        return;
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 200.0, true);
     }, 0, null);
-        this.cm.__add(__anon_9701, 0, null);
-        this.cm.__add(__anon_9702, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hom, null), 0, null);
-        this.cm.__add(__anon_9704, 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
-    }
-
-    public override function onDispose(): Void {
-        super.onDispose();
-    }
-
-    public override function postUpdate(): Void {
-        super.postUpdate();
-    }
-
-    public override function update(): Void {
-        super.update();
-    }
-
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
-
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
-
-    public static function __anon_9670(): Void {
+        this.cm.__add(function(): Void {
         var var44: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
@@ -148,18 +69,38 @@ class AfterCredits extends GameCinematic {
                 }
             }
         }
-    }
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_9672(): Void {
-    }
+        }, 3000, null);
+        this.cm.__add(function(): Void {
+        pile.shakeForS(0.3);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), 0.2, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_9675(): Void {
-    }
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        pile.shakeForS(0.6);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 5, 0.3);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_9679(): Void {
-    }
-
-    public static function __anon_9681(): Void {
+        }, 600, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(pile, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
         var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -173,18 +114,82 @@ class AfterCredits extends GameCinematic {
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 2500.0).update(curLevelViewport.updateSizes);
-    }
+        }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_9684(): Void {
-    }
+        }, 3000, null);
+        this.cm.__add(function(): Void {
+        pile.shakeForS(1.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 15, 0.4);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_9688(): Void {
-    }
+        }, 3000, null);
+        this.cm.__add(function(): Void {
+        pile.shakeForS(2.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 25, 1.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_9692(): Void {
-    }
-
-    public static function __anon_9701(): Void {
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        pile.explode();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hom.visible = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hom.setPosPixel(pile.hole.x, pile.hole.y);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hom.bump(-0.6, -0.5, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hom.bodyScale = 0.2;
+    }, 0, null);
+        this.cm.__add(function() {
+        var cdInst: tool.Cooldown.CdInst;
+        var homCd: tool.Cooldown = this.hom.cd;
+        var var20: Float = Math.ffloor(0.4 * this.hom.cd.baseFps * 1000.0) / 1000.0;
+        var get2: tool.Cooldown.CdInst = homCd.fastCheck.get(255852544);
+        if (get2 == null || var20 >= get2.frames || !false) {
+            if (var20 <= 0.0 && get2 != null) {
+                if (get2 != null) {
+                    homCd.cdList.remove(get2);
+                    get2.frames = 0.0;
+                    homCd.fastCheck.remove(get2.k);
+                }
+            } else {
+                if (get2 != null) {
+                    get2.frames = var20;
+                } else {
+                    cdInst = new tool.Cooldown.CdInst(255852544, var20);
+                    homCd.fastCheck.set(255852544, cdInst);
+                    homCd.cdList.push(cdInst);
+                }
+            }
+        }
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+        this.cm.__add(() -> {
+        var hom2: en.Homunculus = this.hom;
+        var hom3: en.Homunculus = this.hom;
+        pr.Game.ME.curLevel.fx.thronePileExtraction((hom2.cx + hom2.xr) * 24.0, (hom3.cy + hom3.yr) * 24.0 - hom3.hei * 0.5, 72.0, pile.rockColor, this.hom.color);
+        return;
+    }, 0, null);
+        this.cm.__add(function(): Void {
         var var1: Null<Float> = 0.3;
         var var4: Null<Float> = cast 1;
         if (var4 == null) {
@@ -194,9 +199,8 @@ class AfterCredits extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(12932666, cast(var1, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
-    }
-
-    public static function __anon_9702(): Void {
+        }, 0, null);
+        this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
@@ -209,9 +213,11 @@ class AfterCredits extends GameCinematic {
                 break;
             }
         }
-    }
-
-    public static function __anon_9704(): Void {
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hom, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
         var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -225,5 +231,34 @@ class AfterCredits extends GameCinematic {
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
+
+    public override function onDispose(): Void {
+        super.onDispose();
+    }
+
+    public override function postUpdate(): Void {
+        super.postUpdate();
+    }
+
+    public override function update(): Void {
+        super.update();
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

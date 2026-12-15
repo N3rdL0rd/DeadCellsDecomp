@@ -53,28 +53,102 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         var h: en.Hero = pr.Game.ME.hero;
         this.mob.lookAt(h);
         this.cm.__beginNewQueue();
-        this.cm.__add(__anon_13211, 100, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(h), 0, null);
-        this.cm.__add(__anon_13213, 500, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.mob, null), 0, null);
-        this.cm.__add(__anon_13215, 600, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.mob), 0, null);
-        this.cm.__add(__anon_13217, 300, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(h);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.mob, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 600, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.mob);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
         this.cm.__add(function() {
         var arg0Mob: en.mob.Screamer = this.mob;
         this.walkUntil(this.mob, (arg0Mob.cx + arg0Mob.xr) * 24.0 + 48.0, null, 0.35, false, 2.0, null);
     }, 0, null);
-        this.cm.__add(__anon_13219, 0, "walk");
-        this.cm.__add(__anon_13220, 300, null);
-        this.cm.__add(__anon_13221, 0, null);
-        this.cm.__add(__anon_13224, 200, null);
-        this.cm.__add(() -> this.mob.spr.get_anim().play("atkA", null, null), 0, null);
-        this.cm.__add(__anon_13226, 150, null);
-        this.cm.__add(() -> this.mob.us.breakIt(), 0, null);
-        this.cm.__add(__anon_13228, 200, null);
-        this.cm.__add(__anon_13229, 0, null);
-        this.cm.__add(__anon_13232, 300, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "walk");
+        this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+        this.cm.__add(function(): Void {
+
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = curLevelViewport.tw;
+        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
+        var10 = var9;
+        tw2.create_(var8, var10, null, 1.25, null, 200.0).update(curLevelViewport.updateSizes);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        this.mob.spr.get_anim().play("atkA", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.mob.us.breakIt();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = curLevelViewport.tw;
+        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
+        var10 = var9;
+        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         this.onDisposeCb = function() {
         var cdInst: tool.Cooldown.CdInst;
         this.mob.unlockAi();
@@ -146,73 +220,17 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         return this.getScreamerWithScroll(this.getLevelUndone());
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 
-    public static function __anon_13211(): Void {
-    }
 
-    public static function __anon_13213(): Void {
-    }
 
-    public static function __anon_13215(): Void {
-    }
 
-    public static function __anon_13217(): Void {
-    }
 
-    public static function __anon_13219(): Void {
-    }
 
-    public static function __anon_13220(): Void {
-    }
 
-    public static function __anon_13221(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.25, null, 200.0).update(curLevelViewport.updateSizes);
-    }
 
-    public static function __anon_13224(): Void {
-    }
 
-    public static function __anon_13226(): Void {
-    }
 
-    public static function __anon_13228(): Void {
-    }
 
-    public static function __anon_13229(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    }
 
-    public static function __anon_13232(): Void {
-    }
 }

@@ -62,13 +62,13 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.tpSpellSound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound) : hxd.res.Sound);
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Brutal Boss Fight", cast { fileName: "src/cine/StartAmazonBrutalBossFight.hx", lineNumber: 16, className: "cine.StartAmazonBrutalBossFight", methodName: "new" });
-        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<Dynamic>)[0];
+        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
         var game: pr.Game = pr.Game.ME;
         var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        this.servante = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<Dynamic>)[0];
-        this.servanteSurvival = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<Dynamic>)[0];
-        this.servanteTactic = (pr.Level.inlineL41(hero._level.entitiesByClass, 52880) : Array<Dynamic>)[0];
-        this.servanteBrutal = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<Dynamic>)[0];
+        this.servante = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBase>)[0];
+        this.servanteSurvival = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
+        this.servanteTactic = (pr.Level.inlineL41(hero._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
+        this.servanteBrutal = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
         if (hero._level == null) {
@@ -393,13 +393,25 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         var jumpDataSurvival: tool.skill.mobSkill.TeleJump.TeleJumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         var jumpDataTac: tool.skill.mobSkill.TeleJump.TeleJumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-        this.cm.__add(__anon_15613, 500, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         if (pr.Game.ME != null && pr.Game.ME.isTraining() || pr.Game.ME.isBossRush()) {
-            this.cm.__add(() -> this.manager.startFightMusic(true), 0, null);
+            this.cm.__add(function(): Void {
+        this.manager.startFightMusic(true);
+    }, 0, null);
         }
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.servante, false), 0, null);
-        this.cm.__add(__anon_15616, 500, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.servante, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         if (bossDoors.length > 0) {
             for (e1 in bossDoors) {
                 if (e1._level == null) {
@@ -424,15 +436,35 @@ class StartAmazonBrutalBossFight extends GameCinematic {
                     var72 = var649.getRoomAt(servante8.cx, servante8.cy);
                 }
                 if (var640 == var72) {
-                    this.cm.__add((__anon_15617).bind(__ClosureCtx_6328.Ctx(hero, e1)), 0, null);
+                    this.cm.__add(function(): Void {
+
+        e1.closeAndLock(function() {
+        if (e1.isMain) {
+            hero.lookAt(e1);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+        }
+    });
+    
+        }, 0, null);
                 }
             }
-            this.cm.__add(__anon_15619, 750, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 750, null);
         }
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.servante, false), 0, null);
-        this.cm.__add(() -> hero.lookAt(this.servante), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.servante, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(this.servante);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+    }, 0, null);
         if (this.servanteBrutal != null) {
             this.cm.__add(() -> {
         var var2: Room;
@@ -463,11 +495,22 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.servanteBrutal.cineTargetWallPos = { x: var21 + 5, y: var26.y + spot.cy };
         return;
     }, 0, null);
-            this.cm.__add(() -> this.servanteBrutal.move = new tool.mv.MvFly(this.servanteBrutal), 0, null);
-            this.cm.__add(() -> this.servanteBrutal.move.speed = 0.8, 0, null);
-            this.cm.__add(() -> this.servanteBrutal.spr.get_anim().play("wallJump", null, null), 0, null);
-            this.cm.__add(__anon_15628, 100, null);
-            this.cm.__add(() -> this.servanteBrutal.spr.get_anim().play("spinAtk", null, null).loop(null), 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.move = new tool.mv.MvFly(this.servanteBrutal);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.move.speed = 0.8;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.spr.get_anim().play("wallJump", null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.spr.get_anim().play("spinAtk", null, null).loop(null);
+    }, 0, null);
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var servanteBrutalCd: tool.Cooldown = this.servanteBrutal.cd;
@@ -494,16 +537,34 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             }
         }
     }, 0, null);
-            this.cm.__add(__anon_15631, 750, null);
-            this.cm.__add(() -> this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 750, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null);
+    }, 0, null);
         }
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.servante, false), 0, null);
-        this.cm.__add(__anon_15635, 500, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.servante, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         if (this.servanteBrutal != null) {
-            this.cm.__add(() -> this.servanteBrutal.move.stop(), 0, null);
-            this.cm.__add(() -> this.servanteBrutal.dx = 0.0, 0, null);
-            this.cm.__add(() -> this.servanteBrutal.dy = 0.0, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.move.stop();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.dx = 0.0;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.dy = 0.0;
+    }, 0, null);
         }
         if (this.servanteSurvival != null) {
             this.cm.__add(() -> {
@@ -674,16 +735,29 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
         pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, (arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, null, null, null);
     }, 0, null);
-            this.cm.__add(() -> this.servanteSurvival.spr.get_anim().play("idle", null, null).loop(null), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5), 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteSurvival.spr.get_anim().play("idle", null, null).loop(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+    }, 0, null);
         }
         if (this.servanteBrutal != null) {
-            this.cm.__add(() -> this.servanteBrutal.spr.get_anim().stopWithStateAnims(), 0, null);
-            this.cm.__add(() -> this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null), 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null);
+    }, 0, null);
         }
         if (this.servanteTactic != null) {
-            this.cm.__add(__anon_15650, 500, null);
-            this.cm.__add(() -> this.servanteTactic.teleJump.setTeleJumpData(jumpDataTac), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.teleJump.setTeleJumpData(jumpDataTac);
+    }, 0, null);
             this.cm.__add(() -> {
         var var6: Room;
         var var9: LevelMap;
@@ -714,7 +788,9 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         servanteTacticTeleJump.forceSetPoint(var21, var24.y + spotTacEnd.cy);
         return;
     }, 0, null);
-            this.cm.__add(() -> this.servanteTactic.teleJump.dynOnExecute(0.0), 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.teleJump.dynOnExecute(0.0);
+    }, 0, null);
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var servanteTacticCd: tool.Cooldown = this.servanteTactic.cd;
@@ -741,23 +817,55 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             }
         }
     }, 0, null);
-            this.cm.__add(__anon_15655, 450, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 450, null);
         }
-        this.cm.__add(__anon_15656, 750, null);
-        this.cm.__add(() -> hero.lookAt(this.servante), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, false), 0, null);
-        this.cm.__add(() -> HUD.ME.show(null), 0, null);
-        this.cm.__add(() -> this.servante.setNemesisTarget(hero), 0, null);
-        this.cm.__add(() -> this.servante.inSecondBossFight = false, 0, null);
-        this.cm.__add(() -> this.servante.inThirdBossFight = true, 0, null);
-        this.cm.__add(() -> this.servante.lockAiS(0.3), 0, null);
-        this.cm.__add(() -> HUD.ME.initBossBar(this.servante, [this.servanteSurvival, this.servanteTactic]), 0, null);
-        this.cm.__add(() -> HUD.ME.showBossBar(), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 750, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(this.servante);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.setNemesisTarget(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.inSecondBossFight = false;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.inThirdBossFight = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.lockAiS(0.3);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.initBossBar(this.servante, [this.servanteSurvival, this.servanteTactic]);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.showBossBar();
+    }, 0, null);
         if (this.servante != null) {
-            this.cm.__add(() -> this.servante.removeAllAffects(27), 0, null);
-            this.cm.__add(() -> this.servante.removeAllAffects(25), 0, null);
-            this.cm.__add(() -> this.servante.removeAllAffects(5), 0, null);
-            this.cm.__add(() -> this.servante.setDotsResistance(false), 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(27);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(25);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(5);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.setDotsResistance(false);
+    }, 0, null);
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var servanteCd: tool.Cooldown = this.servante.cd;
@@ -782,7 +890,9 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             }
         }
     }, 0, null);
-            this.cm.__add(() -> this.servante.tpAwayFromHeroBool = false, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.tpAwayFromHeroBool = false;
+    }, 0, null);
             this.cm.__add(function() {
         var servanteCd: tool.Cooldown = this.servante.cd;
         var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1042284544);
@@ -792,14 +902,26 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             servanteCd.fastCheck.remove(get2.k);
         }
     }, 0, null);
-            this.cm.__add(() -> this.servante.hasFight = true, 0, null);
-            this.cm.__add(() -> this.servante.tpInsideBossRoom(0.1), 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.hasFight = true;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.tpInsideBossRoom(0.1);
+    }, 0, null);
         }
         if (this.servanteBrutal != null) {
-            this.cm.__add(() -> this.servanteBrutal.move.stop(), 0, null);
-            this.cm.__add(() -> this.servanteBrutal.dx = 0.0, 0, null);
-            this.cm.__add(() -> this.servanteBrutal.dy = 0.0, 0, null);
-            this.cm.__add(() -> this.servanteBrutal.currentSkill = this.servanteBrutal.skillsPattern.length - 1, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.move.stop();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.dx = 0.0;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.dy = 0.0;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteBrutal.currentSkill = this.servanteBrutal.skillsPattern.length - 1;
+    }, 0, null);
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var servanteBrutalCd: tool.Cooldown = this.servanteBrutal.cd;
@@ -825,12 +947,24 @@ class StartAmazonBrutalBossFight extends GameCinematic {
     }, 0, null);
         }
         if (this.servanteSurvival != null) {
-            this.cm.__add(() -> this.servanteSurvival.removeAllAffects(27), 0, null);
-            this.cm.__add(() -> this.servanteSurvival.removeAllAffects(25), 0, null);
-            this.cm.__add(() -> this.servanteSurvival.removeAllAffects(5), 0, null);
-            this.cm.__add(() -> this.servanteSurvival.inSecondBossFight = false, 0, null);
-            this.cm.__add(() -> this.servanteSurvival.inThirdBossFight = true, 0, null);
-            this.cm.__add(() -> this.servanteSurvival.lockAiS(0.3), 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteSurvival.removeAllAffects(27);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteSurvival.removeAllAffects(25);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteSurvival.removeAllAffects(5);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteSurvival.inSecondBossFight = false;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteSurvival.inThirdBossFight = true;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteSurvival.lockAiS(0.3);
+    }, 0, null);
             if (this.servanteTactic != null) {
                 servanteTactic7 = this.servanteTactic;
                 var945 = servanteTactic7.life > 0 && !servanteTactic7.destroyed;
@@ -880,19 +1014,39 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             servanteSurvivalCd.fastCheck.remove(get2.k);
         }
     }, 0, null);
-                this.cm.__add(() -> this.servanteSurvival.hasFight = false, 0, null);
-                this.cm.__add(() -> this.servanteSurvival.nextIsTp(), 0, null);
-                this.cm.__add(() -> this.servanteSurvival.tpAwayFromHeroBool = true, 0, null);
-                this.cm.__add(() -> this.servanteSurvival.tpAwayFromHero(0.3, true, false), 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteSurvival.hasFight = false;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteSurvival.nextIsTp();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteSurvival.tpAwayFromHeroBool = true;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteSurvival.tpAwayFromHero(0.3, true, false);
+    }, 0, null);
             }
         }
         if (this.servanteTactic != null) {
-            this.cm.__add(() -> this.servanteTactic.removeAllAffects(27), 0, null);
-            this.cm.__add(() -> this.servanteTactic.removeAllAffects(25), 0, null);
-            this.cm.__add(() -> this.servanteTactic.removeAllAffects(5), 0, null);
-            this.cm.__add(() -> this.servanteTactic.inSecondBossFight = false, 0, null);
-            this.cm.__add(() -> this.servanteTactic.inThirdBossFight = true, 0, null);
-            this.cm.__add(() -> this.servanteTactic.lockAiS(0.3), 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.removeAllAffects(27);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.removeAllAffects(25);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.removeAllAffects(5);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.inSecondBossFight = false;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.inThirdBossFight = true;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servanteTactic.lockAiS(0.3);
+    }, 0, null);
             if (this.servanteSurvival != null) {
                 servanteSurvival9 = this.servanteSurvival;
                 var1006 = servanteSurvival9.life > 0 && !servanteSurvival9.destroyed;
@@ -942,13 +1096,23 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             servanteTacticCd.fastCheck.remove(get2.k);
         }
     }, 0, null);
-                this.cm.__add(() -> this.servanteTactic.hasFight = false, 0, null);
-                this.cm.__add(() -> this.servanteTactic.nextIsTp(), 0, null);
-                this.cm.__add(() -> this.servanteTactic.tpAwayFromHeroBool = true, 0, null);
-                this.cm.__add(() -> this.servanteTactic.tpAwayFromHero(0.3, true, false), 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteTactic.hasFight = false;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteTactic.nextIsTp();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteTactic.tpAwayFromHeroBool = true;
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.servanteTactic.tpAwayFromHero(0.3, true, false);
+    }, 0, null);
             }
         }
-        this.cm.__add(() -> this.manager.resetBossFightData(), 0, null);
+        this.cm.__add(function(): Void {
+        this.manager.resetBossFightData();
+    }, 0, null);
         this.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -960,50 +1124,27 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_15707).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_15613(): Void {
-    }
 
-    public static function __anon_15616(): Void {
-    }
 
-    public static function __anon_15617(hero: __ClosureCtx_6328): Void {
-        (switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }).closeAndLock(function() {
-        if ((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }).isMain) {
-            (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).lookAt((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }));
-            pr.Game.ME.curLevel.fx.attackAnnounce((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }));
-        }
-    });
-    }
 
-    public static function __anon_15619(): Void {
-    }
 
-    public static function __anon_15628(): Void {
-    }
 
-    public static function __anon_15631(): Void {
-    }
 
-    public static function __anon_15635(): Void {
-    }
 
-    public static function __anon_15650(): Void {
-    }
 
-    public static function __anon_15655(): Void {
-    }
 
-    public static function __anon_15656(): Void {
-    }
 
-    public static function __anon_15707(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 }

@@ -24,10 +24,12 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35699) : Array<Dynamic>)[0];
+        var dooku: en.mob.boss.Dooku = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35699) : Array<en.mob.boss.Dooku>)[0];
         if (boss != null) {
             this.cm.__beginNewQueue();
-            this.cm.__add(() -> Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null), 0, null);
+            this.cm.__add(function(): Void {
+        Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
+    }, 0, null);
             this.cm.__add(() -> {
         var var1: Room;
         var var4: LevelMap;
@@ -44,109 +46,12 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, 2.0, null);
         return;
     }, 0, null);
-            this.cm.__add(__anon_11479, 1000, null);
-            this.cm.__add(__anon_11480, 0, null);
-            this.cm.__add((__anon_11481).bind(__ClosureCtx_6233.Ctx(h, this)), 0, null);
-            this.cm.__add(__anon_11483, 0, "start");
-            this.cm.__add(() -> h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_SYPHA_INTRO_1 || DIE MONSTER", null), null, null, null), 0, null);
-            this.cm.__add(__anon_11485, 0, "");
-            this.cm.__add(() -> h.closeSay(), 0, null);
-            this.cm.__add((__anon_11487).bind(__ClosureCtx_6235.Ctx(fakeDooku, this)), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_drink.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-            this.cm.__add(__anon_11490, 2700, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_break_glass.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-            this.cm.__add(__anon_11492, 0, "next");
-            this.cm.__add(function() {
-        var loop2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = fakeDooku.animSpd;
-        }
-    }, 0, null);
-            this.cm.__add((__anon_11494).bind(__ClosureCtx_6235.Ctx(fakeDooku, this)), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_stand_up.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-            this.cm.__add(__anon_11497, 0, "next1");
-            this.cm.__add(function() {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
-        }
-    }, 0, null);
-            this.cm.__add(function() {
-        if (boss.onDirChange != null && boss.dir != 1) {
-            boss.onDirChange(1);
-        }
-        boss.dir = 1;
-    }, 0, null);
-            this.cm.__add(function() {
-        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd + 0.1;
-        }
-        play2.onEnd(() -> fakeDooku.destroy());
-    }, 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_teleport.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-            this.cm.__add(__anon_11503, 2500, null);
-            if (boss._infos == null) {
-                boss._infos = Data.mob.byId.get(boss.type);
-            }
-            if (boss._infos.props.combatMusic != null) {
-                this.cm.__add(function() {
-        var var1: Audio = Audio.ME;
-        if (boss._infos == null) {
-            boss._infos = Data.mob.byId.get(boss.type);
-        }
-        var get2: hxd.res.Sound = tool.MusicManager.get(boss._infos.props.combatMusic, null);
-        if (boss._infos == null) {
-            boss._infos = Data.mob.byId.get(boss.type);
-        }
-        var1.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-            }
-            this.cm.__add(() -> h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims()), 0, null);
-            this.cm.__add(() -> h.lookAt(boss), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1), 0, null);
-            this.cm.__add(__anon_11509, 700, null);
-            this.cm.__add((__anon_11510).bind(__ClosureCtx_6237.Ctx(nameBossTxt, this)), 0, null);
-            this.cm.__add(() -> FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null), 0, null);
-            this.cm.__add(() -> boss.visible = true, 0, null);
-            this.cm.__add(() -> boss.spr.set_visible(true), 0, null);
-            this.cm.__add(__anon_11516, 1500, null);
-            this.cm.__add(function() {
-        var var10: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_SYPHA_INTRO_2 || After tp text ", null);
-        boss.say(var10, 0, null, null);
-    }, 0, null);
-            this.cm.__add(__anon_11518, 0, "");
-            this.cm.__add(() -> parent.killCine(this), 0, null);
-        }
-    }
+            this.cm.__add(function(): Void {
 
-    public override function onEnd(): Void {
-        pr.Game.ME.user.story.counters.set("hasSeenDookuSyphaCine", 1);
-    }
+    
+        }, 1000, null);
+            this.cm.__add(function(): Void {
 
-    public override function canSkip(): Bool {
-        var var6: Null<Int>;
-        var userStory: tool.StoryManager = pr.Game.ME.user.story;
-        if (userStory.counters.exists("hasSeenDookuSyphaCine")) {
-            var6 = userStory.counters.get("hasSeenDookuSyphaCine");
-        } else {
-            var6 = 0;
-        }
-        return var6 == 1;
-    }
-
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
-
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
-
-    public static function __anon_11479(): Void {
-    }
-
-    public static function __anon_11480(): Void {
         var var43: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
@@ -180,67 +85,199 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
                 }
             }
         }
-    }
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11481(h: __ClosureCtx_6233): Void {
-        (switch (h) { case __ClosureCtx_6233.Ctx(__param, _): __param; }).spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> (switch (h) { case __ClosureCtx_6233.Ctx(_, __param): __param; }).cm.signal("start")).play("lookInZ", 99999, true);
-    }
+        h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11483(): Void {
-    }
+    
+        }, 0, "start");
+            this.cm.__add(function(): Void {
+        h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_SYPHA_INTRO_1 || DIE MONSTER", null), null, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11485(): Void {
-    }
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        h.closeSay();
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11487(fakeDooku: __ClosureCtx_6235): Void {
-        var play2: AnimManager = (switch (fakeDooku) { case __ClosureCtx_6235.Ctx(__param, _): __param; }).spr.get_anim().play("dookuIntroDrinking", null, null);
+        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = (switch (fakeDooku) { case __ClosureCtx_6235.Ctx(__param, _): __param; }).animSpd;
+            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> (switch (fakeDooku) { case __ClosureCtx_6235.Ctx(_, __param): __param; }).cm.signal("next"));
-    }
+        play2.onEnd(() -> this.cm.signal("next"));
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_drink.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11490(): Void {
-    }
+    
+        }, 2700, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_break_glass.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11492(): Void {
-    }
+    
+        }, 0, "next");
+            this.cm.__add(function() {
+        var loop2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null).loop(null);
+        if (!loop2.destroyed && loop2.stack.length > 0) {
+            loop2.stack[loop2.stack.length - 1].speed = fakeDooku.animSpd;
+        }
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11494(fakeDooku: __ClosureCtx_6235): Void {
-        var play2: AnimManager = (switch (fakeDooku) { case __ClosureCtx_6235.Ctx(__param, _): __param; }).spr.get_anim().play("dookuIntroGetup", null, null);
+        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroGetup", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = (switch (fakeDooku) { case __ClosureCtx_6235.Ctx(__param, _): __param; }).animSpd;
+            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
         }
-        play2.onEnd(() -> (switch (fakeDooku) { case __ClosureCtx_6235.Ctx(_, __param): __param; }).cm.signal("next1"));
-    }
+        play2.onEnd(() -> this.cm.signal("next1"));
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_stand_up.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11497(): Void {
-    }
+    
+        }, 0, "next1");
+            this.cm.__add(function() {
+        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
+        if (!play2.destroyed && play2.stack.length > 0) {
+            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
+        }
+    }, 0, null);
+            this.cm.__add(function() {
+        if (boss.onDirChange != null && boss.dir != 1) {
+            boss.onDirChange(1);
+        }
+        boss.dir = 1;
+    }, 0, null);
+            this.cm.__add(function() {
+        var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);
+        if (!play2.destroyed && play2.stack.length > 0) {
+            play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd + 0.1;
+        }
+        play2.onEnd(() -> fakeDooku.destroy());
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_teleport.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11503(): Void {
-    }
+    
+        }, 2500, null);
+            if (boss._infos == null) {
+                boss._infos = Data.mob.byId.get(boss.type);
+            }
+            if (boss._infos.props.combatMusic != null) {
+                this.cm.__add(function() {
+        var var1: Audio = Audio.ME;
+        if (boss._infos == null) {
+            boss._infos = Data.mob.byId.get(boss.type);
+        }
+        var get2: hxd.res.Sound = tool.MusicManager.get(boss._infos.props.combatMusic, null);
+        if (boss._infos == null) {
+            boss._infos = Data.mob.byId.get(boss.type);
+        }
+        var1.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
+    }, 0, null);
+            }
+            this.cm.__add(function(): Void {
+        h.spr.get_anim().play("lookInZToIdle", null, null).onEnd(() -> h.spr.get_anim().stopWithStateAnims());
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        h.lookAt(boss);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
+    }, 0, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11509(): Void {
-    }
+    
+        }, 700, null);
+            this.cm.__add(function(): Void {
 
-    public static function __anon_11510(nameBossTxt: __ClosureCtx_6237): Void {
         var var5: (Void -> Float);
         var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_6237.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_6237.Ctx(__param, _): __param; }).alpha;
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
         if (var4 == null) {
             var5 = null;
         } else {
             var5 = () -> cast(var4(), Float);
         }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_6237.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+        FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.visible = true;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.spr.set_visible(true);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+            this.cm.__add(function() {
+        var var10: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_SYPHA_INTRO_2 || After tp text ", null);
+        boss.say(var10, 0, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        parent.killCine(this);
+    }, 0, null);
+        }
     }
 
-    public static function __anon_11516(): Void {
+    public override function onEnd(): Void {
+        pr.Game.ME.user.story.counters.set("hasSeenDookuSyphaCine", 1);
     }
 
-    public static function __anon_11518(): Void {
+    public override function canSkip(): Bool {
+        var var6: Null<Int>;
+        var userStory: tool.StoryManager = pr.Game.ME.user.story;
+        if (userStory.counters.exists("hasSeenDookuSyphaCine")) {
+            var6 = userStory.counters.get("hasSeenDookuSyphaCine");
+        } else {
+            var6 = 0;
+        }
+        return var6 == 1;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

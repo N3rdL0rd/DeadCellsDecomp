@@ -37,7 +37,7 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
         this.hero = pr.Game.ME.hero;
         this.previousSkin = pr.Game.ME.user.heroSkin;
-        var throne: en.inter.Throne = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 7136) : Array<Dynamic>)[0];
+        var throne: en.inter.Throne = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 7136) : Array<en.inter.Throne>)[0];
         throne.setEndingRTCState();
         for (hotk in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 50208) : Array<en.mob.boss.KingsHand>)) {
             hotk.destroy();
@@ -115,8 +115,16 @@ class DoubleHero extends GameCinematic {
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, cast 2000);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.stopTracking(), 0, null);
-        this.cm.__add(__anon_10484, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.stopTracking();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        curLevelViewport.set_zoom(1.3);
+        curLevelViewport.updateSizes();
+    
+        }, 0, null);
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var17: Float = (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0;
@@ -129,28 +137,171 @@ class DoubleHero extends GameCinematic {
         curLevelViewport.oldRealX = curLevelViewport.realX;
         curLevelViewport.oldRealY = curLevelViewport.realY;
     }, 0, null);
-        this.cm.__add(__anon_10486, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0 - 48.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0, null), 0, null);
-        this.cm.__add(__anon_10488, 4500, null);
-        this.cm.__add(() -> this.king.say(GetText.inlineL113(Lang.t, "Y'a pas à dire...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_10490, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("wineDrink", null, null).play("winePose", 99999, true), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null), 500, null), 0, null);
-        this.cm.__add(__anon_10495, 4000, null);
-        this.cm.__add(() -> this.king.say(GetText.inlineL113(Lang.t, "On se fait quand même BIEN chier, maintenant...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_10497, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(__anon_10499, 1000, null);
-        this.cm.__add(__anon_10500, 0, null);
-        this.cm.__add(__anon_10501, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 72.0, pr.Game.ME.curLevel.viewport.y, null), 0, null);
-        this.cm.__add(() -> this.heroWalkUntilEntity(this.hero, throne, cast 240, cast 99999, null), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.surprise(this.king, null), 500, null), 0, null);
-        this.cm.__add(__anon_10506, 0, "walk");
-        this.cm.__add(__anon_10507, 300, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("wineSpit", null, null).stopOnLastFrame(), 0, null);
-        this.cm.__add(__anon_10509, 60, null);
+        this.cm.__add(function(): Void {
+
+        var var49: CdInst;
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var var6: Null<Float> = 0.25;
+        if (var6 == null) {
+            var6 = cast -1;
+        }
+        curLevelViewport.customSlowSpeed = cast(var6, Float);
+        var cd2: Cooldown = curLevelViewport.cd;
+        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
+        var var14: CdInst = cd2._getCdObject(159383552);
+        if (var14 == null || var32 >= var14.frames || !false) {
+            if (var32 <= 0.0) {
+                if (var14 != null) {
+                    cd2.cdList.remove(var14);
+                    var14.frames = 0.0;
+                    var14.cb = null;
+                    cd2.fastCheck.remove(var14.k);
+                }
+            } else {
+                cd2.fastCheck.set(159383552, true);
+                if (var14 != null) {
+                    var14.frames = var32;
+                } else {
+                    cd2.cdList.push(new CdInst(159383552, var32));
+                }
+            }
+            if (null != null) {
+                if (var32 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var49 = cd2._getCdObject(159383552);
+                    if (var49 == null) {
+                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
+                    }
+                    var49.cb = null;
+                }
+            }
+        }
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0 - 48.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 4500, null);
+        this.cm.__add(function(): Void {
+        this.king.say(GetText.inlineL113(Lang.t, "Y'a pas à dire...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("wineDrink", null, null).play("winePose", 99999, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null), 500, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 4000, null);
+        this.cm.__add(function(): Void {
+        this.king.say(GetText.inlineL113(Lang.t, "On se fait quand même BIEN chier, maintenant...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        curLevelViewport.customSlowSpeed = -1.0;
+        var cd2: Cooldown = curLevelViewport.cd;
+        for (var12 in cd2.cdList) {
+            if (var12.k == 159383552) {
+                cd2.cdList.remove(var12);
+                var12.frames = 0.0;
+                var12.cb = null;
+                cd2.fastCheck.remove(var12.k);
+                break;
+            }
+        }
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var49: CdInst;
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var var6: Null<Float> = 0.5;
+        if (var6 == null) {
+            var6 = cast -1;
+        }
+        curLevelViewport.customSlowSpeed = cast(var6, Float);
+        var cd2: Cooldown = curLevelViewport.cd;
+        var var32: Float = Math.ffloor(2.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
+        var var14: CdInst = cd2._getCdObject(159383552);
+        if (var14 == null || var32 >= var14.frames || !false) {
+            if (var32 <= 0.0) {
+                if (var14 != null) {
+                    cd2.cdList.remove(var14);
+                    var14.frames = 0.0;
+                    var14.cb = null;
+                    cd2.fastCheck.remove(var14.k);
+                }
+            } else {
+                cd2.fastCheck.set(159383552, true);
+                if (var14 != null) {
+                    var14.frames = var32;
+                } else {
+                    cd2.cdList.push(new CdInst(159383552, var32));
+                }
+            }
+            if (null != null) {
+                if (var32 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var49 = cd2._getCdObject(159383552);
+                    if (var49 == null) {
+                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
+                    }
+                    var49.cb = null;
+                }
+            }
+        }
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 72.0, pr.Game.ME.curLevel.viewport.y, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.heroWalkUntilEntity(this.hero, throne, cast 240, cast 99999, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.surprise(this.king, null), 500, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "walk");
+        this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("wineSpit", null, null).stopOnLastFrame();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 60, null);
         this.cm.__add(function() {
         var var2: Null<Int> = 1;
         var var5: Null<Bool> = true;
@@ -194,66 +345,166 @@ class DoubleHero extends GameCinematic {
         var arg0King2: en.KingSkin = this.king;
         curLevelLAudio.playEventAt(loadCache2, (arg0King.cx + arg0King.xr) * 24.0, (arg0King2.cy + arg0King2.yr) * 24.0 - arg0King2.hei * 0.5, null, null, null);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.scroller.addChildAt(spit[0], Const.DP_ROOM_FRONT_HERO), 0, null);
-        this.cm.__add(__anon_10514, 800, null);
-        this.cm.__add(() -> this.king.say(GetText.inlineL113(Lang.t, "Qu'est ce que...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_10516, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> this.king.collisionMode = CollisionMode.Normal, 0, null);
-        this.cm.__add(() -> this.king.hasGravity = true, 0, null);
-        this.cm.__add(__anon_10521, 1000, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("wineThrow", null, null).play("wineThrowIdle", 1, true), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_10524).bind(this), 100, null), 0, null);
-        this.cm.__add(() -> this.king.hasWineGlass = false, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.scroller.addChildAt(spit[0], Const.DP_ROOM_FRONT_HERO);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 800, null);
+        this.cm.__add(function(): Void {
+        this.king.say(GetText.inlineL113(Lang.t, "Qu'est ce que...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.collisionMode = CollisionMode.Normal;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.hasGravity = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("wineThrow", null, null).play("wineThrowIdle", 1, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
+        var var17: Float = (this).king.get_headX() + (this).king.dir * 7;
+        var var20: Float = (this).king.get_headY() - 7.0;
+        var arg0King: en.KingSkin = (this).king;
+        curLevelFx.throwWineGlass(var17, var20, (arg0King.cy + arg0King.yr) * 24.0, -(this).king.dir);
+    
+        }, 100, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.hasWineGlass = false;
+    }, 0, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.hero.spr.get_anim().play("idleThink", null, null);
         play2.play("think", 1, true);
         play2.play("idleThink", 1, true);
         play2.reverse();
     }, 0, null);
-        this.cm.__add(__anon_10527, 1000, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.surprise(this.hero, null), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.surprise(this.king, null), 0, null);
-        this.cm.__add(__anon_10532, 1500, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("crouch", null, null).loop(null), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("crouch", null, null).loop(null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null), 0, null);
-        this.cm.__add(__anon_10536, 500, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(__anon_10539, 500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.surprise(this.hero, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.surprise(this.king, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("crouch", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("crouch", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         if (jumpSkill != null) {
-            this.cm.__add(() -> jumpSkill.normalJump(), 0, null);
+            this.cm.__add(function(): Void {
+        jumpSkill.normalJump();
+    }, 0, null);
             this.cm.__add(() -> {
         var king2: en.KingSkin = this.king;
         king2.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
         return;
     }, 0, null);
         }
-        this.cm.__add(__anon_10542, 1000, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("crouch", null, null), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("crouch", null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_10546, 500, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("crouch", null, null), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("crouch", null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_10550, 500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("crouch", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("crouch", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("crouch", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("crouch", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         if (jumpSkill != null) {
-            this.cm.__add(() -> jumpSkill.normalJump(), 0, null);
+            this.cm.__add(function(): Void {
+        jumpSkill.normalJump();
+    }, 0, null);
             this.cm.__add(() -> {
         var king2: en.KingSkin = this.king;
         king2.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
         return;
     }, 0, null);
         }
-        this.cm.__add(__anon_10553, 1500, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("fuckOff", null, null), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("fuckOff", null, null), 0, null);
-        this.cm.__add(__anon_10556, 2000, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("fuckOff", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("fuckOff", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
         var var8: Int = (-this.hero.dir >= 0 ? 1 : -1);
@@ -262,7 +513,9 @@ class DoubleHero extends GameCinematic {
         }
         arg0Hero.dir = var8;
     }, 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("idleWineRetreat", null, null).play("wineRetreat", 99999, true), 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("idleWineRetreat", null, null).play("wineRetreat", 99999, true);
+    }, 0, null);
         this.cm.__add(function() {
         var arg0King: en.KingSkin = this.king;
         var var8: Int = (-this.king.dir >= 0 ? 1 : -1);
@@ -271,11 +524,46 @@ class DoubleHero extends GameCinematic {
         }
         arg0King.dir = var8;
     }, 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true), 0, null);
-        this.cm.__add(__anon_10562, 0, "next");
-        this.cm.__add(() -> this.cm.__addParallel((__anon_10564).bind(this), 300, null), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_10567).bind(this), 300, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeReversedS(0.75, 0.75, 4.0), 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "next");
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var arg0Hero2: en.Hero = (this).hero;
+        (this).walkUntil((this).hero, (arg0Hero2.cx + arg0Hero2.xr) * 24.0 - 144.0, null, 0.1, true, function() {
+        (this).hero.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
+        var arg0Hero: en.Hero = (this).hero;
+        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
+            arg0Hero.onDirChange(1);
+        }
+        arg0Hero.dir = 1;
+    });
+    
+        }, 300, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var arg0King2: en.KingSkin = (this).king;
+        (this).walkUntil((this).king, (arg0King2.cx + arg0King2.xr) * 24.0 + 144.0, null, 0.1, true, function() {
+        (this).king.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
+        var arg0King: en.KingSkin = (this).king;
+        if (arg0King.onDirChange != null && arg0King.dir != -1) {
+            arg0King.onDirChange(-1);
+        }
+        arg0King.dir = -1;
+    });
+    
+        }, 300, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeReversedS(0.75, 0.75, 4.0);
+    }, 0, null);
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
@@ -310,16 +598,47 @@ class DoubleHero extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> Audio.ME.playMusic(tool.MusicManager.get("ending_king_throne_glitch", null), null), 0, null);
-        this.cm.__add(__anon_10572, 500, null);
-        this.cm.__add(() -> previousVX[0] = pr.Game.ME.curLevel.viewport.x, 0, null);
-        this.cm.__add(() -> previousVY[0] = pr.Game.ME.curLevel.viewport.y, 0, null);
-        this.cm.__add(__anon_10575, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.king, true), 0, null);
-        this.cm.__add(__anon_10577, 1000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, true), 0, null);
-        this.cm.__add(__anon_10579, 1000, null);
-        this.cm.__add(__anon_10580, 0, null);
+        this.cm.__add(function(): Void {
+        Audio.ME.playMusic(tool.MusicManager.get("ending_king_throne_glitch", null), null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        previousVX[0] = pr.Game.ME.curLevel.viewport.x;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        previousVY[0] = pr.Game.ME.curLevel.viewport.y;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        curLevelViewport.set_zoom(2.0);
+        curLevelViewport.updateSizes();
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.king, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        curLevelViewport.set_zoom(1.0);
+        curLevelViewport.updateSizes();
+    
+        }, 0, null);
         this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var9: Float = previousVX[0];
@@ -333,8 +652,13 @@ class DoubleHero extends GameCinematic {
         curLevelViewport.oldRealY = curLevelViewport.realY;
         return;
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.stopTracking(), 0, null);
-        this.cm.__add(__anon_10583, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.stopTracking();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
@@ -369,11 +693,22 @@ class DoubleHero extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("dash", null, null).loop(null), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().play("dash", null, null).loop(null), 0, null);
-        this.cm.__add(() -> this.hero.bump(2.0, 0.0, null), 0, null);
-        this.cm.__add(() -> this.king.bump(-2.0, 0.0, null), 0, null);
-        this.cm.__add(__anon_10589, 300, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("dash", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().play("dash", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.bump(2.0, 0.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.bump(-2.0, 0.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -388,9 +723,15 @@ class DoubleHero extends GameCinematic {
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 0, 1.0, 40.0);
     }, 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> this.king.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.cancelShake(), 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.king.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.cancelShake();
+    }, 0, null);
         this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
         for (var8 in arg0Cd.cdList) {
@@ -403,8 +744,13 @@ class DoubleHero extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(__anon_10597, 600, null);
-        this.cm.__add(() -> this.showLogo(), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 600, null);
+        this.cm.__add(function(): Void {
+        this.showLogo();
+    }, 0, null);
         this.onResize();
     }
 
@@ -546,7 +892,13 @@ class DoubleHero extends GameCinematic {
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 1300.0);
         _tween.onEnd = function() {
         var cr: Credits = new Credits(EndRunKind.CollectorKilledByKing);
-        cr.onDisposeCb = () -> this.checkForSpeedrun(__anon_10617);
+        cr.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
+
+        pr.Game.ME.user.endMainGame();
+        Main.ME.writeSave();
+        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);
+    
+        });
         };
     }, 3.0);
     }
@@ -885,237 +1237,40 @@ class DoubleHero extends GameCinematic {
         }
     }
 
-    public static function __anon_10484(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(1.3);
-        curLevelViewport.updateSizes();
-    }
 
-    public static function __anon_10486(): Void {
-        var var49: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var var6: Null<Float> = 0.25;
-        if (var6 == null) {
-            var6 = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
-    }
 
-    public static function __anon_10488(): Void {
-    }
 
-    public static function __anon_10490(): Void {
-    }
 
-    public static function __anon_10495(): Void {
-    }
 
-    public static function __anon_10497(): Void {
-    }
 
-    public static function __anon_10499(): Void {
-    }
 
-    public static function __anon_10500(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (var12 in cd2.cdList) {
-            if (var12.k == 159383552) {
-                cd2.cdList.remove(var12);
-                var12.frames = 0.0;
-                var12.cb = null;
-                cd2.fastCheck.remove(var12.k);
-                break;
-            }
-        }
-    }
 
-    public static function __anon_10501(): Void {
-        var var49: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var var6: Null<Float> = 0.5;
-        if (var6 == null) {
-            var6 = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(2.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
-    }
 
-    public static function __anon_10506(): Void {
-    }
 
-    public static function __anon_10507(): Void {
-    }
 
-    public static function __anon_10509(): Void {
-    }
 
-    public static function __anon_10514(): Void {
-    }
 
-    public static function __anon_10516(): Void {
-    }
 
-    public static function __anon_10521(): Void {
-    }
 
-    public static function __anon_10524(arg0: DoubleHero): Void {
-        var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-        var var17: Float = arg0.king.get_headX() + arg0.king.dir * 7;
-        var var20: Float = arg0.king.get_headY() - 7.0;
-        var arg0King: en.KingSkin = arg0.king;
-        curLevelFx.throwWineGlass(var17, var20, (arg0King.cy + arg0King.yr) * 24.0, -arg0.king.dir);
-    }
 
-    public static function __anon_10527(): Void {
-    }
 
-    public static function __anon_10532(): Void {
-    }
 
-    public static function __anon_10536(): Void {
-    }
 
-    public static function __anon_10539(): Void {
-    }
 
-    public static function __anon_10542(): Void {
-    }
 
-    public static function __anon_10546(): Void {
-    }
 
-    public static function __anon_10550(): Void {
-    }
 
-    public static function __anon_10553(): Void {
-    }
 
-    public static function __anon_10556(): Void {
-    }
 
-    public static function __anon_10562(): Void {
-    }
 
-    public static function __anon_10564(arg0: DoubleHero): Void {
-        var arg0Hero2: en.Hero = arg0.hero;
-        arg0.walkUntil(arg0.hero, (arg0Hero2.cx + arg0Hero2.xr) * 24.0 - 144.0, null, 0.1, true, function() {
-        arg0.hero.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
-        var arg0Hero: en.Hero = arg0.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
-        }
-        arg0Hero.dir = 1;
-    });
-    }
 
-    public static function __anon_10567(arg0: DoubleHero): Void {
-        var arg0King2: en.KingSkin = arg0.king;
-        arg0.walkUntil(arg0.king, (arg0King2.cx + arg0King2.xr) * 24.0 + 144.0, null, 0.1, true, function() {
-        arg0.king.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
-        var arg0King: en.KingSkin = arg0.king;
-        if (arg0King.onDirChange != null && arg0King.dir != -1) {
-            arg0King.onDirChange(-1);
-        }
-        arg0King.dir = -1;
-    });
-    }
 
-    public static function __anon_10572(): Void {
-    }
 
-    public static function __anon_10575(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(2.0);
-        curLevelViewport.updateSizes();
-    }
 
-    public static function __anon_10577(): Void {
-    }
 
-    public static function __anon_10579(): Void {
-    }
 
-    public static function __anon_10580(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.set_zoom(1.0);
-        curLevelViewport.updateSizes();
-    }
 
-    public static function __anon_10583(): Void {
-    }
 
-    public static function __anon_10589(): Void {
-    }
 
-    public static function __anon_10597(): Void {
-    }
 
-    public static function __anon_10617(): Void {
-        pr.Game.ME.user.endMainGame();
-        Main.ME.writeSave();
-        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);
-    }
 }

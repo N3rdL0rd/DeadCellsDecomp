@@ -6,23 +6,38 @@ class BankAtm extends GameCinematic {
         super();
         pr.Game.ME.user.story.counters.set("BankAtmFirstTimeInteract", 1);
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> hero.lookAt(banker), 0, null);
-        this.cm.__add(() -> banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_1", null), null, null, null), 0, null);
-        this.cm.__add(__anon_9820, 0, "");
-        this.cm.__add(() -> banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_2", null), null, null, null), 0, null);
-        this.cm.__add(__anon_9822, 0, "");
-        this.cm.__add(() -> banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_3", null), null, null, null), 0, null);
-        this.cm.__add(__anon_9824, 0, "");
-        this.cm.__add(() -> banker.closeSay(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(banker);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_1", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_2", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_3", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        banker.closeSay();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_9820(): Void {
-    }
 
-    public static function __anon_9822(): Void {
-    }
 
-    public static function __anon_9824(): Void {
-    }
 }

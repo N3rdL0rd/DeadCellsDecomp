@@ -28,13 +28,32 @@ class RedTeleportation extends GameCinematic {
         var c: Int = 10079013;
         var tDir: Int = (teleport.cx < t.cx ? 1 : -1);
         this.cm.__beginNewQueue();
-        this.cm.__add((__anon_15165).bind(__ClosureCtx_6839.Ctx(hero, teleport, tDir, this)), 0, null);
-        this.cm.__add(__anon_15167, 0, "");
-        this.cm.__add(__anon_15168, 200, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.stopTracking(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().play("secretPortal", null, null), 0, null);
-        this.cm.__add(__anon_15172, 750, null);
+        this.cm.__add(function(): Void {
+
+        this.heroWalkUntil(hero, (teleport.cx + teleport.xr) * 24.0 + 15 * -tDir, tDir, () -> this.cm.signal(null));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.stopTracking();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().play("secretPortal", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 750, null);
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var teleportCd: tool.Cooldown = teleport.cd;
@@ -58,11 +77,22 @@ class RedTeleportation extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.electricPillar((teleport.cx + teleport.xr) * 24.0, (teleport.cy + teleport.yr) * 24.0, 24.0, 60.0, 2071776), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(c, 0.35, 0.04, 0.1, 0.15000000000000002, null), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().suspend(), 0, null);
-        this.cm.__add(__anon_15178, 200, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.electricPillar((teleport.cx + teleport.xr) * 24.0, (teleport.cy + teleport.yr) * 24.0, 24.0, 60.0, 2071776);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(c, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().suspend();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
         this.cm.__add(() -> {
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var var20: Float = hero.cx + hero.xr;
@@ -73,8 +103,12 @@ class RedTeleportation extends GameCinematic {
         curLevelFx.entityTeleport(var20 * 24.0, var33, var39, var44 - var47, c);
         return;
     }, 0, null);
-        this.cm.__add(() -> hero.setPosCase(t.cx + tDir, t.cy, null, null), 0, null);
-        this.cm.__add(() -> hero.onTeleportation(), 0, null);
+        this.cm.__add(function(): Void {
+        hero.setPosCase(t.cx + tDir, t.cy, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.onTeleportation();
+    }, 0, null);
         this.cm.__add(() -> {
         var var6: Int = (tDir >= 0 ? 1 : -1);
         if (hero.onDirChange != null && hero.dir != var6) {
@@ -83,8 +117,12 @@ class RedTeleportation extends GameCinematic {
         hero.dir = var6;
         return;
     }, 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, null), 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, null);
+    }, 0, null);
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var arrivalCd: tool.Cooldown = arrival.cd;
@@ -108,34 +146,35 @@ class RedTeleportation extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.electricPillar((arrival.cx + arrival.xr) * 24.0, (arrival.cy + arrival.yr) * 24.0, 24.0, 60.0, 2071776), 0, null);
-        this.cm.__add(__anon_15187, 450, null);
-        this.cm.__add(() -> hero.spr.get_anim().unsuspend(), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> hero.disableRepellingForS(1.0, true), 0, null);
-        this.cm.__add(__anon_15191, 150, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.electricPillar((arrival.cx + arrival.xr) * 24.0, (arrival.cy + arrival.yr) * 24.0, 24.0, 60.0, 2071776);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 450, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().unsuspend();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.disableRepellingForS(1.0, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_15165(hero: __ClosureCtx_6839): Void {
-        (switch (hero) { case __ClosureCtx_6839.Ctx(_, _, _, __param): __param; }).heroWalkUntil((switch (hero) { case __ClosureCtx_6839.Ctx(__param, _, _, _): __param; }), ((switch (hero) { case __ClosureCtx_6839.Ctx(_, __param, _, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6839.Ctx(_, __param, _, _): __param; }).xr) * 24.0 + 15 * -(switch (hero) { case __ClosureCtx_6839.Ctx(_, _, __param, _): __param; }), (switch (hero) { case __ClosureCtx_6839.Ctx(_, _, __param, _): __param; }), () -> (switch (hero) { case __ClosureCtx_6839.Ctx(_, _, _, __param): __param; }).cm.signal(null));
-    }
 
-    public static function __anon_15167(): Void {
-    }
 
-    public static function __anon_15168(): Void {
-    }
 
-    public static function __anon_15172(): Void {
-    }
 
-    public static function __anon_15178(): Void {
-    }
 
-    public static function __anon_15187(): Void {
-    }
 
-    public static function __anon_15191(): Void {
-    }
 }

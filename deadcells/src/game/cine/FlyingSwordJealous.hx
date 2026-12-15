@@ -10,27 +10,74 @@ class FlyingSwordJealous extends GameCinematic {
         super();
         this.hero = h;
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> this.hero.cancelVelocities(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(__anon_13399, 2000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
-        this.cm.__add(() -> this.hero.lookAt(sword), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("interact", null, null).loop(null), 0, null);
-        this.cm.__add(__anon_13403, 800, null);
-        this.cm.__add(() -> this.hero.lookAt(sword), 0, null);
-        this.cm.__add(() -> sword.swordSay(cast sword.killedPetDeck, 16723744, 1118481, true), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(__anon_13407, 800, null);
-        this.cm.__add(() -> this.hero.lookAt(sword), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(__anon_13410, 1300, null);
-        this.cm.__add(() -> this.hero.lookAt(sword), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(__anon_13413, 700, null);
-        this.cm.__add(() -> this.hero.lookAt(sword), 0, null);
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> Achievements.setAchievement(EAchievement.FEAT_FLYINGSWORD_JEALOUSY), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.cancelVelocities();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(sword);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("interact", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 800, null);
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(sword);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        sword.swordSay(cast sword.killedPetDeck, 16723744, 1118481, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 800, null);
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(sword);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1300, null);
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(sword);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 700, null);
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(sword);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        Achievements.setAchievement(EAchievement.FEAT_FLYINGSWORD_JEALOUSY);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function postUpdate(): Void {
@@ -42,18 +89,8 @@ class FlyingSwordJealous extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
     }
 
-    public static function __anon_13399(): Void {
-    }
 
-    public static function __anon_13403(): Void {
-    }
 
-    public static function __anon_13407(): Void {
-    }
 
-    public static function __anon_13410(): Void {
-    }
 
-    public static function __anon_13413(): Void {
-    }
 }

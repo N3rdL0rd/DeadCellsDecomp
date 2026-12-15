@@ -172,22 +172,36 @@ class HeroDeathRespawn extends GameCinematic {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.6, null, 500.0);
     }, 0, null);
-        this.cm.__add(() -> Boot.ME.slowMo(0.8, 0.25, true, false), 0, null);
+        this.cm.__add(function(): Void {
+        Boot.ME.slowMo(0.8, 0.25, true, false);
+    }, 0, null);
         this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
         pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+    }, 0, null);
         this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
         pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
     }, 0, null);
-        this.cm.__add(() -> Audio.ME.playUIEvent(hxd.Res.load(this.hero.get_infos().sounds.death).toSound(), null), 0, null);
-        this.cm.__add(() -> this.corpse.startLethalFall(), 0, null);
-        this.cm.__add(__anon_14037, 0, "corpseStabilized");
-        this.cm.__add(__anon_14038, 100, null);
+        this.cm.__add(function(): Void {
+        Audio.ME.playUIEvent(hxd.Res.load(this.hero.get_infos().sounds.death).toSound(), null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.corpse.startLethalFall();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "corpseStabilized");
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -203,7 +217,10 @@ class HeroDeathRespawn extends GameCinematic {
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 300.0);
         _tween.end(this.respawn);
     }, 0, null);
-        this.cm.__add(__anon_14042, 600, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 600, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -257,11 +274,11 @@ class HeroDeathRespawn extends GameCinematic {
                 rTemplate2 = var23.rTemplate;
                 switch (rTemplate2) {
                     case "TrainingBossCorridor", "TrainingDojoBig", "TrainingDojoClassic", "TrainingDojoDoor", "TrainingDojoDuel", "TrainingDojoLong", "TrainingDojoTransition":
-                        zdoor = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 3929) : Array<Dynamic>)[0];
+                        zdoor = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 3929) : Array<en.inter.ZDoor>)[0];
                         this.respawnCx = zdoor.cx;
                         this.respawnCy = zdoor.cy;
                     case "TrainingArmory", "TrainingEntrance":
-                        entrance = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 18328) : Array<Dynamic>)[0];
+                        entrance = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 18328) : Array<en.inter.TrainingDoor>)[0];
                         this.respawnCx = entrance.cx;
                         this.respawnCy = entrance.cy;
                 }
@@ -361,12 +378,6 @@ class HeroDeathRespawn extends GameCinematic {
         maskFront5.y = pr.Game.ME.curLevel.viewport.y - this.maskFront.scaleY * 0.5;
     }
 
-    public static function __anon_14037(): Void {
-    }
 
-    public static function __anon_14038(): Void {
-    }
 
-    public static function __anon_14042(): Void {
-    }
 }

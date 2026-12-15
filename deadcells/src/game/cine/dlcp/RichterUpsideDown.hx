@@ -8,9 +8,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_7330 {
-    Ctx(arg0: en.inter.npc.RichterNpc, arg1: RichterUpsideDown);
-}
 
 class RichterUpsideDown extends GameCinematic {
     public var hero: en.Hero;
@@ -20,8 +17,12 @@ class RichterUpsideDown extends GameCinematic {
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
         this.cm.__add(() -> {
         var var25: Int;
         var hero2: en.Hero = this.hero;
@@ -37,16 +38,41 @@ class RichterUpsideDown extends GameCinematic {
         var17.heroWalkUntil(hero3, var10, var25, 2.0, null);
         return;
     }, 0, null);
-        this.cm.__add(__anon_17906, 0, "");
-        this.cm.__add(() -> this.hero.lookAt(npc), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(npc, null), 0, null);
-        this.cm.__add(__anon_17909, 100, null);
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_1", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17911, 0, "");
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_2", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17913, 0, "");
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_3", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17915, 0, "");
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(npc);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(npc, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_1", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_2", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_3", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
         this.cm.__add(() -> {
         var var25: Int;
         var hero2: en.Hero = this.hero;
@@ -62,12 +88,26 @@ class RichterUpsideDown extends GameCinematic {
         var17.heroWalkUntil(hero3, var10, var25, 2.0, null);
         return;
     }, 0, null);
-        this.cm.__add(__anon_17917, 0, "");
-        this.cm.__add(() -> this.hero.spr.get_anim().play("kickChest", null, null), 0, null);
-        this.cm.__add(__anon_17919, 600, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.footKick(this.hero), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("kickChest", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 600, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.footKick(this.hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
+    }, 0, null);
         this.cm.__add(function() {
         var pivot2: SpritePivot;
         var var15: LibGroup;
@@ -135,16 +175,46 @@ class RichterUpsideDown extends GameCinematic {
             npcCage.setEmptyTexture();
         }
     }, 0, null);
-        this.cm.__add(__anon_17924, 500, null);
-        this.cm.__add((__anon_17925).bind(__ClosureCtx_7330.Ctx(npc, this)), 0, null);
-        this.cm.__add(__anon_17927, 200, null);
-        this.cm.__add(() -> npc.setDepth(Const.DP_ROOM_MAIN), 0, null);
-        this.cm.__add(__anon_17929, 0, "jumped");
-        this.cm.__add(__anon_17930, 500, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, null), 0, null);
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> npc.onEndCine(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+
+        var play2: AnimManager = npc.spr.get_anim().play("npcRichterJump", null, null);
+        if (!play2.destroyed && play2.stack.length > 0) {
+            play2.stack[play2.stack.length - 1].speed = 0.3;
+        }
+        play2.onEnd(() -> this.cm.signal("jumped"));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        npc.setDepth(Const.DP_ROOM_MAIN);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "jumped");
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        npc.onEndCine();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function onDispose(): Void {
@@ -154,44 +224,15 @@ class RichterUpsideDown extends GameCinematic {
         }
     }
 
-    public static function __anon_17906(): Void {
-    }
 
-    public static function __anon_17909(): Void {
-    }
 
-    public static function __anon_17911(): Void {
-    }
 
-    public static function __anon_17913(): Void {
-    }
 
-    public static function __anon_17915(): Void {
-    }
 
-    public static function __anon_17917(): Void {
-    }
 
-    public static function __anon_17919(): Void {
-    }
 
-    public static function __anon_17924(): Void {
-    }
 
-    public static function __anon_17925(npc: __ClosureCtx_7330): Void {
-        var play2: AnimManager = (switch (npc) { case __ClosureCtx_7330.Ctx(__param, _): __param; }).spr.get_anim().play("npcRichterJump", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.3;
-        }
-        play2.onEnd(() -> (switch (npc) { case __ClosureCtx_7330.Ctx(_, __param): __param; }).cm.signal("jumped"));
-    }
 
-    public static function __anon_17927(): Void {
-    }
 
-    public static function __anon_17929(): Void {
-    }
 
-    public static function __anon_17930(): Void {
-    }
 }

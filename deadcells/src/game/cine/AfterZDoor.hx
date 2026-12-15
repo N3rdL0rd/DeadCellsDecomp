@@ -5,9 +5,6 @@ import level.LevelMap;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_5867 {
-    Ctx(arg0: en.Hero, arg1: AfterZDoor);
-}
 
 class AfterZDoor extends GameCinematic {
     public function new(hero: en.Hero) {
@@ -41,41 +38,46 @@ class AfterZDoor extends GameCinematic {
             hero.dir = var91;
         }
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> hero.set_sprAlpha(0.0), 0, null);
-        this.cm.__add(() -> hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye, 0, null);
-        this.cm.__add(__anon_9711, 200, null);
-        this.cm.__add((__anon_9712).bind(__ClosureCtx_5867.Ctx(hero, this)), 0, null);
-        this.cm.__add(() -> this.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 24, hero.dir, 2.0, null), 0, null);
-        this.cm.__add(__anon_9716, 150, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
-    }
+        this.cm.__add(function(): Void {
+        hero.set_sprAlpha(0.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
-
-    public static function __anon_9711(): Void {
-    }
-
-    public static function __anon_9712(hero: __ClosureCtx_5867): Void {
         var var5: (Void -> Float);
         var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (hero) { case __ClosureCtx_5867.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (hero) { case __ClosureCtx_5867.Ctx(__param, _): __param; }).sprAlpha;
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> hero.sprAlpha;
         if (var4 == null) {
             var5 = null;
         } else {
             var5 = () -> cast(var4(), Float);
         }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (hero) { case __ClosureCtx_5867.Ctx(__param, _): __param; }).set_sprAlpha(cast(this_, Float));
+        var var6: ((Dynamic) -> Void) = (this_) -> hero.set_sprAlpha(cast(this_, Float));
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, null, cast 150);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        this.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 24, hero.dir, 2.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_9716(): Void {
-    }
+
+
+
+
 }

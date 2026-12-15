@@ -8,9 +8,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-enum __ClosureCtx_6816 {
-    Ctx(arg0: pr.Game, arg1: PurpleLevelIntro);
-}
 
 class PurpleLevelIntro extends GameCinematic {
     public var finalStageTxt: Text;
@@ -99,7 +96,9 @@ class PurpleLevelIntro extends GameCinematic {
         this.triangle.alpha = 0.0;
         this.onResize();
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> hero.heroHead.cineHeadMode = tool.HeadMode.Normal, 0, null);
+        this.cm.__add(function(): Void {
+        hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+    }, 0, null);
         if (this.finalStageTxt != null) {
             this.cm.__add(function() {
         var var4: (Void -> Float);
@@ -198,18 +197,119 @@ class PurpleLevelIntro extends GameCinematic {
         var _tween: Tween = arg0Tw.create_(var4, var6, var14, var27 * 0.19, TType.TEaseOut, cast 1600);
     }, 0, null);
         if (this.finalStageTxt != null) {
-            this.cm.__add((__anon_15088).bind(__ClosureCtx_6816.Ctx(game, this)), 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> this.finalStageTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
         }
-        this.cm.__add((__anon_15091).bind(__ClosureCtx_6816.Ctx(game, this)), 0, null);
-        this.cm.__add((__anon_15094).bind(__ClosureCtx_6816.Ctx(game, this)), 0, null);
-        this.cm.__add(__anon_15097, 2200, null);
+        var var6: ((Dynamic) -> Void) = (this_) -> this.finalStageTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
+    
+        }, 0, null);
+        }
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> this.lvlNameTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> this.lvlNameTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> this.triangle.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> this.triangle.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2200, null);
         if (this.finalStageTxt != null) {
-            this.cm.__add((__anon_15098).bind(__ClosureCtx_6816.Ctx(game, this)), 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> this.finalStageTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
         }
-        this.cm.__add((__anon_15101).bind(__ClosureCtx_6816.Ctx(game, this)), 0, null);
-        this.cm.__add((__anon_15104).bind(__ClosureCtx_6816.Ctx(game, this)), 0, null);
-        this.cm.__add(__anon_15107, 200, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        var var6: ((Dynamic) -> Void) = (this_) -> this.finalStageTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
+        _tween.end(this.finalStageTxt.remove);
+    
+        }, 0, null);
+        }
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> this.lvlNameTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> this.lvlNameTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
+        _tween.end(this.lvlNameTxt.remove);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> this.triangle.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> this.triangle.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
+        _tween.end(this.triangle.remove);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function onResize(): Void {
@@ -234,102 +334,11 @@ class PurpleLevelIntro extends GameCinematic {
         return Lang.LANG == "ja";
     }
 
-    public static function __anon_15088(game: __ClosureCtx_6816): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6816.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).finalStageTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).finalStageTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
-    }
 
-    public static function __anon_15091(game: __ClosureCtx_6816): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6816.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).lvlNameTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).lvlNameTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
-    }
 
-    public static function __anon_15094(game: __ClosureCtx_6816): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6816.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).triangle.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).triangle.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
-    }
 
-    public static function __anon_15097(): Void {
-    }
 
-    public static function __anon_15098(game: __ClosureCtx_6816): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6816.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).finalStageTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).finalStageTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
-        _tween.end((switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).finalStageTxt.remove);
-    }
 
-    public static function __anon_15101(game: __ClosureCtx_6816): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6816.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).lvlNameTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).lvlNameTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
-        _tween.end((switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).lvlNameTxt.remove);
-    }
 
-    public static function __anon_15104(game: __ClosureCtx_6816): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6816.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).triangle.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).triangle.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
-        _tween.end((switch (game) { case __ClosureCtx_6816.Ctx(_, __param): __param; }).triangle.remove);
-    }
 
-    public static function __anon_15107(): Void {
-    }
 }

@@ -17,7 +17,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
         var var68: Int;
         super();
         this.hero = _hero;
-        this.servante = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 38651) : Array<Dynamic>)[0];
+        this.servante = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
         var langT: GetText = Lang.t;
         var servante2: en.mob.AmazonBrutal = this.servante;
         if (servante2._infos == null) {
@@ -46,14 +46,31 @@ class IntroduceAmazonBrutal extends GameCinematic {
         if (this.servante != null && this.servante.didIntroduce == false) {
             this.servante.didIntroduce = true;
             this.cm.__beginNewQueue();
-            this.cm.__add(() -> this.servante.setAffectS(27, 99999.0), 0, null);
-            this.cm.__add(() -> this.servante.setAffectS(25, 99999.0), 0, null);
-            this.cm.__add(() -> this.servante.setAffectS(5, 99999.0), 0, null);
-            this.cm.__add(() -> this.servante.manager.inFightAmazon = 0, 0, null);
-            this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-            this.cm.__add(() -> this.servante.spr.get_anim().play("sit", null, null).loop(null), 0, null);
-            this.cm.__add(__anon_14292, 500, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.servante, false), 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.setAffectS(27, 99999.0);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.setAffectS(25, 99999.0);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.setAffectS(5, 99999.0);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.manager.inFightAmazon = 0;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.spr.get_anim().play("sit", null, null).loop(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.servante, false);
+    }, 0, null);
             this.cm.__add(function() {
         var var8: (Void -> Float);
         var var10: ((Float) -> Void);
@@ -65,20 +82,59 @@ class IntroduceAmazonBrutal extends GameCinematic {
         } else {
             var8 = () -> cast(var7(), Float);
         }
-        var var9: ((Dynamic) -> Void) = (__anon_14296).bind(viewport2, _);
+        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
-            this.cm.__add(() -> this.hero.lookAt(this.servante), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
-            this.cm.__add((__anon_14299).bind(__ClosureCtx_6680.Ctx(nameBossTxt, this)), 0, null);
-            this.cm.__add(__anon_14302, 2000, null);
-            this.cm.__add(() -> this.servante.spr.get_anim().play("introduction", null, null), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.servante), 0, null);
-            this.cm.__add(() -> this.servante.scream(), 0, null);
-            this.cm.__add(__anon_14307, 500, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, false), 0, null);
+            this.cm.__add(function(): Void {
+        this.hero.lookAt(this.servante);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+            this.cm.__add(function(): Void {
+        this.servante.spr.get_anim().play("introduction", null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.servante);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.scream();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, false);
+    }, 0, null);
             this.cm.__add(function() {
         var var6: (Void -> Float);
         var var8: ((Float) -> Void);
@@ -94,14 +150,31 @@ class IntroduceAmazonBrutal extends GameCinematic {
         var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
     }, 0, null);
-            this.cm.__add(__anon_14312, 500, null);
-            this.cm.__add(() -> this.hero.lookAt(this.servante), 0, null);
-            this.cm.__add(() -> this.servante.removeAllAffects(27), 0, null);
-            this.cm.__add(() -> this.servante.removeAllAffects(25), 0, null);
-            this.cm.__add(() -> this.servante.removeAllAffects(5), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, false), 0, null);
-            this.cm.__add(() -> HUD.ME.show(null), 0, null);
-            this.cm.__add(() -> this.servante.setNemesisTarget(this.hero), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        this.hero.lookAt(this.servante);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(27);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(25);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(5);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, false);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.setNemesisTarget(this.hero);
+    }, 0, null);
             this.cm.__add(function() {
         var servanteCd: tool.Cooldown = this.servante.cd;
         var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1042284544);
@@ -111,7 +184,9 @@ class IntroduceAmazonBrutal extends GameCinematic {
             servanteCd.fastCheck.remove(get2.k);
         }
     }, 0, null);
-            this.cm.__add(() -> this.servante.unlockAi(), 0, null);
+            this.cm.__add(function(): Void {
+        this.servante.unlockAi();
+    }, 0, null);
             this.cm.__add(function() {
         var var8: (Void -> Float);
         var var10: ((Float) -> Void);
@@ -123,49 +198,29 @@ class IntroduceAmazonBrutal extends GameCinematic {
         } else {
             var8 = () -> cast(var7(), Float);
         }
-        var var9: ((Dynamic) -> Void) = (__anon_14324).bind(viewport2, _);
+        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-            this.cm.__add(() -> this.hero.hasGravity = true, 0, null);
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+        this.hero.hasGravity = true;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         } else {
             this.destroyed = true;
         }
     }
 
-    public static function __anon_14292(): Void {
-    }
 
-    public static function __anon_14296(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    public static function __anon_14299(nameBossTxt: __ClosureCtx_6680): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_6680.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_6680.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_6680.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-    }
 
-    public static function __anon_14302(): Void {
-    }
 
-    public static function __anon_14307(): Void {
-    }
 
-    public static function __anon_14312(): Void {
-    }
 
-    public static function __anon_14324(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 }

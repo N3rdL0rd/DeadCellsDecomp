@@ -84,7 +84,11 @@ class Teleportation extends GameCinematic {
         if ((() -> pr.Game.ME.curLevel.scroller.chromaticAberration) == null) {
             var117 = null;
         } else {
-            var117 = (__anon_6276).bind(() -> pr.Game.ME.curLevel.scroller.chromaticAberration);
+            var117 = function(): Float {
+
+        return cast((() -> pr.Game.ME.curLevel.scroller.chromaticAberration)(), Float);
+    
+        };
         }
         if (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null) {
             var119 = null;
@@ -105,13 +109,21 @@ class Teleportation extends GameCinematic {
         if (var10 == null) {
             var11 = null;
         } else {
-            var11 = (__anon_6276).bind(var10);
+            var11 = function(): Float {
+
+        return cast((var10)(), Float);
+    
+        };
         }
         var var12: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         if (var12 == null) {
             var13 = null;
         } else {
-            var13 = (__anon_6278).bind(var12, _);
+            var13 = function(var1: Float): Void {
+
+        (var12)(var1);
+    
+        };
         }
         tw2.create_(var11, var13, null, 1.7, null, 400.0).update(curLevelViewport.updateSizes);
         pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
@@ -324,7 +336,11 @@ class Teleportation extends GameCinematic {
         if ((() -> pr.Game.ME.curLevel.scroller.chromaticAberration) == null) {
             var40 = null;
         } else {
-            var40 = (__anon_6276).bind(() -> pr.Game.ME.curLevel.scroller.chromaticAberration);
+            var40 = function(): Float {
+
+        return cast((() -> pr.Game.ME.curLevel.scroller.chromaticAberration)(), Float);
+    
+        };
         }
         if (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null) {
             var42 = null;
@@ -336,7 +352,11 @@ class Teleportation extends GameCinematic {
         if ((() -> pr.Game.ME.curLevel.scroller.chromaticAberration) == null) {
             var101 = null;
         } else {
-            var101 = (__anon_6276).bind(() -> pr.Game.ME.curLevel.scroller.chromaticAberration);
+            var101 = function(): Float {
+
+        return cast((() -> pr.Game.ME.curLevel.scroller.chromaticAberration)(), Float);
+    
+        };
         }
         if (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null) {
             var103 = null;
@@ -354,11 +374,5 @@ class Teleportation extends GameCinematic {
         return true;
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 }

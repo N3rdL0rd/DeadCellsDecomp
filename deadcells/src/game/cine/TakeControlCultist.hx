@@ -8,9 +8,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_6988 {
-    Ctx(arg0: en.Homunculus, arg1: en.inter.DeadCultist, arg2: TakeControlCultist);
-}
 
 class TakeControlCultist extends GameCinematic {
     public var hero: en.Hero;
@@ -94,10 +91,21 @@ class TakeControlCultist extends GameCinematic {
         var body: en.UsableBody = hom.detachFromHero();
         body.set_targetable(false);
         this.cm.__beginNewQueue();
-        this.cm.__add((__anon_16228).bind(__ClosureCtx_6988.Ctx(hom, deadCultist, this)), 0, null);
-        this.cm.__add(__anon_16230, 0, "move");
-        this.cm.__add(() -> hom.cancelVelocities(), 0, null);
-        this.cm.__add(() -> hom.disableAllPhysics(), 0, null);
+        this.cm.__add(function(): Void {
+
+        this.walkUntil(hom, (deadCultist.cx + deadCultist.xr) * 24.0 + deadCultist.dir * 25, -deadCultist.dir, 0.21, false, () -> this.cm.signal("move"));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "move");
+        this.cm.__add(function(): Void {
+        hom.cancelVelocities();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hom.disableAllPhysics();
+    }, 0, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -113,9 +121,16 @@ class TakeControlCultist extends GameCinematic {
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, TType.TEaseIn, 500.0);
         _tween.end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
-        this.cm.__add(() -> level_.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_penetration.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null), 0, null);
-        this.cm.__add(__anon_16238, 0, "fadeToBlack");
-        this.cm.__add(() -> doSwap(), 0, null);
+        this.cm.__add(function(): Void {
+        level_.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_penetration.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "fadeToBlack");
+        this.cm.__add(function(): Void {
+        doSwap();
+    }, 0, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -136,14 +151,33 @@ class TakeControlCultist extends GameCinematic {
             play2.stack[play2.stack.length - 1].speed = 1.2;
         }
     }, 0, null);
-        this.cm.__add(__anon_16244, 1500, null);
-        this.cm.__add(() -> hero.spr.get_anim().play("lookAtHimself", null, null), 0, null);
-        this.cm.__add(__anon_16246, 2000, null);
-        this.cm.__add(() -> pr.Game.ME.user.itemMeta.revealItem("Cultist", true), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().play("yes", null, null), 0, null);
-        this.cm.__add(() -> hero.say(Lang.t.get("\"Jolie robe !\"", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16250, 1000, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().play("lookAtHimself", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.user.itemMeta.revealItem("Cultist", true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().play("yes", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.say(Lang.t.get("\"Jolie robe !\"", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function onDispose(): Void {
@@ -157,22 +191,9 @@ class TakeControlCultist extends GameCinematic {
         }
     }
 
-    public static function __anon_16228(hom: __ClosureCtx_6988): Void {
-        (switch (hom) { case __ClosureCtx_6988.Ctx(_, _, __param): __param; }).walkUntil((switch (hom) { case __ClosureCtx_6988.Ctx(__param, _, _): __param; }), ((switch (hom) { case __ClosureCtx_6988.Ctx(_, __param, _): __param; }).cx + (switch (hom) { case __ClosureCtx_6988.Ctx(_, __param, _): __param; }).xr) * 24.0 + (switch (hom) { case __ClosureCtx_6988.Ctx(_, __param, _): __param; }).dir * 25, -(switch (hom) { case __ClosureCtx_6988.Ctx(_, __param, _): __param; }).dir, 0.21, false, () -> (switch (hom) { case __ClosureCtx_6988.Ctx(_, _, __param): __param; }).cm.signal("move"));
-    }
 
-    public static function __anon_16230(): Void {
-    }
 
-    public static function __anon_16238(): Void {
-    }
 
-    public static function __anon_16244(): Void {
-    }
 
-    public static function __anon_16246(): Void {
-    }
 
-    public static function __anon_16250(): Void {
-    }
 }

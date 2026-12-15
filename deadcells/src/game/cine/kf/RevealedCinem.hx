@@ -30,7 +30,27 @@ class RevealedCinem extends KeyframesCinematic {
         var var20: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
         var21 = var20;
         var _tween: Tween = tw2.create_(var19, var21, cast 0, 1.0, null, 1000.0);
-        _tween.end((__anon_18021).bind(__ClosureCtx_7351.Ctx(onStarted, this)));
+        _tween.end(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> this.endMask.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> this.endMask.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, 500.0);
+        Audio.ME.playUIEvent(tool.MusicManager.get("cutscene_king_body", null), null);
+        if (onStarted != null) {
+            onStarted();
+        }
+        this.next();
+    
+        });
     }
 
     public override function onResize(): Void {
@@ -331,23 +351,4 @@ class RevealedCinem extends KeyframesCinematic {
         }
     }
 
-    public static function __anon_18021(onStarted: __ClosureCtx_7351): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (onStarted) { case __ClosureCtx_7351.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (onStarted) { case __ClosureCtx_7351.Ctx(_, __param): __param; }).endMask.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (onStarted) { case __ClosureCtx_7351.Ctx(_, __param): __param; }).endMask.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, 500.0);
-        Audio.ME.playUIEvent(tool.MusicManager.get("cutscene_king_body", null), null);
-        if ((switch (onStarted) { case __ClosureCtx_7351.Ctx(__param, _): __param; }) != null) {
-            (switch (onStarted) { case __ClosureCtx_7351.Ctx(__param, _): __param; })();
-        }
-        (switch (onStarted) { case __ClosureCtx_7351.Ctx(_, __param): __param; }).next();
-    }
 }

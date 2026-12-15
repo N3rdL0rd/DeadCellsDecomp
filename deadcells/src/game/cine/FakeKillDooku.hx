@@ -18,9 +18,6 @@ import libs.Cooldown;
 import libs.Cooldown.__ClosureCtx_6498;
 import libs.Cooldown.CdInst;
 import ui.HUD;
-enum __ClosureCtx_6519 {
-    Ctx(arg0: Text, arg1: SpawnTheBeast);
-}
 
 class SpawnTheBeast extends Entity {
     public static var __clid: Int = hxbit.Serializer.registerClass(SpawnTheBeast);
@@ -100,9 +97,15 @@ class SpawnTheBeast extends Entity {
         var gc: GameCinematic = new GameCinematic();
         gc.disableBars();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> mainCine.manager.startBeastPhase(this.boss), 0, null);
-        gc.cm.__add(() -> hero.setPosCase(this.bossRoom.x + heroSpawnPos.cx, this.bossRoom.y + heroSpawnPos.cy, null, null), 0, null);
-        gc.cm.__add(() -> this._level.viewport.cancelShake(), 0, null);
+        gc.cm.__add(function(): Void {
+        mainCine.manager.startBeastPhase(this.boss);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        hero.setPosCase(this.bossRoom.x + heroSpawnPos.cx, this.bossRoom.y + heroSpawnPos.cy, null, null);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this._level.viewport.cancelShake();
+    }, 0, null);
         gc.cm.__add(function() {
         var var5: (Void -> Float);
         var var7: ((Float) -> Void);
@@ -152,8 +155,12 @@ class SpawnTheBeast extends Entity {
             }
         }
     }, 0, null);
-        gc.cm.__add(() -> this.boss.head.visible = false, 0, null);
-        gc.cm.__add(() -> this.boss.sprite.setVisible(false), 0, null);
+        gc.cm.__add(function(): Void {
+        this.boss.head.visible = false;
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this.boss.sprite.setVisible(false);
+    }, 0, null);
         gc.cm.__add(function() {
         var arg0Boss: en.mob.boss.DookuBeast = this.boss;
         if (arg0Boss.onDirChange != null && arg0Boss.dir != 1) {
@@ -161,11 +168,23 @@ class SpawnTheBeast extends Entity {
         }
         arg0Boss.dir = 1;
     }, 0, null);
-        gc.cm.__add(__anon_13064, 2000, null);
-        gc.cm.__add(() -> this._level.viewport.track(this.boss, false), 0, null);
-        gc.cm.__add(__anon_13066, 1000, null);
-        gc.cm.__add(() -> hero.removeAllAffects(8), 0, null);
-        gc.cm.__add(() -> hero.removeAllAffects(0), 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        gc.cm.__add(function(): Void {
+        this._level.viewport.track(this.boss, false);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        gc.cm.__add(function(): Void {
+        hero.removeAllAffects(8);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        hero.removeAllAffects(0);
+    }, 0, null);
         gc.cm.__add(function() {
         var heroCd: tool.Cooldown = hero.cd;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(65011712);
@@ -175,24 +194,40 @@ class SpawnTheBeast extends Entity {
             heroCd.fastCheck.remove(get2.k);
         }
     }, 0, null);
-        gc.cm.__add(__anon_13070, 500, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         gc.cm.__add(function() {
         if (hero.onDirChange != null && hero.dir != -1) {
             hero.onDirChange(-1);
         }
         hero.dir = -1;
     }, 0, null);
-        gc.cm.__add(__anon_13072, 500, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         gc.cm.__add(function() {
         if (hero.onDirChange != null && hero.dir != 1) {
             hero.onDirChange(1);
         }
         hero.dir = 1;
     }, 0, null);
-        gc.cm.__add(__anon_13074, 500, null);
-        gc.cm.__add(() -> hero.spr.get_anim().play("what", 1, null), 0, null);
-        gc.cm.__add(__anon_13076, 500, null);
-        gc.cm.__add(() -> this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        gc.cm.__add(function(): Void {
+        hero.spr.get_anim().play("what", 1, null);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        gc.cm.__add(function(): Void {
+        this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
+    }, 0, null);
         gc.cm.__add(function() {
         var langT: spine.AnimationState.TrackEntry;
         var tracks2: Array<Dynamic>;
@@ -465,12 +500,26 @@ class SpawnTheBeast extends Entity {
             }
         }
     }, 0, null);
-        gc.cm.__add(() -> this.boss.sprite.setVisible(true), 0, null);
-        gc.cm.__add(__anon_13085, 1700, null);
-        gc.cm.__add(() -> hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true), 0, null);
-        gc.cm.__add(__anon_13087, 2400, null);
-        gc.cm.__add(() -> this.boss.sprite.anim.blendMode = h2d.BlendMode.None, 0, null);
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_stomp.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
+        gc.cm.__add(function(): Void {
+        this.boss.sprite.setVisible(true);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 1700, null);
+        gc.cm.__add(function(): Void {
+        hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 2400, null);
+        gc.cm.__add(function(): Void {
+        this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_stomp.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
         gc.cm.__add(function() {
         var var2: Null<Float> = 0.35;
         var var4: Null<Float> = 0.4;
@@ -482,7 +531,9 @@ class SpawnTheBeast extends Entity {
         }
         this._level.fx.customMask(10092544, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
     }, 0, null);
-        gc.cm.__add(() -> this._level.viewport.shakeS(2.0, 2.0, 2.0), 0, null);
+        gc.cm.__add(function(): Void {
+        this._level.viewport.shakeS(2.0, 2.0, 2.0);
+    }, 0, null);
         gc.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -494,7 +545,11 @@ class SpawnTheBeast extends Entity {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_13094).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 0.76, null, 150.0).update(viewport2.updateSizes);
     }, 0, null);
@@ -510,10 +565,32 @@ class SpawnTheBeast extends Entity {
         play2.play("houlalaIdle", 1, true);
         play2.play("crouch", 99999, true);
     }, 0, null);
-        gc.cm.__add(__anon_13097, 1550, null);
-        gc.cm.__add(() -> this.boss.lookAt(hero), 0, null);
-        gc.cm.__add(() -> this._level.viewport.track(this.boss, false), 0, null);
-        gc.cm.__add((__anon_13100).bind(__ClosureCtx_6519.Ctx(nameBossTxt, this)), 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 1550, null);
+        gc.cm.__add(function(): Void {
+        this.boss.lookAt(hero);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this._level.viewport.track(this.boss, false);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+        var var6: (Void -> Float);
+        var var8: ((Float) -> Void);
+        var tw2: Tweenie = this._level.tw;
+        var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var5 == null) {
+            var6 = null;
+        } else {
+            var6 = () -> cast(var5(), Float);
+        }
+        var var7: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var8 = var7;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 1.0, 300.0);
+    
+        }, 0, null);
         var boss5: en.mob.boss.DookuBeast = this.boss;
         if (boss5._infos == null) {
             boss5._infos = Data.mob.byId.get(boss5.type);
@@ -539,13 +616,29 @@ class SpawnTheBeast extends Entity {
             arg0Boss.onScream();
         }
     }, 0, null);
-        gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 1.0, 3.0), 0, null);
-        gc.cm.__add(() -> this._level.fx.behemothScream(this.boss.get_headX(), this.boss.get_headY(), this.boss.dir, 0.5, (this.boss.get_hardMode() ? 16711680 : 16777215)), 0, null);
-        gc.cm.__add(() -> hero.lookAt(this.boss), 0, null);
-        gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(__anon_13109, 2100, null);
-        gc.cm.__add(() -> this.boss.head.visible = true, 0, null);
-        gc.cm.__add(__anon_13111, 1000, null);
+        gc.cm.__add(function(): Void {
+        this._level.viewport.shakeS(1.0, 1.0, 3.0);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this._level.fx.behemothScream(this.boss.get_headX(), this.boss.get_headY(), this.boss.dir, 0.5, (this.boss.get_hardMode() ? 16711680 : 16777215));
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        hero.lookAt(this.boss);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 2100, null);
+        gc.cm.__add(function(): Void {
+        this.boss.head.visible = true;
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
         var boss3: en.mob.boss.DookuBeast = this.boss;
         if (boss3._level == null) {
             var309 = null;
@@ -635,10 +728,32 @@ class SpawnTheBeast extends Entity {
     }, 0, null);
             }
         }
-        gc.cm.__add((__anon_13116).bind(__ClosureCtx_6519.Ctx(nameBossTxt, this)), 0, null);
-        gc.cm.__add(() -> this._level.viewport.track(hero, false), 0, null);
-        gc.cm.__add(() -> HUD.ME.show(null), 0, null);
-        gc.cm.__add(() -> this.boss.setNemesisTarget(hero), 0, null);
+        gc.cm.__add(function(): Void {
+
+        var var6: (Void -> Float);
+        var var8: ((Float) -> Void);
+        var tw2: Tweenie = this._level.tw;
+        var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var5 == null) {
+            var6 = null;
+        } else {
+            var6 = () -> cast(var5(), Float);
+        }
+        var var7: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var8 = var7;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
+        _tween.end(nameBossTxt.remove);
+    
+        }, 0, null);
+        gc.cm.__add(function(): Void {
+        this._level.viewport.track(hero, false);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this.boss.setNemesisTarget(hero);
+    }, 0, null);
         gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var bossCd: tool.Cooldown = this.boss.cd;
@@ -662,12 +777,24 @@ class SpawnTheBeast extends Entity {
             }
         }
     }, 0, null);
-        gc.cm.__add(() -> this.boss.unlockAi(), 0, null);
-        gc.cm.__add(() -> this.boss.setReady(), 0, null);
-        gc.cm.__add(() -> hero.unlockControls(), 0, null);
-        gc.cm.__add(() -> mainCine.destroyed = true, 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
-        gc.cm.__add(() -> this.destroy(), 0, null);
+        gc.cm.__add(function(): Void {
+        this.boss.unlockAi();
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this.boss.setReady();
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        hero.unlockControls();
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        mainCine.destroyed = true;
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        gc.destroyed = true;
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        this.destroy();
+    }, 0, null);
     }
 
     public override function destroy(): Void {
@@ -702,73 +829,19 @@ class SpawnTheBeast extends Entity {
         return SpawnTheBeast.__eclids;
     }
 
-    public static function __anon_13064(): Void {
-    }
 
-    public static function __anon_13066(): Void {
-    }
 
-    public static function __anon_13070(): Void {
-    }
 
-    public static function __anon_13072(): Void {
-    }
 
-    public static function __anon_13074(): Void {
-    }
 
-    public static function __anon_13076(): Void {
-    }
 
-    public static function __anon_13085(): Void {
-    }
 
-    public static function __anon_13087(): Void {
-    }
 
-    public static function __anon_13094(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    public static function __anon_13097(): Void {
-    }
 
-    public static function __anon_13100(nameBossTxt: __ClosureCtx_6519): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_6519.Ctx(_, __param): __param; })._level.tw;
-        var var5: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_6519.Ctx(__param, _): __param; }).alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_6519.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 1.0, 300.0);
-    }
 
-    public static function __anon_13109(): Void {
-    }
 
-    public static function __anon_13111(): Void {
-    }
 
-    public static function __anon_13116(nameBossTxt: __ClosureCtx_6519): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_6519.Ctx(_, __param): __param; })._level.tw;
-        var var5: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_6519.Ctx(__param, _): __param; }).alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_6519.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
-        _tween.end((switch (nameBossTxt) { case __ClosureCtx_6519.Ctx(__param, _): __param; }).remove);
-    }
 }
 
 class FakeKillDooku extends GameCinematic {
@@ -818,8 +891,12 @@ class FakeKillDooku extends GameCinematic {
                 spawnCine.spawn(hero, this);
             } else {
                 this.cm.__beginNewQueue();
-                this.cm.__add(() -> Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/cine/Dracula_phase_transition.ogg", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, 1.0), 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_quake.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
+                this.cm.__add(function(): Void {
+        Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/cine/Dracula_phase_transition.ogg", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, 1.0);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_quake.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
                 if (manager != null && manager.roomMiddle != null) {
                     cd2 = this.cd;
                     var73 = 0.1 * this.cd.baseFps;
@@ -863,15 +940,47 @@ class FakeKillDooku extends GameCinematic {
                     var113 = false;
                 }
                 if (var113) {
-                    this.cm.__add(() -> pr.Game.ME.curLevel.fx.fallingRocks(manager.roomMiddle.cx * 24, manager.roomMiddle.cy * 24, 2.5), 0, null);
+                    this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.fallingRocks(manager.roomMiddle.cx * 24, manager.roomMiddle.cy * 24, 2.5);
+    }, 0, null);
                 }
-                this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 99999.0), 0, null);
-                this.cm.__add(__anon_13047, 500, null);
-                this.cm.__add(__anon_13048, 1500, null);
-                this.cm.__add((__anon_13049).bind(__ClosureCtx_6498.Ctx(spawnCine, this)), 0, null);
-                this.cm.__add(__anon_13052, 2500, null);
-                this.cm.__add(() -> spawnCine.spawn(hero, this), 0, null);
+                this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 99999.0);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+                this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> spawnCine.mask.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> spawnCine.mask.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, cast 1000);
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 2500, null);
+                this.cm.__add(function(): Void {
+        spawnCine.spawn(hero, this);
+    }, 0, null);
             }
         }
     }
@@ -930,27 +1039,7 @@ class FakeKillDooku extends GameCinematic {
         }
     }
 
-    public static function __anon_13047(): Void {
-    }
 
-    public static function __anon_13048(): Void {
-    }
 
-    public static function __anon_13049(spawnCine: __ClosureCtx_6498): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (spawnCine) { case __ClosureCtx_6498.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (spawnCine) { case __ClosureCtx_6498.Ctx(__param, _): __param; }).mask.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (spawnCine) { case __ClosureCtx_6498.Ctx(__param, _): __param; }).mask.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, cast 1000);
-    }
 
-    public static function __anon_13052(): Void {
-    }
 }

@@ -6,15 +6,28 @@ class BrokenElevator extends GameCinematic {
         super();
         var hero: en.Hero = pr.Game.ME.hero;
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.5, -2.0, 1.0), 0, null);
-        this.cm.__add(() -> elevator.cineShake(), 0, null);
-        this.cm.__add(() -> hero.bump(0.0, -0.5, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_purple_garden_elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_17612, 2000, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.5, -2.0, 1.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        elevator.cineShake();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.bump(0.0, -0.5, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_purple_garden_elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_17612(): Void {
-    }
 }

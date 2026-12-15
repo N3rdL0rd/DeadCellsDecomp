@@ -8,9 +8,9 @@ class BankEntrance extends GameCinematic {
 
     public function new(hero: en.Hero, hasBanker: Bool, goldenSkin: Bool = false) {
         super();
-        this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 37380) : Array<Dynamic>)[0];
+        this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 37380) : Array<Entity>)[0];
         if (this.walkTo == null) {
-            this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35093) : Array<Dynamic>)[0];
+            this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35093) : Array<Entity>)[0];
         }
         if (this.walkTo == null) {
             this.destroyed = true;
@@ -23,23 +23,65 @@ class BankEntrance extends GameCinematic {
         this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, 2.0, null);
         return;
     }, 0, null);
-            this.cm.__add(__anon_9926, 2000, null);
-            this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_1", null), null, null, null), 0, null);
-            this.cm.__add(__anon_9928, 0, "");
-            this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_2", null), null, null, null), 0, null);
-            this.cm.__add(__anon_9930, 0, "");
-            this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_3", null), null, null, null), 0, null);
-            this.cm.__add(__anon_9932, 0, "");
-            this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_4", null), null, null, null), 0, null);
-            this.cm.__add(__anon_9934, 0, "");
-            this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_5", null), null, null, null), 0, null);
-            this.cm.__add(__anon_9936, 0, "");
-            this.cm.__add(() -> this.dropKey(hasBanker), 0, null);
-            this.cm.__add(__anon_9938, 300, null);
-            this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_6", null), null, null, null), 0, null);
-            this.cm.__add(__anon_9940, 0, "");
-            this.cm.__add(() -> this.walkTo.closeSay(), 0, null);
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+            this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_1", null), null, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_2", null), null, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_3", null), null, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_4", null), null, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_5", null), null, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        this.dropKey(hasBanker);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+            this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_6", null), null, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+            this.cm.__add(function(): Void {
+        this.walkTo.closeSay();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         } else {
             if (hasBanker) {
                 this.cm.__beginNewQueue();
@@ -48,23 +90,65 @@ class BankEntrance extends GameCinematic {
         this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, 2.0, null);
         return;
     }, 0, null);
-                this.cm.__add(__anon_9944, 2000, null);
-                this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_1", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9946, 0, "");
-                this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_2", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9948, 0, "");
-                this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_3", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9950, 0, "");
-                this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_4", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9952, 0, "");
-                this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_5", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9954, 0, "");
-                this.cm.__add(() -> this.dropKey(hasBanker), 0, null);
-                this.cm.__add(__anon_9956, 300, null);
-                this.cm.__add(() -> this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_6", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9958, 0, "");
-                this.cm.__add(() -> this.walkTo.closeSay(), 0, null);
-                this.cm.__add(() -> this.destroyed = true, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+                this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_1", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_2", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_3", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_4", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_5", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.dropKey(hasBanker);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+                this.cm.__add(function(): Void {
+        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_6", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.walkTo.closeSay();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
             } else {
                 this.cm.__beginNewQueue();
                 this.cm.__add(() -> {
@@ -72,10 +156,20 @@ class BankEntrance extends GameCinematic {
         this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, 2.0, null);
         return;
     }, 0, null);
-                this.cm.__add(__anon_9962, 2000, null);
-                this.cm.__add(() -> hero.say(GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_1", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9964, 0, "");
-                this.cm.__add(() -> hero.closeSay(), 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+                this.cm.__add(function(): Void {
+        hero.say(GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_1", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        hero.closeSay();
+    }, 0, null);
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
@@ -121,7 +215,10 @@ class BankEntrance extends GameCinematic {
             }
         }
     }, 0, null);
-                this.cm.__add(__anon_9967, 0, "");
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
@@ -167,14 +264,33 @@ class BankEntrance extends GameCinematic {
             }
         }
     }, 0, null);
-                this.cm.__add(__anon_9969, 0, "");
-                this.cm.__add(() -> this.walkTo.closeSay(), 0, null);
-                this.cm.__add(() -> hero.say(GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_4", null), null, null, null), 0, null);
-                this.cm.__add(__anon_9972, 0, "");
-                this.cm.__add(() -> hero.closeSay(), 0, null);
-                this.cm.__add(() -> this.dropKey(hasBanker), 0, null);
-                this.cm.__add(__anon_9975, 300, null);
-                this.cm.__add(() -> this.destroyed = true, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.walkTo.closeSay();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        hero.say(GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_4", null), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        hero.closeSay();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.dropKey(hasBanker);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+                this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
             }
         }
     }
@@ -192,69 +308,25 @@ class BankEntrance extends GameCinematic {
         }
     }
 
-    public static function __anon_9926(): Void {
-    }
 
-    public static function __anon_9928(): Void {
-    }
 
-    public static function __anon_9930(): Void {
-    }
 
-    public static function __anon_9932(): Void {
-    }
 
-    public static function __anon_9934(): Void {
-    }
 
-    public static function __anon_9936(): Void {
-    }
 
-    public static function __anon_9938(): Void {
-    }
 
-    public static function __anon_9940(): Void {
-    }
 
-    public static function __anon_9944(): Void {
-    }
 
-    public static function __anon_9946(): Void {
-    }
 
-    public static function __anon_9948(): Void {
-    }
 
-    public static function __anon_9950(): Void {
-    }
 
-    public static function __anon_9952(): Void {
-    }
 
-    public static function __anon_9954(): Void {
-    }
 
-    public static function __anon_9956(): Void {
-    }
 
-    public static function __anon_9958(): Void {
-    }
 
-    public static function __anon_9962(): Void {
-    }
 
-    public static function __anon_9964(): Void {
-    }
 
-    public static function __anon_9967(): Void {
-    }
 
-    public static function __anon_9969(): Void {
-    }
 
-    public static function __anon_9972(): Void {
-    }
 
-    public static function __anon_9975(): Void {
-    }
 }

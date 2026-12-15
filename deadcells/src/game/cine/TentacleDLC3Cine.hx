@@ -25,17 +25,43 @@ class TentacleDLC3Cine extends GameCinematic {
         }
         this.allowAutoSkipOption = var16 == 1;
         this.cm.__beginNewQueue();
-        this.cm.__add(__anon_16320, 500, null);
-        this.cm.__add(() -> this.hero.dx = 0.0, 0, null);
-        this.cm.__add(() -> this.heroWalkUntil(this.hero, (this.tentacle.spot + 5) * 24, -1, 2.0, null), 0, null);
-        this.cm.__add(__anon_16323, 0, "");
-        this.cm.__add(() -> this.hero.spr.get_anim().play("idle", null, null).loop(null), 0, null);
-        this.cm.__add(__anon_16325, 1000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5), 0, null);
-        this.cm.__add(() -> this.tentacle.dx = 0.8, 0, null);
-        this.cm.__add(() -> this.tentacle.spr.get_anim().play("run", null, null).loop(null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_loop.wav", hxd.res.Sound) : hxd.res.Sound), this.tentacle, null, null, null).holdWhile(() -> this.tentacle.dx > 0.0, true, 0.0, null), 0, null);
-        this.cm.__add(__anon_16331, 500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.hero.dx = 0.0;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.heroWalkUntil(this.hero, (this.tentacle.spot + 5) * 24, -1, 2.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("idle", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.tentacle.dx = 0.8;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.tentacle.spr.get_anim().play("run", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_loop.wav", hxd.res.Sound) : hxd.res.Sound), this.tentacle, null, null, null).holdWhile(() -> this.tentacle.dx > 0.0, true, 0.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
         if (arg0Hero.onDirChange != null && arg0Hero.dir != -1) {
@@ -43,29 +69,72 @@ class TentacleDLC3Cine extends GameCinematic {
         }
         arg0Hero.dir = -1;
     }, 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
-        this.cm.__add(__anon_16335, 400, null);
-        this.cm.__add(() -> this.tentacle.spr.get_anim().play("hey", null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_move1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_16338, 1000, null);
-        this.cm.__add(() -> this.tentacle.spr.get_anim().play("give", null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_move2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_16341, 500, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 400, null);
+        this.cm.__add(function(): Void {
+        this.tentacle.spr.get_anim().play("hey", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_move1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.tentacle.spr.get_anim().play("give", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_move2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         if (this.note != null) {
-            this.cm.__add(() -> this.note.show(), 0, null);
-            this.cm.__add(() -> pr.Game.ME.user.story.setNpcProgress(NpcId.Fisherfish, 1), 0, null);
+            this.cm.__add(function(): Void {
+        this.note.show();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.user.story.setNpcProgress(NpcId.Fisherfish, 1);
+    }, 0, null);
         }
         if (bringKey) {
-            this.cm.__add(() -> this.dropKey(), 0, null);
+            this.cm.__add(function(): Void {
+        this.dropKey();
+    }, 0, null);
         }
-        this.cm.__add(() -> this.itemsGiven = true, 0, null);
-        this.cm.__add(__anon_16346, 200, null);
-        this.cm.__add(() -> this.tentacle.spr.get_anim().play("leave", null, null).stopOnLastFrame(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_move3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_16349, 1000, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.itemsGiven = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        this.tentacle.spr.get_anim().play("leave", null, null).stopOnLastFrame();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_fisherman_tentacle_move3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         this.onSkip = this.onSkipCine;
     }
 
@@ -100,30 +169,12 @@ class TentacleDLC3Cine extends GameCinematic {
         e.dy = -0.2;
     }
 
-    public static function __anon_16320(): Void {
-    }
 
-    public static function __anon_16323(): Void {
-    }
 
-    public static function __anon_16325(): Void {
-    }
 
-    public static function __anon_16331(): Void {
-    }
 
-    public static function __anon_16335(): Void {
-    }
 
-    public static function __anon_16338(): Void {
-    }
 
-    public static function __anon_16341(): Void {
-    }
 
-    public static function __anon_16346(): Void {
-    }
 
-    public static function __anon_16349(): Void {
-    }
 }

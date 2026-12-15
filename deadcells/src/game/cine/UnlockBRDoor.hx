@@ -19,23 +19,38 @@ class UnlockBRDoor extends GameCinematic {
             return;
         }
         this.cm.__beginNewQueue();
-        this.cm.__add(__anon_16620, 2000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(door, null), 0, null);
-        this.cm.__add(__anon_16622, 1000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6), 0, null);
-        this.cm.__add(() -> door.open(), 0, null);
-        this.cm.__add(__anon_16625, 1500, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.user.userStats.bossRushData.newGameMode = null, 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(door, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        door.open();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.user.userStats.bossRushData.newGameMode = null;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_16620(): Void {
-    }
 
-    public static function __anon_16622(): Void {
-    }
 
-    public static function __anon_16625(): Void {
-    }
 }

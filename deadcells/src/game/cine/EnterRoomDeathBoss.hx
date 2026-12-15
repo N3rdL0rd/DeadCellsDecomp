@@ -14,25 +14,10 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-enum __ClosureCtx_6270_EnterRoomDeathBoss {
-    Ctx(arg0: pr.Game, arg1: Text);
-}
 
-enum __ClosureCtx_6328_EnterRoomDeathBoss {
-    Ctx(arg0: en.Hero, arg1: en.inter.door.BossDoor);
-}
 
-enum __ClosureCtx_6342 {
-    Ctx(arg0: HSprite, arg1: EnterRoomDeathBoss);
-}
 
-enum __ClosureCtx_6347 {
-    Ctx(arg0: en.mob.boss.death.Death, arg1: Int, arg2: EnterRoomDeathBoss);
-}
 
-enum __ClosureCtx_6352 {
-    Ctx(arg0: Text, arg1: EnterRoomDeathBoss);
-}
 
 class EnterRoomDeathBoss extends GameCinematic {
     public function new(hero: en.Hero) {
@@ -162,17 +147,41 @@ class EnterRoomDeathBoss extends GameCinematic {
             }
             var moveDestY: Int = var183.y + m.cy;
             this.cm.__beginNewQueue();
-            this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_death_intro.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
-            this.cm.__add(() -> boss.lookAt(hero), 0, null);
-            this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-            this.cm.__add(__anon_12124, 500, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo(moveDestX * 24, moveDestY * 24, null), 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_death_intro.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.lookAt(hero);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo(moveDestX * 24, moveDestY * 24, null);
+    }, 0, null);
             if (bossDoors.length > 0) {
                 for (e2 in bossDoors) {
-                    this.cm.__add((__anon_12126).bind(__ClosureCtx_6328_EnterRoomDeathBoss.Ctx(hero, e2)), 0, null);
+                    this.cm.__add(function(): Void {
+
+        e2.closeAndLock(function() {
+        if (e2.isMain) {
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+            hero.lookAt(e2);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+        }
+    });
+    
+        }, 0, null);
                 }
             }
-            this.cm.__add(__anon_12128, 1500, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
             this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         shadowSprBack.posChanged = true;
@@ -181,11 +190,40 @@ class EnterRoomDeathBoss extends GameCinematic {
         shadowSprBack.y = (moveDestY - 1.5) * 24.0;
         return;
     }, 0, null);
-            this.cm.__add(() -> shadowSprBack.set_visible(true), 0, null);
-            this.cm.__add((__anon_12131).bind(__ClosureCtx_6342.Ctx(shadowSprBack, this)), 0, null);
-            this.cm.__add(__anon_12134, 300, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.7, 0.7, 1.0), 0, null);
-            this.cm.__add(__anon_12136, 1000, null);
+            this.cm.__add(function(): Void {
+        shadowSprBack.set_visible(true);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var10: (Void -> Float);
+        var var12: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = this.tw;
+        var var9: (Void -> Dynamic) = () -> shadowSprBack.x;
+        if (var9 == null) {
+            var10 = null;
+        } else {
+            var10 = () -> cast(var9(), Float);
+        }
+        var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        shadowSprBack.posChanged = true;
+        shadowSprBack.x = cast(this_, Float);
+    };
+        var12 = var11;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.7, 0.7, 1.0);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
             this.cm.__add(function() {
         if (shadowSprBack != null && shadowSprBack.parent != null) {
             shadowSprBack.parent.removeChild(shadowSprBack);
@@ -199,24 +237,90 @@ class EnterRoomDeathBoss extends GameCinematic {
         shadowSprFront.y = moveDestY * 24;
         return;
     }, 0, null);
-            this.cm.__add(() -> shadowSprFront.set_visible(true), 0, null);
-            this.cm.__add((__anon_12140).bind(__ClosureCtx_6342.Ctx(shadowSprFront, this)), 0, null);
-            this.cm.__add(__anon_12143, 300, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.5, 1.5, 0.7), 0, null);
-            this.cm.__add(__anon_12145, 1000, null);
+            this.cm.__add(function(): Void {
+        shadowSprFront.set_visible(true);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var10: (Void -> Float);
+        var var12: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = this.tw;
+        var var9: (Void -> Dynamic) = () -> shadowSprFront.x;
+        if (var9 == null) {
+            var10 = null;
+        } else {
+            var10 = () -> cast(var9(), Float);
+        }
+        var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        shadowSprFront.posChanged = true;
+        shadowSprFront.x = cast(this_, Float);
+    };
+        var12 = var11;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.5, 1.5, 0.7);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
             this.cm.__add(function() {
         if (shadowSprFront != null && shadowSprFront.parent != null) {
             shadowSprFront.parent.removeChild(shadowSprFront);
         }
     }, 0, null);
-            this.cm.__add((__anon_12147).bind(__ClosureCtx_6347.Ctx(boss, moveDestX, this)), 0, null);
-            this.cm.__add(() -> boss.move.goto(moveDestX, boss.cy), 0, null);
-            this.cm.__add(() -> boss.move.speed = 7.0, 0, null);
-            this.cm.__add(() -> boss.spr.get_anim().play("walk", null, null).loop(null), 0, null);
-            this.cm.__add(__anon_12152, 0, "targetReached");
-            this.cm.__add(__anon_12153, 100, null);
-            this.cm.__add(() -> boss.spr.get_anim().play("taunt_start", null, null).play("taunt_loop", 99999, true), 0, null);
-            this.cm.__add((__anon_12155).bind(__ClosureCtx_6352.Ctx(nameBossTxt, this)), 0, null);
+            this.cm.__add(function(): Void {
+
+        boss.get_mvFly().onTargetReached = function() {
+        boss.setPosPixel(moveDestX * 24, (boss.cy + boss.yr) * 24.0);
+        boss.resetMove();
+        this.cm.signal("targetReached");
+    };
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.move.goto(moveDestX, boss.cy);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.move.speed = 7.0;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.spr.get_anim().play("walk", null, null).loop(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "targetReached");
+            this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+            this.cm.__add(function(): Void {
+        boss.spr.get_anim().play("taunt_start", null, null).play("taunt_loop", 99999, true);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+    
+        }, 0, null);
             if (boss._infos == null) {
                 boss._infos = Data.mob.byId.get(boss.type);
             }
@@ -233,23 +337,67 @@ class EnterRoomDeathBoss extends GameCinematic {
         var1.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
-            this.cm.__add(__anon_12159, 500, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
             if (game.isScoring()) {
-                this.cm.__add(__anon_12160, 500, null);
-                this.cm.__add(() -> this.triggerEliteScoring(), 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+                this.cm.__add(function(): Void {
+        this.triggerEliteScoring();
+    }, 0, null);
             }
-            this.cm.__add(__anon_12162, 1500, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
             for (e1 in forceFields) {
-                this.cm.__add(() -> e1.close(null), 0, null);
+                this.cm.__add(function(): Void {
+        e1.close(null);
+    }, 0, null);
             }
-            this.cm.__add(__anon_12164, 500, null);
-            this.cm.__add(() -> hero.lookAt(boss), 0, null);
-            this.cm.__add(() -> boss.spr.get_anim().stopWithStateAnims(), 0, null);
-            this.cm.__add((__anon_12167).bind(__ClosureCtx_6270_EnterRoomDeathBoss.Ctx(game, nameBossTxt)), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, false), 0, null);
-            this.cm.__add(() -> HUD.ME.show(null), 0, null);
-            this.cm.__add(() -> boss.setNemesisTarget(hero), 0, null);
-            this.cm.__add(() -> boss.unlockAi(), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        hero.lookAt(boss);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        _tween.end(nameBossTxt.remove);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, false);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.setNemesisTarget(hero);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        boss.unlockAi();
+    }, 0, null);
             this.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -261,12 +409,20 @@ class EnterRoomDeathBoss extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_12176).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-            this.cm.__add(() -> boss.setReady(), 0, null);
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+        boss.setReady();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         }
     }
 
@@ -278,130 +434,22 @@ class EnterRoomDeathBoss extends GameCinematic {
         }
     }
 
-    public static function __anon_12124(): Void {
-    }
 
-    public static function __anon_12126(hero: __ClosureCtx_6328_EnterRoomDeathBoss): Void {
-        (switch (hero) { case __ClosureCtx_6328_EnterRoomDeathBoss.Ctx(_, __param): __param; }).closeAndLock(function() {
-        if ((switch (hero) { case __ClosureCtx_6328_EnterRoomDeathBoss.Ctx(_, __param): __param; }).isMain) {
-            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            (switch (hero) { case __ClosureCtx_6328_EnterRoomDeathBoss.Ctx(__param, _): __param; }).lookAt((switch (hero) { case __ClosureCtx_6328_EnterRoomDeathBoss.Ctx(_, __param): __param; }));
-            pr.Game.ME.curLevel.fx.attackAnnounce((switch (hero) { case __ClosureCtx_6328_EnterRoomDeathBoss.Ctx(__param, _): __param; }));
-        }
-    });
-    }
 
-    public static function __anon_12128(): Void {
-    }
 
-    public static function __anon_12131(shadowSprBack: __ClosureCtx_6342): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = (switch (shadowSprBack) { case __ClosureCtx_6342.Ctx(_, __param): __param; }).tw;
-        var var9: (Void -> Dynamic) = () -> (switch (shadowSprBack) { case __ClosureCtx_6342.Ctx(__param, _): __param; }).x;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        (switch (shadowSprBack) { case __ClosureCtx_6342.Ctx(__param, _): __param; }).posChanged = true;
-        (switch (shadowSprBack) { case __ClosureCtx_6342.Ctx(__param, _): __param; }).x = cast(this_, Float);
-    };
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
-    }
 
-    public static function __anon_12134(): Void {
-    }
 
-    public static function __anon_12136(): Void {
-    }
 
-    public static function __anon_12140(shadowSprFront: __ClosureCtx_6342): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = (switch (shadowSprFront) { case __ClosureCtx_6342.Ctx(_, __param): __param; }).tw;
-        var var9: (Void -> Dynamic) = () -> (switch (shadowSprFront) { case __ClosureCtx_6342.Ctx(__param, _): __param; }).x;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        (switch (shadowSprFront) { case __ClosureCtx_6342.Ctx(__param, _): __param; }).posChanged = true;
-        (switch (shadowSprFront) { case __ClosureCtx_6342.Ctx(__param, _): __param; }).x = cast(this_, Float);
-    };
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
-    }
 
-    public static function __anon_12143(): Void {
-    }
 
-    public static function __anon_12145(): Void {
-    }
 
-    public static function __anon_12147(boss: __ClosureCtx_6347): Void {
-        (switch (boss) { case __ClosureCtx_6347.Ctx(__param, _, _): __param; }).get_mvFly().onTargetReached = function() {
-        (switch (boss) { case __ClosureCtx_6347.Ctx(__param, _, _): __param; }).setPosPixel((switch (boss) { case __ClosureCtx_6347.Ctx(_, __param, _): __param; }) * 24, ((switch (boss) { case __ClosureCtx_6347.Ctx(__param, _, _): __param; }).cy + (switch (boss) { case __ClosureCtx_6347.Ctx(__param, _, _): __param; }).yr) * 24.0);
-        (switch (boss) { case __ClosureCtx_6347.Ctx(__param, _, _): __param; }).resetMove();
-        (switch (boss) { case __ClosureCtx_6347.Ctx(_, _, __param): __param; }).cm.signal("targetReached");
-    };
-    }
 
-    public static function __anon_12152(): Void {
-    }
 
-    public static function __anon_12153(): Void {
-    }
 
-    public static function __anon_12155(nameBossTxt: __ClosureCtx_6352): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_6352.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_6352.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_6352.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-    }
 
-    public static function __anon_12159(): Void {
-    }
 
-    public static function __anon_12160(): Void {
-    }
 
-    public static function __anon_12162(): Void {
-    }
 
-    public static function __anon_12164(): Void {
-    }
 
-    public static function __anon_12167(game: __ClosureCtx_6270_EnterRoomDeathBoss): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6270_EnterRoomDeathBoss.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6270_EnterRoomDeathBoss.Ctx(_, __param): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (nameBossTxt) -> (switch (game) { case __ClosureCtx_6270_EnterRoomDeathBoss.Ctx(_, __param): __param; }).alpha = cast(nameBossTxt, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
-        _tween.end((switch (game) { case __ClosureCtx_6270_EnterRoomDeathBoss.Ctx(_, __param): __param; }).remove);
-    }
 
-    public static function __anon_12176(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 }

@@ -102,10 +102,19 @@ class GiantEscape extends GameCinematic {
         head2.y = this.diveZone.yMin + (diveZone2.yMax - diveZone2.yMin);
         this.headTargetY = this.head.y + 144.0;
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
-        this.cm.__add(() -> this.hero.say(Lang.t.get("La vache, il y est pas allé de main morte.", null), null, null, null), 0, null);
-        this.cm.__add(__anon_13727, 0, "");
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(Lang.t.get("La vache, il y est pas allé de main morte.", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null);
+    }, 0, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -131,10 +140,19 @@ class GiantEscape extends GameCinematic {
         var arg0Hero2: en.Hero = this.hero;
         curLevelLAudio.playEventAt(loadCache2, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 3.0), 0, null);
-        this.cm.__add(__anon_13734, 2000, null);
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 3.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function postUpdate(): Void {
@@ -206,9 +224,5 @@ class GiantEscape extends GameCinematic {
         pr.Game.ME.user.story.counters.set("sawGiantDisapeared", 1);
     }
 
-    public static function __anon_13727(): Void {
-    }
 
-    public static function __anon_13734(): Void {
-    }
 }

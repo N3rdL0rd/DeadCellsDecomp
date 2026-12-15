@@ -49,18 +49,53 @@ class SubTeleportation extends GameCinematic {
             hero.setPosCase(teleporterCx + var103, teleporter.cy, null, null);
         }
         this.cm.__beginNewQueue();
-        this.cm.__add((__anon_16113).bind(__ClosureCtx_6970.Ctx(hero, teleporter, this)), 0, null);
-        this.cm.__add(__anon_16115, 0, "");
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_16117, 200, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.stopTracking(), 0, null);
+        this.cm.__add(function(): Void {
+
+        var var8: Int;
+        var var40: Int;
+        var var2: cine.SubTeleportation = this;
+        var var3: en.Hero = hero;
+        var var18: Float = (teleporter.cx + teleporter.xr) * 24.0;
+        if (hero == null) {
+            var8 = teleporter.dir;
+        } else {
+            var var25: Float = teleporter.cx + teleporter.xr;
+            var8 = ((hero.cx + hero.xr) * 24.0 < var25 * 24.0 ? -1 : 1);
+        }
+        var var37: Float = var18 + 15 * var8;
+        if (teleporter == null) {
+            var40 = hero.dir;
+        } else {
+            var var46: Float = hero.cx + hero.xr;
+            var40 = ((teleporter.cx + teleporter.xr) * 24.0 < var46 * 24.0 ? -1 : 1);
+        }
+        var2.heroWalkUntil(var3, var37, var40, () -> this.cm.signal(null));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.stopTracking();
+    }, 0, null);
         this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 1.4;
         }
     }, 0, null);
-        this.cm.__add(__anon_16120, 500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
@@ -84,10 +119,18 @@ class SubTeleportation extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().suspend(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().suspend();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null);
+    }, 0, null);
         this.cm.__add(() -> {
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var var20: Float = hero.cx + hero.xr;
@@ -98,9 +141,17 @@ class SubTeleportation extends GameCinematic {
         curLevelFx.entityTeleport(var20 * 24.0, var33, var39, var44 - var47, c);
         return;
     }, 0, null);
-        this.cm.__add((__anon_16127).bind(__ClosureCtx_6844.Ctx(hero, t, xOff)), 0, null);
-        this.cm.__add(() -> hero.onTeleportation(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, true), 0, null);
+        this.cm.__add(function(): Void {
+
+        hero.setPosCase(t.cx + xOff, t.cy, null, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.onTeleportation();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, true);
+    }, 0, null);
         this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.x -= Math.cos(tang) * 100.0;
@@ -111,64 +162,53 @@ class SubTeleportation extends GameCinematic {
         curLevelViewport.y -= Math.sin(tang) * 100.0;
         return;
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.5, 1.0, 1.0), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.5, 1.0, 1.0);
+    }, 0, null);
         if (onComplete != null) {
-            this.cm.__add(() -> onComplete(), 0, null);
+            this.cm.__add(function(): Void {
+        onComplete();
+    }, 0, null);
         }
-        this.cm.__add(__anon_16134, 200, null);
-        this.cm.__add(() -> hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23), 0, null);
-        this.cm.__add(__anon_16136, 150, null);
-        this.cm.__add(() -> hero.spr.get_anim().unsuspend(), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add(() -> hero.disableRepellingForS(1.0, true), 0, null);
-        this.cm.__add(__anon_16140, 50, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().unsuspend();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.disableRepellingForS(1.0, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 50, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         if (onEnd != null) {
-            this.cm.__add(() -> onEnd(), 0, null);
+            this.cm.__add(function(): Void {
+        onEnd();
+    }, 0, null);
         }
     }
 
-    public static function __anon_16113(hero: __ClosureCtx_6970): Void {
-        var var8: Int;
-        var var40: Int;
-        var var2: cine.SubTeleportation = (switch (hero) { case __ClosureCtx_6970.Ctx(_, _, __param): __param; });
-        var var3: en.Hero = (switch (hero) { case __ClosureCtx_6970.Ctx(__param, _, _): __param; });
-        var var18: Float = ((switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }).xr) * 24.0;
-        if ((switch (hero) { case __ClosureCtx_6970.Ctx(__param, _, _): __param; }) == null) {
-            var8 = (switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }).dir;
-        } else {
-            var var25: Float = (switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }).xr;
-            var8 = (((switch (hero) { case __ClosureCtx_6970.Ctx(__param, _, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6970.Ctx(__param, _, _): __param; }).xr) * 24.0 < var25 * 24.0 ? -1 : 1);
-        }
-        var var37: Float = var18 + 15 * var8;
-        if ((switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }) == null) {
-            var40 = (switch (hero) { case __ClosureCtx_6970.Ctx(__param, _, _): __param; }).dir;
-        } else {
-            var var46: Float = (switch (hero) { case __ClosureCtx_6970.Ctx(__param, _, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6970.Ctx(__param, _, _): __param; }).xr;
-            var40 = (((switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6970.Ctx(_, __param, _): __param; }).xr) * 24.0 < var46 * 24.0 ? -1 : 1);
-        }
-        var2.heroWalkUntil(var3, var37, var40, () -> (switch (hero) { case __ClosureCtx_6970.Ctx(_, _, __param): __param; }).cm.signal(null));
-    }
 
-    public static function __anon_16115(): Void {
-    }
 
-    public static function __anon_16117(): Void {
-    }
 
-    public static function __anon_16120(): Void {
-    }
 
-    public static function __anon_16127(hero: __ClosureCtx_6844): Void {
-        (switch (hero) { case __ClosureCtx_6844.Ctx(__param, _, _): __param; }).setPosCase((switch (hero) { case __ClosureCtx_6844.Ctx(_, __param, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6844.Ctx(_, _, __param): __param; }), (switch (hero) { case __ClosureCtx_6844.Ctx(_, __param, _): __param; }).cy, null, null);
-    }
 
-    public static function __anon_16134(): Void {
-    }
 
-    public static function __anon_16136(): Void {
-    }
 
-    public static function __anon_16140(): Void {
-    }
 }

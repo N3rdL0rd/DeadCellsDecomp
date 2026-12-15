@@ -10,13 +10,7 @@ import libs.misc.Tweenie.Tween;
 import ui.LogManager;
 import ui.icon.Icon;
 
-enum __ClosureCtx_7066 {
-    Ctx(arg0: en.Hero, arg1: TwitchUpItemFound);
-}
 
-enum __ClosureCtx_7070 {
-    Ctx(arg0: en.Hero, arg1: Int, arg2: TwitchUpItemFound);
-}
 
 class TwitchUpItemFound extends GameCinematic {
     public var icon: Icon;
@@ -69,8 +63,13 @@ class TwitchUpItemFound extends GameCinematic {
             e.visible = false;
         }
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null), 0, null);
-        this.cm.__add(__anon_16569, 0, "walk");
+        this.cm.__add(function(): Void {
+        this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "walk");
         this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("idleCastA", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -79,16 +78,64 @@ class TwitchUpItemFound extends GameCinematic {
         play2.stopOnLastFrame();
     }, 0, null);
         if (!fromShrine) {
-            this.cm.__add((__anon_16571).bind(__ClosureCtx_7066.Ctx(hero, this)), 0, null);
-            this.cm.__add((__anon_16574).bind(__ClosureCtx_7070.Ctx(hero, ih, this)), 0, null);
-        }
-        this.cm.__add(__anon_16577, 320, null);
-        if (fromShrine) {
-            this.cm.__add(() -> (cast e : en.inter.UpgradeShrine).breakIt(), 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> this.icon.x;
+        if (var4 == null) {
+            var5 = null;
         } else {
-            this.cm.__add(() -> e.destroy(), 0, null);
+            var5 = () -> cast(var4(), Float);
         }
-        this.cm.__add(__anon_16580, 100, null);
+        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        var icon2: Icon = this.icon;
+        icon2.posChanged = true;
+        icon2.x = cast(this_, Float);
+    };
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> this.icon.y;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = function(ih_cap: Dynamic) {
+        var icon2: Icon = this.icon;
+        icon2.posChanged = true;
+        icon2.y = cast(ih_cap, Float);
+    };
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, null, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
+    
+        }, 0, null);
+        }
+        this.cm.__add(function(): Void {
+
+    
+        }, 320, null);
+        if (fromShrine) {
+            this.cm.__add(function(): Void {
+        (cast e : en.inter.UpgradeShrine).breakIt();
+    }, 0, null);
+        } else {
+            this.cm.__add(function(): Void {
+        e.destroy();
+    }, 0, null);
+        }
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
         this.cm.__add(function() {
         var var15: String;
         var var14: String = "";
@@ -237,22 +284,54 @@ class TwitchUpItemFound extends GameCinematic {
         }
         log2.twitch(var14, null, null, var30);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_power.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c), 0, null);
-        this.cm.__add(() -> this.icon.set_visible(false), 0, null);
-        this.cm.__add(__anon_16585, 100, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1), 0, null);
-        this.cm.__add(__anon_16588, 100, null);
-        this.cm.__add(() -> HUD.ME.show(null), 0, null);
-        this.cm.__add(() -> this.hideBars(null), 0, null);
-        this.cm.__add(__anon_16591, 250, null);
-        this.cm.__add(() -> hero.applyItemPickEffect(e, item), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_power.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.icon.set_visible(false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hideBars(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 250, null);
+        this.cm.__add(function(): Void {
+        hero.applyItemPickEffect(e, item);
+    }, 0, null);
         if (onComplete != null) {
-            this.cm.__add(() -> onComplete(true), 0, null);
+            this.cm.__add(function(): Void {
+        onComplete(true);
+    }, 0, null);
         }
-        this.cm.__add(__anon_16594, 150, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function onDispose(): Void {
@@ -264,70 +343,14 @@ class TwitchUpItemFound extends GameCinematic {
         this.icon = null;
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 
-    public static function __anon_16569(): Void {
-    }
 
-    public static function __anon_16571(hero: __ClosureCtx_7066): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (hero) { case __ClosureCtx_7066.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (hero) { case __ClosureCtx_7066.Ctx(_, __param): __param; }).icon.x;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        var icon2: Icon = (switch (hero) { case __ClosureCtx_7066.Ctx(_, __param): __param; }).icon;
-        icon2.posChanged = true;
-        icon2.x = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, ((switch (hero) { case __ClosureCtx_7066.Ctx(__param, _): __param; }).cx + (switch (hero) { case __ClosureCtx_7066.Ctx(__param, _): __param; }).xr) * 24.0 + (switch (hero) { case __ClosureCtx_7066.Ctx(__param, _): __param; }).dir * 25, TType.TEaseIn, 250.0);
-    }
 
-    public static function __anon_16574(hero: __ClosureCtx_7070): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (hero) { case __ClosureCtx_7070.Ctx(_, _, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (hero) { case __ClosureCtx_7070.Ctx(_, _, __param): __param; }).icon.y;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = function(ih: Dynamic) {
-        var icon2: Icon = (switch (hero) { case __ClosureCtx_7070.Ctx(_, _, __param): __param; }).icon;
-        icon2.posChanged = true;
-        icon2.y = cast(ih, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, ((switch (hero) { case __ClosureCtx_7070.Ctx(__param, _, _): __param; }).cy + (switch (hero) { case __ClosureCtx_7070.Ctx(__param, _, _): __param; }).yr) * 24.0 - 25.0 - (switch (hero) { case __ClosureCtx_7070.Ctx(_, __param, _): __param; }) * 0.5, TType.TEaseIn, 100.0);
-    }
 
-    public static function __anon_16577(): Void {
-    }
 
-    public static function __anon_16580(): Void {
-    }
 
-    public static function __anon_16585(): Void {
-    }
 
-    public static function __anon_16588(): Void {
-    }
 
-    public static function __anon_16591(): Void {
-    }
 
-    public static function __anon_16594(): Void {
-    }
 }

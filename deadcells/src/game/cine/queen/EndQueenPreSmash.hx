@@ -21,7 +21,10 @@ class EndQueenPreSmash extends GameCinematic {
         var arg0Queen: en.mob.boss.Queen = this.queen;
         this.walkUntil(this.hero, (arg0Queen.cx + arg0Queen.xr) * 24.0 + 24 * this.queen.dir * 2, null, 0.15, true, 2.0, null);
     }, 0, null);
-        this.cm.__add(__anon_18030, 0, "walk");
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "walk");
         this.cm.__add(function() {
         var var5: Int;
         var arg0Hero: en.Hero = this.hero;
@@ -38,12 +41,26 @@ class EndQueenPreSmash extends GameCinematic {
         }
         arg0Hero.dir = var20;
     }, 0, null);
-        this.cm.__add(() -> lt.show(), 0, null);
-        this.cm.__add(() -> lt.setDelayS(1.5), 0, null);
-        this.cm.__add(__anon_18034, 1500, null);
-        this.cm.__add(__anon_18035, 0, "");
-        this.cm.__add(() -> lt.hide(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        lt.show();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        lt.setDelayS(1.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        lt.hide();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         this.onDisposeCb = function() {
         this.queen.ambiantChannel.stop();
         this.disableBars();
@@ -52,12 +69,6 @@ class EndQueenPreSmash extends GameCinematic {
     };
     }
 
-    public static function __anon_18030(): Void {
-    }
 
-    public static function __anon_18034(): Void {
-    }
 
-    public static function __anon_18035(): Void {
-    }
 }

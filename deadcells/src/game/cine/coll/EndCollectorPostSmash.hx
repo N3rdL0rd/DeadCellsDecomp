@@ -129,40 +129,162 @@ class EndCollectorPostSmash extends GameCinematic {
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
         pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_dissolve_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> !this.destroyed, true, (chan) -> chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05));
         this.cm.__beginNewQueue();
-        this.cm.__add(__anon_16900, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, true), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null), 0, null);
-        this.cm.__add(__anon_16905, 2000, null);
-        this.cm.__add(() -> this.hero.say(GetText.inlineL113(Lang.t, "C'est enfin terminé... Quel gâchis !", null), null, null, null), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(__anon_16908, 1000, null);
-        this.cm.__add(__anon_16909, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.dissolutionLevel = 1, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = curLevelViewport.tw;
+        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
+        var10 = var9;
+        tw2.create_(var8, var10, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(GetText.inlineL113(Lang.t, "C'est enfin terminé... Quel gâchis !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.dissolutionLevel = 1;
+    }, 0, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
         this.walkUntil(this.hero, (arg0Hero.cx + arg0Hero.xr) * 24.0 + 120 * -this.hero.dir, null, 0.15, true, 2.0, null);
     }, 0, null);
-        this.cm.__add(__anon_16913, 0, "walk");
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
-        this.cm.__add(__anon_16915, 500, null);
-        this.cm.__add(() -> this.hero.say(GetText.inlineL113(Lang.t, "Le remède...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16917, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("lookAtHimself", null, null), 0, null);
-        this.cm.__add(() -> this.dissolutionLevel = 5, 0, null);
-        this.cm.__add(__anon_16921, 2500, null);
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.hero.say(GetText.inlineL113(Lang.t, "On dirait qu'il fonctionne.", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16924, 0, "");
-        this.cm.__add(() -> this.dissolutionLevel = 10, 0, null);
-        this.cm.__add(() -> this.hero.say(GetText.inlineL113(Lang.t, "Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16927, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(__anon_16929, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("idleKnee", null, null).play("knee", 99999, true), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5), 350, null), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "walk");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(GetText.inlineL113(Lang.t, "Le remède...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("lookAtHimself", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.dissolutionLevel = 5;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2500, null);
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(GetText.inlineL113(Lang.t, "On dirait qu'il fonctionne.", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.dissolutionLevel = 10;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(GetText.inlineL113(Lang.t, "Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var49: CdInst;
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var var6: Null<Float> = 0.2;
+        if (var6 == null) {
+            var6 = cast -1;
+        }
+        curLevelViewport.customSlowSpeed = cast(var6, Float);
+        var cd2: Cooldown = curLevelViewport.cd;
+        var var32: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
+        var var14: CdInst = cd2._getCdObject(159383552);
+        if (var14 == null || var32 >= var14.frames || !false) {
+            if (var32 <= 0.0) {
+                if (var14 != null) {
+                    cd2.cdList.remove(var14);
+                    var14.frames = 0.0;
+                    var14.cb = null;
+                    cd2.fastCheck.remove(var14.k);
+                }
+            } else {
+                cd2.fastCheck.set(159383552, true);
+                if (var14 != null) {
+                    var14.frames = var32;
+                } else {
+                    cd2.cdList.push(new CdInst(159383552, var32));
+                }
+            }
+            if (null != null) {
+                if (var32 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var49 = cd2._getCdObject(159383552);
+                    if (var49 == null) {
+                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
+                    }
+                    var49.cb = null;
+                }
+            }
+        }
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("idleKnee", null, null).play("knee", 99999, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5), 350, null);
+    }, 0, null);
         this.cm.__add(function() {
         var arg0RayOfLight: HSprite = this.rayOfLight;
         var arg0Hero: en.Hero = this.hero;
@@ -173,14 +295,62 @@ class EndCollectorPostSmash extends GameCinematic {
         arg0RayOfLight.posChanged = true;
         arg0RayOfLight.y = (arg0Hero2.cy + arg0Hero2.yr) * 24.0;
     }, 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_16936).bind(this), 350, null), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_16940).bind(this), 350, null), 0, null);
-        this.cm.__add(__anon_16943, 1500, null);
-        this.cm.__add(() -> this.dissolutionLevel = 25, 0, null);
-        this.cm.__add(() -> this.hero.say(GetText.inlineL113(Lang.t, "Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix.", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16946, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.dissolutionLevel = 100, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var var7: (Void -> Float);
+        var var9: ((Float) -> Void);
+        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
+        var var6: (Void -> Dynamic) = () -> (this).rayOfLight.alpha;
+        if (var6 == null) {
+            var7 = null;
+        } else {
+            var7 = () -> cast(var6(), Float);
+        }
+        var var8: ((Dynamic) -> Void) = (_setV) -> (this).rayOfLight.alpha = cast(_setV, Float);
+        var9 = var8;
+        var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 0.75, cast 1000);
+    
+        }, 350, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var var7: (Void -> Float);
+        var var9: ((Float) -> Void);
+        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
+        var var6: (Void -> Dynamic) = () -> (this).blackBg.alpha;
+        if (var6 == null) {
+            var7 = null;
+        } else {
+            var7 = () -> cast(var6(), Float);
+        }
+        var var8: ((Dynamic) -> Void) = (_setV) -> (this).blackBg.alpha = cast(_setV, Float);
+        var9 = var8;
+        var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 1.0, cast 1000);
+    
+        }, 350, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        this.dissolutionLevel = 25;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(GetText.inlineL113(Lang.t, "Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix.", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.dissolutionLevel = 100;
+    }, 0, null);
         this.cm.__add(function() {
         var var6: Float;
         var var36: Float;
@@ -211,16 +381,55 @@ class EndCollectorPostSmash extends GameCinematic {
         this.consumeFx = new Consume(this.deadHero, false);
         this.consumeFx.consume(tool.ConsumeDir.Down, 12, 1.5, 4.0);
     }, 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_16951).bind(this), 500, null), 0, null);
-        this.cm.__add(__anon_16952, 1500, null);
-        this.cm.__add(() -> this.hero.say(GetText.inlineL113(Lang.t, "Adieu !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16954, 1500, null);
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> this.dissolutionLevel = 0, 0, null);
-        this.cm.__add(__anon_16957, 3000, null);
-        this.cm.__add(() -> this.hom.say(GetText.inlineL113(Lang.t, "...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_16959, 0, "");
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hom, null), 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var homunculus: en.Homunculus = new en.Homunculus(pr.Game.ME.curLevel, (this).hero.cx, (this).hero.cy, true, false, null);
+        homunculus.init();
+        (this).hom = homunculus;
+        var arg0Hero2: en.Hero = (this).hero;
+        var arg0Hero: en.Hero = (this).hero;
+        (this).hom.setPosPixel((arg0Hero2.cx + arg0Hero2.xr) * 24.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - 1.0);
+        var arg0Hom: en.Homunculus = (this).hom;
+        var var35: Int = ((this).hero.dir >= 0 ? 1 : -1);
+        if (arg0Hom.onDirChange != null && arg0Hom.dir != var35) {
+            arg0Hom.onDirChange(var35);
+        }
+        arg0Hom.dir = var35;
+    
+        }, 500, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        this.hero.say(GetText.inlineL113(Lang.t, "Adieu !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.dissolutionLevel = 0;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 3000, null);
+        this.cm.__add(function(): Void {
+        this.hom.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hom, null);
+    }, 0, null);
         this.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -249,19 +458,93 @@ class EndCollectorPostSmash extends GameCinematic {
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 0.0, 300.0);
     }, 0, null);
-        this.cm.__add(() -> this.hom.say(GetText.inlineL113(Lang.t, "...Et bien quoi ??? Ça ne marche pas ?!", null), null, null, null), 0, null);
-        this.cm.__add(() -> Audio.ME.stopMusic(null), 0, null);
-        this.cm.__add(__anon_16969, 0, "");
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
+        this.cm.__add(function(): Void {
+        this.hom.say(GetText.inlineL113(Lang.t, "...Et bien quoi ??? Ça ne marche pas ?!", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        Audio.ME.stopMusic(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
         this.cm.__add(function() {
         var arg0Hom: en.Homunculus = this.hom;
         this.walkUntil(this.hom, (arg0Hom.cx + arg0Hom.xr) * 24.0 + 120.0, null, 0.1, true, 2.0, null);
     }, 0, null);
-        this.cm.__add(() -> this.cm.__addParallel((__anon_16973).bind(this), 500, null), 0, null);
-        this.cm.__add(__anon_16976, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null), 0, null);
-        this.cm.__add(__anon_16978, 4000, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(function(): Void {
+
+        var var4: (Void -> Float);
+        var var6: ((Float) -> Void);
+        var arg0Tw: Tweenie = (this).tw;
+        var var3: (Void -> Dynamic) = () -> (this).endMask.alpha;
+        if (var3 == null) {
+            var4 = null;
+        } else {
+            var4 = () -> cast(var3(), Float);
+        }
+        var var5: ((Dynamic) -> Void) = (_setV) -> (this).endMask.alpha = cast(_setV, Float);
+        var6 = var5;
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, cast 3000);
+    
+        }, 500, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var49: CdInst;
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var var6: Null<Float> = 0.1;
+        if (var6 == null) {
+            var6 = cast -1;
+        }
+        curLevelViewport.customSlowSpeed = cast(var6, Float);
+        var cd2: Cooldown = curLevelViewport.cd;
+        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
+        var var14: CdInst = cd2._getCdObject(159383552);
+        if (var14 == null || var32 >= var14.frames || !false) {
+            if (var32 <= 0.0) {
+                if (var14 != null) {
+                    cd2.cdList.remove(var14);
+                    var14.frames = 0.0;
+                    var14.cb = null;
+                    cd2.fastCheck.remove(var14.k);
+                }
+            } else {
+                cd2.fastCheck.set(159383552, true);
+                if (var14 != null) {
+                    var14.frames = var32;
+                } else {
+                    cd2.cdList.push(new CdInst(159383552, var32));
+                }
+            }
+            if (null != null) {
+                if (var32 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var49 = cd2._getCdObject(159383552);
+                    if (var49 == null) {
+                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
+                    }
+                    var49.cb = null;
+                }
+            }
+        }
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 4000, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         this.onDisposeCb = function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
@@ -404,212 +687,27 @@ class EndCollectorPostSmash extends GameCinematic {
         }
     }
 
-    public static function __anon_16900(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
-    }
 
-    public static function __anon_16905(): Void {
-    }
 
-    public static function __anon_16908(): Void {
-    }
 
-    public static function __anon_16909(): Void {
-    }
 
-    public static function __anon_16913(): Void {
-    }
 
-    public static function __anon_16915(): Void {
-    }
 
-    public static function __anon_16917(): Void {
-    }
 
-    public static function __anon_16921(): Void {
-    }
 
-    public static function __anon_16924(): Void {
-    }
 
-    public static function __anon_16927(): Void {
-    }
 
-    public static function __anon_16929(): Void {
-        var var49: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var var6: Null<Float> = 0.2;
-        if (var6 == null) {
-            var6 = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
-    }
 
-    public static function __anon_16936(arg0: EndCollectorPostSmash): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var var6: (Void -> Dynamic) = () -> arg0.rayOfLight.alpha;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> arg0.rayOfLight.alpha = cast(_setV, Float);
-        var9 = var8;
-        var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 0.75, cast 1000);
-    }
 
-    public static function __anon_16940(arg0: EndCollectorPostSmash): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var var6: (Void -> Dynamic) = () -> arg0.blackBg.alpha;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> arg0.blackBg.alpha = cast(_setV, Float);
-        var9 = var8;
-        var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 1.0, cast 1000);
-    }
 
-    public static function __anon_16943(): Void {
-    }
 
-    public static function __anon_16946(): Void {
-    }
 
-    public static function __anon_16951(arg0: EndCollectorPostSmash): Void {
-        var homunculus: en.Homunculus = new en.Homunculus(pr.Game.ME.curLevel, arg0.hero.cx, arg0.hero.cy, true, false, null);
-        homunculus.init();
-        arg0.hom = homunculus;
-        var arg0Hero2: en.Hero = arg0.hero;
-        var arg0Hero: en.Hero = arg0.hero;
-        arg0.hom.setPosPixel((arg0Hero2.cx + arg0Hero2.xr) * 24.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - 1.0);
-        var arg0Hom: en.Homunculus = arg0.hom;
-        var var35: Int = (arg0.hero.dir >= 0 ? 1 : -1);
-        if (arg0Hom.onDirChange != null && arg0Hom.dir != var35) {
-            arg0Hom.onDirChange(var35);
-        }
-        arg0Hom.dir = var35;
-    }
 
-    public static function __anon_16952(): Void {
-    }
 
-    public static function __anon_16954(): Void {
-    }
 
-    public static function __anon_16957(): Void {
-    }
 
-    public static function __anon_16959(): Void {
-    }
 
-    public static function __anon_16969(): Void {
-    }
 
-    public static function __anon_16973(arg0: EndCollectorPostSmash): Void {
-        var var4: (Void -> Float);
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = arg0.tw;
-        var var3: (Void -> Dynamic) = () -> arg0.endMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> arg0.endMask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, cast 3000);
-    }
 
-    public static function __anon_16976(): Void {
-        var var49: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var var6: Null<Float> = 0.1;
-        if (var6 == null) {
-            var6 = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || var32 >= var14.frames || !false) {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
-    }
 
-    public static function __anon_16978(): Void {
-    }
 }

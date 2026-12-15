@@ -5,9 +5,6 @@ import ui.HUD;
 import libs.misc.Tweenie;
 import ui.CollectorPanel;
 
-enum __ClosureCtx_6767 {
-    Ctx(arg0: en.Hero, arg1: en.inter.npc.Collector, arg2: MeetCollector);
-}
 
 class MeetCollector extends GameCinematic {
     public var hero: en.Hero;
@@ -21,21 +18,59 @@ class MeetCollector extends GameCinematic {
         this.onSkip = this.onComplete;
         this.disableShowHUD = true;
         this.cm.__beginNewQueue();
-        this.cm.__add((__anon_14719).bind(__ClosureCtx_6767.Ctx(hero, coll, this)), 0, null);
-        this.cm.__add(() -> coll.lookAt(hero), 0, null);
-        this.cm.__add(__anon_14722, 0, "walk");
-        this.cm.__add(__anon_14723, 500, null);
-        this.cm.__add(() -> this.onResize(), 0, null);
-        this.cm.__add(() -> coll.say(Lang.t.get("Regardez qui voilà...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_14726, 0, "");
-        this.cm.__add(() -> coll.say(Lang.t.get("On m'appelle le Collecteur. Je suis ce qui se rapproche le plus d'un type fréquentable ici-bas.", null), null, null, null), 0, null);
-        this.cm.__add(__anon_14728, 0, "");
-        this.cm.__add(() -> coll.say(Lang.t.get("En échange des CELLULES trouvées sur tes ennemis, je peux t'obtenir quelques petites choses utiles...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_14730, 0, "");
-        this.cm.__add(() -> coll.say(Lang.t.get("Et si tu trouves des SCHEMAS, je te donnerai accès à des objets plus... expérimentaux, dirons-nous.", null), 5125663, null, null), 0, null);
-        this.cm.__add(__anon_14732, 0, "");
-        this.cm.__add(() -> this.onComplete(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+        this.heroWalkUntil(hero, (coll.cx + coll.xr) * 24.0 - 48.0, 1, () -> this.cm.signal("walk"));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        coll.lookAt(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "walk");
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.onResize();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        coll.say(Lang.t.get("Regardez qui voilà...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        coll.say(Lang.t.get("On m'appelle le Collecteur. Je suis ce qui se rapproche le plus d'un type fréquentable ici-bas.", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        coll.say(Lang.t.get("En échange des CELLULES trouvées sur tes ennemis, je peux t'obtenir quelques petites choses utiles...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        coll.say(Lang.t.get("Et si tu trouves des SCHEMAS, je te donnerai accès à des objets plus... expérimentaux, dirons-nous.", null), 5125663, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.onComplete();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public function onComplete(): Void {
@@ -59,25 +94,10 @@ class MeetCollector extends GameCinematic {
         new CollectorPanel(this.coll);
     }
 
-    public static function __anon_14719(hero: __ClosureCtx_6767): Void {
-        (switch (hero) { case __ClosureCtx_6767.Ctx(_, _, __param): __param; }).heroWalkUntil((switch (hero) { case __ClosureCtx_6767.Ctx(__param, _, _): __param; }), ((switch (hero) { case __ClosureCtx_6767.Ctx(_, __param, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6767.Ctx(_, __param, _): __param; }).xr) * 24.0 - 48.0, 1, () -> (switch (hero) { case __ClosureCtx_6767.Ctx(_, _, __param): __param; }).cm.signal("walk"));
-    }
 
-    public static function __anon_14722(): Void {
-    }
 
-    public static function __anon_14723(): Void {
-    }
 
-    public static function __anon_14726(): Void {
-    }
 
-    public static function __anon_14728(): Void {
-    }
 
-    public static function __anon_14730(): Void {
-    }
 
-    public static function __anon_14732(): Void {
-    }
 }

@@ -4,13 +4,7 @@ package cine.queen;
 import level.LevelMap;
 import libs.data.GetText;
 
-enum __ClosureCtx_7376 {
-    Ctx(arg0: en.mob.boss.Queen, arg1: QueenDefeated);
-}
 
-enum __ClosureCtx_7380 {
-    Ctx(arg0: en.mob.boss.Queen, arg1: String);
-}
 
 class QueenDefeated extends GameCinematic {
     public var hero: en.Hero;
@@ -37,36 +31,48 @@ class QueenDefeated extends GameCinematic {
             queen.dir = var58;
         }
         this.cm.__beginNewQueue();
-        this.cm.__add((__anon_18143).bind(__ClosureCtx_7376.Ctx(queen, this)), 0, null);
-        this.cm.__add(() -> this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.shakeS(0.1, 1.1, 3.0), 1600, null), 0, null);
-        this.cm.__add((__anon_18147).bind(__ClosureCtx_7376.Ctx(queen, this)), 0, null);
-        this.cm.__add(__anon_18149, 0, "anim");
-        this.cm.__add((__anon_18150).bind(__ClosureCtx_7380.Ctx(queen, dialogEnd)), 0, null);
-        this.cm.__add(__anon_18151, 3000, null);
-        this.cm.__add(() -> queen.closeSay(), 0, null);
-        this.cm.__add(__anon_18153, 500, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+        queen.spr.get_anim().play("idleDeathLoop", null, null).onEnd(() -> this.cm.signal("anim")).play("deathLoop", 99999, true);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null), 1600, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
+        this.cm.__add(function(): Void {
+
+        queen.say(dialogEnd, null, null, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 3000, null);
+        this.cm.__add(function(): Void {
+        queen.closeSay();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         this.onDisposeCb = _onEnd;
     }
 
-    public static function __anon_18143(queen: __ClosureCtx_7376): Void {
-        (switch (queen) { case __ClosureCtx_7376.Ctx(__param, _): __param; }).spr.get_anim().play("idleDeathLoop", null, null).onEnd(() -> (switch (queen) { case __ClosureCtx_7376.Ctx(_, __param): __param; }).cm.signal("anim")).play("deathLoop", 99999, true);
-    }
 
-    public static function __anon_18147(queen: __ClosureCtx_7376): Void {
-        (switch (queen) { case __ClosureCtx_7376.Ctx(_, __param): __param; }).cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (queen) { case __ClosureCtx_7376.Ctx(__param, _): __param; }).cx + (switch (queen) { case __ClosureCtx_7376.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (queen) { case __ClosureCtx_7376.Ctx(__param, _): __param; }).cy + (switch (queen) { case __ClosureCtx_7376.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (queen) { case __ClosureCtx_7376.Ctx(__param, _): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
-    public static function __anon_18149(): Void {
-    }
 
-    public static function __anon_18150(queen: __ClosureCtx_7380): Void {
-        (switch (queen) { case __ClosureCtx_7380.Ctx(__param, _): __param; }).say((switch (queen) { case __ClosureCtx_7380.Ctx(_, __param): __param; }), null, null, null);
-    }
 
-    public static function __anon_18151(): Void {
-    }
 
-    public static function __anon_18153(): Void {
-    }
 }

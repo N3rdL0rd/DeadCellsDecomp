@@ -29,9 +29,16 @@ class HeroDeathContinue extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, cast 2000);
     }, 0, null);
-            this.cm.__add(__anon_13921, 500, null);
-            this.cm.__add(() -> this.gameOverTitle(), 0, null);
-            this.cm.__add(() -> this.cm.__addParallel(() -> this.continueScreen(), 2000, null), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        this.gameOverTitle();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> this.continueScreen(), 2000, null);
+    }, 0, null);
         } else {
             this.cm.__add(function() {
         var var4: (Void -> Float);
@@ -47,20 +54,28 @@ class HeroDeathContinue extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.6, null, 500.0);
     }, 0, null);
-            this.cm.__add(() -> Boot.ME.slowMo(0.8, 0.25, true, false), 0, null);
+            this.cm.__add(function(): Void {
+        Boot.ME.slowMo(0.8, 0.25, true, false);
+    }, 0, null);
             this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
         pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
     }, 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null), 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+    }, 0, null);
             this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
         pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
     }, 0, null);
-            this.cm.__add(() -> this.corpse.startLethalFall(), 0, null);
-            this.cm.__add(() -> this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null), 0, null);
+            this.cm.__add(function(): Void {
+        this.corpse.startLethalFall();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null);
+    }, 0, null);
             this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -91,7 +106,9 @@ class HeroDeathContinue extends HeroDeathBase {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, null, cast 700);
     }, 0, null);
             }
-            this.cm.__add(() -> this.cm.__addParallel(() -> this.continueScreen(), 2000, null), 0, null);
+            this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> this.continueScreen(), 2000, null);
+    }, 0, null);
         }
     }
 
@@ -117,38 +134,59 @@ class HeroDeathContinue extends HeroDeathBase {
         }
         var _temp: Int = pr.Game.ME.curLevel.game.data.continueCount;
         Main.ME.launchGame(LaunchMode.LoadSave, null, null);
-        Main.ME.delayer.addS(null, () -> pr.Game.ME.curLevel.game.data.continueCount = _temp + 1, 1.0);
+        Main.ME.delayer.addS(null, function() {
+        pr.Game.ME.curLevel.game.data.continueCount = _temp + 1;
+    }, 1.0);
     }
 
     public function endGame(): Void {
         super.createHomunculus();
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this.corpse.consume(), 0, null);
-        gc.cm.__add(() -> Audio.ME.stopMusic(cast 4), 0, null);
-        gc.cm.__add(__anon_13948, 2000, null);
+        gc.cm.__add(function(): Void {
+        this.corpse.consume();
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+        Audio.ME.stopMusic(cast 4);
+    }, 0, null);
+        gc.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
         if (pr.Game.ME.serverStats != null) {
-            gc.cm.__add(() -> pr.Game.ME.updateServerStatsHistory(), 0, null);
-            gc.cm.__add(() -> pr.Game.ME.serverStats.endKind = "Death", 0, null);
+            gc.cm.__add(function(): Void {
+        pr.Game.ME.updateServerStatsHistory();
+    }, 0, null);
+            gc.cm.__add(function(): Void {
+        pr.Game.ME.serverStats.endKind = "Death";
+    }, 0, null);
         }
-        gc.cm.__add(() -> tool.ServerApi.sendStats(pr.Game.ME.user, pr.Game.ME.serverStats), 0, null);
+        gc.cm.__add(function(): Void {
+        tool.ServerApi.sendStats(pr.Game.ME.user, pr.Game.ME.serverStats);
+    }, 0, null);
         if (pr.Game.ME.isScoring()) {
-            gc.cm.__add(() -> this.endScoreMode(), 0, null);
+            gc.cm.__add(function(): Void {
+        this.endScoreMode();
+    }, 0, null);
         } else {
-            gc.cm.__add(() -> pr.Game.ME.user.endMainGame(), 0, null);
-            gc.cm.__add(() -> Main.ME.writeSave(), 0, null);
-            gc.cm.__add(() -> Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5), 0, null);
+            gc.cm.__add(function(): Void {
+        pr.Game.ME.user.endMainGame();
+    }, 0, null);
+            gc.cm.__add(function(): Void {
+        Main.ME.writeSave();
+    }, 0, null);
+            gc.cm.__add(function(): Void {
+        Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);
+    }, 0, null);
         }
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function(): Void {
+        gc.destroyed = true;
+    }, 0, null);
     }
 
     public override function onDispose(): Void {
         super.onDispose();
     }
 
-    public static function __anon_13921(): Void {
-    }
 
-    public static function __anon_13948(): Void {
-    }
 }

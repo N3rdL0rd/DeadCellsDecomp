@@ -3,9 +3,6 @@ package cine;
 
 import ui.HUD;
 
-enum __ClosureCtx_6450 {
-    Ctx(arg0: en.Hero, arg1: Entity, arg2: Float, arg3: ExitLevelWalk);
-}
 
 class ExitLevelWalk extends GameCinematic {
     public function new(game: pr.Game, hero: en.Hero, exit: Entity, to: String) {
@@ -19,25 +16,41 @@ class ExitLevelWalk extends GameCinematic {
             dest = Math.max((vpRect.xMin - 2) * 24, (exit.cx + exit.xr) * 24.0 - Viewport.NATIVE_WIDTH * 0.55);
         }
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
         if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
-            this.cm.__add(() -> Audio.ME.stopMusic(1.0), 0, null);
+            this.cm.__add(function(): Void {
+        Audio.ME.stopMusic(1.0);
+    }, 0, null);
         }
-        this.cm.__add(() -> hero.collisionMode = CollisionMode.IgnoreWalls, 0, null);
-        this.cm.__add(() -> hero._level.viewport.track(exit, null), 0, null);
-        this.cm.__add((__anon_12803).bind(__ClosureCtx_6450.Ctx(hero, exit, dest, this)), 0, null);
-        this.cm.__add(__anon_12805, 0, "");
-        this.cm.__add(() -> hero.collisionMode = CollisionMode.Normal, 0, null);
+        this.cm.__add(function(): Void {
+        hero.collisionMode = CollisionMode.IgnoreWalls;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero._level.viewport.track(exit, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        this.heroWalkUntil(hero, dest, exit.dir, cast 5, () -> this.cm.signal(null));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        hero.collisionMode = CollisionMode.Normal;
+    }, 0, null);
         if (to != null) {
-            this.cm.__add(() -> cine.LevelTransition.goto(to), 0, null);
+            this.cm.__add(function(): Void {
+        cine.LevelTransition.goto(to);
+    }, 0, null);
         }
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_12803(hero: __ClosureCtx_6450): Void {
-        (switch (hero) { case __ClosureCtx_6450.Ctx(_, _, _, __param): __param; }).heroWalkUntil((switch (hero) { case __ClosureCtx_6450.Ctx(__param, _, _, _): __param; }), (switch (hero) { case __ClosureCtx_6450.Ctx(_, _, __param, _): __param; }), (switch (hero) { case __ClosureCtx_6450.Ctx(_, __param, _, _): __param; }).dir, cast 5, () -> (switch (hero) { case __ClosureCtx_6450.Ctx(_, _, _, __param): __param; }).cm.signal(null));
-    }
 
-    public static function __anon_12805(): Void {
-    }
 }

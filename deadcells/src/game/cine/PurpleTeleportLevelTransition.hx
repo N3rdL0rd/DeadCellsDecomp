@@ -6,9 +6,6 @@ import libs.Process;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_6835 {
-    Ctx(arg0: en.Hero, arg1: PurpleTeleportLevelTransition);
-}
 
 class PurpleTeleportLevelTransition extends cine.LevelTransition {
     public var mask: h2d.Bitmap;
@@ -53,47 +50,64 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
             mask2.parent.removeChild(mask2);
         }
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> hero.setAffectS(4, totalTime), 0, null);
-        this.cm.__add(() -> hero.disableRepellingForS(totalTime, true), 0, null);
-        this.cm.__add(() -> hero.lockControlsS(totalTime), 0, null);
-        this.cm.__add(() -> hero.cancelVelocities(), 0, null);
-        this.cm.__add(() -> hero.spr.blendMode = h2d.BlendMode.Add, 0, null);
-        this.cm.__add(() -> hero.set_sprAlpha(0.0), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.0, 0.5, 1.0, false), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.05, 2.5, 0.3), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/reverse_room_use_2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_15146, 1500, null);
-        this.cm.__add((__anon_15147).bind(__ClosureCtx_6835.Ctx(hero, this)), 0, null);
-        this.cm.__add(__anon_15150, 1500, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
-    }
+        this.cm.__add(function(): Void {
+        hero.setAffectS(4, totalTime);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.disableRepellingForS(totalTime, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.lockControlsS(totalTime);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.cancelVelocities();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.blendMode = h2d.BlendMode.Add;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.set_sprAlpha(0.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.0, 0.5, 1.0, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.05, 2.5, 0.3);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/reverse_room_use_2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
-
-    public static function __anon_15146(): Void {
-    }
-
-    public static function __anon_15147(hero: __ClosureCtx_6835): Void {
         var var5: (Void -> Float);
         var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (hero) { case __ClosureCtx_6835.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (hero) { case __ClosureCtx_6835.Ctx(__param, _): __param; }).sprAlpha;
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> hero.sprAlpha;
         if (var4 == null) {
             var5 = null;
         } else {
             var5 = () -> cast(var4(), Float);
         }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (hero) { case __ClosureCtx_6835.Ctx(__param, _): __param; }).set_sprAlpha(cast(this_, Float));
+        var var6: ((Dynamic) -> Void) = (this_) -> hero.set_sprAlpha(cast(this_, Float));
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 1000.0);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_15150(): Void {
-    }
+
+
+
+
 }

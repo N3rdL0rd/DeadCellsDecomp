@@ -251,13 +251,21 @@ class Credits extends GameCinematic {
         }
         var customHeadItem1: String = "StaphyHead";
         if ((pr.Game.ME.hero.inventory.hasItem("SpawnLilStaphy") || pr.Game.ME.hero.inventory.hasItem("LilStaphyStab")) && tool.HeadCheckHelper.unlockHead("StaphyHead")) {
-            this.delayer.addS(null, (__anon_10336).bind(customHeadItem1), t);
+            this.delayer.addS(null, function(): Void {
+
+        pr.Game.ME.log.head((customHeadItem1));
+    
+        }, t);
             t += 2;
         }
         customHeadItem1 = "GlitchyHeadRed";
         var hero3: en.Hero = pr.Game.ME.hero;
         if ((hero3.affects[32].length > 0 || hero3.hasWeaponEquipped("EvilSword") || hero3.hasWeaponEquippedInBackpack("EvilSword")) && tool.HeadCheckHelper.unlockHead(customHeadItem1)) {
-            this.delayer.addS(null, (__anon_10337).bind(customHeadItem1), t);
+            this.delayer.addS(null, function(): Void {
+
+        pr.Game.ME.log.head((customHeadItem1));
+    
+        }, t);
             t += 2;
         }
         for (l in pr.Game.ME.endGameLoots) {
@@ -282,7 +290,12 @@ class Credits extends GameCinematic {
                     } else {
                         delayer2 = this.delayer;
                         var31 = null;
-                        var173 = (__anon_10338).bind(i1001);
+                        var173 = function(): Void {
+
+        var r: String = Cdb.getBlueprintRarity((i1001));
+        pr.Game.ME.log.blueprint((i1001), r, true, false);
+    
+        };
                         var174 = t;
                         delayer2.addS(null, var173, var174);
                         t += 2;
@@ -494,7 +507,13 @@ class Credits extends GameCinematic {
                 }
             }
         }
-        this.onDisposeCb = () -> this.checkForSpeedrun(__anon_10345);
+        this.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
+
+        pr.Game.ME.user.endMainGame();
+        Main.ME.writeSave();
+        Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 0.2);
+    
+        });
     }
 
     public function createSections(): Void {
@@ -613,7 +632,12 @@ class Credits extends GameCinematic {
         }
         var user: User = pr.Game.ME.user;
         if (user != null && !user.itemMeta.hasUnlockedItem("EvilEmpire")) {
-            lastEESection.onDisplayEnd = (__anon_10347).bind(__ClosureCtx_5987.Ctx(user, "EvilEmpire"));
+            lastEESection.onDisplayEnd = function(): Void {
+
+        user.itemMeta.unlockItem("EvilEmpire");
+        pr.Game.ME.log.head("EvilEmpire");
+    
+        };
             return;
         }
     }
@@ -806,7 +830,34 @@ class Credits extends GameCinematic {
         var var13: ((Dynamic) -> Void) = (_setV) -> s.alpha = cast(_setV, Float);
         var14 = var13;
         var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, cast 0, 1.0, Credits.FADE_TIME * 1000.0);
-        this.delayer.addS(null, (__anon_10352).bind(__ClosureCtx_5995.Ctx(s, this)), Credits.FADE_TIME + Credits.KEEP_TIME);
+        this.delayer.addS(null, function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> s.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> s.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
+        _tween.end(function() {
+        if (!this.nextFadeSection()) {
+            var kind2: EndRunKind = this.kind;
+            if (kind2 != EndRunKind.DookuKilled) {
+                this.startBullshitSections();
+            }
+        }
+        var kind3: EndRunKind = this.kind;
+        if (kind3 == EndRunKind.DookuKilled) {
+            this.waitAndStop = true;
+        }
+    });
+    
+        }, Credits.FADE_TIME + Credits.KEEP_TIME);
         this.lastFadeSection = s;
         this.onResize();
         return true;
@@ -1023,54 +1074,9 @@ class Credits extends GameCinematic {
         return s;
     }
 
-    public static function __anon_10336(customHeadItem: String): Void {
-        pr.Game.ME.log.head(customHeadItem);
-    }
 
-    public static function __anon_10337(customHeadItem: String): Void {
-        pr.Game.ME.log.head(customHeadItem);
-    }
 
-    public static function __anon_10338(i: String): Void {
-        var r: String = Cdb.getBlueprintRarity(i);
-        pr.Game.ME.log.blueprint(i, r, true, false);
-    }
 
-    public static function __anon_10345(): Void {
-        pr.Game.ME.user.endMainGame();
-        Main.ME.writeSave();
-        Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 0.2);
-    }
 
-    public static function __anon_10347(user: __ClosureCtx_5987): Void {
-        (switch (user) { case __ClosureCtx_5987.Ctx(__param, _): __param; }).itemMeta.unlockItem((switch (user) { case __ClosureCtx_5987.Ctx(_, __param): __param; }));
-        pr.Game.ME.log.head((switch (user) { case __ClosureCtx_5987.Ctx(_, __param): __param; }));
-    }
 
-    public static function __anon_10352(s: __ClosureCtx_5995): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (s) { case __ClosureCtx_5995.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (s) { case __ClosureCtx_5995.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (s) { case __ClosureCtx_5995.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
-        _tween.end(function() {
-        if (!(switch (s) { case __ClosureCtx_5995.Ctx(_, __param): __param; }).nextFadeSection()) {
-            var kind2: EndRunKind = (switch (s) { case __ClosureCtx_5995.Ctx(_, __param): __param; }).kind;
-            if (kind2 != EndRunKind.DookuKilled) {
-                (switch (s) { case __ClosureCtx_5995.Ctx(_, __param): __param; }).startBullshitSections();
-            }
-        }
-        var kind3: EndRunKind = (switch (s) { case __ClosureCtx_5995.Ctx(_, __param): __param; }).kind;
-        if (kind3 == EndRunKind.DookuKilled) {
-            (switch (s) { case __ClosureCtx_5995.Ctx(_, __param): __param; }).waitAndStop = true;
-        }
-    });
-    }
 }

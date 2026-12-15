@@ -12,39 +12,34 @@ class DiscoverPurpleBridge extends GameCinematic {
     public function new(h: en.Hero, heroTargetX: Float) {
         super();
         this.hero = h;
-        var lever: BridgeLever = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 53248) : Array<Dynamic>)[0];
-        var bridge: en.inter.PurpleBridge = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 4310) : Array<Dynamic>)[0];
+        var lever: BridgeLever = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 53248) : Array<BridgeLever>)[0];
+        var bridge: en.inter.PurpleBridge = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 4310) : Array<en.inter.PurpleBridge>)[0];
         this.cm.__beginNewQueue();
-        this.cm.__add((__anon_17686).bind(__ClosureCtx_7278.Ctx(heroTargetX, this)), 0, null);
-        this.cm.__add(__anon_17688, 0, "heroWalk");
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
-        this.cm.__add(__anon_17690, 1000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(bridge, null), 0, null);
-        this.cm.__add(__anon_17692, 1000, null);
-        this.cm.__add(__anon_17693, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo((bridge.cx + bridge.xr) * 24.0, (lever.cy + lever.yr) * 24.0, null), 0, null);
-        this.cm.__add(__anon_17695, 4000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, null), 0, null);
-        this.cm.__add(__anon_17697, 1000, null);
-        this.cm.__add(__anon_17698, 0, null);
-        this.cm.__add(__anon_17699, 500, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
-    }
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17686(heroTargetX: __ClosureCtx_7278): Void {
-        (switch (heroTargetX) { case __ClosureCtx_7278.Ctx(_, __param): __param; }).heroWalkUntil((switch (heroTargetX) { case __ClosureCtx_7278.Ctx(_, __param): __param; }).hero, (switch (heroTargetX) { case __ClosureCtx_7278.Ctx(__param, _): __param; }), 1, cast 5, () -> (switch (heroTargetX) { case __ClosureCtx_7278.Ctx(_, __param): __param; }).cm.signal("heroWalk"));
-    }
+        this.heroWalkUntil(this.hero, heroTargetX, 1, cast 5, () -> this.cm.signal("heroWalk"));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17688(): Void {
-    }
+    
+        }, 0, "heroWalk");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17690(): Void {
-    }
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(bridge, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17692(): Void {
-    }
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17693(): Void {
         var var44: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
@@ -79,15 +74,24 @@ class DiscoverPurpleBridge extends GameCinematic {
                 }
             }
         }
-    }
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo((bridge.cx + bridge.xr) * 24.0, (lever.cy + lever.yr) * 24.0, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17695(): Void {
-    }
+    
+        }, 4000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17697(): Void {
-    }
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
 
-    public static function __anon_17698(): Void {
         var var50: CdInst;
         var var96: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -156,8 +160,23 @@ class DiscoverPurpleBridge extends GameCinematic {
                 }
             }
         }
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_17699(): Void {
-    }
+
+
+
+
+
+
+
+
 }

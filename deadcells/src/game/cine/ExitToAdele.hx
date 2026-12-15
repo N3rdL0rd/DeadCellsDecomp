@@ -11,13 +11,7 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_6455 {
-    Ctx(arg0: en.Hero, arg1: Entity, arg2: ExitToAdele);
-}
 
-enum __ClosureCtx_6458 {
-    Ctx(arg0: DeathChain, arg1: Array<Dynamic>);
-}
 
 class ExitToAdele extends GameCinematic {
     public var blackScreen: h2d.Bitmap;
@@ -60,19 +54,46 @@ class ExitToAdele extends GameCinematic {
         var sfxShakeLoop: Array<Dynamic> = [true];
         var sfxChainLoop: Array<Dynamic> = [true];
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
         if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
-            this.cm.__add(() -> Audio.ME.stopMusic(1.0), 0, null);
+            this.cm.__add(function(): Void {
+        Audio.ME.stopMusic(1.0);
+    }, 0, null);
         }
-        this.cm.__add((__anon_12815).bind(__ClosureCtx_6455.Ctx(hero, exit, this)), 0, null);
-        this.cm.__add(__anon_12817, 0, "");
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> sfxShakeLoop[0], true, 0.1, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().play("idleHoulala", null, null).play("houlala", 99999, true), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 0, null);
-        this.cm.__add(__anon_12823, 500, null);
-        this.cm.__add(() -> chain.active = true, 0, null);
-        this.cm.__add(__anon_12825, 500, null);
+        this.cm.__add(function(): Void {
+
+        this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 192.0, exit.dir, cast 99999, () -> this.cm.signal(null));
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> sfxShakeLoop[0], true, 0.1, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().play("idleHoulala", null, null).play("houlala", 99999, true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        chain.active = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         this.cm.__add(() -> {
         var var8: Int = (-exit.dir >= 0 ? 1 : -1);
         if (hero.onDirChange != null && hero.dir != var8) {
@@ -81,22 +102,53 @@ class ExitToAdele extends GameCinematic {
         hero.dir = var8;
         return;
     }, 0, null);
-        this.cm.__add(__anon_12827, 1000, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_12830, 0, "heroCaught");
-        this.cm.__add(() -> hero.setDepth(Const.DP_FOREGROUND), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().play("Choke", null, null).loop(null), 0, null);
-        this.cm.__add(__anon_12833, 1500, null);
-        this.cm.__add(() -> hero.collisionMode = CollisionMode.None, 0, null);
-        this.cm.__add(() -> diveSkill.prepare(), 0, null);
-        this.cm.__add((__anon_12836).bind(__ClosureCtx_6458.Ctx(chain, sfxChainLoop)), 0, null);
-        this.cm.__add(__anon_12838, 500, null);
-        this.cm.__add(() -> sfxShakeLoop[0] = false, 0, null);
-        this.cm.__add(__anon_12840, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "heroCaught");
+        this.cm.__add(function(): Void {
+        hero.setDepth(Const.DP_FOREGROUND);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().play("Choke", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        hero.collisionMode = CollisionMode.None;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        diveSkill.prepare();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), chain, null, null, null).holdWhile(() -> sfxChainLoop[0], true, 0.1, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        sfxShakeLoop[0] = false;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -112,12 +164,24 @@ class ExitToAdele extends GameCinematic {
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, TType.TEaseIn, 500.0);
         _tween.end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
-        this.cm.__add(__anon_12845, 0, "fadeToBlack");
-        this.cm.__add(() -> sfxChainLoop[0] = false, 0, null);
-        this.cm.__add(__anon_12847, 1000, null);
-        this.cm.__add(() -> this.resetHeroBeforeTransition(), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "fadeToBlack");
+        this.cm.__add(function(): Void {
+        sfxChainLoop[0] = false;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.resetHeroBeforeTransition();
+    }, 0, null);
         if (to != null) {
-            this.cm.__add(() -> cine.LevelTransition.goto(to), 0, null);
+            this.cm.__add(function(): Void {
+        cine.LevelTransition.goto(to);
+    }, 0, null);
         }
         this.cm.__add(function() {
         var arg0BlackScreen: h2d.Bitmap = this.blackScreen;
@@ -131,7 +195,9 @@ class ExitToAdele extends GameCinematic {
             arg0Gradient.parent.removeChild(arg0Gradient);
         }
     }, 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public function resetHeroBeforeTransition(): Void {
@@ -284,41 +350,15 @@ class ExitToAdele extends GameCinematic {
         return null;
     }
 
-    public static function __anon_12815(hero: __ClosureCtx_6455): Void {
-        (switch (hero) { case __ClosureCtx_6455.Ctx(_, _, __param): __param; }).heroWalkUntil((switch (hero) { case __ClosureCtx_6455.Ctx(__param, _, _): __param; }), ((switch (hero) { case __ClosureCtx_6455.Ctx(_, __param, _): __param; }).cx + (switch (hero) { case __ClosureCtx_6455.Ctx(_, __param, _): __param; }).xr) * 24.0 - 192.0, (switch (hero) { case __ClosureCtx_6455.Ctx(_, __param, _): __param; }).dir, cast 99999, () -> (switch (hero) { case __ClosureCtx_6455.Ctx(_, _, __param): __param; }).cm.signal(null));
-    }
 
-    public static function __anon_12817(): Void {
-    }
 
-    public static function __anon_12823(): Void {
-    }
 
-    public static function __anon_12825(): Void {
-    }
 
-    public static function __anon_12827(): Void {
-    }
 
-    public static function __anon_12830(): Void {
-    }
 
-    public static function __anon_12833(): Void {
-    }
 
-    public static function __anon_12836(chain: __ClosureCtx_6458): Void {
-        pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), (switch (chain) { case __ClosureCtx_6458.Ctx(__param, _): __param; }), null, null, null).holdWhile(() -> (switch (chain) { case __ClosureCtx_6458.Ctx(_, __param): __param; })[0], true, 0.1, null);
-    }
 
-    public static function __anon_12838(): Void {
-    }
 
-    public static function __anon_12840(): Void {
-    }
 
-    public static function __anon_12845(): Void {
-    }
 
-    public static function __anon_12847(): Void {
-    }
 }

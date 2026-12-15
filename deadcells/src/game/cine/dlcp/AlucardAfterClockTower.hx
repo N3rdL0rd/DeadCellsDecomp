@@ -9,8 +9,12 @@ class AlucardAfterClockTower extends GameCinematic {
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.hero), 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+    }, 0, null);
         this.cm.__add(() -> {
         var var25: Int;
         var hero2: en.Hero = this.hero;
@@ -26,24 +30,67 @@ class AlucardAfterClockTower extends GameCinematic {
         var17.heroWalkUntil(hero3, var10, var25, 2.0, null);
         return;
     }, 0, null);
-        this.cm.__add(__anon_17385, 0, "");
-        this.cm.__add(() -> this.hero.lookAt(npc), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(npc, null), 0, null);
-        this.cm.__add(__anon_17388, 100, null);
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_1", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17390, 0, "");
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_2", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17392, 0, "");
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_3", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17394, 0, "");
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_4", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17396, 0, "");
-        this.cm.__add(() -> npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_5", null), null, null, null), 0, null);
-        this.cm.__add(__anon_17398, 0, "");
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, null), 0, null);
-        this.cm.__add(() -> this.closeAllSays(), 0, null);
-        this.cm.__add(() -> npc.onEndCine(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(npc);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(npc, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_1", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_2", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_3", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_4", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_CINE_5", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.closeAllSays();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        npc.onEndCine();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function onDispose(): Void {
@@ -53,24 +100,10 @@ class AlucardAfterClockTower extends GameCinematic {
         }
     }
 
-    public static function __anon_17385(): Void {
-    }
 
-    public static function __anon_17388(): Void {
-    }
 
-    public static function __anon_17390(): Void {
-    }
 
-    public static function __anon_17392(): Void {
-    }
 
-    public static function __anon_17394(): Void {
-    }
 
-    public static function __anon_17396(): Void {
-    }
 
-    public static function __anon_17398(): Void {
-    }
 }

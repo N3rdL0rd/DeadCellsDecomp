@@ -12,9 +12,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.GameOver;
 
-enum __ClosureCtx_4948 {
-    Ctx(arg0: Bool);
-}
 
 class RichterDeath extends HeroDeathBase {
     public var wrapper: h2d.Object<Dynamic>;
@@ -52,7 +49,10 @@ class RichterDeath extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 500.0);
     }, 0, null);
-            this.cm.__add(__anon_15201, 500, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
             this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -81,17 +81,28 @@ class RichterDeath extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.5, null, 1300.0);
     }, 0, null);
-            this.cm.__add(__anon_15208, 500, null);
-            this.cm.__add(() -> this.gameOverTitle(), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        this.gameOverTitle();
+    }, 0, null);
         } else {
-            this.cm.__add(() -> this.corpse.startLethalFall(), 0, null);
-            this.cm.__add(() -> Boot.ME.slowMo(0.8, 0.25, true, false), 0, null);
+            this.cm.__add(function(): Void {
+        this.corpse.startLethalFall();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        Boot.ME.slowMo(0.8, 0.25, true, false);
+    }, 0, null);
             this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
         pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
     }, 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null), 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+    }, 0, null);
             this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
@@ -111,7 +122,10 @@ class RichterDeath extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 500.0);
     }, 0, null);
-            this.cm.__add(__anon_15218, 500, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
             this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -140,9 +154,16 @@ class RichterDeath extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.5, null, 1300.0);
     }, 0, null);
-            this.cm.__add(() -> this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null), 0, null);
-            this.cm.__add(__anon_15227, 0, "corpseStabilized");
-            this.cm.__add(() -> this.delayer.cancelById("inCaseOfLongFall"), 0, null);
+            this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "corpseStabilized");
+            this.cm.__add(function(): Void {
+        this.delayer.cancelById("inCaseOfLongFall");
+    }, 0, null);
             if (this.attacker != null && !this.attacker.destroyed) {
                 this.cm.__add(function() {
         var var4: (Void -> Float);
@@ -159,11 +180,28 @@ class RichterDeath extends HeroDeathBase {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, null, cast 700);
     }, 0, null);
             }
-            this.cm.__add(__anon_15232, 1000, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
         }
-        this.cm.__add(__anon_15233, 2500, null);
-        this.cm.__add(() -> Main.ME.launchGame(LaunchMode.LoadSave, null, null), 0, null);
-        this.cm.__add((__anon_15235).bind(__ClosureCtx_4948.Ctx(tpSwordFound)), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2500, null);
+        this.cm.__add(function(): Void {
+        Main.ME.launchGame(LaunchMode.LoadSave, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        Main.ME.mainSignals.userLoaded.add(function() {
+        if (tpSwordFound) {
+            Main.ME.user.story.counters.set("richterCastleTpSword", 1);
+        }
+        Main.ME.user.story.counters.set("richterDeath", 1);
+    }, true, null, null);
+    
+        }, 0, null);
         this.delayer.addS("inCaseOfLongFall", function() {
         if (this.corpse.hasGravity) {
             this.cm.signal("corpseStabilized");
@@ -365,30 +403,10 @@ class RichterDeath extends HeroDeathBase {
         }
     }
 
-    public static function __anon_15201(): Void {
-    }
 
-    public static function __anon_15208(): Void {
-    }
 
-    public static function __anon_15218(): Void {
-    }
 
-    public static function __anon_15227(): Void {
-    }
 
-    public static function __anon_15232(): Void {
-    }
 
-    public static function __anon_15233(): Void {
-    }
 
-    public static function __anon_15235(tpSwordFound: __ClosureCtx_4948): Void {
-        Main.ME.mainSignals.userLoaded.add(function() {
-        if ((switch (tpSwordFound) { case __ClosureCtx_4948.Ctx(__param): __param; })) {
-            Main.ME.user.story.counters.set("richterCastleTpSword", 1);
-        }
-        Main.ME.user.story.counters.set("richterDeath", 1);
-    }, true, null, null);
-    }
 }

@@ -10,13 +10,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-enum __ClosureCtx_7366 {
-    Ctx(arg0: EnterRoomQueenBoss, arg1: String);
-}
 
-enum __ClosureCtx_7368 {
-    Ctx(arg0: Text, arg1: EnterRoomQueenBoss);
-}
 
 class EnterRoomQueenBoss extends GameCinematic {
     public static var textboxXOffset: Int = -75;
@@ -154,8 +148,13 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
         arg0Queen.dir = 1;
     }, 0, null);
-            this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-            this.cm.__add(__anon_18044, 500, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
             if (!skipCine) {
                 this.cm.__add(function() {
         var arg0Queen: en.mob.boss.Queen = this.queen;
@@ -164,25 +163,74 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
         arg0Queen.dir = -1;
     }, 0, null);
-                this.cm.__add(() -> this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpRight, 0.0), 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false), 0, null);
-                this.cm.__add(__anon_18048, 1000, null);
-                this.cm.__add((__anon_18049).bind(__ClosureCtx_7366.Ctx(this, dialogIntro1)), 0, null);
-                this.cm.__add(__anon_18050, 0, "");
-                this.cm.__add(() -> this.queen.closeSay(), 0, null);
-                this.cm.__add(() -> this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true), 0, null);
-                this.cm.__add(() -> this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpLeft, 0.5), 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-                this.cm.__add(__anon_18056, 0, "anim");
-                this.cm.__add(__anon_18057, 1500, null);
-                this.cm.__add(() -> this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingDownLeft, 0.5), 0, null);
-                this.cm.__add(__anon_18059, 2000, null);
-                this.cm.__add(() -> this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true), 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-                this.cm.__add(__anon_18063, 0, "anim");
-                this.cm.__add((__anon_18064).bind(__ClosureCtx_7366.Ctx(this, dialogIntro2)), 0, null);
-                this.cm.__add(__anon_18065, 0, "");
-                this.cm.__add(() -> this.queen.closeSay(), 0, null);
+                this.cm.__add(function(): Void {
+        this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpRight, 0.0);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+                this.cm.__add(function(): Void {
+
+        this.queen.say(dialogIntro1, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.queen.closeSay();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpLeft, 0.5);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
+                this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+                this.cm.__add(function(): Void {
+        this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingDownLeft, 0.5);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+                this.cm.__add(function(): Void {
+        this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
+                this.cm.__add(function(): Void {
+
+        this.queen.say(dialogIntro2, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+                this.cm.__add(function(): Void {
+        this.queen.closeSay();
+    }, 0, null);
                 queen5 = this.queen;
                 if (queen5._infos == null) {
                     queen5._infos = Data.mob.byId.get(queen5.type);
@@ -201,14 +249,42 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
         var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
-                    this.cm.__add(() -> musicChanged[0] = true, 0, null);
+                    this.cm.__add(function(): Void {
+        musicChanged[0] = true;
+    }, 0, null);
                 }
-                this.cm.__add(__anon_18069, 2000, null);
-                this.cm.__add((__anon_18070).bind(__ClosureCtx_7368.Ctx(nameBossTxt, this)), 0, null);
-                this.cm.__add(() -> this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5), 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-                this.cm.__add(() -> this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame(), 0, null);
-                this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0), 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+                this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+        this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+    }, 0, null);
+                this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
+    }, 0, null);
                 i = 0;
                 while (i < 100) {
                     i++;
@@ -216,14 +292,44 @@ class EnterRoomQueenBoss extends GameCinematic {
         var arg0Queen: en.mob.boss.Queen = this.queen;
         pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
     }, 0, null);
-                    this.cm.__add(__anon_18079, 12, null);
+                    this.cm.__add(function(): Void {
+
+    
+        }, 12, null);
                 }
-                this.cm.__add((__anon_18080).bind(__ClosureCtx_7368.Ctx(nameBossTxt, this)), 0, null);
-                this.cm.__add(__anon_18083, 0, "anim");
-                this.cm.__add(__anon_18084, 200, null);
+                this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        _tween.end(nameBossTxt.remove);
+    
+        }, 0, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
+                this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
                 if (pr.Game.ME.isScoring()) {
-                    this.cm.__add(__anon_18085, 500, null);
-                    this.cm.__add(() -> this.triggerEliteScoring(), 0, null);
+                    this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+                    this.cm.__add(function(): Void {
+        this.triggerEliteScoring();
+    }, 0, null);
                 }
             } else {
                 queen7 = this.queen;
@@ -244,15 +350,29 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
         var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
-                    this.cm.__add(() -> musicChanged[0] = true, 0, null);
+                    this.cm.__add(function(): Void {
+        musicChanged[0] = true;
+    }, 0, null);
                 }
             }
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, false), 0, null);
-            this.cm.__add(() -> HUD.ME.show(null), 0, null);
-            this.cm.__add(() -> this.queen.setNemesisTarget(this.hero), 0, null);
-            this.cm.__add(() -> this.queen.unlockAi(), 0, null);
-            this.cm.__add(() -> this.queen.setReady(), 0, null);
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, false);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.setNemesisTarget(this.hero);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.unlockAi();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.setReady();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         } else {
             this.cm.__beginNewQueue();
             this.cm.__add(function() {
@@ -262,8 +382,13 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
         arg0Queen.dir = 1;
     }, 0, null);
-            this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-            this.cm.__add(__anon_18097, 500, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
             this.cm.__add(function() {
         var arg0Queen: en.mob.boss.Queen = this.queen;
         if (arg0Queen.onDirChange != null && arg0Queen.dir != -1) {
@@ -271,12 +396,27 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
         arg0Queen.dir = -1;
     }, 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false), 0, null);
-            this.cm.__add(() -> this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true), 0, null);
-            this.cm.__add(__anon_18102, 0, "anim");
-            this.cm.__add(__anon_18103, 500, null);
-            this.cm.__add(() -> this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true), 0, null);
-            this.cm.__add(__anon_18106, 0, "anim");
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
             var queen8: en.mob.boss.Queen = this.queen;
             if (queen8._infos == null) {
                 queen8._infos = Data.mob.byId.get(queen8.type);
@@ -296,10 +436,32 @@ class EnterRoomQueenBoss extends GameCinematic {
         var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
-            this.cm.__add(__anon_18108, 500, null);
-            this.cm.__add((__anon_18109).bind(__ClosureCtx_7368.Ctx(nameBossTxt, this)), 0, null);
-            this.cm.__add(() -> this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame(), 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
+    }, 0, null);
             i = 0;
             while (i < 100) {
                 i++;
@@ -307,17 +469,54 @@ class EnterRoomQueenBoss extends GameCinematic {
         var arg0Queen: en.mob.boss.Queen = this.queen;
         pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
     }, 0, null);
-                this.cm.__add(__anon_18116, 12, null);
+                this.cm.__add(function(): Void {
+
+    
+        }, 12, null);
             }
-            this.cm.__add((__anon_18117).bind(__ClosureCtx_7368.Ctx(nameBossTxt, this)), 0, null);
-            this.cm.__add(__anon_18120, 0, "anim");
-            this.cm.__add(__anon_18121, 200, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.hero, false), 0, null);
-            this.cm.__add(() -> HUD.ME.show(null), 0, null);
-            this.cm.__add(() -> this.queen.setNemesisTarget(this.hero), 0, null);
-            this.cm.__add(() -> this.queen.unlockAi(), 0, null);
-            this.cm.__add(() -> this.queen.setReady(), 0, null);
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        _tween.end(nameBossTxt.remove);
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
+            this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.hero, false);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.setNemesisTarget(this.hero);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.unlockAi();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.queen.setReady();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         }
     }
 
@@ -329,144 +528,32 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 
-    public static function __anon_18044(): Void {
-    }
 
-    public static function __anon_18048(): Void {
-    }
 
-    public static function __anon_18049(arg0: __ClosureCtx_7366): Void {
-        (switch (arg0) { case __ClosureCtx_7366.Ctx(__param, _): __param; }).queen.say((switch (arg0) { case __ClosureCtx_7366.Ctx(_, __param): __param; }), 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-    }
 
-    public static function __anon_18050(): Void {
-    }
 
-    public static function __anon_18056(): Void {
-    }
 
-    public static function __anon_18057(): Void {
-    }
 
-    public static function __anon_18059(): Void {
-    }
 
-    public static function __anon_18063(): Void {
-    }
 
-    public static function __anon_18064(arg0: __ClosureCtx_7366): Void {
-        (switch (arg0) { case __ClosureCtx_7366.Ctx(__param, _): __param; }).queen.say((switch (arg0) { case __ClosureCtx_7366.Ctx(_, __param): __param; }), 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-    }
 
-    public static function __anon_18065(): Void {
-    }
 
-    public static function __anon_18069(): Void {
-    }
 
-    public static function __anon_18070(nameBossTxt: __ClosureCtx_7368): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-    }
 
-    public static function __anon_18079(): Void {
-    }
 
-    public static function __anon_18080(nameBossTxt: __ClosureCtx_7368): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
-        _tween.end((switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).remove);
-    }
 
-    public static function __anon_18083(): Void {
-    }
 
-    public static function __anon_18084(): Void {
-    }
 
-    public static function __anon_18085(): Void {
-    }
 
-    public static function __anon_18097(): Void {
-    }
 
-    public static function __anon_18102(): Void {
-    }
 
-    public static function __anon_18103(): Void {
-    }
 
-    public static function __anon_18106(): Void {
-    }
 
-    public static function __anon_18108(): Void {
-    }
 
-    public static function __anon_18109(nameBossTxt: __ClosureCtx_7368): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-    }
 
-    public static function __anon_18116(): Void {
-    }
 
-    public static function __anon_18117(nameBossTxt: __ClosureCtx_7368): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
-        _tween.end((switch (nameBossTxt) { case __ClosureCtx_7368.Ctx(__param, _): __param; }).remove);
-    }
 
-    public static function __anon_18120(): Void {
-    }
 
-    public static function __anon_18121(): Void {
-    }
 }

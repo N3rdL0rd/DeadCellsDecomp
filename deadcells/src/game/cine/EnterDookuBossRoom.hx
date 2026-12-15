@@ -71,7 +71,7 @@ class EnterDookuBossRoom {
             var19 = var21.getRoomAt(boss2.cx, boss2.cy);
         }
         this.middleM = var19.getMarker("CustomSpot", "middle", false);
-        var manager: en.DookuManager = (pr.Level.inlineL41(this.h._level.entitiesByClass, 23126) : Array<Dynamic>)[0];
+        var manager: en.DookuManager = (pr.Level.inlineL41(this.h._level.entitiesByClass, 23126) : Array<en.DookuManager>)[0];
         this.fakeDooku = manager.fakeDooku;
         this.h.cancelMainSkills(null);
         this.h.cancelVelocities();
@@ -110,7 +110,10 @@ class EnterDookuBossRoom {
             HUD.ME.hide(null);
             if (bossDoors.length > 0) {
                 for (e in bossDoors) {
-                    e.closeAndLock(__anon_10780);
+                    e.closeAndLock(function(): Void {
+
+    
+        });
                 }
             }
             this.boss._level.viewport.track(this.fakeDooku, null);
@@ -283,6 +286,4 @@ class EnterDookuBossRoom {
         cine_.destroyed = true;
     }
 
-    public static function __anon_10780(): Void {
-    }
 }

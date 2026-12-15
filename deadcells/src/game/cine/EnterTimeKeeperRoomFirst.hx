@@ -35,12 +35,28 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         }
         arg0Boss.dir = -1;
     }, 0, null);
-        this.cm.__add(() -> this.hero.cancelVelocities(), 0, null);
-        this.cm.__add(() -> this.hero.lookAt(this.boss), 0, null);
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.cancelVelocities();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.lookAt(this.boss);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
         if (bossDoors.length > 0) {
             for (e1 in bossDoors) {
-                this.cm.__add((__anon_12616).bind(__ClosureCtx_6398.Ctx(this, e1)), 0, null);
+                this.cm.__add(function(): Void {
+
+        e1.closeAndLock(function() {
+        if (e1.isMain) {
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+            this.hero.lookAt(e1);
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+        }
+    });
+    
+        }, 0, null);
             }
         }
         this.cm.__add(function() {
@@ -77,42 +93,115 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(__anon_12619, 500, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.stopTracking(), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.stopTracking();
+    }, 0, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
         pr.Game.ME.curLevel.viewport.goTo(1560.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - arg0Hero.hei * 0.5, null);
     }, 0, null);
-        this.cm.__add(__anon_12622, 500, null);
-        this.cm.__add(() -> this.boss.say(GetText.inlineL113(Lang.t, "VOUS!!!", null), null, null, null), 0, null);
-        this.cm.__add(() -> Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null), 0, null);
-        this.cm.__add(() -> this.boss.spr.get_anim().play("show", null, null), 0, null);
-        this.cm.__add(__anon_12626, 0, "");
-        this.cm.__add(() -> this.boss.say(GetText.inlineL113(Lang.t, "Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_12628, 0, "");
-        this.cm.__add(() -> this.boss.say(GetText.inlineL113(Lang.t, "Tous ces efforts permanents que je fais pour contenir ce fléau sont vains...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_12630, 0, "");
-        this.cm.__add(() -> this.boss.spr.get_anim().play("show", null, null), 0, null);
-        this.cm.__add(() -> Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null), 0, null);
-        this.cm.__add(() -> this.boss.say(GetText.inlineL113(Lang.t, "PAR VOTRE FAUTE !", null), null, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.3, 1.3, 0.5), 0, null);
-        this.cm.__add(__anon_12635, 1500, null);
-        this.cm.__add(() -> this.boss.closeSay(), 0, null);
-        this.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null), 0, null);
-        this.cm.__add(__anon_12638, 1000, null);
-        this.cm.__add(() -> this.boss.say(GetText.inlineL113(Lang.t, "Je n'ai plus le choix, je vais devoir faire quelques changements...", null), null, null, null), 0, null);
-        this.cm.__add(__anon_12640, 3000, null);
-        this.cm.__add(() -> this.boss.closeSay(), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+        this.boss.say(GetText.inlineL113(Lang.t, "VOUS!!!", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.boss.spr.get_anim().play("show", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.boss.say(GetText.inlineL113(Lang.t, "Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.boss.say(GetText.inlineL113(Lang.t, "Tous ces efforts permanents que je fais pour contenir ce fléau sont vains...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        this.boss.spr.get_anim().play("show", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.boss.say(GetText.inlineL113(Lang.t, "PAR VOTRE FAUTE !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.3, 1.3, 0.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+        this.cm.__add(function(): Void {
+        this.boss.closeSay();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.spr.get_anim().play("what", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.boss.say(GetText.inlineL113(Lang.t, "Je n'ai plus le choix, je vais devoir faire quelques changements...", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 3000, null);
+        this.cm.__add(function(): Void {
+        this.boss.closeSay();
+    }, 0, null);
         this.cm.__add(function() {
         var reverse2: AnimManager = this.boss.spr.get_anim().play("castIdle", null, null).reverse();
         reverse2.play("cast", 1, true);
         reverse2.loop(null);
     }, 0, null);
-        this.cm.__add(__anon_12643, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_clock_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> Audio.ME.overrideMusic((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_clock_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null), 0, null);
-        this.cm.__add(() -> topClockDisp.speedMult = -200.0, 0, null);
-        this.cm.__add(__anon_12647, 600, null);
+        this.cm.__add(function(): Void {
+
+        var var1: Null<Float> = 0.75;
+        var var3: Null<Float> = 0.5;
+        if (var3 == null) {
+            var3 = 0.1;
+        }
+        if (var1 == null) {
+            var1 = 0.35;
+        }
+        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_clock_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        Audio.ME.overrideMusic((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_clock_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        topClockDisp.speedMult = -200.0;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 600, null);
         this.cm.__add(() -> {
         var portal2: en.inter.Portal = new en.inter.Portal(this.hero._level, this.hero.cx - 2, this.hero.cy, null, false);
         portal2.init();
@@ -120,14 +209,33 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var11[0] = portal2;
         return;
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_portal_open.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458), 0, null);
-        this.cm.__add(() -> portal[0].lightVisible = true, 0, null);
-        this.cm.__add(__anon_12652, 1100, null);
-        this.cm.__add(() -> portal[0].show(), 0, null);
-        this.cm.__add(__anon_12654, 800, null);
-        this.cm.__add(() -> this.boss.spr.get_anim().play("castIdle", null, null).onEnd(() -> this.cm.signal("anim")), 0, null);
-        this.cm.__add(__anon_12657, 0, "anim");
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_portal_open.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        portal[0].lightVisible = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1100, null);
+        this.cm.__add(function(): Void {
+        portal[0].show();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 800, null);
+        this.cm.__add(function(): Void {
+        this.boss.spr.get_anim().play("castIdle", null, null).onEnd(() -> this.cm.signal("anim"));
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 0, "anim");
         this.cm.__add(function() {
         var var38: CdInst;
         var arg0Cd: Cooldown = this.cd;
@@ -162,17 +270,31 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> this.boss.spr.get_anim().play("run", null, null), 0, null);
-        this.cm.__add(__anon_12660, 1000, null);
-        this.cm.__add(() -> this.boss.spr.get_anim().play("spartanKick", null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_kick.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_12663, 200, null);
+        this.cm.__add(function(): Void {
+        this.boss.spr.get_anim().play("run", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.boss.spr.get_anim().play("spartanKick", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_kick.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
         play2.play("lethalFall", 1, true);
         play2.loop(null);
     }, 0, null);
-        this.cm.__add(() -> this.hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye, 0, null);
+        this.cm.__add(function(): Void {
+        this.hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
+    }, 0, null);
         this.cm.__add(() -> {
         var var26: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
         var heroCx: Int = this.hero.cx;
@@ -217,9 +339,16 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         }
         return;
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_teleport.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(__anon_12669, 100, null);
-        this.cm.__add(() -> this.hero.hasGravity = false, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_teleport.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 100, null);
+        this.cm.__add(function(): Void {
+        this.hero.hasGravity = false;
+    }, 0, null);
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
@@ -254,15 +383,43 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(__anon_12672, 1200, null);
-        this.cm.__add(() -> portal[0].close(), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041), 0, null);
-        this.cm.__add(__anon_12675, 800, null);
-        this.cm.__add(() -> this.boss.say(GetText.inlineL113(Lang.t, "Non mais ho !", null), null, null, null), 0, null);
-        this.cm.__add(__anon_12677, 2000, null);
-        this.cm.__add(() -> this.boss.closeSay(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
-        this.onDisposeCb = (__anon_12680).bind(__ClosureCtx_6409.Ctx(game, this));
+        this.cm.__add(function(): Void {
+
+    
+        }, 1200, null);
+        this.cm.__add(function(): Void {
+        portal[0].close();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 800, null);
+        this.cm.__add(function(): Void {
+        this.boss.say(GetText.inlineL113(Lang.t, "Non mais ho !", null), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
+        this.cm.__add(function(): Void {
+        this.boss.closeSay();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
+        this.onDisposeCb = function(): Void {
+
+        this.checkForSpeedrun(function() {
+        game.user.endMainGame();
+        game.user.story.counters.set("kickedBackByBerserk", 1);
+        Main.ME.writeSave();
+        Main.ME.launchGame(LaunchMode.NewGame(game.data.cgData != null, game.data._twitchMode), true, 1.5);
+    });
+    
+        };
     }
 
     public override function update(): Void {
@@ -282,88 +439,24 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         }
     }
 
-    public static function __anon_12616(arg0: __ClosureCtx_6398): Void {
-        (switch (arg0) { case __ClosureCtx_6398.Ctx(_, __param): __param; }).closeAndLock(function() {
-        if ((switch (arg0) { case __ClosureCtx_6398.Ctx(_, __param): __param; }).isMain) {
-            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            (switch (arg0) { case __ClosureCtx_6398.Ctx(__param, _): __param; }).hero.lookAt((switch (arg0) { case __ClosureCtx_6398.Ctx(_, __param): __param; }));
-            pr.Game.ME.curLevel.fx.attackAnnounce((switch (arg0) { case __ClosureCtx_6398.Ctx(__param, _): __param; }).hero);
-        }
-    });
-    }
 
-    public static function __anon_12619(): Void {
-    }
 
-    public static function __anon_12622(): Void {
-    }
 
-    public static function __anon_12626(): Void {
-    }
 
-    public static function __anon_12628(): Void {
-    }
 
-    public static function __anon_12630(): Void {
-    }
 
-    public static function __anon_12635(): Void {
-    }
 
-    public static function __anon_12638(): Void {
-    }
 
-    public static function __anon_12640(): Void {
-    }
 
-    public static function __anon_12643(): Void {
-        var var1: Null<Float> = 0.75;
-        var var3: Null<Float> = 0.5;
-        if (var3 == null) {
-            var3 = 0.1;
-        }
-        if (var1 == null) {
-            var1 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    }
 
-    public static function __anon_12647(): Void {
-    }
 
-    public static function __anon_12652(): Void {
-    }
 
-    public static function __anon_12654(): Void {
-    }
 
-    public static function __anon_12657(): Void {
-    }
 
-    public static function __anon_12660(): Void {
-    }
 
-    public static function __anon_12663(): Void {
-    }
 
-    public static function __anon_12669(): Void {
-    }
 
-    public static function __anon_12672(): Void {
-    }
 
-    public static function __anon_12675(): Void {
-    }
 
-    public static function __anon_12677(): Void {
-    }
 
-    public static function __anon_12680(game: __ClosureCtx_6409): Void {
-        (switch (game) { case __ClosureCtx_6409.Ctx(_, __param): __param; }).checkForSpeedrun(function() {
-        (switch (game) { case __ClosureCtx_6409.Ctx(__param, _): __param; }).user.endMainGame();
-        (switch (game) { case __ClosureCtx_6409.Ctx(__param, _): __param; }).user.story.counters.set("kickedBackByBerserk", 1);
-        Main.ME.writeSave();
-        Main.ME.launchGame(LaunchMode.NewGame((switch (game) { case __ClosureCtx_6409.Ctx(__param, _): __param; }).data.cgData != null, (switch (game) { case __ClosureCtx_6409.Ctx(__param, _): __param; }).data._twitchMode), true, 1.5);
-    });
-    }
 }

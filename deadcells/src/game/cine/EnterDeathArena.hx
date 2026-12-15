@@ -6,9 +6,6 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_6041 {
-    Ctx(arg0: DeathChain, arg1: EnterDeathArena);
-}
 
 class EnterDeathArena extends GameCinematic {
     public function new(hero: en.Hero) {
@@ -25,32 +22,78 @@ class EnterDeathArena extends GameCinematic {
         var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(pr.Game.ME.hero, pr.Game.ME, diveAttackData, false);
         var sfxChainLoop: Bool = true;
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), deathChain, null, null, null), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), deathChain, null, null, null);
+    }, 0, null);
         this.cm.__add(function() {
         var deathChainSpr: HSprite = deathChain.spr;
         deathChainSpr.posChanged = true;
         deathChainSpr.rotation = -Math.PI / 2.0;
     }, 0, null);
-        this.cm.__add(() -> deathChain.setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + 12.0), 0, null);
-        this.cm.__add(() -> deathChain.chain.tense(), 0, null);
-        this.cm.__add(() -> deathChain.chain.straighten(), 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().play("Choke", null, null).loop(null), 0, null);
-        this.cm.__add(__anon_10766, 200, null);
-        this.cm.__add(() -> diveSkill.prepare(), 0, null);
-        this.cm.__add(__anon_10768, 1100, null);
-        this.cm.__add(() -> deathChain.active = false, 0, null);
+        this.cm.__add(function(): Void {
+        deathChain.setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + 12.0);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        deathChain.chain.tense();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        deathChain.chain.straighten();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().play("Choke", null, null).loop(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        diveSkill.prepare();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1100, null);
+        this.cm.__add(function(): Void {
+        deathChain.active = false;
+    }, 0, null);
         this.cm.__add(function() {
         var deathChainChainGrabSprite: HSprite = deathChain.chainGrabSprite;
         if (deathChainChainGrabSprite != null && deathChainChainGrabSprite.parent != null) {
             deathChainChainGrabSprite.parent.removeChild(deathChainChainGrabSprite);
         }
     }, 0, null);
-        this.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        this.cm.__add((__anon_10772).bind(__ClosureCtx_6041.Ctx(deathChain, this)), 0, null);
-        this.cm.__add(__anon_10775, 300, null);
-        this.cm.__add(() -> deathChain.destroy(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        hero.spr.get_anim().stopWithStateAnims();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> deathChain.dy;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> deathChain.dy = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, 0.5, 0.5, null, 500.0);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 300, null);
+        this.cm.__add(function(): Void {
+        deathChain.destroy();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public function getDiveAttackData(): { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } {
@@ -63,35 +106,9 @@ class EnterDeathArena extends GameCinematic {
         return null;
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 
-    public static function __anon_10766(): Void {
-    }
 
-    public static function __anon_10768(): Void {
-    }
 
-    public static function __anon_10772(deathChain: __ClosureCtx_6041): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (deathChain) { case __ClosureCtx_6041.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (deathChain) { case __ClosureCtx_6041.Ctx(__param, _): __param; }).dy;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (deathChain) { case __ClosureCtx_6041.Ctx(__param, _): __param; }).dy = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, 0.5, 0.5, null, 500.0);
-    }
 
-    public static function __anon_10775(): Void {
-    }
 }

@@ -46,10 +46,10 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.spellSound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_s_release1.wav", hxd.res.Sound) : hxd.res.Sound);
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Survival Boss Fight", cast { fileName: "src/cine/StartAmazonSurvivalBossFight.hx", lineNumber: 13, className: "cine.StartAmazonSurvivalBossFight", methodName: "new" });
-        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<Dynamic>)[0];
+        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
         var game: pr.Game = pr.Game.ME;
         var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        this.servante = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<Dynamic>)[0];
+        this.servante = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
         if (this.servante != null) {
@@ -211,10 +211,17 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.cm.__beginNewQueue();
         var servante13: en.mob.AmazonSurvival = this.servante;
         if (servante13.life <= 0 || servante13.destroyed) {
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         }
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-        this.cm.__add(__anon_15712, 600, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 600, null);
         this.cm.__add(function() {
         var var8: (Void -> Float);
         var var10: ((Float) -> Void);
@@ -226,11 +233,30 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         } else {
             var8 = () -> cast(var7(), Float);
         }
-        var var9: ((Dynamic) -> Void) = (__anon_15715).bind(viewport2, _);
+        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
-        this.cm.__add((__anon_15716).bind(__ClosureCtx_6916.Ctx(nameBossTxt, this)), 0, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+    
+        }, 0, null);
         if (bossDoors.length > 0) {
             var servante6: en.mob.AmazonSurvival = this.servante;
             var366 = servante6.life > 0 && !servante6.destroyed;
@@ -261,7 +287,16 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                     var77 = var382.getRoomAt(servante14.cx, servante14.cy);
                 }
                 if (var373 == var77) {
-                    this.cm.__add((__anon_15719).bind(__ClosureCtx_6328.Ctx(hero, e1)), 0, null);
+                    this.cm.__add(function(): Void {
+
+        e1.closeAndLock(function() {
+        if (e1.isMain) {
+            hero.lookAt(e1);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+        }
+    });
+    
+        }, 0, null);
                 }
             }
             this.cm.__add(() -> {
@@ -454,7 +489,10 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var arg0Servante2: en.mob.AmazonSurvival = this.servante;
         pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
     }, 0, null);
-            this.cm.__add(__anon_15728, 750, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 750, null);
         } else {
             var lDisp3: LevelDisp = hero._level.lDisp;
             if (Std.downcast(lDisp3, Lighthouse) != null) {
@@ -474,19 +512,41 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_15775).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-            this.cm.__add(() -> this.destroyed = true, 0, null);
+            this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
         }
-        this.cm.__add(__anon_15777, 1000, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.servante, false), 0, null);
-        this.cm.__add(() -> hero.lookAt(this.servante), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 0, null);
-        this.cm.__add(() -> this.servante.spr.get_anim().play("atkE", null, null), 0, null);
-        this.cm.__add(__anon_15783, 500, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.servante, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(this.servante);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.spr.get_anim().play("atkE", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
         this.cm.__add(function() {
         var arg0Servante: en.mob.AmazonSurvival = this.servante;
         var arg0Servante2: en.mob.AmazonSurvival = this.servante;
@@ -502,11 +562,37 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var arg0Servante2: en.mob.AmazonSurvival = this.servante;
         pr.Game.ME.curLevel.fx.dispLine((arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, (this.servante.dir == 1 ? 0.85 : 2.29), 96.0);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5), 0, null);
-        this.cm.__add(__anon_15788, 450, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.servante, false), 0, null);
-        this.cm.__add(__anon_15790, 500, null);
-        this.cm.__add((__anon_15791).bind(__ClosureCtx_6270.Ctx(game, nameBossTxt)), 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 450, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.servante, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
+        var7 = var6;
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        _tween.end(nameBossTxt.remove);
+    
+        }, 0, null);
         if (this.servante != null) {
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
@@ -532,17 +618,39 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }
     }, 0, null);
         }
-        this.cm.__add(() -> hero.lookAt(this.servante), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, false), 0, null);
-        this.cm.__add(() -> HUD.ME.show(null), 0, null);
-        this.cm.__add(() -> this.servante.removeAllAffects(27), 0, null);
-        this.cm.__add(() -> this.servante.removeAllAffects(25), 0, null);
-        this.cm.__add(() -> this.servante.removeAllAffects(5), 0, null);
-        this.cm.__add(() -> this.servante.setNemesisTarget(hero), 0, null);
-        this.cm.__add(() -> this.servante.setDotsResistance(false), 0, null);
-        this.cm.__add(() -> this.servante.inFirstBossFight = true, 0, null);
-        this.cm.__add(() -> HUD.ME.initBossBar(this.servante, null), 0, null);
-        this.cm.__add(() -> HUD.ME.showBossBar(), 0, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(this.servante);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(27);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(25);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.removeAllAffects(5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.setNemesisTarget(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.setDotsResistance(false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servante.inFirstBossFight = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.initBossBar(this.servante, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.showBossBar();
+    }, 0, null);
         this.cm.__add(function() {
         var servanteCd: tool.Cooldown = this.servante.cd;
         var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1042284544);
@@ -563,82 +671,34 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_15809).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-        this.cm.__add(() -> this.manager.resetBossFightData(), 0, null);
-        this.cm.__add(() -> this.manager.fightAmazonIndex = 0, 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        this.manager.resetBossFightData();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.manager.fightAmazonIndex = 0;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
-    public static function __anon_15712(): Void {
-    }
 
-    public static function __anon_15715(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    public static function __anon_15716(nameBossTxt: __ClosureCtx_6916): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_6916.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_6916.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_6916.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-    }
 
-    public static function __anon_15719(hero: __ClosureCtx_6328): Void {
-        (switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }).closeAndLock(function() {
-        if ((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }).isMain) {
-            (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).lookAt((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }));
-            pr.Game.ME.curLevel.fx.attackAnnounce((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }));
-        }
-    });
-    }
 
-    public static function __anon_15728(): Void {
-    }
 
-    public static function __anon_15775(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    public static function __anon_15777(): Void {
-    }
 
-    public static function __anon_15783(): Void {
-    }
 
-    public static function __anon_15788(): Void {
-    }
 
-    public static function __anon_15790(): Void {
-    }
 
-    public static function __anon_15791(game: __ClosureCtx_6270): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6270.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6270.Ctx(_, __param): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (nameBossTxt) -> (switch (game) { case __ClosureCtx_6270.Ctx(_, __param): __param; }).alpha = cast(nameBossTxt, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
-        _tween.end((switch (game) { case __ClosureCtx_6270.Ctx(_, __param): __param; }).remove);
-    }
 
-    public static function __anon_15809(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 }

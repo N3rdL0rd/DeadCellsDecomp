@@ -45,8 +45,13 @@ class HeroDeathDLCP extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 500.0);
     }, 0, null);
-            this.cm.__add(__anon_13981, 1500, null);
-            this.cm.__add(() -> this.titleScreenBg = new DlcPTitleScreenBg(this.wrapper, Assets.lib.get("atlas/titleScreen.atlas"), true), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+            this.cm.__add(function(): Void {
+        this.titleScreenBg = new DlcPTitleScreenBg(this.wrapper, Assets.lib.get("atlas/titleScreen.atlas"), true);
+    }, 0, null);
             this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -75,17 +80,28 @@ class HeroDeathDLCP extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.5, null, 1300.0);
     }, 0, null);
-            this.cm.__add(__anon_13989, 500, null);
-            this.cm.__add(() -> this.gameOverTitle(), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 500, null);
+            this.cm.__add(function(): Void {
+        this.gameOverTitle();
+    }, 0, null);
         } else {
-            this.cm.__add(() -> this.corpse.startLethalFall(), 0, null);
-            this.cm.__add(() -> Boot.ME.slowMo(0.8, 0.25, true, false), 0, null);
+            this.cm.__add(function(): Void {
+        this.corpse.startLethalFall();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        Boot.ME.slowMo(0.8, 0.25, true, false);
+    }, 0, null);
             this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
         pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
     }, 0, null);
-            this.cm.__add(() -> pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null), 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+    }, 0, null);
             this.cm.__add(function() {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
@@ -105,8 +121,13 @@ class HeroDeathDLCP extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 500.0);
     }, 0, null);
-            this.cm.__add(__anon_13999, 1500, null);
-            this.cm.__add(() -> this.titleScreenBg = new DlcPTitleScreenBg(this.wrapper, Assets.lib.get("atlas/titleScreen.atlas"), true), 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 1500, null);
+            this.cm.__add(function(): Void {
+        this.titleScreenBg = new DlcPTitleScreenBg(this.wrapper, Assets.lib.get("atlas/titleScreen.atlas"), true);
+    }, 0, null);
             this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -135,13 +156,28 @@ class HeroDeathDLCP extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.4, null, 1300.0);
     }, 0, null);
-            this.cm.__add(() -> this.cm.__addParallel(() -> this.gameOverTitle(), 1200, null), 0, null);
-            this.cm.__add(__anon_14009, 0, "corpseStabilized");
-            this.cm.__add(() -> this.delayer.cancelById("inCaseOfLongFall"), 0, null);
+            this.cm.__add(function(): Void {
+        this.cm.__addParallel(() -> this.gameOverTitle(), 1200, null);
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+    
+        }, 0, "corpseStabilized");
+            this.cm.__add(function(): Void {
+        this.delayer.cancelById("inCaseOfLongFall");
+    }, 0, null);
         }
-        this.cm.__add(__anon_14011, 1000, null);
-        this.cm.__add(() -> this.titleScreenBg.doBatWave(), 0, null);
-        this.cm.__add(__anon_14013, 2000, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.titleScreenBg.doBatWave();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
         this.cm.__add(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);
@@ -156,14 +192,60 @@ class HeroDeathDLCP extends HeroDeathBase {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, 0.4, 1.0, null, cast 1000);
     }, 0, null);
-        this.cm.__add(__anon_14017, 2000, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2000, null);
         if (pr.Game.ME.isScoring()) {
-            this.cm.__add(() -> this.endScoreMode(), 0, null);
+            this.cm.__add(function(): Void {
+        this.endScoreMode();
+    }, 0, null);
         } else {
-            this.cm.__add(() -> pr.Game.ME.user.endMainGame(), 0, null);
-            this.cm.__add(() -> Main.ME.writeSave(), 0, null);
-            this.cm.__add(__anon_14021, 0, null);
-            this.cm.__add(() -> Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5), 0, null);
+            this.cm.__add(function(): Void {
+        pr.Game.ME.user.endMainGame();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        Main.ME.writeSave();
+    }, 0, null);
+            this.cm.__add(function(): Void {
+
+        var var43: CdInst;
+        var cd2: Cooldown = Main.ME.cd;
+        var var27: Float = Math.ffloor(25.0 * Main.ME.cd.baseFps * 1000.0) / 1000.0;
+        var var9: CdInst = cd2._getCdObject(243269632);
+        if (var9 == null || var27 >= var9.frames || !false) {
+            if (var27 <= 0.0) {
+                if (var9 != null) {
+                    cd2.cdList.remove(var9);
+                    var9.frames = 0.0;
+                    var9.cb = null;
+                    cd2.fastCheck.remove(var9.k);
+                }
+            } else {
+                cd2.fastCheck.set(243269632, true);
+                if (var9 != null) {
+                    var9.frames = var27;
+                } else {
+                    cd2.cdList.push(new CdInst(243269632, var27));
+                }
+            }
+            if (null != null) {
+                if (var27 <= 0.0) {
+                    (null : () -> Dynamic)();
+                } else {
+                    var43 = cd2._getCdObject(243269632);
+                    if (var43 == null) {
+                        throw 'cannot bind onComplete(${243269632}): cooldown ${243269632} isn\'t running';
+                    }
+                    var43.cb = null;
+                }
+            }
+        }
+    
+        }, 0, null);
+            this.cm.__add(function(): Void {
+        Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);
+    }, 0, null);
         }
         this.delayer.addS("inCaseOfLongFall", function() {
         if (this.corpse.hasGravity) {
@@ -359,59 +441,11 @@ class HeroDeathDLCP extends HeroDeathBase {
         }
     }
 
-    public static function __anon_13981(): Void {
-    }
 
-    public static function __anon_13989(): Void {
-    }
 
-    public static function __anon_13999(): Void {
-    }
 
-    public static function __anon_14009(): Void {
-    }
 
-    public static function __anon_14011(): Void {
-    }
 
-    public static function __anon_14013(): Void {
-    }
 
-    public static function __anon_14017(): Void {
-    }
 
-    public static function __anon_14021(): Void {
-        var var43: CdInst;
-        var cd2: Cooldown = Main.ME.cd;
-        var var27: Float = Math.ffloor(25.0 * Main.ME.cd.baseFps * 1000.0) / 1000.0;
-        var var9: CdInst = cd2._getCdObject(243269632);
-        if (var9 == null || var27 >= var9.frames || !false) {
-            if (var27 <= 0.0) {
-                if (var9 != null) {
-                    cd2.cdList.remove(var9);
-                    var9.frames = 0.0;
-                    var9.cb = null;
-                    cd2.fastCheck.remove(var9.k);
-                }
-            } else {
-                cd2.fastCheck.set(243269632, true);
-                if (var9 != null) {
-                    var9.frames = var27;
-                } else {
-                    cd2.cdList.push(new CdInst(243269632, var27));
-                }
-            }
-            if (null != null) {
-                if (var27 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var43 = cd2._getCdObject(243269632);
-                    if (var43 == null) {
-                        throw 'cannot bind onComplete(${243269632}): cooldown ${243269632} isn\'t running';
-                    }
-                    var43.cb = null;
-                }
-            }
-        }
-    }
 }

@@ -29,12 +29,12 @@ class EnterLighthouse extends GameCinematic {
         var var144: Int;
         this.nbWidthCase = 2;
         super();
-        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<Dynamic>)[0];
+        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
         var game: pr.Game = pr.Game.ME;
-        this.servanteSurvival = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<Dynamic>)[0];
-        this.servanteTactic = (pr.Level.inlineL41(hero._level.entitiesByClass, 52880) : Array<Dynamic>)[0];
-        this.servanteBrutal = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<Dynamic>)[0];
-        var lustre: en.inter.Lustre = (pr.Level.inlineL41(hero._level.entitiesByClass, 14369) : Array<Dynamic>)[0];
+        this.servanteSurvival = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
+        this.servanteTactic = (pr.Level.inlineL41(hero._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
+        this.servanteBrutal = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
+        var lustre: en.inter.Lustre = (pr.Level.inlineL41(hero._level.entitiesByClass, 14369) : Array<en.inter.Lustre>)[0];
         var var100: Array<Room> = ([] : Array<Room>);
         for (var24 in pr.Game.ME.curLevel.map.rooms) {
             if (var24.name == "startLighthouse") {
@@ -75,11 +75,36 @@ class EnterLighthouse extends GameCinematic {
         var lustreBaseY: Float = lustre.spr.y;
         var x: Array<Tween> = ([] : Array<Tween>);
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> this.manager.chaseStarted = true, 0, null);
-        this.cm.__add(() -> this.manager.startFightMusic(true), 0, null);
-        this.cm.__add(() -> HUD.ME.hide(null), 0, null);
-        this.cm.__add(__anon_11922, 0, null);
-        this.cm.__add(__anon_11925, 150, null);
+        this.cm.__add(function(): Void {
+        this.manager.chaseStarted = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.manager.startFightMusic(true);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.hide(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        var tw2: Tweenie = curLevelViewport.tw;
+        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
+        var10 = var9;
+        tw2.create_(var8, var10, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 150, null);
         this.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -91,31 +116,169 @@ class EnterLighthouse extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_11928).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(lustre, false), 0, null);
-        this.cm.__add(__anon_11930, 450, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(lustre, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 450, null);
         for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
-            this.cm.__add(() -> e.shine = false, 0, null);
-            this.cm.__add(() -> e.closeAndLock(null), 0, null);
+            this.cm.__add(function(): Void {
+        e.shine = false;
+    }, 0, null);
+            this.cm.__add(function(): Void {
+        e.closeAndLock(null);
+    }, 0, null);
         }
-        this.cm.__add(() -> hero.lookAt(this.servanteSurvival), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.fx.attackAnnounce(this.servanteSurvival), 0, null);
-        this.cm.__add(__anon_11936, 260, null);
-        this.cm.__add((__anon_11937).bind(__ClosureCtx_6297.Ctx(lustre, x, this)), 0, null);
-        this.cm.__add((__anon_11940).bind(__ClosureCtx_6297.Ctx(lustre, x, this)), 0, null);
-        this.cm.__add(__anon_11950, 1865, null);
-        this.cm.__add(() -> hero.setPosCase(this.entranceRoom.x + playerFinalPos.cx, this.entranceRoom.y + playerFinalPos.cy, null, null), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(this.servanteSurvival, false), 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5), 0, null);
-        this.cm.__add(() -> this.servanteSurvival.spr.get_anim().play("introduction", null, null), 0, null);
-        this.cm.__add(__anon_11955, 200, null);
-        this.cm.__add(() -> this.servanteSurvival.didIntroduce = true, 0, null);
-        this.cm.__add(() -> this.servanteSurvival.lookAt(hero), 0, null);
-        this.cm.__add((__anon_11958).bind(__ClosureCtx_6303.Ctx(nameBossTxt, this)), 0, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(this.servanteSurvival);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.fx.attackAnnounce(this.servanteSurvival);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 260, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> lustre.spr.rotation;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = function(x_cap: Dynamic) {
+        var spr2: HSprite = lustre.spr;
+        spr2.posChanged = true;
+        spr2.rotation = cast(x_cap, Float);
+    };
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, null, -0.7, TType.TBurnIn, 700.0);
+        var var15: Array<Dynamic> = x;
+        var15[0] = _tween;
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+        x[0].onEnd = function() {
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw4: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> lustre.spr.rotation;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = function(x_cap: Dynamic) {
+        var spr2: HSprite = lustre.spr;
+        spr2.posChanged = true;
+        spr2.rotation = cast(x_cap, Float);
+        };
+        var7 = var6;
+        var _tween: Tween = tw4.create_(var5, var7, null, 0.3, TType.TBurnIn, 1100.0);
+        var var15: Array<Dynamic> = x;
+        var15[0] = _tween;
+        x[0].onEnd = function() {
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw3: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> lustre.spr.rotation;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = function(x_cap: Dynamic) {
+        var spr2: HSprite = lustre.spr;
+        spr2.posChanged = true;
+        spr2.rotation = cast(x_cap, Float);
+        };
+        var7 = var6;
+        var _tween: Tween = tw3.create_(var5, var7, null, -0.15, TType.TBurnIn, 700.0);
+        var var15: Array<Dynamic> = x;
+        var15[0] = _tween;
+        x[0].onEnd = function() {
+        var var8: (Void -> Float);
+        var var10: ((Float) -> Void);
+        lustre.enableAllPhysics();
+        var tw2: Tweenie = this.tw;
+        var var7: (Void -> Dynamic) = () -> lustre.spr.rotation;
+        if (var7 == null) {
+            var8 = null;
+        } else {
+            var8 = () -> cast(var7(), Float);
+        }
+        var var9: ((Dynamic) -> Void) = function(x_cap: Dynamic) {
+        var spr2: HSprite = lustre.spr;
+        spr2.posChanged = true;
+        spr2.rotation = cast(x_cap, Float);
+        };
+        var10 = var9;
+        var _tween: Tween = tw2.create_(var8, var10, null, -0.4, TType.TLinear, 1800.0);
+        };
+        };
+    };
+    
+        }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1865, null);
+        this.cm.__add(function(): Void {
+        hero.setPosCase(this.entranceRoom.x + playerFinalPos.cx, this.entranceRoom.y + playerFinalPos.cy, null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(this.servanteSurvival, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servanteSurvival.spr.get_anim().play("introduction", null, null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 200, null);
+        this.cm.__add(function(): Void {
+        this.servanteSurvival.didIntroduce = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servanteSurvival.lookAt(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = this.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, null, 1.0, null, 400.0);
+    
+        }, 0, null);
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
@@ -164,11 +327,37 @@ class EnterLighthouse extends GameCinematic {
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, cast 1000);
     }, 0, null);
-        this.cm.__add(__anon_11965, 2500, null);
-        this.cm.__add(() -> this.servanteSurvival.scream(), 0, null);
-        this.cm.__add(__anon_11967, 1000, null);
-        this.cm.__add(() -> this.manager.fireStarted = true, 0, null);
-        this.cm.__add((__anon_11969).bind(__ClosureCtx_6270.Ctx(game, nameBossTxt)), 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 2500, null);
+        this.cm.__add(function(): Void {
+        this.servanteSurvival.scream();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+    
+        }, 1000, null);
+        this.cm.__add(function(): Void {
+        this.manager.fireStarted = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+
+        var var5: (Void -> Float);
+        var var7: ((Float) -> Void);
+        var tw2: Tweenie = game.tw;
+        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
+        if (var4 == null) {
+            var5 = null;
+        } else {
+            var5 = () -> cast(var4(), Float);
+        }
+        var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
+        var7 = var6;
+        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, null, 600.0);
+        _tween.end(nameBossTxt.remove);
+    
+        }, 0, null);
         this.cm.__add(function() {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
@@ -180,20 +369,44 @@ class EnterLighthouse extends GameCinematic {
         } else {
             var7 = () -> cast(var6(), Float);
         }
-        var var8: ((Dynamic) -> Void) = (__anon_11974).bind(viewport2, _);
+        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+
+        (viewport2).set_zoom(cast(var1, Float));
+    
+        };
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-        this.cm.__add(() -> hero.lookAt(this.servanteSurvival), 0, null);
-        this.cm.__add(() -> hero.noDamageDuringBossBattle = true, 0, null);
-        this.cm.__add(() -> this.servanteSurvival.tpAwayFromHeroBool = false, 0, null);
-        this.cm.__add(() -> this.servanteSurvival.setNemesisTarget(hero), 0, null);
-        this.cm.__add(() -> this.manager.fireScroll = true, 0, null);
-        this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, false), 0, null);
-        this.cm.__add(() -> HUD.ME.show(null), 0, null);
-        this.cm.__add(() -> this.manager.initFireStartingPoint(), 0, null);
-        this.cm.__add(() -> this.manager.initSanicAchievement(), 0, null);
-        this.cm.__add(() -> this.destroyed = true, 0, null);
+        this.cm.__add(function(): Void {
+        hero.lookAt(this.servanteSurvival);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        hero.noDamageDuringBossBattle = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servanteSurvival.tpAwayFromHeroBool = false;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.servanteSurvival.setNemesisTarget(hero);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.manager.fireScroll = true;
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        pr.Game.ME.curLevel.viewport.track(hero, false);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        HUD.ME.show(null);
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.manager.initFireStartingPoint();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.manager.initSanicAchievement();
+    }, 0, null);
+        this.cm.__add(function(): Void {
+        this.destroyed = true;
+    }, 0, null);
     }
 
     public override function postUpdate(): Void {
@@ -281,162 +494,17 @@ class EnterLighthouse extends GameCinematic {
         }
     }
 
-    public static function __anon_11922(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
-    }
 
-    public static function __anon_11925(): Void {
-    }
 
-    public static function __anon_11928(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    public static function __anon_11930(): Void {
-    }
 
-    public static function __anon_11936(): Void {
-    }
 
-    public static function __anon_11937(lustre: __ClosureCtx_6297): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (lustre) { case __ClosureCtx_6297.Ctx(_, _, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = function(x: Dynamic) {
-        var spr2: HSprite = (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr;
-        spr2.posChanged = true;
-        spr2.rotation = cast(x, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, -0.7, TType.TBurnIn, 700.0);
-        var var15: Array<Dynamic> = (switch (lustre) { case __ClosureCtx_6297.Ctx(_, __param, _): __param; });
-        var15[0] = _tween;
-    }
 
-    public static function __anon_11940(lustre: __ClosureCtx_6297): Void {
-        (switch (lustre) { case __ClosureCtx_6297.Ctx(_, __param, _): __param; })[0].onEnd = function() {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw4: Tweenie = (switch (lustre) { case __ClosureCtx_6297.Ctx(_, _, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = function(x: Dynamic) {
-        var spr2: HSprite = (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr;
-        spr2.posChanged = true;
-        spr2.rotation = cast(x, Float);
-        };
-        var7 = var6;
-        var _tween: Tween = tw4.create_(var5, var7, null, 0.3, TType.TBurnIn, 1100.0);
-        var var15: Array<Dynamic> = (switch (lustre) { case __ClosureCtx_6297.Ctx(_, __param, _): __param; });
-        var15[0] = _tween;
-        (switch (lustre) { case __ClosureCtx_6297.Ctx(_, __param, _): __param; })[0].onEnd = function() {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw3: Tweenie = (switch (lustre) { case __ClosureCtx_6297.Ctx(_, _, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = function(x: Dynamic) {
-        var spr2: HSprite = (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr;
-        spr2.posChanged = true;
-        spr2.rotation = cast(x, Float);
-        };
-        var7 = var6;
-        var _tween: Tween = tw3.create_(var5, var7, null, -0.15, TType.TBurnIn, 700.0);
-        var var15: Array<Dynamic> = (switch (lustre) { case __ClosureCtx_6297.Ctx(_, __param, _): __param; });
-        var15[0] = _tween;
-        (switch (lustre) { case __ClosureCtx_6297.Ctx(_, __param, _): __param; })[0].onEnd = function() {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).enableAllPhysics();
-        var tw2: Tweenie = (switch (lustre) { case __ClosureCtx_6297.Ctx(_, _, __param): __param; }).tw;
-        var var7: (Void -> Dynamic) = () -> (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr.rotation;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = function(x: Dynamic) {
-        var spr2: HSprite = (switch (lustre) { case __ClosureCtx_6297.Ctx(__param, _, _): __param; }).spr;
-        spr2.posChanged = true;
-        spr2.rotation = cast(x, Float);
-        };
-        var10 = var9;
-        var _tween: Tween = tw2.create_(var8, var10, null, -0.4, TType.TLinear, 1800.0);
-        };
-        };
-    };
-    }
 
-    public static function __anon_11950(): Void {
-    }
 
-    public static function __anon_11955(): Void {
-    }
 
-    public static function __anon_11958(nameBossTxt: __ClosureCtx_6303): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (nameBossTxt) { case __ClosureCtx_6303.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (nameBossTxt) { case __ClosureCtx_6303.Ctx(__param, _): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (nameBossTxt) { case __ClosureCtx_6303.Ctx(__param, _): __param; }).alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 1.0, null, 400.0);
-    }
 
-    public static function __anon_11965(): Void {
-    }
 
-    public static function __anon_11967(): Void {
-    }
 
-    public static function __anon_11969(game: __ClosureCtx_6270): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = (switch (game) { case __ClosureCtx_6270.Ctx(__param, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (game) { case __ClosureCtx_6270.Ctx(_, __param): __param; }).alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (nameBossTxt) -> (switch (game) { case __ClosureCtx_6270.Ctx(_, __param): __param; }).alpha = cast(nameBossTxt, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, null, 600.0);
-        _tween.end((switch (game) { case __ClosureCtx_6270.Ctx(_, __param): __param; }).remove);
-    }
 
-    public static function __anon_11974(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 }
