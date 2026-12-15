@@ -96,9 +96,10 @@ class ForgeUnderground extends Process {
                     cd2.cdList.push(new CdInst(33554432, var35));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var35 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var127 = cd2._getCdObject(33554432);
                     if (var127 == null) {
@@ -124,8 +125,9 @@ class ForgeUnderground extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -348,8 +350,9 @@ class ForgeUnderground extends Process {
         pivot2.centerFactorY = cast(var18, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite;
         this.choicesFlow = new h2d.Flow(this.choiceMask);
@@ -504,8 +507,9 @@ class ForgeUnderground extends Process {
             lPivot.centerFactorY = 0.0;
             lPivot.usingFactor = true;
             lPivot.isUndefined = false;
-            if (null != null) {
-                l.smooth = null;
+            var zzSmooth2: Null<Bool> = null;
+            if (zzSmooth2 != null) {
+                l.smooth = zzSmooth2;
             }
             var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
@@ -1687,9 +1691,10 @@ class ForgeUnderground extends Process {
                                 cd3.cdList.push(new CdInst(54525952, var358));
                             }
                         }
-                        if (null != null) {
+                        var zzCb1: (Void -> Dynamic) = null;
+                        if (zzCb1 != null) {
                             if (var358 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb1 : () -> Dynamic)();
                             } else {
                                 var380 = cd3._getCdObject(54525952);
                                 if (var380 == null) {
@@ -1718,9 +1723,10 @@ class ForgeUnderground extends Process {
                                 cd4.cdList.push(new CdInst(218103808, var405));
                             }
                         }
-                        if (null != null) {
+                        var zzCb2: (Void -> Dynamic) = null;
+                        if (zzCb2 != null) {
                             if (var405 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb2 : () -> Dynamic)();
                             } else {
                                 var429 = cd4._getCdObject(218103808);
                                 if (var429 == null) {
@@ -1860,9 +1866,10 @@ class ForgeUnderground extends Process {
                                 cd6.cdList.push(new CdInst(54525952, var720));
                             }
                         }
-                        if (null != null) {
+                        var zzCb3: (Void -> Dynamic) = null;
+                        if (zzCb3 != null) {
                             if (var720 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb3 : () -> Dynamic)();
                             } else {
                                 var744 = cd6._getCdObject(54525952);
                                 if (var744 == null) {
@@ -1891,9 +1898,10 @@ class ForgeUnderground extends Process {
                                 cd7.cdList.push(new CdInst(218103808, var770));
                             }
                         }
-                        if (null != null) {
+                        var zzCb4: (Void -> Dynamic) = null;
+                        if (zzCb4 != null) {
                             if (var770 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb4 : () -> Dynamic)();
                             } else {
                                 var794 = cd7._getCdObject(218103808);
                                 if (var794 == null) {

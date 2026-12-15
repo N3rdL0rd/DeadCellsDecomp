@@ -98,8 +98,9 @@ class SkinSelector extends GridSelector {
         pivot2.centerFactorY = cast(var17, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.lockedSprite = hSprite;
         this.lockedSprite.get_anim().play("beheaded_idle", null, null).loop(null);
@@ -177,8 +178,9 @@ class SkinSelector extends GridSelector {
                 pivot3.centerFactorY = cast(var73, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                var zzSmooth1: Null<Bool> = null;
+                if (zzSmooth1 != null) {
+                    hSprite2.smooth = zzSmooth1;
                 }
                 spr = hSprite2;
                 spr.get_anim().play(s.model + "_idle", null, null).loop(null);

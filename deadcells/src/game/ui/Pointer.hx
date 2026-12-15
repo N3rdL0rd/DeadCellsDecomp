@@ -60,8 +60,9 @@ class Pointer extends Process {
         pivot2.centerFactorY = cast(var20, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.arrow = hSprite;
         var var67: Null<Float> = cast 1;
@@ -288,9 +289,10 @@ class Pointer extends Process {
                         cd2.cdList.push(new CdInst(188743680, var260));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var260 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var279 = cd2._getCdObject(188743680);
                         if (var279 == null) {

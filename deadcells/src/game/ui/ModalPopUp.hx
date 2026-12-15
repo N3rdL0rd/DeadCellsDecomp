@@ -50,9 +50,10 @@ class ModalPopUp extends Process {
                     cd2.cdList.push(new CdInst(33554432, var59));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var59 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var76 = cd2._getCdObject(33554432);
                     if (var76 == null) {

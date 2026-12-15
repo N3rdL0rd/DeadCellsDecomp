@@ -177,16 +177,18 @@ class BossSelector extends GridSelector {
     public function addOrderListSection(lastSection: h2d.Flow): FlowBox {
         if (lastSection != null) {
             var arrow: HSprite = new HSprite(Assets.ui, "listArrowROff", 0, null);
-            if (null != null) {
-                null.addChild(arrow);
+            var zzParent0: h2d.Object<Dynamic> = null;
+            if (zzParent0 != null) {
+                zzParent0.addChild(arrow);
             }
             var arrowPivot: SpritePivot = arrow.pivot;
             arrowPivot.centerFactorX = 0.0;
             arrowPivot.centerFactorY = 0.0;
             arrowPivot.usingFactor = true;
             arrowPivot.isUndefined = false;
-            if (null != null) {
-                arrow.smooth = null;
+            var zzSmooth0: Null<Bool> = null;
+            if (zzSmooth0 != null) {
+                arrow.smooth = zzSmooth0;
             }
             var var27: Float = 0.3 * this.get_pixelScale();
             arrow.posChanged = true;
@@ -246,16 +248,18 @@ class BossSelector extends GridSelector {
                 curSectionIndex = entryIndex;
             } else {
                 arrow = new HSprite(Assets.ui, "listArrowDownOff", 0, null);
-                if (null != null) {
-                    null.addChild(arrow);
+                var zzParent1: h2d.Object<Dynamic> = null;
+                if (zzParent1 != null) {
+                    zzParent1.addChild(arrow);
                 }
                 arrowPivot = arrow.pivot;
                 arrowPivot.centerFactorX = 0.0;
                 arrowPivot.centerFactorY = 0.0;
                 arrowPivot.usingFactor = true;
                 arrowPivot.isUndefined = false;
-                if (null != null) {
-                    arrow.smooth = null;
+                var zzSmooth1: Null<Bool> = null;
+                if (zzSmooth1 != null) {
+                    arrow.smooth = zzSmooth1;
                 }
                 var50 = 0.3 * this.get_pixelScale();
                 arrow.posChanged = true;
@@ -331,16 +335,18 @@ class BossSelector extends GridSelector {
 
     public function getBossSpr(i: Int, modified: Bool = false): HSprite {
         var boss: HSprite = new HSprite(Assets.ui, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}', 0, null);
-        if (null != null) {
-            null.addChild(boss);
+        var zzParent2: h2d.Object<Dynamic> = null;
+        if (zzParent2 != null) {
+            zzParent2.addChild(boss);
         }
         var bossPivot: SpritePivot = boss.pivot;
         bossPivot.centerFactorX = 0.0;
         bossPivot.centerFactorY = 0.0;
         bossPivot.usingFactor = true;
         bossPivot.isUndefined = false;
-        if (null != null) {
-            boss.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            boss.smooth = zzSmooth2;
         }
         boss.name = "bossSpr";
         return boss;
@@ -352,8 +358,9 @@ class BossSelector extends GridSelector {
         var var62: LibGroup;
         var var65: FrameData;
         var var39: String = 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}';
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib0: Dynamic = null;
+        if (zzLib0 != null) {
+            if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var39 == null) {
@@ -364,7 +371,7 @@ class BossSelector extends GridSelector {
             if (bossSpr.allocated && bossSpr.lib != null) {
                 bossSpr.lib.removeChild(bossSpr);
             }
-            bossSpr.lib = null;
+            bossSpr.lib = zzLib0;
             if (bossSpr.allocated) {
                 bossSpr.lib.addChild(bossSpr);
             }
@@ -422,16 +429,18 @@ class BossSelector extends GridSelector {
     public override function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {
         var layer: h2d.Layers = new h2d.Layers(p);
         var bgBorder: HSprite = new HSprite(Assets.ui, "iconBRCustomFrame", 0, null);
-        if (null != null) {
-            null.addChild(bgBorder);
+        var zzParent3: h2d.Object<Dynamic> = null;
+        if (zzParent3 != null) {
+            zzParent3.addChild(bgBorder);
         }
         var bgBorderPivot: SpritePivot = bgBorder.pivot;
         bgBorderPivot.centerFactorX = 0.0;
         bgBorderPivot.centerFactorY = 0.0;
         bgBorderPivot.usingFactor = true;
         bgBorderPivot.isUndefined = false;
-        if (null != null) {
-            bgBorder.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            bgBorder.smooth = zzSmooth3;
         }
         bgBorder.name = "bgBorder";
         layer.addChildAt(bgBorder, 2);
@@ -441,16 +450,18 @@ class BossSelector extends GridSelector {
             layer.addChildAt(boss, 1);
         }
         var bg: HSprite = new HSprite(Assets.ui, "iconBRCustomBack", 0, null);
-        if (null != null) {
-            null.addChild(bg);
+        var zzParent4: h2d.Object<Dynamic> = null;
+        if (zzParent4 != null) {
+            zzParent4.addChild(bg);
         }
         var bgPivot: SpritePivot = bg.pivot;
         bgPivot.centerFactorX = 0.0;
         bgPivot.centerFactorY = 0.0;
         bgPivot.usingFactor = true;
         bgPivot.isUndefined = false;
-        if (null != null) {
-            bg.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            bg.smooth = zzSmooth4;
         }
         bg.name = "bg";
         layer.addChildAt(bg, 0);
@@ -473,16 +484,18 @@ class BossSelector extends GridSelector {
         bossColor.w = (var7 >>> 24) / 255.0;
         layer.addChildAt(boss, 1);
         var lock: HSprite = new HSprite(Assets.ui, "locked", 0, null);
-        if (null != null) {
-            null.addChild(lock);
+        var zzParent5: h2d.Object<Dynamic> = null;
+        if (zzParent5 != null) {
+            zzParent5.addChild(lock);
         }
         var lockPivot: SpritePivot = lock.pivot;
         lockPivot.centerFactorX = 0.0;
         lockPivot.centerFactorY = 0.0;
         lockPivot.usingFactor = true;
         lockPivot.isUndefined = false;
-        if (null != null) {
-            lock.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            lock.smooth = zzSmooth5;
         }
         layer.addChildAt(lock, 2);
         return layer;
@@ -620,8 +633,9 @@ class BossSelector extends GridSelector {
         bgSpr.posChanged = true;
         var9 = bgFrontSpr.rawTile.height;
         bgSpr.scaleY = bgFrontSpr.scaleY = entryHei / var9;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib1: Dynamic = null;
+        if (zzLib1 != null) {
+            if (zzLib1.pages == null || zzLib1.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bgGroup == null) {
@@ -632,7 +646,7 @@ class BossSelector extends GridSelector {
             if (bgSpr.allocated && bgSpr.lib != null) {
                 bgSpr.lib.removeChild(bgSpr);
             }
-            bgSpr.lib = null;
+            bgSpr.lib = zzLib1;
             if (bgSpr.allocated) {
                 bgSpr.lib.addChild(bgSpr);
             }
@@ -685,8 +699,9 @@ class BossSelector extends GridSelector {
         } else {
             bgSpr.setEmptyTexture();
         }
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib2: Dynamic = null;
+        if (zzLib2 != null) {
+            if (zzLib2.pages == null || zzLib2.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bgFrontGroup == null) {
@@ -697,7 +712,7 @@ class BossSelector extends GridSelector {
             if (bgFrontSpr.allocated && bgFrontSpr.lib != null) {
                 bgFrontSpr.lib.removeChild(bgFrontSpr);
             }
-            bgFrontSpr.lib = null;
+            bgFrontSpr.lib = zzLib2;
             if (bgFrontSpr.allocated) {
                 bgFrontSpr.lib.addChild(bgFrontSpr);
             }

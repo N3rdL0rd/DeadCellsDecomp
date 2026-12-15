@@ -174,9 +174,10 @@ class Window extends Process {
                         cd2.cdList.push(new CdInst(750780416, var42));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var42 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var61 = cd2._getCdObject(750780416);
                         if (var61 == null) {

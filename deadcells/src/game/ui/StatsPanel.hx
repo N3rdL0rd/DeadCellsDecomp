@@ -64,8 +64,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -97,8 +98,9 @@ class StatsPanel extends Process {
         pivot3.centerFactorY = cast(var53, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite3.smooth = zzSmooth1;
         }
         this.selection = hSprite3;
         this.fStats.getProperties(this.selection).set_isAbsolute(true);
@@ -389,8 +391,9 @@ class StatsPanel extends Process {
         pivot4.centerFactorY = cast(var72, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite4.smooth = zzSmooth2;
         }
         this.sliderScroller = hSprite4;
         var var212: Null<Int> = 0;
@@ -406,16 +409,18 @@ class StatsPanel extends Process {
             var212 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var212, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite2);
         }
         var pivot5: SpritePivot = hSprite2.pivot;
         pivot5.centerFactorX = cast(var214, Float);
         pivot5.centerFactorY = cast(var77, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite2.smooth = zzSmooth3;
         }
         this.gb = hSprite2;
         var gb7: HSprite = this.gb;
@@ -444,16 +449,18 @@ class StatsPanel extends Process {
             var266 = 0;
         }
         var hSprite5: HSprite = new HSprite(Assets.ui, "gradientTop", var266, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var268, Float);
         pivot6.centerFactorY = cast(var270, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite5.smooth = zzSmooth4;
         }
         this.gt = hSprite5;
         var gt5: HSprite = this.gt;
@@ -757,8 +764,9 @@ class StatsPanel extends Process {
         line1Pivot.centerFactorY = 0.0;
         line1Pivot.usingFactor = true;
         line1Pivot.isUndefined = false;
-        if (null != null) {
-            line1.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            line1.smooth = zzSmooth5;
         }
         line1.posChanged = true;
         line1.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -889,8 +897,9 @@ class StatsPanel extends Process {
         line2Pivot.centerFactorY = 0.0;
         line2Pivot.usingFactor = true;
         line2Pivot.isUndefined = false;
-        if (null != null) {
-            line2.smooth = null;
+        var zzSmooth6: Null<Bool> = null;
+        if (zzSmooth6 != null) {
+            line2.smooth = zzSmooth6;
         }
         line2.posChanged = true;
         line2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1001,8 +1010,9 @@ class StatsPanel extends Process {
         line3Pivot.centerFactorY = 0.0;
         line3Pivot.usingFactor = true;
         line3Pivot.isUndefined = false;
-        if (null != null) {
-            line3.smooth = null;
+        var zzSmooth7: Null<Bool> = null;
+        if (zzSmooth7 != null) {
+            line3.smooth = zzSmooth7;
         }
         line3.posChanged = true;
         line3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1137,8 +1147,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth8: Null<Bool> = null;
+        if (zzSmooth8 != null) {
+            hSprite.smooth = zzSmooth8;
         }
         hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1255,8 +1266,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth9: Null<Bool> = null;
+        if (zzSmooth9 != null) {
+            hSprite.smooth = zzSmooth9;
         }
         hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1371,8 +1383,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth10: Null<Bool> = null;
+        if (zzSmooth10 != null) {
+            hSprite.smooth = zzSmooth10;
         }
         hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1511,8 +1524,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth11: Null<Bool> = null;
+        if (zzSmooth11 != null) {
+            hSprite.smooth = zzSmooth11;
         }
         hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1594,8 +1608,9 @@ class StatsPanel extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth12: Null<Bool> = null;
+        if (zzSmooth12 != null) {
+            hSprite2.smooth = zzSmooth12;
         }
         hSprite2.posChanged = true;
         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1677,8 +1692,9 @@ class StatsPanel extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth13: Null<Bool> = null;
+        if (zzSmooth13 != null) {
+            hSprite3.smooth = zzSmooth13;
         }
         hSprite3.posChanged = true;
         hSprite3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -1829,8 +1845,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth14: Null<Bool> = null;
+        if (zzSmooth14 != null) {
+            hSprite.smooth = zzSmooth14;
         }
         hSprite.posChanged = true;
         var fContentMinWidth: Int = cast(this.fContent.minWidth, Int);
@@ -1994,8 +2011,9 @@ class StatsPanel extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth15: Null<Bool> = null;
+        if (zzSmooth15 != null) {
+            hSprite2.smooth = zzSmooth15;
         }
         hSprite2.posChanged = true;
         var fContentMinWidth2: Int = cast(this.fContent.minWidth, Int);
@@ -2134,8 +2152,9 @@ class StatsPanel extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth16: Null<Bool> = null;
+        if (zzSmooth16 != null) {
+            hSprite3.smooth = zzSmooth16;
         }
         hSprite3.posChanged = true;
         var fContentMinWidth3: Int = cast(this.fContent.minWidth, Int);
@@ -2402,16 +2421,18 @@ class StatsPanel extends Process {
                         var44 = null;
                         try {
                             hSprite = new HSprite(Assets.lib.get("atlas/monsters.atlas"), msId, 0, null);
-                            if (null != null) {
-                                null.addChild(hSprite);
+                            var zzParent2: h2d.Object<Dynamic> = null;
+                            if (zzParent2 != null) {
+                                zzParent2.addChild(hSprite);
                             }
                             pivot2 = hSprite.pivot;
                             pivot2.centerFactorX = 0.0;
                             pivot2.centerFactorY = 0.0;
                             pivot2.usingFactor = true;
                             pivot2.isUndefined = false;
-                            if (null != null) {
-                                hSprite.smooth = null;
+                            var zzSmooth17: Null<Bool> = null;
+                            if (zzSmooth17 != null) {
+                                hSprite.smooth = zzSmooth17;
                             }
                             var44 = hSprite;
                         } catch (var13:Dynamic) {
@@ -2426,8 +2447,9 @@ class StatsPanel extends Process {
                         pivot3.centerFactorY = 0.0;
                         pivot3.usingFactor = true;
                         pivot3.isUndefined = false;
-                        if (null != null) {
-                            hSprite2.smooth = null;
+                        var zzSmooth18: Null<Bool> = null;
+                        if (zzSmooth18 != null) {
+                            hSprite2.smooth = zzSmooth18;
                         }
                         hSprite2.posChanged = true;
                         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -3084,8 +3106,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth19: Null<Bool> = null;
+        if (zzSmooth19 != null) {
+            hSprite.smooth = zzSmooth19;
         }
         hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -5795,8 +5818,9 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth20: Null<Bool> = null;
+        if (zzSmooth20 != null) {
+            hSprite.smooth = zzSmooth20;
         }
         hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -6063,8 +6087,9 @@ class StatsPanel extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth21: Null<Bool> = null;
+        if (zzSmooth21 != null) {
+            hSprite2.smooth = zzSmooth21;
         }
         hSprite2.posChanged = true;
         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -7311,8 +7336,9 @@ class StatsPanel extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth22: Null<Bool> = null;
+        if (zzSmooth22 != null) {
+            hSprite3.smooth = zzSmooth22;
         }
         hSprite3.posChanged = true;
         hSprite3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -7922,8 +7948,9 @@ class StatsPanel extends Process {
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth23: Null<Bool> = null;
+        if (zzSmooth23 != null) {
+            hSprite4.smooth = zzSmooth23;
         }
         hSprite4.posChanged = true;
         hSprite4.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -8141,8 +8168,9 @@ class StatsPanel extends Process {
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        var zzSmooth24: Null<Bool> = null;
+        if (zzSmooth24 != null) {
+            hSprite5.smooth = zzSmooth24;
         }
         hSprite5.posChanged = true;
         hSprite5.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
@@ -10563,9 +10591,10 @@ class StatsPanel extends Process {
                             cd2.cdList.push(new CdInst(54525952, var300));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var300 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var320 = cd2._getCdObject(54525952);
                             if (var320 == null) {
@@ -10594,9 +10623,10 @@ class StatsPanel extends Process {
                             cd3.cdList.push(new CdInst(218103808, var345));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var345 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var369 = cd3._getCdObject(218103808);
                             if (var369 == null) {
@@ -10708,9 +10738,10 @@ class StatsPanel extends Process {
                             cd4.cdList.push(new CdInst(54525952, var612));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var612 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var636 = cd4._getCdObject(54525952);
                             if (var636 == null) {
@@ -10739,9 +10770,10 @@ class StatsPanel extends Process {
                             cd5.cdList.push(new CdInst(218103808, var662));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var662 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var686 = cd5._getCdObject(218103808);
                             if (var686 == null) {

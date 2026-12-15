@@ -222,16 +222,18 @@ class SpeedrunPopUp extends Process {
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("speedrunPopUp", true);
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
@@ -481,8 +483,9 @@ class SpeedrunPopUp extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.line = hSprite2;
         this.line.alpha = 0.2;

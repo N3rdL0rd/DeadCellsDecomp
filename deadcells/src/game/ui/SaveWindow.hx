@@ -106,8 +106,9 @@ class SaveWindow extends h2d.Layers {
             gbBotPivot.centerFactorY = cast(var44, Float);
             gbBotPivot.usingFactor = true;
             gbBotPivot.isUndefined = false;
-            if (null != null) {
-                gbBot.smooth = null;
+            var zzSmooth0: Null<Bool> = null;
+            if (zzSmooth0 != null) {
+                gbBot.smooth = zzSmooth0;
             }
             gbBot.fitToBox(wid - pixel(1.0), (pixel(56.0) : Float), true);
             gbBot.alpha = 0.15;
@@ -146,8 +147,9 @@ class SaveWindow extends h2d.Layers {
             gbTopPivot.centerFactorY = cast(var195, Float);
             gbTopPivot.usingFactor = true;
             gbTopPivot.isUndefined = false;
-            if (null != null) {
-                gbTop.smooth = null;
+            var zzSmooth1: Null<Bool> = null;
+            if (zzSmooth1 != null) {
+                gbTop.smooth = zzSmooth1;
             }
             gbTop.fitToBox(wid - pixel(1.0), (pixel(56.0) : Float), true);
             gbTop.posChanged = true;
@@ -190,8 +192,9 @@ class SaveWindow extends h2d.Layers {
             logoPivot.centerFactorY = cast(var255, Float);
             logoPivot.usingFactor = true;
             logoPivot.isUndefined = false;
-            if (null != null) {
-                logo.smooth = null;
+            var zzSmooth2: Null<Bool> = null;
+            if (zzSmooth2 != null) {
+                logo.smooth = zzSmooth2;
             }
             logo.posChanged = true;
             logo.scaleX = pixelScale;
@@ -245,8 +248,9 @@ class SaveWindow extends h2d.Layers {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            line.smooth = zzSmooth3;
         }
         var var62: Int = wid - pixel(6.0);
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
@@ -405,8 +409,9 @@ class SaveWindow extends h2d.Layers {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite.smooth = zzSmooth4;
         }
         line = hSprite;
         var76 = wid - pixel(6.0);
@@ -481,8 +486,9 @@ class SaveWindow extends h2d.Layers {
         linePivot2.centerFactorY = 0.0;
         linePivot2.usingFactor = true;
         linePivot2.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            line.smooth = zzSmooth5;
         }
         var var754: Int = wid - pixel(6.0);
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {

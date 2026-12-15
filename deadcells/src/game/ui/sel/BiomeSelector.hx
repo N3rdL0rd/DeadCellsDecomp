@@ -95,16 +95,20 @@ class BiomeSelector extends GridSelector {
             if (var9 != null) {
                 var15 = level_FlagsProps.genFlags & 1 << cast(var9, Int) != 0;
             } else {
-                if (null != null) {
-                    var15 = level_FlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                var zzShiftLoot0: Null<Int> = null;
+                var zzShiftGameplay0: Null<Int> = null;
+                var zzShiftMeta0: Null<Int> = null;
+                var zzShiftVisual0: Null<Int> = null;
+                if (zzShiftLoot0 != null) {
+                    var15 = level_FlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var15 = level_FlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    if (zzShiftGameplay0 != null) {
+                        var15 = level_FlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var15 = level_FlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        if (zzShiftMeta0 != null) {
+                            var15 = level_FlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0;
                         } else {
-                            var15 = null == null || level_FlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            var15 = zzShiftVisual0 == null || level_FlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
                         }
                     }
                 }
@@ -149,8 +153,9 @@ class BiomeSelector extends GridSelector {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         return hSprite;
     }

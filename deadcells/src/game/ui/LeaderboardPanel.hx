@@ -354,8 +354,9 @@ class LeaderboardPanel extends Process {
         pivot2.centerFactorY = cast(var54, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.scrollerHnd = hSprite;
         var scrollerHnd2: HSprite = this.scrollerHnd;
@@ -771,9 +772,10 @@ class LeaderboardPanel extends Process {
                             cd2.cdList.push(new CdInst(54525952, var363));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var363 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var382 = cd2._getCdObject(54525952);
                             if (var382 == null) {
@@ -802,9 +804,10 @@ class LeaderboardPanel extends Process {
                             cd3.cdList.push(new CdInst(218103808, var407));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var407 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var431 = cd3._getCdObject(218103808);
                             if (var431 == null) {
@@ -982,9 +985,10 @@ class LeaderboardPanel extends Process {
                             cd4.cdList.push(new CdInst(54525952, var767));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var767 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var791 = cd4._getCdObject(54525952);
                             if (var791 == null) {
@@ -1013,9 +1017,10 @@ class LeaderboardPanel extends Process {
                             cd5.cdList.push(new CdInst(218103808, var817));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var817 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var841 = cd5._getCdObject(218103808);
                             if (var841 == null) {

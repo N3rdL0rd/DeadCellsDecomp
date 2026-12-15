@@ -2367,9 +2367,10 @@ class HUD extends Process {
                             cd2.cdList.push(new CdInst(725614592, var151));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var151 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var172 = cd2._getCdObject(725614592);
                             if (var172 == null) {
@@ -2435,9 +2436,10 @@ class HUD extends Process {
                             cd3.cdList.push(new CdInst(729808896, var267));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var267 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var291 = cd3._getCdObject(729808896);
                             if (var291 == null) {

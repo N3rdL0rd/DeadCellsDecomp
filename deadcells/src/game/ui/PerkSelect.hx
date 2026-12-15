@@ -110,8 +110,9 @@ class PerkSelect extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -149,8 +150,9 @@ class PerkSelect extends Process {
         pivot3.centerFactorY = cast(var78, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite3.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite3;
         this.perkInter = new h2d.Interactive(0.0, 0.0, this.perkMask, null);
@@ -413,8 +415,9 @@ class PerkSelect extends Process {
                 lPivot.centerFactorY = 0.0;
                 lPivot.usingFactor = true;
                 lPivot.isUndefined = false;
-                if (null != null) {
-                    l.smooth = null;
+                var zzSmooth2: Null<Bool> = null;
+                if (zzSmooth2 != null) {
+                    l.smooth = zzSmooth2;
                 }
                 v02 = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
@@ -521,16 +524,18 @@ class PerkSelect extends Process {
             var370 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var370, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
         pivot4.centerFactorX = cast(var372, Float);
         pivot4.centerFactorY = cast(var108, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite2.smooth = zzSmooth3;
         }
         this.gt = hSprite2;
         var gt2: HSprite = this.gt;
@@ -559,16 +564,18 @@ class PerkSelect extends Process {
             var426 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", var426, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var428, Float);
         pivot5.centerFactorY = cast(var430, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite4.smooth = zzSmooth4;
         }
         this.gb = hSprite4;
         var gb2: HSprite = this.gb;
@@ -2473,16 +2480,18 @@ class PerkSelect extends Process {
             tName.set_text(var24);
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbPerk);
             var subIcon: HSprite = new HSprite(Assets.ui, "unlocked", 0, null);
-            if (null != null) {
-                null.addChild(subIcon);
+            var zzParent2: h2d.Object<Dynamic> = null;
+            if (zzParent2 != null) {
+                zzParent2.addChild(subIcon);
             }
             var subIconPivot: SpritePivot = subIcon.pivot;
             subIconPivot.centerFactorX = 0.0;
             subIconPivot.centerFactorY = 0.0;
             subIconPivot.usingFactor = true;
             subIconPivot.isUndefined = false;
-            if (null != null) {
-                subIcon.smooth = null;
+            var zzSmooth5: Null<Bool> = null;
+            if (zzSmooth5 != null) {
+                subIcon.smooth = zzSmooth5;
             }
             fbPerk.addChild(subIcon);
             fbPerk.getProperties(subIcon).set_isAbsolute(true);
@@ -2586,14 +2595,15 @@ class PerkSelect extends Process {
                 var27 = var109;
         }
         if (this.alreadyKnown(var27)) {
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib0: Dynamic = null;
+            if (zzLib0 != null) {
+                if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (subIcon.allocated && subIcon.lib != null) {
                     subIcon.lib.removeChild(subIcon);
                 }
-                subIcon.lib = null;
+                subIcon.lib = zzLib0;
                 if (subIcon.allocated) {
                     subIcon.lib.addChild(subIcon);
                 }
@@ -2695,14 +2705,15 @@ class PerkSelect extends Process {
                     var28 = enumParam395;
             }
             if (!this.requirementsOk(var28)) {
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
+                var zzLib1: Dynamic = null;
+                if (zzLib1 != null) {
+                    if (zzLib1.pages == null || zzLib1.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (subIcon.allocated && subIcon.lib != null) {
                         subIcon.lib.removeChild(subIcon);
                     }
-                    subIcon.lib = null;
+                    subIcon.lib = zzLib1;
                     if (subIcon.allocated) {
                         subIcon.lib.addChild(subIcon);
                     }
@@ -4734,9 +4745,10 @@ class PerkSelect extends Process {
                             cd3.cdList.push(new CdInst(54525952, var306));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var306 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var328 = cd3._getCdObject(54525952);
                             if (var328 == null) {
@@ -4765,9 +4777,10 @@ class PerkSelect extends Process {
                             cd4.cdList.push(new CdInst(218103808, var353));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var353 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var377 = cd4._getCdObject(218103808);
                             if (var377 == null) {
@@ -4898,9 +4911,10 @@ class PerkSelect extends Process {
                             cd6.cdList.push(new CdInst(54525952, var652));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var652 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var676 = cd6._getCdObject(54525952);
                             if (var676 == null) {
@@ -4929,9 +4943,10 @@ class PerkSelect extends Process {
                             cd7.cdList.push(new CdInst(218103808, var702));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var702 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var726 = cd7._getCdObject(218103808);
                             if (var726 == null) {

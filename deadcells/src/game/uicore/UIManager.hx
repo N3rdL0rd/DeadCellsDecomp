@@ -171,9 +171,10 @@ class UIManager extends Process {
                             cd2.cdList.push(new CdInst(54525952, var263));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var263 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var282 = cd2._getCdObject(54525952);
                             if (var282 == null) {
@@ -204,9 +205,10 @@ class UIManager extends Process {
                         cd3.cdList.push(new CdInst(218103808, var307));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var307 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var331 = cd3._getCdObject(218103808);
                         if (var331 == null) {

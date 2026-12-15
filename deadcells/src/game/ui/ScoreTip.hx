@@ -75,16 +75,18 @@ class ScoreTip extends Process {
                 }
             }
             var hSprite: HSprite = new HSprite(Assets.gameElements, t, 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            var zzParent0: h2d.Object<Dynamic> = null;
+            if (zzParent0 != null) {
+                zzParent0.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth0: Null<Bool> = null;
+            if (zzSmooth0 != null) {
+                hSprite.smooth = zzSmooth0;
             }
             this.hs = hSprite;
             var hs2: HSprite = this.hs;
@@ -114,9 +116,10 @@ class ScoreTip extends Process {
                     cd2.cdList.push(new CdInst(8388608, var122));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var122 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var134 = cd2._getCdObject(8388608);
                     if (var134 == null) {

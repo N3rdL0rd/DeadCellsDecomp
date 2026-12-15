@@ -83,8 +83,9 @@ class BossCell extends Pkg_libs_Process {
             ePivot.centerFactorY = cast(var32, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            var zzSmooth0: Null<Bool> = null;
+            if (zzSmooth0 != null) {
+                e.smooth = zzSmooth0;
             }
             this.backSmoke[i] = e;
             eColor = e.color;
@@ -127,8 +128,9 @@ class BossCell extends Pkg_libs_Process {
             ePivot2.centerFactorY = cast(var125, Float);
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            var zzSmooth1: Null<Bool> = null;
+            if (zzSmooth1 != null) {
+                e.smooth = zzSmooth1;
             }
             this.cores[i] = e;
             eColor2 = e.color;
@@ -178,8 +180,9 @@ class BossCell extends Pkg_libs_Process {
         pivot2.centerFactorY = cast(var210, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite.smooth = zzSmooth2;
         }
         this.coreLight = hSprite;
         this.coreLight.blendMode = h2d.BlendMode.Add;
@@ -215,8 +218,9 @@ class BossCell extends Pkg_libs_Process {
         pivot3.centerFactorY = cast(var266, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite2.smooth = zzSmooth3;
         }
         this.phong = hSprite2;
         this.isVisible = true;
@@ -470,9 +474,10 @@ class BossCell extends Pkg_libs_Process {
                         cd2.cdList.push(new CdInst(209715200, var167));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var167 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var188 = cd2._getCdObject(209715200);
                         if (var188 == null) {

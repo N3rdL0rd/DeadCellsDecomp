@@ -84,8 +84,9 @@ class HeadSelector extends GridSelector {
         pivot2.centerFactorY = cast(var14, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.lockedSprite = hSprite;
         this.lockedSprite.set_visible(false);
@@ -142,8 +143,9 @@ class HeadSelector extends GridSelector {
         pivot2.centerFactorY = cast(var13, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite.smooth = zzSmooth1;
         }
         this.heroSpr = hSprite;
         this.heroSpr.get_anim().play(userSkinInfos.model + "_idle", null, null).loop(null);

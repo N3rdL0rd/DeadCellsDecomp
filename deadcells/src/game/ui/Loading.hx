@@ -46,8 +46,9 @@ class Loading extends h2d.Layers {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         hSprite.get_anim().play("loading", 99999, null);
         this.spr = hSprite;
@@ -70,7 +71,8 @@ class Loading extends h2d.Layers {
 
     public function setColor(col: Null<Int>): Void {
         this.bgMask.clear();
-        this.bgMask.beginFill(col != null ? cast(col, Int) : 0);
+        var hasCol: Bool = col != null;
+        this.bgMask.beginFill(hasCol ? cast(col, Int) : 0);
         this.bgMask.drawRect(0.0, 0.0, 1.0, 1.0);
     }
 

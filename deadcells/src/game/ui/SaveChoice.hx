@@ -60,8 +60,9 @@ class SaveChoice extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -134,8 +135,9 @@ class SaveChoice extends Process {
         pivot3.centerFactorY = cast(var62, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite2;
         this.inter = new h2d.Interactive(0.0, 0.0, this.saveMask, null);
@@ -893,9 +895,10 @@ class SaveChoice extends Process {
                         cd2.cdList.push(new CdInst(54525952, var256));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var256 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var276 = cd2._getCdObject(54525952);
                         if (var276 == null) {
@@ -924,9 +927,10 @@ class SaveChoice extends Process {
                         cd3.cdList.push(new CdInst(218103808, var301));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var301 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var325 = cd3._getCdObject(218103808);
                         if (var325 == null) {
@@ -1038,9 +1042,10 @@ class SaveChoice extends Process {
                         cd4.cdList.push(new CdInst(54525952, var569));
                     }
                 }
-                if (null != null) {
+                var zzCb2: (Void -> Dynamic) = null;
+                if (zzCb2 != null) {
                     if (var569 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb2 : () -> Dynamic)();
                     } else {
                         var593 = cd4._getCdObject(54525952);
                         if (var593 == null) {
@@ -1069,9 +1074,10 @@ class SaveChoice extends Process {
                         cd5.cdList.push(new CdInst(218103808, var619));
                     }
                 }
-                if (null != null) {
+                var zzCb3: (Void -> Dynamic) = null;
+                if (zzCb3 != null) {
                     if (var619 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb3 : () -> Dynamic)();
                     } else {
                         var643 = cd5._getCdObject(218103808);
                         if (var643 == null) {

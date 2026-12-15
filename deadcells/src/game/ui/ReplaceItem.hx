@@ -77,8 +77,9 @@ class ReplaceItem extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -215,8 +216,9 @@ class ReplaceItem extends Process {
         pivot3.centerFactorY = cast(var60, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite6.smooth = zzSmooth1;
         }
         this.redCross = hSprite6;
         var var242: Null<Float> = 0.5;
@@ -237,8 +239,9 @@ class ReplaceItem extends Process {
         pivot4.centerFactorY = cast(var66, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite2.smooth = zzSmooth2;
         }
         this.redCrossBis = hSprite2;
         this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
@@ -261,8 +264,9 @@ class ReplaceItem extends Process {
         pivot5.centerFactorY = cast(var76, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite3.smooth = zzSmooth3;
         }
         this.arrowDown = hSprite3;
         var var283: Null<Float> = 0.5;
@@ -283,8 +287,9 @@ class ReplaceItem extends Process {
         pivot6.centerFactorY = cast(var81, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite4.smooth = zzSmooth4;
         }
         this.arrowLeft = hSprite4;
         var var299: Null<Float> = 0.5;
@@ -305,8 +310,9 @@ class ReplaceItem extends Process {
         pivot7.centerFactorY = cast(var86, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            hSprite5.smooth = zzSmooth5;
         }
         this.arrowRight = hSprite5;
         this.backpackIco = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
@@ -501,9 +507,10 @@ class ReplaceItem extends Process {
                     cd2.cdList.push(new CdInst(33554432, var54));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var54 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var67 = cd2._getCdObject(33554432);
                     if (var67 == null) {
@@ -540,9 +547,10 @@ class ReplaceItem extends Process {
                     cd3.cdList.push(new CdInst(33554432, var104));
                 }
             }
-            if (null != null) {
+            var zzCb1: (Void -> Dynamic) = null;
+            if (zzCb1 != null) {
                 if (var104 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb1 : () -> Dynamic)();
                 } else {
                     var128 = cd3._getCdObject(33554432);
                     if (var128 == null) {
@@ -623,9 +631,10 @@ class ReplaceItem extends Process {
                     cd2.cdList.push(new CdInst(33554432, var65));
                 }
             }
-            if (null != null) {
+            var zzCb2: (Void -> Dynamic) = null;
+            if (zzCb2 != null) {
                 if (var65 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb2 : () -> Dynamic)();
                 } else {
                     var81 = cd2._getCdObject(33554432);
                     if (var81 == null) {
@@ -967,9 +976,10 @@ class ReplaceItem extends Process {
                     cd2.cdList.push(new CdInst(197132288, var45));
                 }
             }
-            if (null != null) {
+            var zzCb3: (Void -> Dynamic) = null;
+            if (zzCb3 != null) {
                 if (var45 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb3 : () -> Dynamic)();
                 } else {
                     var61 = cd2._getCdObject(197132288);
                     if (var61 == null) {
@@ -1041,9 +1051,10 @@ class ReplaceItem extends Process {
                         cd2.cdList.push(new CdInst(201326592, var29));
                     }
                 }
-                if (null != null) {
+                var zzCb4: (Void -> Dynamic) = null;
+                if (zzCb4 != null) {
                     if (var29 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb4 : () -> Dynamic)();
                     } else {
                         var48 = cd2._getCdObject(201326592);
                         if (var48 == null) {
@@ -1069,16 +1080,18 @@ class ReplaceItem extends Process {
             var2 = 0.0;
         }
         var circleLeft: HSprite = new HSprite(Assets.fx, "fxHalo", 0, null);
-        if (null != null) {
-            null.addChild(circleLeft);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(circleLeft);
         }
         var circleLeftPivot: SpritePivot = circleLeft.pivot;
         circleLeftPivot.centerFactorX = cast(var2, Float);
         circleLeftPivot.centerFactorY = cast(var4, Float);
         circleLeftPivot.usingFactor = true;
         circleLeftPivot.isUndefined = false;
-        if (null != null) {
-            circleLeft.smooth = null;
+        var zzSmooth6: Null<Bool> = null;
+        if (zzSmooth6 != null) {
+            circleLeft.smooth = zzSmooth6;
         }
         circleLeft.posChanged = true;
         circleLeft.scaleX = 0.0;
@@ -1102,16 +1115,18 @@ class ReplaceItem extends Process {
             var52 = 0.0;
         }
         var circleRight: HSprite = new HSprite(Assets.fx, "fxHalo", 0, null);
-        if (null != null) {
-            null.addChild(circleRight);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(circleRight);
         }
         var circleRightPivot: SpritePivot = circleRight.pivot;
         circleRightPivot.centerFactorX = cast(var52, Float);
         circleRightPivot.centerFactorY = cast(var24, Float);
         circleRightPivot.usingFactor = true;
         circleRightPivot.isUndefined = false;
-        if (null != null) {
-            circleRight.smooth = null;
+        var zzSmooth7: Null<Bool> = null;
+        if (zzSmooth7 != null) {
+            circleRight.smooth = zzSmooth7;
         }
         circleRight.posChanged = true;
         circleRight.scaleX = 0.0;
@@ -3197,9 +3212,10 @@ class ReplaceItem extends Process {
                                             cd2.cdList.push(new CdInst(33554432, var1818));
                                         }
                                     }
-                                    if (null != null) {
+                                    var zzCb5: (Void -> Dynamic) = null;
+                                    if (zzCb5 != null) {
                                         if (var1818 <= 0.0) {
-                                            (null : () -> Dynamic)();
+                                            (zzCb5 : () -> Dynamic)();
                                         } else {
                                             var1834 = cd2._getCdObject(33554432);
                                             if (var1834 == null) {
@@ -3312,9 +3328,10 @@ class ReplaceItem extends Process {
                                             cd3.cdList.push(new CdInst(33554432, var2011));
                                         }
                                     }
-                                    if (null != null) {
+                                    var zzCb6: (Void -> Dynamic) = null;
+                                    if (zzCb6 != null) {
                                         if (var2011 <= 0.0) {
-                                            (null : () -> Dynamic)();
+                                            (zzCb6 : () -> Dynamic)();
                                         } else {
                                             var2035 = cd3._getCdObject(33554432);
                                             if (var2035 == null) {

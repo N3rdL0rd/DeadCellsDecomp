@@ -60,22 +60,16 @@ class Answering extends Process {
         this.lBox.select();
         this.rBox.unselect();
         this.sel = this.lBox;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(() -> cast this.flow.getProperties(this.rBox.root).offsetY, (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
-        var tw3: Tweenie = this.tw;
-        var var24: Float = 3.0 * this.get_pixelScale();
-        _tween = tw3.create_(() -> cast this.flow.getProperties(this.lBox.root).offsetY, (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, -Std.int(var24), null, 200.0);
+        var _tween: Tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.rBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
+        _tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.lBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, -Std.int(3.0 * this.get_pixelScale()), null, 200.0);
     }
 
     public function selectNo(): Void {
         this.rBox.select();
         this.lBox.unselect();
         this.sel = this.rBox;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(() -> cast this.flow.getProperties(this.lBox.root).offsetY, (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
-        var tw3: Tweenie = this.tw;
-        var var24: Float = 3.0 * this.get_pixelScale();
-        _tween = tw3.create_(() -> cast this.flow.getProperties(this.rBox.root).offsetY, (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, -Std.int(var24), null, 200.0);
+        var _tween: Tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.lBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
+        _tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.rBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, -Std.int(3.0 * this.get_pixelScale()), null, 200.0);
     }
 
     public function hasSelection(): Bool {
@@ -133,17 +127,19 @@ class AnswerBox extends Process {
         if (var18 == null) {
             var18 = 0;
         }
+        var parent: h2d.Object<Dynamic> = null;
+        var smooth: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", var18, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (parent != null) {
+            parent.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var19, Float);
         pivot2.centerFactorY = cast(var20, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smooth != null) {
+            hSprite.smooth = smooth;
         }
         this.arrow = hSprite;
         this.arrow.set_visible(false);

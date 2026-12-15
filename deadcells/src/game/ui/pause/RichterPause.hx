@@ -85,9 +85,10 @@ class RichterPause extends Pause {
                     cd2.cdList.push(new CdInst(33554432, var116));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var116 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var124 = cd2._getCdObject(33554432);
                     if (var124 == null) {
@@ -678,16 +679,18 @@ class RichterPause extends Pause {
             var314 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var314, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var81, Float);
         pivot2.centerFactorY = cast(var82, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.selection = hSprite;
         this.root.addChildAt(this.selection, 1);
@@ -1465,9 +1468,10 @@ class RichterPause extends Pause {
                             cd2.cdList.push(new CdInst(54525952, var475));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var475 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var496 = cd2._getCdObject(54525952);
                             if (var496 == null) {
@@ -1496,9 +1500,10 @@ class RichterPause extends Pause {
                             cd3.cdList.push(new CdInst(218103808, var521));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var521 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var545 = cd3._getCdObject(218103808);
                             if (var545 == null) {
@@ -1668,9 +1673,10 @@ class RichterPause extends Pause {
                             cd4.cdList.push(new CdInst(54525952, var972));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var972 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var996 = cd4._getCdObject(54525952);
                             if (var996 == null) {
@@ -1699,9 +1705,10 @@ class RichterPause extends Pause {
                             cd5.cdList.push(new CdInst(218103808, var1022));
                         }
                     }
-                    if (null != null) {
+                    var zzCb4: (Void -> Dynamic) = null;
+                    if (zzCb4 != null) {
                         if (var1022 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb4 : () -> Dynamic)();
                         } else {
                             var1046 = cd5._getCdObject(218103808);
                             if (var1046 == null) {

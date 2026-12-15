@@ -51,8 +51,9 @@ class GameOver extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.topLine = hSprite;
         var topLineColor: h3d.Vector = this.topLine.color;
@@ -106,8 +107,9 @@ class GameOver extends Process {
         pivot3.centerFactorY = cast(var153, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.botLine = hSprite2;
         var botLineColor: h3d.Vector = this.botLine.color;

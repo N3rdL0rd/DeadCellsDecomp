@@ -155,16 +155,18 @@ class MiniMap extends Process {
             var164 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowRed", var164, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var166, Float);
         pivot2.centerFactorY = cast(var47, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.heroGlow = hSprite;
         this.heroGlow.blendMode = h2d.BlendMode.Add;
@@ -187,16 +189,18 @@ class MiniMap extends Process {
             var190 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "mapCircleHero", var190, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var60, Float);
         pivot3.centerFactorY = cast(var61, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.heroSonar = hSprite2;
         this.heroSonar.blendMode = h2d.BlendMode.Add;
@@ -262,16 +266,18 @@ class MiniMap extends Process {
     };
         this.root.addChildAt(this.fTitle, 10);
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent2: h2d.Object<Dynamic> = null;
+        if (zzParent2 != null) {
+            zzParent2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite.smooth = zzSmooth2;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -530,16 +536,18 @@ class MiniMap extends Process {
             this.bgBorders = UIBox.drawBoxValidation(this.innerWid, this.innerHei, MiniMap.INNER_PADDING * 2, MiniMap.INNER_PADDING * 2, false, true);
             this.bgBorders.alpha = this.level.map.biome.uiProps.alphaBlue;
             var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            var zzParent3: h2d.Object<Dynamic> = null;
+            if (zzParent3 != null) {
+                zzParent3.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth3: Null<Bool> = null;
+            if (zzSmooth3 != null) {
+                hSprite.smooth = zzSmooth3;
             }
             this.blackBG = hSprite;
             var blackBGColor: h3d.Vector = this.blackBG.color;
@@ -1095,9 +1103,10 @@ class MiniMap extends Process {
                         cd2.cdList.push(new CdInst(25165824, var49));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var49 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var68 = cd2._getCdObject(25165824);
                         if (var68 == null) {
@@ -1201,9 +1210,10 @@ class MiniMap extends Process {
                     cd2.cdList.push(new CdInst(25165824, var44));
                 }
             }
-            if (null != null) {
+            var zzCb1: (Void -> Dynamic) = null;
+            if (zzCb1 != null) {
                 if (var44 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb1 : () -> Dynamic)();
                 } else {
                     var64 = cd2._getCdObject(25165824);
                     if (var64 == null) {
@@ -1316,16 +1326,18 @@ class MiniMap extends Process {
                 var16 = 0;
             }
             tpSonar = new HSprite(Assets.ui, "mapCircleTeleport", var16, null);
-            if (null != null) {
-                null.addChild(tpSonar);
+            var zzParent4: h2d.Object<Dynamic> = null;
+            if (zzParent4 != null) {
+                zzParent4.addChild(tpSonar);
             }
             tpSonarPivot = tpSonar.pivot;
             tpSonarPivot.centerFactorX = cast(var17, Float);
             tpSonarPivot.centerFactorY = cast(var18, Float);
             tpSonarPivot.usingFactor = true;
             tpSonarPivot.isUndefined = false;
-            if (null != null) {
-                tpSonar.smooth = null;
+            var zzSmooth4: Null<Bool> = null;
+            if (zzSmooth4 != null) {
+                tpSonar.smooth = zzSmooth4;
             }
             tpSonar.posChanged = true;
             tpSonar.x = t.cx;
@@ -1347,16 +1359,18 @@ class MiniMap extends Process {
                 var63 = 0;
             }
             tpGlow = new HSprite(Assets.fx, "fxGlowBlue", var63, null);
-            if (null != null) {
-                null.addChild(tpGlow);
+            var zzParent5: h2d.Object<Dynamic> = null;
+            if (zzParent5 != null) {
+                zzParent5.addChild(tpGlow);
             }
             tpGlowPivot = tpGlow.pivot;
             tpGlowPivot.centerFactorX = cast(var65, Float);
             tpGlowPivot.centerFactorY = cast(var35, Float);
             tpGlowPivot.usingFactor = true;
             tpGlowPivot.isUndefined = false;
-            if (null != null) {
-                tpGlow.smooth = null;
+            var zzSmooth5: Null<Bool> = null;
+            if (zzSmooth5 != null) {
+                tpGlow.smooth = zzSmooth5;
             }
             tpGlow.posChanged = true;
             tpGlow.x = t.cx;
@@ -1447,9 +1461,10 @@ class MiniMap extends Process {
                     cd2.cdList.push(new CdInst(884998144, var47));
                 }
             }
-            if (null != null) {
+            var zzCb2: (Void -> Dynamic) = null;
+            if (zzCb2 != null) {
                 if (var47 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb2 : () -> Dynamic)();
                 } else {
                     var63 = cd2._getCdObject(884998144);
                     if (var63 == null) {
@@ -2037,9 +2052,10 @@ class MiniMap extends Process {
                                 cd2.cdList.push(new CdInst(889192448, var593));
                             }
                         }
-                        if (null != null) {
+                        var zzCb3: (Void -> Dynamic) = null;
+                        if (zzCb3 != null) {
                             if (var593 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb3 : () -> Dynamic)();
                             } else {
                                 var612 = cd2._getCdObject(889192448);
                                 if (var612 == null) {
@@ -2121,9 +2137,10 @@ class MiniMap extends Process {
                                 cd3.cdList.push(new CdInst(889192448, var744));
                             }
                         }
-                        if (null != null) {
+                        var zzCb4: (Void -> Dynamic) = null;
+                        if (zzCb4 != null) {
                             if (var744 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb4 : () -> Dynamic)();
                             } else {
                                 var768 = cd3._getCdObject(889192448);
                                 if (var768 == null) {
@@ -2205,9 +2222,10 @@ class MiniMap extends Process {
                                 cd4.cdList.push(new CdInst(889192448, var902));
                             }
                         }
-                        if (null != null) {
+                        var zzCb5: (Void -> Dynamic) = null;
+                        if (zzCb5 != null) {
                             if (var902 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb5 : () -> Dynamic)();
                             } else {
                                 var926 = cd4._getCdObject(889192448);
                                 if (var926 == null) {
@@ -2289,9 +2307,10 @@ class MiniMap extends Process {
                                 cd5.cdList.push(new CdInst(889192448, var1060));
                             }
                         }
-                        if (null != null) {
+                        var zzCb6: (Void -> Dynamic) = null;
+                        if (zzCb6 != null) {
                             if (var1060 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb6 : () -> Dynamic)();
                             } else {
                                 var1084 = cd5._getCdObject(889192448);
                                 if (var1084 == null) {
@@ -4795,9 +4814,10 @@ class MiniMap extends Process {
                                     cd2.cdList.push(new CdInst(893386752, var241));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb7: (Void -> Dynamic) = null;
+                            if (zzCb7 != null) {
                                 if (var241 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb7 : () -> Dynamic)();
                                 } else {
                                     var262 = cd2._getCdObject(893386752);
                                     if (var262 == null) {
@@ -4980,9 +5000,10 @@ class MiniMap extends Process {
                             cd7.cdList.push(new CdInst(897581056, var558));
                         }
                     }
-                    if (null != null) {
+                    var zzCb8: (Void -> Dynamic) = null;
+                    if (zzCb8 != null) {
                         if (var558 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb8 : () -> Dynamic)();
                         } else {
                             var582 = cd7._getCdObject(897581056);
                             if (var582 == null) {
@@ -5168,9 +5189,10 @@ class MiniMap extends Process {
                                 cd11.cdList.push(new CdInst(901775360, var936));
                             }
                         }
-                        if (null != null) {
+                        var zzCb9: (Void -> Dynamic) = null;
+                        if (zzCb9 != null) {
                             if (var936 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb9 : () -> Dynamic)();
                             } else {
                                 var960 = cd11._getCdObject(901775360);
                                 if (var960 == null) {

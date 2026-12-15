@@ -452,9 +452,10 @@ class DefaultPause extends Pause {
                     cd2.cdList.push(new CdInst(33554432, var302));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var302 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var311 = cd2._getCdObject(33554432);
                     if (var311 == null) {
@@ -1098,16 +1099,18 @@ class DefaultPause extends Pause {
             var493 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var493, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var74, Float);
         pivot2.centerFactorY = cast(var75, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.selection = hSprite;
         this.root.addChildAt(this.selection, 1);
@@ -1137,8 +1140,9 @@ class DefaultPause extends Pause {
         pivot3.centerFactorY = cast(var522, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite4.smooth = zzSmooth1;
         }
         this.arrowTopWea = hSprite4;
         this.ciSwapWea = ControlIcon.action(20, cast 0, cast 0, this.flowMiddleWea);
@@ -1165,8 +1169,9 @@ class DefaultPause extends Pause {
         pivot4.centerFactorY = cast(var551, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite5.smooth = zzSmooth2;
         }
         this.arrowBotWea = hSprite5;
         this.flowMiddleSki = new h2d.Flow(null);
@@ -1195,8 +1200,9 @@ class DefaultPause extends Pause {
         pivot5.centerFactorY = cast(var94, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite2.smooth = zzSmooth3;
         }
         this.arrowTopSki = hSprite2;
         this.ciSwapSki = ControlIcon.action(21, cast 0, cast 0, this.flowMiddleSki);
@@ -1223,8 +1229,9 @@ class DefaultPause extends Pause {
         pivot6.centerFactorY = cast(var605, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite3.smooth = zzSmooth4;
         }
         this.arrowBotSki = hSprite3;
         this.iiWLeft = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
@@ -3042,8 +3049,9 @@ class DefaultPause extends Pause {
                 pivot2.centerFactorY = 0.0;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                var zzSmooth5: Null<Bool> = null;
+                if (zzSmooth5 != null) {
+                    hSprite.smooth = zzSmooth5;
                 }
                 line = hSprite;
                 line.alpha = 0.2;
@@ -4288,9 +4296,10 @@ class DefaultPause extends Pause {
                             cd2.cdList.push(new CdInst(54525952, var500));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var500 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var521 = cd2._getCdObject(54525952);
                             if (var521 == null) {
@@ -4319,9 +4328,10 @@ class DefaultPause extends Pause {
                             cd3.cdList.push(new CdInst(218103808, var546));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var546 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var570 = cd3._getCdObject(218103808);
                             if (var570 == null) {
@@ -4491,9 +4501,10 @@ class DefaultPause extends Pause {
                             cd4.cdList.push(new CdInst(54525952, var997));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var997 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var1021 = cd4._getCdObject(54525952);
                             if (var1021 == null) {
@@ -4522,9 +4533,10 @@ class DefaultPause extends Pause {
                             cd5.cdList.push(new CdInst(218103808, var1047));
                         }
                     }
-                    if (null != null) {
+                    var zzCb4: (Void -> Dynamic) = null;
+                    if (zzCb4 != null) {
                         if (var1047 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb4 : () -> Dynamic)();
                         } else {
                             var1071 = cd5._getCdObject(218103808);
                             if (var1071 == null) {
@@ -5887,9 +5899,10 @@ class DefaultPause extends Pause {
                                     cd7.cdList.push(new CdInst(33554432, var3450));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb5: (Void -> Dynamic) = null;
+                            if (zzCb5 != null) {
                                 if (var3450 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb5 : () -> Dynamic)();
                                 } else {
                                     var3470 = cd7._getCdObject(33554432);
                                     if (var3470 == null) {
@@ -6006,9 +6019,10 @@ class DefaultPause extends Pause {
                                     cd8.cdList.push(new CdInst(33554432, var3606));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb6: (Void -> Dynamic) = null;
+                            if (zzCb6 != null) {
                                 if (var3606 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb6 : () -> Dynamic)();
                                 } else {
                                     var3626 = cd8._getCdObject(33554432);
                                     if (var3626 == null) {

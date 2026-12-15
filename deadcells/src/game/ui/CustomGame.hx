@@ -144,8 +144,9 @@ class CGWidget extends h2d.Flow {
         pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.achiev = hSprite;
         super.getProperties(this.achiev).set_isAbsolute(true);
@@ -367,21 +368,24 @@ class CustomGame extends Process {
         pivot2.centerFactorY = cast(var52, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite;
         var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite2.smooth = zzSmooth2;
         }
         this.selection = hSprite2;
         this.mask.addChildAt(this.selection, 0);
@@ -1839,8 +1843,9 @@ class CustomGame extends Process {
             bmpPivot.centerFactorY = 0.0;
             bmpPivot.usingFactor = true;
             bmpPivot.isUndefined = false;
-            if (null != null) {
-                bmp.smooth = null;
+            var zzSmooth3: Null<Bool> = null;
+            if (zzSmooth3 != null) {
+                bmp.smooth = zzSmooth3;
             }
             var pixelScale: Float = this.get_pixelScale();
             bmp.posChanged = true;
@@ -2008,8 +2013,9 @@ class CustomGame extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite.smooth = zzSmooth4;
         }
         var bmp: HSprite = hSprite;
         var pixelScale: Float = this.get_pixelScale();
@@ -2034,16 +2040,18 @@ class CustomGame extends Process {
             var47 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite2);
         }
         var pivot5: SpritePivot = hSprite2.pivot;
         pivot5.centerFactorX = cast(var47, Float);
         pivot5.centerFactorY = cast(var48, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            hSprite2.smooth = zzSmooth5;
         }
         var leftArrow: HSprite = hSprite2;
         var pixelScale2: Float = this.get_pixelScale();
@@ -2063,16 +2071,18 @@ class CustomGame extends Process {
             var148 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        var zzParent2: h2d.Object<Dynamic> = null;
+        if (zzParent2 != null) {
+            zzParent2.addChild(hSprite3);
         }
         var pivot6: SpritePivot = hSprite3.pivot;
         pivot6.centerFactorX = cast(var148, Float);
         pivot6.centerFactorY = cast(var55, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth6: Null<Bool> = null;
+        if (zzSmooth6 != null) {
+            hSprite3.smooth = zzSmooth6;
         }
         var rightArrow: HSprite = hSprite3;
         rightArrow.posChanged = true;
@@ -2125,8 +2135,9 @@ class CustomGame extends Process {
                 statusIconPivot.centerFactorY = 0.0;
                 statusIconPivot.usingFactor = true;
                 statusIconPivot.isUndefined = false;
-                if (null != null) {
-                    statusIcon.smooth = null;
+                var zzSmooth7: Null<Bool> = null;
+                if (zzSmooth7 != null) {
+                    statusIcon.smooth = zzSmooth7;
                 }
                 pixelScale5 = this.get_pixelScale();
                 statusIcon.posChanged = true;
@@ -2156,8 +2167,9 @@ class CustomGame extends Process {
         var lastPage2: Int;
         var frameData2: FrameData;
         var var3: String = (cgw.isEnable ? "checkOn" : "checkOff");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib0: Dynamic = null;
+        if (zzLib0 != null) {
+            if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var3 == null) {
@@ -2168,7 +2180,7 @@ class CustomGame extends Process {
             if (bmp.allocated && bmp.lib != null) {
                 bmp.lib.removeChild(bmp);
             }
-            bmp.lib = null;
+            bmp.lib = zzLib0;
             if (bmp.allocated) {
                 bmp.lib.addChild(bmp);
             }
@@ -2436,8 +2448,9 @@ class CustomGame extends Process {
         bmpPivot.centerFactorY = 0.0;
         bmpPivot.usingFactor = true;
         bmpPivot.isUndefined = false;
-        if (null != null) {
-            bmp.smooth = null;
+        var zzSmooth8: Null<Bool> = null;
+        if (zzSmooth8 != null) {
+            bmp.smooth = zzSmooth8;
         }
         var pixelScale: Float = this.get_pixelScale();
         bmp.posChanged = true;
@@ -2481,8 +2494,9 @@ class CustomGame extends Process {
         var lastPage2: Int;
         var frameData2: FrameData;
         var var3: String = (cgw.isEnable ? "checkOn" : "checkOff");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib1: Dynamic = null;
+        if (zzLib1 != null) {
+            if (zzLib1.pages == null || zzLib1.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var3 == null) {
@@ -2493,7 +2507,7 @@ class CustomGame extends Process {
             if (bmp.allocated && bmp.lib != null) {
                 bmp.lib.removeChild(bmp);
             }
-            bmp.lib = null;
+            bmp.lib = zzLib1;
             if (bmp.allocated) {
                 bmp.lib.addChild(bmp);
             }
@@ -2583,8 +2597,9 @@ class CustomGame extends Process {
         bmpPivot.centerFactorY = 0.0;
         bmpPivot.usingFactor = true;
         bmpPivot.isUndefined = false;
-        if (null != null) {
-            bmp.smooth = null;
+        var zzSmooth9: Null<Bool> = null;
+        if (zzSmooth9 != null) {
+            bmp.smooth = zzSmooth9;
         }
         var pixelScale: Float = this.get_pixelScale();
         bmp.posChanged = true;
@@ -2620,8 +2635,9 @@ class CustomGame extends Process {
         bmpPivot.centerFactorY = 0.0;
         bmpPivot.usingFactor = true;
         bmpPivot.isUndefined = false;
-        if (null != null) {
-            bmp.smooth = null;
+        var zzSmooth10: Null<Bool> = null;
+        if (zzSmooth10 != null) {
+            bmp.smooth = zzSmooth10;
         }
         var pixelScale: Float = this.get_pixelScale();
         bmp.posChanged = true;
@@ -2683,8 +2699,9 @@ class CustomGame extends Process {
         sliderPivot.centerFactorY = cast(var51, Float);
         sliderPivot.usingFactor = true;
         sliderPivot.isUndefined = false;
-        if (null != null) {
-            slider.smooth = null;
+        var zzSmooth11: Null<Bool> = null;
+        if (zzSmooth11 != null) {
+            slider.smooth = zzSmooth11;
         }
         var pixelScale2: Float = this.get_pixelScale();
         slider.posChanged = true;
@@ -2745,8 +2762,9 @@ class CustomGame extends Process {
         var frameData2: FrameData;
         cgw.set_isEnable(!cgw.isEnable);
         var var6: String = (cgw.isEnable ? "checkOn" : "checkOff");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib2: Dynamic = null;
+        if (zzLib2 != null) {
+            if (zzLib2.pages == null || zzLib2.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var6 == null) {
@@ -2757,7 +2775,7 @@ class CustomGame extends Process {
             if (bmp.allocated && bmp.lib != null) {
                 bmp.lib.removeChild(bmp);
             }
-            bmp.lib = null;
+            bmp.lib = zzLib2;
             if (bmp.allocated) {
                 bmp.lib.addChild(bmp);
             }
@@ -3003,9 +3021,10 @@ class CustomGame extends Process {
                         cd3.cdList.push(new CdInst(272629760, var262));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var262 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var281 = cd3._getCdObject(272629760);
                         if (var281 == null) {
@@ -3034,9 +3053,10 @@ class CustomGame extends Process {
                         cd4.cdList.push(new CdInst(276824064, var308));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var308 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var332 = cd4._getCdObject(276824064);
                         if (var332 == null) {
@@ -3152,9 +3172,10 @@ class CustomGame extends Process {
                         cd5.cdList.push(new CdInst(272629760, var594));
                     }
                 }
-                if (null != null) {
+                var zzCb2: (Void -> Dynamic) = null;
+                if (zzCb2 != null) {
                     if (var594 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb2 : () -> Dynamic)();
                     } else {
                         var618 = cd5._getCdObject(272629760);
                         if (var618 == null) {
@@ -3183,9 +3204,10 @@ class CustomGame extends Process {
                         cd7.cdList.push(new CdInst(276824064, var646));
                     }
                 }
-                if (null != null) {
+                var zzCb3: (Void -> Dynamic) = null;
+                if (zzCb3 != null) {
                     if (var646 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb3 : () -> Dynamic)();
                     } else {
                         var670 = cd7._getCdObject(276824064);
                         if (var670 == null) {
@@ -3532,8 +3554,9 @@ class CustomGame extends Process {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth12: Null<Bool> = null;
+            if (zzSmooth12 != null) {
+                hSprite.smooth = zzSmooth12;
             }
             bmp = hSprite;
         } else {
@@ -3570,8 +3593,9 @@ class CustomGame extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth13: Null<Bool> = null;
+        if (zzSmooth13 != null) {
+            hSprite.smooth = zzSmooth13;
         }
         var bmp: HSprite = hSprite;
         var pixelScale: Float = this.get_pixelScale();
@@ -3617,16 +3641,18 @@ class CustomGame extends Process {
             var57 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent3: h2d.Object<Dynamic> = null;
+        if (zzParent3 != null) {
+            zzParent3.addChild(hSprite2);
         }
         var pivot5: SpritePivot = hSprite2.pivot;
         pivot5.centerFactorX = cast(var57, Float);
         pivot5.centerFactorY = cast(var58, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth14: Null<Bool> = null;
+        if (zzSmooth14 != null) {
+            hSprite2.smooth = zzSmooth14;
         }
         var upArrow: HSprite = hSprite2;
         upArrow.posChanged = true;
@@ -3648,16 +3674,18 @@ class CustomGame extends Process {
             var196 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        var zzParent4: h2d.Object<Dynamic> = null;
+        if (zzParent4 != null) {
+            zzParent4.addChild(hSprite3);
         }
         var pivot6: SpritePivot = hSprite3.pivot;
         pivot6.centerFactorX = cast(var196, Float);
         pivot6.centerFactorY = cast(var66, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth15: Null<Bool> = null;
+        if (zzSmooth15 != null) {
+            hSprite3.smooth = zzSmooth15;
         }
         var downArrow: HSprite = hSprite3;
         downArrow.posChanged = true;
@@ -3713,8 +3741,9 @@ class CustomGame extends Process {
         var frameData2: FrameData;
         var var156: String;
         var var3: String = (cgw.isEnable ? "checkOn" : "checkOff");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib3: Dynamic = null;
+        if (zzLib3 != null) {
+            if (zzLib3.pages == null || zzLib3.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var3 == null) {
@@ -3725,7 +3754,7 @@ class CustomGame extends Process {
             if (bmp.allocated && bmp.lib != null) {
                 bmp.lib.removeChild(bmp);
             }
-            bmp.lib = null;
+            bmp.lib = zzLib3;
             if (bmp.allocated) {
                 bmp.lib.addChild(bmp);
             }
@@ -4635,16 +4664,18 @@ class CustomGame extends Process {
         var var23: (Void -> Float);
         var var25: ((Float) -> Void);
         var fl: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(fl);
+        var zzParent5: h2d.Object<Dynamic> = null;
+        if (zzParent5 != null) {
+            zzParent5.addChild(fl);
         }
         var flPivot: SpritePivot = fl.pivot;
         flPivot.centerFactorX = 0.0;
         flPivot.centerFactorY = 0.0;
         flPivot.usingFactor = true;
         flPivot.isUndefined = false;
-        if (null != null) {
-            fl.smooth = null;
+        var zzSmooth16: Null<Bool> = null;
+        if (zzSmooth16 != null) {
+            fl.smooth = zzSmooth16;
         }
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var34 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
@@ -5358,9 +5389,10 @@ class CustomGame extends Process {
                             cd2.cdList.push(new CdInst(54525952, var271));
                         }
                     }
-                    if (null != null) {
+                    var zzCb4: (Void -> Dynamic) = null;
+                    if (zzCb4 != null) {
                         if (var271 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb4 : () -> Dynamic)();
                         } else {
                             var291 = cd2._getCdObject(54525952);
                             if (var291 == null) {
@@ -5389,9 +5421,10 @@ class CustomGame extends Process {
                             cd3.cdList.push(new CdInst(218103808, var316));
                         }
                     }
-                    if (null != null) {
+                    var zzCb5: (Void -> Dynamic) = null;
+                    if (zzCb5 != null) {
                         if (var316 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb5 : () -> Dynamic)();
                         } else {
                             var340 = cd3._getCdObject(218103808);
                             if (var340 == null) {
@@ -5504,9 +5537,10 @@ class CustomGame extends Process {
                             cd4.cdList.push(new CdInst(54525952, var594));
                         }
                     }
-                    if (null != null) {
+                    var zzCb6: (Void -> Dynamic) = null;
+                    if (zzCb6 != null) {
                         if (var594 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb6 : () -> Dynamic)();
                         } else {
                             var618 = cd4._getCdObject(54525952);
                             if (var618 == null) {
@@ -5535,9 +5569,10 @@ class CustomGame extends Process {
                             cd5.cdList.push(new CdInst(218103808, var644));
                         }
                     }
-                    if (null != null) {
+                    var zzCb7: (Void -> Dynamic) = null;
+                    if (zzCb7 != null) {
                         if (var644 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb7 : () -> Dynamic)();
                         } else {
                             var668 = cd5._getCdObject(218103808);
                             if (var668 == null) {

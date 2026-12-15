@@ -130,16 +130,18 @@ class OptionsBase extends Process {
         this.root.addChildAt(this.title, 0);
         this.initControlLabel();
         var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.selection = hSprite;
         this.selection.alpha = 0.0;
@@ -680,16 +682,18 @@ class OptionsBase extends Process {
                 selection2.parent.removeChild(selection2);
             }
             var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            var zzParent1: h2d.Object<Dynamic> = null;
+            if (zzParent1 != null) {
+                zzParent1.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth1: Null<Bool> = null;
+            if (zzSmooth1 != null) {
+                hSprite.smooth = zzSmooth1;
             }
             this.selection = hSprite;
             this.scrollerFlow.addChildAt(this.selection, 0);
@@ -701,16 +705,18 @@ class OptionsBase extends Process {
                     selection3.parent.removeChild(selection3);
                 }
                 hSprite2 = new HSprite(Assets.ui, "selectLeftRight", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite2);
+                var zzParent2: h2d.Object<Dynamic> = null;
+                if (zzParent2 != null) {
+                    zzParent2.addChild(hSprite2);
                 }
                 pivot3 = hSprite2.pivot;
                 pivot3.centerFactorX = 0.0;
                 pivot3.centerFactorY = 0.0;
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                var zzSmooth2: Null<Bool> = null;
+                if (zzSmooth2 != null) {
+                    hSprite2.smooth = zzSmooth2;
                 }
                 this.selection = hSprite2;
                 this.mainFlow.addChildAt(this.selection, 0);
@@ -729,14 +735,15 @@ class OptionsBase extends Process {
                 var26 = var171.length;
                 if (!var171[this.curWidgetId].selectionIsMiddle) {
                     var177 = this.selection;
-                    if (null != null) {
-                        if (null.pages == null || null.pages.length == 0) {
+                    var zzLib0: Dynamic = null;
+                    if (zzLib0 != null) {
+                        if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                             throw "sprite sheet has no backing texture, please generate one";
                         }
                         if (var177.allocated && var177.lib != null) {
                             var177.lib.removeChild(var177);
                         }
-                        var177.lib = null;
+                        var177.lib = zzLib0;
                         if (var177.allocated) {
                             var177.lib.addChild(var177);
                         }
@@ -801,14 +808,15 @@ class OptionsBase extends Process {
             var26 = widgets3.length;
             if (widgets3[this.curWidgetId].selectionIsMiddle) {
                 selection5 = this.selection;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
+                var zzLib1: Dynamic = null;
+                if (zzLib1 != null) {
+                    if (zzLib1.pages == null || zzLib1.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (selection5.allocated && selection5.lib != null) {
                         selection5.lib.removeChild(selection5);
                     }
-                    selection5.lib = null;
+                    selection5.lib = zzLib1;
                     if (selection5.allocated) {
                         selection5.lib.addChild(selection5);
                     }
@@ -872,14 +880,15 @@ class OptionsBase extends Process {
                     var26 = var171.length;
                     if (!var171[this.curWidgetId].selectionIsMiddle) {
                         var177 = this.selection;
-                        if (null != null) {
-                            if (null.pages == null || null.pages.length == 0) {
+                        var zzLib2: Dynamic = null;
+                        if (zzLib2 != null) {
+                            if (zzLib2.pages == null || zzLib2.pages.length == 0) {
                                 throw "sprite sheet has no backing texture, please generate one";
                             }
                             if (var177.allocated && var177.lib != null) {
                                 var177.lib.removeChild(var177);
                             }
-                            var177.lib = null;
+                            var177.lib = zzLib2;
                             if (var177.allocated) {
                                 var177.lib.addChild(var177);
                             }
@@ -1037,8 +1046,9 @@ class OptionsBase extends Process {
         pivot2.centerFactorY = cast(var46, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite.smooth = zzSmooth3;
         }
         this.sliderScroller = hSprite;
         var sliderScroller2: HSprite = this.sliderScroller;
@@ -1152,8 +1162,9 @@ class OptionsBase extends Process {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            line.smooth = zzSmooth4;
         }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -1250,8 +1261,9 @@ class OptionsBase extends Process {
         bmpPivot.centerFactorY = 0.0;
         bmpPivot.usingFactor = true;
         bmpPivot.isUndefined = false;
-        if (null != null) {
-            bmp.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            bmp.smooth = zzSmooth5;
         }
         var pixelScale: Float = this.get_pixelScale();
         bmp.posChanged = true;
@@ -1333,8 +1345,9 @@ class OptionsBase extends Process {
         var v: Bool = onVal();
         Main.ME.options.apply();
         var var9: String = (v ? "checkOn" : "checkOff");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib3: Dynamic = null;
+        if (zzLib3 != null) {
+            if (zzLib3.pages == null || zzLib3.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var9 == null) {
@@ -1345,7 +1358,7 @@ class OptionsBase extends Process {
             if (bmp.allocated && bmp.lib != null) {
                 bmp.lib.removeChild(bmp);
             }
-            bmp.lib = null;
+            bmp.lib = zzLib3;
             if (bmp.allocated) {
                 bmp.lib.addChild(bmp);
             }
@@ -1607,9 +1620,10 @@ class OptionsBase extends Process {
                         cd2.cdList.push(new CdInst(285212672, var31));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var31 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var50 = cd2._getCdObject(285212672);
                         if (var50 == null) {
@@ -1652,9 +1666,10 @@ class OptionsBase extends Process {
                         cd3.cdList.push(new CdInst(293601280, var104));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var104 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var128 = cd3._getCdObject(293601280);
                         if (var128 == null) {
@@ -1711,9 +1726,10 @@ class OptionsBase extends Process {
                                 cd2.cdList.push(new CdInst(285212672, var73));
                             }
                         }
-                        if (null != null) {
+                        var zzCb2: (Void -> Dynamic) = null;
+                        if (zzCb2 != null) {
                             if (var73 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb2 : () -> Dynamic)();
                             } else {
                                 var92 = cd2._getCdObject(285212672);
                                 if (var92 == null) {
@@ -1785,9 +1801,10 @@ class OptionsBase extends Process {
                             cd3.cdList.push(new CdInst(285212672, var197));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var197 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var221 = cd3._getCdObject(285212672);
                             if (var221 == null) {
@@ -1935,9 +1952,10 @@ class OptionsBase extends Process {
                         cd2.cdList.push(new CdInst(285212672, var33));
                     }
                 }
-                if (null != null) {
+                var zzCb4: (Void -> Dynamic) = null;
+                if (zzCb4 != null) {
                     if (var33 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb4 : () -> Dynamic)();
                     } else {
                         var52 = cd2._getCdObject(285212672);
                         if (var52 == null) {
@@ -1980,9 +1998,10 @@ class OptionsBase extends Process {
                         cd3.cdList.push(new CdInst(293601280, var110));
                     }
                 }
-                if (null != null) {
+                var zzCb5: (Void -> Dynamic) = null;
+                if (zzCb5 != null) {
                     if (var110 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb5 : () -> Dynamic)();
                     } else {
                         var134 = cd3._getCdObject(293601280);
                         if (var134 == null) {
@@ -2171,9 +2190,10 @@ class OptionsBase extends Process {
                                     cd2.cdList.push(new CdInst(285212672, var320));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb6: (Void -> Dynamic) = null;
+                            if (zzCb6 != null) {
                                 if (var320 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb6 : () -> Dynamic)();
                                 } else {
                                     var341 = cd2._getCdObject(285212672);
                                     if (var341 == null) {
@@ -2243,9 +2263,10 @@ class OptionsBase extends Process {
                                 cd3.cdList.push(new CdInst(285212672, var449));
                             }
                         }
-                        if (null != null) {
+                        var zzCb7: (Void -> Dynamic) = null;
+                        if (zzCb7 != null) {
                             if (var449 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb7 : () -> Dynamic)();
                             } else {
                                 var473 = cd3._getCdObject(285212672);
                                 if (var473 == null) {
@@ -2423,8 +2444,9 @@ class OptionsBase extends Process {
         sliderPivot.centerFactorY = cast(var47, Float);
         sliderPivot.usingFactor = true;
         sliderPivot.isUndefined = false;
-        if (null != null) {
-            slider.smooth = null;
+        var zzSmooth6: Null<Bool> = null;
+        if (zzSmooth6 != null) {
+            slider.smooth = zzSmooth6;
         }
         var pixelScale: Float = this.get_pixelScale();
         slider.posChanged = true;
@@ -2589,9 +2611,10 @@ class OptionsBase extends Process {
                         cd3.cdList.push(new CdInst(297795584, var175));
                     }
                 }
-                if (null != null) {
+                var zzCb8: (Void -> Dynamic) = null;
+                if (zzCb8 != null) {
                     if (var175 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb8 : () -> Dynamic)();
                     } else {
                         var194 = cd3._getCdObject(297795584);
                         if (var194 == null) {
@@ -2620,9 +2643,10 @@ class OptionsBase extends Process {
                         cd4.cdList.push(new CdInst(301989888, var221));
                     }
                 }
-                if (null != null) {
+                var zzCb9: (Void -> Dynamic) = null;
+                if (zzCb9 != null) {
                     if (var221 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb9 : () -> Dynamic)();
                     } else {
                         var245 = cd4._getCdObject(301989888);
                         if (var245 == null) {
@@ -2695,9 +2719,10 @@ class OptionsBase extends Process {
                         cd5.cdList.push(new CdInst(297795584, var393));
                     }
                 }
-                if (null != null) {
+                var zzCb10: (Void -> Dynamic) = null;
+                if (zzCb10 != null) {
                     if (var393 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb10 : () -> Dynamic)();
                     } else {
                         var417 = cd5._getCdObject(297795584);
                         if (var417 == null) {
@@ -2726,9 +2751,10 @@ class OptionsBase extends Process {
                         cd7.cdList.push(new CdInst(301989888, var445));
                     }
                 }
-                if (null != null) {
+                var zzCb11: (Void -> Dynamic) = null;
+                if (zzCb11 != null) {
                     if (var445 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb11 : () -> Dynamic)();
                     } else {
                         var469 = cd7._getCdObject(301989888);
                         if (var469 == null) {
@@ -2838,8 +2864,9 @@ class OptionsBase extends Process {
         } else {
             var711 = buttonOn;
         }
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib4: Dynamic = null;
+        if (zzLib4 != null) {
+            if (zzLib4.pages == null || zzLib4.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var711 == null) {
@@ -2850,7 +2877,7 @@ class OptionsBase extends Process {
             if (slider.allocated && slider.lib != null) {
                 slider.lib.removeChild(slider);
             }
-            slider.lib = null;
+            slider.lib = zzLib4;
             if (slider.allocated) {
                 slider.lib.addChild(slider);
             }
@@ -3104,8 +3131,9 @@ class OptionsBase extends Process {
         bmpPivot.centerFactorY = 0.0;
         bmpPivot.usingFactor = true;
         bmpPivot.isUndefined = false;
-        if (null != null) {
-            bmp.smooth = null;
+        var zzSmooth7: Null<Bool> = null;
+        if (zzSmooth7 != null) {
+            bmp.smooth = zzSmooth7;
         }
         var pixelScale: Float = this.get_pixelScale();
         bmp.posChanged = true;
@@ -3213,8 +3241,9 @@ class OptionsBase extends Process {
         arrowLPivot.centerFactorY = cast(var150, Float);
         arrowLPivot.usingFactor = true;
         arrowLPivot.isUndefined = false;
-        if (null != null) {
-            arrowL.smooth = null;
+        var zzSmooth8: Null<Bool> = null;
+        if (zzSmooth8 != null) {
+            arrowL.smooth = zzSmooth8;
         }
         var pixelScale: Float = this.get_pixelScale();
         arrowL.posChanged = true;
@@ -3249,8 +3278,9 @@ class OptionsBase extends Process {
         arrowRPivot.centerFactorY = cast(var204, Float);
         arrowRPivot.usingFactor = true;
         arrowRPivot.isUndefined = false;
-        if (null != null) {
-            arrowR.smooth = null;
+        var zzSmooth9: Null<Bool> = null;
+        if (zzSmooth9 != null) {
+            arrowR.smooth = zzSmooth9;
         }
         var pixelScale2: Float = this.get_pixelScale();
         arrowR.posChanged = true;
@@ -3416,8 +3446,9 @@ class OptionsBase extends Process {
             nextEntry(false);
         }
         var var241: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowLOff" : "listArrowLOn");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib5: Dynamic = null;
+        if (zzLib5 != null) {
+            if (zzLib5.pages == null || zzLib5.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var241 == null) {
@@ -3428,7 +3459,7 @@ class OptionsBase extends Process {
             if (arrowL.allocated && arrowL.lib != null) {
                 arrowL.lib.removeChild(arrowL);
             }
-            arrowL.lib = null;
+            arrowL.lib = zzLib5;
             if (arrowL.allocated) {
                 arrowL.lib.addChild(arrowL);
             }
@@ -3495,8 +3526,9 @@ class OptionsBase extends Process {
             arrowL.setEmptyTexture();
         }
         var var360: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowROff" : "listArrowROn");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib6: Dynamic = null;
+        if (zzLib6 != null) {
+            if (zzLib6.pages == null || zzLib6.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var360 == null) {
@@ -3507,7 +3539,7 @@ class OptionsBase extends Process {
             if (arrowR.allocated && arrowR.lib != null) {
                 arrowR.lib.removeChild(arrowR);
             }
-            arrowR.lib = null;
+            arrowR.lib = zzLib6;
             if (arrowR.allocated) {
                 arrowR.lib.addChild(arrowR);
             }
@@ -3900,9 +3932,10 @@ class OptionsBase extends Process {
                                 cd2.cdList.push(new CdInst(54525952, var263));
                             }
                         }
-                        if (null != null) {
+                        var zzCb12: (Void -> Dynamic) = null;
+                        if (zzCb12 != null) {
                             if (var263 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb12 : () -> Dynamic)();
                             } else {
                                 var284 = cd2._getCdObject(54525952);
                                 if (var284 == null) {
@@ -3931,9 +3964,10 @@ class OptionsBase extends Process {
                                 cd3.cdList.push(new CdInst(218103808, var309));
                             }
                         }
-                        if (null != null) {
+                        var zzCb13: (Void -> Dynamic) = null;
+                        if (zzCb13 != null) {
                             if (var309 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb13 : () -> Dynamic)();
                             } else {
                                 var333 = cd3._getCdObject(218103808);
                                 if (var333 == null) {
@@ -4051,9 +4085,10 @@ class OptionsBase extends Process {
                                 cd4.cdList.push(new CdInst(54525952, var583));
                             }
                         }
-                        if (null != null) {
+                        var zzCb14: (Void -> Dynamic) = null;
+                        if (zzCb14 != null) {
                             if (var583 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb14 : () -> Dynamic)();
                             } else {
                                 var607 = cd4._getCdObject(54525952);
                                 if (var607 == null) {
@@ -4082,9 +4117,10 @@ class OptionsBase extends Process {
                                 cd5.cdList.push(new CdInst(218103808, var633));
                             }
                         }
-                        if (null != null) {
+                        var zzCb15: (Void -> Dynamic) = null;
+                        if (zzCb15 != null) {
                             if (var633 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb15 : () -> Dynamic)();
                             } else {
                                 var657 = cd5._getCdObject(218103808);
                                 if (var657 == null) {
@@ -4550,9 +4586,10 @@ class OptionsBase extends Process {
                         cd2.cdList.push(new CdInst(289406976, var31));
                     }
                 }
-                if (null != null) {
+                var zzCb16: (Void -> Dynamic) = null;
+                if (zzCb16 != null) {
                     if (var31 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb16 : () -> Dynamic)();
                     } else {
                         var50 = cd2._getCdObject(289406976);
                         if (var50 == null) {

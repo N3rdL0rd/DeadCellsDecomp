@@ -91,9 +91,10 @@ class ForgeLegendary extends Process {
                     cd2.cdList.push(new CdInst(33554432, var34));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var34 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var125 = cd2._getCdObject(33554432);
                     if (var125 == null) {
@@ -120,8 +121,9 @@ class ForgeLegendary extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -641,8 +643,9 @@ class ForgeLegendary extends Process {
         if (Main.ME.user.itemMeta.f_isBarComplete(upLevel)) {
             var primaryLeft2: HSprite = bar2.primaryLeft;
             var var283: String = "life" + "StartEnd";
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib0: Dynamic = null;
+            if (zzLib0 != null) {
+                if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (var283 == null) {
@@ -653,7 +656,7 @@ class ForgeLegendary extends Process {
                 if (primaryLeft2.allocated && primaryLeft2.lib != null) {
                     primaryLeft2.lib.removeChild(primaryLeft2);
                 }
-                primaryLeft2.lib = null;
+                primaryLeft2.lib = zzLib0;
                 if (primaryLeft2.allocated) {
                     primaryLeft2.lib.addChild(primaryLeft2);
                 }
@@ -708,8 +711,9 @@ class ForgeLegendary extends Process {
             }
             var primaryRight2: HSprite = bar2.primaryRight;
             var var351: String = "life" + "StartEnd";
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib1: Dynamic = null;
+            if (zzLib1 != null) {
+                if (zzLib1.pages == null || zzLib1.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (var351 == null) {
@@ -720,7 +724,7 @@ class ForgeLegendary extends Process {
                 if (primaryRight2.allocated && primaryRight2.lib != null) {
                     primaryRight2.lib.removeChild(primaryRight2);
                 }
-                primaryRight2.lib = null;
+                primaryRight2.lib = zzLib1;
                 if (primaryRight2.allocated) {
                     primaryRight2.lib.addChild(primaryRight2);
                 }
@@ -775,8 +779,9 @@ class ForgeLegendary extends Process {
             }
             var primary2: HSprite = bar2.primary;
             var var435: String = "life" + "Full";
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib2: Dynamic = null;
+            if (zzLib2 != null) {
+                if (zzLib2.pages == null || zzLib2.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (var435 == null) {
@@ -787,7 +792,7 @@ class ForgeLegendary extends Process {
                 if (primary2.allocated && primary2.lib != null) {
                     primary2.lib.removeChild(primary2);
                 }
-                primary2.lib = null;
+                primary2.lib = zzLib2;
                 if (primary2.allocated) {
                     primary2.lib.addChild(primary2);
                 }
@@ -1110,9 +1115,10 @@ class ForgeLegendary extends Process {
                         cd2.cdList.push(new CdInst(50331648, var25));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var25 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var100 = cd2._getCdObject(50331648);
                         if (var100 == null) {
@@ -1285,9 +1291,10 @@ class ForgeLegendary extends Process {
                             cd3.cdList.push(new CdInst(71303168, var186));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var186 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var204 = cd3._getCdObject(71303168);
                             if (var204 == null) {
@@ -1353,9 +1360,10 @@ class ForgeLegendary extends Process {
                     cd3.cdList.push(new CdInst(494927872, var44));
                 }
             }
-            if (null != null) {
+            var zzCb3: (Void -> Dynamic) = null;
+            if (zzCb3 != null) {
                 if (var44 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb3 : () -> Dynamic)();
                 } else {
                     var63 = cd3._getCdObject(494927872);
                     if (var63 == null) {
@@ -1384,9 +1392,10 @@ class ForgeLegendary extends Process {
                     cd4.cdList.push(new CdInst(499122176, var85));
                 }
             }
-            if (null != null) {
+            var zzCb4: (Void -> Dynamic) = null;
+            if (zzCb4 != null) {
                 if (var85 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb4 : () -> Dynamic)();
                 } else {
                     var109 = cd4._getCdObject(499122176);
                     if (var109 == null) {
@@ -1494,9 +1503,10 @@ class ForgeLegendary extends Process {
                                     cd3.cdList.push(new CdInst(79691776, var114));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb5: (Void -> Dynamic) = null;
+                            if (zzCb5 != null) {
                                 if (var114 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb5 : () -> Dynamic)();
                                 } else {
                                     var138 = cd3._getCdObject(79691776);
                                     if (var138 == null) {
@@ -1895,9 +1905,10 @@ class ForgeLegendary extends Process {
                             cd3.cdList.push(new CdInst(54525952, var317));
                         }
                     }
-                    if (null != null) {
+                    var zzCb6: (Void -> Dynamic) = null;
+                    if (zzCb6 != null) {
                         if (var317 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb6 : () -> Dynamic)();
                         } else {
                             var339 = cd3._getCdObject(54525952);
                             if (var339 == null) {
@@ -1926,9 +1937,10 @@ class ForgeLegendary extends Process {
                             cd4.cdList.push(new CdInst(218103808, var364));
                         }
                     }
-                    if (null != null) {
+                    var zzCb7: (Void -> Dynamic) = null;
+                    if (zzCb7 != null) {
                         if (var364 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb7 : () -> Dynamic)();
                         } else {
                             var388 = cd4._getCdObject(218103808);
                             if (var388 == null) {
@@ -2059,9 +2071,10 @@ class ForgeLegendary extends Process {
                             cd6.cdList.push(new CdInst(54525952, var661));
                         }
                     }
-                    if (null != null) {
+                    var zzCb8: (Void -> Dynamic) = null;
+                    if (zzCb8 != null) {
                         if (var661 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb8 : () -> Dynamic)();
                         } else {
                             var685 = cd6._getCdObject(54525952);
                             if (var685 == null) {
@@ -2090,9 +2103,10 @@ class ForgeLegendary extends Process {
                             cd7.cdList.push(new CdInst(218103808, var711));
                         }
                     }
-                    if (null != null) {
+                    var zzCb9: (Void -> Dynamic) = null;
+                    if (zzCb9 != null) {
                         if (var711 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb9 : () -> Dynamic)();
                         } else {
                             var735 = cd7._getCdObject(218103808);
                             if (var735 == null) {

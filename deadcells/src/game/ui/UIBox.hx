@@ -298,8 +298,9 @@ class UIBox extends h2d.Layers {
         pivot2.centerFactorY = cast(var10, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.logoDC = hSprite;
         var logoDC2: HSprite = this.logoDC;

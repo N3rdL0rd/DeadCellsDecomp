@@ -857,8 +857,9 @@ class NewItemDesc extends h2d.Layers {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth0: Null<Bool> = null;
+            if (zzSmooth0 != null) {
+                hSprite.smooth = zzSmooth0;
             }
             titleBg = hSprite;
             var37 = Std.int(this.get_pixelScale());
@@ -1097,8 +1098,9 @@ class NewItemDesc extends h2d.Layers {
                 pivot5.centerFactorY = 0.0;
                 pivot5.usingFactor = true;
                 pivot5.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                var zzSmooth1: Null<Bool> = null;
+                if (zzSmooth1 != null) {
+                    hSprite2.smooth = zzSmooth1;
                 }
                 var37 = this.get_pixelScale() * 0.5;
                 hSprite2.posChanged = true;
@@ -1120,8 +1122,9 @@ class NewItemDesc extends h2d.Layers {
                 pivot6.centerFactorY = 0.0;
                 pivot6.usingFactor = true;
                 pivot6.isUndefined = false;
-                if (null != null) {
-                    hSprite3.smooth = null;
+                var zzSmooth2: Null<Bool> = null;
+                if (zzSmooth2 != null) {
+                    hSprite3.smooth = zzSmooth2;
                 }
                 var37 = this.get_pixelScale();
                 hSprite3.posChanged = true;
@@ -2958,8 +2961,9 @@ class NewItemDesc extends h2d.Layers {
             pivot7.centerFactorY = 0.0;
             pivot7.usingFactor = true;
             pivot7.isUndefined = false;
-            if (null != null) {
-                hSprite4.smooth = null;
+            var zzSmooth3: Null<Bool> = null;
+            if (zzSmooth3 != null) {
+                hSprite4.smooth = zzSmooth3;
             }
             var mainInfoBg: HSprite = hSprite4;
             var wid2: Int = this.wid;
@@ -3672,8 +3676,9 @@ class NewItemDesc extends h2d.Layers {
             affixBgPivot.centerFactorY = cast(var25, Float);
             affixBgPivot.usingFactor = true;
             affixBgPivot.isUndefined = false;
-            if (null != null) {
-                affixBg.smooth = null;
+            var zzSmooth4: Null<Bool> = null;
+            if (zzSmooth4 != null) {
+                affixBg.smooth = zzSmooth4;
             }
             var257 = this.wid;
             if (!affixBg.destroyed && affixBg.lib != null && affixBg.groupName != null && affixBg.frameData != null) {
@@ -3780,8 +3785,9 @@ class NewItemDesc extends h2d.Layers {
                 linePivot.centerFactorY = 0.0;
                 linePivot.usingFactor = true;
                 linePivot.isUndefined = false;
-                if (null != null) {
-                    line.smooth = null;
+                var zzSmooth5: Null<Bool> = null;
+                if (zzSmooth5 != null) {
+                    line.smooth = zzSmooth5;
                 }
                 wid3 = this.wid;
                 var3133 = Std.int(this.get_pixelScale() * 6.0);

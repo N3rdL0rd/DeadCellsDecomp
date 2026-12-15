@@ -40,7 +40,7 @@ class Tooltip extends Window {
 
     public function show(): Void {
         this.visible = true;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.root.alpha, (_setV) -> this.root.alpha = cast(_setV, Float), cast 0, 1.0, cast 200);
+        var _tween: Tween = this.tw.create_((cast (() -> cast this.root.alpha) : (Void -> Dynamic)), (_setV) -> this.root.alpha = cast(_setV, Float), cast 0, 1.0, null, cast 200);
         super.resume();
     }
 
@@ -108,8 +108,9 @@ class Tooltip extends Window {
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.pointer = hSprite;
         if (this.bgColor != null) {

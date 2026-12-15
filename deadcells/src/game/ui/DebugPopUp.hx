@@ -87,8 +87,9 @@ class DebugPopUp extends Window {
         pivot2.centerFactorY = cast(var129, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.focusSpr = hSprite;
         var focusSpr2: HSprite = this.focusSpr;
@@ -106,8 +107,9 @@ class DebugPopUp extends Window {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.fc0 = hSprite2;
         var fc02: HSprite = this.fc0;
@@ -125,8 +127,9 @@ class DebugPopUp extends Window {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite3.smooth = zzSmooth2;
         }
         this.fc1 = hSprite3;
         var fc12: HSprite = this.fc1;
@@ -147,8 +150,9 @@ class DebugPopUp extends Window {
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite4.smooth = zzSmooth3;
         }
         this.fc2 = hSprite4;
         var fc22: HSprite = this.fc2;
@@ -172,8 +176,9 @@ class DebugPopUp extends Window {
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite5.smooth = zzSmooth4;
         }
         this.fc3 = hSprite5;
         var fc32: HSprite = this.fc3;
@@ -205,9 +210,10 @@ class DebugPopUp extends Window {
                     cd2.cdList.push(new CdInst(746586112, var234));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var234 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var247 = cd2._getCdObject(746586112);
                     if (var247 == null) {
@@ -668,9 +674,10 @@ class DebugPopUp extends Window {
                             cd2.cdList.push(new CdInst(54525952, var169));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var169 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var188 = cd2._getCdObject(54525952);
                             if (var188 == null) {
@@ -699,9 +706,10 @@ class DebugPopUp extends Window {
                             cd3.cdList.push(new CdInst(218103808, var213));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var213 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var237 = cd3._getCdObject(218103808);
                             if (var237 == null) {
@@ -771,9 +779,10 @@ class DebugPopUp extends Window {
                             cd4.cdList.push(new CdInst(54525952, var372));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var372 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var396 = cd4._getCdObject(54525952);
                             if (var396 == null) {
@@ -802,9 +811,10 @@ class DebugPopUp extends Window {
                             cd5.cdList.push(new CdInst(218103808, var422));
                         }
                     }
-                    if (null != null) {
+                    var zzCb4: (Void -> Dynamic) = null;
+                    if (zzCb4 != null) {
                         if (var422 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb4 : () -> Dynamic)();
                         } else {
                             var446 = cd5._getCdObject(218103808);
                             if (var446 == null) {
@@ -1209,9 +1219,10 @@ class DebugPopUp extends Window {
                             cd7.cdList.push(new CdInst(54525952, var1287));
                         }
                     }
-                    if (null != null) {
+                    var zzCb5: (Void -> Dynamic) = null;
+                    if (zzCb5 != null) {
                         if (var1287 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb5 : () -> Dynamic)();
                         } else {
                             var1311 = cd7._getCdObject(54525952);
                             if (var1311 == null) {
@@ -1240,9 +1251,10 @@ class DebugPopUp extends Window {
                             cd8.cdList.push(new CdInst(218103808, var1337));
                         }
                     }
-                    if (null != null) {
+                    var zzCb6: (Void -> Dynamic) = null;
+                    if (zzCb6 != null) {
                         if (var1337 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb6 : () -> Dynamic)();
                         } else {
                             var1361 = cd8._getCdObject(218103808);
                             if (var1361 == null) {
@@ -1312,9 +1324,10 @@ class DebugPopUp extends Window {
                             cd9.cdList.push(new CdInst(54525952, var1492));
                         }
                     }
-                    if (null != null) {
+                    var zzCb7: (Void -> Dynamic) = null;
+                    if (zzCb7 != null) {
                         if (var1492 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb7 : () -> Dynamic)();
                         } else {
                             var1516 = cd9._getCdObject(54525952);
                             if (var1516 == null) {
@@ -1343,9 +1356,10 @@ class DebugPopUp extends Window {
                             cd10.cdList.push(new CdInst(218103808, var1542));
                         }
                     }
-                    if (null != null) {
+                    var zzCb8: (Void -> Dynamic) = null;
+                    if (zzCb8 != null) {
                         if (var1542 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb8 : () -> Dynamic)();
                         } else {
                             var1566 = cd10._getCdObject(218103808);
                             if (var1566 == null) {

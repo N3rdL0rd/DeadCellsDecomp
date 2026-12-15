@@ -98,9 +98,10 @@ class LightTip extends Process {
                     cd2.cdList.push(new CdInst(8388608, var24));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var40 = cd2._getCdObject(8388608);
                     if (var40 == null) {

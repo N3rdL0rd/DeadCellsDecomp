@@ -81,16 +81,18 @@ class GameInfos extends Process {
             var33 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var33, Float);
         pivot2.centerFactorY = cast(var34, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.sliderScroller = hSprite;
         this.root.addChildAt(this.sliderScroller, 1);
@@ -131,8 +133,9 @@ class GameInfos extends Process {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            line.smooth = zzSmooth1;
         }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -186,8 +189,9 @@ class GameInfos extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite2.smooth = zzSmooth2;
         }
         var line: HSprite = hSprite2;
         var v03: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -213,8 +217,9 @@ class GameInfos extends Process {
             scrollPivot.centerFactorY = 0.0;
             scrollPivot.usingFactor = true;
             scrollPivot.isUndefined = false;
-            if (null != null) {
-                scroll.smooth = null;
+            var zzSmooth3: Null<Bool> = null;
+            if (zzSmooth3 != null) {
+                scroll.smooth = zzSmooth3;
             }
             icon = Icon.createItemIcon(bp, scroll);
             if (!scroll.destroyed && scroll.lib != null && scroll.groupName != null && scroll.frameData != null) {
@@ -385,8 +390,9 @@ class GameInfos extends Process {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            line.smooth = zzSmooth4;
         }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -758,8 +764,9 @@ class GameInfos extends Process {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            line.smooth = zzSmooth5;
         }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {

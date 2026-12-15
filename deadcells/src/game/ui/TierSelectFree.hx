@@ -176,8 +176,9 @@ class TierSelectFree extends TierSelect {
         pivot2.centerFactorY = cast(var4, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.arrowUp = hSprite;
         var var62: Null<Float> = 0.5;
@@ -198,8 +199,9 @@ class TierSelectFree extends TierSelect {
         pivot3.centerFactorY = cast(var19, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.arrowUpOn = hSprite2;
         var arrowUp2: HSprite = this.arrowUp;
@@ -224,8 +226,9 @@ class TierSelectFree extends TierSelect {
         pivot4.centerFactorY = cast(var28, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite3.smooth = zzSmooth2;
         }
         this.arrowDown = hSprite3;
         var var102: Null<Float> = 0.5;
@@ -246,8 +249,9 @@ class TierSelectFree extends TierSelect {
         pivot5.centerFactorY = cast(var32, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite4.smooth = zzSmooth3;
         }
         this.arrowDownOn = hSprite4;
         var arrowDown2: HSprite = this.arrowDown;
@@ -547,9 +551,10 @@ class TierSelectFree extends TierSelect {
                             cd2.cdList.push(new CdInst(54525952, var142));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var142 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var163 = cd2._getCdObject(54525952);
                             if (var163 == null) {
@@ -578,9 +583,10 @@ class TierSelectFree extends TierSelect {
                             cd3.cdList.push(new CdInst(218103808, var188));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var188 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var212 = cd3._getCdObject(218103808);
                             if (var212 == null) {
@@ -650,9 +656,10 @@ class TierSelectFree extends TierSelect {
                             cd4.cdList.push(new CdInst(54525952, var353));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var353 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var377 = cd4._getCdObject(54525952);
                             if (var377 == null) {
@@ -681,9 +688,10 @@ class TierSelectFree extends TierSelect {
                             cd5.cdList.push(new CdInst(218103808, var403));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var403 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var427 = cd5._getCdObject(218103808);
                             if (var427 == null) {

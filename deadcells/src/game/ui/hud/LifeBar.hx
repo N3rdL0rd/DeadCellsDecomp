@@ -287,7 +287,8 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var beLeft2: HSpriteBE = this.beLeft;
         var startEndName: String = this.getStartEndName();
         var var16: Bool = false;
-        if (null != null && beLeft2.lib != null) {
+        var zzLib0: Dynamic = null;
+        if (zzLib0 != null && beLeft2.lib != null) {
             var16 = true;
             if (startEndName == null) {
                 beLeft2.groupName = null;
@@ -297,7 +298,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (beLeft2.allocated && beLeft2.lib != null) {
                 beLeft2.lib.removeChild(beLeft2);
             }
-            beLeft2.lib = null;
+            beLeft2.lib = zzLib0;
             if (beLeft2.allocated) {
                 beLeft2.lib.addChild(beLeft2);
             }
@@ -351,7 +352,8 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var beRight2: HSpriteBE = this.beRight;
         var startEndName2: String = this.getStartEndName();
         var var78: Bool = false;
-        if (null != null && beRight2.lib != null) {
+        var zzLib1: Dynamic = null;
+        if (zzLib1 != null && beRight2.lib != null) {
             var78 = true;
             if (startEndName2 == null) {
                 beRight2.groupName = null;
@@ -361,7 +363,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (beRight2.allocated && beRight2.lib != null) {
                 beRight2.lib.removeChild(beRight2);
             }
-            beRight2.lib = null;
+            beRight2.lib = zzLib1;
             if (beRight2.allocated) {
                 beRight2.lib.addChild(beRight2);
             }
@@ -415,7 +417,8 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var beFull2: HSpriteBE = this.beFull;
         var fullName: String = this.getFullName();
         var var139: Bool = false;
-        if (null != null && beFull2.lib != null) {
+        var zzLib2: Dynamic = null;
+        if (zzLib2 != null && beFull2.lib != null) {
             var139 = true;
             if (fullName == null) {
                 beFull2.groupName = null;
@@ -425,7 +428,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (beFull2.allocated && beFull2.lib != null) {
                 beFull2.lib.removeChild(beFull2);
             }
-            beFull2.lib = null;
+            beFull2.lib = zzLib2;
             if (beFull2.allocated) {
                 beFull2.lib.addChild(beFull2);
             }
@@ -813,8 +816,9 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     stepPivot.centerFactorY = 0.0;
                     stepPivot.usingFactor = true;
                     stepPivot.isUndefined = false;
-                    if (null != null) {
-                        step.smooth = null;
+                    var zzSmooth0: Null<Bool> = null;
+                    if (zzSmooth0 != null) {
+                        step.smooth = zzSmooth0;
                     }
                     stepColor = step.color;
                     var55 = 1.0;
@@ -1133,9 +1137,10 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                             cd2.cdList.push(new CdInst(721420288, var45));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var45 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var64 = cd2._getCdObject(721420288);
                             if (var64 == null) {

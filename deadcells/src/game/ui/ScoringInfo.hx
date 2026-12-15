@@ -60,8 +60,9 @@ class ScoringInfo extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.comboBG = hSprite;
         this.textComboNum = new h2d.Text(Assets.fontOnlyNum16, this.leftPart);
@@ -80,8 +81,9 @@ class ScoringInfo extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.scoreBG = hSprite2;
         this.textScore = new h2d.Text(Assets.fontOnlyNum16, this.rightPart);
@@ -96,8 +98,9 @@ class ScoringInfo extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite3.smooth = zzSmooth2;
         }
         this.fxNovaCombo = hSprite3;
         this.fxNovaCombo.blendMode = h2d.BlendMode.Add;
@@ -131,8 +134,9 @@ class ScoringInfo extends Process {
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite4.smooth = zzSmooth3;
         }
         this.fxNovaTime = hSprite4;
         this.fxNovaTime.blendMode = h2d.BlendMode.Add;

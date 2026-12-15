@@ -120,8 +120,9 @@ class DLCWindow extends h2d.Layers {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            line.smooth = zzSmooth0;
         }
         var var159: Int = wid - pixel(6.0);
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {

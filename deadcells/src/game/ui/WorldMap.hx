@@ -71,16 +71,18 @@ class WorldMap {
         this.currentPathContainer = new h2d.Object<Dynamic>(null);
         this.dlcLock = new h2d.Object<Dynamic>(null);
         var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.dlcLockIcon = hSprite;
         var dlcLockIconPivot: SpritePivot = this.dlcLockIcon.pivot;
@@ -97,19 +99,23 @@ class WorldMap {
             var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(level_.id);
             var var12: Null<Int> = 2;
             var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = get2.flagsProps;
-            if (null != null) {
-                var15 = flagsProps2.genFlags & 1 << cast(null, Int) != 0;
+            var zzShiftGen0: Null<Int> = null;
+            var zzShiftLoot0: Null<Int> = null;
+            var zzShiftGameplay0: Null<Int> = null;
+            var zzShiftVisual0: Null<Int> = null;
+            if (zzShiftGen0 != null) {
+                var15 = flagsProps2.genFlags & 1 << cast(zzShiftGen0, Int) != 0;
             } else {
-                if (null != null) {
-                    var15 = flagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                if (zzShiftLoot0 != null) {
+                    var15 = flagsProps2.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var15 = flagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                    if (zzShiftGameplay0 != null) {
+                        var15 = flagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
                     } else {
                         if (var12 != null) {
                             var15 = flagsProps2.metaFlags & 1 << cast(var12, Int) != 0;
                         } else {
-                            var15 = null == null || flagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                            var15 = zzShiftVisual0 == null || flagsProps2.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
                         }
                     }
                 }
@@ -120,8 +126,8 @@ class WorldMap {
         return !var15;
     }
 
-    public function get_levelLinks(): Array<Dynamic> {
-        return untyped this.curLevel.game.user.userStats.biomesTransitions;
+    public function get_levelLinks(): Array<{ var from: String; var to: String; }> {
+        return this.curLevel.game.user.userStats.biomesTransitions;
     }
 
     public function getCurrentPath(): Array<String> {
@@ -362,19 +368,23 @@ class WorldMap {
         var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(id);
         var var19: Null<Int> = 2;
         var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = get2.flagsProps;
-        if (null != null) {
-            var22 = flagsProps2.genFlags & 1 << cast(null, Int) != 0;
+        var zzShiftGen1: Null<Int> = null;
+        var zzShiftLoot1: Null<Int> = null;
+        var zzShiftGameplay1: Null<Int> = null;
+        var zzShiftVisual1: Null<Int> = null;
+        if (zzShiftGen1 != null) {
+            var22 = flagsProps2.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
         } else {
-            if (null != null) {
-                var22 = flagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+            if (zzShiftLoot1 != null) {
+                var22 = flagsProps2.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
             } else {
-                if (null != null) {
-                    var22 = flagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                if (zzShiftGameplay1 != null) {
+                    var22 = flagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay1, Int) != 0;
                 } else {
                     if (var19 != null) {
                         var22 = flagsProps2.metaFlags & 1 << cast(var19, Int) != 0;
                     } else {
-                        var22 = null == null || flagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                        var22 = zzShiftVisual1 == null || flagsProps2.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0;
                     }
                 }
             }
@@ -402,19 +412,23 @@ class WorldMap {
         if (visible) {
             var var25: Null<Int> = 0;
             var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level_.level.flagsProps;
-            if (null != null) {
-                var29 = levelFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            var zzShiftGen0: Null<Int> = null;
+            var zzShiftLoot0: Null<Int> = null;
+            var zzShiftGameplay0: Null<Int> = null;
+            var zzShiftVisual0: Null<Int> = null;
+            if (zzShiftGen0 != null) {
+                var29 = levelFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0;
             } else {
-                if (null != null) {
-                    var29 = levelFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                if (zzShiftLoot0 != null) {
+                    var29 = levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var29 = levelFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    if (zzShiftGameplay0 != null) {
+                        var29 = levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
                     } else {
                         if (var25 != null) {
                             var29 = levelFlagsProps.metaFlags & 1 << cast(var25, Int) != 0;
                         } else {
-                            var29 = null == null || levelFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            var29 = zzShiftVisual0 == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
                         }
                     }
                 }
@@ -437,16 +451,18 @@ class WorldMap {
                 var70 = 0;
             }
             var beheadedFlame: HSprite = new HSprite(Assets.ui, "worldMapBeheaded", var70, null);
-            if (null != null) {
-                null.addChild(beheadedFlame);
+            var zzParent1: h2d.Object<Dynamic> = null;
+            if (zzParent1 != null) {
+                zzParent1.addChild(beheadedFlame);
             }
             var beheadedFlamePivot: SpritePivot = beheadedFlame.pivot;
             beheadedFlamePivot.centerFactorX = cast(var31, Float);
             beheadedFlamePivot.centerFactorY = cast(var32, Float);
             beheadedFlamePivot.usingFactor = true;
             beheadedFlamePivot.isUndefined = false;
-            if (null != null) {
-                beheadedFlame.smooth = null;
+            var zzSmooth1: Null<Bool> = null;
+            if (zzSmooth1 != null) {
+                beheadedFlame.smooth = zzSmooth1;
             }
             var loop2: AnimManager = beheadedFlame.get_anim().play("worldMapBeheaded", null, null).loop(null);
             if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -480,16 +496,18 @@ class WorldMap {
                 var109 = 0;
             }
             var bossIcon: HSprite = new HSprite(Assets.ui, "worldMapBoss", var109, null);
-            if (null != null) {
-                null.addChild(bossIcon);
+            var zzParent2: h2d.Object<Dynamic> = null;
+            if (zzParent2 != null) {
+                zzParent2.addChild(bossIcon);
             }
             var bossIconPivot: SpritePivot = bossIcon.pivot;
             bossIconPivot.centerFactorX = cast(var111, Float);
             bossIconPivot.centerFactorY = cast(var113, Float);
             bossIconPivot.usingFactor = true;
             bossIconPivot.isUndefined = false;
-            if (null != null) {
-                bossIcon.smooth = null;
+            var zzSmooth2: Null<Bool> = null;
+            if (zzSmooth2 != null) {
+                bossIcon.smooth = zzSmooth2;
             }
             var var133: Float = 3.0 * this.scale;
             bossIcon.posChanged = true;
@@ -538,16 +556,18 @@ class WorldMap {
 
     public function drawLine(x1: Float, y1: Float, x2: Float, y2: Float, container: h2d.Object<Dynamic>, color: Int, alpha: Float): Void {
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(line);
+        var zzParent3: h2d.Object<Dynamic> = null;
+        if (zzParent3 != null) {
+            zzParent3.addChild(line);
         }
         var linePivot: SpritePivot = line.pivot;
         linePivot.centerFactorX = 0.0;
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            line.smooth = zzSmooth3;
         }
         line.posChanged = true;
         line.x = x1;
@@ -689,16 +709,18 @@ class WorldMap {
                     var21 = 0;
                 }
                 frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21, null);
-                if (null != null) {
-                    null.addChild(frame);
+                var zzParent4: h2d.Object<Dynamic> = null;
+                if (zzParent4 != null) {
+                    zzParent4.addChild(frame);
                 }
                 framePivot = frame.pivot;
                 framePivot.centerFactorX = cast(var22, Float);
                 framePivot.centerFactorY = cast(var23, Float);
                 framePivot.usingFactor = true;
                 framePivot.isUndefined = false;
-                if (null != null) {
-                    frame.smooth = null;
+                var zzSmooth4: Null<Bool> = null;
+                if (zzSmooth4 != null) {
+                    frame.smooth = zzSmooth4;
                 }
                 if (bankIsCurrent) {
                     var49 = to.x + this.get_bannerWidth() * 0.5;
@@ -785,16 +807,18 @@ class WorldMap {
                 var21 = 0;
             }
             frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21, null);
-            if (null != null) {
-                null.addChild(frame);
+            var zzParent5: h2d.Object<Dynamic> = null;
+            if (zzParent5 != null) {
+                zzParent5.addChild(frame);
             }
             framePivot = frame.pivot;
             framePivot.centerFactorX = cast(var22, Float);
             framePivot.centerFactorY = cast(var23, Float);
             framePivot.usingFactor = true;
             framePivot.isUndefined = false;
-            if (null != null) {
-                frame.smooth = null;
+            var zzSmooth5: Null<Bool> = null;
+            if (zzSmooth5 != null) {
+                frame.smooth = zzSmooth5;
             }
             if (link.from == curLevelName) {
                 var62 = to.x + this.get_bannerWidth() * 0.5;
@@ -828,16 +852,18 @@ class WorldMap {
             var87 = 0;
         }
         var frame1: HSprite = new HSprite(Assets.ui, "worldMapFrameSelect", var87, null);
-        if (null != null) {
-            null.addChild(frame1);
+        var zzParent6: h2d.Object<Dynamic> = null;
+        if (zzParent6 != null) {
+            zzParent6.addChild(frame1);
         }
         var frame1Pivot: SpritePivot = frame1.pivot;
         frame1Pivot.centerFactorX = cast(var89, Float);
         frame1Pivot.centerFactorY = cast(var91, Float);
         frame1Pivot.usingFactor = true;
         frame1Pivot.isUndefined = false;
-        if (null != null) {
-            frame1.smooth = null;
+        var zzSmooth6: Null<Bool> = null;
+        if (zzSmooth6 != null) {
+            frame1.smooth = zzSmooth6;
         }
         var loop2: AnimManager = frame1.get_anim().play("worldMapFrameSelect", null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -917,19 +943,23 @@ class WorldMap {
                 if (!visible) {
                     var24 = 1;
                     levelFlagsProps = level_.level.flagsProps;
-                    if (null != null) {
-                        var28 = levelFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                    var zzShiftGen1: Null<Int> = null;
+                    var zzShiftLoot1: Null<Int> = null;
+                    var zzShiftGameplay1: Null<Int> = null;
+                    var zzShiftVisual1: Null<Int> = null;
+                    if (zzShiftGen1 != null) {
+                        var28 = levelFlagsProps.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var28 = levelFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                        if (zzShiftLoot1 != null) {
+                            var28 = levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
                         } else {
-                            if (null != null) {
-                                var28 = levelFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                            if (zzShiftGameplay1 != null) {
+                                var28 = levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay1, Int) != 0;
                             } else {
                                 if (var24 != null) {
                                     var28 = levelFlagsProps.metaFlags & 1 << cast(var24, Int) != 0;
                                 } else {
-                                    var28 = null == null || levelFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    var28 = zzShiftVisual1 == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0;
                                 }
                             }
                         }
@@ -991,19 +1021,23 @@ class WorldMap {
                 levelCard = this.drawLevel(level_, colX, rowY, visible);
                 var164 = 3;
                 levelFlagsProps3 = level_.level.flagsProps;
-                if (null != null) {
-                    var174 = levelFlagsProps3.genFlags & 1 << cast(null, Int) != 0;
+                var zzShiftGen2: Null<Int> = null;
+                var zzShiftLoot2: Null<Int> = null;
+                var zzShiftGameplay2: Null<Int> = null;
+                var zzShiftVisual2: Null<Int> = null;
+                if (zzShiftGen2 != null) {
+                    var174 = levelFlagsProps3.genFlags & 1 << cast(zzShiftGen2, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var174 = levelFlagsProps3.lootFlags & 1 << cast(null, Int) != 0;
+                    if (zzShiftLoot2 != null) {
+                        var174 = levelFlagsProps3.lootFlags & 1 << cast(zzShiftLoot2, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var174 = levelFlagsProps3.gameplayFlags & 1 << cast(null, Int) != 0;
+                        if (zzShiftGameplay2 != null) {
+                            var174 = levelFlagsProps3.gameplayFlags & 1 << cast(zzShiftGameplay2, Int) != 0;
                         } else {
                             if (var164 != null) {
                                 var174 = levelFlagsProps3.metaFlags & 1 << cast(var164, Int) != 0;
                             } else {
-                                var174 = null == null || levelFlagsProps3.visualFlags & 1 << cast(null, Int) != 0;
+                                var174 = zzShiftVisual2 == null || levelFlagsProps3.visualFlags & 1 << cast(zzShiftVisual2, Int) != 0;
                             }
                         }
                     }
@@ -1020,19 +1054,23 @@ class WorldMap {
                     this.curSelect.row = objects.length - 1;
                     var51 = 3;
                     levelFlagsProps2 = level_.level.flagsProps;
-                    if (null != null) {
-                        var220 = levelFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
+                    var zzShiftGen3: Null<Int> = null;
+                    var zzShiftLoot3: Null<Int> = null;
+                    var zzShiftGameplay3: Null<Int> = null;
+                    var zzShiftVisual3: Null<Int> = null;
+                    if (zzShiftGen3 != null) {
+                        var220 = levelFlagsProps2.genFlags & 1 << cast(zzShiftGen3, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var220 = levelFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                        if (zzShiftLoot3 != null) {
+                            var220 = levelFlagsProps2.lootFlags & 1 << cast(zzShiftLoot3, Int) != 0;
                         } else {
-                            if (null != null) {
-                                var220 = levelFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                            if (zzShiftGameplay3 != null) {
+                                var220 = levelFlagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay3, Int) != 0;
                             } else {
                                 if (var51 != null) {
                                     var220 = levelFlagsProps2.metaFlags & 1 << cast(var51, Int) != 0;
                                 } else {
-                                    var220 = null == null || levelFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    var220 = zzShiftVisual3 == null || levelFlagsProps2.visualFlags & 1 << cast(zzShiftVisual3, Int) != 0;
                                 }
                             }
                         }

@@ -48,16 +48,18 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var20 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, idPrimary + "StartEnd", var20, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var21, Float);
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.primaryLeft = hSprite;
         this.wrapperBar.addChild(this.primaryLeft);
@@ -70,30 +72,34 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var95 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, idPrimary + "StartEnd", var95, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var97, Float);
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.primaryRight = hSprite2;
         this.wrapperBar.addChild(this.primaryRight);
         var hSprite3: HSprite = new HSprite(Assets.ui, idPrimary + "Full", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        var zzParent2: h2d.Object<Dynamic> = null;
+        if (zzParent2 != null) {
+            zzParent2.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = 0.0;
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite3.smooth = zzSmooth2;
         }
         this.primary = hSprite3;
         this.wrapperBar.addChild(this.primary);
@@ -106,16 +112,18 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var125 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.ui, "lifeBossStartEnd", var125, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        var zzParent3: h2d.Object<Dynamic> = null;
+        if (zzParent3 != null) {
+            zzParent3.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var127, Float);
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite4.smooth = zzSmooth3;
         }
         this.secondaryLeft = hSprite4;
         this.wrapperBar.addChild(this.secondaryLeft);
@@ -128,30 +136,34 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var141 = 0;
         }
         var hSprite5: HSprite = new HSprite(Assets.ui, "lifeBossStartEnd", var141, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        var zzParent4: h2d.Object<Dynamic> = null;
+        if (zzParent4 != null) {
+            zzParent4.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var143, Float);
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite5.smooth = zzSmooth4;
         }
         this.secondaryRight = hSprite5;
         this.wrapperBar.addChild(this.secondaryRight);
         var hSprite6: HSprite = new HSprite(Assets.ui, "lifeFullBoss", 0, null);
-        if (null != null) {
-            null.addChild(hSprite6);
+        var zzParent5: h2d.Object<Dynamic> = null;
+        if (zzParent5 != null) {
+            zzParent5.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = 0.0;
         pivot7.centerFactorY = 0.0;
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            hSprite6.smooth = zzSmooth5;
         }
         this.secondary = hSprite6;
         this.wrapperBar.addChild(this.secondary);
@@ -175,8 +187,9 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         pivot8.centerFactorY = cast(var61, Float);
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
-        if (null != null) {
-            hSprite7.smooth = null;
+        var zzSmooth6: Null<Bool> = null;
+        if (zzSmooth6 != null) {
+            hSprite7.smooth = zzSmooth6;
         }
         this.icon = hSprite7;
         this.padX = Std.int(3.0 * this.bg.scaleX);
@@ -217,14 +230,15 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.wrapperBar.set_visible(false);
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib0: Dynamic = null;
+        if (zzLib0 != null) {
+            if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (icon2.allocated && icon2.lib != null) {
                 icon2.lib.removeChild(icon2);
             }
-            icon2.lib = null;
+            icon2.lib = zzLib0;
             if (icon2.allocated) {
                 icon2.lib.addChild(icon2);
             }
@@ -293,14 +307,15 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.wrapperBar.set_visible(false);
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib1: Dynamic = null;
+        if (zzLib1 != null) {
+            if (zzLib1.pages == null || zzLib1.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (icon2.allocated && icon2.lib != null) {
                 icon2.lib.removeChild(icon2);
             }
-            icon2.lib = null;
+            icon2.lib = zzLib1;
             if (icon2.allocated) {
                 icon2.lib.addChild(icon2);
             }

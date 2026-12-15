@@ -380,9 +380,10 @@ class Saying extends Process {
                                     cd2.cdList.push(new CdInst(859832320, var156));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb0: (Void -> Dynamic) = null;
+                            if (zzCb0 != null) {
                                 if (var156 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb0 : () -> Dynamic)();
                                 } else {
                                     var177 = cd2._getCdObject(859832320);
                                     if (var177 == null) {
@@ -413,9 +414,10 @@ class Saying extends Process {
                                     cd3.cdList.push(new CdInst(859832320, var230));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb1: (Void -> Dynamic) = null;
+                            if (zzCb1 != null) {
                                 if (var230 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb1 : () -> Dynamic)();
                                 } else {
                                     var254 = cd3._getCdObject(859832320);
                                     if (var254 == null) {
@@ -446,9 +448,10 @@ class Saying extends Process {
                                     cd4.cdList.push(new CdInst(859832320, var282));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb2: (Void -> Dynamic) = null;
+                            if (zzCb2 != null) {
                                 if (var282 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb2 : () -> Dynamic)();
                                 } else {
                                     var306 = cd4._getCdObject(859832320);
                                     if (var306 == null) {
@@ -479,9 +482,10 @@ class Saying extends Process {
                                     cd5.cdList.push(new CdInst(859832320, var336));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb3: (Void -> Dynamic) = null;
+                            if (zzCb3 != null) {
                                 if (var336 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb3 : () -> Dynamic)();
                                 } else {
                                     var360 = cd5._getCdObject(859832320);
                                     if (var360 == null) {
@@ -537,9 +541,10 @@ class Saying extends Process {
                             cd2.cdList.push(new CdInst(817889280, var31));
                         }
                     }
-                    if (null != null) {
+                    var zzCb4: (Void -> Dynamic) = null;
+                    if (zzCb4 != null) {
                         if (var31 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb4 : () -> Dynamic)();
                         } else {
                             var50 = cd2._getCdObject(817889280);
                             if (var50 == null) {

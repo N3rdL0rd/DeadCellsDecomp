@@ -32,16 +32,18 @@ class BG extends h2d.Layers {
             biome = null;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.bgBlack = hSprite;
         var bgBlackColor: h3d.Vector = this.bgBlack.color;
@@ -90,16 +92,18 @@ class BG extends h2d.Layers {
             var42 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "logoDeadCells", var42, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var109, Float);
         pivot3.centerFactorY = cast(var111, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.logo = hSprite2;
         super.addChildAt(this.logo, 0);
@@ -116,16 +120,18 @@ class BG extends h2d.Layers {
             var126 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.ui, "gradientTop", var126, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        var zzParent2: h2d.Object<Dynamic> = null;
+        if (zzParent2 != null) {
+            zzParent2.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var128, Float);
         pivot4.centerFactorY = cast(var48, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite3.smooth = zzSmooth2;
         }
         this.botGradient = hSprite3;
         var botGradient2: HSprite = this.botGradient;
@@ -151,31 +157,35 @@ class BG extends h2d.Layers {
         super.addChildAt(this.botGradient, 0);
         if (lines) {
             var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            if (null != null) {
-                null.addChild(hSprite4);
+            var zzParent3: h2d.Object<Dynamic> = null;
+            if (zzParent3 != null) {
+                zzParent3.addChild(hSprite4);
             }
             var pivot5: SpritePivot = hSprite4.pivot;
             pivot5.centerFactorX = 0.0;
             pivot5.centerFactorY = 0.0;
             pivot5.usingFactor = true;
             pivot5.isUndefined = false;
-            if (null != null) {
-                hSprite4.smooth = null;
+            var zzSmooth3: Null<Bool> = null;
+            if (zzSmooth3 != null) {
+                hSprite4.smooth = zzSmooth3;
             }
             this.topLine = hSprite4;
             this.topLine.alpha = 0.2;
             super.addChildAt(this.topLine, 0);
             var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            if (null != null) {
-                null.addChild(hSprite5);
+            var zzParent4: h2d.Object<Dynamic> = null;
+            if (zzParent4 != null) {
+                zzParent4.addChild(hSprite5);
             }
             var pivot6: SpritePivot = hSprite5.pivot;
             pivot6.centerFactorX = 0.0;
             pivot6.centerFactorY = 0.0;
             pivot6.usingFactor = true;
             pivot6.isUndefined = false;
-            if (null != null) {
-                hSprite5.smooth = null;
+            var zzSmooth4: Null<Bool> = null;
+            if (zzSmooth4 != null) {
+                hSprite5.smooth = zzSmooth4;
             }
             this.botLine = hSprite5;
             this.botLine.alpha = 0.2;

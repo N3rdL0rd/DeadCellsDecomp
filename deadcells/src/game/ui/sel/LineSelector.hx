@@ -64,16 +64,18 @@ class LineSelector extends Process {
             var32 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var32, Float);
         pivot2.centerFactorY = cast(var33, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.leftArrow = hSprite;
         this.root.addChild(this.leftArrow);
@@ -86,16 +88,18 @@ class LineSelector extends Process {
             var109 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var109, Float);
         pivot3.centerFactorY = cast(var41, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.rightArrow = hSprite2;
         var rightArrow2: HSprite = this.rightArrow;
@@ -148,9 +152,10 @@ class LineSelector extends Process {
                     cd2.cdList.push(new CdInst(25165824, var193));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var193 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var207 = cd2._getCdObject(25165824);
                     if (var207 == null) {
@@ -712,9 +717,10 @@ class LineSelector extends Process {
                         cd2.cdList.push(new CdInst(25165824, var256));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var256 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var275 = cd2._getCdObject(25165824);
                         if (var275 == null) {
@@ -743,9 +749,10 @@ class LineSelector extends Process {
                         cd3.cdList.push(new CdInst(54525952, var303));
                     }
                 }
-                if (null != null) {
+                var zzCb2: (Void -> Dynamic) = null;
+                if (zzCb2 != null) {
                     if (var303 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb2 : () -> Dynamic)();
                     } else {
                         var327 = cd3._getCdObject(54525952);
                         if (var327 == null) {
@@ -774,9 +781,10 @@ class LineSelector extends Process {
                         cd4.cdList.push(new CdInst(218103808, var353));
                     }
                 }
-                if (null != null) {
+                var zzCb3: (Void -> Dynamic) = null;
+                if (zzCb3 != null) {
                     if (var353 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb3 : () -> Dynamic)();
                     } else {
                         var377 = cd4._getCdObject(218103808);
                         if (var377 == null) {
@@ -889,9 +897,10 @@ class LineSelector extends Process {
                         cd5.cdList.push(new CdInst(25165824, var627));
                     }
                 }
-                if (null != null) {
+                var zzCb4: (Void -> Dynamic) = null;
+                if (zzCb4 != null) {
                     if (var627 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb4 : () -> Dynamic)();
                     } else {
                         var651 = cd5._getCdObject(25165824);
                         if (var651 == null) {
@@ -920,9 +929,10 @@ class LineSelector extends Process {
                         cd6.cdList.push(new CdInst(54525952, var681));
                     }
                 }
-                if (null != null) {
+                var zzCb5: (Void -> Dynamic) = null;
+                if (zzCb5 != null) {
                     if (var681 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb5 : () -> Dynamic)();
                     } else {
                         var705 = cd6._getCdObject(54525952);
                         if (var705 == null) {
@@ -951,9 +961,10 @@ class LineSelector extends Process {
                         cd7.cdList.push(new CdInst(218103808, var731));
                     }
                 }
-                if (null != null) {
+                var zzCb6: (Void -> Dynamic) = null;
+                if (zzCb6 != null) {
                     if (var731 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb6 : () -> Dynamic)();
                     } else {
                         var755 = cd7._getCdObject(218103808);
                         if (var755 == null) {

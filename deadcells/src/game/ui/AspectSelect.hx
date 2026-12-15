@@ -75,8 +75,9 @@ class AspectSelect extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -105,8 +106,9 @@ class AspectSelect extends Process {
         pivot3.centerFactorY = cast(var67, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite3.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite3;
         this.aspectInter = new h2d.Interactive(0.0, 0.0, this.aspectMask, null);
@@ -363,16 +365,18 @@ class AspectSelect extends Process {
             var228 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var228, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
         pivot4.centerFactorX = cast(var230, Float);
         pivot4.centerFactorY = cast(var94, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite2.smooth = zzSmooth2;
         }
         this.gt = hSprite2;
         var gt2: HSprite = this.gt;
@@ -401,16 +405,18 @@ class AspectSelect extends Process {
             var282 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", var282, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var284, Float);
         pivot5.centerFactorY = cast(var286, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite4.smooth = zzSmooth3;
         }
         this.gb = hSprite4;
         var gb2: HSprite = this.gb;
@@ -2304,16 +2310,18 @@ class AspectSelect extends Process {
             tName.set_text(var23);
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbAspect);
             var subIcon: HSprite = new HSprite(Assets.ui, "unlocked", 0, null);
-            if (null != null) {
-                null.addChild(subIcon);
+            var zzParent2: h2d.Object<Dynamic> = null;
+            if (zzParent2 != null) {
+                zzParent2.addChild(subIcon);
             }
             var subIconPivot: SpritePivot = subIcon.pivot;
             subIconPivot.centerFactorX = 0.0;
             subIconPivot.centerFactorY = 0.0;
             subIconPivot.usingFactor = true;
             subIconPivot.isUndefined = false;
-            if (null != null) {
-                subIcon.smooth = null;
+            var zzSmooth4: Null<Bool> = null;
+            if (zzSmooth4 != null) {
+                subIcon.smooth = zzSmooth4;
             }
             fbAspect.addChild(subIcon);
             fbAspect.getProperties(subIcon).set_isAbsolute(true);
@@ -2384,14 +2392,15 @@ class AspectSelect extends Process {
                 var26 = enumParam234;
         }
         if (this.isEquipped(var26)) {
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib0: Dynamic = null;
+            if (zzLib0 != null) {
+                if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (subIcon.allocated && subIcon.lib != null) {
                     subIcon.lib.removeChild(subIcon);
                 }
-                subIcon.lib = null;
+                subIcon.lib = zzLib0;
                 if (subIcon.allocated) {
                     subIcon.lib.addChild(subIcon);
                 }
@@ -3286,9 +3295,10 @@ class AspectSelect extends Process {
                             cd2.cdList.push(new CdInst(54525952, var287));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var287 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var308 = cd2._getCdObject(54525952);
                             if (var308 == null) {
@@ -3317,9 +3327,10 @@ class AspectSelect extends Process {
                             cd3.cdList.push(new CdInst(218103808, var333));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var333 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var357 = cd3._getCdObject(218103808);
                             if (var357 == null) {
@@ -3438,9 +3449,10 @@ class AspectSelect extends Process {
                             cd4.cdList.push(new CdInst(54525952, var615));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var615 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var639 = cd4._getCdObject(54525952);
                             if (var639 == null) {
@@ -3469,9 +3481,10 @@ class AspectSelect extends Process {
                             cd5.cdList.push(new CdInst(218103808, var665));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var665 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var689 = cd5._getCdObject(218103808);
                             if (var689 == null) {

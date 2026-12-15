@@ -125,8 +125,9 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var87, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        if (null != null) {
-            box.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            box.smooth = zzSmooth0;
         }
         fb.getProperties(box).set_isAbsolute(true);
         var tf: Text = new Text(fb, true, null);
@@ -495,8 +496,9 @@ class LogManager extends Process {
         pivot6.centerFactorY = cast(var19, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite.smooth = zzSmooth1;
         }
         var box: HSprite = hSprite;
         fb.getProperties(box).set_isAbsolute(true);
@@ -962,8 +964,9 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var14, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        if (null != null) {
-            box.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            box.smooth = zzSmooth2;
         }
         fb.getProperties(box).set_isAbsolute(true);
         if (icon != null) {
@@ -1105,8 +1108,9 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var15, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        if (null != null) {
-            box.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            box.smooth = zzSmooth3;
         }
         fb.getProperties(box).set_isAbsolute(true);
         var line: h2d.Flow = new h2d.Flow(fb);
@@ -1456,8 +1460,9 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var14, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        if (null != null) {
-            box.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            box.smooth = zzSmooth4;
         }
         fb.getProperties(box).set_isAbsolute(true);
         var bmp: h2d.Bitmap = new h2d.Bitmap(icon, fb);
@@ -1470,8 +1475,9 @@ class LogManager extends Process {
         outlinePivot.centerFactorY = 0.0;
         outlinePivot.usingFactor = true;
         outlinePivot.isUndefined = false;
-        if (null != null) {
-            outline.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            outline.smooth = zzSmooth5;
         }
         outline.posChanged = true;
         outline.scaleX = 2.0;
@@ -1901,8 +1907,9 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var12, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        if (null != null) {
-            box.smooth = null;
+        var zzSmooth6: Null<Bool> = null;
+        if (zzSmooth6 != null) {
+            box.smooth = zzSmooth6;
         }
         fb.getProperties(box).set_isAbsolute(true);
         var title: Text = new Text(fb, true, null);
@@ -2348,8 +2355,9 @@ class LogManager extends Process {
         pivot6.centerFactorY = cast(var17, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth7: Null<Bool> = null;
+        if (zzSmooth7 != null) {
+            hSprite.smooth = zzSmooth7;
         }
         var box: HSprite = hSprite;
         fb.getProperties(box).set_isAbsolute(true);

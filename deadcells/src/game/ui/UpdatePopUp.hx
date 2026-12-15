@@ -78,16 +78,18 @@ class UpdatePopUp extends Process {
             from.blur();
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
@@ -120,8 +122,9 @@ class UpdatePopUp extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.line = hSprite2;
         this.line.alpha = 0.2;
@@ -156,44 +159,50 @@ class UpdatePopUp extends Process {
         this.fb.addChild(this.fControl);
         this.fb.getProperties(this.fControl).set_isAbsolute(true);
         var hSprite3: HSprite = new HSprite(Assets.ui, "leftCorner", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = 0.0;
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite3.smooth = zzSmooth2;
         }
         this.leftCorner = hSprite3;
         this.root.addChildAt(this.leftCorner, 2);
         var hSprite4: HSprite = new HSprite(Assets.ui, "rightCorner", 0, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        var zzParent2: h2d.Object<Dynamic> = null;
+        if (zzParent2 != null) {
+            zzParent2.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = 0.0;
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite4.smooth = zzSmooth3;
         }
         this.rightCornerTop = hSprite4;
         this.root.addChildAt(this.rightCornerTop, 2);
         var hSprite5: HSprite = new HSprite(Assets.ui, "rightCorner_bot", 0, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        var zzParent3: h2d.Object<Dynamic> = null;
+        if (zzParent3 != null) {
+            zzParent3.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = 0.0;
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            hSprite5.smooth = zzSmooth4;
         }
         this.rightCornerBot = hSprite5;
         this.root.addChildAt(this.rightCornerBot, 2);
@@ -839,16 +848,18 @@ class UpdatePopUp extends Process {
         var spriteHeights: Array<Float> = ([] : Array<Float>);
         for (name in spriteNames) {
             spr = new HSprite(Assets.ui, name, 0, null);
-            if (null != null) {
-                null.addChild(spr);
+            var zzParent4: h2d.Object<Dynamic> = null;
+            if (zzParent4 != null) {
+                zzParent4.addChild(spr);
             }
             sprPivot = spr.pivot;
             sprPivot.centerFactorX = 0.0;
             sprPivot.centerFactorY = 0.0;
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
-            if (null != null) {
-                spr.smooth = null;
+            var zzSmooth5: Null<Bool> = null;
+            if (zzSmooth5 != null) {
+                spr.smooth = zzSmooth5;
             }
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
                 sprFrameData = spr.frameData;
@@ -924,16 +935,18 @@ class UpdatePopUp extends Process {
                 var61 = 0;
             }
             var spr1: HSprite = new HSprite(assetsUi, var463, var61, null);
-            if (null != null) {
-                null.addChild(spr1);
+            var zzParent5: h2d.Object<Dynamic> = null;
+            if (zzParent5 != null) {
+                zzParent5.addChild(spr1);
             }
             var spr1Pivot: SpritePivot = spr1.pivot;
             spr1Pivot.centerFactorX = 0.0;
             spr1Pivot.centerFactorY = 0.0;
             spr1Pivot.usingFactor = true;
             spr1Pivot.isUndefined = false;
-            if (null != null) {
-                spr1.smooth = null;
+            var zzSmooth6: Null<Bool> = null;
+            if (zzSmooth6 != null) {
+                spr1.smooth = zzSmooth6;
             }
             spr1.posChanged = true;
             spr1.scaleX = scale;

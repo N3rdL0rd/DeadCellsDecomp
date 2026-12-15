@@ -10,7 +10,7 @@ class Text extends Pkg_ui_Text {
     public var shader: FowText;
 
     public function new(p: h2d.Object<Dynamic>, fow: MapFow, str: String) {
-        super(p, false, null, 1.0, null, null);
+        super(p, false, null, null, null, null);
         super.set_text(str);
         this.fow = fow;
         this.shader = new FowText(fow.getTile().innerTex);

@@ -104,8 +104,9 @@ class CollectorPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.separator = hSprite;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1678,8 +1679,9 @@ class CollectorPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite.smooth = zzSmooth1;
         }
         var line1: HSprite = hSprite;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1704,8 +1706,9 @@ class CollectorPanel extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite2.smooth = zzSmooth2;
         }
         var line2: HSprite = hSprite2;
         var v03: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -2148,9 +2151,10 @@ class CollectorPanel extends Process {
                         cd2.cdList.push(new CdInst(50331648, var30));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var30 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var94 = cd2._getCdObject(50331648);
                         if (var94 == null) {
@@ -2412,9 +2416,10 @@ class CollectorPanel extends Process {
                     cd3.cdList.push(new CdInst(62914560, var44));
                 }
             }
-            if (null != null) {
+            var zzCb1: (Void -> Dynamic) = null;
+            if (zzCb1 != null) {
                 if (var44 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb1 : () -> Dynamic)();
                 } else {
                     var63 = cd3._getCdObject(62914560);
                     if (var63 == null) {
@@ -2443,9 +2448,10 @@ class CollectorPanel extends Process {
                     cd4.cdList.push(new CdInst(67108864, var85));
                 }
             }
-            if (null != null) {
+            var zzCb2: (Void -> Dynamic) = null;
+            if (zzCb2 != null) {
                 if (var85 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb2 : () -> Dynamic)();
                 } else {
                     var109 = cd4._getCdObject(67108864);
                     if (var109 == null) {
@@ -2597,9 +2603,10 @@ class CollectorPanel extends Process {
                                     cd2.cdList.push(new CdInst(71303168, var48));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb3: (Void -> Dynamic) = null;
+                            if (zzCb3 != null) {
                                 if (var48 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb3 : () -> Dynamic)();
                                 } else {
                                     var67 = cd2._getCdObject(71303168);
                                     if (var67 == null) {
@@ -2758,9 +2765,10 @@ class CollectorPanel extends Process {
                                     cd4.cdList.push(new CdInst(79691776, var207));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb4: (Void -> Dynamic) = null;
+                            if (zzCb4 != null) {
                                 if (var207 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb4 : () -> Dynamic)();
                                 } else {
                                     var231 = cd4._getCdObject(79691776);
                                     if (var231 == null) {
@@ -3195,9 +3203,10 @@ class CollectorPanel extends Process {
                                 cd3.cdList.push(new CdInst(54525952, var398));
                             }
                         }
-                        if (null != null) {
+                        var zzCb5: (Void -> Dynamic) = null;
+                        if (zzCb5 != null) {
                             if (var398 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb5 : () -> Dynamic)();
                             } else {
                                 var420 = cd3._getCdObject(54525952);
                                 if (var420 == null) {
@@ -3226,9 +3235,10 @@ class CollectorPanel extends Process {
                                 cd4.cdList.push(new CdInst(58720256, var445));
                             }
                         }
-                        if (null != null) {
+                        var zzCb6: (Void -> Dynamic) = null;
+                        if (zzCb6 != null) {
                             if (var445 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb6 : () -> Dynamic)();
                             } else {
                                 var469 = cd4._getCdObject(58720256);
                                 if (var469 == null) {
@@ -3385,9 +3395,10 @@ class CollectorPanel extends Process {
                                 cd6.cdList.push(new CdInst(54525952, var768));
                             }
                         }
-                        if (null != null) {
+                        var zzCb7: (Void -> Dynamic) = null;
+                        if (zzCb7 != null) {
                             if (var768 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb7 : () -> Dynamic)();
                             } else {
                                 var792 = cd6._getCdObject(54525952);
                                 if (var792 == null) {
@@ -3416,9 +3427,10 @@ class CollectorPanel extends Process {
                                 cd7.cdList.push(new CdInst(58720256, var818));
                             }
                         }
-                        if (null != null) {
+                        var zzCb8: (Void -> Dynamic) = null;
+                        if (zzCb8 != null) {
                             if (var818 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb8 : () -> Dynamic)();
                             } else {
                                 var842 = cd7._getCdObject(58720256);
                                 if (var842 == null) {
@@ -4005,8 +4017,9 @@ class MetaList extends h2d.Flow {
         pivot2.centerFactorY = cast(var58, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite.smooth = zzSmooth3;
         }
         this.sliderScroller = hSprite;
         this.nVisibleEntries = this.entries.length;

@@ -308,16 +308,18 @@ class Skill extends h2d.Layers {
             this.mainBg = UIBox.drawBoxHud(0.0, 0.0, 0, 0, null);
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "skillSlotFull", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.iconBg = hSprite;
         this.buffFlow = new h2d.Flow(null);
@@ -325,16 +327,18 @@ class Skill extends h2d.Layers {
         (cast this.iconBg.addShader(this.iconBgShader) : RGBReplace);
         this.setIconBgColors(null, null);
         var hSprite2: HSprite = new HSprite(Assets.ui, "skillSlotLegendary", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var zzParent1: h2d.Object<Dynamic> = null;
+        if (zzParent1 != null) {
+            zzParent1.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.iconFg = hSprite2;
         this.iconFg.set_visible(false);
@@ -578,16 +582,18 @@ class Skill extends h2d.Layers {
         }
         if (this.maxAmmoBox == null) {
             var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            var zzParent2: h2d.Object<Dynamic> = null;
+            if (zzParent2 != null) {
+                zzParent2.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth2: Null<Bool> = null;
+            if (zzSmooth2 != null) {
+                hSprite.smooth = zzSmooth2;
             }
             this.maxAmmoBox = hSprite;
             this.maxAmmoBox.alpha = 0.85;
@@ -804,14 +810,15 @@ class Skill extends h2d.Layers {
         if (i.hasAffix("Legendary")) {
             this.iconFg.set_visible(this.mainBg != null);
             var iconFg2: HSprite = this.iconFg;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib0: Dynamic = null;
+            if (zzLib0 != null) {
+                if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (iconFg2.allocated && iconFg2.lib != null) {
                     iconFg2.lib.removeChild(iconFg2);
                 }
-                iconFg2.lib = null;
+                iconFg2.lib = zzLib0;
                 if (iconFg2.allocated) {
                     iconFg2.lib.addChild(iconFg2);
                 }
@@ -865,14 +872,15 @@ class Skill extends h2d.Layers {
                 iconFg2.setEmptyTexture();
             }
             var iconBg2: HSprite = this.iconBg;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib1: Dynamic = null;
+            if (zzLib1 != null) {
+                if (zzLib1.pages == null || zzLib1.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (iconBg2.allocated && iconBg2.lib != null) {
                     iconBg2.lib.removeChild(iconBg2);
                 }
-                iconBg2.lib = null;
+                iconBg2.lib = zzLib1;
                 if (iconBg2.allocated) {
                     iconBg2.lib.addChild(iconBg2);
                 }
@@ -968,14 +976,15 @@ class Skill extends h2d.Layers {
             if (i.hasAffix("Colorless")) {
                 this.iconFg.set_visible(this.mainBg != null);
                 iconFg3 = this.iconFg;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
+                var zzLib2: Dynamic = null;
+                if (zzLib2 != null) {
+                    if (zzLib2.pages == null || zzLib2.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (iconFg3.allocated && iconFg3.lib != null) {
                         iconFg3.lib.removeChild(iconFg3);
                     }
-                    iconFg3.lib = null;
+                    iconFg3.lib = zzLib2;
                     if (iconFg3.allocated) {
                         iconFg3.lib.addChild(iconFg3);
                     }
@@ -1029,14 +1038,15 @@ class Skill extends h2d.Layers {
                     iconFg3.setEmptyTexture();
                 }
                 iconBg3 = this.iconBg;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
+                var zzLib3: Dynamic = null;
+                if (zzLib3 != null) {
+                    if (zzLib3.pages == null || zzLib3.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (iconBg3.allocated && iconBg3.lib != null) {
                         iconBg3.lib.removeChild(iconBg3);
                     }
-                    iconBg3.lib = null;
+                    iconBg3.lib = zzLib3;
                     if (iconBg3.allocated) {
                         iconBg3.lib.addChild(iconBg3);
                     }
@@ -1131,14 +1141,15 @@ class Skill extends h2d.Layers {
             } else {
                 if (this.availableTiers.length == 1) {
                     iconBg4 = this.iconBg;
-                    if (null != null) {
-                        if (null.pages == null || null.pages.length == 0) {
+                    var zzLib4: Dynamic = null;
+                    if (zzLib4 != null) {
+                        if (zzLib4.pages == null || zzLib4.pages.length == 0) {
                             throw "sprite sheet has no backing texture, please generate one";
                         }
                         if (iconBg4.allocated && iconBg4.lib != null) {
                             iconBg4.lib.removeChild(iconBg4);
                         }
-                        iconBg4.lib = null;
+                        iconBg4.lib = zzLib4;
                         if (iconBg4.allocated) {
                             iconBg4.lib.addChild(iconBg4);
                         }
@@ -1201,14 +1212,15 @@ class Skill extends h2d.Layers {
                         if (isInit) {
                             if (newActiveTiers.length == 2) {
                                 iconBg5 = this.iconBg;
-                                if (null != null) {
-                                    if (null.pages == null || null.pages.length == 0) {
+                                var zzLib5: Dynamic = null;
+                                if (zzLib5 != null) {
+                                    if (zzLib5.pages == null || zzLib5.pages.length == 0) {
                                         throw "sprite sheet has no backing texture, please generate one";
                                     }
                                     if (iconBg5.allocated && iconBg5.lib != null) {
                                         iconBg5.lib.removeChild(iconBg5);
                                     }
-                                    iconBg5.lib = null;
+                                    iconBg5.lib = zzLib5;
                                     if (iconBg5.allocated) {
                                         iconBg5.lib.addChild(iconBg5);
                                     }
@@ -1264,8 +1276,9 @@ class Skill extends h2d.Layers {
                             } else {
                                 iconBg6 = this.iconBg;
                                 var752 = (this.activeTiers[0] == this.availableTiers[0] ? "skillSlotBot" : "skillSlotTop");
-                                if (null != null) {
-                                    if (null.pages == null || null.pages.length == 0) {
+                                var zzLib6: Dynamic = null;
+                                if (zzLib6 != null) {
+                                    if (zzLib6.pages == null || zzLib6.pages.length == 0) {
                                         throw "sprite sheet has no backing texture, please generate one";
                                     }
                                     if (var752 == null) {
@@ -1276,7 +1289,7 @@ class Skill extends h2d.Layers {
                                     if (iconBg6.allocated && iconBg6.lib != null) {
                                         iconBg6.lib.removeChild(iconBg6);
                                     }
-                                    iconBg6.lib = null;
+                                    iconBg6.lib = zzLib6;
                                     if (iconBg6.allocated) {
                                         iconBg6.lib.addChild(iconBg6);
                                     }
@@ -1810,14 +1823,15 @@ class Skill extends h2d.Layers {
             }
             this.partialAmmoIcon = null;
             var iconBg2: HSprite = this.iconBg;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib7: Dynamic = null;
+            if (zzLib7 != null) {
+                if (zzLib7.pages == null || zzLib7.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (iconBg2.allocated && iconBg2.lib != null) {
                     iconBg2.lib.removeChild(iconBg2);
                 }
-                iconBg2.lib = null;
+                iconBg2.lib = zzLib7;
                 if (iconBg2.allocated) {
                     iconBg2.lib.addChild(iconBg2);
                 }
@@ -2201,14 +2215,15 @@ class Skill extends h2d.Layers {
             }
             this.partialAmmoIcon = null;
             var iconBg3: HSprite = this.iconBg;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var zzLib8: Dynamic = null;
+            if (zzLib8 != null) {
+                if (zzLib8.pages == null || zzLib8.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (iconBg3.allocated && iconBg3.lib != null) {
                     iconBg3.lib.removeChild(iconBg3);
                 }
-                iconBg3.lib = null;
+                iconBg3.lib = zzLib8;
                 if (iconBg3.allocated) {
                     iconBg3.lib.addChild(iconBg3);
                 }
@@ -2823,16 +2838,18 @@ class Skill extends h2d.Layers {
                 var28 = 0;
             }
             var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop", var28, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            var zzParent3: h2d.Object<Dynamic> = null;
+            if (zzParent3 != null) {
+                zzParent3.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var11, Float);
             pivot2.centerFactorY = cast(var12, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth3: Null<Bool> = null;
+            if (zzSmooth3 != null) {
+                hSprite.smooth = zzSmooth3;
             }
             this.gbHL = hSprite;
             super.addChildAt(this.gbHL, Skill.DP_BG);
@@ -2996,8 +3013,9 @@ class Skill extends h2d.Layers {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            var zzSmooth4: Null<Bool> = null;
+            if (zzSmooth4 != null) {
+                hSprite.smooth = zzSmooth4;
             }
             this.heartsIcon = hSprite;
             var heartsIconFlow3: h2d.Flow = this.heartsIconFlow;

@@ -69,8 +69,9 @@ class MobSelector extends GridSelector {
         pivot2.centerFactorY = cast(var12, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.lockedSprite = hSprite;
         (cast this.lockedSprite.addShader(new GradientHiLo(0, 0, null)) : GradientHiLo);
@@ -97,8 +98,9 @@ class MobSelector extends GridSelector {
                 sprPivot.centerFactorY = cast(var34, Float);
                 sprPivot.usingFactor = true;
                 sprPivot.isUndefined = false;
-                if (null != null) {
-                    spr.smooth = null;
+                var zzSmooth1: Null<Bool> = null;
+                if (zzSmooth1 != null) {
+                    spr.smooth = zzSmooth1;
                 }
                 spr.set_visible(false);
                 this.mobs.push(cast { id: mob.id, spr: spr });

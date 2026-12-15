@@ -359,16 +359,18 @@ class EndScoreMode extends Process {
             var2 = 0;
         }
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", var2, null);
-        if (null != null) {
-            null.addChild(line);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(line);
         }
         var linePivot: SpritePivot = line.pivot;
         linePivot.centerFactorX = cast(var5, Float);
         linePivot.centerFactorY = cast(var6, Float);
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            line.smooth = zzSmooth0;
         }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -612,9 +614,10 @@ class EndScoreMode extends Process {
                                     cd2.cdList.push(new CdInst(645922816, var145));
                                 }
                             }
-                            if (null != null) {
+                            var zzCb0: (Void -> Dynamic) = null;
+                            if (zzCb0 != null) {
                                 if (var145 <= 0.0) {
-                                    (null : () -> Dynamic)();
+                                    (zzCb0 : () -> Dynamic)();
                                 } else {
                                     var165 = cd2._getCdObject(645922816);
                                     if (var165 == null) {
@@ -696,9 +699,10 @@ class EndScoreMode extends Process {
                                         cd3.cdList.push(new CdInst(645922816, var289));
                                     }
                                 }
-                                if (null != null) {
+                                var zzCb1: (Void -> Dynamic) = null;
+                                if (zzCb1 != null) {
                                     if (var289 <= 0.0) {
-                                        (null : () -> Dynamic)();
+                                        (zzCb1 : () -> Dynamic)();
                                     } else {
                                         var313 = cd3._getCdObject(645922816);
                                         if (var313 == null) {

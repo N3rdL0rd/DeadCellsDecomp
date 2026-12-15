@@ -112,8 +112,9 @@ class GridSelector extends Process {
         pivot2.centerFactorY = cast(var52, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.sliderScroller = hSprite;
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
@@ -175,8 +176,9 @@ class GridSelector extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite.smooth = zzSmooth1;
         }
         return hSprite;
     }
@@ -899,9 +901,10 @@ class GridSelector extends Process {
                             cd2.cdList.push(new CdInst(159383552, var229));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var229 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var248 = cd2._getCdObject(159383552);
                             if (var248 == null) {
@@ -931,9 +934,10 @@ class GridSelector extends Process {
                         cd3.cdList.push(new CdInst(54525952, var276));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var276 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var300 = cd3._getCdObject(54525952);
                         if (var300 == null) {

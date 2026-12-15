@@ -69,16 +69,18 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 var24 = 0;
             }
             e = new HSprite(Assets.gameElements, "cytoplasm", var24, null);
-            if (null != null) {
-                null.addChild(e);
+            var zzParent0: h2d.Object<Dynamic> = null;
+            if (zzParent0 != null) {
+                zzParent0.addChild(e);
             }
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var9, Float);
             ePivot.centerFactorY = cast(var35, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            var zzSmooth0: Null<Bool> = null;
+            if (zzSmooth0 != null) {
+                e.smooth = zzSmooth0;
             }
             this.outers[i] = e;
             super.addChild(e);
@@ -113,16 +115,18 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 var115 = 0;
             }
             e = new HSprite(Assets.gameElements, "nucleus", var115, null);
-            if (null != null) {
-                null.addChild(e);
+            var zzParent1: h2d.Object<Dynamic> = null;
+            if (zzParent1 != null) {
+                zzParent1.addChild(e);
             }
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = cast(var117, Float);
             ePivot2.centerFactorY = cast(var119, Float);
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            var zzSmooth1: Null<Bool> = null;
+            if (zzSmooth1 != null) {
+                e.smooth = zzSmooth1;
             }
             this.cores[i] = e;
             super.addChild(e);
@@ -157,16 +161,18 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var182 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var182, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent2: h2d.Object<Dynamic> = null;
+        if (zzParent2 != null) {
+            zzParent2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var184, Float);
         pivot2.centerFactorY = cast(var186, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite.smooth = zzSmooth2;
         }
         this.coreLight = hSprite;
         this.coreLight.blendMode = h2d.BlendMode.Add;

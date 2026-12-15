@@ -64,8 +64,9 @@ class ReplaceSingleItem extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -109,8 +110,9 @@ class ReplaceSingleItem extends Process {
         pivot3.centerFactorY = cast(var58, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite3.smooth = zzSmooth1;
         }
         this.redCross = hSprite3;
         this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
@@ -133,8 +135,9 @@ class ReplaceSingleItem extends Process {
         pivot4.centerFactorY = cast(var67, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite2.smooth = zzSmooth2;
         }
         this.arrowLeft = hSprite2;
         var var184: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
@@ -230,9 +233,10 @@ class ReplaceSingleItem extends Process {
                     cd2.cdList.push(new CdInst(197132288, var45));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var45 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var61 = cd2._getCdObject(197132288);
                     if (var61 == null) {
@@ -305,9 +309,10 @@ class ReplaceSingleItem extends Process {
                     cd2.cdList.push(new CdInst(33554432, var52));
                 }
             }
-            if (null != null) {
+            var zzCb1: (Void -> Dynamic) = null;
+            if (zzCb1 != null) {
                 if (var52 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb1 : () -> Dynamic)();
                 } else {
                     var68 = cd2._getCdObject(33554432);
                     if (var68 == null) {
@@ -351,9 +356,10 @@ class ReplaceSingleItem extends Process {
                     cd3.cdList.push(new CdInst(33554432, var111));
                 }
             }
-            if (null != null) {
+            var zzCb2: (Void -> Dynamic) = null;
+            if (zzCb2 != null) {
                 if (var111 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb2 : () -> Dynamic)();
                 } else {
                     var135 = cd3._getCdObject(33554432);
                     if (var135 == null) {
@@ -1289,9 +1295,10 @@ class ReplaceSingleItem extends Process {
                                 cd2.cdList.push(new CdInst(33554432, var1127));
                             }
                         }
-                        if (null != null) {
+                        var zzCb3: (Void -> Dynamic) = null;
+                        if (zzCb3 != null) {
                             if (var1127 <= 0.0) {
-                                (null : () -> Dynamic)();
+                                (zzCb3 : () -> Dynamic)();
                             } else {
                                 var1146 = cd2._getCdObject(33554432);
                                 if (var1146 == null) {

@@ -1299,9 +1299,10 @@ class Options extends OptionsBase {
                     cd2.cdList.push(new CdInst(306184192, var119));
                 }
             }
-            if (null != null) {
+            var zzCb0: (Void -> Dynamic) = null;
+            if (zzCb0 != null) {
                 if (var119 <= 0.0) {
-                    (null : () -> Dynamic)();
+                    (zzCb0 : () -> Dynamic)();
                 } else {
                     var140 = cd2._getCdObject(306184192);
                     if (var140 == null) {
@@ -1489,8 +1490,9 @@ class Options extends OptionsBase {
         cncLogoPivot.centerFactorY = 0.0;
         cncLogoPivot.usingFactor = true;
         cncLogoPivot.isUndefined = false;
-        if (null != null) {
-            cncLogo.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            cncLogo.smooth = zzSmooth0;
         }
         cncLogo.smooth = true;
         var var726: Float = this.get_pixelScale() * 0.4;
@@ -1562,8 +1564,9 @@ class Options extends OptionsBase {
         pivot2.centerFactorY = cast(var136, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite;
         var sliderScroller2: HSprite = this.sliderScroller;
@@ -2628,8 +2631,9 @@ class Options extends OptionsBase {
         fbLogoPivot.centerFactorY = 0.0;
         fbLogoPivot.usingFactor = true;
         fbLogoPivot.isUndefined = false;
-        if (null != null) {
-            fbLogo.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            fbLogo.smooth = zzSmooth2;
         }
         var pixelScale: Float = (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).get_pixelScale();
         fbLogo.posChanged = true;

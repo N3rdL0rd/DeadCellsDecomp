@@ -1940,8 +1940,9 @@ class TierInfo {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            line.smooth = zzSmooth0;
         }
         var var29: Int = wid - Std.int(this.get_pixelScale() * 6.0);
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
@@ -2000,8 +2001,9 @@ class TierInfo {
         mainInfoBgPivot.centerFactorY = 0.0;
         mainInfoBgPivot.usingFactor = true;
         mainInfoBgPivot.isUndefined = false;
-        if (null != null) {
-            mainInfoBg.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            mainInfoBg.smooth = zzSmooth1;
         }
         var var213: Int = wid - Std.int(this.get_pixelScale() * 2.0);
         if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
@@ -2129,8 +2131,9 @@ class TierInfo {
         affixBgPivot.centerFactorY = cast(var2032, Float);
         affixBgPivot.usingFactor = true;
         affixBgPivot.isUndefined = false;
-        if (null != null) {
-            affixBg.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            affixBg.smooth = zzSmooth2;
         }
         if (!affixBg.destroyed && affixBg.lib != null && affixBg.groupName != null && affixBg.frameData != null) {
             var affixBgFrameData: FrameData = affixBg.frameData;
@@ -2258,8 +2261,9 @@ class TierInfo {
         pivot2.centerFactorY = cast(var2251, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite.smooth = zzSmooth3;
         }
         this.scroll = hSprite;
         var scroll2: HSprite = this.scroll;
@@ -2324,8 +2328,9 @@ class TierInfo {
         linePivot2.centerFactorY = 0.0;
         linePivot2.usingFactor = true;
         linePivot2.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            line.smooth = zzSmooth4;
         }
         var var2394: Int = wid - Std.int(this.get_pixelScale() * 6.0);
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
@@ -2671,8 +2676,9 @@ class TierSelect extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth5: Null<Bool> = null;
+        if (zzSmooth5 != null) {
+            hSprite.smooth = zzSmooth5;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -3687,9 +3693,10 @@ class TierSelect extends Process {
                             cd2.cdList.push(new CdInst(54525952, var140));
                         }
                     }
-                    if (null != null) {
+                    var zzCb0: (Void -> Dynamic) = null;
+                    if (zzCb0 != null) {
                         if (var140 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb0 : () -> Dynamic)();
                         } else {
                             var160 = cd2._getCdObject(54525952);
                             if (var160 == null) {
@@ -3718,9 +3725,10 @@ class TierSelect extends Process {
                             cd3.cdList.push(new CdInst(218103808, var185));
                         }
                     }
-                    if (null != null) {
+                    var zzCb1: (Void -> Dynamic) = null;
+                    if (zzCb1 != null) {
                         if (var185 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb1 : () -> Dynamic)();
                         } else {
                             var209 = cd3._getCdObject(218103808);
                             if (var209 == null) {
@@ -3794,9 +3802,10 @@ class TierSelect extends Process {
                             cd4.cdList.push(new CdInst(54525952, var351));
                         }
                     }
-                    if (null != null) {
+                    var zzCb2: (Void -> Dynamic) = null;
+                    if (zzCb2 != null) {
                         if (var351 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb2 : () -> Dynamic)();
                         } else {
                             var375 = cd4._getCdObject(54525952);
                             if (var375 == null) {
@@ -3825,9 +3834,10 @@ class TierSelect extends Process {
                             cd5.cdList.push(new CdInst(218103808, var401));
                         }
                     }
-                    if (null != null) {
+                    var zzCb3: (Void -> Dynamic) = null;
+                    if (zzCb3 != null) {
                         if (var401 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            (zzCb3 : () -> Dynamic)();
                         } else {
                             var425 = cd5._getCdObject(218103808);
                             if (var425 == null) {

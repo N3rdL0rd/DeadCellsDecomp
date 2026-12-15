@@ -186,8 +186,9 @@ class AssistMode extends OptionsBase {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            line.smooth = zzSmooth0;
         }
         var innerWidth: Int = this.tutoBox.get_innerWidth();
         line.posChanged = true;

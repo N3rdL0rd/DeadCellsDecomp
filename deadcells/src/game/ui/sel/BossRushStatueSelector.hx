@@ -308,8 +308,9 @@ class BossRushStatueSelector extends GridSelector {
         if (hasCursor) {
             bgGroup = bgGroup + "Highlight";
         }
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var zzLib0: Dynamic = null;
+        if (zzLib0 != null) {
+            if (zzLib0.pages == null || zzLib0.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bgGroup == null) {
@@ -320,7 +321,7 @@ class BossRushStatueSelector extends GridSelector {
             if (bgSpr.allocated && bgSpr.lib != null) {
                 bgSpr.lib.removeChild(bgSpr);
             }
-            bgSpr.lib = null;
+            bgSpr.lib = zzLib0;
             if (bgSpr.allocated) {
                 bgSpr.lib.addChild(bgSpr);
             }

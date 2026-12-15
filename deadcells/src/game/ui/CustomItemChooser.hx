@@ -64,16 +64,18 @@ class CustomItemChooser extends Process {
             cg.blur();
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.blackBG = hSprite;
         var blackBGColor: h3d.Vector = this.blackBG.color;
@@ -139,8 +141,9 @@ class CustomItemChooser extends Process {
         pivot3.centerFactorY = cast(var194, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        var zzSmooth1: Null<Bool> = null;
+        if (zzSmooth1 != null) {
+            hSprite2.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite2;
         this.showGroup();
@@ -3714,8 +3717,9 @@ class CustomItemChooser extends Process {
         pivot4.centerFactorY = cast(var377, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        var zzSmooth2: Null<Bool> = null;
+        if (zzSmooth2 != null) {
+            hSprite3.smooth = zzSmooth2;
         }
         this.curSkillArrow = hSprite3;
         this.equipmentFlow.getProperties(this.curSkillArrow).set_isAbsolute(true);
@@ -3737,8 +3741,9 @@ class CustomItemChooser extends Process {
         pivot5.centerFactorY = cast(var108, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        var zzSmooth3: Null<Bool> = null;
+        if (zzSmooth3 != null) {
+            hSprite4.smooth = zzSmooth3;
         }
         this.dualSkillArrow = hSprite4;
         this.equipmentFlow.getProperties(this.dualSkillArrow).set_isAbsolute(true);
@@ -3759,8 +3764,9 @@ class CustomItemChooser extends Process {
         statusIconPivot.centerFactorY = 0.0;
         statusIconPivot.usingFactor = true;
         statusIconPivot.isUndefined = false;
-        if (null != null) {
-            statusIcon.smooth = null;
+        var zzSmooth4: Null<Bool> = null;
+        if (zzSmooth4 != null) {
+            statusIcon.smooth = zzSmooth4;
         }
         var pixelScale: Float = this.get_pixelScale();
         statusIcon.posChanged = true;
@@ -3822,8 +3828,9 @@ class CustomItemChooser extends Process {
                     pivot2.centerFactorY = 0.0;
                     pivot2.usingFactor = true;
                     pivot2.isUndefined = false;
-                    if (null != null) {
-                        hSprite.smooth = null;
+                    var zzSmooth5: Null<Bool> = null;
+                    if (zzSmooth5 != null) {
+                        hSprite.smooth = zzSmooth5;
                     }
                     bmp = hSprite;
                 } else {

@@ -105,8 +105,9 @@ class UIDlc extends Process {
         pivot2.centerFactorY = cast(var57, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            hSprite.smooth = zzSmooth0;
         }
         this.sliderScroller = hSprite;
         this.inter = new h2d.Interactive(0.0, 0.0, this.mask, null);
@@ -658,9 +659,10 @@ class UIDlc extends Process {
                         cd2.cdList.push(new CdInst(54525952, var257));
                     }
                 }
-                if (null != null) {
+                var zzCb0: (Void -> Dynamic) = null;
+                if (zzCb0 != null) {
                     if (var257 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb0 : () -> Dynamic)();
                     } else {
                         var277 = cd2._getCdObject(54525952);
                         if (var277 == null) {
@@ -689,9 +691,10 @@ class UIDlc extends Process {
                         cd3.cdList.push(new CdInst(218103808, var302));
                     }
                 }
-                if (null != null) {
+                var zzCb1: (Void -> Dynamic) = null;
+                if (zzCb1 != null) {
                     if (var302 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb1 : () -> Dynamic)();
                     } else {
                         var326 = cd3._getCdObject(218103808);
                         if (var326 == null) {
@@ -803,9 +806,10 @@ class UIDlc extends Process {
                         cd4.cdList.push(new CdInst(54525952, var570));
                     }
                 }
-                if (null != null) {
+                var zzCb2: (Void -> Dynamic) = null;
+                if (zzCb2 != null) {
                     if (var570 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb2 : () -> Dynamic)();
                     } else {
                         var594 = cd4._getCdObject(54525952);
                         if (var594 == null) {
@@ -834,9 +838,10 @@ class UIDlc extends Process {
                         cd5.cdList.push(new CdInst(218103808, var620));
                     }
                 }
-                if (null != null) {
+                var zzCb3: (Void -> Dynamic) = null;
+                if (zzCb3 != null) {
                     if (var620 <= 0.0) {
-                        (null : () -> Dynamic)();
+                        (zzCb3 : () -> Dynamic)();
                     } else {
                         var644 = cd5._getCdObject(218103808);
                         if (var644 == null) {

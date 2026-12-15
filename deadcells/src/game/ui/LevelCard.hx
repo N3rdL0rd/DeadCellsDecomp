@@ -61,16 +61,18 @@ class LevelCard {
             var11 = 0;
         }
         var frame: HSprite = new HSprite(Assets.ui, frameName, var11, null);
-        if (null != null) {
-            null.addChild(frame);
+        var zzParent0: h2d.Object<Dynamic> = null;
+        if (zzParent0 != null) {
+            zzParent0.addChild(frame);
         }
         var framePivot: SpritePivot = frame.pivot;
         framePivot.centerFactorX = cast(var13, Float);
         framePivot.centerFactorY = cast(var14, Float);
         framePivot.usingFactor = true;
         framePivot.isUndefined = false;
-        if (null != null) {
-            frame.smooth = null;
+        var zzSmooth0: Null<Bool> = null;
+        if (zzSmooth0 != null) {
+            frame.smooth = zzSmooth0;
         }
         frame.posChanged = true;
         frame.x = width * 0.5;
@@ -128,16 +130,18 @@ class LevelCard {
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {
             var bg: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-            if (null != null) {
-                null.addChild(bg);
+            var zzParent1: h2d.Object<Dynamic> = null;
+            if (zzParent1 != null) {
+                zzParent1.addChild(bg);
             }
             var bgPivot: SpritePivot = bg.pivot;
             bgPivot.centerFactorX = 0.0;
             bgPivot.centerFactorY = 0.0;
             bgPivot.usingFactor = true;
             bgPivot.isUndefined = false;
-            if (null != null) {
-                bg.smooth = null;
+            var zzSmooth1: Null<Bool> = null;
+            if (zzSmooth1 != null) {
+                bg.smooth = zzSmooth1;
             }
             var bgPivot2: SpritePivot = bg.pivot;
             bgPivot2.centerFactorX = 0.5;
@@ -205,16 +209,18 @@ class LevelCard {
                     var39 = 0;
                 }
                 nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", var39, null);
-                if (null != null) {
-                    null.addChild(nameBg);
+                var zzParent2: h2d.Object<Dynamic> = null;
+                if (zzParent2 != null) {
+                    zzParent2.addChild(nameBg);
                 }
                 nameBgPivot = nameBg.pivot;
                 nameBgPivot.centerFactorX = cast(var121, Float);
                 nameBgPivot.centerFactorY = cast(var123, Float);
                 nameBgPivot.usingFactor = true;
                 nameBgPivot.isUndefined = false;
-                if (null != null) {
-                    nameBg.smooth = null;
+                var zzSmooth2: Null<Bool> = null;
+                if (zzSmooth2 != null) {
+                    nameBg.smooth = zzSmooth2;
                 }
                 LevelCard.scaleFrame(nameBg, width, height);
                 nameBg.posChanged = true;
