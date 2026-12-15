@@ -4020,8 +4020,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     };
-        atk.dynOnChargeStart = () -> __anon_29722(__ClosureCtx_15003.Ctx(atk, this));
-        atk.dynOnChargeComplete = () -> __anon_29724(__ClosureCtx_15003.Ctx(atk, this));
+        atk.dynOnChargeStart = function(): Void { __anon_29722(__ClosureCtx_15003.Ctx(atk, this)); };
+        atk.dynOnChargeComplete = function(): Void { __anon_29724(__ClosureCtx_15003.Ctx(atk, this)); };
     }
 
     public function goToSide(): Void {
@@ -4732,7 +4732,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = () -> this.goToSide();
+        atk.dynOnChargeComplete = function(): Void { this.goToSide(); };
     }
 
     public function onInterrupt(): Void {
@@ -6246,9 +6246,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnCharging = (__lam0: Float) -> __anon_29735(__ClosureCtx_15012.Ctx(x, this), __lam0);
-        atk.dynOnAnnounce = () -> __anon_29737(__ClosureCtx_15012.Ctx(x, this));
-        atk.dynOnChargeComplete = () -> __anon_29739(__ClosureCtx_15012.Ctx(x, this));
+        atk.dynOnCharging = function(__lam0: Float): Void { __anon_29735(__ClosureCtx_15012.Ctx(x, this), __lam0); };
+        atk.dynOnAnnounce = function(): Void { __anon_29737(__ClosureCtx_15012.Ctx(x, this)); };
+        atk.dynOnChargeComplete = function(): Void { __anon_29739(__ClosureCtx_15012.Ctx(x, this)); };
         atk.dynOnInterrupt = function(_arg: Float) {
         this.leftArm.anim.set_visible(false);
         this.rightArm.anim.set_visible(false);
@@ -6269,7 +6269,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     };
-        atk.dynOnChargeStart = () -> __anon_29743(__ClosureCtx_15015.Ctx(delays, atk, this));
+        atk.dynOnChargeStart = function(): Void { __anon_29743(__ClosureCtx_15015.Ctx(delays, atk, this)); };
         atk.dynOnCharging = (this_) -> {
         var var11: Bool;
         var cdInst: tool.Cooldown.CdInst;
@@ -6314,8 +6314,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk.dynOnChargeComplete = () -> __anon_29749(__ClosureCtx_15019.Ctx(duration, delays, this));
-        atk.dynOnInterrupt = (_arg) -> this.delayer.cancelById("furyFx");
+        atk.dynOnChargeComplete = function(): Void { __anon_29749(__ClosureCtx_15019.Ctx(duration, delays, this)); };
+        atk.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("furyFx"); };
         return atk;
     }
 
@@ -6671,7 +6671,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnCharging = (t) -> this._level.fx.timeKeeperDash((this.cx + this.xr) * 24.0, this.lastWaterY - 12.0, this.battleground.length * 24, this.dir, t, 10178815);
+        atk.dynOnCharging = function(t): Void { this._level.fx.timeKeeperDash((this.cx + this.xr) * 24.0, this.lastWaterY - 12.0, this.battleground.length * 24, this.dir, t, 10178815); };
         atk.dynOnAttackAnim = () -> {
         var arm: en.mob.boss.mamaTick.TickArm;
         var var25: spine.AnimationState.TrackEntry;
@@ -7017,7 +7017,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        atk.dynOnInterrupt = (_arg) -> this.onInterrupt();
+        atk.dynOnInterrupt = function(_arg): Void { this.onInterrupt(); };
     }
 
     public override function get_shootY(): Float {
@@ -7228,8 +7228,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.spitInf);
         var wid: Float = (this.battleground.length + 1) * 0.5;
         atk.addFrontRect(wid, 20.0, wid, null, null);
-        atk.dynOnChargeStart = () -> __anon_29765(__ClosureCtx_15003.Ctx(atk, this));
-        atk.dynOnExecute = (__lam0: Float) -> __anon_29768(__ClosureCtx_15040.Ctx(wid, this), __lam0);
+        atk.dynOnChargeStart = function(): Void { __anon_29765(__ClosureCtx_15003.Ctx(atk, this)); };
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29768(__ClosureCtx_15040.Ctx(wid, this), __lam0); };
     }
 
     public function initDiagonalSlash(): Void {
@@ -7834,14 +7834,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
     };
-        atk.dynOnChargeComplete = () -> __anon_29779(__ClosureCtx_15050.Ctx(originalX, originalY, this));
-        atk.dynOnInterrupt = (__lam0: Float) -> __anon_29785(__ClosureCtx_15050.Ctx(originalX, originalY, this), __lam0);
+        atk.dynOnChargeComplete = function(): Void { __anon_29779(__ClosureCtx_15050.Ctx(originalX, originalY, this)); };
+        atk.dynOnInterrupt = function(__lam0: Float): Void { __anon_29785(__ClosureCtx_15050.Ctx(originalX, originalY, this), __lam0); };
     }
 
     public function initHarvest(): Void {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.harvestInf);
         atk.addFrontRect(this.harvestInf.radius, 20.0, cast -2, null, null);
-        atk.dynOnChargeStart = () -> __anon_29790(__ClosureCtx_15003.Ctx(atk, this));
+        atk.dynOnChargeStart = function(): Void { __anon_29790(__ClosureCtx_15003.Ctx(atk, this)); };
         atk.dynOnAnnounce = function() {
         this.leftArm.announce();
         this.rightArm.announce();
@@ -8381,7 +8381,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         Std.downcast(oldSkill, tool.skill.OldMobSkill).resetCoolDown();
     };
-        atk.dynOnInterrupt = (_arg) -> this.onInterrupt();
+        atk.dynOnInterrupt = function(_arg): Void { this.onInterrupt(); };
     }
 
     public function publicEmerge(): Void {

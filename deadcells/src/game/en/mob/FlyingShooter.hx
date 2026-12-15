@@ -102,10 +102,10 @@ class FlyingShooter extends en.Mob {
         this.dx *= 0.5;
         this.dy *= 0.5;
     };
-        atk.dynOnAttackAnim = () -> this.lookAt(this.aTarget);
-        atk.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 16711680);
+        atk.dynOnAttackAnim = function(): Void { this.lookAt(this.aTarget); };
+        atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
         atk.dynOnAnnounce = () -> {};
-        atk.dynOnExecute = (__lam0: Float) -> __anon_27946(__ClosureCtx_13024.Ctx(inf, this), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27946(__ClosureCtx_13024.Ctx(inf, this), __lam0); };
     }
 
     public override function inDetectArea(e: Entity): Bool {

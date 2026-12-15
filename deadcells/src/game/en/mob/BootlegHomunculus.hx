@@ -228,7 +228,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
     };
         this.recallHeadInf = super.getOldSkillInfos("recallHead");
         this.recallHead = super.createOldMobSkill(this.recallHeadInf);
-        this.recallHead.dynOnAnnounce = () -> this._level.fx.attackAnnounce(this.homunculus);
+        this.recallHead.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounce(this.homunculus); };
         this.recallHead.dynOnAttackAnim = function() {
         this.recallHead.playChargeSfx(null, null, false, 0.0, null);
         var play2: AnimManager = this.spr.get_anim().play(this.recallHeadInf.execAnim, null, null);

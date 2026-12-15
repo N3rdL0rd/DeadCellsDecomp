@@ -473,7 +473,7 @@ class Ninja extends en.Mob {
         var s1: OldSkill = super.createOldSkill(inf4.id, (__lam0: Float) -> __anon_28368(__ClosureCtx_13563.Ctx(this, s), __lam0));
         s1.useSoundsFromMob(inf4);
         s1.setTimers(inf4.charge, inf4.coolDown, null);
-        s1.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 9711313);
+        s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
         s1.dynOnChargeStart = () -> {
         var var61: Float;
         var var63: Float;

@@ -339,7 +339,7 @@ class CrossbowMan extends en.Mob {
         }
         return;
     };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_27724(__ClosureCtx_12740.Ctx(inf, atk, this), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27724(__ClosureCtx_12740.Ctx(inf, atk, this), __lam0); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ark2");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect((cast 11) * (this.elite ? 2 : 1), 3.0, null, null, null);
@@ -496,7 +496,7 @@ class CrossbowMan extends en.Mob {
     });
         this.swap.useSoundsFromMob(inf3);
         this.swap.setTimers(inf3.charge, inf3.coolDown, null);
-        this.swap.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 7628951);
+        this.swap.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 7628951); };
         inf3 = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf3.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);

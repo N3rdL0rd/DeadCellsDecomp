@@ -257,14 +257,14 @@ class Defender extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.fastCheck.exists(199229440) && this.protege == null;
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
-        atk.dynOnChargeStart = () -> __anon_27786(__ClosureCtx_12814.Ctx(inf, atk, this));
-        atk.dynOnAttackAnim = () -> __anon_27787(__ClosureCtx_12814.Ctx(inf, atk, this));
-        atk.dynOnTouchEntity = (__lam0: Entity) -> __anon_27788(__ClosureCtx_12816.Ctx(inf, this), __lam0);
+        atk.dynOnChargeStart = function(): Void { __anon_27786(__ClosureCtx_12814.Ctx(inf, atk, this)); };
+        atk.dynOnAttackAnim = function(): Void { __anon_27787(__ClosureCtx_12814.Ctx(inf, atk, this)); };
+        atk.dynOnTouchEntity = function(__lam0: Entity): Void { __anon_27788(__ClosureCtx_12816.Ctx(inf, this), __lam0); };
         inf = super.getOldSkillInfos("run");
         var s: OldSkill = super.createOldSkill(inf.id, null);
         s.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
         s.useSoundsFromMob(inf);
-        s.dynOnExecute = (__lam0: Float) -> __anon_27789(__ClosureCtx_12818.Ctx(this, inf, s), __lam0);
+        s.dynOnExecute = function(__lam0: Float): Void { __anon_27789(__ClosureCtx_12818.Ctx(this, inf, s), __lam0); };
     }
 
     public override function getMoveSpeedMul(): Float {

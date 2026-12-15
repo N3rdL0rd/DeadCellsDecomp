@@ -281,9 +281,9 @@ class Lancer extends en.Mob {
         var14[0] = false;
         return;
     };
-        atk.dynOnCharging = (__lam0: Float) -> __anon_28174(__ClosureCtx_13332.Ctx(announced, atk, this), __lam0);
-        atk.dynOnAttackAnim = () -> __anon_28175(__ClosureCtx_13335.Ctx(atk, this));
-        atk.dynOnExecute = (__lam0: Float) -> __anon_28176(__ClosureCtx_13337.Ctx(inf, atk, this), __lam0);
+        atk.dynOnCharging = function(__lam0: Float): Void { __anon_28174(__ClosureCtx_13332.Ctx(announced, atk, this), __lam0); };
+        atk.dynOnAttackAnim = function(): Void { __anon_28175(__ClosureCtx_13335.Ctx(atk, this)); };
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28176(__ClosureCtx_13337.Ctx(inf, atk, this), __lam0); };
         atk.dynOnInterrupt = function(r: Float) {
         if (this.atkFx != null) {
             this.atkFx.kill();
@@ -1051,7 +1051,7 @@ class Lancer extends en.Mob {
         this.spr.get_anim().play("atkUp", null, null);
         return;
     };
-        atk3.dynOnChargeComplete = () -> atk3.playReleaseSfx(null, null, false, 0.0, null);
+        atk3.dynOnChargeComplete = function(): Void { atk3.playReleaseSfx(null, null, false, 0.0, null); };
         atk3.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
         var o1: Entity;
@@ -1376,7 +1376,7 @@ class Lancer extends en.Mob {
         this.spr.get_anim().play("atkBot", null, null);
         return;
     };
-        atk4.dynOnChargeComplete = () -> atk4.playReleaseSfx(null, null, false, 0.0, null);
+        atk4.dynOnChargeComplete = function(): Void { atk4.playReleaseSfx(null, null, false, 0.0, null); };
         atk4.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
         var o1: Entity;

@@ -139,7 +139,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         this.onShieldChargeStart();
         return;
     };
-        s.dynOnCharging = (__lam0: Float) -> __anon_36148(__ClosureCtx_22661.Ctx(partialPct, playedNonHeldParryAnim, this), __lam0);
+        s.dynOnCharging = function(__lam0: Float): Void { __anon_36148(__ClosureCtx_22661.Ctx(partialPct, playedNonHeldParryAnim, this), __lam0); };
         var onShortPress: ((Float) -> Void) = function(ratio: Float) {
         if (pr.Game.ME == null) {
             return;
@@ -164,7 +164,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         }
         return;
     };
-        s.dynOnInterrupt = (__lam0: Float) -> __anon_36151(__ClosureCtx_22664.Ctx(this, onShortPress), __lam0);
+        s.dynOnInterrupt = function(__lam0: Float): Void { __anon_36151(__ClosureCtx_22664.Ctx(this, onShortPress), __lam0); };
     }
 
     public override function dispose(): Void {

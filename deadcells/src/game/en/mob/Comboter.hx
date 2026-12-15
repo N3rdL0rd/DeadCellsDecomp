@@ -323,7 +323,7 @@ class Comboter extends en.Mob {
         slash0.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        slash0.dynOnAttackAnim = () -> this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame();
+        slash0.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
         slash0.dynOnChargeComplete = () -> {
         var var45: Float;
         var var51: Float;
@@ -994,8 +994,8 @@ class Comboter extends en.Mob {
             this.lookAt(this.aTarget);
         }
     };
-        slash1.dynOnChargeStart = () -> slash1.playChargeSfx(null, null, false, 0.0, null);
-        slash1.dynOnAttackAnim = () -> this.spr.get_anim().playCustomSequence("atk", 0, 6, null).stopOnLastFrame();
+        slash1.dynOnChargeStart = function(): Void { slash1.playChargeSfx(null, null, false, 0.0, null); };
+        slash1.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 0, 6, null).stopOnLastFrame(); };
         slash1.dynOnChargeComplete = () -> {
         var var45: Float;
         var var51: Float;
@@ -1672,7 +1672,7 @@ class Comboter extends en.Mob {
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 0.6, (this.cy + this.yr) * 24.0 - 72.0, inf2.charge, 10862801);
         return;
     };
-        slash2.dynOnAttackAnim = () -> this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame();
+        slash2.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
         var shockWaveHit: ((Float, Float) -> Void) = (inf, x) -> {
         var e: tool.Team.TeamIterator;
         var e1: Entity;

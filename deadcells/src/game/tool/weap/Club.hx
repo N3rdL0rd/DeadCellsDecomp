@@ -77,7 +77,7 @@ class Club extends tool.Cooldown.Weapon {
         this.requireRelease = true;
         return;
     };
-            skill.dynOnCharging = (__lam0: Float) -> __anon_36170(__ClosureCtx_22773.Ctx(chainInf, skill, this), __lam0);
+            skill.dynOnCharging = function(__lam0: Float): Void { __anon_36170(__ClosureCtx_22773.Ctx(chainInf, skill, this), __lam0); };
             skill.dynOnInterrupt = (this_) -> {
         var nextAttackSpeed: Null<Float>;
         if (this_ < 1.0) {

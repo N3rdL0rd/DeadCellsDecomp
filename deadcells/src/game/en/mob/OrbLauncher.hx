@@ -210,12 +210,12 @@ class OrbLauncher extends en.Mob {
         this.flail = flail2;
         this.launchAtk.playChargeSfx(null, null, false, 0.0, null);
     };
-        this.launchAtk.dynOnAttackAnim = () -> this.spr.get_anim().play("atk", null, null);
+        this.launchAtk.dynOnAttackAnim = function(): Void { this.spr.get_anim().play("atk", null, null); };
         this.launchAtk.dynOnExecute = function(r: Float) {
         this.launchAtk.playReleaseSfx(null, null, false, 0.0, null);
         this.flail.launch();
     };
-        this.launchAtk.dynOnInterrupt = (r) -> this.flail.destroy();
+        this.launchAtk.dynOnInterrupt = function(r): Void { this.flail.destroy(); };
         this.launchAtk.canUse = () -> this.isOnScreen;
         inf = super.getOldSkillInfos("smokeBomb");
         this.smokeBombAttk = super.createOldSkill("smokeBomb", null);
@@ -225,7 +225,7 @@ class OrbLauncher extends en.Mob {
         this.move.stop();
         this.smokeBombAttk.playChargeSfx(null, null, false, 0.0, null);
     };
-        this.smokeBombAttk.dynOnCharging = (r) -> this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595);
+        this.smokeBombAttk.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595); };
         this.smokeBombAttk.dynOnAttackAnim = () -> {};
         this.smokeBombAttk.dynOnExecute = function(r: Float) {
         var item2: Int;

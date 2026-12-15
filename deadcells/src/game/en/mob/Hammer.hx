@@ -589,7 +589,7 @@ class Hammer extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk1.addSurroundingCircle(inf2.radius);
         atk1.canUse = () -> this.countChildren() <= cast(inf2.props.max, Int);
-        atk1.dynOnChargeStart = () -> atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null, false, 0.0, null); };
         atk1.dynOnAttackAnim = function() {
         var play2: AnimManager = this.spr.get_anim().play("atk", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {

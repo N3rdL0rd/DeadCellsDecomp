@@ -1274,7 +1274,7 @@ class ShopMimic extends en.Mob {
         }
         return;
     };
-        this.hook.dynOnCharging = (__lam0: Float) -> __anon_28710(__ClosureCtx_14056.Ctx(this, announced), __lam0);
+        this.hook.dynOnCharging = function(__lam0: Float): Void { __anon_28710(__ClosureCtx_14056.Ctx(this, announced), __lam0); };
         this.hook.dynOnAttackAnim = function() {
         var var20: LibGroup;
         var arg0FxHook: HSprite = this.fxHook;
@@ -1716,8 +1716,8 @@ class ShopMimic extends en.Mob {
         var55[0] = var57.dir;
         return;
     };
-            this.bAtkRanged.dynOnAttackAnim = () -> this.bAtkRanged.playReleaseSfx(null, null, false, 0.0, null);
-            this.bAtkRanged.dynOnExecute = (__lam0: Float) -> __anon_28727(__ClosureCtx_14062.Ctx(this, shootDir), __lam0);
+            this.bAtkRanged.dynOnAttackAnim = function(): Void { this.bAtkRanged.playReleaseSfx(null, null, false, 0.0, null); };
+            this.bAtkRanged.dynOnExecute = function(__lam0: Float): Void { __anon_28727(__ClosureCtx_14062.Ctx(this, shootDir), __lam0); };
         }
         if (this.bonusAtkType == en.mob.BonusAttackType.Shield || this.bonusAtkType == en.mob.BonusAttackType.All) {
             this.bAtkShieldInf = super.getOldSkillInfos("bAtkShield");
@@ -2161,7 +2161,7 @@ class ShopMimic extends en.Mob {
         this._level.fx.healing(this, 16777215);
         this._level.fx.impact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 20, 16777215, 1.0);
     };
-            this.bAtkFood.dynOnInterrupt = (r) -> this.setAffectS(8, cast(this.bAtkFoodInf.props.stunTime, Float));
+            this.bAtkFood.dynOnInterrupt = function(r): Void { this.setAffectS(8, cast(this.bAtkFoodInf.props.stunTime, Float)); };
         }
         var objectMap: haxe.ds.ObjectMap<Dynamic,Int> = new haxe.ds.ObjectMap<Dynamic,Int>();
         objectMap.set(this.melee, 50);

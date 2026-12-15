@@ -243,7 +243,7 @@ class Hooker extends en.Mob {
         atk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("atk", null, null);
         };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_28070(__ClosureCtx_13202.Ctx(atk, this), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28070(__ClosureCtx_13202.Ctx(atk, this), __lam0); };
         atk.dynOnTouchEntity = (this_) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         tool.atk.AttackUtils.hit(a, this_);
@@ -264,7 +264,7 @@ class Hooker extends en.Mob {
         atk1.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("kick", null, null);
         };
-        atk1.dynOnExecute = (_arg) -> atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.dynOnExecute = function(_arg): Void { atk1.playReleaseSfx(null, null, false, 0.0, null); };
         atk1.dynOnTouchEntity = (inf) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         tool.atk.AttackUtils.hit(a, inf);

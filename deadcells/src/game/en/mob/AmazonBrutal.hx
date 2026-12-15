@@ -346,8 +346,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
-        a.dynOnExecute = (arg0: Float) -> __anon_27037(__ClosureCtx_12019.Ctx(this, inf), arg0);
-        a.dynOnTouchEntity = (arg0: Entity) -> __anon_27038(__ClosureCtx_12019.Ctx(this, inf), arg0);
+        a.dynOnExecute = function(arg0: Float): Void { __anon_27037(__ClosureCtx_12019.Ctx(this, inf), arg0); };
+        a.dynOnTouchEntity = function(arg0: Entity): Void { __anon_27038(__ClosureCtx_12019.Ctx(this, inf), arg0); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkB");
         var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         w = inf1.radius * 24.0;
@@ -569,7 +569,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         this._level.fx.chargeCaster(this, r, 15286550);
     };
-        s.dynOnInterrupt = (_arg) -> this.tpResistance(false);
+        s.dynOnInterrupt = function(_arg): Void { this.tpResistance(false); };
         s.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
         var var156: String;
@@ -693,7 +693,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this._level.fx.aggressiveTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
         return;
     };
-        s.dynOnChargeComplete = () -> __anon_27060(__ClosureCtx_12032.Ctx(this, s));
+        s.dynOnChargeComplete = function(): Void { __anon_27060(__ClosureCtx_12032.Ctx(this, s)); };
     }
 
     public function findSpotInBossRoom(): Void {

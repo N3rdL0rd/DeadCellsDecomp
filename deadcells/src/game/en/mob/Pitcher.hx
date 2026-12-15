@@ -801,7 +801,7 @@ class Pitcher extends en.Mob {
             this.grabHardyAtk.interrupt();
         }
     };
-        this.grabHardyAtk.dynOnChargeComplete = () -> this.tHardy = null;
+        this.grabHardyAtk.dynOnChargeComplete = function(): Void { this.tHardy = null; };
         this.grabHardyAtk.dynOnInterrupt = function(_arg: Float) {
         var a: Bool = false;
         if (a) {
@@ -910,7 +910,7 @@ class Pitcher extends en.Mob {
         this.throwHardyAtk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.throwHardyAtk.dynOnCharging = (__lam0: Float) -> __anon_28420(__ClosureCtx_13641.Ctx(this, tLocked, var21, var18), __lam0);
+        this.throwHardyAtk.dynOnCharging = function(__lam0: Float): Void { __anon_28420(__ClosureCtx_13641.Ctx(this, tLocked, var21, var18), __lam0); };
         this.throwHardyAtk.dynOnAnnounce = () -> {
         var var1: Array<Dynamic> = tLocked;
         var1[0] = true;

@@ -552,7 +552,7 @@ class Medusa extends en.mob.Boss {
         this.updateSightCone();
         return;
     };
-        atk.dynOnAttackAnim = () -> __anon_28247(__ClosureCtx_13432.Ctx(inf, atk, this));
+        atk.dynOnAttackAnim = function(): Void { __anon_28247(__ClosureCtx_13432.Ctx(inf, atk, this)); };
         atk.dynOnExecute = (this_) -> {
         var cdInst: tool.Cooldown.CdInst;
         this._level.lDisp.tgSmoke.alpha = 1.0;

@@ -496,7 +496,7 @@ class Enforcer extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnAttackAnim = () -> __anon_27899(__ClosureCtx_12944.Ctx(this, inf, atk));
+        atk.dynOnAttackAnim = function(): Void { __anon_27899(__ClosureCtx_12944.Ctx(this, inf, atk)); };
         atk.dynOnChargeComplete = () -> {
         var e: tool.Team.TeamIterator;
         var e1: Entity;

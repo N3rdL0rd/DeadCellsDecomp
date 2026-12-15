@@ -538,7 +538,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return { centerX: (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0, centerY: (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5, angle: Math.PI * ((1 + cast(angDeck.pop(), Int)) / (precision + 1)), isActive: true };
     };
             }
-            atk.dynOnExecute = (__lam0: Float) -> __anon_29807(__ClosureCtx_15071.Ctx(inf, atk, remainingAttack, charge, this, getCutLine), __lam0);
+            atk.dynOnExecute = function(__lam0: Float): Void { __anon_29807(__ClosureCtx_15071.Ctx(inf, atk, remainingAttack, charge, this, getCutLine), __lam0); };
         } else {
             this.initOffensiveSkills();
             this.initDefensiveSkills();
@@ -696,10 +696,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.quickMeleeAttacks.push(this.initMeleeAtk("ccQuickFull", false, [22], false, null));
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gapCloser");
         this.gapCloserSkill = super.createOldMobSkill(inf);
-        this.gapCloserSkill.dynOnExecute = (__lam0: Float) -> __anon_29811(__ClosureCtx_15078.Ctx(inf, this), __lam0);
+        this.gapCloserSkill.dynOnExecute = function(__lam0: Float): Void { __anon_29811(__ClosureCtx_15078.Ctx(inf, this), __lam0); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("swap");
         this.swapSkill = super.createOldMobSkill(inf1);
-        this.swapSkill.dynOnExecute = (__lam0: Float) -> __anon_29813(__ClosureCtx_15081.Ctx(this, inf1), __lam0);
+        this.swapSkill.dynOnExecute = function(__lam0: Float): Void { __anon_29813(__ClosureCtx_15081.Ctx(this, inf1), __lam0); };
         if (!this.get_isInTutorialPhase()) {
             skillName = "lungeAttack";
             var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos(skillName);
@@ -707,7 +707,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lungeAttack.addFrontRect(inf2.radius, cast(inf2.props.height, Float), inf2.props.distance, null, null);
             this.lungeAttackArea = new tool.Area(cast(inf2.props.width, Float) * 24.0, cast(inf2.props.height, Float) * 24.0);
             this.lungeAttackArea.setRelativePos(this, this.lungeAttackArea.widPx * 0.5 + 48.0, 24.0);
-            this.lungeAttack.dynOnChargeStart = () -> __anon_29815(__ClosureCtx_15081.Ctx(this, inf2));
+            this.lungeAttack.dynOnChargeStart = function(): Void { __anon_29815(__ClosureCtx_15081.Ctx(this, inf2)); };
             this.lungeAttack.dynOnExecute = (inf) -> {
         var var18: Bool;
         var var82: Int;
@@ -797,7 +797,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-            this.lungeAttack.dynOnInterrupt = (r) -> this.switchToDefensive();
+            this.lungeAttack.dynOnInterrupt = function(r): Void { this.switchToDefensive(); };
             this.comboStarterAttacks.push(this.lungeAttack);
         }
         if (!this.get_isInTutorialPhase()) {
@@ -806,8 +806,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var dist: Null<Float> = inf3.props.distance;
             this.firewaveAtk = super.createOldMobSkill(inf3);
             this.firewaveAtk.addFrontRect(cast(dist, Float), 3.0, (minDist : Float), null, null);
-            this.firewaveAtk.dynOnChargeStart = () -> __anon_29819(__ClosureCtx_15081.Ctx(this, inf3));
-            this.firewaveAtk.dynOnCharging = (inf) -> this.fxChargeHand(inf, inf3.charge);
+            this.firewaveAtk.dynOnChargeStart = function(): Void { __anon_29819(__ClosureCtx_15081.Ctx(this, inf3)); };
+            this.firewaveAtk.dynOnCharging = function(inf): Void { this.fxChargeHand(inf, inf3.charge); };
             this.firewaveAtk.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -1026,7 +1026,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-            this.firewaveAtk.dynOnInterrupt = (r) -> this.stopHandSmoke();
+            this.firewaveAtk.dynOnInterrupt = function(r): Void { this.stopHandSmoke(); };
             this.comboEnderAttacks.push(this.firewaveAtk);
             this.antiShieldAttacks.push(this.firewaveAtk);
         }
@@ -1851,7 +1851,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-            this.grabAttack.dynOnInterrupt = (r) -> this.stopHandSmoke();
+            this.grabAttack.dynOnInterrupt = function(r): Void { this.stopHandSmoke(); };
             this.comboEnderAttacks.push(this.grabAttack);
             this.antiShieldAttacks.push(this.grabAttack);
         }
@@ -2096,7 +2096,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.shockWaveAtk = super.createOldMobSkill(inf7);
             this.shockWaveAtk.addSurroundingCircle(inf7.radius, cast(inf7.props.x, Float) * 24.0, cast(inf7.props.y, Float) * 24.0);
             this.shockWaveAtk.dynNeedFacing = () -> false;
-            this.shockWaveAtk.dynOnChargeStart = () -> __anon_29847(__ClosureCtx_15081.Ctx(this, inf7));
+            this.shockWaveAtk.dynOnChargeStart = function(): Void { __anon_29847(__ClosureCtx_15081.Ctx(this, inf7)); };
             this.shockWaveAtk.dynOnAttackAnim = () -> {
         if (inf7.execAnim != null) {
             var play2: AnimManager = this.spr.get_anim().play(inf7.execAnim, null, null);
@@ -2761,7 +2761,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.shockwave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf7.radius * 24.0);
         return;
     };
-            this.shockWaveAtk.dynOnInterrupt = (r) -> this.switchToDefensive();
+            this.shockWaveAtk.dynOnInterrupt = function(r): Void { this.switchToDefensive(); };
             this.comboEnderAttacks.push(this.shockWaveAtk);
             this.antiShieldAttacks.push(this.shockWaveAtk);
         }
@@ -2815,7 +2815,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         this.tauntAtk.dynOnChargeComplete = () -> {};
-        this.tauntAtk.dynOnInterrupt = (ratio) -> this.switchToDefensive();
+        this.tauntAtk.dynOnInterrupt = function(ratio): Void { this.switchToDefensive(); };
         this.comboEnderAttacks.push(this.tauntAtk);
         this.comboStarterAttacksDeck = new RandDeck(null);
         var s: tool.skill.OldMobSkill = null;
@@ -3080,7 +3080,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-            this.parrySkill.dynOnExecute = (_arg) -> this.removeAllAffects(100);
+            this.parrySkill.dynOnExecute = function(_arg): Void { this.removeAllAffects(100); };
             this.parrySkill.dynOnInterrupt = function(_arg: Float) {
         this.removeAllAffects(100);
         this.parrySkill.playHitSfx(null, null, false, 0.0, null);
@@ -3726,7 +3726,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.switchToDefensive();
         return;
     };
-            this.repelBulletSkill.dynOnInterrupt = (__lam0: Float) -> __anon_29873(__ClosureCtx_15102.Ctx(this, capturedBullets), __lam0);
+            this.repelBulletSkill.dynOnInterrupt = function(__lam0: Float): Void { __anon_29873(__ClosureCtx_15102.Ctx(this, capturedBullets), __lam0); };
         }
         if (!this.get_isInTutorialPhase()) {
             skillName = "disableGrenade";
@@ -3810,7 +3810,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-            this.disableGrenadeSkill.dynOnCharging = (__lam0: Float) -> __anon_29876(__ClosureCtx_15105.Ctx(this, slowTimeF), __lam0);
+            this.disableGrenadeSkill.dynOnCharging = function(__lam0: Float): Void { __anon_29876(__ClosureCtx_15105.Ctx(this, slowTimeF), __lam0); };
             var disableGrenadeSkill2: tool.skill.OldMobSkill = this.disableGrenadeSkill;
             var var147: (Void -> AnimManager) = () -> {
         var fxId2: String = inf3.fxId;
@@ -3876,7 +3876,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.startHandSmokeS(inf4.charge);
         return;
     };
-            this.removeRootAtk.dynOnCharging = (inf) -> this.fxChargeHand(inf, inf4.charge);
+            this.removeRootAtk.dynOnCharging = function(inf): Void { this.fxChargeHand(inf, inf4.charge); };
             this.removeRootAtk.dynOnChargeComplete = () -> {
         this.removeRootAtk.playReleaseSfx(null, null, false, 0.0, null);
         this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, inf4.radius * 0.5 * 24.0, null, null);
@@ -3933,7 +3933,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
             var215 = var214;
             groundStompAnswerAtk2.dynOnAttackAnim = var215;
-            this.groundStompAnswerAtk.dynOnChargeComplete = () -> this.groundStompAnswerAtk.playReleaseSfx(null, null, false, 0.0, null);
+            this.groundStompAnswerAtk.dynOnChargeComplete = function(): Void { this.groundStompAnswerAtk.playReleaseSfx(null, null, false, 0.0, null); };
             this.groundStompAnswerAtk.dynOnTouchEntity = (inf) -> {
         var var14: Bool;
         var var10: LevelMap;
@@ -4588,7 +4588,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.maxFallBeforeTp = cast(inf6.props.max, Int);
         this.maxFallLeniency = cast(inf6.props.count, Int);
         this.fallTpSkill = super.createOldMobSkill(inf6);
-        this.fallTpSkill.dynOnExecute = (__lam0: Float) -> __anon_29889(__ClosureCtx_15097.Ctx(this, tpReactions, inf6), __lam0);
+        this.fallTpSkill.dynOnExecute = function(__lam0: Float): Void { __anon_29889(__ClosureCtx_15097.Ctx(this, tpReactions, inf6), __lam0); };
         if (!this.get_isInTutorialPhase()) {
             skillName = "destroyTurret";
             var inf7: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos(skillName);
@@ -5162,7 +5162,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var attackAnimDone: Array<Bool> = [false];
             this.dispellAOESkill = super.createOldMobSkill(inf9);
             this.dispellAOESkill.addSurroundingCircle(inf9.radius);
-            this.dispellAOESkill.dynOnChargeStart = () -> __anon_29905(__ClosureCtx_15090.Ctx(this, inf9, attackAnimDone));
+            this.dispellAOESkill.dynOnChargeStart = function(): Void { __anon_29905(__ClosureCtx_15090.Ctx(this, inf9, attackAnimDone)); };
             this.dispellAOESkill.dynOnCharging = (inf) -> {
         var var6: Bool = attackAnimDone[0];
         if (!var6) {
@@ -5213,7 +5213,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var60: ((Float) -> (Void -> tool.atk.AttackData)) = (__lam0: Float) -> __anon_29910(__ClosureCtx_15122.Ctx(this, inf9, clearAoeOnCx), __lam0);
             var344 = var60;
             dispellAOESkill3.dynOnExecute = var344;
-            this.dispellAOESkill.dynOnInterrupt = (r) -> this.stopHandSmoke();
+            this.dispellAOESkill.dynOnInterrupt = function(r): Void { this.stopHandSmoke(); };
             this.antiShieldAttacks.push(this.dispellAOESkill);
             this.antiShieldAttacksDeck.push(this.dispellAOESkill);
         }
@@ -5482,9 +5482,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_29922(__ClosureCtx_15132.Ctx(skillName, atk, this), __lam0);
-        atk.dynOnTouchEntity = (__lam0: Entity) -> __anon_29923(__ClosureCtx_15135.Ctx(attackTags, inf, this), __lam0);
-        atk.dynOnInterrupt = (r) -> this.switchToDefensive();
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29922(__ClosureCtx_15132.Ctx(skillName, atk, this), __lam0); };
+        atk.dynOnTouchEntity = function(__lam0: Entity): Void { __anon_29923(__ClosureCtx_15135.Ctx(attackTags, inf, this), __lam0); };
+        atk.dynOnInterrupt = function(r): Void { this.switchToDefensive(); };
         return atk;
     }
 

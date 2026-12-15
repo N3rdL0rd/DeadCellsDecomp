@@ -291,7 +291,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_29550(__ClosureCtx_14883.Ctx(inf, atk, this), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29550(__ClosureCtx_14883.Ctx(inf, atk, this), __lam0); };
         atk.addSurroundingCircle(20.0);
     }
 

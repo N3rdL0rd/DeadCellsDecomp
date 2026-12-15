@@ -2153,7 +2153,7 @@ class Mob extends Entity {
         this.interruptRunningEliteSkills();
         return;
     };
-        this.aggrTeleport.dynOnExecute = (__lam0: Float) -> __anon_21234(__ClosureCtx_7991.Ctx(inf, sfxRelease, this), __lam0);
+        this.aggrTeleport.dynOnExecute = function(__lam0: Float): Void { __anon_21234(__ClosureCtx_7991.Ctx(inf, sfxRelease, this), __lam0); };
         this.necroTeleport = this.createOldSkill("necromancedTeleport", null);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getEliteSkillInfos("necromancedTeleport");
         if (inf1 != null) {
@@ -2298,12 +2298,12 @@ class Mob extends Entity {
         } else {
             this.eTeleport.setTimers(0.5, 0.4, null);
         }
-        this.eTeleport.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 9711313);
-        this.eTeleport.dynOnChargeStart = () -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this.eTeleport.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
+        this.eTeleport.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
         this.revive = this.createOldSkill("immortalRevive", this.onTemporaryDeathRevive);
         this.revive.ignoreUnconsciousness = true;
         this.revive.setTimers(1.2, 0.0, null);
-        this.revive.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 14842117);
+        this.revive.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 14842117); };
         if (this.elite) {
             var rseed: Rand = new Rand(this.cx + this.cy * 1000);
             var skillList: RandList = new RandList(rseed.random, cast null);
@@ -2327,7 +2327,7 @@ class Mob extends Entity {
         this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, ang[0], inf.radius * 24.0, inf.charge, 16711680, null);
         return;
         };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_21244(__ClosureCtx_7993.Ctx(this, inf), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_21244(__ClosureCtx_7993.Ctx(this, inf), __lam0); };
         this.eSpecialAtkUpdate = () -> {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
@@ -2520,8 +2520,8 @@ class Mob extends Entity {
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius * 1.75);
         atk.canUse = () -> !this.cd.fastCheck.exists(77594624);
-        atk.dynOnCharging = (__lam0: Float) -> __anon_21249(__ClosureCtx_7993.Ctx(this, inf), __lam0);
-        atk.dynOnExecute = (__lam0: Float) -> __anon_21250(__ClosureCtx_7993.Ctx(this, inf), __lam0);
+        atk.dynOnCharging = function(__lam0: Float): Void { __anon_21249(__ClosureCtx_7993.Ctx(this, inf), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_21250(__ClosureCtx_7993.Ctx(this, inf), __lam0); };
         this.eSpecialAtkUpdate = () -> {
         var var11: Bool;
         var cdInst: tool.Cooldown.CdInst;
@@ -2744,8 +2744,8 @@ class Mob extends Entity {
         var arg0Cy: Int = this.cy;
         return !(arg0Cx < 0 || arg0Cx >= var5.wid || arg0Cy < 0 || arg0Cy >= var5.hei || var5.collisions[arg0Cx + arg0Cy * var5.wid] & 1 != 0);
         };
-        atk.dynOnChargeStart = () -> this._level.fx.linePreviewBasic((this.cx + this.xr) * 24.0 - cast(inf.props.distance, Float) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), 0.0, cast(inf.props.distance, Float) * 2.0 * 24.0, inf.charge, 11800078);
-        atk.dynOnExecute = (__lam0: Float) -> __anon_21256(__ClosureCtx_7993.Ctx(this, inf), __lam0);
+        atk.dynOnChargeStart = function(): Void { this._level.fx.linePreviewBasic((this.cx + this.xr) * 24.0 - cast(inf.props.distance, Float) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), 0.0, cast(inf.props.distance, Float) * 2.0 * 24.0, inf.charge, 11800078); };
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_21256(__ClosureCtx_7993.Ctx(this, inf), __lam0); };
         this.eSpecialAtkUpdate = () -> {
         var var16: LevelMap;
         var wid2: Int;

@@ -47,8 +47,8 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         this.preloadFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].preloadFx, 0.0, null, null, null);
         this.preloadFxF = 0;
     };
-            skill.dynOnCharging = (__lam0: Float) -> __anon_36161(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0);
-            skill.dynOnInterrupt = (__lam0: Float) -> __anon_36162(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0);
+            skill.dynOnCharging = function(__lam0: Float): Void { __anon_36161(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0); };
+            skill.dynOnInterrupt = function(__lam0: Float): Void { __anon_36162(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0); };
         }
     }
 

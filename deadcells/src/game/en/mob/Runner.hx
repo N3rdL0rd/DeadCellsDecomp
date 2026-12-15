@@ -395,8 +395,8 @@ class Runner extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnAttackAnim = () -> __anon_28466(__ClosureCtx_13717.Ctx(atk, this));
-        atk.dynOnChargeComplete = () -> __anon_28467(__ClosureCtx_13717.Ctx(atk, this));
+        atk.dynOnAttackAnim = function(): Void { __anon_28466(__ClosureCtx_13717.Ctx(atk, this)); };
+        atk.dynOnChargeComplete = function(): Void { __anon_28467(__ClosureCtx_13717.Ctx(atk, this)); };
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
@@ -404,8 +404,8 @@ class Runner extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addSurroundingCircle(inf1.radius);
         atk1.canUse = () -> !this.moveBlocked();
-        atk1.dynOnChargeStart = () -> atk1.playChargeSfx(null, null, false, 0.0, null);
-        atk1.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 16745984);
+        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null, false, 0.0, null); };
+        atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk1.dynOnChargeComplete = () -> {
         var var55: Int;
         this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);

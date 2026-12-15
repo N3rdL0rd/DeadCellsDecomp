@@ -34,7 +34,7 @@ class BulletBomb extends en.LevelTrap {
         this._level.fx.bombTrapTrigger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16711680);
         this.baseAng = Math.random() * 6.28;
     };
-        this.shootSkill.dynOnCharging = (r) -> this._level.fx.bombTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 3443659);
+        this.shootSkill.dynOnCharging = function(r): Void { this._level.fx.bombTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 3443659); };
         this.shootSkill.dynOnExecute = function(_arg) {
             this.scount = Std.int(cast 5);
         };

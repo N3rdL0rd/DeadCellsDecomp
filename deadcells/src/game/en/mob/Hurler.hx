@@ -331,7 +331,7 @@ class Hurler extends en.Mob {
         this.hurl.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.hurl.dynOnExecute = (__lam0: Float) -> __anon_28094(__ClosureCtx_13225.Ctx(this, inf), __lam0);
+        this.hurl.dynOnExecute = function(__lam0: Float): Void { __anon_28094(__ClosureCtx_13225.Ctx(this, inf), __lam0); };
     }
 
     public override function inDetectArea(e: Entity): Bool {

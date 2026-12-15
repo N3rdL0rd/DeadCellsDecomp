@@ -393,8 +393,8 @@ class U28_VacuumCleaner extends en.Mob {
         }
         return;
     };
-        atk.dynOnAttackAnim = () -> atk.playReleaseSfx(null, null, false, 0.0, null);
-        atk.dynOnExecute = (__lam0: Float) -> __anon_28898(__ClosureCtx_14316.Ctx(fxs, atk, this), __lam0);
+        atk.dynOnAttackAnim = function(): Void { atk.playReleaseSfx(null, null, false, 0.0, null); };
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28898(__ClosureCtx_14316.Ctx(fxs, atk, this), __lam0); };
         atk.dynOnChargeComplete = () -> {
         var var46: Float;
         var var52: Float;
@@ -488,8 +488,8 @@ class U28_VacuumCleaner extends en.Mob {
         this.spr.get_anim().play("AtkB", null, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> atk1.playReleaseSfx(null, null, false, 0.0, null);
-        atk1.dynOnChargeComplete = () -> this.resetNextIsTeleport();
+        atk1.dynOnAttackAnim = function(): Void { atk1.playReleaseSfx(null, null, false, 0.0, null); };
+        atk1.dynOnChargeComplete = function(): Void { this.resetNextIsTeleport(); };
         atk1.dynOnExecute = (this_) -> {
         var var3: Int = Type.enumIndex(this.state);
         switch (var3) {
@@ -526,8 +526,8 @@ class U28_VacuumCleaner extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.canUse = () -> !this.moveBlocked();
-        atk2.dynOnChargeStart = () -> atk2.playChargeSfx(null, null, false, 0.0, null);
-        atk2.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 16745984);
+        atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null, false, 0.0, null); };
+        atk2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk2.dynOnChargeComplete = () -> {
         var var57: Int;
         this.resetNextIsTeleport();

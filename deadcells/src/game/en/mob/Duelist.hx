@@ -503,7 +503,7 @@ class Duelist extends en.Mob {
         }
         return false;
     };
-        this.dashBehindAtk.dynOnExecute = (__lam0: Float) -> __anon_27842(__ClosureCtx_12877.Ctx(this, distBehind), __lam0);
+        this.dashBehindAtk.dynOnExecute = function(__lam0: Float): Void { __anon_27842(__ClosureCtx_12877.Ctx(this, distBehind), __lam0); };
         var fxs: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         fxs.set("thrust1", "fxDuelistAtkA/fxDuelistAtkA");
         fxs.set("thrust2", "fxDuelistAtkB/fxDuelistAtkB");

@@ -230,7 +230,7 @@ class Morpher extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnAttackAnim = () -> __anon_28324(__ClosureCtx_13511.Ctx(atk, this));
+        atk.dynOnAttackAnim = function(): Void { __anon_28324(__ClosureCtx_13511.Ctx(atk, this)); };
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
@@ -238,9 +238,9 @@ class Morpher extends en.Mob {
         var durationS: Null<Float> = inf1.props.duration;
         var s: OldSkill = super.createOldSkill(inf1.id, null);
         s.setTimers(inf1.charge, inf1.coolDown, null);
-        s.dynOnInterrupt = (_arg) -> this.phase = 0;
-        s.dynOnChargeStart = () -> this.phase = 2;
-        s.dynOnCharging = (inf) -> this._level.fx.morpherAnnounce((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf1.radius * 24.0, inf, 14361636, 16760576);
+        s.dynOnInterrupt = function(_arg): Void { this.phase = 0; };
+        s.dynOnChargeStart = function(): Void { this.phase = 2; };
+        s.dynOnCharging = function(inf): Void { this._level.fx.morpherAnnounce((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf1.radius * 24.0, inf, 14361636, 16760576); };
         s.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
         this.spr.get_anim().stopWithStateAnims();

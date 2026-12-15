@@ -235,7 +235,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         this.lookAt(this.aTarget);
         return;
     };
-        this.bowAtk.dynOnExecute = (__lam0: Float) -> __anon_27580(__ClosureCtx_12538.Ctx(inf, this), __lam0);
+        this.bowAtk.dynOnExecute = function(__lam0: Float): Void { __anon_27580(__ClosureCtx_12538.Ctx(inf, this), __lam0); };
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
         this.teleJump.setTeleJumpData(this.jumpData);

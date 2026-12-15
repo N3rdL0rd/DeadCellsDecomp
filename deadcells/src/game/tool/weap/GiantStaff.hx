@@ -34,7 +34,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
         this.owner._level.fx.shieldParryStart(this.owner, 4488542, null);
         return;
     };
-            s.dynOnInterrupt = (ratio) -> this.owner.removeAllAffects(100);
+            s.dynOnInterrupt = function(ratio): Void { this.owner.removeAllAffects(100); };
         }
     }
 

@@ -520,7 +520,7 @@ class Mage360 extends en.Mob {
         fx2.linePreview(shootX, shootY, cast(var105, Float), 24.0 * (var26 < 10.0 ? var26 : 10.0), 0.6, 7819992, null);
         return;
     };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_28230(__ClosureCtx_13405.Ctx(shootAng, inf, atk, this), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28230(__ClosureCtx_13405.Ctx(shootAng, inf, atk, this), __lam0); };
         atk.canUseOn = (this_) -> {
         var var5: Float;
         var var44: Int;

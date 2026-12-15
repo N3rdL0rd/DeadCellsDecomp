@@ -553,9 +553,9 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkill.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        this.randomClawSkill.dynOnExecute = (__lam0: Float) -> __anon_28489(__ClosureCtx_13756.Ctx(this, randomClawSkillInf), __lam0);
-        this.randomClawSkillFollowUp.dynOnAttackAnim = () -> this.randomClawSkillFollowUp.playReleaseSfx(null, null, false, 0.0, null);
-        this.randomClawSkillFollowUp.dynOnExecute = (__lam0: Float) -> __anon_28491(__ClosureCtx_13756.Ctx(this, randomClawSkillFollowUpInf), __lam0);
+        this.randomClawSkill.dynOnExecute = function(__lam0: Float): Void { __anon_28489(__ClosureCtx_13756.Ctx(this, randomClawSkillInf), __lam0); };
+        this.randomClawSkillFollowUp.dynOnAttackAnim = function(): Void { this.randomClawSkillFollowUp.playReleaseSfx(null, null, false, 0.0, null); };
+        this.randomClawSkillFollowUp.dynOnExecute = function(__lam0: Float): Void { __anon_28491(__ClosureCtx_13756.Ctx(this, randomClawSkillFollowUpInf), __lam0); };
         var randomClawSkillBInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("randomClawB");
         this.randomClawSkillB = super.createOldSkill(randomClawSkillBInf.id, null);
         this.randomClawSkillB.useMobSkillInfos(randomClawSkillBInf, 1.0);
@@ -570,8 +570,8 @@ class S_Cat extends en.pet.PetMob {
         this.lockAiS(randomClawSkillBInf.charge);
         return;
     };
-        this.randomClawSkillB.dynOnAttackAnim = () -> this.randomClawSkillB.playReleaseSfx(null, null, false, 0.0, null);
-        this.randomClawSkillB.dynOnExecute = (__lam0: Float) -> __anon_28494(__ClosureCtx_13756.Ctx(this, randomClawSkillBInf), __lam0);
+        this.randomClawSkillB.dynOnAttackAnim = function(): Void { this.randomClawSkillB.playReleaseSfx(null, null, false, 0.0, null); };
+        this.randomClawSkillB.dynOnExecute = function(__lam0: Float): Void { __anon_28494(__ClosureCtx_13756.Ctx(this, randomClawSkillBInf), __lam0); };
         this.furySkillInf = super.getOldSkillInfos("clawFury");
         this.furySkill = super.createOldSkill(this.furySkillInf.id, null);
         this.furySkill.useMobSkillInfos(this.furySkillInf, 1.0);
@@ -663,7 +663,7 @@ class S_Cat extends en.pet.PetMob {
         }
         return;
     };
-        this.furySkill.dynOnCharging = (__lam0: Float) -> __anon_28497(__ClosureCtx_13761.Ctx(this, catInitPosX, catInitPosY, catTargetPosX, catTargetPosY, furyChargeParabola), __lam0);
+        this.furySkill.dynOnCharging = function(__lam0: Float): Void { __anon_28497(__ClosureCtx_13761.Ctx(this, catInitPosX, catInitPosY, catTargetPosX, catTargetPosY, furyChargeParabola), __lam0); };
         this.furySkill.dynOnAttackAnim = function() {
         var play2: AnimManager = this.spr.get_anim().play(this.furySkillInf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -672,7 +672,7 @@ class S_Cat extends en.pet.PetMob {
         this._level.fx.catSpecialFury(this.parent, this.furySkillInf.fxId);
         this.furySkill.playReleaseSfx(null, null, false, 0.0, null);
     };
-        this.furySkill.dynOnExecute = (__lam0: Float) -> __anon_28499(__ClosureCtx_13763.Ctx(this, catTargetPosX, catTargetPosY), __lam0);
+        this.furySkill.dynOnExecute = function(__lam0: Float): Void { __anon_28499(__ClosureCtx_13763.Ctx(this, catTargetPosX, catTargetPosY), __lam0); };
     }
 
     public override function onBuff(): Void {

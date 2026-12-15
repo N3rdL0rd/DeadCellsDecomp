@@ -78,7 +78,7 @@ class AlucardShield extends tool.weap.BaseShield {
         }
         return;
     };
-        s.dynOnCharging = (__lam0: Float) -> __anon_36153(__ClosureCtx_22679.Ctx(chainInf, animDurationMultiplier, playedAnim, this), __lam0);
+        s.dynOnCharging = function(__lam0: Float): Void { __anon_36153(__ClosureCtx_22679.Ctx(chainInf, animDurationMultiplier, playedAnim, this), __lam0); };
         s.dynOnAttackAnim = __anon_36154;
         s.dynOnInterrupt = function(r: Float) {
         if (pr.Game.ME == null) {

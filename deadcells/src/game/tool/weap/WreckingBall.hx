@@ -71,7 +71,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
     };
                 var22 = var20;
                 s.dynOnChargeStart = var22;
-                s.dynOnCharging = (__lam0: Float) -> __anon_36301(__ClosureCtx_23283.Ctx(chainInf, s, impactBehindArea, firstImpactDone, this), __lam0);
+                s.dynOnCharging = function(__lam0: Float): Void { __anon_36301(__ClosureCtx_23283.Ctx(chainInf, s, impactBehindArea, firstImpactDone, this), __lam0); };
             case 3:
                 var startCoords: Array<tool.FPoint> = ([] : Array<tool.FPoint>);
                 var startDx: Array<Float> = [0.0];
@@ -174,7 +174,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
     };
                 var94 = var93;
                 s.dynOnChargeStart = var94;
-                s.dynOnCharging = (__lam0: Float) -> __anon_36303(__ClosureCtx_23287.Ctx(this, startCoords, lastCoords, bullet), __lam0);
+                s.dynOnCharging = function(__lam0: Float): Void { __anon_36303(__ClosureCtx_23287.Ctx(this, startCoords, lastCoords, bullet), __lam0); };
                 s.dynOnChargeComplete = () -> {
         var fPoint: tool.FPoint = new tool.FPoint((bullet[0].cx + bullet[0].xr) * 24.0 - startCoords[0].x, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5 - startCoords[0].y);
         fPoint.normalize();

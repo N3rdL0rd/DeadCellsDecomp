@@ -173,7 +173,7 @@ class Imp extends en.Mob {
         this.teleJump.listAlikes = () -> ([] : Array<Entity>);
         this.teleJump.interruptOnNoTarget = false;
         this.teleJump.chooseDestination = this.getFleePosition;
-        this.teleJump.dynOnChargeStart = () -> this.teleJump.defaultOnChargeStart();
+        this.teleJump.dynOnChargeStart = function(): Void { this.teleJump.defaultOnChargeStart(); };
         this.teleJump.onJumpEndCallback = () -> this.spr.get_anim().stopWithStateAnims();
     }
 

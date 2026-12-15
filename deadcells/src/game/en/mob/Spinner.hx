@@ -290,7 +290,7 @@ class Spinner extends en.Mob {
         this.lookAt(this.aTarget);
         return;
     };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_28789(__ClosureCtx_14171.Ctx(inf, atk, this), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28789(__ClosureCtx_14171.Ctx(inf, atk, this), __lam0); };
         this.hitArea = new tool.Area(inf.radius * 2.0 * 24.0, cast 48);
         this.hitArea.setRelativePos(this, 0.0, 0.0);
     }

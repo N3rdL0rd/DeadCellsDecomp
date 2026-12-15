@@ -584,7 +584,7 @@ class DeathMage extends en.Mob {
         s.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        s.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 3569090);
+        s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
         s.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
@@ -636,7 +636,7 @@ class DeathMage extends en.Mob {
         s1.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        s1.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 3569090);
+        s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
         s1.dynOnExecute = (inf) -> {
         var var5: Int;
         var var6: Float;

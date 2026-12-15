@@ -348,7 +348,7 @@ class AnchorGuy extends en.Mob {
         this._level.fx.chargeCaster(this, this_, 16711680);
         return;
     };
-        a.dynOnChargeComplete = () -> __anon_27311(__ClosureCtx_12165.Ctx(inf, this));
+        a.dynOnChargeComplete = function(): Void { __anon_27311(__ClosureCtx_12165.Ctx(inf, this)); };
         a.dynOnAttackAnim = () -> {
         this.spr.get_anim().play(inf.execAnim, null, null);
         a.playReleaseSfx(null, null, false, 0.0, null);

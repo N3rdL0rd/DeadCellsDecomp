@@ -430,7 +430,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         for (id in 0...activeSkillsLength) {
             var10 = (r: Float) -> this.onActiveSkill(id, r);
             s = new OldSkill("active" + id, this.hero, var10);
-            s.dynOnCharging = (r) -> this.hero._level.fx.chargeCaster(this.hero, r, 65535);
+            s.dynOnCharging = function(r): Void { this.hero._level.fx.chargeCaster(this.hero, r, 65535); };
             s.startCooldownAutomatically = false;
             activeSkill = this.activeSkills[id];
             activeSkill.init(s);

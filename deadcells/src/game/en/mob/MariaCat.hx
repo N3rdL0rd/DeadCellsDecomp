@@ -213,7 +213,7 @@ class MariaCat extends en.Mob {
         this.teleJump.listAlikes = () -> ([] : Array<Entity>);
         this.teleJump.interruptOnNoTarget = false;
         this.teleJump.chooseDestination = this.getFleePosition;
-        this.teleJump.dynOnChargeStart = () -> this.teleJump.defaultOnChargeStart();
+        this.teleJump.dynOnChargeStart = function(): Void { this.teleJump.defaultOnChargeStart(); };
         this.teleJump.onJumpEndCallback = function() {
         this.spr.get_anim().stopWithStateAnims();
         var arg0Spr: HSprite = this.spr;

@@ -548,7 +548,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.shurikenShootAttk.playReleaseSfx(null, null, false, 0.0, null);
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
     };
-        this.shurikenShootAttk.dynOnExecute = (__lam0: Float) -> __anon_29985(__ClosureCtx_15191.Ctx(inf, ang, this), __lam0);
+        this.shurikenShootAttk.dynOnExecute = function(__lam0: Float): Void { __anon_29985(__ClosureCtx_15191.Ctx(inf, ang, this), __lam0); };
         this.frontArea = new tool.Area(super.getOldSkillInfos("front").radius * 24.0, null);
         this.frontArea.setRelativePos(this, this.frontArea.widPx / 24.0 * 24.0 * 0.5, 0.0);
         this.symFrontArea = new tool.Area(super.getOldSkillInfos("front").radius * 24.0, null);
@@ -577,7 +577,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             ps.show(this.levelUpRadiusArea.widPx / 24.0 * 24.0 * 0.5);
         }
     };
-        this.levelUpRadiusAttk.dynOnCharging = (r) -> this._level.fx.chargeArea(this.levelUpRadiusArea, r, 1370595);
+        this.levelUpRadiusAttk.dynOnCharging = function(r): Void { this._level.fx.chargeArea(this.levelUpRadiusArea, r, 1370595); };
         this.levelUpRadiusAttk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
         };
@@ -745,7 +745,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.frontAttk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.frontAttk.dynOnCharging = (__lam0: Float) -> __anon_29995(__ClosureCtx_15196.Ctx(this, announced), __lam0);
+        this.frontAttk.dynOnCharging = function(__lam0: Float): Void { __anon_29995(__ClosureCtx_15196.Ctx(this, announced), __lam0); };
         this.frontAttk.dynOnAttackAnim = function() {
         var var59: Float;
         var var100: Float;
@@ -789,9 +789,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.delayedVolte = null;
         }
     };
-        this.frontAttk.dynOnChargeComplete = () -> this.frontAttk.playReleaseSfx(null, null, false, 0.0, null);
-        this.frontAttk.dynOnExecute = (__lam0: Float) -> __anon_29998(__ClosureCtx_15198.Ctx(this, inf), __lam0);
-        this.frontAttk.dynOnInterrupt = (r) -> this.endFrontAttk();
+        this.frontAttk.dynOnChargeComplete = function(): Void { this.frontAttk.playReleaseSfx(null, null, false, 0.0, null); };
+        this.frontAttk.dynOnExecute = function(__lam0: Float): Void { __anon_29998(__ClosureCtx_15198.Ctx(this, inf), __lam0); };
+        this.frontAttk.dynOnInterrupt = function(r): Void { this.endFrontAttk(); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hook");
         var announced1: Array<Bool> = [false];
         this.hookAttack = super.createOldSkill("hook", null);
@@ -1029,7 +1029,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.delayedVolte = null;
         }
     };
-        this.bigFrontAttk.dynOnChargeComplete = () -> this.bigFrontAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.bigFrontAttk.dynOnChargeComplete = function(): Void { this.bigFrontAttk.playReleaseSfx(null, null, false, 0.0, null); };
         this.bigFrontAttk.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
         var o1: Entity;
@@ -1308,8 +1308,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.smokeBombAttk = super.createOldSkill("smokeBomb", null);
         this.smokeBombAttk.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
         this.smokeBombAttk.useSoundsFromMob(inf3);
-        this.smokeBombAttk.dynOnChargeStart = () -> this.move.stop();
-        this.smokeBombAttk.dynOnCharging = (r) -> this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595);
+        this.smokeBombAttk.dynOnChargeStart = function(): Void { this.move.stop(); };
+        this.smokeBombAttk.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595); };
         this.smokeBombAttk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
         };
@@ -1435,8 +1435,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashAttk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.dashAttk.dynOnCharging = (__lam0: Float) -> __anon_30018(__ClosureCtx_15205.Ctx(this, distance), __lam0);
-        this.dashAttk.dynOnChargeComplete = () -> this.dashAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.dashAttk.dynOnCharging = function(__lam0: Float): Void { __anon_30018(__ClosureCtx_15205.Ctx(this, distance), __lam0); };
+        this.dashAttk.dynOnChargeComplete = function(): Void { this.dashAttk.playReleaseSfx(null, null, false, 0.0, null); };
         this.dashAttk.dynOnExecute = (this_) -> {
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
         this.spr.get_anim().play("dash", null, null).loop(null);
@@ -1448,7 +1448,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxDash", 1, 16773535, 16530435);
         return;
     };
-        this.dashAttk.dynOnInterrupt = (r) -> this.endDash(true);
+        this.dashAttk.dynOnInterrupt = function(r): Void { this.endDash(true); };
     }
 
     public function updateShurikenLaunch(forced: Bool = false): Void {

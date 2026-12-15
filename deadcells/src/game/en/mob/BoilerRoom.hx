@@ -418,11 +418,11 @@ class BoilerRoom extends en.Mob {
         atk.setTimers(inf.charge, inf.coolDown, null);
         atk.hitFrame = inf.hitFrame * 2;
         atk.useSoundsFromMob(inf);
-        atk.dynOnChargeStart = () -> __anon_27488(__ClosureCtx_12410.Ctx(inf, atk, announced, this));
-        atk.dynOnCharging = (__lam0: Float) -> __anon_27491(__ClosureCtx_12410.Ctx(inf, atk, announced, this), __lam0);
-        atk.dynOnChargeComplete = () -> __anon_27494(__ClosureCtx_12415.Ctx(atk, this));
-        atk.dynOnExecute = (__lam0: Float) -> __anon_27498(__ClosureCtx_12419.Ctx(inf, this), __lam0);
-        atk.dynOnAttackAnim = () -> __anon_27499(__ClosureCtx_12421.Ctx(inf, atk, this));
+        atk.dynOnChargeStart = function(): Void { __anon_27488(__ClosureCtx_12410.Ctx(inf, atk, announced, this)); };
+        atk.dynOnCharging = function(__lam0: Float): Void { __anon_27491(__ClosureCtx_12410.Ctx(inf, atk, announced, this), __lam0); };
+        atk.dynOnChargeComplete = function(): Void { __anon_27494(__ClosureCtx_12415.Ctx(atk, this)); };
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27498(__ClosureCtx_12419.Ctx(inf, this), __lam0); };
+        atk.dynOnAttackAnim = function(): Void { __anon_27499(__ClosureCtx_12421.Ctx(inf, atk, this)); };
         inf = super.getOldSkillInfos("ccBot");
         if (this.areaVertBot == null) {
             this.areaVertBot = new tool.Area(inf.radius * 24.0, cast(inf.props.height, Float) * 24.0);
@@ -433,10 +433,10 @@ class BoilerRoom extends en.Mob {
         atk2.setTimers(inf.charge, inf.coolDown, null);
         atk2.hitFrame = inf.hitFrame * 2;
         atk2.useSoundsFromMob(inf);
-        atk2.dynOnChargeStart = () -> __anon_27500(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1));
-        atk2.dynOnCharging = (__lam0: Float) -> __anon_27503(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1), __lam0);
-        atk2.dynOnChargeComplete = () -> __anon_27506(__ClosureCtx_12428.Ctx(this, atk2));
-        atk2.dynOnExecute = (__lam0: Float) -> __anon_27510(__ClosureCtx_12432.Ctx(this, inf), __lam0);
+        atk2.dynOnChargeStart = function(): Void { __anon_27500(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1)); };
+        atk2.dynOnCharging = function(__lam0: Float): Void { __anon_27503(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1), __lam0); };
+        atk2.dynOnChargeComplete = function(): Void { __anon_27506(__ClosureCtx_12428.Ctx(this, atk2)); };
+        atk2.dynOnExecute = function(__lam0: Float): Void { __anon_27510(__ClosureCtx_12432.Ctx(this, inf), __lam0); };
         atk2.dynOnAttackAnim = () -> {
         if (inf.fxId != null) {
             var p: HParticle = this._level.fx.playEnmAnimTop(inf.fxId, (this.cx + this.xr) * 24.0, this.animPositionY, this.dir, 1.0, atk2.getCastSpeed(), null);
@@ -456,9 +456,9 @@ class BoilerRoom extends en.Mob {
         }
         return false;
     };
-        atk1.dynOnChargeStart = () -> __anon_27513(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1));
-        atk1.dynOnCharging = (__lam0: Float) -> __anon_27518(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1), __lam0);
-        atk1.dynOnChargeComplete = () -> __anon_27523(__ClosureCtx_12441.Ctx(this, atk1));
+        atk1.dynOnChargeStart = function(): Void { __anon_27513(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1)); };
+        atk1.dynOnCharging = function(__lam0: Float): Void { __anon_27518(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1), __lam0); };
+        atk1.dynOnChargeComplete = function(): Void { __anon_27523(__ClosureCtx_12441.Ctx(this, atk1)); };
         atk1.dynOnTouchEntity = (inf) -> {
         var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         tool.atk.AttackUtils.hit(attackData, inf);

@@ -998,7 +998,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
-        atkSickle.dynOnChargeComplete = () -> atkSickle.playReleaseSfx(null, null, false, 0.0, null);
+        atkSickle.dynOnChargeComplete = function(): Void { atkSickle.playReleaseSfx(null, null, false, 0.0, null); };
         atkSickle.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -1102,7 +1102,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
-        atkSickle1.dynOnChargeComplete = () -> atkSickle1.playReleaseSfx(null, null, false, 0.0, null);
+        atkSickle1.dynOnChargeComplete = function(): Void { atkSickle1.playReleaseSfx(null, null, false, 0.0, null); };
         atkSickle1.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -1384,7 +1384,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shovelUp");
         var atkShovelUp: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atkShovelUp.addAboveRect(3.0, 6.0, cast 0, null);
-        atkShovelUp.dynOnChargeStart = () -> this.spr.get_anim().stopWithStateAnims();
+        atkShovelUp.dynOnChargeStart = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
         atkShovelUp.dynOnAttackAnim = () -> {
         var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
@@ -1423,7 +1423,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().onEnd(this.shovelUpEnd);
         return;
     };
-        atkShovelUp.dynOnChargeComplete = () -> atkShovelUp.playReleaseSfx(null, null, false, 0.0, null);
+        atkShovelUp.dynOnChargeComplete = function(): Void { atkShovelUp.playReleaseSfx(null, null, false, 0.0, null); };
         atkShovelUp.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -1735,7 +1735,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.action = en.mob.boss.BossAction.Vine;
     };
-        atkRoots.dynOnChargeComplete = () -> atkRoots.playReleaseSfx(null, null, false, 0.0, null);
+        atkRoots.dynOnChargeComplete = function(): Void { atkRoots.playReleaseSfx(null, null, false, 0.0, null); };
         atkRoots.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;

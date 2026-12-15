@@ -356,7 +356,7 @@ class ClusterGrenader extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnCharging = (__lam0: Float) -> __anon_27683(__ClosureCtx_12687.Ctx(tLocked, atk, this, var7, var4), __lam0);
+        atk.dynOnCharging = function(__lam0: Float): Void { __anon_27683(__ClosureCtx_12687.Ctx(tLocked, atk, this, var7, var4), __lam0); };
         atk.dynOnAnnounce = () -> {
         var var1: Array<Dynamic> = tLocked;
         var1[0] = true;
@@ -367,7 +367,7 @@ class ClusterGrenader extends en.Mob {
         this.dir = var31;
         return;
     };
-        atk.dynOnAttackAnim = () -> __anon_27685(__ClosureCtx_12692.Ctx(atk, this));
+        atk.dynOnAttackAnim = function(): Void { __anon_27685(__ClosureCtx_12692.Ctx(atk, this)); };
         atk.dynOnExecute = (this_) -> {
         var var83: Float;
         var a: Float;

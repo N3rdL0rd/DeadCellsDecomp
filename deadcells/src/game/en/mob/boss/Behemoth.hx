@@ -547,7 +547,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.chargeCaster(this, r, 16711680);
         this._level.fx.chargeExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 16711680);
     };
-            atk1.dynOnExecute = (__lam0: Float) -> __anon_28975(__ClosureCtx_14435.Ctx(this, inf1, atk1), __lam0);
+            atk1.dynOnExecute = function(__lam0: Float): Void { __anon_28975(__ClosureCtx_14435.Ctx(this, inf1, atk1), __lam0); };
             atk1.getSameSkillLockDuration = (chargeF, cooldownF) -> chargeF + cooldownF + 60.0 * cast(inf1.props.duration2, Float);
         }
         if (this.bossLevel < 3) {

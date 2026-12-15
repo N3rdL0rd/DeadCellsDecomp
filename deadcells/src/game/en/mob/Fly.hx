@@ -75,7 +75,7 @@ class Fly extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = () -> __anon_27654(__ClosureCtx_12648.Ctx(atk, this));
+        atk.dynOnChargeComplete = function(): Void { __anon_27654(__ClosureCtx_12648.Ctx(atk, this)); };
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };

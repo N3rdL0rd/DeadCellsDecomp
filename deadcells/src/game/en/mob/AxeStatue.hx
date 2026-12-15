@@ -439,7 +439,7 @@ class AxeStatue extends en.Mob {
         }
         return;
     };
-        stomp.dynOnExecute = (_arg) -> stomp.playReleaseSfx(null, null, false, 0.0, null);
+        stomp.dynOnExecute = function(_arg): Void { stomp.playReleaseSfx(null, null, false, 0.0, null); };
         stomp.dynOnChargeComplete = () -> {
         var stompCenterX: Float = (this.cx + this.xr) * 24.0 - stompOffset * 24.0 * this.dir;
         var stompRadius: Float = (inf.radius + 2.0) * 24.0;

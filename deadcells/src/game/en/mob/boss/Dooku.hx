@@ -1169,8 +1169,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.sayCombatTaunt();
         return;
     };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_29193(__ClosureCtx_14610.Ctx(inf, atk, this), __lam0);
-        atk.dynOnInterrupt = (_arg) -> this.delayer.cancelById("shootBall");
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29193(__ClosureCtx_14610.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootBall"); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("magmaBall");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontCircle(inf1.radius, null, null);
@@ -1261,7 +1261,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.delayer.addS("shootMagmaBall", () -> __anon_29202(__ClosureCtx_14619.Ctx(this, waitTime)), maxDelay);
         return;
     };
-        atk1.dynOnInterrupt = (_arg) -> this.delayer.cancelById("shootMagmaBall");
+        atk1.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootMagmaBall"); };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("batVolley");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontCircle(inf2.radius, null, null);
@@ -1284,8 +1284,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dir = 1;
         return;
     };
-        atk2.dynOnExecute = (__lam0: Float) -> __anon_29205(__ClosureCtx_14625.Ctx(this, inf2, atk2, spawnOrder), __lam0);
-        atk2.dynOnInterrupt = (_arg) -> this.delayer.cancelById("shootBat");
+        atk2.dynOnExecute = function(__lam0: Float): Void { __anon_29205(__ClosureCtx_14625.Ctx(this, inf2, atk2, spawnOrder), __lam0); };
+        atk2.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootBat"); };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shadowStep");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addSurroundingCircle(inf3.radius);
@@ -1293,8 +1293,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel >= 3) {
             atk3.chargeMul = this.speedMultiplier;
         }
-        atk3.dynOnChargeStart = () -> __anon_29211(__ClosureCtx_14621.Ctx(this, inf3, atk3));
-        atk3.dynOnExecute = (__lam0: Float) -> __anon_29214(__ClosureCtx_14621.Ctx(this, inf3, atk3), __lam0);
+        atk3.dynOnChargeStart = function(): Void { __anon_29211(__ClosureCtx_14621.Ctx(this, inf3, atk3)); };
+        atk3.dynOnExecute = function(__lam0: Float): Void { __anon_29214(__ClosureCtx_14621.Ctx(this, inf3, atk3), __lam0); };
         atk3.dynOnInterrupt = function(_arg: Float) {
         this.removeAllAffects(5);
         if (this.curAction != en.mob.boss.DookuAction.Idle) {
@@ -1305,7 +1305,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addSurroundingCircle(inf4.radius);
         atk4.canUse = () -> this.cd.fastCheck.exists(39845888);
-        atk4.dynOnChargeStart = () -> __anon_29219(__ClosureCtx_14621.Ctx(this, inf4, atk4));
+        atk4.dynOnChargeStart = function(): Void { __anon_29219(__ClosureCtx_14621.Ctx(this, inf4, atk4)); };
         atk4.dynOnExecute = (inf) -> {
         var var40: Int;
         var var4: Float;
@@ -1346,10 +1346,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.shootAngInf = super.getOldSkillInfos("shoot");
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(this.shootAngInf);
         atk5.addFrontCircle(this.shootAngInf.radius, false, null);
-        atk5.dynOnChargeStart = () -> this.sayCombatTaunt();
+        atk5.dynOnChargeStart = function(): Void { this.sayCombatTaunt(); };
         atk5.dynOnCharging = (r) -> {};
         atk5.dynOnAttackAnim = () -> {};
-        atk5.dynOnExecute = (__lam0: Float) -> __anon_29227(__ClosureCtx_14614.Ctx(this, atk5), __lam0);
+        atk5.dynOnExecute = function(__lam0: Float): Void { __anon_29227(__ClosureCtx_14614.Ctx(this, atk5), __lam0); };
         atk5.dynOnInterrupt = function(r: Float) {
         var propsCount: Null<Int> = this.shootAngInf.props.count;
         for (i in 0...cast(propsCount, Int)) {
@@ -1359,10 +1359,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         inf = super.getOldSkillInfos("pillar");
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk6.addFrontCircle(inf.radius, false, null);
-        atk6.dynOnChargeStart = () -> this.sayCombatTaunt();
+        atk6.dynOnChargeStart = function(): Void { this.sayCombatTaunt(); };
         atk6.dynOnCharging = (r) -> {};
         atk6.dynOnAttackAnim = () -> {};
-        atk6.dynOnExecute = (__lam0: Float) -> __anon_29234(__ClosureCtx_14621.Ctx(this, inf, atk6), __lam0);
+        atk6.dynOnExecute = function(__lam0: Float): Void { __anon_29234(__ClosureCtx_14621.Ctx(this, inf, atk6), __lam0); };
         atk6.dynOnInterrupt = (r) -> {};
         var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grab");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
@@ -1606,7 +1606,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atk8.dynOnAttackAnim = () -> {};
-        atk8.dynOnChargeComplete = () -> __anon_29246(__ClosureCtx_14621.Ctx(this, inf6, atk8));
+        atk8.dynOnChargeComplete = function(): Void { __anon_29246(__ClosureCtx_14621.Ctx(this, inf6, atk8)); };
         var var46: ((Float) -> Int) = (this_) -> {
         var var6: Float;
         var var3: en.mob.boss.Dooku = this;
@@ -1819,12 +1819,12 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk.dynOnChargeComplete = () -> atk.playReleaseSfx(null, null, false, 0.0, null);
-        atk.dynOnExecute = (__lam0: Float) -> __anon_29256(__ClosureCtx_14651.Ctx(comboAttack, inf, this), __lam0);
+        atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null, false, 0.0, null); };
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29256(__ClosureCtx_14651.Ctx(comboAttack, inf, this), __lam0); };
         atk.dynOnTouchEntity = function(this_: Entity): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        atk.dynOnInterrupt = (__lam0: Float) -> __anon_29258(__ClosureCtx_14653.Ctx(inf, this), __lam0);
+        atk.dynOnInterrupt = function(__lam0: Float): Void { __anon_29258(__ClosureCtx_14653.Ctx(inf, this), __lam0); };
         return atk;
     }
 

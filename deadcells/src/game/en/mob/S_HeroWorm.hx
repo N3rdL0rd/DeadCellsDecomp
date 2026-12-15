@@ -154,7 +154,7 @@ class S_HeroWorm extends en.Mob {
         atk.playChargeSfx(0.2, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = () -> atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null, false, 0.0, null); };
         atk.dynOnAttackAnim = function() {
         var var10: Bool;
         var cdInst: tool.Cooldown.CdInst;
@@ -257,8 +257,8 @@ class S_HeroWorm extends en.Mob {
     });
         this.teleport.useSoundsFromMob(inf1);
         this.teleport.setTimers(inf1.charge + Math.random() * 0.3, inf1.coolDown, null);
-        this.teleport.dynOnChargeStart = () -> this.teleport.playChargeSfx(0.2, null, false, 0.0, null);
-        this.teleport.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 16528240);
+        this.teleport.dynOnChargeStart = function(): Void { this.teleport.playChargeSfx(0.2, null, false, 0.0, null); };
+        this.teleport.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16528240); };
         var teleport2: OldSkill = this.teleport;
         var secToFrames2: Float = teleport2.secToFrames(inf1.coolDown * 2.0);
         teleport2.coolDownF = secToFrames2;

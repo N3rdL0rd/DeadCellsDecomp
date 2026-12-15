@@ -3118,7 +3118,7 @@ class JavelinSnake extends en.Mob {
         }
         return;
     };
-        atk3.dynOnExecute = (_arg) -> atk3.playReleaseSfx(null, null, false, 0.0, null);
+        atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null, false, 0.0, null); };
         atk3.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("FxSerpentAtkC/FxSerpentAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), false);
         };

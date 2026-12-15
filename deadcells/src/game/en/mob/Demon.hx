@@ -347,7 +347,7 @@ class Demon extends en.Mob {
         fx2.playEnmAnim("fxDemonAtkC/fxDemonAtkC", var31, var36, this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk1.getCastSpeed(), null);
         return;
     };
-        atk1.dynOnExecute = (this_) -> this.bump(this.dir * cast(inf1.props.bump, Float), 0.0, null);
+        atk1.dynOnExecute = function(this_): Void { this.bump(this.dir * cast(inf1.props.bump, Float), 0.0, null); };
         atk1.dynOnTouchEntity = (inf) -> {
         tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
         if (this.queuedOldSkill == null) {
@@ -397,7 +397,7 @@ class Demon extends en.Mob {
         fx2.playEnmAnim("fxDemonAtkB/fxDemonAtkB", var31, var36, this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk2.getCastSpeed(), null);
         return;
     };
-        atk2.dynOnExecute = (this_) -> this.bump(this.dir * cast(inf2.props.bump, Float), 0.0, null);
+        atk2.dynOnExecute = function(this_): Void { this.bump(this.dir * cast(inf2.props.bump, Float), 0.0, null); };
         atk2.dynOnTouchEntity = (inf) -> {
         tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
         if (this.queuedOldSkill == null) {
@@ -623,7 +623,7 @@ class Demon extends en.Mob {
         s.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        s.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 10795474);
+        s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 10795474); };
         s.dynOnExecute = (inf) -> {
         var var14: Int;
         var var32: Float;

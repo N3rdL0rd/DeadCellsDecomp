@@ -208,7 +208,7 @@ class Minimoth extends en.Mob {
         this.wave.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("atk", null, null);
         };
-        this.wave.dynOnAnnounce = () -> this.lookAt(this.aTarget);
+        this.wave.dynOnAnnounce = function(): Void { this.lookAt(this.aTarget); };
         var shockDir: Array<Int> = [0];
         var shockWaveHit: ((Float, Float) -> Void) = (this_, x) -> {
         var e: tool.Team.TeamIterator;

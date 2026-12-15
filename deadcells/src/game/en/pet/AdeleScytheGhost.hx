@@ -600,7 +600,7 @@ class AdeleScytheGhost extends en.Mob {
             this.charge.interrupt();
         }
     };
-        this.charge.dynOnChargeComplete = () -> this.explosion.prepare(null);
+        this.charge.dynOnChargeComplete = function(): Void { this.explosion.prepare(null); };
         this.charge.dynOnInterrupt = function(r: Float) {
         var var20: (Void -> Float);
         var var22: ((Float) -> Void);

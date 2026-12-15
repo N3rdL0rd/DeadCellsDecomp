@@ -575,8 +575,8 @@ class Blowgunner extends en.Mob {
         this.shootOffsetX = cast(inf.props.x, Float);
         this.shootOffsetY = cast(inf.props.y, Float);
         this.shoot.addSurroundingCircle(cast 11);
-        this.shoot.dynOnChargeStart = () -> __anon_27468(__ClosureCtx_12385.Ctx(inf, announced, lastAngle, this));
-        this.shoot.dynOnCharging = (__lam0: Float) -> __anon_27470(__ClosureCtx_12387.Ctx(announced, lastAngle, totalTimeBeforeAnnouce, this), __lam0);
+        this.shoot.dynOnChargeStart = function(): Void { __anon_27468(__ClosureCtx_12385.Ctx(inf, announced, lastAngle, this)); };
+        this.shoot.dynOnCharging = function(__lam0: Float): Void { __anon_27470(__ClosureCtx_12387.Ctx(announced, lastAngle, totalTimeBeforeAnnouce, this), __lam0); };
         this.shoot.dynOnAnnounce = () -> {
         var var30: Int;
         var ang: Null<Float>;

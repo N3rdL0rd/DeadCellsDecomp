@@ -52,7 +52,7 @@ class Katana extends tool.Cooldown.Weapon {
         }
         return;
     };
-                skill.dynOnInterrupt = (_arg) -> wasDeclaredReady[0] = false;
+                skill.dynOnInterrupt = function(_arg): Void { wasDeclaredReady[0] = false; };
             }
         }
         this.owner.heroSignals.attackReceivedSignal.add(this.onOwnerAttackResultReceived, null, null, null);

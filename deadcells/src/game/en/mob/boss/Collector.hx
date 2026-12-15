@@ -1991,7 +1991,7 @@ class Collector extends en.mob.Boss {
         this.bump(this.dir * 1.5, 0.0, true);
         this.checkDashHit();
     };
-        this.smallDashSkill.dynOnInterrupt = (r) -> this.endDashPhase(true);
+        this.smallDashSkill.dynOnInterrupt = function(r): Void { this.endDashPhase(true); };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("spin");
         this.spinArea = new tool.Area(inf2.radius * 24.0 * 2.0, this.hei);
         this.spinArea.setRelativePos(this, 0.0, 0.0);
@@ -2005,7 +2005,7 @@ class Collector extends en.mob.Boss {
         this.lookAt(this.aTarget);
         this.spinSpeed = 0.0;
     };
-        this.spinSkill.dynOnExecute = (__lam0: Float) -> __anon_29089(__ClosureCtx_14545.Ctx(this, inf2), __lam0);
+        this.spinSkill.dynOnExecute = function(__lam0: Float): Void { __anon_29089(__ClosureCtx_14545.Ctx(this, inf2), __lam0); };
         this.spinSkill.dynOnInterrupt = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd2: tool.Cooldown;
@@ -2597,7 +2597,7 @@ class Collector extends en.mob.Boss {
         this.cancelVelocities();
         return;
     };
-        this.laserBeamSkill.dynOnInterrupt = (_arg) -> this.endLaserBeamPhase(true);
+        this.laserBeamSkill.dynOnInterrupt = function(_arg): Void { this.endLaserBeamPhase(true); };
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("fireWalls");
         var announced3: Array<Bool> = [false];
         this.fireWallsSkill = super.createOldSkill("fireWalls", null);
@@ -2760,13 +2760,13 @@ class Collector extends en.mob.Boss {
         eb[0].sprScaleX = eb[0].sprScaleY = 0.0;
         return;
     };
-        this.energyBallSkill.dynOnCharging = (__lam0: Float) -> __anon_29118(__ClosureCtx_14543.Ctx(this, eb), __lam0);
+        this.energyBallSkill.dynOnCharging = function(__lam0: Float): Void { __anon_29118(__ClosureCtx_14543.Ctx(this, eb), __lam0); };
         this.energyBallSkill.dynOnExecute = (this_) -> {
         eb[0].launchTo(this.nemesisTarget);
         this.energyBallSkill.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        this.energyBallSkill.dynOnInterrupt = (_arg) -> eb[0].destroy();
+        this.energyBallSkill.dynOnInterrupt = function(_arg): Void { eb[0].destroy(); };
         inf5 = super.getOldSkillInfos("switchRoom");
         var announced: Bool = false;
         this.switchRoomSkill = super.createOldSkill("switchRoom", null);

@@ -736,8 +736,8 @@ class FlyingSword extends en.Pet {
         this.dir = var65;
         return;
     };
-        attack.dynOnCharging = (__lam0: Float) -> __anon_30363(__ClosureCtx_15583.Ctx(attack, newX, newY, this), __lam0);
-        attack.dynOnExecute = (__lam0: Float) -> __anon_30364(__ClosureCtx_15585.Ctx(info, indexStrike, attack, attackLengthS, this), __lam0);
+        attack.dynOnCharging = function(__lam0: Float): Void { __anon_30363(__ClosureCtx_15583.Ctx(attack, newX, newY, this), __lam0); };
+        attack.dynOnExecute = function(__lam0: Float): Void { __anon_30364(__ClosureCtx_15585.Ctx(info, indexStrike, attack, attackLengthS, this), __lam0); };
         attack.dynOnInterrupt = function(_arg: Float) {
         this.spr.get_anim().stopWithStateAnims();
         this.unlockAi();

@@ -231,7 +231,7 @@ class TimeKeeperBot extends en.Mob {
         this.dash.setTimers(this.dashInf.charge, this.dashInf.coolDown, null);
         this.dash.useSoundsFromMob(this.dashInf);
         this.dash.hitFrame = this.dashInf.hitFrame;
-        this.dash.dynOnChargeStart = () -> __anon_28849(__ClosureCtx_14269.Ctx(distance, this));
+        this.dash.dynOnChargeStart = function(): Void { __anon_28849(__ClosureCtx_14269.Ctx(distance, this)); };
         this.dash.dynOnCharging = (this_) -> {
         var lMap2: LevelMap;
         var var51: Int;
@@ -264,9 +264,9 @@ class TimeKeeperBot extends en.Mob {
         fx2.timeKeeperDash(var25 * 24.0, var38, (var40 + (var16 ? 3 : 0)) * 24.0, this.dir, this_, 15637265);
         return;
     };
-        this.dash.dynOnChargeComplete = () -> this.dash.playReleaseSfx(null, null, false, 0.0, null);
-        this.dash.dynOnExecute = (__lam0: Float) -> __anon_28852(__ClosureCtx_14269.Ctx(distance, this), __lam0);
-        this.dash.dynOnInterrupt = (_arg) -> this.endDash(true);
+        this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null, false, 0.0, null); };
+        this.dash.dynOnExecute = function(__lam0: Float): Void { __anon_28852(__ClosureCtx_14269.Ctx(distance, this), __lam0); };
+        this.dash.dynOnInterrupt = function(_arg): Void { this.endDash(true); };
         this.smokebombInf = super.getOldSkillInfos("smokeBomb");
         this.smokebomb = super.createOldSkill("smokeBomb", null);
         this.smokebomb.setTimers(this.smokebombInf.charge, this.smokebombInf.coolDown, null);

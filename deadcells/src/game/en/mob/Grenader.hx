@@ -290,7 +290,7 @@ class Grenader extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnCharging = (__lam0: Float) -> __anon_28002(__ClosureCtx_13100.Ctx(tLocked, atk, this, var7, var4), __lam0);
+        atk.dynOnCharging = function(__lam0: Float): Void { __anon_28002(__ClosureCtx_13100.Ctx(tLocked, atk, this, var7, var4), __lam0); };
         atk.dynOnAnnounce = () -> {
         var var1: Array<Dynamic> = tLocked;
         var1[0] = true;
@@ -301,7 +301,7 @@ class Grenader extends en.Mob {
         this.dir = var31;
         return;
     };
-        atk.dynOnAttackAnim = () -> __anon_28004(__ClosureCtx_13105.Ctx(atk, this));
+        atk.dynOnAttackAnim = function(): Void { __anon_28004(__ClosureCtx_13105.Ctx(atk, this)); };
         atk.dynOnExecute = (this_) -> {
         var cdInst: tool.Cooldown.CdInst;
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);

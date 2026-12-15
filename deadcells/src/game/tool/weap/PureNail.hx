@@ -19,7 +19,7 @@ class PureNail extends tool.Cooldown.Weapon {
             this.hitObjectSounds.push(hxd.Res.load(cinf.props.hitFx).toSound());
         }
         for (s in this.skills) {
-            s.dynOnCharging = (_arg) -> this.owner.cancelSkillControlLock();
+            s.dynOnCharging = function(_arg): Void { this.owner.cancelSkillControlLock(); };
             s.lockControlsAfterUseS = 0.0;
         }
     }

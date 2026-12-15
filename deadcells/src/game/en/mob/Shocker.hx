@@ -148,7 +148,7 @@ class Shocker extends en.Mob {
         this.setGlowColor(var142, null, null, null);
         return;
     };
-        atk.dynOnExecute = (__lam0: Float) -> __anon_28692(__ClosureCtx_14046.Ctx(inf, atk, this), __lam0);
+        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28692(__ClosureCtx_14046.Ctx(inf, atk, this), __lam0); };
         this.hitArea = new tool.Area(cast(inf.props.distance, Float) * 24.0, null);
         this.hitArea.setRelativePos(this, 0.0, 0.0);
     }

@@ -465,8 +465,8 @@ class BoneThrower extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnCharging = (__lam0: Float) -> __anon_27569(__ClosureCtx_12511.Ctx(tLocked, atk, this, var7, var4), __lam0);
-        atk.dynOnAnnounce = () -> tLocked[0] = true;
+        atk.dynOnCharging = function(__lam0: Float): Void { __anon_27569(__ClosureCtx_12511.Ctx(tLocked, atk, this, var7, var4), __lam0); };
+        atk.dynOnAnnounce = function(): Void { tLocked[0] = true; };
         atk.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
