@@ -598,7 +598,7 @@ class Cannon extends en.active.Turret {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.affects[37].length <= 0) {
-            this.parent.setAffectS(51, 0.1, 0.0, null);
+            this.parent.setAffectS(51, 0.1);
         }
     }
 

@@ -723,7 +723,7 @@ class Orb extends en.Bullet {
                             var360 = false;
                         }
                         if (!var360) {
-                            e1.setAffectS(8, 0.5, 0.0, null);
+                            e1.setAffectS(8, 0.5);
                         }
                     }
                 }

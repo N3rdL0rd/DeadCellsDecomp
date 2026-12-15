@@ -901,7 +901,7 @@ class TreasureChest extends en.Interactive {
                         }
                         zombie = new en.mob.Zombie(var305, cx3, var309, mobDmgTier3, var315.mobLifeTier);
                         zombie.init();
-                        zombie.setAffectS(8, 0.3 + Math.random() * 0.10000000000000003, 0.0, null);
+                        zombie.setAffectS(8, 0.3 + Math.random() * 0.10000000000000003);
                         zombie.dx = (0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
                         zombie.dy = -(0.3 + Math.random() * 0.10000000000000003);
                         zombie.addThreat(this._level.game.hero, 9999.0);

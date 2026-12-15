@@ -31,7 +31,7 @@ class HauntedArmor extends en.Mob {
         this.canWakeUp = canWakeUp;
         this.awaken = false;
         super.set_targetable(false);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this.hei = 72.0;
     }
 
@@ -97,7 +97,7 @@ class HauntedArmor extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/HauntedArmor0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("statuePose", 6, null, () -> !this.awaken, true, null);
+        this.spr.get_anim().registerStateAnim("statuePose", 6, null, () -> !this.awaken);
         this.spr.get_anim().registerStateAnim("fall", 4, null, function(): Bool {
         var get2: LevelMap;
         var var24: LevelMap;
@@ -169,8 +169,8 @@ class HauntedArmor extends en.Mob {
             var18 = false;
         }
         return !var18;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 3, null, () -> this.affects[8].length > 0, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 3, null, () -> this.affects[8].length > 0);
         this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -245,15 +245,15 @@ class HauntedArmor extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 1, null, function(): Bool {
         if (this.shouldRun()) {
             return this.isWalking();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("statuePose", "idle", "statueToIdle", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunToIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "walk", "idleToWalk", null, null, null);

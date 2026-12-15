@@ -75,7 +75,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
 
     public override function init(): Void {
         super.init();
-        this.setAffectS(64, 99999.0, 0.0, null);
+        this.setAffectS(64, 99999.0);
     }
 
     public override function registerToManager(): Void {
@@ -173,9 +173,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
             return !this.onWall;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
         this.spr.get_anim().registerStateAnim("rise", 8, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -250,14 +250,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 4, null, function(): Bool {
         if (this.isWalking()) {
             return !this.dashPhase;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.dashPhase, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.dashPhase);
         var anim: AnimManager = this.spr.get_anim();
         var var39: Array<String> = ["idle"];
         var var118_src = ["land"];
@@ -2245,9 +2245,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         super.cancelVelocities();
         super.setPosCase(this.cx + this.dir, this.cy, null, null);
-        this.setAffectS(27, 99999.0, 0.0, null);
-        this.setAffectS(80, 99999.0, 0.0, null);
-        this.setAffectS(76, 99999.0, 0.0, null);
+        this.setAffectS(27, 99999.0);
+        this.setAffectS(80, 99999.0);
+        this.setAffectS(76, 99999.0);
         Boot.ME.slowMo(1.5, 0.3, true, false);
         super.enableRepelling();
         super.enableAllPhysics();

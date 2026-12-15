@@ -40,14 +40,14 @@ class Fisherfish extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/fisherman.atlas"), "fishermanScavengeFood/fishermanScavFood_idle", 0.5, 0.8074, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkright", 2, 0.2, () -> this.cd.fastCheck.exists(228589568), true, null);
+        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkright", 2, 0.2, () -> this.cd.fastCheck.exists(228589568));
         this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkleft", 3, 0.2, function(): Bool {
         if (this.cd.fastCheck.exists(228589568)) {
             return this.headFlip;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_idle", 0, 0.2, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_idle", 0, 0.2, null);
         var map2: LevelMap = this._level.map;
         var var55: Int = this.cx - 3;
         var cy2: Int = this.cy;

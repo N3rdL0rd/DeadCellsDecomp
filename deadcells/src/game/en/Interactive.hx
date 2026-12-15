@@ -14,8 +14,8 @@ class Interactive extends Entity {
         this.baseWeight = 0.0;
         this.triggerability = Triggerability.Never;
         this.triggerId = null;
-        this.setAffectS(21, 99999.0, 0.0, null);
-        this.setAffectS(18, 99999.0, 0.0, null);
+        this.setAffectS(21, 99999.0);
+        this.setAffectS(18, 99999.0);
         this.colLayer = 4;
     }
 

@@ -42,7 +42,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         var var40: Null<Int>;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/collector.atlas"), "npcCollectorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("npcCollectorIdle", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("npcCollectorIdle", 0, 0.2, null);
         super.createConfLight("Collector");
         var userStory: tool.StoryManager = this._level.game.user.story;
         if (userStory.counters.exists("kickedBackByBerserk")) {

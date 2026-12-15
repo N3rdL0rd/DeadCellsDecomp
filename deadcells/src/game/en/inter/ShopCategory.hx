@@ -23,7 +23,7 @@ class ShopCategory extends en.Interactive {
         this.frict = 0.7;
         this.hei = 38.400000000000006;
         this.baseWeight = 0.0;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
     }
 
     public override function initGfx(): Void {
@@ -34,7 +34,7 @@ class ShopCategory extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
         if (this.cat == null) {
-            t = Assets.gameElements.getTile("shopCatReroll", 0, 0.0, 0.0, null);
+            t = Assets.gameElements.getTile("shopCatReroll", 0, (null : libs.heaps.slib.TileFlipMode));
         } else {
             var var59: String = this.cat;
             switch (var59) {

@@ -59,7 +59,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         var eRawTile2: h2d.Tile;
         var eRawTile3: h2d.Tile;
         var var163: Float;
-        var var49: Float = this.radius / Assets.gameElements.getTile("chain", 0, 0.0, 0.0, null).width;
+        var var49: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
         if (var49 > 0.0) {
             var var52: Int = Std.int(var49 + 0.5);
             var14 = (var52 < var49 ? var52 + 1 : var52);

@@ -46,9 +46,9 @@ class IntroduceAmazonBrutal extends GameCinematic {
         if (this.servante != null && this.servante.didIntroduce == false) {
             this.servante.didIntroduce = true;
             this.cm.__beginNewQueue();
-            this.cm.__add(() -> this.servante.setAffectS(27, 99999.0, 0.0, null), 0, null);
-            this.cm.__add(() -> this.servante.setAffectS(25, 99999.0, 0.0, null), 0, null);
-            this.cm.__add(() -> this.servante.setAffectS(5, 99999.0, 0.0, null), 0, null);
+            this.cm.__add(() -> this.servante.setAffectS(27, 99999.0), 0, null);
+            this.cm.__add(() -> this.servante.setAffectS(25, 99999.0), 0, null);
+            this.cm.__add(() -> this.servante.setAffectS(5, 99999.0), 0, null);
             this.cm.__add(() -> this.servante.manager.inFightAmazon = 0, 0, null);
             this.cm.__add(() -> HUD.ME.hide(null), 0, null);
             this.cm.__add(() -> this.servante.spr.get_anim().play("sit", null, null).loop(null), 0, null);

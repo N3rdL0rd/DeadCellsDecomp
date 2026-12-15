@@ -76,9 +76,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.teleportPhase = false;
         super(lvl, x, y, "AmazonSurvival", dmgTier, lifeTier, reveal);
         this.animTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/Servante_tracks.json", hxd.res.Resource));
-        super.setAffectS(27, 99999.0, 0.0, null);
-        super.setAffectS(25, 99999.0, 0.0, null);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(27, 99999.0);
+        super.setAffectS(25, 99999.0);
+        super.setAffectS(5, 99999.0);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -249,7 +249,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             return !this.cd.fastCheck.exists(-1698693120);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerTransition("land", "walk", "rise", null, null, null);
     }
 
@@ -370,7 +370,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var var59: (Void -> Void);
         var var97: Float;
         super.initSkills();
-        super.setAffectS(64, 99999.0, 0.0, null);
+        super.setAffectS(64, 99999.0);
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = this.teleportIf;
@@ -2487,10 +2487,10 @@ class AmazonSurvival extends en.mob.AmazonBase {
         teleportSkill.ignoreInterrupt = true;
         this.teleJump.interrupt();
         super.cancelVelocities();
-        super.setAffectS(5, 99999.0, 0.0, null);
-        super.setAffectS(27, 99999.0, 0.0, null);
-        super.setAffectS(80, 99999.0, 0.0, null);
-        super.setAffectS(76, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
+        super.setAffectS(27, 99999.0);
+        super.setAffectS(80, 99999.0);
+        super.setAffectS(76, 99999.0);
         var cd2: tool.Cooldown = this.cd;
         var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1044381696);
         if (get3 != null) {

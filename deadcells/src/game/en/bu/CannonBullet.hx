@@ -968,7 +968,7 @@ class CannonBullet extends en.Bullet {
                     weaponProps5 = this.weaponProps;
                     weaponPropsDuration = cast(this.weaponProps.duration, Float);
                     diminishingFactor = e1.getDiminishingFactor(14, 1, 3, null);
-                    e1.setAffectS(8, weaponPropsDuration * diminishingFactor, 0.0, null);
+                    e1.setAffectS(8, weaponPropsDuration * diminishingFactor);
                 }
             }
         }
@@ -1101,7 +1101,7 @@ class CannonBullet extends en.Bullet {
 
     public override function onTouchValidTarget(e: Entity): Void {
         super.onTouchValidTarget(e);
-        e.setAffectS(8, cast(this.weaponProps.duration, Float) * e.getDiminishingFactor(13, 1, 3, null), 0.0, null);
+        e.setAffectS(8, cast(this.weaponProps.duration, Float) * e.getDiminishingFactor(13, 1, 3, null));
         e.bump(this.dir * 0.3 * e.getDiminishingFactor(63, 10, 30, null), 0.0, null);
         this.explode(this, this.atk);
     }

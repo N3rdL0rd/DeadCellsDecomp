@@ -29,8 +29,8 @@ class Throne extends en.Interactive {
         super.initLife(100000.0, null);
         super.set_targetable(!this.kingIsDead());
         super.set_team(this._level.teamMob);
-        super.setAffectS(25, 99999.0, 0.0, null);
-        super.setAffectS(26, 99999.0, 0.0, null);
+        super.setAffectS(25, 99999.0);
+        super.setAffectS(26, 99999.0);
         super.disableAllPhysics();
     }
 
@@ -302,7 +302,7 @@ class Throne extends en.Interactive {
                 var77 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
             e.bump(var77 * 0.9, -0.1, null);
-            e.setAffectS(8, 1.0, 0.0, null);
+            e.setAffectS(8, 1.0);
             e.spr.get_anim().stopWithStateAnims();
         }
     }

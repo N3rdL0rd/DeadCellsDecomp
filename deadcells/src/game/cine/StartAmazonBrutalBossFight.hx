@@ -122,9 +122,9 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var167 = false;
         }
         if (var167) {
-            this.servanteSurvival.setAffectS(27, 99999.0, 0.0, null);
-            this.servanteSurvival.setAffectS(25, 99999.0, 0.0, null);
-            this.servanteSurvival.setAffectS(5, 99999.0, 0.0, null);
+            this.servanteSurvival.setAffectS(27, 99999.0);
+            this.servanteSurvival.setAffectS(25, 99999.0);
+            this.servanteSurvival.setAffectS(5, 99999.0);
             this.servanteSurvival.lookAt(hero);
             this.servanteSurvival.didIntroduce = true;
             var servanteSurvivalCd2: tool.Cooldown = this.servanteSurvival.cd;
@@ -209,9 +209,9 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var299 = false;
         }
         if (var299) {
-            this.servanteTactic.setAffectS(27, 99999.0, 0.0, null);
-            this.servanteTactic.setAffectS(25, 99999.0, 0.0, null);
-            this.servanteTactic.setAffectS(5, 99999.0, 0.0, null);
+            this.servanteTactic.setAffectS(27, 99999.0);
+            this.servanteTactic.setAffectS(25, 99999.0);
+            this.servanteTactic.setAffectS(5, 99999.0);
             this.servanteTactic.didIntroduce = true;
             var servanteTacticCd2: tool.Cooldown = this.servanteTactic.cd;
             var var328: Float = Math.ffloor(99999.0 * this.servanteTactic.cd.baseFps * 1000.0) / 1000.0;
@@ -295,9 +295,9 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var447 = false;
         }
         if (var447) {
-            this.servante.setAffectS(27, 99999.0, 0.0, null);
-            this.servante.setAffectS(25, 99999.0, 0.0, null);
-            this.servante.setAffectS(5, 99999.0, 0.0, null);
+            this.servante.setAffectS(27, 99999.0);
+            this.servante.setAffectS(25, 99999.0);
+            this.servante.setAffectS(5, 99999.0);
             this.servante.hasGravity = false;
             var servante5: en.mob.AmazonBase = this.servante;
             if (hero._level == null) {

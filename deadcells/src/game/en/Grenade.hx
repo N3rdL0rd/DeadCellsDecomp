@@ -114,7 +114,7 @@ class Grenade extends Entity {
             }
         }
         if (this.parent.affects[24].length > 0) {
-            super.setAffectS(24, this.parent.getHighestAffectDurationS(24), 0.0, null);
+            super.setAffectS(24, this.parent.getHighestAffectDurationS(24));
         }
         var cd4: tool.Cooldown = this.cd;
         var var196: Float = Math.ffloor(cast(timerS, Float) * this.cd.baseFps * 1000.0) / 1000.0;

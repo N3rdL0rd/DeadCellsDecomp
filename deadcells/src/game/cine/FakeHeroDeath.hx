@@ -234,7 +234,7 @@ class FakeHeroDeath extends GameCinematic {
                 }
             }
         }
-        this.hero.setAffectS(13, 99999.0, 0.0, null);
+        this.hero.setAffectS(13, 99999.0);
         if (this.queen != null && this.queen.spr != null) {
             var corpse2: en.HeroDeadCorpse = this.corpse;
             var var337: Int = (-this.hero.lastAtkData.dirSourceToTarget() >= 0 ? 1 : -1);
@@ -812,7 +812,7 @@ class FakeHeroDeath extends GameCinematic {
         while (i < n) {
             i++;
             var lifeS: Float = 0.15;
-            var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), (tracked.cx + tracked.xr) * 24.0 + rnd(0.0, 5.0, true) * sizeScale, (tracked.cy + tracked.yr) * 24.0 - tracked.hei * 0.5 + rnd(0.0, 5.0, true) * sizeScale, false, null);
+            var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), (tracked.cx + tracked.xr) * 24.0 + rnd(0.0, 5.0, true) * sizeScale, (tracked.cy + tracked.yr) * 24.0 - tracked.hei * 0.5 + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
             var pT: h2d.Tile = p.t;
             var width2: Int = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);

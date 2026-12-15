@@ -478,7 +478,7 @@ class Spikes extends en.LevelTrap {
         if (a.isSuccess()) {
             if (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower)) {
                 this.onHitHero();
-                e.setAffectS(8, 0.5, 0.0, null);
+                e.setAffectS(8, 0.5);
             }
             eCd = e.cd;
             var361 = Math.ffloor((cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps * 1000.0) / 1000.0;

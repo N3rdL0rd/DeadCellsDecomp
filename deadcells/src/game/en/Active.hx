@@ -383,7 +383,7 @@ class Active extends Entity {
         super.initLife(var154, null);
         this.activeCells = new haxe.ds.IntMap<en.Active.DeltaCell>();
         if (this.item != null && this.item.hasTag("NeedPower")) {
-            this.setAffectS(36, 99999.0, 0.0, null);
+            this.setAffectS(36, 99999.0);
         }
     }
 
@@ -2611,7 +2611,7 @@ class Active extends Entity {
                 }
                 if (var507 && e1.canBeHitBy(this)) {
                     inf4Props2 = inf4.props;
-                    e1.setAffectS(23, cast(inf4.props.duration, Float), 0.0, null);
+                    e1.setAffectS(23, cast(inf4.props.duration, Float));
                 }
             }
         }
@@ -2664,10 +2664,10 @@ class Active extends Entity {
         if (this.item != null) {
             if (this.affects[37].length <= 0) {
                 if (this.item.hasAffix("DeployedDmg")) {
-                    this.parent.setAffectS(52, 0.1, 0.0, null);
+                    this.parent.setAffectS(52, 0.1);
                 }
                 if (this.item.hasAffix("DeployedResist")) {
-                    this.parent.setAffectS(53, 0.1, 0.0, null);
+                    this.parent.setAffectS(53, 0.1);
                 }
             }
         }

@@ -794,7 +794,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         } else {
             var17 = this.giant.rightHand;
         }
-        var17.setAffectS(5, 99999.0, 0.0, null);
+        var17.setAffectS(5, 99999.0);
         return false;
     }
 

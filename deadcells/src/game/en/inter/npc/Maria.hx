@@ -52,8 +52,8 @@ class Maria extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/maria.atlas"), "mariaIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("mariaIdleFlip", 1, 0.2, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("mariaIdle", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("mariaIdleFlip", 1, 0.2, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("mariaIdle", 0, 0.2, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

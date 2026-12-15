@@ -27,7 +27,7 @@ class ChickenGrenade extends en.Grenade {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, null, null, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("chicken_egg", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("chicken_egg", 0, null, null);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -354,7 +354,7 @@ class ChickenGrenade extends en.Grenade {
                 }
                 e.bump(var197 * 0.07, -0.1, null);
                 var41 = 0.0;
-                e.setAffectS(129, stackTime, 0.0, null);
+                e.setAffectS(129, stackTime);
             }
         }
         this._level.fx.playAnimOld("FxEgg", (this.cx + this.xr - 0.35) * 24.0, (this.cy + this.yr - 2.4) * 24.0, 1, null, null, null);

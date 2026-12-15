@@ -85,7 +85,7 @@ class RotatingAxes extends en.LevelTrap {
         var var73: Float = Sys.time();
         this.secondLastTail.tailTime = var73 - 99.0;
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var var82: Float = this.radius / Assets.gameElements.getTile("stick", 0, 0.0, 0.0, null).width;
+        var var82: Float = this.radius / Assets.gameElements.getTile("stick", 0, (null : libs.heaps.slib.TileFlipMode)).width;
         if (var82 > 0.0) {
             var11 = Std.int(var82 + 0.5);
             var23 = (var11 < var82 ? var11 + 1 : var11);
@@ -174,7 +174,7 @@ class RotatingAxes extends en.LevelTrap {
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains0[i] = e;
         }
-        var var209: Float = this.radius / Assets.gameElements.getTile("stick", 0, 0.0, 0.0, null).width;
+        var var209: Float = this.radius / Assets.gameElements.getTile("stick", 0, (null : libs.heaps.slib.TileFlipMode)).width;
         if (var209 > 0.0) {
             var11 = Std.int(var209 + 0.5);
             var215 = (var11 < var209 ? var11 + 1 : var11);
@@ -640,7 +640,7 @@ class RotatingAxes extends en.LevelTrap {
             if (Std.is(e, en.Hero)) {
                 (cast e : en.Hero).cancelMainSkills(null);
             }
-            e.setAffectS(8, 0.15, 0.0, null);
+            e.setAffectS(8, 0.15);
             if (e == null) {
                 var163 = this.dir;
             } else {

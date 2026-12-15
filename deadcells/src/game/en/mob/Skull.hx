@@ -125,7 +125,7 @@ class Skull extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "skullIdle", 0.5, 0.5, Const.DP_FOREGROUND, true, null, null);
-        this.spr.get_anim().registerStateAnim("skullIdle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("skullIdle", 0, null, null);
         super.set_easeSpritePos(true);
     }
 
@@ -362,7 +362,7 @@ class Skull extends en.Mob {
         }
         if (!Std.is(e, en.Hero) || !this._level.game.hasCinematic()) {
             e.bump(cast(this.wallSkill.props.bump, Float) * this.dir, 0.0, null);
-            e.setAffectS(8, cast(this.wallSkill.props.stunTime, Float), 0.0, null);
+            e.setAffectS(8, cast(this.wallSkill.props.stunTime, Float));
         }
     }
 

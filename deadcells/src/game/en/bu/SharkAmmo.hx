@@ -96,7 +96,7 @@ class SharkAmmo extends en.loot.Ammo {
         var var6: Int = Const.DP_ROOM_MAIN;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "gnaw", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Shark_Weapon_Gnaw0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("gnaw", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("gnaw", 0, null, null);
     }
 
     public override function stickToEntity(b: en.Bullet, e: Entity): Void {
@@ -229,7 +229,7 @@ class SharkAmmo extends en.loot.Ammo {
                     }
                 }
             }
-            this.victim.setAffectS(15, duration, 0.0, null);
+            this.victim.setAffectS(15, duration);
             var dotDmg: Float = 0.0;
             if (this.hero != null) {
                 dotDmg = this.hero.getDoTValue(this.item, inf.props.dotDps, this.victim, null);

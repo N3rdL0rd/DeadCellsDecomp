@@ -15,7 +15,7 @@ class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, dmgTier, lifeTier);
         super.lockAiS(99999.0);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
@@ -190,7 +190,7 @@ class ThrowableMushroom extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         var var8: Float;
         var var7: Bool;
@@ -212,7 +212,7 @@ class ThrowableMushroom extends en.Mob {
             return true;
         }
         return var20.length > 0 && this.getHighestAffectDurationS(8) > 0.15;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get3: LevelMap;
         var var26: LevelMap;
@@ -287,19 +287,19 @@ class ThrowableMushroom extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.fastCheck.exists(134217728), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.fastCheck.exists(134217728));
         if (!this.fromBoss) {
-            this.spr.get_anim().registerStateAnim("shield2", 3, null, () -> this.cd.fastCheck.exists(203423744), true, null);
+            this.spr.get_anim().registerStateAnim("shield2", 3, null, () -> this.cd.fastCheck.exists(203423744));
         }
-        this.spr.get_anim().registerStateAnim("run", 2, 1.1, () -> this.isWalking() && this.laurelCalling != null, true, null);
+        this.spr.get_anim().registerStateAnim("run", 2, 1.1, () -> this.isWalking() && this.laurelCalling != null);
         this.spr.get_anim().registerStateAnim("walk", 1, 1.1, function(): Bool {
         if (this.isWalking()) {
             return !this.cd.fastCheck.exists(203423744);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
@@ -1171,7 +1171,7 @@ class ThrowableMushroom extends en.Mob {
                 }
                 this._level.fx.customMask(2142719, cast(var31, Float), 0.04, 0.1, 0.15000000000000002, null);
                 a.source.bump(-a.source.dir * 0.1, -0.3, null);
-                a.source.setAffectS(8, 0.25, 0.0, null);
+                a.source.setAffectS(8, 0.25);
             }
         }
     }
@@ -2769,7 +2769,7 @@ class ThrowableMushroom extends en.Mob {
         super.removeAllAffects(23);
         super.removeAllAffects(96);
         super.removeAllAffects(97);
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
     }
 
     public function startLaunch(): Void {

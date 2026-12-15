@@ -174,7 +174,7 @@ class SewerTtcl extends en.Mob {
             super.removeAllAffects(23);
             super.removeAllAffects(8);
             super.removeAllAffects(15);
-            super.setAffectS(5, 99999.0, 0.0, null);
+            super.setAffectS(5, 99999.0);
             super.removeAllAffects(88);
         } else {
             var tw3: Tweenie = this.tw;
@@ -379,7 +379,7 @@ class SewerTtcl extends en.Mob {
         var var51: String = "groundTentacleIdle" + this.idLevel;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, var51, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null, true, null);
+        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -946,7 +946,7 @@ class SewerTtcl extends en.Mob {
         var var218: String = "groundTentacleIdle" + this.idLevel;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, var218, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null, true, null);
+        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;

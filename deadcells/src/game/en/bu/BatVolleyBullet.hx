@@ -150,7 +150,7 @@ class BatVolleyBullet extends en.Bullet {
             return !this.destroyed;
         }
         return false;
-    }, true, null);
+    });
         this.sprScaleX = this.sprScaleY = 1.0;
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> this.spr.alpha;

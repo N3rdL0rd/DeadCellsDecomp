@@ -32,7 +32,7 @@ class TrainingArmoryButton extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
     }
 
     public override function postUpdate(): Void {

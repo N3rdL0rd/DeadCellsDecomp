@@ -32,8 +32,8 @@ class VaniaTorch extends Entity {
         super.set_targetable(true);
         this.hasEntityTouchChecks = false;
         super.disableAllPhysics();
-        super.setAffectS(25, 99999.0, 0.0, null);
-        super.setAffectS(80, 99999.0, 0.0, null);
+        super.setAffectS(25, 99999.0);
+        super.setAffectS(80, 99999.0);
         super.setAffectResist(8, 1.0);
         var customIdElements: Array<String> = customId.split("_");
         if (customIdElements.length >= 2) {

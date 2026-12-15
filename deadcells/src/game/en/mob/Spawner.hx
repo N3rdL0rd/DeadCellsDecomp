@@ -51,7 +51,7 @@ class Spawner extends en.Mob {
         super.initGfx();
         super.initSprite(Assets.gameElements, "spawnerCenter", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         super.disableBar();
-        this.spr.get_anim().registerStateAnim("spawnerCenter", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("spawnerCenter", 0, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "meatPile", 0, null);
         if (null != null) {

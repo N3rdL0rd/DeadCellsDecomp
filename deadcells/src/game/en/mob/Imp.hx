@@ -20,7 +20,7 @@ class Imp extends en.Mob {
         this.hei = 44.400000000000006;
         this.radius = 18.240000000000002;
         this.isAlwaysUpdated = true;
-        this.setAffectS(64, 99999.0, 0.0, null);
+        this.setAffectS(64, 99999.0);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         if (this._infos == null) {
@@ -58,9 +58,9 @@ class Imp extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Imp0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("Jump", 11, null, () -> this.isFalling(), true, null);
-        this.spr.get_anim().registerStateAnim("Run", 4, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("Idle", 0, null, () -> true, true, null);
+        this.spr.get_anim().registerStateAnim("Jump", 11, null, () -> this.isFalling());
+        this.spr.get_anim().registerStateAnim("Run", 4, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("Idle", 0, null, () -> true);
         var var53: Float = Math.random() * 0.09999999999999998;
         this.sprScaleX = this.sprScaleY = 0.9 + var53;
         this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);

@@ -844,7 +844,7 @@ class ShieldPylon extends en.Interactive {
             var703 = false;
         }
         if (var703) {
-            this.shieldTarget.setAffectS(28, 0.2, 0.0, null);
+            this.shieldTarget.setAffectS(28, 0.2);
             var shieldTarget4: Entity = this.shieldTarget;
             var shieldTarget5: Entity = this.shieldTarget;
             var fx2: Fx = this._level.fx;

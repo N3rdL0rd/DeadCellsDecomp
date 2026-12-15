@@ -80,7 +80,7 @@ class TriggerTrap extends en.LevelTrap {
         var var170: Float;
         super.initGfx();
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var var57: Float = this.radius / Assets.gameElements.getTile("chain", 0, 0.0, 0.0, null).width;
+        var var57: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
         if (var57 > 0.0) {
             var8 = Std.int(var57 + 0.5);
             var21 = (var8 < var57 ? var8 + 1 : var8);
@@ -443,7 +443,7 @@ class TriggerTrap extends en.LevelTrap {
                             this.hitFx();
                             hero.cancelVelocities();
                             hero.cancelMainSkills(null);
-                            hero.setAffectS(8, 0.15, 0.0, null);
+                            hero.setAffectS(8, 0.15);
                             hero.bump(-dir * (cast 3), -0.25, null);
                             Boot.ME.slowMo(0.4, 0.3, null, null);
                             cd2 = this.cd;
@@ -512,10 +512,10 @@ class TriggerTrap extends en.LevelTrap {
                                 dir = (this.isFromRightSide() ? -1 : 1);
                                 this.hitFx();
                                 mob.cancelVelocities();
-                                mob.setAffectS(17, 3.0, 0.0, null);
-                                mob.setAffectS(65, 5.0, 0.0, null);
+                                mob.setAffectS(17, 3.0);
+                                mob.setAffectS(65, 5.0);
                                 mob.setAffectS(104, 0.66, cast 10, null);
-                                mob.setAffectS(8, 0.5, 0.0, null);
+                                mob.setAffectS(8, 0.5);
                                 mob.bump(-dir * (cast 3), -0.25, null);
                                 cd3 = this.cd;
                                 var412 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;

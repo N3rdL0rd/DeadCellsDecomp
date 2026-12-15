@@ -108,8 +108,8 @@ class DoomBringer extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -266,8 +266,8 @@ class DoomBringer extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var29: Array<String> = ["idle", "walk"];
         var var85: Null<Float> = 0.5;

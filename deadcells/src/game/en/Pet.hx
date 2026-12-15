@@ -44,7 +44,7 @@ class Pet extends Entity {
                 e.destroy();
             }
         }
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(73, 99999.0);
         this.canBePet = false;
         this.needsLongPress = true;
     }

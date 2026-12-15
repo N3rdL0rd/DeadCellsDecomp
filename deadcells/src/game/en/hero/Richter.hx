@@ -102,7 +102,7 @@ class Richter extends en.Hero {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "idle", 0.5, 0.5, var9, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beheadedRichterROB0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.blendMode = h2d.BlendMode.None;
-        this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0, true, null);
+        this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
         this.spr.get_anim().registerStateAnim("richterMode_tackle_end", 15, 0.6, function(): Bool {
         var var16: LevelMap;
         if (this.affects[3].length > 0 && this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("richterMode_tackle_end") : LibGroup).anim.length / 60.0 * 0.5) {
@@ -117,8 +117,8 @@ class Richter extends en.Hero {
         var arg0Cx: Int = this.cx;
         var arg0Cy: Int = this.cy;
         return !(arg0Cx >= 0 && arg0Cx < var16.wid && arg0Cy >= 0 && arg0Cy < var16.hei && var16.collisions[arg0Cx + arg0Cy * var16.wid] & 64 != 0);
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("richterMode_tackle_loop", 12, null, () -> this.affects[3].length > 0, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("richterMode_tackle_loop", 12, null, () -> this.affects[3].length > 0);
         this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
         var var8: LevelMap;
         var var33: LevelMap;
@@ -199,7 +199,7 @@ class Richter extends en.Hero {
             return !this.cd.fastCheck.exists(734003200);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
         var var8: LevelMap;
         var var32: LevelMap;
@@ -275,7 +275,7 @@ class Richter extends en.Hero {
             return false;
         }
         return !var22;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
         var var3: Bool;
         if (this.collisionMode == CollisionMode.Pully) {
@@ -284,8 +284,8 @@ class Richter extends en.Hero {
             return false;
         }
         return !var3;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
         var var2: LevelMap;
         var var27: LevelMap;
@@ -362,7 +362,7 @@ class Richter extends en.Hero {
             }
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("crouch", 5, null, function(): Bool {
         var var13: Array<Dynamic>;
         if (this.affects[3].length <= 0) {
@@ -371,7 +371,7 @@ class Richter extends en.Hero {
             return true;
         }
         return var13.length > 0;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
         var var2: LevelMap;
         var var29: LevelMap;
@@ -453,7 +453,7 @@ class Richter extends en.Hero {
             return this.cd.fastCheck.exists(222298112);
         }
         return false;
-    }, true, null);
+    });
         var id: String = null;
         for (id_it in this.runAnims) {
             id = id_it;
@@ -909,7 +909,7 @@ class Richter extends en.Hero {
             return this._level.game.hasCinematic();
         }
         return true;
-    }, true, null);
+    });
         }
         this.spr.get_anim().registerStateAnim("wallRun", 3, 1.5, function(): Bool {
         var var8: Float;
@@ -920,10 +920,10 @@ class Richter extends en.Hero {
             return false;
         }
         return var8 >= 0.1;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab, true, null);
-        this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase, true, null);
-        this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
+        this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
+        this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
         this.spr.get_anim().registerStateAnim("headPopLoop", 1, null, function(): Bool {
         var var2: LevelMap;
         var var27: LevelMap;
@@ -995,8 +995,8 @@ class Richter extends en.Hero {
             var18 = false;
         }
         return var18 && (pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<Dynamic>).length > 0;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("richterMode_tackle_loop", "crouch", "endDashCrouch", null, null, null);
         this.spr.get_anim().registerTransition("richterMode_tackle_loop", "idle", "endDashCrouch", null, null, null);
         this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
@@ -1398,7 +1398,7 @@ class Richter extends en.Hero {
 
     public override function landStun(sec: Float, stun: Bool): Void {
         var cdInst: tool.Cooldown.CdInst;
-        super.setAffectS(0, 0.016666666666666666, 0.0, null);
+        super.setAffectS(0, 0.016666666666666666);
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);

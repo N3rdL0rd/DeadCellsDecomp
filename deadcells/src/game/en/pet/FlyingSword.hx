@@ -213,8 +213,8 @@ class FlyingSword extends en.Pet {
             return this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0) || this.isImpatient();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.target == null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.target == null);
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
@@ -2097,7 +2097,7 @@ class FlyingSword extends en.Pet {
                         var66 = this._baseInfCache;
                     }
                     props6 = var66.props;
-                    e1.setAffectS(126, cast(var66.props.duration, Float), 0.0, null);
+                    e1.setAffectS(126, cast(var66.props.duration, Float));
                 }
                 var cd2: tool.Cooldown = this.cd;
                 var cd3: tool.Cooldown = this.cd;

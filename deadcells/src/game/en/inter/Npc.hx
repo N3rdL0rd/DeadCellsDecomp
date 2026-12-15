@@ -35,7 +35,7 @@ class Npc extends en.Interactive {
         super.set_targetable(false);
         this.greetDistance = 7;
         super.disableAllPhysics();
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
     }
 
     public override function initSprite(lib: SpriteLib, group: String, xr: Null<Float> = 0.5, yr: Null<Float> = 1.0, layer: Null<Int>, lighted: Null<Bool> = false, depth: Null<Float>, nrmTex: h3d.mat.Texture): Void {

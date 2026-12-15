@@ -55,7 +55,7 @@ class BeholderTtcl extends en.Mob {
             super.removeAllAffects(23);
             super.removeAllAffects(8);
             super.removeAllAffects(15);
-            super.setAffectS(5, 99999.0, 0.0, null);
+            super.setAffectS(5, 99999.0);
             super.removeAllAffects(88);
         } else {
             super.setAffectResist(23, 0.0);
@@ -109,7 +109,7 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
                         super.removeAllAffects(15);
-                        super.setAffectS(5, 99999.0, 0.0, null);
+                        super.setAffectS(5, 99999.0);
                         super.removeAllAffects(88);
                     } else {
                         super.setAffectResist(23, 0.0);
@@ -174,7 +174,7 @@ class BeholderTtcl extends en.Mob {
                 var var117: String = "groundTentacleIdle" + this.idLevel;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 super.initSprite(get3, var117, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
-                this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null, true, null);
+                this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
                 this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
                 this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
             case "offGround":
@@ -185,7 +185,7 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
                         super.removeAllAffects(15);
-                        super.setAffectS(5, 99999.0, 0.0, null);
+                        super.setAffectS(5, 99999.0);
                         super.removeAllAffects(88);
                     } else {
                         super.setAffectResist(23, 0.0);
@@ -425,7 +425,7 @@ class BeholderTtcl extends en.Mob {
                     super.removeAllAffects(23);
                     super.removeAllAffects(8);
                     super.removeAllAffects(15);
-                    super.setAffectS(5, 99999.0, 0.0, null);
+                    super.setAffectS(5, 99999.0);
                     super.removeAllAffects(88);
                 } else {
                     super.setAffectResist(23, 0.0);
@@ -462,7 +462,7 @@ class BeholderTtcl extends en.Mob {
                     super.removeAllAffects(23);
                     super.removeAllAffects(8);
                     super.removeAllAffects(15);
-                    super.setAffectS(5, 99999.0, 0.0, null);
+                    super.setAffectS(5, 99999.0);
                     super.removeAllAffects(88);
                 } else {
                     super.setAffectResist(23, 0.0);
@@ -540,7 +540,7 @@ class BeholderTtcl extends en.Mob {
         var var50: String = "groundTentacleIdle" + this.idLevel;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, var50, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null, true, null);
+        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
         var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0, null);
@@ -624,7 +624,7 @@ class BeholderTtcl extends en.Mob {
                 this.removeAllAffects(23);
                 this.removeAllAffects(8);
                 this.removeAllAffects(15);
-                this.setAffectS(5, 99999.0, 0.0, null);
+                this.setAffectS(5, 99999.0);
                 this.removeAllAffects(88);
             } else {
                 this.setAffectResist(23, 0.0);
@@ -841,7 +841,7 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
                         super.removeAllAffects(15);
-                        super.setAffectS(5, 99999.0, 0.0, null);
+                        super.setAffectS(5, 99999.0);
                         super.removeAllAffects(88);
                     } else {
                         super.setAffectResist(23, 0.0);
@@ -885,7 +885,7 @@ class BeholderTtcl extends en.Mob {
                 super.removeAllAffects(23);
                 super.removeAllAffects(8);
                 super.removeAllAffects(15);
-                super.setAffectS(5, 99999.0, 0.0, null);
+                super.setAffectS(5, 99999.0);
                 super.removeAllAffects(88);
             } else {
                 super.setAffectResist(23, 0.0);
@@ -921,7 +921,7 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
                         super.removeAllAffects(15);
-                        super.setAffectS(5, 99999.0, 0.0, null);
+                        super.setAffectS(5, 99999.0);
                         super.removeAllAffects(88);
                     } else {
                         super.setAffectResist(23, 0.0);
@@ -1716,7 +1716,7 @@ class BeholderTtcl extends en.Mob {
             super.removeAllAffects(23);
             super.removeAllAffects(8);
             super.removeAllAffects(15);
-            super.setAffectS(5, 99999.0, 0.0, null);
+            super.setAffectS(5, 99999.0);
             super.removeAllAffects(88);
         } else {
             super.setAffectResist(23, 0.0);
@@ -1809,7 +1809,7 @@ class BeholderTtcl extends en.Mob {
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(23);
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(8);
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(15);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectS(5, 99999.0, 0.0, null);
+            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectS(5, 99999.0);
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(88);
         } else {
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectResist(23, 0.0);

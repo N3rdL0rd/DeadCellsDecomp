@@ -702,7 +702,7 @@ class ClockTower extends BiomeDisp {
             var65 = atlas.groups.get(var221);
         }
         for (var228 in var65.anim) {
-            var225.push(atlas.getTile(var221, var228, 0.0, 0.0, null));
+            var225.push(atlas.getTile(var221, var228, (null : libs.heaps.slib.TileFlipMode)));
         }
         var cloudTiles: Array<h2d.Tile> = var225;
         var cloudAvgArea: Float = 0.0;

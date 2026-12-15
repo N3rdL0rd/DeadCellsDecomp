@@ -53,9 +53,9 @@ class AspectMaster extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "merchantAspectsIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("MerchantAspectsNoPerkIdle", 2, 0.1, () -> this.locked, true, null);
-        this.spr.get_anim().registerStateAnim("merchantAspectsIdleFlip", 1, 0.2, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("merchantAspectsIdle", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("MerchantAspectsNoPerkIdle", 2, 0.1, () -> this.locked);
+        this.spr.get_anim().registerStateAnim("merchantAspectsIdleFlip", 1, 0.2, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("merchantAspectsIdle", 0, 0.2, null);
     }
 
     public override function onFocus(): Void {

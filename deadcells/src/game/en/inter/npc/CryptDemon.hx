@@ -57,8 +57,8 @@ class CryptDemon extends en.inter.Npc {
             (cast this.spr.addShader(glowShader) : GlowKey);
         }
         glowShader.setGlowDatas(colorsData);
-        this.spr.get_anim().registerStateAnim("cryptDemonFlip", 1, spd, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("cryptDemon", 0, spd, null, true, null);
+        this.spr.get_anim().registerStateAnim("cryptDemonFlip", 1, spd, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("cryptDemon", 0, spd, null);
         this.spr.get_anim().onEnterFrame = function(f: Int) {
         var pivot2: SpritePivot;
         var var50: LibGroup;

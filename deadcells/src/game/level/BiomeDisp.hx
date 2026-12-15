@@ -5939,9 +5939,9 @@ class BiomeDisp extends LevelDisp {
             var startsWith2: Bool = StringTools.startsWith(sprName, "override_");
             if (startsWith2) {
                 var level6: pr.Level = this.level;
-                t = this.level.slib.getTile(sprName, 0, 0.0, 0.0, null);
+                t = this.level.slib.getTile(sprName, 0, (null : libs.heaps.slib.TileFlipMode));
             } else {
-                t = Assets.common.getTile(sprName, 0, 0.0, 0.0, null);
+                t = Assets.common.getTile(sprName, 0, (null : libs.heaps.slib.TileFlipMode));
             }
             var var44: Int = m.width;
             var44 = m.width * 24;

@@ -110,8 +110,8 @@ class SmallBlacksmith extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "MerchantSmall2Idle", null, null, null, null, null, null);
-        this.spr.get_anim().registerStateAnim("MerchantSmall2IdleFlip", 1, 0.2, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("MerchantSmall2Idle", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("MerchantSmall2IdleFlip", 1, 0.2, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("MerchantSmall2Idle", 0, 0.2, null);
     }
 
     public override function onFocus(): Void {

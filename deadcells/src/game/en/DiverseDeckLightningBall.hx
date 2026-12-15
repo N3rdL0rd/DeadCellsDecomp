@@ -22,7 +22,7 @@ class DiverseDeckLightningBall extends Entity {
         this.hei = 16.799999999999997;
         this.radius = 16.32;
         super.set_team(this._level.teamHero);
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(73, 99999.0);
         this.isAlwaysUpdated = true;
         this.colLayer = 64;
     }
@@ -44,7 +44,7 @@ class DiverseDeckLightningBall extends Entity {
         super.initGfx();
         super.initSprite(Assets.fxWeapon, "fxOrbeSTS", 0.5, 0.5, Const.DP_FOREGROUND, false, null, null);
         super.set_easeSpritePos(true);
-        this.spr.get_anim().registerStateAnim("fxOrbeSTS", 0, cast 1, () -> true, true, null);
+        this.spr.get_anim().registerStateAnim("fxOrbeSTS", 0, cast 1, () -> true);
     }
 
     public override function get_targetSprPosY(): Float {

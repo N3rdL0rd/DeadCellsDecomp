@@ -12,9 +12,9 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         this.radius = 16.32;
         if (!revealImmediatly) {
             super.hide(1.5);
-            super.setAffectS(5, 99999.0, 0.0, null);
-            super.setAffectS(80, 99999.0, 0.0, null);
-            super.setAffectS(81, 99999.0, 0.0, null);
+            super.setAffectS(5, 99999.0);
+            super.setAffectS(80, 99999.0);
+            super.setAffectS(81, 99999.0);
         }
     }
 
@@ -120,7 +120,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         }
         this.parent = _necro;
         this.reveal();
-        super.setAffectS(79, 99999.0, 0.0, null);
+        super.setAffectS(79, 99999.0);
         super.setAttackTarget(_necro.aTarget);
         var fx2: Fx = this._level.fx;
         var var29: Float = _necro.cx + _necro.xr;

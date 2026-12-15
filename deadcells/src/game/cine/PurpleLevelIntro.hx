@@ -72,7 +72,7 @@ class PurpleLevelIntro extends GameCinematic {
         lvlNameTxt3.posChanged = true;
         lvlNameTxt3.y = var102 * 0.34;
         this.lvlNameTxt.alpha = 0.0;
-        this.triangle = new h2d.Bitmap(Assets.ui.getTile("PurpleTriangle", 0, 0.0, 0.0, null), null);
+        this.triangle = new h2d.Bitmap(Assets.ui.getTile("PurpleTriangle", 0, (null : libs.heaps.slib.TileFlipMode)), null);
         game.root.addChildAt(this.triangle, Const.ROOT_DP_MENU);
         var triangle2: h2d.Bitmap = this.triangle;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {

@@ -790,7 +790,7 @@ class LightningWall extends en.LevelTrap {
                         tool.atk.AttackUtils.hit(a, e);
                         if (a.isSuccess()) {
                             f = e.getDiminishingFactor(64, 1, 5, null);
-                            e.setAffectS(8, 0.2 * f, 0.0, null);
+                            e.setAffectS(8, 0.2 * f);
                             if (Std.is(e, en.Hero)) {
                                 (cast e : en.Hero).cancelMainSkills(null);
                                 (cast e : en.Hero).stopClimbing();

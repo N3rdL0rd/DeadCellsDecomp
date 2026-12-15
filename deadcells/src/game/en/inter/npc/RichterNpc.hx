@@ -106,10 +106,10 @@ class RichterNpc extends en.inter.Npc {
             return this.headFlip;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("npcRichterTalk", 2, 1.0, () -> this.cd.fastCheck.exists(228589568), true, null);
-        this.spr.get_anim().registerStateAnim("npcRichterFlip", 1, 1.0, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("npcRichter", 0, 1.0, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("npcRichterTalk", 2, 1.0, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("npcRichterFlip", 1, 1.0, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("npcRichter", 0, 1.0, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

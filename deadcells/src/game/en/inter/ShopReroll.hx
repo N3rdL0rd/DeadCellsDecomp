@@ -26,7 +26,7 @@ class ShopReroll extends en.Interactive {
         super.disableAllPhysics();
         this.hei = 38.400000000000006;
         this.needsLongPress = true;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(622854144);
@@ -63,7 +63,7 @@ class ShopReroll extends en.Interactive {
         super.setGlowColor(16416773, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
-        this.icon = new h2d.Bitmap(Assets.gameElements.getTile("shopCatReroll", 0, 0.0, 0.0, null), null);
+        this.icon = new h2d.Bitmap(Assets.gameElements.getTile("shopCatReroll", 0, (null : libs.heaps.slib.TileFlipMode)), null);
         this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_BACK);
         var iconTile: h2d.Tile = this.icon.tile;
         iconTile.dx = -Std.int(0.5 * iconTile.width);

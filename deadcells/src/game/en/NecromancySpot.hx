@@ -170,7 +170,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 radius1 = radius + rnd(0.0, 10.0, true);
                 px = x + Math.cos(a) * radius1;
                 py = y + Math.sin(a) * radius1;
-                p = fx.allocBg(fxDotWhite, px, py, false, null);
+                p = fx.allocBg(fxDotWhite, px, py, (null : { var __alloc: Int; }));
                 if (irnd(0, 1) == 0) {
                     var145 = colorParticles1;
                 } else {
@@ -207,7 +207,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 radius += rnd(0.0, 5.0, true);
                 px = x + Math.cos(a) * radius;
                 py = y + Math.sin(a) * radius;
-                p = fx.allocBg(fxLightning, px, py, false, null);
+                p = fx.allocBg(fxLightning, px, py, (null : { var __alloc: Int; }));
                 if (irnd(0, 1) == 0) {
                     var254 = colorParticles1;
                 } else {
@@ -364,8 +364,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             }
         }
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, 14305573, 1501552);
-        e.setAffectS(8, 0.5, 0.0, null);
-        e.setAffectS(79, 99999.0, 0.0, null);
+        e.setAffectS(8, 0.5);
+        e.setAffectS(79, 99999.0);
         e.parent = necromancerSource;
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
@@ -451,7 +451,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             y = fromY + sin(a) * d * ((1 + i) / n) + offY;
             for (j in 0...5) {
                 ang = atan2(ly - y, lx - x);
-                p = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), false, null);
+                p = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
                 c = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
                 var331 = 16777215 >>> 16;
                 var334 = c >>> 16;
@@ -633,7 +633,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 GRID = 24;
                 ratio = 1.0 - var101;
                 maxAlpha = 0.2 + 0.8 * ratio;
-                p = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), false, null);
+                p = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
                 var117 = 16777215 >>> 16;
                 var123 = var117 + ((color >>> 16) - var117) * 1.0;
                 p.r = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;

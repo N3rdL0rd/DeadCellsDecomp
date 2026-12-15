@@ -925,7 +925,7 @@ class Exit extends en.Interactive {
             this.close();
         }
         if (!this.locked && this.destLevel != null) {
-            super.setAffectS(31, 1.0, 0.0, null);
+            super.setAffectS(31, 1.0);
         }
         if (this.permanentLT != null) {
             this.permanentLT.offY = -40.0 * this._level.scroller.scaleY;

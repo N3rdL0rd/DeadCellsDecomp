@@ -816,7 +816,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 var random2: Float = Math.random();
                 e1.bump(var717, var739 * (0.2 + random2 * 0.09999999999999998), null);
                 if (a.isSuccess()) {
-                    e1.setAffectS(8, 1.0, 0.0, null);
+                    e1.setAffectS(8, 1.0);
                 }
             }
         }

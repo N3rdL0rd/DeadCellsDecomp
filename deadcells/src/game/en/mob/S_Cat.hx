@@ -73,8 +73,8 @@ class S_Cat extends en.pet.PetMob {
             item._itemData = dataItem.byId.get(var19);
         }
         this.maxDistFromParent = cast(item._itemData.props.distance, Float);
-        super.setAffectS(5, 99999.0, 0.0, null);
-        super.setAffectS(84, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
+        super.setAffectS(84, 99999.0);
         this.ignoreDetection = true;
         this.attached = false;
         this.canBePet = true;
@@ -128,8 +128,8 @@ class S_Cat extends en.pet.PetMob {
             return false;
         }
         return var7 / this.cd.baseFps >= 0.1;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("AtkSpecialLoop", 5, 1.5, () -> this.cd.fastCheck.exists(1203765248), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("AtkSpecialLoop", 5, 1.5, () -> this.cd.fastCheck.exists(1203765248));
         this.spr.get_anim().registerStateAnim("FallLocked", 3, 1.5, function(): Bool {
         var var4: LevelMap;
         var var26: LevelMap;
@@ -208,11 +208,11 @@ class S_Cat extends en.pet.PetMob {
             var70 = false;
         }
         return var70 && this.parent.dy > 0.0;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > this.baseMoveSpeedMul, true, null);
-        this.spr.get_anim().registerStateAnim("trot", 1, 1.1, () -> this.isWalking(), true, null);
-        this.spr.get_anim().registerStateAnim("Idle", 1, 1.1, () -> this.attached, true, null);
-        this.spr.get_anim().registerStateAnim("IdleGround", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > this.baseMoveSpeedMul);
+        this.spr.get_anim().registerStateAnim("trot", 1, 1.1, () -> this.isWalking());
+        this.spr.get_anim().registerStateAnim("Idle", 1, 1.1, () -> this.attached);
+        this.spr.get_anim().registerStateAnim("IdleGround", 0, null, null);
         this.spr.get_anim().registerTransition("trot", "run", "TrottoRun", null, null, null);
     }
 

@@ -36,7 +36,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.hei = 24.0;
         this.radius = 16.32;
         super.set_team(this._level.teamHero);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this._level.lAudio.playEventOn(this.getUseSound(), this, null, null, null);
         this.canBePet = true;
     }
@@ -73,7 +73,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             return false;
         }
         return var7 / this.cd.baseFps >= 0.1;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get3: LevelMap;
         var var26: LevelMap;
@@ -151,7 +151,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         var var8: Float;
         var var7: Bool;
@@ -173,7 +173,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             return true;
         }
         return var20.length > 0 && this.getHighestAffectDurationS(8) > 0.15;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get3: LevelMap;
         var var26: LevelMap;
@@ -248,10 +248,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.fastCheck.exists(134217728), true, null);
-        this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking(), true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.fastCheck.exists(134217728));
+        this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking());
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
@@ -2326,7 +2326,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     factor = e.getDiminishingFactor(58, 1, 3, null);
                     nnFactor = Math.max(0.25, factor);
                     e.bump(cast(this.chargingSkillInf.props.x, Float) * this.dir * nnFactor, cast(this.chargingSkillInf.props.y, Float) * nnFactor, null);
-                    e.setAffectS(8, factor * 0.5, 0.0, null);
+                    e.setAffectS(8, factor * 0.5);
                     propsPower2 = this.chargingSkillInf.props.power2;
                     if (propsPower2 == null) {
                         var106 = 0.0;

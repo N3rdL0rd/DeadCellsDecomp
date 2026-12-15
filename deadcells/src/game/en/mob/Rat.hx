@@ -114,8 +114,8 @@ class Rat extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -190,13 +190,13 @@ class Rat extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         var anim: AnimManager = this.spr.get_anim();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        anim.registerStateAnim("run", 1, this._infos.props.walkAnimSpeed, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        anim.registerStateAnim("run", 1, this._infos.props.walkAnimSpeed, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim2: AnimManager = this.spr.get_anim();

@@ -297,7 +297,7 @@ class Decoy extends en.Mob {
             }
             item3._itemData = dataItem2.byId.get(var31);
         }
-        owner.setAffectS(48, cast(item3._itemData.props.duration, Float), 0.0, null);
+        owner.setAffectS(48, cast(item3._itemData.props.duration, Float));
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_dummy_pop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 7928) : Array<en.mob.Decoy>)) {
             if (e != this) {
@@ -1029,7 +1029,7 @@ class Decoy extends en.Mob {
             aSource3.bdx *= 0.3;
             var aSource4: Entity = a.source;
             aSource4.bdy *= 0.3;
-            a.source.setAffectS(8, 0.5 * a.source.getDiminishingFactor(55, 1, 5, null), 0.0, null);
+            a.source.setAffectS(8, 0.5 * a.source.getDiminishingFactor(55, 1, 5, null));
         }
         this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
     }
@@ -2180,7 +2180,7 @@ class Decoy extends en.Mob {
                     var977 = item8._itemData;
                     props4 = item8._itemData.props;
                     debuff2 = props4.debuff;
-                    e2.setAffectS(8, cast(props4.debuff, Float), 0.0, null);
+                    e2.setAffectS(8, cast(props4.debuff, Float));
                     hasHitSomething = true;
                 }
             }

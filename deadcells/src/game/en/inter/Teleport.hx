@@ -31,7 +31,7 @@ class Teleport extends en.Interactive {
         super(lvl, cx, cy);
         this.radius = 56.400000000000006;
         this.hei = 112.80000000000001;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         this.opened = false;
         this.broken = false;
         this.colLayer = 16;
@@ -41,7 +41,7 @@ class Teleport extends en.Interactive {
         var var28: LevelMap;
         var var35: Bool;
         super.initGfx();
-        var t: h2d.Tile = Assets.common.getTile("teleportAltar", 0, 0.0, 0.0, null);
+        var t: h2d.Tile = Assets.common.getTile("teleportAltar", 0, (null : libs.heaps.slib.TileFlipMode));
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(t.height);
         this._level.lDisp.groupGameplayProps.add(Std.int((this.cx + this.xr) * 24.0), Std.int((this.cy + this.yr) * 24.0), t);

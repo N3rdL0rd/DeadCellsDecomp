@@ -849,7 +849,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 var random2: Float = Math.random();
                 e1.bump(var717, var739 * (0.2 + random2 * 0.09999999999999998), null);
                 if (a.isSuccess()) {
-                    e1.setAffectS(8, 1.0, 0.0, null);
+                    e1.setAffectS(8, 1.0);
                 }
             }
         }
@@ -895,8 +895,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "doorBreaker", 0.5, 0.5, Const.DP_FOREGROUND, true, null, null);
-        this.spr.get_anim().registerStateAnim("doorBreakerSleep", 1, null, () -> !this.awake, true, null);
-        this.spr.get_anim().registerStateAnim("doorBreaker", 0, 0.5, null, true, null);
+        this.spr.get_anim().registerStateAnim("doorBreakerSleep", 1, null, () -> !this.awake);
+        this.spr.get_anim().registerStateAnim("doorBreaker", 0, 0.5, null);
     }
 
     public override function dropLoot(): Void {

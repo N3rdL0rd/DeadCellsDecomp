@@ -171,7 +171,7 @@ class BoilerRoom extends en.Mob {
                 tool.BoilerRoomNavigation.instance.setLevel(this._level);
             }
         }
-        super.setAffectS(64, 99999.0, 0.0, null);
+        super.setAffectS(64, 99999.0);
         this.updateIsInCeilingState();
         this.moveSounds = [(cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound) : hxd.res.Sound)];
     }
@@ -383,12 +383,12 @@ class BoilerRoom extends en.Mob {
         spr2.scaleX = var59;
         spr2.posChanged = true;
         spr2.scaleY = var59;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.moveBlocked(), true, null);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.moveBlocked());
         var anim: AnimManager = this.spr.get_anim();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        anim.registerStateAnim("idle", 0, this._infos.props.idleAnimSpeed, null, true, null);
+        anim.registerStateAnim("idle", 0, this._infos.props.idleAnimSpeed, null);
         this.spr.get_anim().registerTransition("idle", "stun", "idleToStun", null, null, null);
     }
 
@@ -467,7 +467,7 @@ class BoilerRoom extends en.Mob {
         tool.atk.AttackUtils.hit(attackData, inf);
         if (attackData.isSuccess()) {
             inf.bump(this.dir * cast(inf1.props.bump, Float), 0.1, null);
-            inf.setAffectS(8, cast(inf1.props.duration, Float), 0.0, null);
+            inf.setAffectS(8, cast(inf1.props.duration, Float));
         }
         return;
     };
@@ -7031,7 +7031,7 @@ class BoilerRoom extends en.Mob {
             var oneWayToDestroyCandidates2: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).oneWayToDestroyCandidates;
             oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
         }
-        (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).setAffectS(63, cast((switch (arg0) { case __ClosureCtx_12432.Ctx(_, __param): __param; }).props.duration, Float), 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).setAffectS(63, cast((switch (arg0) { case __ClosureCtx_12432.Ctx(_, __param): __param; }).props.duration, Float));
         (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).inCeiling = false;
     }
 

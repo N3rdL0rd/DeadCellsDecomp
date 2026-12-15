@@ -70,8 +70,8 @@ class Spawnling extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var arg0Dx: Float = this.dx;
         return (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) > 0.0;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
     public override function initSkills(): Void {

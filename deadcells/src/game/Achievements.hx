@@ -10,15 +10,15 @@ class Achievements {
         var tile: h2d.Tile;
         switch (id) {
             case FEAT_ENDGAME_BOSSRUNE_1:
-                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 1, 0.0, 0.0, null);
+                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 1, (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_2:
-                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 2, 0.0, 0.0, null);
+                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 2, (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_3:
-                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 3, 0.0, 0.0, null);
+                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 3, (null : libs.heaps.slib.TileFlipMode));
             case FEAT_ENDGAME_BOSSRUNE_4:
-                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 4, 0.0, 0.0, null);
+                tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 4, (null : libs.heaps.slib.TileFlipMode));
             default:
-                tile = Assets.achievements.getTile(Std.string(id), 0, 0.0, 0.0, null);
+                tile = Assets.achievements.getTile(Std.string(id), 0, (null : libs.heaps.slib.TileFlipMode));
         }
         pr.Game.ME.log.displayAchievements(Lang.getAchievementName(id), Lang.getAchievementDesc(id), tile);
     }

@@ -271,7 +271,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return true;
         }
         return var9.length > 0 && this.getHighestAffectDurationS(8) > 0.15;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
         var get2: LevelMap;
         var var29: LevelMap;
@@ -356,7 +356,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return true;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 1, cast 1, function(): Bool {
         var get2: LevelMap;
         var var27: LevelMap;
@@ -441,8 +441,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return true;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().onEnterFrame = function(f: Int) {
         var fx2: Fx;
         var anim2: AnimManager;
@@ -909,7 +909,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var hookHooked: Entity = this.hook.hooked;
             var var13: Int = Std.int(this.shootXHook() / 24.0);
             hookHooked.setPosCase(var13, this.cy, null, null);
-            this.hook.hooked.setAffectS(15, 1.5, 0.0, null);
+            this.hook.hooked.setAffectS(15, 1.5);
             this._level.fx.roots(this.hook.hooked, 1.5, 8186742, true);
         }
     };
@@ -922,7 +922,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var get3: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         inf.cancelVelocities();
-        inf.setAffectS(8, cast(inf1.props.stunTime, Float), 0.0, null);
+        inf.setAffectS(8, cast(inf1.props.stunTime, Float));
         inf.lookAt(this);
         var var32: String = GetText.inlineL113(Lang.t, "Viens par ici, toi !", null);
         var life2: Int = this.life;
@@ -2959,7 +2959,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (tct != null) {
             tct.clockIsBroken = true;
         }
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         super.lockAiS(99999.0);
         this.move.stop();
         Boot.ME.slowMo(1.5, 0.35, true, null);

@@ -20,8 +20,8 @@ class ScreamerSword extends Entity {
         this.inf = inf;
         super.disableAllPhysics(true);
         this.baseWeight = 0.0;
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
         super.set_team(this._level.teamMob);
         this.isAlwaysUpdated = true;
     }

@@ -2520,7 +2520,7 @@ class CursedChest extends en.Interactive {
                     }
                 }
             }
-            this._level.game.log.text(GetText.inlineL113(Lang.t, "Trésor maudit découvert", null), 16777215, Assets.ui.getTile("chestCurse", 0, 0.0, 0.0, null), 0.6);
+            this._level.game.log.text(GetText.inlineL113(Lang.t, "Trésor maudit découvert", null), 16777215, Assets.ui.getTile("chestCurse", 0, (null : libs.heaps.slib.TileFlipMode)), 0.6);
             if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                 new tool.vote.DoOrDont(GetText.inlineL113(Lang.t, "Un coffre maudit a été trouvé !", null));
             }

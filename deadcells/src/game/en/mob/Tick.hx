@@ -154,8 +154,8 @@ class Tick extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -230,9 +230,9 @@ class Tick extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "loadSlash1", "idleLoadSlash1", null, null, null);
@@ -256,8 +256,8 @@ class Tick extends en.Mob {
         var var41: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         this.sprScaleX = this.sprScaleY = var41 + 0.05;
         this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        super.setAffectS(34, 99999.0, 0.0, null);
-        super.setAffectS(8, 1.0, 0.0, null);
+        super.setAffectS(34, 99999.0);
+        super.setAffectS(8, 1.0);
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (enableBump) {
             if (this._team == null) {
@@ -268,7 +268,7 @@ class Tick extends en.Mob {
             }
             while (e.hasNext()) {
                 e1 = e.next();
-                e1.setAffectS(8, 0.35, 0.0, null);
+                e1.setAffectS(8, 0.35);
                 e1.bumpAwayFrom(this, 1.6, null);
             }
         }
@@ -407,7 +407,7 @@ class Tick extends en.Mob {
         }
         play2.stopOnLastFrame();
         this.lookAt(this.aTarget);
-        this.setAffectS(63, 99999.0, 0.0, null);
+        this.setAffectS(63, 99999.0);
         this._level.lAudio.playEvent(sfx, null, null, null);
         return;
     };

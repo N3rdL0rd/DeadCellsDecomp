@@ -67,7 +67,7 @@ class TriggeredDoor extends en.inter.Door {
         }
         if (var45.rType == "Collector") {
             super.initLife(Std.int(cast 2), null);
-            super.setAffectS(26, 99999.0, 0.0, null);
+            super.setAffectS(26, 99999.0);
             super.set_breakable(true);
             if (this._level == null) {
                 var63 = null;

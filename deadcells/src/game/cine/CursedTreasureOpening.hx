@@ -36,7 +36,7 @@ class CursedTreasureOpening extends GameCinematic {
         this.cm.__add(__anon_10386, 0, null);
         this.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
         this.cm.__add(() -> pr.Game.ME.curLevel.viewport.track(hero, null), 0, null);
-        this.cm.__add(() -> hero.setAffectS(5, 0.3, 0.0, null), 0, null);
+        this.cm.__add(() -> hero.setAffectS(5, 0.3), 0, null);
         this.cm.__add(() -> this.destroyed = true, 0, null);
     }
 

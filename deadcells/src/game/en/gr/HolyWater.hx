@@ -376,7 +376,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             this.throwOnCreate = false;
             this.visible = false;
             (cast this.parent : en.Hero).lockControlsS(0.8);
-            this.parent.setAffectS(28, 1.0, 0.0, null);
+            this.parent.setAffectS(28, 1.0);
             var play2: AnimManager = this.parent.spr.get_anim().play("carryItem", null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = 1.0;

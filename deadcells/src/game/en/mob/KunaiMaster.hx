@@ -34,7 +34,7 @@ class KunaiMaster extends en.Mob {
         this.radius = 24.0;
         this.count = 0;
         this.flewOnce = false;
-        super.setAffectS(48, 99999.0, 0.0, null);
+        super.setAffectS(48, 99999.0);
     }
 
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.KunaiMaster {
@@ -134,9 +134,9 @@ class KunaiMaster extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.25, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.25);
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -211,13 +211,13 @@ class KunaiMaster extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         var anim: AnimManager = this.spr.get_anim();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
         this.spr.get_anim().registerTransition("atkUp", "*", "atkUpIdle", null, null, null);
         this.spr.get_anim().registerTransition("atkDown", "*", "atkDownIdle", null, null, null);
@@ -1188,10 +1188,10 @@ class KunaiMaster extends en.Mob {
         super.onDamage(a);
         if (a.source != null && Std.is(a.source, en.Hero)) {
             var f: Float = super.getDiminishingFactor(60, 3, 10, null);
-            super.setAffectS(8, 0.45 * f, 0.0, null);
+            super.setAffectS(8, 0.45 * f);
             this.cancelChain();
         }
-        super.setAffectS(49, 3.5, 0.0, null);
+        super.setAffectS(49, 3.5);
     }
 
     public function shoot(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, ang: Float): Void {
@@ -1574,7 +1574,7 @@ class KunaiMaster extends en.Mob {
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
         if (Std.is(e, en.Hero)) {
-            super.setAffectS(49, 3.5, 0.0, null);
+            super.setAffectS(49, 3.5);
         }
     }
 

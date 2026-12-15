@@ -20,8 +20,8 @@ class PerfectDodgeCollision extends Entity {
         this.hei = hero.hei;
         this.radius = hero.radius;
         this.ignoreDetection = true;
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
         super.setAffectResist(8, 1.0);
         super.setAffectResist(46, 1.0);
         super.setAffectResist(9, 1.0);

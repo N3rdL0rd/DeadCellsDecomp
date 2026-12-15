@@ -98,7 +98,7 @@ class Bullet extends Entity {
         this.dy = Math.sin(ang) * 0.9 * cast(spd, Float);
         if (this.parent.affects[24].length > 0) {
             var highestAffectDurationS: Float = this.parent.getHighestAffectDurationS(24);
-            this.setAffectS(24, highestAffectDurationS, 0.0, null);
+            this.setAffectS(24, highestAffectDurationS);
         }
         if (this.parent.affects[48].length > 0) {
             if (this.parent.affects[123].length > 0) {

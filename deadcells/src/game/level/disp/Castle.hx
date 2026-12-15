@@ -1416,7 +1416,7 @@ class Castle extends BiomeDisp {
     public function renderBackground(): Void {
         var atlas: SpriteLib = this.level.slib;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, 0.0, 0.0, null), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
         e.posChanged = true;
         e.y = -1.0;
         var pVwid: Float = p.vwid;
@@ -1441,7 +1441,7 @@ class Castle extends BiomeDisp {
         p.x = 0.0;
         p.posChanged = true;
         p.y = pBounds3.yMax - pBounds3.yMin;
-        var t: h2d.Tile = atlas.getTile("bg/" + "linearGradientAlpha", 0, 0.0, 0.0, null);
+        var t: h2d.Tile = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);

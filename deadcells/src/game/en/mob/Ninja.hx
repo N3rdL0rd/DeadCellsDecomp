@@ -40,7 +40,7 @@ class Ninja extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/ninja.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ninja_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("roll", 12, cast 3, () -> this.crawlX >= 0, true, null);
+        this.spr.get_anim().registerStateAnim("roll", 12, cast 3, () -> this.crawlX >= 0);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -118,9 +118,9 @@ class Ninja extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -195,9 +195,9 @@ class Ninja extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("run", 4, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("run", 4, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim5: AnimManager = this.spr.get_anim();
         var var30: Array<String> = ["idle"];
         var var104_src = ["land"];

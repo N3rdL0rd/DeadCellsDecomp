@@ -137,8 +137,8 @@ class Pitcher extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -213,7 +213,7 @@ class Pitcher extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walkToSon", 2, 1.25, function(): Bool {
         if (this.isWalking()) {
             if (this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.get_pf() == this.get_pf() && this.oldSkills != null && this.getOldSkill("throw") != null && !(0.0 < this.getOldSkill("throw").coolDownF)) {
@@ -222,9 +222,9 @@ class Pitcher extends en.Mob {
             return this.grabHardyAtk != null && this.grabHardyAtk.chargeF > 0.0;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
@@ -643,7 +643,7 @@ class Pitcher extends en.Mob {
                 var41 = 0.5 + 0.25 * this.dir;
                 this_.setPosCase(var34, cy2, var41, 1.0);
                 propsStunTime = cast(inf.props.stunTime, Float);
-                this_.setAffectS(8, propsStunTime, 0.0, null);
+                this_.setAffectS(8, propsStunTime);
                 this_.disableRepellingForS(cast(inf.props.stunTime, Float), null);
                 this.lastThrownDir = this.dir;
                 bumpX = Math.log(this.dis) * cast(inf.props.bump, Float) * Math.cos(this.ang);
@@ -952,7 +952,7 @@ class Pitcher extends en.Mob {
     };
         this.throwHardyAtk.dynOnInterrupt = function(_arg: Float) {
         this.tHardy.finishedLaunchAt(this.cx, this.cy, false, this.aTarget);
-        this.tHardy.setAffectS(8, 1.0, 0.0, null);
+        this.tHardy.setAffectS(8, 1.0);
         this.tHardy = null;
     };
         this.throwHardyAtk.dynNeedFacing = function(): Bool {
@@ -1594,7 +1594,7 @@ class Pitcher extends en.Mob {
         (switch (arg0) { case __ClosureCtx_13649.Ctx(__param, _, _): __param; })._level.fx.dirtExplosion(((switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).cx + (switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).cy + (switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).hei * 0.5, 24.0, 6507316, 6451334);
         if (b.isSuccess()) {
             inf.bump((switch (arg0) { case __ClosureCtx_13649.Ctx(__param, _, _): __param; }).dir * cast((switch (arg0) { case __ClosureCtx_13649.Ctx(_, __param, _): __param; }).props.bump, Float), 0.0, null);
-            inf.setAffectS(8, cast((switch (arg0) { case __ClosureCtx_13649.Ctx(_, __param, _): __param; }).props.duration, Float), 0.0, null);
+            inf.setAffectS(8, cast((switch (arg0) { case __ClosureCtx_13649.Ctx(_, __param, _): __param; }).props.duration, Float));
         }
     }
 }

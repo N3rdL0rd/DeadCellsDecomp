@@ -961,7 +961,7 @@ class Stuff extends en.Bullet {
                 }
                 this.generateOnionSkinBetween(e, var9, var91 + var97 * 3 * 24, 10.0);
             }
-            e.setAffectS(8, this.stunTime, 0.0, null);
+            e.setAffectS(8, this.stunTime);
             Splatter.directionalLarge(this._level, (e.cx + e.xr) * 24.0 + Math.random() * 10.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-10.0 + Math.random() * 20.0), this.ang, 100.0 + Math.random() * 100.0);
             this._level.freezeEntities(0.15, null, [en.Hero], true);
         }

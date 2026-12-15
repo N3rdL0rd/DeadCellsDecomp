@@ -35,8 +35,8 @@ class Shocker extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/shocker_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("atkLoad", 1, null, () -> this.cd.fastCheck.exists(-2116026368), true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("atkLoad", 1, null, () -> this.cd.fastCheck.exists(-2116026368));
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
     public override function init(): Void {

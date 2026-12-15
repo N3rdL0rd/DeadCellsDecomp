@@ -52,7 +52,7 @@ class Rat extends Critter {
             return spr5 & 1 != 0;
         }
         return true;
-    }, true, null);
+    });
         var spr3: HSpriteBE = this.spr;
         if (spr3._animManager == null) {
             spr3._animManager = new AnimManager(spr3);
@@ -63,7 +63,7 @@ class Rat extends Critter {
                 spr3.onAnimManAlloc(spr3._animManager);
             }
         }
-        spr3._animManager.registerStateAnim("critterRatSitBack", 2, null, () -> this.cd.fastCheck.exists(348127232), true, null);
+        spr3._animManager.registerStateAnim("critterRatSitBack", 2, null, () -> this.cd.fastCheck.exists(348127232));
         var spr4: HSpriteBE = this.spr;
         if (spr4._animManager == null) {
             spr4._animManager = new AnimManager(spr4);
@@ -74,7 +74,7 @@ class Rat extends Critter {
                 spr4.onAnimManAlloc(spr4._animManager);
             }
         }
-        spr4._animManager.registerStateAnim("critterRatSit", 1, null, () -> this.cd.fastCheck.exists(377487360), true, null);
+        spr4._animManager.registerStateAnim("critterRatSit", 1, null, () -> this.cd.fastCheck.exists(377487360));
         var spr5: HSpriteBE = this.spr;
         if (spr5._animManager == null) {
             spr5._animManager = new AnimManager(spr5);
@@ -85,7 +85,7 @@ class Rat extends Critter {
                 spr5.onAnimManAlloc(spr5._animManager);
             }
         }
-        spr5._animManager.registerStateAnim("critterRatRun", 0, null, null, true, null);
+        spr5._animManager.registerStateAnim("critterRatRun", 0, null, null);
         var spr6: HSpriteBE = this.spr;
         if (spr6._animManager == null) {
             spr6._animManager = new AnimManager(spr6);

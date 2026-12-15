@@ -217,7 +217,7 @@ class SuspendedWeight extends Entity {
                 }
                 a = tool.atk.AttackUtils.createFromHeroAndHit(this, var60, null, e);
                 if (a.isSuccess()) {
-                    e.setAffectS(8, cast 4, 0.0, null);
+                    e.setAffectS(8, cast 4);
                 }
             } else {
                 if (this.source != null && Std.is(this.source, en.Mob) && Std.is(e, en.Hero)) {

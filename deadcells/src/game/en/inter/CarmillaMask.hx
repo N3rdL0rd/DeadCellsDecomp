@@ -34,8 +34,8 @@ class CarmillaMask extends en.Interactive {
         this.ignoreDetection = true;
         super.set_targetable(true);
         super.set_team(this._level.teamMob);
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
         this.hei = 72.0;
         this.radius = 48.0;
         super.disableAllPhysics();

@@ -531,7 +531,7 @@ class Ice extends en.gr.GrenadeSkill {
                 var373 = item5._itemData;
                 props2 = item5._itemData.props;
                 duration4 = props2.duration;
-                e.setAffectS(23, cast(props2.duration, Float) * e.getDiminishingFactor(16, 3, 30, null), 0.0, null);
+                e.setAffectS(23, cast(props2.duration, Float) * e.getDiminishingFactor(16, 3, 30, null));
                 if (e.hasGravity) {
                     if (e == null) {
                         var383 = this.dir;

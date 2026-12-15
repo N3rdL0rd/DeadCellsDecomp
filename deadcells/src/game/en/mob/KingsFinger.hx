@@ -45,8 +45,8 @@ class KingsFinger extends en.Mob {
             return !this.cd.fastCheck.exists(1845493760);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -121,10 +121,10 @@ class KingsFinger extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.fastCheck.exists(1845493760), true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.fastCheck.exists(1845493760));
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var28: Array<String> = ["idle", "walk"];
         var var92_src = ["stomp"];
@@ -350,7 +350,7 @@ class KingsFinger extends en.Mob {
                 this.bump(var58, 0.0, true);
             }
         }
-        this.setAffectS(5, inf1.charge * 0.9, 0.0, null);
+        this.setAffectS(5, inf1.charge * 0.9);
         en.loot.Ammo.dropFromEntity(this, null, null);
         this.disableRepellingForS(inf1.charge * 0.9, true);
         var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
@@ -888,7 +888,7 @@ class KingsFinger extends en.Mob {
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e1);
                         if (a.isSuccess()) {
-                            e1.setAffectS(8, cast(inf.props.duration, Float), 0.0, null);
+                            e1.setAffectS(8, cast(inf.props.duration, Float));
                             e1.bump(this.dir * 1.2, 0.0, null);
                         } else {
                             if (a.hitResult == HitResult.Block) {

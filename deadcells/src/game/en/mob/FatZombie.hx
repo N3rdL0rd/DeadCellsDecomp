@@ -119,8 +119,8 @@ class FatZombie extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -195,9 +195,9 @@ class FatZombie extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
@@ -674,8 +674,8 @@ class FatZombie extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).jumping = true;
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).lockAiS(cast(duration, Float));
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).disableRepellingForS(cast(duration, Float), true);
-        (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).setAffectS(5, cast(duration, Float), 0.0, null);
-        (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).setAffectS(4, cast(duration, Float), 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).setAffectS(5, cast(duration, Float));
+        (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).setAffectS(4, cast(duration, Float));
         var tweens2: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).tweens;
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).tw;
         var var34: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).jumpX;
@@ -983,7 +983,7 @@ class FatZombie extends en.Mob {
                 }
             }
         }
-        (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).setAffectS(63, 0.2, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).setAffectS(63, 0.2);
         (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).cx, (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, _, __param): __param; })[0], null, null);
         (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).jumping = false;
         (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level.fx.verticalDash((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }), -1, 2654423, 20);

@@ -30,7 +30,7 @@ class ShopBooth extends en.Interactive {
         this.frict = 0.7;
         this.hei = 38.400000000000006;
         this.baseWeight = 0.0;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         this.checkForMimic();
     }
 

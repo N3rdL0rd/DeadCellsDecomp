@@ -853,7 +853,7 @@ class Cemetery extends BiomeDisp {
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         if (this.lmap.infos.id == "Cemetery") {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, 0.0, 0.0, null), p);
+            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
             e1.posChanged = true;
             e1.y = -1.0;
             var var114: Float = p.vwid;
@@ -915,7 +915,7 @@ class Cemetery extends BiomeDisp {
             p.x = 0.0;
             p.posChanged = true;
             p.y = pBounds5.yMax - pBounds5.yMin;
-            t = atlas.getTile("bg/" + "linearGradientAlpha", 0, 0.0, 0.0, null);
+            t = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
             t.flipY();
             t.dx = -Std.int(0.0 * t.width);
             t.dy = -Std.int(1.0 * t.height);

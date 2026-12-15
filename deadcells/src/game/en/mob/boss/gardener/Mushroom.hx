@@ -544,7 +544,7 @@ class Mushroom extends en.Interactive {
                 var131 = var130;
                 _tween = tw3.create_(var129, var131, null, 1.0, TType.TElasticEnd, 400.0);
             }
-            this._level.game.hero.setAffectS(80, 1.0, 0.0, null);
+            this._level.game.hero.setAffectS(80, 1.0);
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
             var var155: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1092616192);

@@ -48,7 +48,7 @@ class Spiker extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/mushroom_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }

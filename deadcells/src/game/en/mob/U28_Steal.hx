@@ -138,7 +138,7 @@ class U28_Steal extends en.Mob {
             return false;
         }
         return var80.length <= 0;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -216,12 +216,12 @@ class U28_Steal extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
-        this.spr.get_anim().registerStateAnim("frisk", 3, 0.8 + Math.random() * 0.3999999999999999, () -> this.onGoldPile, true, null);
-        this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.cd.fastCheck.exists(1744830464) && this.dx != 0.0, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.get_anim().registerStateAnim("frisk", 3, 0.8 + Math.random() * 0.3999999999999999, () -> this.onGoldPile);
+        this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.cd.fastCheck.exists(1744830464) && this.dx != 0.0);
+        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("frisk", "idle", "friskIdle", null, null, null);
@@ -760,7 +760,7 @@ class U28_Steal extends en.Mob {
         var propsMove: Float = cast(inf5.props.move, Float);
         mvWalk.hJump(jumpBackData * propsMove, cast(inf5.props.height, Float), 3.0 / (cast(inf5.props.move, Float) / 5.0), true);
         this.jumpBack.playReleaseSfx(null, null, false, 0.0, null);
-        this.setAffectS(63, 0.6, 0.0, null);
+        this.setAffectS(63, 0.6);
         var cd2: tool.Cooldown = this.cd;
         var var161: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(618659840);
@@ -870,7 +870,7 @@ class U28_Steal extends en.Mob {
             this.jumpIn.interrupt();
             return;
         }
-        this.setAffectS(63, 0.6, 0.0, null);
+        this.setAffectS(63, 0.6);
         var cd3: tool.Cooldown = this.cd;
         var var80: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(140509184);

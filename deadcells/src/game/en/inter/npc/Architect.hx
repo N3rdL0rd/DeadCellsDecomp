@@ -31,8 +31,8 @@ class Architect extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/architect.atlas"), "architectIdle", null, null, null, null, null, null);
-        this.spr.get_anim().registerStateAnim("architectIdleFlip", 1, 0.15, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("architectIdle", 0, 0.15, null, true, null);
+        this.spr.get_anim().registerStateAnim("architectIdleFlip", 1, 0.15, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("architectIdle", 0, 0.15, null);
     }
 
     public override function initSpeechDeck(): Void {

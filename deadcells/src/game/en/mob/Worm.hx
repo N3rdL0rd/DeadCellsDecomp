@@ -40,7 +40,7 @@ class Worm extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/unstableWorm_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
     public override function initSkills(): Void {

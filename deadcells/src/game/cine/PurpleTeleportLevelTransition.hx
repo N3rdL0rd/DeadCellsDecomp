@@ -53,7 +53,7 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
             mask2.parent.removeChild(mask2);
         }
         this.cm.__beginNewQueue();
-        this.cm.__add(() -> hero.setAffectS(4, totalTime, 0.0, null), 0, null);
+        this.cm.__add(() -> hero.setAffectS(4, totalTime), 0, null);
         this.cm.__add(() -> hero.disableRepellingForS(totalTime, true), 0, null);
         this.cm.__add(() -> hero.lockControlsS(totalTime), 0, null);
         this.cm.__add(() -> hero.cancelVelocities(), 0, null);

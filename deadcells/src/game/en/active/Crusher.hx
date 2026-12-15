@@ -234,7 +234,7 @@ class Crusher extends en.Active {
                         var13 *= 0.09999999999999998;
                         e.bump(var182 * var189, -(0.2 + var13), null);
                         var204 = (1.0 + Math.random()) * e.getDiminishingFactor(12, 1, 10, null);
-                        e.setAffectS(8, var204, 0.0, null);
+                        e.setAffectS(8, var204);
                     }
                 }
             } else {

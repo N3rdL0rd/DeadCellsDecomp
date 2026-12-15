@@ -115,7 +115,7 @@ class Earthquaker extends en.Mob {
             return this.cd.fastCheck.exists(2086666240);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -193,8 +193,8 @@ class Earthquaker extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -269,13 +269,13 @@ class Earthquaker extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         var anim: AnimManager = this.spr.get_anim();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("*", "atkALoad", "idleAtkALoad", super.getOldSkillInfos("cc1").props.speed, null, null);
         this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", cast 2, null, null);
         this.spr.get_anim().registerTransition("*", "atkBLoad", "idleAtkBLoad", null, null, null);
@@ -387,7 +387,7 @@ class Earthquaker extends en.Mob {
                     var135 = ((aSource2.cx + aSource2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
                 aSource.bump(var135 * 0.09, 0.0, null);
-                a.source.setAffectS(8, 0.15, 0.0, null);
+                a.source.setAffectS(8, 0.15);
             }
         }
     }

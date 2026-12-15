@@ -29,7 +29,7 @@ class PurpleTeleport extends GameCinematic {
         this.cm.__add(__anon_15113, 0, "");
         this.cm.__add(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/reverse_room_use_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
         this.cm.__add(() -> hero.spr.get_anim().play("teleport", null, null).stopOnLastFrame(), 0, null);
-        this.cm.__add(() -> hero.setAffectS(4, totalTime, 0.0, null), 0, null);
+        this.cm.__add(() -> hero.setAffectS(4, totalTime), 0, null);
         this.cm.__add(() -> hero.disableRepellingForS(totalTime, true), 0, null);
         this.cm.__add(() -> hero.lockControlsS(totalTime), 0, null);
         this.cm.__add(() -> hero.cancelVelocities(), 0, null);

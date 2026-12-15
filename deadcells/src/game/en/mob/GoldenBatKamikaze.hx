@@ -22,8 +22,8 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "doorBreakerGolden", 0.5, 0.5, Const.DP_FOREGROUND, true, null, null);
-        this.spr.get_anim().registerStateAnim("doorBreakerGoldenSleep", 1, null, () -> !this.awake, true, null);
-        this.spr.get_anim().registerStateAnim("doorBreakerGolden", 0, 0.5, null, true, null);
+        this.spr.get_anim().registerStateAnim("doorBreakerGoldenSleep", 1, null, () -> !this.awake);
+        this.spr.get_anim().registerStateAnim("doorBreakerGolden", 0, 0.5, null);
     }
 
     public override function initSkills(): Void {

@@ -21,8 +21,8 @@ class AlucardCoffin extends Entity {
     public function new(lvl: pr.Level, x: Int, y: Int) {
         this.shatterCount = 12;
         super(lvl, x, y);
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
         super.disableAllPhysics();
         this.radius = 24.0;
         if (this.onDirChange != null && this.dir != 1) {

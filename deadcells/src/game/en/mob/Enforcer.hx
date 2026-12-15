@@ -48,7 +48,7 @@ class Enforcer extends en.Mob {
             return this.shielded;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fallSHIELD", 104, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -123,7 +123,7 @@ class Enforcer extends en.Mob {
             return this.shielded;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("landSHIELD", 103, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -198,15 +198,15 @@ class Enforcer extends en.Mob {
             return this.shielded;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walkSHIELD", 101, null, function(): Bool {
         if (this.isWalking()) {
             return this.shielded;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idleSHIELD", 100, null, () -> this.shielded, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idleSHIELD", 100, null, () -> this.shielded);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 4, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -284,7 +284,7 @@ class Enforcer extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 3, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -359,9 +359,9 @@ class Enforcer extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("run", 2, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("run", 2, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var28: Array<String> = ["idleSHIELD", "walkSHIELD"];
         var var125_src = ["landSHIELD"];
@@ -1265,7 +1265,7 @@ class Enforcer extends en.Mob {
                     e1.bump(dir3 * cast(var710.props.bump, Float), 0.0, null);
                     var715 = inf;
                     props3 = var715.props;
-                    e1.setAffectS(8, cast(var715.props.stunTime, Float), 0.0, null);
+                    e1.setAffectS(8, cast(var715.props.stunTime, Float));
                 }
                 if (Std.is(e1, en.Hero)) {
                     aHitResult = a.hitResult;

@@ -39,7 +39,7 @@ class Bull extends en.Mob {
         spr2.scaleX = var32;
         spr2.posChanged = true;
         spr2.scaleY = var32;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -117,7 +117,7 @@ class Bull extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -192,7 +192,7 @@ class Bull extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -274,8 +274,8 @@ class Bull extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
@@ -383,7 +383,7 @@ class Bull extends en.Mob {
                     } else {
                         this.currentTarget.bump(0.75 * this.dir, -0.75, null);
                     }
-                    this.currentTarget.setAffectS(8, 1.0, 0.0, null);
+                    this.currentTarget.setAffectS(8, 1.0);
                     this.currentTarget = null;
                 }
             }
@@ -391,7 +391,7 @@ class Bull extends en.Mob {
         }
         if (this.currentTarget != null) {
             this.currentTarget.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 10.0);
-            this.currentTarget.setAffectS(8, 0.1, 0.0, null);
+            this.currentTarget.setAffectS(8, 0.1);
         }
     }
 

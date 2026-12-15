@@ -2283,7 +2283,7 @@ class WallEgg extends en.Interactive {
         e1.dy = -0.1 + Math.random() * 0.4;
         e1.setNemesisTarget(this._level.game.hero);
         e1.lockAiS(0.1 + Math.random() * 0.19999999999999998);
-        e1.setAffectS(63, 99999.0, 0.0, null);
+        e1.setAffectS(63, 99999.0);
         var i: Int = 0;
         var mobDataCarriedInfection: Int = this.mobData.carriedInfection;
         while (i < mobDataCarriedInfection) {

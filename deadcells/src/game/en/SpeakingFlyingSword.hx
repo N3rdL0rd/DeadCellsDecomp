@@ -26,9 +26,9 @@ class SpeakingFlyingSword extends Entity {
         super(lvl, x, y);
         super.set_targetable(false);
         super.disableAllPhysics();
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
+        super.setAffectS(73, 99999.0);
         var var25: Int = (dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var25) {
             this.onDirChange(var25);

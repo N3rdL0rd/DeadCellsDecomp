@@ -34,7 +34,7 @@ class Hooker extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/hooker_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -112,7 +112,7 @@ class Hooker extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -187,9 +187,9 @@ class Hooker extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var29: Array<String> = ["idle", "run"];
         var var91_src = ["land"];
@@ -246,7 +246,7 @@ class Hooker extends en.Mob {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         tool.atk.AttackUtils.hit(a, this_);
         if (a.isSuccess()) {
-            this_.setAffectS(8, 0.4, 0.0, null);
+            this_.setAffectS(8, 0.4);
             this_.bump(this.dir * 0.85, -0.1, null);
         }
         return;
@@ -266,7 +266,7 @@ class Hooker extends en.Mob {
         tool.atk.AttackUtils.hit(a, inf);
         if (a.isSuccess()) {
             inf.bump(this.dir * cast(inf1.props.bump, Float), -0.1, null);
-            inf.setAffectS(8, cast(inf1.props.duration, Float), 0.0, null);
+            inf.setAffectS(8, cast(inf1.props.duration, Float));
             var oldSkill: OldSkill = this.getOldSkill("hook");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "hook";
@@ -368,7 +368,7 @@ class Hooker extends en.Mob {
         this.chain.onHook = (inf) -> {
         inf.cancelVelocities();
         inf.bump(this.chain.dir * 0.3, 0.0, null);
-        inf.setAffectS(8, cast(inf2.props.duration, Float), 0.0, null);
+        inf.setAffectS(8, cast(inf2.props.duration, Float));
         return;
     };
     }
@@ -408,7 +408,7 @@ class Hooker extends en.Mob {
                             var69 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
                         e.bump(var69 * cast(inf.props.bump, Float), -0.1, null);
-                        e.setAffectS(8, cast(inf.props.duration, Float), 0.0, null);
+                        e.setAffectS(8, cast(inf.props.duration, Float));
                     }
                 }
             }

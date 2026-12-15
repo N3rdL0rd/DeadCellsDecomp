@@ -120,8 +120,8 @@ class Hurler extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -196,9 +196,9 @@ class Hurler extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
@@ -291,7 +291,7 @@ class Hurler extends en.Mob {
         var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this._level, x, this.cy, false, false);
         barrel.init();
         barrel.activate();
-        barrel.setAffectS(5, 0.1, 0.0, null);
+        barrel.setAffectS(5, 0.1);
         this._level.fx.dirtExplosion(x * 24, (this.cy + this.yr) * 24.0, 24.0, 6507316, 6451334);
         this._level.fx.wood(x * 24, (this.cy + this.yr) * 24.0, 6, null);
         this._level.viewport.shakeS(0.0, 0.8, 0.5);
@@ -487,7 +487,7 @@ class Hurler extends en.Mob {
         }
         barrel.dir = var68;
         barrel.bounce(true);
-        barrel.setAffectS(5, 0.1, 0.0, null);
+        barrel.setAffectS(5, 0.1);
         (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).hurl.playReleaseSfx(null, null, false, 0.0, null);
         var barrelCd: tool.Cooldown = barrel.cd;
         var var85: Int = 1925185536 | ((switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).__uid & 2097151);

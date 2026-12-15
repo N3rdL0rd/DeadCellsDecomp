@@ -97,7 +97,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectResist(114, 0.8);
         super.setAffectResist(119, 0.4);
         super.setAffectResist(92, 0.5);
-        this.setAffectS(47, 99999.0, 0.0, null);
+        this.setAffectS(47, 99999.0);
         this.bossLevel = 0;
         this.bossRushModifiers = { enabled: false, soulsToSteal: 2, cdMul: 0.25, lockMul: 0.125 };
     }
@@ -185,9 +185,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Adele0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setColorMap("Adele", "default", null);
         super.set_easeSpritePos(true);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true, true, null);
-        this.spr.get_anim().registerStateAnim("walkBack", 1, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir < 0.0, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 2, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir >= 0.0, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
+        this.spr.get_anim().registerStateAnim("walkBack", 1, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir < 0.0);
+        this.spr.get_anim().registerStateAnim("walk", 2, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir >= 0.0);
         this.spr.get_anim().registerStateAnim("lanceFauxDash_load", 5, null, function(): Bool {
         var sprLib: SpriteLib;
         var var9: Float;
@@ -203,9 +203,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return false;
         }
         return var9 < (sprLib.groups.get("lanceFauxDash_load") : LibGroup).anim.length - 20;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("lanceFauxDash_charge", 6, null, () -> this.cd.fastCheck.exists(186646528), true, null);
-        this.spr.get_anim().registerStateAnim("stun", 7, null, () -> this.affects[8].length > 0, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("lanceFauxDash_charge", 6, null, () -> this.cd.fastCheck.exists(186646528));
+        this.spr.get_anim().registerStateAnim("stun", 7, null, () -> this.affects[8].length > 0);
         this.spr.get_anim().registerTransition("walk", "idle", "walk_toIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "walk", "walk_toIdle", null, true, null);
         this.spr.get_anim().registerTransition("walkBack", "idle", "walkBack_toIdle", null, null, null);
@@ -1776,7 +1776,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        this.setAffectS(28, 2.0, 0.0, null);
+        this.setAffectS(28, 2.0);
         this.destroySickles();
     }
 
@@ -2027,7 +2027,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.tryToPreventDeath(a, prevLife);
         this.life = 1;
         super.stopOverrideMusic();
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
         this.currentAction = en.mob.boss.death.DeathAction.None;
         this.nextAction = en.mob.boss.death.DeathAction.None;
         this.forcedAction = en.mob.boss.death.DeathAction.None;
@@ -2807,8 +2807,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function startHeroChoke(): Void {
         this._level.game.hero.lockControlsS(99999.0);
-        this._level.game.hero.setAffectS(5, 99999.0, 0.0, null);
-        this._level.game.hero.setAffectS(16, 99999.0, 0.0, null);
+        this._level.game.hero.setAffectS(5, 99999.0);
+        this._level.game.hero.setAffectS(16, 99999.0);
         this._level.game.hero.dx = 0.0;
         this._level.game.hero.bdx = 0.0;
         this._level.game.hero.dy = 0.0;
@@ -2816,7 +2816,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.game.hero.hasGravity = false;
         this._level.game.hero.spr.get_anim().play("Choke", null, null).loop(null);
         this.isChokingHero = true;
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
     }
 
     public function endHeroChoke(): Void {

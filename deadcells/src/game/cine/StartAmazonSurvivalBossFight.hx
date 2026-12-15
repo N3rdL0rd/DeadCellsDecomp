@@ -165,9 +165,9 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }
         servante10.dir = var253;
         this.servante.cleanDOT();
-        this.servante.setAffectS(27, 99999.0, 0.0, null);
-        this.servante.setAffectS(25, 99999.0, 0.0, null);
-        this.servante.setAffectS(5, 99999.0, 0.0, null);
+        this.servante.setAffectS(27, 99999.0);
+        this.servante.setAffectS(25, 99999.0);
+        this.servante.setAffectS(5, 99999.0);
         this.servante.spr.get_anim().play("idle", null, null).loop(null);
         this.servante.spr.get_anim().stopWithStateAnims();
         if (this.servante != null) {

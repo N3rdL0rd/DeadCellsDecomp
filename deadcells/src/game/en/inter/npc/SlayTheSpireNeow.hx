@@ -75,7 +75,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         back2.x = (this.cx + this.xr) * 24.0;
         back2.posChanged = true;
         back2.y = (this.cy + this.yr) * 24.0 + (cast -264);
-        this.back.get_anim().registerStateAnim("whaleBack", 0, 0.05, () -> true, true, null);
+        this.back.get_anim().registerStateAnim("whaleBack", 0, 0.05, () -> true);
         var backPivot: SpritePivot = this.back.pivot;
         backPivot.centerFactorX = 0.0;
         backPivot.centerFactorY = 1.0;

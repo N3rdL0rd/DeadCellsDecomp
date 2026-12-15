@@ -1708,7 +1708,7 @@ class Mob extends Entity {
         super.setAffectResist(88, 0.5);
         super.setAffectResist(91, 0.5);
         if (this.affects[35].length <= 0) {
-            this.setAffectS(33, 99999.0, 0.0, null);
+            this.setAffectS(33, 99999.0);
         }
         super.createConfLight("Elite");
         super.createLight(16711680, 1.8, cast 10, 0.5);
@@ -1789,8 +1789,8 @@ class Mob extends Entity {
         e.forcedBlueprint = var2.getPokebombBlueprintFor(this._infos.id, cast this._level.game.hero.blueprints);
         e.setElite(true);
         e.eliteWakeUp(this.parent);
-        e.setAffectS(60, 99999.0, 0.0, null);
-        e.setAffectS(8, 1.2, 0.0, null);
+        e.setAffectS(60, 99999.0);
+        e.setAffectS(8, 1.2);
         if (this.cd.fastCheck.exists(190840832)) {
             var eCd: tool.Cooldown = e.cd;
             var var57: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
@@ -4291,7 +4291,7 @@ class Mob extends Entity {
                                 if (a.isSuccess()) {
                                     var636 = inf;
                                     props2 = var636.props;
-                                    e1.setAffectS(8, cast(var636.props.stunTime, Float), 0.0, null);
+                                    e1.setAffectS(8, cast(var636.props.stunTime, Float));
                                     e1.cancelVelocities();
                                     var640 = var14;
                                     var647 = var640[0];
@@ -5222,9 +5222,9 @@ class Mob extends Entity {
                 }
             }
             e.eliteWakeUp(this.aTarget);
-            this.setAffectS(8, cast(inf.props.stunTime, Float), 0.0, null);
+            this.setAffectS(8, cast(inf.props.stunTime, Float));
             var propsStunTime: Float = cast(inf.props.stunTime, Float);
-            e.setAffectS(8, propsStunTime, 0.0, null);
+            e.setAffectS(8, propsStunTime);
         }
         return;
         };
@@ -5250,7 +5250,7 @@ class Mob extends Entity {
         if (var11) {
             return;
         }
-        this.setAffectS(48, 1.0, 0.0, null);
+        this.setAffectS(48, 1.0);
         this.setAffectResist(49, 1.0);
         };
     };
@@ -6556,8 +6556,8 @@ class Mob extends Entity {
         this.interruptSkills();
         en.loot.Ammo.dropFromEntity(this, null, null);
         this.life = 1;
-        this.setAffectS(27, 99999.0, 0.0, null);
-        this.setAffectS(25, 99999.0, 0.0, null);
+        this.setAffectS(27, 99999.0);
+        this.setAffectS(25, 99999.0);
         var cd2: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(46137344);
@@ -7403,7 +7403,7 @@ class Mob extends Entity {
                 var15 = gameHero8.hei * 0.5;
                 fx2.invisiblityStart(var11, var914 * 24.0 - var15, 12175323);
             }
-            this._level.game.hero.setAffectS(48, durationScaled, 0.0, null);
+            this._level.game.hero.setAffectS(48, durationScaled);
         }
         if (this._team == this._level.teamMob && this._level.game.hero != null) {
             var gameHero9: en.Hero = this._level.game.hero;
@@ -7845,7 +7845,7 @@ class Mob extends Entity {
             }
             if (var1541) {
                 inf1 = Data.affix.byId.get("RunSpeedOnKill");
-                this._level.game.hero.setAffectS(70, cast(inf1.props.duration, Float), 0.0, null);
+                this._level.game.hero.setAffectS(70, cast(inf1.props.duration, Float));
             }
             if (super.hasReceivedAffix("HeavyDeathThaw")) {
                 inf1 = Data.affix.byId.get("HeavyDeathThaw");
@@ -7947,7 +7947,7 @@ class Mob extends Entity {
                     }
                     if (var151 && e32.canBeHitBy(this)) {
                         inf11Props2 = inf11.props;
-                        e32.setAffectS(23, cast(inf11.props.duration, Float), 0.0, null);
+                        e32.setAffectS(23, cast(inf11.props.duration, Float));
                     }
                 }
             }
@@ -8060,7 +8060,7 @@ class Mob extends Entity {
                 var1812 = false;
             }
             if (var1812) {
-                this._level.game.hero.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnKill") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), 0.0, null);
+                this._level.game.hero.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnKill") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float));
             }
             if (super.hasReceivedAffix("DeathRoot")) {
                 inf12 = Data.affix.byId.get("DeathRoot");
@@ -8104,7 +8104,7 @@ class Mob extends Entity {
                     }
                     if (var156 && e32.canBeHitBy(this)) {
                         inf12Props2 = inf12.props;
-                        e32.setAffectS(15, cast(inf12.props.duration, Float), 0.0, null);
+                        e32.setAffectS(15, cast(inf12.props.duration, Float));
                         var1904 = this._level;
                         fx5 = this._level.fx;
                         inf12Props3 = inf12.props;
@@ -8565,7 +8565,7 @@ class Mob extends Entity {
         var cdInst: tool.Cooldown.CdInst;
         var var53: Bool;
         super.applyAttackResult(a);
-        this.setAffectS(49, 0.8, 0.0, null);
+        this.setAffectS(49, 0.8);
         if (a.hitResult == HitResult.Block) {
             if (this.affects[28].length > 0) {
                 cd2 = this.cd;
@@ -8962,7 +8962,7 @@ class Mob extends Entity {
         if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
             this.onDirectHitFromHero(a);
         }
-        this.setAffectS(49, 2.0, 0.0, null);
+        this.setAffectS(49, 2.0);
         var closestHero: Entity = null;
         for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
             if (h.life > 0 && !h.destroyed) {
@@ -9105,7 +9105,7 @@ class Mob extends Entity {
         }
         if (!a.hasTag(5)) {
             var var693: Float = Math.random() * 0.1 * this.getDiminishingFactor(8, 5, 10, null);
-            this.setAffectS(9, var693, 0.0, null);
+            this.setAffectS(9, var693);
         }
         if (a.dmgType != DamageType.Physical && a.dmgType != DamageType.PhysicalAffect) {
             var710 = false;
@@ -10032,7 +10032,7 @@ class Mob extends Entity {
         this.interruptSkills();
         this.bump(0.0, -0.2, null);
         this.spr.get_anim().stopWithStateAnims();
-        this.setAffectS(8, this.breachStunDuration, 0.0, null);
+        this.setAffectS(8, this.breachStunDuration);
         this._level.fx.breach(a);
         var sprLib: SpriteLib = this.spr.lib;
         if (0 >= 0 && sprLib.groups.exists("breach") && (sprLib.groups.get("breach") : LibGroup).frames.length > 0) {
@@ -10294,7 +10294,7 @@ class Mob extends Entity {
                 atk.addTag(2);
                 atk.critMul = 1.0;
                 tool.atk.AttackUtils.hit(atk, this);
-                e.setAffectS(74, 0.1, 0.0, null);
+                e.setAffectS(74, 0.1);
                 e.setAffectS(104, 0.66, super.getHighestAffectValue(104), null);
                 e.bump(this.bdx, -0.2, null);
             }
@@ -10913,16 +10913,16 @@ class Mob extends Entity {
                     if (var333) {
                         tool.atk.AttackUtils.hit(atk, m);
                         m.bump(bumpDir * 0.2, 0.0, null);
-                        m.setAffectS(8, 0.2, 0.0, null);
+                        m.setAffectS(8, 0.2);
                     }
                 }
                 tool.atk.AttackUtils.hit(atk, e);
                 tool.atk.AttackUtils.hit(atk, this);
                 e.bump(bumpDir * 0.4, 0.0, null);
-                e.setAffectS(8, 0.2, 0.0, null);
+                e.setAffectS(8, 0.2);
                 super.cancelVelocities();
                 this.bump(bumpDir * 0.2, 0.0, null);
-                this.setAffectS(8, 0.3, 0.0, null);
+                this.setAffectS(8, 0.3);
                 super.removeAllAffects(105);
             }
         }
@@ -10993,7 +10993,7 @@ class Mob extends Entity {
                         var85 = 1;
                     }
                     this.setAffectS(133, f * 1.2 * cast(var85, Int), cast 1, null);
-                    this.setAffectS(8, f * 0.6, 0.0, null);
+                    this.setAffectS(8, f * 0.6);
                     if (super.hasReceivedAffix("IceBleed") && this._level.game.hero != null) {
                         gameHero = this._level.game.hero;
                         var102 = gameHero.life > 0 && !gameHero.destroyed;
@@ -11215,7 +11215,7 @@ class Mob extends Entity {
     });
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 8747717);
         var diminishingFactor: Float = this.getDiminishingFactor(76, 1, 3, null);
-        this.setAffectS(23, (cast 1) * diminishingFactor, 0.0, null);
+        this.setAffectS(23, (cast 1) * diminishingFactor);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, range * 24.0 * 1.3, cast 1, 1.5, null);
         this._level.viewport.shakeS(0.2, 0.2, 0.2);
         Boot.ME.slowMo(0.05, 0.3, null, null);
@@ -11679,7 +11679,7 @@ class Mob extends Entity {
                 y = fromY + sin(a) * d * ((1 + i) / n) + offY;
                 for (j in 0...5) {
                     ang = atan2(ly - y, lx - x);
-                    p = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), false, null);
+                    p = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
                     c = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
                     var461 = 16777215 >>> 16;
                     var464 = c >>> 16;
@@ -12652,7 +12652,7 @@ class Mob extends Entity {
             super.cancelVelocities();
             this.bump(-wDir * 0.2, 0.0, null);
             var diminishingFactor: Float = this.getDiminishingFactor(11, 1, 5, null);
-            this.setAffectS(8, diminishingFactor, 0.0, null);
+            this.setAffectS(8, diminishingFactor);
             super.removeAllAffects(104);
         }
     }
@@ -12710,7 +12710,7 @@ class Mob extends Entity {
             super.removeAllAffects(17);
             if (floors >= 0.5) {
                 var110 = 1.5 + Math.random() * 0.5;
-                this.setAffectS(8, var110, 0.0, null);
+                this.setAffectS(8, var110);
                 this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
                 floors += 1.0;
             }
@@ -15151,8 +15151,8 @@ class Mob extends Entity {
         var var41: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         this.sprScaleX = this.sprScaleY = var41 + 0.25;
         this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        this.setAffectS(34, 99999.0, 0.0, null);
-        this.setAffectS(8, 1.0, 0.0, null);
+        this.setAffectS(34, 99999.0);
+        this.setAffectS(8, 1.0);
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (enableBump) {
             if (this._team == null) {
@@ -15163,7 +15163,7 @@ class Mob extends Entity {
             }
             while (e.hasNext()) {
                 e1 = e.next();
-                e1.setAffectS(8, 0.35, 0.0, null);
+                e1.setAffectS(8, 0.35);
                 e1.bumpAwayFrom(this, 1.6, null);
             }
         }
@@ -16169,7 +16169,7 @@ class Mob extends Entity {
                 this.setNemesisTarget(this.nemesisTarget);
             }
             if (this.elite) {
-                this.setAffectS(49, 1.0, 0.0, null);
+                this.setAffectS(49, 1.0);
             }
         }
         if (!this.destroyed && !this.isUnconscious()) {
@@ -16435,7 +16435,7 @@ class Mob extends Entity {
         }
         if (this.cd != null && this.cd.fastCheck.exists(46137344)) {
             if (this.affects[88].length > 0) {
-                this.setAffectS(30, 99999.0, 0.0, null);
+                this.setAffectS(30, 99999.0);
                 this.kill();
             } else {
                 if (!this.cd.fastCheck.exists(339738624) && this.revive.isReady()) {
@@ -16461,7 +16461,7 @@ class Mob extends Entity {
             lastStablePt2.cy = this.cy;
         }
         if (this._level.game.hasCinematic()) {
-            this.setAffectS(9, 1.0, 0.0, null);
+            this.setAffectS(9, 1.0);
             if (this.elite) {
                 cd7 = this.cd;
                 var608 = 0.2 * this.cd.baseFps;

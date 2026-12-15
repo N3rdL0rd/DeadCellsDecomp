@@ -688,7 +688,7 @@ class Hero extends Entity {
     });
         }
         if (this.curseCounter > 0) {
-            this.setAffectS(32, 99999.0, 0.0, null);
+            this.setAffectS(32, 99999.0);
         }
         this.oldTime = -1.0;
         if (this._level == null) {
@@ -1171,7 +1171,7 @@ class Hero extends Entity {
         for (var30 in pr.Infection.getRulesActivatingAtTier(this._level.game.data.infectionTier)) {
             iconList.push(Assets.getInfectionRule(var30.ruleId));
         }
-        this._level.game.log.titleWithIconList(GetText.inlineL113(Lang.t, "Your malaise tier has increased!", null), iconList, 16754176, Assets.gameElements.getTile("affectInfection", 0, 0.0, 0.0, null));
+        this._level.game.log.titleWithIconList(GetText.inlineL113(Lang.t, "Your malaise tier has increased!", null), iconList, 16754176, Assets.gameElements.getTile("affectInfection", 0, (null : libs.heaps.slib.TileFlipMode)));
     }
 
     public function getInfectionTickLimitS(): Null<Float> {
@@ -1267,11 +1267,11 @@ class Hero extends Entity {
             var gameHud: HUD = this._level.game.hud;
             var11 = this._level.game.data.killCount;
             if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60))) {
-                gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60", 0, 0.0, 0.0, null));
+                gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60", 0, (null : libs.heaps.slib.TileFlipMode)));
                 gameHud.killCount.onResize();
             } else {
                 if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60) * 0.5)) {
-                    gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30", 0, 0.0, 0.0, null));
+                    gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30", 0, (null : libs.heaps.slib.TileFlipMode)));
                     gameHud.killCount.onResize();
                 }
             }
@@ -2047,9 +2047,9 @@ class Hero extends Entity {
     public function toggleFullInvincibility(on: Bool): Void {
         if (on) {
             this.hasRepelling = false;
-            this._level.game.hero.setAffectS(5, 99999.0, 0.0, null);
+            this._level.game.hero.setAffectS(5, 99999.0);
             for (mob in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-                mob.setAffectS(9, 99999.0, 0.0, null);
+                mob.setAffectS(9, 99999.0);
             }
         } else {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
@@ -2061,10 +2061,10 @@ class Hero extends Entity {
             }
             this.hasRepelling = true;
             this._level.game.hero.removeAllAffects(5);
-            this._level.game.hero.setAffectS(5, 0.3, 0.0, null);
+            this._level.game.hero.setAffectS(5, 0.3);
             for (mob in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
                 mob.removeAllAffects(9);
-                mob.setAffectS(9, 1.0, 0.0, null);
+                mob.setAffectS(9, 1.0);
             }
         }
     }
@@ -5674,7 +5674,7 @@ class Hero extends Entity {
                 }
                 var8 = this.curRally;
                 this.setLifeAndRally(var160, Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))));
-                this.setAffectS(28, cast(inf.props.duration, Float), 0.0, null);
+                this.setAffectS(28, cast(inf.props.duration, Float));
                 this.setPerkCooldownS(null, "P_Disengage", 99999.0);
                 this._level.game.log.text(Lang.t.get(inf.name, null), null, Assets.getItem(inf.id), null);
                 this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 11548106);
@@ -5698,7 +5698,7 @@ class Hero extends Entity {
         this.checkCursedWeaponHit(a);
         if (this.life > 0 && !this.destroyed && this.inventory.hasItem("P_DmgRevenge")) {
             inf = Data.item.byId.get("P_DmgRevenge");
-            this._level.game.hero.setAffectS(57, cast(inf.props.duration, Float), 0.0, null);
+            this._level.game.hero.setAffectS(57, cast(inf.props.duration, Float));
             this._level.game.hero.setAffectS(117, cast(inf.props.duration2, Float), cast 1, null);
         }
         if (this.inventory.hasEquipedAffix("Retaliation") && (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) && !a.hasTag(27) && a.source.canBeHitBy(this) && Std.int(a.finalDmg * cast((cast Data.affix.byId.get("Retaliation") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float)) > 0) {
@@ -5762,12 +5762,12 @@ class Hero extends Entity {
             if (!this.weaponsManager.hasChargingUninterruptibleWeapon()) {
                 f = super.getDiminishingFactor(1, 1, 5, null);
                 if (dmgRatio < 0.1) {
-                    this.setAffectS(8, 0.15 * f, 0.0, null);
+                    this.setAffectS(8, 0.15 * f);
                 } else {
                     if (dmgRatio <= 0.25) {
-                        this.setAffectS(8, 0.25 * f, 0.0, null);
+                        this.setAffectS(8, 0.25 * f);
                     } else {
-                        this.setAffectS(8, 0.5 * f, 0.0, null);
+                        this.setAffectS(8, 0.5 * f);
                     }
                 }
                 cd7 = this.cd;
@@ -5815,7 +5815,7 @@ class Hero extends Entity {
 
     public function onHitGlobalShield(a: tool.atk.AttackData): Void {
         if (this.inventory.hasEquipedTag("Shield") && !a.hasTag(10) && a.dmgType != DamageType.DarkMatter && a.dmgType != DamageType.ElectricityOverflow && a.dmgType != DamageType.Poison && a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.BleedExplosion) {
-            this.setAffectS(28, this.get_infos().props.onHitGlobalShield, 0.0, null);
+            this.setAffectS(28, this.get_infos().props.onHitGlobalShield);
         }
     }
 
@@ -5863,11 +5863,11 @@ class Hero extends Entity {
         var gameHud: HUD = this._level.game.hud;
         var var76: Int = this._level.game.data.killCount;
         if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60))) {
-            gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60", 0, 0.0, 0.0, null));
+            gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60", 0, (null : libs.heaps.slib.TileFlipMode)));
             gameHud.killCount.onResize();
         } else {
             if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60) * 0.5)) {
-                gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30", 0, 0.0, 0.0, null));
+                gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30", 0, (null : libs.heaps.slib.TileFlipMode)));
                 gameHud.killCount.onResize();
             }
         }
@@ -6160,7 +6160,7 @@ class Hero extends Entity {
         } else {
             Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/curse_pop2.wav", hxd.res.Sound) : hxd.res.Sound));
         }
-        this.setAffectS(32, 99999.0, 0.0, null);
+        this.setAffectS(32, 99999.0);
         if (this.curseCounter > 0) {
             if (this.curseLabel == null) {
                 this.curseLabel = new LightTip(this, Direction.Up);
@@ -6187,7 +6187,7 @@ class Hero extends Entity {
             } else {
                 e.text(reason, 16760576, true);
             }
-            e.icon(Assets.ui.getTile("iconCursed18", 0, 0.0, 0.0, null));
+            e.icon(Assets.ui.getTile("iconCursed18", 0, (null : libs.heaps.slib.TileFlipMode)));
             e.text(GetText.inlineL113(Lang.t, "Un seul coup reçu... et vous êtes MORT. Eliminez ::n:: ennemis pour lever cette malédiction.", { _n: count }), null, true);
             if (this._level.game.isScoring()) {
                 e.text(GetText.inlineL113(Lang.t, "Une fois levée, vous gagnerez 25 points supplémentaires !", null), 16760576);
@@ -6306,10 +6306,10 @@ class Hero extends Entity {
                 var var76: Float = 0.2 + Math.random() * 0.09999999999999998;
                 e1.bump(var71, -var76, null);
                 var var84: Float = 0.5 + Math.random() * 0.5;
-                e1.setAffectS(8, var84, 0.0, null);
+                e1.setAffectS(8, var84);
             }
         }
-        this.setAffectS(28, 0.4, 0.0, null);
+        this.setAffectS(28, 0.4);
     }
 
     public function applyDamnedVigorEffect(): Void {
@@ -6957,7 +6957,7 @@ class Hero extends Entity {
                 var24 = cast(props2.prct, Float);
                 this.life = Std.int(maxLife2 * var24);
                 this.updateLifeBar();
-                this.setAffectS(28, 3.0, 0.0, null);
+                this.setAffectS(28, 3.0);
                 super.removeAllAffects(90);
                 super.removeAllAffects(89);
                 super.removeAllAffects(88);
@@ -6990,7 +6990,7 @@ class Hero extends Entity {
                 }
                 this.setInfection(0.0, true);
                 var24 = 1.0;
-                this.setAffectS(8, 1.0, 0.0, null);
+                this.setAffectS(8, 1.0);
                 if (this._team == null) {
                     e = null;
                 } else {
@@ -7646,7 +7646,7 @@ class Hero extends Entity {
                         var52 = false;
                     }
                     if (var52) {
-                        e1.setAffectS(23, 3.0 + Math.random() * 2.0, 0.0, null);
+                        e1.setAffectS(23, 3.0 + Math.random() * 2.0);
                     }
                 }
                 fromItem2 = tool.InventItem.fromItem("P_YoloDepleted", null);
@@ -7777,7 +7777,7 @@ class Hero extends Entity {
                 }
                 langT = Lang.t;
                 var907 = GetText.inlineL113(langT, "Mort évitée !", null);
-                tile = Assets.gameElements.getTile("affectCurse", 0, 0.0, 0.0, null);
+                tile = Assets.gameElements.getTile("affectCurse", 0, (null : libs.heaps.slib.TileFlipMode));
                 gameLog.textWithTitle(var19, var907, null, tile);
                 var911 = this._level;
                 fx2 = this._level.fx;
@@ -8564,7 +8564,7 @@ class Hero extends Entity {
         if (this.affects[63].length > 0) {
             return;
         }
-        this.setAffectS(0, sec, 0.0, null);
+        this.setAffectS(0, sec);
         var cd2: tool.Cooldown = this.cd;
         var var41: Float = Math.ffloor((sec + 0.05) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
@@ -8586,7 +8586,7 @@ class Hero extends Entity {
             }
         }
         if (stun) {
-            this.setAffectS(8, sec, 0.0, null);
+            this.setAffectS(8, sec);
             this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.stun).toSound(), null, null, null);
         } else {
             this.lockControlsS(sec);
@@ -9919,7 +9919,7 @@ class Hero extends Entity {
         this.ignoreGround = null;
         super.cancelVelocities();
         this.cancelMainSkills(null);
-        this.setAffectS(28, immunityS, 0.0, null);
+        this.setAffectS(28, immunityS);
         if (this._team == null) {
             e = null;
         } else {
@@ -9928,7 +9928,7 @@ class Hero extends Entity {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            e1.setAffectS(9, immunityS, 0.0, null);
+            e1.setAffectS(9, immunityS);
         }
         super.disableRepellingForS(immunityS, true);
         var lastStablePtCx3: Int = this.lastStablePt.cx;
@@ -12263,10 +12263,10 @@ class Hero extends Entity {
         var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
         var var26: LevelMap;
         if (i.hasAffix("GlobalShieldOnUse")) {
-            this.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnUse") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), 0.0, null);
+            this.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnUse") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float));
         }
         if (i.hasAffix("RunSpeedOnUse")) {
-            this.setAffectS(69, cast((cast Data.affix.byId.get("RunSpeedOnUse") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), 0.0, null);
+            this.setAffectS(69, cast((cast Data.affix.byId.get("RunSpeedOnUse") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float));
         }
         if (i.hasAffix("HealOnUse")) {
             inf = Data.affix.byId.get("HealOnUse");
@@ -13333,7 +13333,7 @@ class Hero extends Entity {
                 }
                 if (var163 && e1.canBeHitBy(this)) {
                     infProps2 = inf.props;
-                    e1.setAffectS(23, cast(inf.props.duration, Float), 0.0, null);
+                    e1.setAffectS(23, cast(inf.props.duration, Float));
                 }
             }
         }
@@ -14927,7 +14927,7 @@ class Hero extends Entity {
             }
             if (var83.getGroundY(this.cx, this.cy) - this.cy >= 1) {
                 f = super.getDiminishingFactor(0, 5, 10, null);
-                this.setAffectS(4, 0.25 * f, 0.0, null);
+                this.setAffectS(4, 0.25 * f);
                 if (f > 0.5) {
                     this.fallStartY = (this.cy + this.yr) * 24.0;
                 }
@@ -16280,7 +16280,7 @@ class Hero extends Entity {
                             this.dx += this.dir * 0.2;
                             this.dy = this.bdy = 0.0;
                             this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
-                            this.setAffectS(1, 0.24, 0.0, null);
+                            this.setAffectS(1, 0.24);
                             if (this.affects[3].length <= 0) {
                                 this.spr.get_anim().stopWithStateAnims();
                                 play2 = this.spr.get_anim().play("rise", null, null);
@@ -16289,7 +16289,7 @@ class Hero extends Entity {
                                 }
                             }
                             this.lockControlsS(0.1);
-                            this.setAffectS(5, 0.08, 0.0, null);
+                            this.setAffectS(5, 0.08);
                             super.disableRepellingForS(0.8, null);
                         } else {
                             cd2 = this.cd;
@@ -16322,7 +16322,7 @@ class Hero extends Entity {
                                 this.dx = this.dir * 0.2;
                                 this.dy = -0.4;
                                 this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
-                                this.setAffectS(1, 0.24, 0.0, null);
+                                this.setAffectS(1, 0.24);
                                 if (this.affects[3].length <= 0) {
                                     this.spr.get_anim().stopWithStateAnims();
                                     play3 = this.spr.get_anim().play("rise", null, null);
@@ -16331,7 +16331,7 @@ class Hero extends Entity {
                                     }
                                 }
                                 this.lockControlsS(0.1);
-                                this.setAffectS(5, 0.08, 0.0, null);
+                                this.setAffectS(5, 0.08);
                                 super.disableRepellingForS(0.8, null);
                             }
                         }
@@ -16370,7 +16370,7 @@ class Hero extends Entity {
                             this.setPosCase(var362, y, var365, cast 1);
                             this._level.fx.grabClimb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
                             this.bdx = this.bdy = this.dx = this.dy = 0.0;
-                            this.setAffectS(1, 0.4, 0.0, null);
+                            this.setAffectS(1, 0.4);
                             play4 = this.spr.get_anim().play("endClimb", null, null);
                             if (!play4.destroyed && play4.stack.length > 0) {
                                 play4.stack[play4.stack.length - 1].speed = 0.7;
@@ -16396,7 +16396,7 @@ class Hero extends Entity {
                                 }
                             }
                             this.lockControlsS(0.25);
-                            this.setAffectS(5, 0.23, 0.0, null);
+                            this.setAffectS(5, 0.23);
                             super.disableRepellingForS(0.8, null);
                         }
                     }
@@ -16496,7 +16496,7 @@ class Hero extends Entity {
         this.cancelMainSkills(null);
         super.cancelVelocities();
         this.ignoreGround = null;
-        this.setAffectS(5, 0.5, 0.0, null);
+        this.setAffectS(5, 0.5);
         super.disableRepellingForS(0.3, true);
         this.climbPushDir = 0;
         var cd3: tool.Cooldown = this.cd;
@@ -16520,7 +16520,7 @@ class Hero extends Entity {
             }
         }
         this.collisionMode = CollisionMode.Pully;
-        this.setAffectS(80, 2.5, 0.0, null);
+        this.setAffectS(80, 2.5);
         this.lockControlsS(0.5);
         this.spr.get_anim().stopWithStateAnims();
     }
@@ -16728,7 +16728,7 @@ class Hero extends Entity {
                 play2.stack[play2.stack.length - 1].speed = 1.0;
             }
         }
-        this.setAffectS(1, 0.55, 0.0, null);
+        this.setAffectS(1, 0.55);
         this.lockControlsS(0.22);
         super.disableRepellingForS(1.0, true);
     }
@@ -19069,7 +19069,7 @@ class Hero extends Entity {
                 var1760 = false;
             }
             if (var1760) {
-                this.setAffectS(0, 0.05, 0.0, null);
+                this.setAffectS(0, 0.05);
             }
             if (this.controlsLocked() && this._level != null) {
                 if (this._level != null) {
@@ -19135,7 +19135,7 @@ class Hero extends Entity {
             }
             if (var1830) {
                 if (this.affects[0].length > 0) {
-                    this.setAffectS(0, 0.06, 0.0, null);
+                    this.setAffectS(0, 0.06);
                 }
             }
         }
@@ -21194,7 +21194,7 @@ class Hero extends Entity {
                     play2.reverse();
                     this.cancelMainSkills(null);
                     super.cancelVelocities();
-                    this.setAffectS(1, 0.25, 0.0, null);
+                    this.setAffectS(1, 0.25);
                     d1 = this.spr.get_anim().getDurationF();
                     this.lockControlsF(d1 + 3.0);
                     this.xr = 0.5 - this.dir * 0.2;
@@ -23860,7 +23860,7 @@ class Hero extends Entity {
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
                     var190 = cast(inf.props.duration, Float) * e.getDiminishingFactor(7, 1, 10, null);
-                    e.setAffectS(8, var190, 0.0, null);
+                    e.setAffectS(8, var190);
                 }
             }
         }
@@ -25061,7 +25061,7 @@ class Hero extends Entity {
         }
         if (var42) {
             inf1 = Data.item.byId.get("P_NoMobAround");
-            this._level.game.hero.setAffectS(54, cast(inf1.props.duration, Float), 0.0, null);
+            this._level.game.hero.setAffectS(54, cast(inf1.props.duration, Float));
         }
         this.updateInfection();
         this.invisibilityTimer += 1.0;
@@ -25069,7 +25069,7 @@ class Hero extends Entity {
             if (this.affects[48].length <= 0) {
                 this._level.fx.invisiblityStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12175323);
             }
-            this.setAffectS(48, 1.5, 0.0, null);
+            this.setAffectS(48, 1.5);
             this.setAffectS(123, 1.5, (cast Data.affix.byId.get("Invisibility") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, null);
         }
         if (this.canWallGrab()) {
@@ -27122,7 +27122,7 @@ class Hero extends Entity {
                                         this.lockControlsS(0.12);
                                     }
                                     this.cancelMainSkills(null);
-                                    this.setAffectS(5, 0.08, 0.0, null);
+                                    this.setAffectS(5, 0.08);
                                     isChargingSkill2 = this.isChargingSkill();
                                     if (!isChargingSkill2) {
                                         spr2 = this.spr;
@@ -28471,7 +28471,7 @@ class Hero extends Entity {
             }
         }
         if (var4011 && this.cd.fastCheck.exists(10485760)) {
-            this.setAffectS(75, 99999.0, 0.0, null);
+            this.setAffectS(75, 99999.0);
         }
         if (super.getLifeRatio() <= 0.33) {
             var cd32: tool.Cooldown = this.cd;
@@ -29240,7 +29240,7 @@ class Hero extends Entity {
                 if (var4987) {
                     continue;
                 }
-                e3.setAffectS(49, 0.3, 0.0, null);
+                e3.setAffectS(49, 0.3);
             }
         }
         this.cleanupSidekicks();

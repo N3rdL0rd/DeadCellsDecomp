@@ -24,7 +24,7 @@ class Scribe extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/scribe.atlas"), "npcScribeIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("npcScribeIdle", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("npcScribeIdle", 0, 0.2, null);
         Assets.lib.get("atlas/monsters.atlas");
     }
 

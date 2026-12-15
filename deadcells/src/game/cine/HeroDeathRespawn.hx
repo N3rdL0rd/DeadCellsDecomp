@@ -56,7 +56,7 @@ class HeroDeathRespawn extends GameCinematic {
             }
         }
         for (e1 in this.hero._level.entities) {
-            e1.setAffectS(22, 99999.0, 0.0, null);
+            e1.setAffectS(22, 99999.0);
             mob = Std.downcast(e1, en.Mob);
             if (mob != null) {
                 mob.hideUI();

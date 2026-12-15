@@ -43,9 +43,9 @@ class SmallSoul extends Entity {
         this.frict = 0.9;
         super.set_targetable(false);
         super.disableAllPhysics();
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
+        super.setAffectS(73, 99999.0);
         this.visible = active;
     }
 
@@ -264,7 +264,7 @@ class SmallSoul extends Entity {
             var colorFlame: Int = this.sideColor;
             var angTrail: Float = this.angTrail;
             if (updateCore) {
-                p = fx2.allocExternal(customSbAdd2, var52, 0.0, 0.0, false, null);
+                p = fx2.allocExternal(customSbAdd2, var52, 0.0, 0.0, (null : { var __alloc: Int; }));
                 var173 = 16777215 >>> 16;
                 var91 = var173 + ((mainColor2 >>> 16) - var173) * 1.0;
                 p.r = Std.int((var91 > 0.0 ? var91 + 0.5 : (var91 < 0.0 ? var91 - 0.5 : 0.0))) / 255.0;
@@ -284,7 +284,7 @@ class SmallSoul extends Entity {
                 n = (charged2 ? 5 : 2);
                 for (i in 0...n) {
                     even = i % 2 == 0;
-                    p = fx.allocExternal(spriteBatch, assetCore, 0.0, 0.0, false, null);
+                    p = fx.allocExternal(spriteBatch, assetCore, 0.0, 0.0, (null : { var __alloc: Int; }));
                     p.colorAnimS(colorCore, colorFlame, rnd(0.2, 0.3));
                     p.dx = 0.0;
                     p.dy = 0.0;
@@ -302,7 +302,7 @@ class SmallSoul extends Entity {
                     p.set_lifeS(0.8);
                 }
                 if (charged) {
-                    p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, false, null);
+                    p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, (null : { var __alloc: Int; }));
                     var281 = 16777215 >>> 16;
                     var288 = var281 + ((16777215 >>> 16) - var281) * 1.0;
                     p.r = Std.int((var288 > 0.0 ? var288 + 0.5 : (var288 < 0.0 ? var288 - 0.5 : 0.0))) / 255.0;
@@ -320,7 +320,7 @@ class SmallSoul extends Entity {
                 }
             }
             if (eyeVisible) {
-                p = fx.allocExternal(spriteBatch, assetSmallStar, 4.0, 1.0, false, null);
+                p = fx.allocExternal(spriteBatch, assetSmallStar, 4.0, 1.0, (null : { var __alloc: Int; }));
                 var368 = 16777215 >>> 16;
                 var374 = var368 + ((eyeColor >>> 16) - var368) * 1.0;
                 p.r = Std.int((var374 > 0.0 ? var374 + 0.5 : (var374 < 0.0 ? var374 - 0.5 : 0.0))) / 255.0;
@@ -355,7 +355,7 @@ class SmallSoul extends Entity {
                     var468 = (entity.cy + entity.yr) * 24.0;
                 }
                 var474 = sin(ang);
-                p = fx.allocBg(assetFlame, var465, var468 + var474 * dist1, false, null);
+                p = fx.allocBg(assetFlame, var465, var468 + var474 * dist1, (null : { var __alloc: Int; }));
                 p.colorAnimS(colorCore, colorFlame, rnd(0.3, 0.5));
                 p.setFadeS(rnd(0.5, 0.9), 0.2, 0.8);
                 p.dx = 0.0;

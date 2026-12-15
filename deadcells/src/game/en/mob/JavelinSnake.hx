@@ -148,8 +148,8 @@ class JavelinSnake extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, 0.5, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -224,15 +224,15 @@ class JavelinSnake extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("run", 2, 0.5, () -> this.isRunning, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("run", 2, 0.5, () -> this.isRunning);
         this.spr.get_anim().registerStateAnim("walk", 1, 0.5, function(): Bool {
         if (this.isWalking()) {
             return !this.isRunning;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, 0.5, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, 0.5, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", 0.5, null, null);
     }
 
@@ -2695,7 +2695,7 @@ class JavelinSnake extends en.Mob {
         atk.addSurroundingCircle(inf.radius);
         atk.canUse = () -> this.stuckInGroundJavelin != null;
         atk.dynOnChargeStart = () -> {
-        this.setAffectS(5, inf.charge + inf.lockAiAfter, 0.0, null);
+        this.setAffectS(5, inf.charge + inf.lockAiAfter);
         this.spr.get_anim().play(inf.chargeAnim, null, null);
         atk.playChargeSfx(null, null, false, 0.0, null);
         this._level.fx.attackAnnounce(this.stuckInGroundJavelin);
@@ -3121,7 +3121,7 @@ class JavelinSnake extends en.Mob {
         tool.atk.AttackUtils.hit(a, inf);
         if (a.isSuccess()) {
             inf.bump(this.dir * cast(inf4.props.bump, Float), -0.1, null);
-            inf.setAffectS(8, cast(inf4.props.duration, Float), 0.0, null);
+            inf.setAffectS(8, cast(inf4.props.duration, Float));
         }
         return;
     };

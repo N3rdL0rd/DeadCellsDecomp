@@ -111,7 +111,7 @@ class Owl extends en.Pet {
         super.initSprite(assetsGameElements, "owl", 0.5, 0.5, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.onFront = false;
         super.set_easeSpritePos(true);
-        this.spr.get_anim().registerStateAnim("owl", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("owl", 0, null, null);
     }
 
     public override function playIdleAnim(): Void {

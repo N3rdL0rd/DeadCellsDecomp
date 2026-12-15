@@ -29,8 +29,8 @@ class SoreLooser extends en.Mob {
         super.setAffectResist(90, 0.9);
         super.setAffectResist(88, 0.9);
         super.setAffectResist(91, 0.9);
-        super.setAffectS(25, 99999.0, 0.0, null);
-        super.setAffectS(76, 99999.0, 0.0, null);
+        super.setAffectS(25, 99999.0);
+        super.setAffectS(76, 99999.0);
     }
 
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SoreLooser {
@@ -121,8 +121,8 @@ class SoreLooser extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -197,10 +197,10 @@ class SoreLooser extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.isWalking() && this.aTarget != null, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.isWalking() && this.aTarget != null);
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("land", "walk", "rise", null, null, null);
         this.spr.get_anim().registerTransition("land", "run", "rise", null, null, null);

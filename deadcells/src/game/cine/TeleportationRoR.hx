@@ -23,7 +23,7 @@ class TeleportationRoR extends GameCinematic {
         this.to = to;
         HUD.ME.fullscreenMap(false, false);
         var ds: Float = 0.75;
-        hero.setAffectS(4, ds + 0.9, 0.0, null);
+        hero.setAffectS(4, ds + 0.9);
         hero.disableRepellingForS(ds + 1.2, true);
         hero.lockControlsS(2.5);
         hero.cancelVelocities();

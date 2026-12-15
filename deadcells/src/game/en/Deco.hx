@@ -9,8 +9,8 @@ class Deco extends Entity {
         super(lvl, x, y);
         this.hei = 72.0;
         this.radius = 48.0;
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
         super.disableAllPhysics();
     }
 

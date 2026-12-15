@@ -904,7 +904,7 @@ class HiddenTrigger extends en.Interactive {
                                         ms.release(function(m: en.Mob) {
         m.eliteWakeUp(by);
         m.eliteAnger(false);
-        m.setAffectS(66, 99999.0, 0.0, null);
+        m.setAffectS(66, 99999.0);
     });
                                     }
                                 }

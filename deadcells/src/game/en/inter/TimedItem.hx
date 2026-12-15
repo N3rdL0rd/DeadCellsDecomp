@@ -122,7 +122,7 @@ class TimedItem extends en.Interactive {
         } else {
             this.activationPriority = 1.0;
         }
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
     }
 
     public override function initGfx(): Void {

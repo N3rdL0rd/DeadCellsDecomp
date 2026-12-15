@@ -52,7 +52,7 @@ class Door extends en.Interactive {
         this.set_breakable(false);
         this.autoClose = true;
         this.activationPriority = 2.0;
-        this.setAffectS(25, 99999.0, 0.0, null);
+        this.setAffectS(25, 99999.0);
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
@@ -109,7 +109,7 @@ class Door extends en.Interactive {
         if (this._breakable) {
             super.removeAllAffects(22);
         } else {
-            this.setAffectS(22, 99999.0, 0.0, null);
+            this.setAffectS(22, 99999.0);
         }
         return b;
     }
@@ -1228,7 +1228,7 @@ class Door extends en.Interactive {
             }
             if (var42 && e.canBeHitBy(this) && e._team == this._level.teamMob) {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
-                e.setAffectS(8, 3.0, 0.0, null);
+                e.setAffectS(8, 3.0);
                 eCd = e.cd;
                 var150 = Math.ffloor(3.0 * e.cd.baseFps * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(574619648);

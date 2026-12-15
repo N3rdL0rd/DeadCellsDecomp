@@ -24,9 +24,9 @@ class FlyingSwordDoor extends Entity {
         super(lvl, x, y);
         super.set_targetable(false);
         super.disableAllPhysics();
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
+        super.setAffectS(73, 99999.0);
         this.animDir = animDirection;
         var offset: Int = 78;
         super.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - offset);

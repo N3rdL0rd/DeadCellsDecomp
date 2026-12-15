@@ -115,8 +115,8 @@ class U28_VacuumCleaner extends en.Mob {
             return this.cd.fastCheck.exists(46137344);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("Stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("Stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("Fall", 10, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -194,7 +194,7 @@ class U28_VacuumCleaner extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("Land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -269,7 +269,7 @@ class U28_VacuumCleaner extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         var var152: Bool = this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize;
         var anim: AnimManager = this.spr.get_anim();
         if (var152) {
@@ -277,8 +277,8 @@ class U28_VacuumCleaner extends en.Mob {
         } else {
             var159 = 1.5;
         }
-        anim.registerStateAnim("Walk", 1, var159, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("Idle", 0, null, null, true, null);
+        anim.registerStateAnim("Walk", 1, var159, this.isWalking);
+        this.spr.get_anim().registerStateAnim("Idle", 0, null, null);
         if (this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize) {
             this.spr.get_anim().registerTransition("Idle", "LoadAtkA", "IdleLoadAtkA", cast 1, null, null);
             this.spr.get_anim().registerTransition("AtkA", "Idle", "AtkAIdle", cast 1, null, null);
@@ -1465,8 +1465,8 @@ class U28_VacuumCleaner extends en.Mob {
             }
         }
         super.lockAiS(1.6);
-        super.setAffectS(16, 1.6, 0.0, null);
-        super.setAffectS(28, 1.2, 0.0, null);
+        super.setAffectS(16, 1.6);
+        super.setAffectS(28, 1.2);
         if (super.hasSkillCharging()) {
             super.interruptSkills();
         }

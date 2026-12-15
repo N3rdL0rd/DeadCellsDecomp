@@ -36,13 +36,13 @@ class BackShield extends en.Mob {
         spr2.scaleX = var41;
         spr2.posChanged = true;
         spr2.scaleY = var41;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("defend", 4, null, function(): Bool {
         if (this.cd.fastCheck.exists(2134900736)) {
             return !this.hasSkillCharging();
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 3, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -120,7 +120,7 @@ class BackShield extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -195,7 +195,7 @@ class BackShield extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -277,8 +277,8 @@ class BackShield extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var30: Array<String> = ["idle", "walk"];
         var var101_src = ["land"];
@@ -396,7 +396,7 @@ class BackShield extends en.Mob {
                 }
                 this._level.fx.customMask(2142719, cast(var111, Float), 0.04, 0.1, 0.15000000000000002, null);
                 a.source.bump(-a.source.dir * 0.1, -0.3, null);
-                a.source.setAffectS(8, 0.5, 0.0, null);
+                a.source.setAffectS(8, 0.5);
             }
             if (!this.elite) {
                 this.move.stop();

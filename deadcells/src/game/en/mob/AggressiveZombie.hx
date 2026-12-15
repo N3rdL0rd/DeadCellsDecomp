@@ -116,8 +116,8 @@ class AggressiveZombie extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -192,9 +192,9 @@ class AggressiveZombie extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("*", "atkLoadA", "idleAtkLoadA", null, null, null);
         this.spr.get_anim().registerTransition("*", "atkLoadB", "idleAtkLoadB", null, null, null);
         this.spr.get_anim().registerTransition("*", "atkLoadC", "idleAtkLoadC", null, null, null);
@@ -2985,7 +2985,7 @@ class AggressiveZombie extends en.Mob {
             this.cancelVelocities();
             this.get_mvWalk().hJump((cast(s.data, Int) : Int) - this.cx, 0.33, cast(inf5.props.speed, Float), false);
             this.disableRepellingForS(cast(inf5.props.duration, Float), true);
-            this.setAffectS(5, cast(inf5.props.duration, Float), 0.0, null);
+            this.setAffectS(5, cast(inf5.props.duration, Float));
             var aTarget2: Entity = this.aTarget;
             if (aTarget2 == null) {
                 var125 = this.dir;

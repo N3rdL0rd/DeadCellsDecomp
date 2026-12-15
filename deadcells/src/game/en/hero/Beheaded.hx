@@ -107,7 +107,7 @@ class Beheaded extends en.Hero {
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(defaultAnimGroup);
         super.initSprite(spriteLib, defaultAnimGroup, 0.5, 0.5, Const.DP_ROOM_MAIN_HERO, true, null, normalTexture);
         this.spr.blendMode = h2d.BlendMode.None;
-        this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0, true, null);
+        this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
         this.spr.get_anim().registerStateAnim("rollEnd", 15, 0.6, function(): Bool {
         var var2: LevelMap;
         var var35: LevelMap;
@@ -197,7 +197,7 @@ class Beheaded extends en.Hero {
         var arg0Cx2: Int = this.cx;
         var arg0Cy: Int = this.cy;
         return !(arg0Cx2 >= 0 && arg0Cx2 < var92.wid && arg0Cy >= 0 && arg0Cy < var92.hei && var92.collisions[arg0Cx2 + arg0Cy * var92.wid] & 64 != 0);
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("dash", 13, null, function(): Bool {
         var var13: Array<Dynamic>;
         if (this.affects[3].length > 0) {
@@ -206,8 +206,8 @@ class Beheaded extends en.Hero {
             return false;
         }
         return var13.length > 0;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
         this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
         var var8: LevelMap;
         var var33: LevelMap;
@@ -288,7 +288,7 @@ class Beheaded extends en.Hero {
             return !this.cd.fastCheck.exists(734003200);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
         var var8: LevelMap;
         var var32: LevelMap;
@@ -364,7 +364,7 @@ class Beheaded extends en.Hero {
             return false;
         }
         return !var22;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
         var var3: Bool;
         if (this.collisionMode == CollisionMode.Pully) {
@@ -373,8 +373,8 @@ class Beheaded extends en.Hero {
             return false;
         }
         return !var3;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
         var var2: LevelMap;
         var var27: LevelMap;
@@ -451,7 +451,7 @@ class Beheaded extends en.Hero {
             }
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("crouch", 5, null, function(): Bool {
         var var13: Array<Dynamic>;
         if (this.affects[3].length <= 0) {
@@ -460,7 +460,7 @@ class Beheaded extends en.Hero {
             return true;
         }
         return var13.length > 0;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
         var var2: LevelMap;
         var var29: LevelMap;
@@ -542,7 +542,7 @@ class Beheaded extends en.Hero {
             return this.cd.fastCheck.exists(222298112);
         }
         return false;
-    }, true, null);
+    });
         var id: String = null;
         for (id_it in this.runAnims) {
             id = id_it;
@@ -998,7 +998,7 @@ class Beheaded extends en.Hero {
             return this._level.game.hasCinematic();
         }
         return true;
-    }, true, null);
+    });
         }
         this.spr.get_anim().registerStateAnim("wallRun", 3, 1.5, function(): Bool {
         var var8: Float;
@@ -1009,10 +1009,10 @@ class Beheaded extends en.Hero {
             return false;
         }
         return var8 >= 0.1;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab, true, null);
-        this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase, true, null);
-        this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
+        this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
+        this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
         this.spr.get_anim().registerStateAnim("headPopLoop", 1, null, function(): Bool {
         var var2: LevelMap;
         var var27: LevelMap;
@@ -1084,8 +1084,8 @@ class Beheaded extends en.Hero {
             var18 = false;
         }
         return var18 && (pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<Dynamic>).length > 0;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("dash", "crouch", "endDashCrouch", null, null, null);
         this.spr.get_anim().registerTransition("dash", "idle", "endDashCrouch", null, null, null);
         this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);

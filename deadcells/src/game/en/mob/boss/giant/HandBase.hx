@@ -449,16 +449,16 @@ class HandBase extends en.Mob {
         maskShaderUvScale__.w = 1.0;
         (cast this.glowFx.addShader(this.maskShader) : h3d.shader.AlphaMap);
         var var204: String = (this.right ? "rightHandOpened" : "leftHandOpened");
-        this.spr.get_anim().registerStateAnim(var204, 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim(var204, 0, null, null);
         var var60: String = (this.right ? "rightHandSpell" : "leftHandSpell");
-        this.spr.get_anim().registerStateAnim(var60, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid, true, null);
+        this.spr.get_anim().registerStateAnim(var60, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
         var var64: String = (this.right ? "rightHandClosed" : "leftHandClosed");
         this.spr.get_anim().registerStateAnim(var64, 2, null, function(): Bool {
         if (this.curAction != en.mob.boss.giant.GHAction.GH_Stomp && this.curAction != en.mob.boss.giant.GHAction.GH_Grounded && this.curAction != en.mob.boss.giant.GHAction.GH_DoubleStomp && this.curAction != en.mob.boss.giant.GHAction.GH_StompHell && !this.cd.fastCheck.exists(1075838976) && !this.isChargingSkill("swipe") && !this.isChargingSkill("chargeSuper") && !this.cd.fastCheck.exists(20971520) && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell" && !this.isChargingSkill("bulletHell")) {
             return this.forceClosed;
         }
         return true;
-    }, true, null);
+    });
         if (this.right) {
             this.spr.get_anim().registerTransition("rightHandSpell", "rightHandClosed", "rightSpellClose", 0.5, null, null);
             this.spr.get_anim().registerTransition("rightHandOpened", "rightHandClosed", "rightOpenToClose", 0.5, null, null);
@@ -1062,7 +1062,7 @@ class HandBase extends en.Mob {
         this.life = this.maxLife;
         this.interruptSkills();
         super.cleanDOT();
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this._level.fx.khBombExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 14700575);
         this.bump(0.0, -0.2, true);
         this.justGotKilled = true;
@@ -1162,7 +1162,7 @@ class HandBase extends en.Mob {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
-                    e1.setAffectS(8, cast(inf.props.duration, Float), 0.0, null);
+                    e1.setAffectS(8, cast(inf.props.duration, Float));
                     e1.bump(this.dir * 1.2, 0.0, null);
                 } else {
                     if (a.hitResult == HitResult.Block) {

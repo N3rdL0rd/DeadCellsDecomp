@@ -32,8 +32,8 @@ class HiddenGroundBlock extends en.Interactive {
         this.baseWeight = 0.0;
         super.initLife(1.0, null);
         super.set_team(this._level.teamMob);
-        super.setAffectS(26, 99999.0, 0.0, null);
-        super.setAffectS(25, 99999.0, 0.0, null);
+        super.setAffectS(26, 99999.0);
+        super.setAffectS(25, 99999.0);
     }
 
     public override function init(): Void {

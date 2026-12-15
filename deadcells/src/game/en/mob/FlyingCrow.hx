@@ -174,7 +174,7 @@ class FlyingCrow extends en.Mob {
                             }
                         }
                     }
-                    e.setAffectS(8, 0.3, 0.0, null);
+                    e.setAffectS(8, 0.3);
                     e.bump(this.dir, 0.0, null);
                     this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 6955315);
                     this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_fly_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

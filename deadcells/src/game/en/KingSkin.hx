@@ -147,8 +147,8 @@ class KingSkin extends Entity {
         var arg0Cx2: Int = this.cx;
         var arg0Cy: Int = this.cy;
         return !(arg0Cx2 >= 0 && arg0Cx2 < var92.wid && arg0Cy >= 0 && arg0Cy < var92.hei && var92.collisions[arg0Cx2 + arg0Cy * var92.wid] & 64 != 0);
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
         this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
         var var8: LevelMap;
         var var31: LevelMap;
@@ -229,7 +229,7 @@ class KingSkin extends Entity {
             return !this.cd.fastCheck.exists(734003200);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
         var var8: LevelMap;
         var var30: LevelMap;
@@ -305,8 +305,8 @@ class KingSkin extends Entity {
             return false;
         }
         return !var22;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
         var var2: LevelMap;
         var var27: LevelMap;
@@ -383,7 +383,7 @@ class KingSkin extends Entity {
             }
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("crouch", 5, null, function(): Bool {
         var var13: Array<Dynamic>;
         if (this.affects[3].length <= 0) {
@@ -392,7 +392,7 @@ class KingSkin extends Entity {
             return true;
         }
         return var13.length > 0;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
         var var2: LevelMap;
         var var29: LevelMap;
@@ -474,7 +474,7 @@ class KingSkin extends Entity {
             return this.cd.fastCheck.exists(222298112);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 2, null, function(): Bool {
         var var6: LevelMap;
         var var29: LevelMap;
@@ -557,7 +557,7 @@ class KingSkin extends Entity {
             return this._level.game.hasCinematic();
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("wallRun", 3, 1.5, function(): Bool {
         var var8: Float;
         if (this.collisionMode == CollisionMode.WallGrab) {
@@ -567,10 +567,10 @@ class KingSkin extends Entity {
             return false;
         }
         return var8 >= 0.1;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab, true, null);
-        this.spr.get_anim().registerStateAnim("wineIdle", 1, null, () -> this.hasWineGlass, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.hasWineGlass, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
+        this.spr.get_anim().registerStateAnim("wineIdle", 1, null, () -> this.hasWineGlass);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.hasWineGlass);
         this.spr.get_anim().registerTransition("dash", "crouch", "endDashCrouch", null, null, null);
         this.spr.get_anim().registerTransition("dash", "idle", "endDashCrouch", null, null, null);
         this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);

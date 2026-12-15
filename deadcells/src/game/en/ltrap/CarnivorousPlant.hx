@@ -1255,7 +1255,7 @@ class CarnivorousPlant extends en.LevelTrap {
             a.addTag(9);
             tool.atk.AttackUtils.hit(a, e);
             if (a.isSuccess()) {
-                e.setAffectS(8, 0.5, 0.0, null);
+                e.setAffectS(8, 0.5);
                 e.cancelVelocities();
                 e.bump(0.0, bump, null);
                 eCd2 = e.cd;
@@ -1286,7 +1286,7 @@ class CarnivorousPlant extends en.LevelTrap {
                         }
                     }
                 }
-                e.setAffectS(45, 0.25, 0.0, null);
+                e.setAffectS(45, 0.25);
             }
         }
         var hitArea3: tool.Area = this.hitArea;
@@ -1510,7 +1510,7 @@ class CarnivorousPlant extends en.LevelTrap {
             a.addTag(9);
             tool.atk.AttackUtils.hit(a, pr.Game.ME.hero);
             if (a.isSuccess()) {
-                pr.Game.ME.hero.setAffectS(8, 0.5, 0.0, null);
+                pr.Game.ME.hero.setAffectS(8, 0.5);
                 pr.Game.ME.hero.cancelVelocities();
                 pr.Game.ME.hero.bump(0.0, bump, null);
                 heroCd = pr.Game.ME.hero.cd;
@@ -1534,7 +1534,7 @@ class CarnivorousPlant extends en.LevelTrap {
                         }
                     }
                 }
-                pr.Game.ME.hero.setAffectS(45, 0.25, 0.0, null);
+                pr.Game.ME.hero.setAffectS(45, 0.25);
             }
         }
         var cd4: tool.Cooldown = this.cd;
@@ -1980,7 +1980,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
             }
         }
-        e.setAffectS(45, 0.45, 0.0, null);
+        e.setAffectS(45, 0.45);
         this.bumpAnimRatio = 1.0;
         var tw2: Tweenie = this.tw;
         var var28: (Void -> Dynamic) = () -> this.bumpAnimRatio;

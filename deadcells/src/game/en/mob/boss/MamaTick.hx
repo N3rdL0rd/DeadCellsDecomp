@@ -1427,7 +1427,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(99999.0);
         super.interruptSkills();
         super.cancelVelocities();
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         Boot.ME.slowMo(1.5, 0.3, true, null);
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
@@ -3131,7 +3131,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.set_targetable(false);
         this.cameraTrackingDisabled = true;
         super.lockAiS(t);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this.hasEntityTouchChecks = false;
         en.loot.Ammo.dropFromEntity(this, null, false);
         if (this.leftArm.anim.visible) {
@@ -8413,7 +8413,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.isEmerged) {
             return;
         }
-        super.setAffectS(5, 10.0, 0.0, null);
+        super.setAffectS(5, 10.0);
         this.isEmerged = false;
         this.cancelDelayers();
         this._level.game.data.maxKillCount = -99999;

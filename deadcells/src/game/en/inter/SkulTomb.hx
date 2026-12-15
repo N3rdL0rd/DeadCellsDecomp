@@ -27,10 +27,10 @@ class SkulTomb extends en.Interactive {
         super.set_targetable(true);
         super.set_team(this._level.teamMob);
         this.dontStopBullets = true;
-        super.setAffectS(26, 99999.0, 0.0, null);
-        super.setAffectS(25, 99999.0, 0.0, null);
-        super.setAffectS(84, 99999.0, 0.0, null);
-        super.setAffectS(21, 99999.0, 0.0, null);
+        super.setAffectS(26, 99999.0);
+        super.setAffectS(25, 99999.0);
+        super.setAffectS(84, 99999.0);
+        super.setAffectS(21, 99999.0);
         this.bumpResistance = 1.0;
     }
 

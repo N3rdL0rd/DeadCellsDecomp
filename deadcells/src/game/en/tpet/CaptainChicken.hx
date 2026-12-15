@@ -196,7 +196,7 @@ class CaptainChicken extends en.TwitchPet {
             var18 = false;
         }
         return !var18 && this.delayedDirVal != 0;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
         var var2: LevelMap;
         var var24: LevelMap;
@@ -268,7 +268,7 @@ class CaptainChicken extends en.TwitchPet {
             var18 = false;
         }
         return !var18;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("chickenPick", 2, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -343,9 +343,9 @@ class CaptainChicken extends en.TwitchPet {
             return this.cd.fastCheck.exists(1216348160);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0, true, null);
-        this.spr.get_anim().registerStateAnim("chickenIdleSide", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
+        this.spr.get_anim().registerStateAnim("chickenIdleSide", 0, null, null);
         super.set_easeSpritePos(true);
         super.setPermanentLightTip(Lang.t.untranslated(this.displayName), null, null);
         if (this.pText != null) {

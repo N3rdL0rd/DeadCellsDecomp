@@ -27,7 +27,7 @@ class GroundSaw extends en.Active {
         super(h, cx, cy, i);
         this.hasSound = false;
         this.powerDistMul = 1.5;
-        super.setAffectS(26, 99999.0, 0.0, null);
+        super.setAffectS(26, 99999.0);
         if (this.item == null) {
             var15 = null;
         } else {

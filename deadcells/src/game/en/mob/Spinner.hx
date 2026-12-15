@@ -47,7 +47,7 @@ class Spinner extends en.Mob {
             return true;
         }
         return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -125,7 +125,7 @@ class Spinner extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var loader: LevelMap;
         var var25: LevelMap;
@@ -185,7 +185,7 @@ class Spinner extends en.Mob {
             return false;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -267,8 +267,8 @@ class Spinner extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
@@ -357,7 +357,7 @@ class Spinner extends en.Mob {
             get2.frames = 0.0;
             cd2.fastCheck.remove(get2.k);
         }
-        super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float), 0.0, null);
+        super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float));
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
         this.diminishingReturns[2] = 0;
@@ -709,7 +709,7 @@ class Spinner extends en.Mob {
                         tool.atk.AttackUtils.hit(atk, e1);
                         if (atk.isSuccess()) {
                             var801 = cast(inf.props.stunTime, Float) * e1.getDiminishingFactor(2, 1, 6, null);
-                            e1.setAffectS(8, var801, 0.0, null);
+                            e1.setAffectS(8, var801);
                             e1.bump(this.dir * 0.03, 0.0, null);
                         }
                     }
@@ -802,7 +802,7 @@ class Spinner extends en.Mob {
             var5 = get3.frames;
         }
         var5 /= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
-        var52.setAffectS(6, var5, 0.0, null);
+        var52.setAffectS(6, var5);
         (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).spr.get_anim().play("atk", null, null).loop(null);
         var get4: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
         var var67: en.mob.Spinner = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; });

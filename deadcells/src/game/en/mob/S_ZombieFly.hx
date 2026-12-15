@@ -59,7 +59,7 @@ class S_ZombieFly extends en.Mob {
         var var6: Int = Const.DP_FOREGROUND;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "fly", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/zombieFly_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null, true, null);
+        this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null);
         var var35: Float = Math.random() * 0.10000000000000009;
         this.sprScaleX = this.sprScaleY = 0.7 + var35;
         super.colorize(11577190, 0.7);

@@ -74,7 +74,7 @@ class Bat extends Critter {
                 spr6.onAnimManAlloc(spr6._animManager);
             }
         }
-        spr6._animManager.registerStateAnim("bat", 1, 0.25 + Math.random() * 0.13, () -> this.fleeing, true, null);
+        spr6._animManager.registerStateAnim("bat", 1, 0.25 + Math.random() * 0.13, () -> this.fleeing);
         var spr3: HSpriteBE = this.spr;
         if (spr3._animManager == null) {
             spr3._animManager = new AnimManager(spr3);
@@ -85,7 +85,7 @@ class Bat extends Critter {
                 spr3.onAnimManAlloc(spr3._animManager);
             }
         }
-        spr3._animManager.registerStateAnim("batSleep", 0, null, null, true, null);
+        spr3._animManager.registerStateAnim("batSleep", 0, null, null);
         var spr4: HSpriteBE = this.spr;
         if (spr4._animManager == null) {
             spr4._animManager = new AnimManager(spr4);

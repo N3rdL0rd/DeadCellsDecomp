@@ -29,7 +29,7 @@ class Examinable extends en.Interactive {
         super.set_targetable(false);
         this.detectsWater = false;
         super.disableAllPhysics();
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
     }
 
     public function setTip(s: String): en.inter.Examinable {

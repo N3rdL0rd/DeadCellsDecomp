@@ -19,7 +19,7 @@ class LockedDoorButton extends en.Interactive {
         super(lvl, cx, cy);
         super.disableAllPhysics();
         super.setPosCase(cx, cy, 0.5, 1.0);
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         this.door = door;
     }
 

@@ -327,8 +327,8 @@ class EliteShrine extends en.Interactive {
                 e.removeAllAffects(33);
                 e.lookAt(this._level.game.hero);
                 e.spr.alpha = 0.0;
-                e.setAffectS(5, 1.2, 0.0, null);
-                e.setAffectS(8, 1.6, 0.0, null);
+                e.setAffectS(5, 1.2);
+                e.setAffectS(8, 1.6);
             }
         }
     }

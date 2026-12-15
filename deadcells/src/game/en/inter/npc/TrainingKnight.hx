@@ -44,14 +44,14 @@ class TrainingKnight extends en.inter.Npc {
             return this.headFlip;
         }
         return false;
-    }, true, null);
-            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoomTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568), true, null);
-            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoomFlip", 1, 0.2, () -> this.headFlip, true, null);
-            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoom", 0, 0.2, null, true, null);
+    });
+            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoomTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568));
+            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoomFlip", 1, 0.2, () -> this.headFlip);
+            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoom", 0, 0.2, null);
         } else {
             super.initSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-            this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.fastCheck.exists(228589568), true, null);
-            this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null, true, null);
+            this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.fastCheck.exists(228589568));
+            this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null);
         }
     }
 

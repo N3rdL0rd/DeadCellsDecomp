@@ -173,7 +173,7 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
                 this.cm.__add(() -> this.secondBoss.dy = -3.0, 0, null);
                 this.cm.__add(() -> this.secondBoss.visible = true, 0, null);
-                this.cm.__add(() -> this.secondBoss.setAffectS(63, 10.0, 0.0, null), 0, null);
+                this.cm.__add(() -> this.secondBoss.setAffectS(63, 10.0), 0, null);
                 this.cm.__add(() -> this.secondBoss.lookAt(hero), 0, null);
                 this.cm.__add(() -> this.secondBoss.onLandCb = () -> this.cm.signal("bossLand"), 0, null);
                 this.cm.__add(__anon_11636, 0, "bossLand");

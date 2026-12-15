@@ -158,7 +158,7 @@ class CastleAlchemy extends Castle {
         var smoke: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; };
         super.addHoleBackground(room, xmin, xmax, ymin, ymax);
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("parallaxBg", 0, 0.0, 0.0, null), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("parallaxBg", 0, (null : libs.heaps.slib.TileFlipMode)), p);
         e.posChanged = true;
         e.y = -1.0;
         var pVwid: Float = p.vwid;
@@ -194,7 +194,7 @@ class CastleAlchemy extends Castle {
             var184 = Native.n6267_itos(var42, var183);
             var185 = "parallaxMonster" + (@:privateAccess String.__alloc__(var184, var42));
             name = var185 + "Left";
-            tile = this.level.slib.getTile(name, 0, 0.0, 0.0, null);
+            tile = this.level.slib.getTile(name, 0, (null : libs.heaps.slib.TileFlipMode));
             var196 = roomX + roomWidth * 0.5;
             var42 = tile.width;
             var197 = var42;
@@ -217,7 +217,7 @@ class CastleAlchemy extends Castle {
             var206 = Native.n6267_itos(var44, var205);
             var208 = "parallaxMonster" + (@:privateAccess String.__alloc__(var206, var44));
             name = var208 + "Right";
-            tile = this.level.slib.getTile(name, 0, 0.0, 0.0, null);
+            tile = this.level.slib.getTile(name, 0, (null : libs.heaps.slib.TileFlipMode));
             var220 = roomX + roomWidth * 0.5 - 20.0;
             var48 = 1;
             var44 = i + var48;
@@ -234,7 +234,7 @@ class CastleAlchemy extends Castle {
                 var230 = new hl.Ref(var48);
                 var231 = Native.n6267_itos(var48, var230);
                 name = "parallaxMonsterSmoke" + (@:privateAccess String.__alloc__(var231, var48));
-                tile = this.level.slib.getTile(name, 0, 0.0, 0.0, null);
+                tile = this.level.slib.getTile(name, 0, (null : libs.heaps.slib.TileFlipMode));
                 var48 = tile.width;
                 var241 = var48;
                 var48 = Math.ceil(roomWidth / var241);
@@ -392,7 +392,7 @@ class CastleAlchemy extends Castle {
     }
 
     public function addShelvesScroller(posX: Int, posY: Int, maxDelta: Int, name: String, roomX: Int, roomWidth: Int): { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; } {
-        var tile: h2d.Tile = this.level.slib.getTile(name, 0, 0.0, 0.0, null);
+        var tile: h2d.Tile = this.level.slib.getTile(name, 0, (null : libs.heaps.slib.TileFlipMode));
         var sprite: HSprite = new HSprite(this.level.slib, name, 0, null);
         if (null != null) {
             null.addChild(sprite);

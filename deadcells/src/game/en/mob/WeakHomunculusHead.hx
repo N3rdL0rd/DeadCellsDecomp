@@ -3537,7 +3537,7 @@ class WeakHomunculusHead extends Entity {
                     this.victim = e;
                     this.collisionMode = CollisionMode.None;
                     if (cast(this.skillInf.props.duration2, Float) > 0.0) {
-                        this.victim.setAffectS(15, cast(this.skillInf.props.duration2, Float), 0.0, null);
+                        this.victim.setAffectS(15, cast(this.skillInf.props.duration2, Float));
                     }
                     cd5 = this.cd;
                     get4 = cd5.fastCheck.get(1170210816);

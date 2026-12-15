@@ -398,7 +398,7 @@ class GodAxeBullet extends en.Bullet {
         }
         if (var58) {
             a.snappedEnt._level.fx.roots(a.snappedEnt, cast(inf.props.aoeDuration, Float), cast(inf.props.color, Int), false);
-            a.snappedEnt.setAffectS(15, cast(inf.props.aoeDuration, Float) * rootFactor, 0.0, null);
+            a.snappedEnt.setAffectS(15, cast(inf.props.aoeDuration, Float) * rootFactor);
         }
         return;
     };

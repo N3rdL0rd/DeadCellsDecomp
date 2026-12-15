@@ -1672,7 +1672,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                     }
                 }
             }
-            this._level.game.hero.setAffectS(14, 0.2, 0.0, null);
+            this._level.game.hero.setAffectS(14, 0.2);
         }
     }
 

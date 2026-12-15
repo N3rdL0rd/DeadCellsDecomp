@@ -434,7 +434,7 @@ class Fugitive extends en.Mob {
         this.dir = var784;
         this.hasGravity = false;
         this.sprYOffset = 60.0;
-        super.setAffectS(63, 99999.0, 0.0, null);
+        super.setAffectS(63, 99999.0);
         this.friend.setPosCase(positions.b.cx, positions.b.cy, null, null);
         var friend2: en.mob.Fugitive = this.friend;
         var var802: Int = (-this.dir >= 0 ? 1 : -1);
@@ -445,7 +445,7 @@ class Fugitive extends en.Mob {
         var friend3: en.mob.Fugitive = this.friend;
         friend3.hasGravity = false;
         friend3.sprYOffset = 60.0;
-        friend3.setAffectS(63, 99999.0, 0.0, null);
+        friend3.setAffectS(63, 99999.0);
         return true;
     }
 
@@ -454,7 +454,7 @@ class Fugitive extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/Fugitive.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Fugitive0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("hide", 15, null, () -> !this.hasGravity, true, null);
+        this.spr.get_anim().registerStateAnim("hide", 15, null, () -> !this.hasGravity);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -532,8 +532,8 @@ class Fugitive extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -608,9 +608,9 @@ class Fugitive extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("chargeLoad", "charge", "chargeLoadCharge", 1.5, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);

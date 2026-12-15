@@ -25,7 +25,7 @@ class SubTeleporter extends en.Interactive {
         this.tpId = id;
         this.targetRoomId = toRid;
         this.hei = 43.2;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
     }
 
     public override function initGfx(): Void {
@@ -610,10 +610,10 @@ class SubTeleporter extends en.Interactive {
                     var14 = Math.sqrt(var27);
                 }
                 if (var14 <= 8.0) {
-                    e.setAffectS(9, 2.0, 0.0, null);
+                    e.setAffectS(9, 2.0);
                 }
             }
-            (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).setAffectS(28, 3.0, 0.0, null);
+            (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).setAffectS(28, 3.0);
         }
     }
 }

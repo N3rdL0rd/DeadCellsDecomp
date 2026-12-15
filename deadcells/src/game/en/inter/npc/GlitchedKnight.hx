@@ -30,10 +30,10 @@ class GlitchedKnight extends en.inter.Npc {
             return this.headFlip;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568), true, null);
-        this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null);
         super.setGlitch(true);
     }
 

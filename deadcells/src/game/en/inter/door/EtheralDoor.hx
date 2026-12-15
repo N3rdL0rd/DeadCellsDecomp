@@ -599,7 +599,7 @@ class EtheralDoor extends en.inter.Door {
             }
             if (var30 && e.canBeHitBy(this) && e._team == this._level.teamMob) {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
-                e.setAffectS(8, 3.0, 0.0, null);
+                e.setAffectS(8, 3.0);
                 if (active != null && this.item != null && active.item != null) {
                     item3 = this.item;
                     if (item3._itemData == null) {

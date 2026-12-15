@@ -100,7 +100,7 @@ class AxeStatue extends en.Mob {
             return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var var3: LevelMap;
         var var27: LevelMap;
@@ -184,7 +184,7 @@ class AxeStatue extends en.Mob {
             return false;
         }
         return !var75;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var3: LevelMap;
         var var26: LevelMap;
@@ -263,7 +263,7 @@ class AxeStatue extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 2, null, function(): Bool {
         var var3: LevelMap;
         var var26: LevelMap;
@@ -349,9 +349,9 @@ class AxeStatue extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 1, null, () -> this.isAwake, true, null);
-        this.spr.get_anim().registerStateAnim("inactive", 0, null, () -> !this.isAwake, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 1, null, () -> this.isAwake);
+        this.spr.get_anim().registerStateAnim("inactive", 0, null, () -> !this.isAwake);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         if (this.hidden) {
@@ -465,7 +465,7 @@ class AxeStatue extends en.Mob {
             var propsBump: Float = cast(inf.props.bump, Float);
             this_.bump(var18 * propsBump, 0.1, null);
             var propsDuration: Float = cast(inf.props.duration, Float);
-            this_.setAffectS(8, propsDuration, 0.0, null);
+            this_.setAffectS(8, propsDuration);
         }
         return;
     };
@@ -484,7 +484,7 @@ class AxeStatue extends en.Mob {
             var propsBump: Float = cast(inf.props.bump, Float);
             this_.bump(var8 * propsBump, 0.1, null);
             var propsDuration: Float = cast(inf.props.duration, Float);
-            this_.setAffectS(8, propsDuration, 0.0, null);
+            this_.setAffectS(8, propsDuration);
         }
         return;
     };

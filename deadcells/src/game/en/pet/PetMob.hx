@@ -39,7 +39,7 @@ class PetMob extends en.Mob {
                 e.destroy();
             }
         }
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(73, 99999.0);
         this.followDistance = 3;
         this.canBePet = false;
         this.needsLongPress = true;

@@ -1322,7 +1322,7 @@ class RootTrap extends en.Active {
             }
         }
         if (this.victim != null) {
-            this.victim.setAffectS(15, 0.4, 0.0, null);
+            this.victim.setAffectS(15, 0.4);
             if (this.item == null) {
                 var964 = null;
             } else {

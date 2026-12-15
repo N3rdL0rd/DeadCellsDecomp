@@ -42,7 +42,7 @@ class LeapingDuelyst extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/leapingDuelyst_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("jumpAtk", 11, null, () -> this.cd.fastCheck.exists(1226833920), true, null);
+        this.spr.get_anim().registerStateAnim("jumpAtk", 11, null, () -> this.cd.fastCheck.exists(1226833920));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -120,8 +120,8 @@ class LeapingDuelyst extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -196,10 +196,10 @@ class LeapingDuelyst extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("land", 2, null, () -> this.dodge != null && this.dodge.chargeF > 0.0, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.5, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("land", 2, null, () -> this.dodge != null && this.dodge.chargeF > 0.0);
+        this.spr.get_anim().registerStateAnim("walk", 1, 1.5, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
@@ -1499,7 +1499,7 @@ class LeapingDuelyst extends en.Mob {
                     e1.bump(cast(var780.props.bump, Float) * bdir, -0.2, null);
                     var787 = inf;
                     props3 = var787.props;
-                    e1.setAffectS(8, cast(var787.props.duration, Float), 0.0, null);
+                    e1.setAffectS(8, cast(var787.props.duration, Float));
                 }
             }
         }

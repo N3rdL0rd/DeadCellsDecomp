@@ -64,7 +64,7 @@ class LegendaryAltar extends en.Interactive {
         this.hei = 38.400000000000006;
         this.onScreenPadding = 720;
         this.locked = true;
-        super.setAffectS(80, 99999.0, 0.0, null);
+        super.setAffectS(80, 99999.0);
     }
 
     public override function initGfx(): Void {
@@ -263,20 +263,20 @@ class LegendaryAltar extends en.Interactive {
             if (var46) {
                 bmp = null;
                 if (this.item.hasAffix("QuadDamage")) {
-                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad", 0, 0.0, 0.0, null), null);
+                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                 } else {
                     if (this.item.hasAffix("DoubleDamage")) {
-                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble", 0, 0.0, 0.0, null), null);
+                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                     } else {
                         if (this.item.hasAffix("Leech")) {
-                            bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectleech", 0, 0.0, 0.0, null), null);
+                            bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectleech", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                         } else {
                             for (a in this.item.affixes) {
                                 dataAffix = Data.affix;
                                 byId2 = dataAffix.byId;
                                 affix = dataAffix.byId.get(a);
                                 if (affix.group == 3 && !cast(affix.commonProps.isBadAffix, Bool)) {
-                                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar", 0, 0.0, 0.0, null), null);
+                                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                                     break;
                                 }
                             }

@@ -7714,7 +7714,7 @@ class Homunculus extends Entity {
             var1479 = false;
         }
         if (var1479) {
-            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite", 0, 0.0, 0.0, null), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
+            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
             var var1517: Float = 16777215 >>> 16;
             var var1524: Float = var1517 + ((13049661 >>> 16) - var1517) * 1.0;
             p.r = Std.int((var1524 > 0.0 ? var1524 + 0.5 : (var1524 < 0.0 ? var1524 - 0.5 : 0.0))) / 255.0;
@@ -7733,7 +7733,7 @@ class Homunculus extends Entity {
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
-            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite", 0, 0.0, 0.0, null), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
+            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
             var var1663: Float = 16777215 >>> 16;
             var var1670: Float = var1663 + ((13049661 >>> 16) - var1663) * 1.0;
             p.r = Std.int((var1670 > 0.0 ? var1670 + 0.5 : (var1670 < 0.0 ? var1670 - 0.5 : 0.0))) / 255.0;
@@ -12289,7 +12289,7 @@ class Homunculus extends Entity {
         if (this.grabbed != null) {
             var grabbed2: Entity = this.grabbed;
             if (grabbed2.life > 0 && !grabbed2.destroyed) {
-                this.grabbed.setAffectS(38, 0.2, 0.0, null);
+                this.grabbed.setAffectS(38, 0.2);
                 this.relocate(this.grabbed);
             } else {
                 this.comeBack();
@@ -12324,10 +12324,10 @@ class Homunculus extends Entity {
             if (victim2.life > 0 && !victim2.destroyed && this.victim.canBeGrabbedByHomunculus()) {
                 super.cancelVelocities();
                 if (this.cd.fastCheck.exists(-1491075072)) {
-                    this.victim.setAffectS(15, 0.1, 0.0, null);
+                    this.victim.setAffectS(15, 0.1);
                 }
                 if (0.0 < 0.15 && (cast 0) != 0.0) {
-                    this.victim.setAffectS(15, 0.15, 0.0, null);
+                    this.victim.setAffectS(15, 0.15);
                 }
                 cd13 = this.cd;
                 var3685 = 0.2 * this.cd.baseFps;

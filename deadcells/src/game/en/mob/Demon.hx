@@ -129,8 +129,8 @@ class Demon extends en.Mob {
             return this.isUnconscious();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -205,11 +205,11 @@ class Demon extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walkB", 3, null, () -> this.dy + this.bdy < -0.05, true, null);
-        this.spr.get_anim().registerStateAnim("walkC", 2, null, () -> this.dy + this.bdy > 0.05, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walkB", 3, null, () -> this.dy + this.bdy < -0.05);
+        this.spr.get_anim().registerStateAnim("walkC", 2, null, () -> this.dy + this.bdy > 0.05);
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("*", "atkALoad", "idleAtkALoad", null, null, null);
         this.spr.get_anim().registerTransition("atkA", "*", "atkAIdle", cast 2, null, null);
         this.spr.get_anim().registerTransition("*", "atkBLoad", "idleAtkBLoad", null, null, null);
@@ -667,7 +667,7 @@ class Demon extends en.Mob {
         }
         if (var34 && a.dmgType == DamageType.Physical) {
             var r: Float = super.getDiminishingFactor(59, 3, 6, null);
-            super.setAffectS(8, r, 0.0, null);
+            super.setAffectS(8, r);
             super.bump(-0.2 * a.dirSourceToTarget(), 0.0, null);
             if (r > 0.0) {
                 this.stopFlight(false);
@@ -897,7 +897,7 @@ class Demon extends en.Mob {
         }
         if (var45 && this.isFlying) {
             var r: Float = super.getDiminishingFactor(59, 3, 6, null);
-            super.setAffectS(8, r, 0.0, null);
+            super.setAffectS(8, r);
             if (r > 0.0) {
                 this.stopFlight(false);
             }
@@ -924,7 +924,7 @@ class Demon extends en.Mob {
         this.frict = 0.3;
         this.fallStartY = (this.cy + this.yr) * 24.0;
         if (safely) {
-            super.setAffectS(63, 3.0, 0.0, null);
+            super.setAffectS(63, 3.0);
         }
     }
 

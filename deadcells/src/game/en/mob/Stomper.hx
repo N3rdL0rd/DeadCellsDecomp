@@ -69,7 +69,7 @@ class Stomper extends en.Mob {
             return var25 / this.cd.baseFps >= 0.1;
         }
         return true;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
         var get4: LevelMap;
         var var26: LevelMap;
@@ -144,7 +144,7 @@ class Stomper extends en.Mob {
             return this.cd.fastCheck.exists(2086666240);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("jumpLoop", 11, null, function(): Bool {
         var get4: LevelMap;
         var var26: LevelMap;
@@ -222,8 +222,8 @@ class Stomper extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get4: LevelMap;
         var var26: LevelMap;
@@ -298,21 +298,21 @@ class Stomper extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 3, null, this.isWalking, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 3, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idleB", 2, 1.5, function(): Bool {
         if (this.cd.fastCheck.exists(-2067791872)) {
             return !this.useIdleA;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("idleA", 1, 1.5, function(): Bool {
         if (this.cd.fastCheck.exists(-2067791872)) {
             return this.useIdleA;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", cast 2, null, null);
@@ -639,7 +639,7 @@ class Stomper extends en.Mob {
                         }
                     }
                 }
-                e.setAffectS(8, cast(this.jumpInf.props.stunTime, Float), 0.0, null);
+                e.setAffectS(8, cast(this.jumpInf.props.stunTime, Float));
                 e.bump(this.dir * cast(this.jumpInf.props.bump, Float), -0.1, null);
             }
         }

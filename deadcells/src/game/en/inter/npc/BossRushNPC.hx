@@ -81,8 +81,8 @@ class BossRushNPC extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/mentor.atlas"), "mentorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("mentorIdleFlip", 1, 0.15, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("mentorIdle", 0, 0.15, null, true, null);
+        this.spr.get_anim().registerStateAnim("mentorIdleFlip", 1, 0.15, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("mentorIdle", 0, 0.15, null);
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush != null && pr.Game.ME.bossRush.isOver()) {
             if (this.onDirChange != null && this.dir != -1) {
                 this.onDirChange(-1);

@@ -147,7 +147,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.set_targetable(false);
         this.moveTargetReached = true;
         super.setPosCase(x, y + 16, 0.5, 1.0);
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
         super.setAffectResist(23, 1.0);
         super.setAffectResist(46, 1.0);
         super.setAffectResist(88, 1.0);
@@ -277,7 +277,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hand.unlockAi();
             hand.collisionMode = CollisionMode.Normal;
         }
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
         HUD.ME.initBossBar(this.eye, null);
     }
 
@@ -2825,7 +2825,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     h = var11[var42];
                     var42++;
                     h.cancelVelocities();
-                    h.setAffectS(8, 1.0, 0.0, null);
+                    h.setAffectS(8, 1.0);
                 }
             case "screaming":
                 if (!this._level.game.hasCinematic()) {

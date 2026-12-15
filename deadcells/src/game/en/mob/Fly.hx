@@ -53,7 +53,7 @@ class Fly extends en.Mob {
         var var6: Int = Const.DP_FOREGROUND;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "fly", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/macFly_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null, true, null);
+        this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null);
     }
 
     public override function initSkills(): Void {

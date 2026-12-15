@@ -118,7 +118,7 @@ class StaphyRoomCine extends GameCinematic {
             }
         }
     }, 0, null);
-        this.cm.__add(() -> this.lilStaphy.setAffectS(15, 99999.0, 0.0, null), 0, null);
+        this.cm.__add(() -> this.lilStaphy.setAffectS(15, 99999.0), 0, null);
         this.cm.__add(function() {
         var var5: Int;
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;

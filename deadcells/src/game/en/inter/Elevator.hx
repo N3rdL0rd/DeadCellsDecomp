@@ -92,7 +92,7 @@ class Elevator extends en.Interactive {
         this.lastCy = this.cy;
         this.ty = (this.cy + 1) * 24;
         super.initLife(10000.0, null);
-        super.setAffectS(22, 99999.0, 0.0, null);
+        super.setAffectS(22, 99999.0);
         var var107: Float = (this.yBottom - this.yTop + 1) / 15.0;
         var maxSpeed2: Float = this.maxSpeed;
         if (var107 < 2.0) {

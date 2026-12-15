@@ -62,7 +62,7 @@ class Rampager extends en.Mob {
             return false;
         }
         return var7 / this.cd.baseFps >= 0.1;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -140,8 +140,8 @@ class Rampager extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -216,15 +216,15 @@ class Rampager extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 5, 1.5, function(): Bool {
         if (this.isWalking()) {
             return this.cd.fastCheck.exists(205520896);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.1, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, 1.1, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);

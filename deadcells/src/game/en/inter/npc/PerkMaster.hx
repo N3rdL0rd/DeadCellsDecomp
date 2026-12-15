@@ -64,14 +64,14 @@ class PerkMaster extends en.inter.Npc {
         super.initGfx();
         if (!this._level.game.isTraining()) {
             super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "MerchantSmallIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmallNoPerkIdle", 2, 0.2, () -> this.inBag, true, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmallIdleFlip", 1, 0.2, () -> this.headFlip, true, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmallIdle", 0, 0.2, null, true, null);
+            this.spr.get_anim().registerStateAnim("MerchantSmallNoPerkIdle", 2, 0.2, () -> this.inBag);
+            this.spr.get_anim().registerStateAnim("MerchantSmallIdleFlip", 1, 0.2, () -> this.headFlip);
+            this.spr.get_anim().registerStateAnim("MerchantSmallIdle", 0, 0.2, null);
         } else {
             super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "MerchantSmaltrainer", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmaltrainerNoPerk", 2, 0.2, () -> this.inBag, true, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmaltrainerFlip", 1, 0.2, () -> this.headFlip, true, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmaltrainer", 0, 0.2, null, true, null);
+            this.spr.get_anim().registerStateAnim("MerchantSmaltrainerNoPerk", 2, 0.2, () -> this.inBag);
+            this.spr.get_anim().registerStateAnim("MerchantSmaltrainerFlip", 1, 0.2, () -> this.headFlip);
+            this.spr.get_anim().registerStateAnim("MerchantSmaltrainer", 0, 0.2, null);
         }
     }
 

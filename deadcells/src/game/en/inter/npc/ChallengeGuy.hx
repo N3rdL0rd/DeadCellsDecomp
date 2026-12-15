@@ -31,8 +31,8 @@ class ChallengeGuy extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.fastCheck.exists(228589568), true, null);
-        this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null);
         this.glowSpr = new HSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdleGlow", 0, null);
         this._level.scroller.addChildAt(this.glowSpr, this.curLayer);
         var glowSprPivot: SpritePivot = this.glowSpr.pivot;

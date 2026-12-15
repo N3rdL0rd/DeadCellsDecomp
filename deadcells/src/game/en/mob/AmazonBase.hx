@@ -1195,7 +1195,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        this.setAffectS(5, 2.5 + desyncTime, 0.0, null);
+        this.setAffectS(5, 2.5 + desyncTime);
         var cd3: tool.Cooldown = this.cd;
         var var46: Float = Math.ffloor(desyncTime * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1728053248);
@@ -1220,7 +1220,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function delayedDrinkPotion(): Void {
-        this.setAffectS(5, 2.5, 0.0, null);
+        this.setAffectS(5, 2.5);
         this.spr.get_anim().play("drink", null, null).stopOnLastFrame();
         super.cleanDOT();
         this.delayer.addS(null, function() {
@@ -1438,7 +1438,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         super.removeAllAffects(133);
         this.setDotsResistance(state);
         if (state) {
-            this.setAffectS(80, 1.5, 0.0, null);
+            this.setAffectS(80, 1.5);
         } else {
             super.removeAllAffects(80);
         }
@@ -1490,7 +1490,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
         super.removeAllAffects(80);
         this.bump(0.0, 1.0, null);
-        this.setAffectS(80, 99999.0, 0.0, null);
+        this.setAffectS(80, 99999.0);
     }
 
     public function startDeathAnim(): Void {
@@ -1862,7 +1862,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
         this.fledChase = true;
-        this.setAffectS(27, 99999.0, 0.0, null);
+        this.setAffectS(27, 99999.0);
         this.setDotsResistance(true);
         var cd2: tool.Cooldown = this.cd;
         var var42: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;

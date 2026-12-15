@@ -72,8 +72,8 @@ class Banker extends en.inter.Npc {
         }
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "MerchantSmallBanker", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("MerchantSmallBanker", 1, 0.2, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("MerchantSmallBanker", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("MerchantSmallBanker", 1, 0.2, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("MerchantSmallBanker", 0, 0.2, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

@@ -34,7 +34,7 @@ class Boss extends en.Mob {
         this.offsetCamX = 0;
         this.offsetCamY = 0;
         this.cameraTrackingDisabled = false;
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
         if (this._level == null) {
             var18 = null;
         } else {

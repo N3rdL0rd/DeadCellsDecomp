@@ -19,7 +19,7 @@ class PressurePlate extends en.Interactive {
         super(lvl, x, y);
         this.multiUse = false;
         this.active = true;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         super.disableAllPhysics();
     }
 

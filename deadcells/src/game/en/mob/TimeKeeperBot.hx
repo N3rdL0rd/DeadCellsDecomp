@@ -139,8 +139,8 @@ class TimeKeeperBot extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -215,8 +215,8 @@ class TimeKeeperBot extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
@@ -951,7 +951,7 @@ class TimeKeeperBot extends en.Mob {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         if (a.source != null && Std.is(a.source, en.Hero)) {
-            super.setAffectS(8, 0.45 * super.getDiminishingFactor(57, 3, 10, null), 0.0, null);
+            super.setAffectS(8, 0.45 * super.getDiminishingFactor(57, 3, 10, null));
         }
         if (this.hidden) {
             this.reveal();

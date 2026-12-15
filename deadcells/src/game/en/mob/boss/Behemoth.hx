@@ -165,7 +165,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("behemothLand", 9, null, function(): Bool {
         var loader: LevelMap;
         var var25: LevelMap;
@@ -225,9 +225,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return false;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("behemothWalkIdleA", 0, null, () -> this.walkPhase, true, null);
-        this.spr.get_anim().registerStateAnim("behemothWalkIdleB", 0, null, () -> !this.walkPhase, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("behemothWalkIdleA", 0, null, () -> this.walkPhase);
+        this.spr.get_anim().registerStateAnim("behemothWalkIdleB", 0, null, () -> !this.walkPhase);
         var anim: AnimManager = this.spr.get_anim();
         var var28: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
         var var82: Null<Float> = 0.5;
@@ -294,7 +294,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             get2.frames = 0.0;
             cd2.fastCheck.remove(get2.k);
         }
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         if (this.isLast()) {
             Boot.ME.slowMo(1.5, 0.3, true, false);
         }
@@ -871,7 +871,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function bossLevelUp(): Void {
         super.bossLevelUp();
         if (this.shouldScream) {
-            super.setAffectS(28, 2.0, 0.0, null);
+            super.setAffectS(28, 2.0);
         }
     }
 
@@ -911,7 +911,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var23 = Math.sqrt(var38);
                 }
                 if (var23 <= 5.0) {
-                    h.setAffectS(8, 1.0, 0.0, null);
+                    h.setAffectS(8, 1.0);
                     if (h == null) {
                         var66 = this.dir;
                     } else {

@@ -112,34 +112,34 @@ class AnchorGuy extends en.Mob {
             return !this.isAnchorMode();
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isFalling()) {
             return this.isAnchorMode();
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("stunAnchor", 8, null, function(): Bool {
         if (this.isStun()) {
             return this.isAnchorMode();
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("stunNoAnchor", 8, null, function(): Bool {
         if (this.isStun()) {
             return !this.isAnchorMode();
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 5, null, function(): Bool {
         if (!this.isAnchorMode()) {
             return this.isWalking();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.isAnchorMode(), true, null);
-        this.spr.get_anim().registerStateAnim("idleNoAnchor", 0, null, () -> !this.isAnchorMode(), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.isAnchorMode());
+        this.spr.get_anim().registerStateAnim("idleNoAnchor", 0, null, () -> !this.isAnchorMode());
         var anim: AnimManager = this.spr.get_anim();
         var var28: Array<String> = ["idle"];
         var var109_src = ["land"];
@@ -404,7 +404,7 @@ class AnchorGuy extends en.Mob {
         var var74: (Void -> Array<Dynamic>) = () -> {
         this._level.fx.playEnmAnim(inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk.getCastSpeed(), false);
         this._level.viewport.shakeS(0.0, 0.4, 0.4);
-        this.setAffectS(63, cast(inf1.props.delay, Float), 0.0, null);
+        this.setAffectS(63, cast(inf1.props.delay, Float));
         for (e in this.oneWayToDestroyCandidates) {
             e.kill();
         }
@@ -2199,7 +2199,7 @@ class AnchorGuy extends en.Mob {
             var propsBump: Float = cast((switch (inf) { case __ClosureCtx_12165.Ctx(__param, _): __param; }).props.bump, Float);
             this_.bump(var6 * propsBump, 0.1, null);
             var propsDuration: Float = cast((switch (inf) { case __ClosureCtx_12165.Ctx(__param, _): __param; }).props.duration, Float);
-            this_.setAffectS(8, propsDuration, 0.0, null);
+            this_.setAffectS(8, propsDuration);
         }
     };
         (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).anchorBullet.onTouchGroundCallback = function() {
@@ -2215,8 +2215,8 @@ class AnchorGuy extends en.Mob {
         (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).anchorTargetCX = 0;
         (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).anchorTargetCY = 0;
         (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).hasAnchorTarget = false;
-        (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).setAffectS(64, 99999.0, 0.0, null);
-        (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).setAffectS(8, cast((switch (inf) { case __ClosureCtx_12165.Ctx(__param, _): __param; }).props.duration2, Float), 0.0, null);
+        (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).setAffectS(64, 99999.0);
+        (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).setAffectS(8, cast((switch (inf) { case __ClosureCtx_12165.Ctx(__param, _): __param; }).props.duration2, Float));
         (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).lockAiS(cast((switch (inf) { case __ClosureCtx_12165.Ctx(__param, _): __param; }).props.duration2, Float));
     }
 

@@ -17,9 +17,9 @@ class MessengerTtcl extends Entity {
         super(lvl, x, y);
         super.set_targetable(false);
         super.disableAllPhysics();
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
+        super.setAffectS(73, 99999.0);
         var var24: Int = (dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var24) {
             this.onDirChange(var24);
@@ -47,7 +47,7 @@ class MessengerTtcl extends Entity {
         var get2: SpriteLib = Assets.lib.get("atlas/FishermanTentacle.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "idle", 0.5, 1.0, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/FishermanTentacle0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
     public override function fixedUpdate(): Void {

@@ -15,7 +15,7 @@ class EntranceTeleporter extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.hei = 43.2;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         var tr: Room = this.getTargetRoom();
         if (tr != null) {
             var var16: Int = ((tr.x >= this.cx ? -1 : 1) >= 0 ? 1 : -1);

@@ -287,7 +287,7 @@ class AdeleScytheGhost extends en.Mob {
         if (this.sprData != null && this.sprData.lib != null) {
             super.initSprite(this.sprData.lib, null, 0.5, this.sprData.pivotY, Const.DP_ROOM_MAIN, true, null, null);
             if (this.chargeAnim != null) {
-                this.spr.get_anim().registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.fastCheck.exists(134217728), true, null);
+                this.spr.get_anim().registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.fastCheck.exists(134217728));
             }
         } else {
             super.destroy();
@@ -302,7 +302,7 @@ class AdeleScytheGhost extends en.Mob {
             anim.registerStateAnim(walkAnim2, 1, walkAnimSpd2, null, var65);
         }
         if (this.baseAnim != null) {
-            this.spr.get_anim().registerStateAnim(this.baseAnim, 0, this.baseAnimSpd, null, true, null);
+            this.spr.get_anim().registerStateAnim(this.baseAnim, 0, this.baseAnimSpd, null);
         }
         var spr4: HSprite = this.spr;
         var spr2: HSprite = this.spr;

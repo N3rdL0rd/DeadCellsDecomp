@@ -50,7 +50,7 @@ class S_Worm extends en.Mob {
         }
         this.trailColor = 3238995;
         super.initSprite(Assets.gameElements, this.idleAnim, 0.5, cast 1, null, null, null, null);
-        this.spr.get_anim().registerStateAnim(this.idleAnim, 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim(this.idleAnim, 0, null, null);
     }
 
     public override function initSkills(): Void {
@@ -254,7 +254,7 @@ class S_Worm extends en.Mob {
             var13 = random2 < cast(this._infos.props.directHitStunChance, Float) * 100.0;
         }
         if (var13 && a.dmgType == DamageType.Physical) {
-            super.setAffectS(8, 0.2 + Math.random() * 0.3, 0.0, null);
+            super.setAffectS(8, 0.2 + Math.random() * 0.3);
         }
     }
 

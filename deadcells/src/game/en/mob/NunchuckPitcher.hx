@@ -11,7 +11,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         super(lvl, x, y, dmgTier, lifeTier);
         this.hide(0.4);
         super.lockAiS(99999.0);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }

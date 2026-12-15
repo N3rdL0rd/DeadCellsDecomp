@@ -132,7 +132,7 @@ class Astrolab extends BiomeDisp {
             mCustomId = m.customId;
             switch (mCustomId) {
                 case "alcoveBig":
-                    t = this.level.slib.getTile("alcoveBig", 0, 0.0, 0.0, null);
+                    t = this.level.slib.getTile("alcoveBig", 0, (null : libs.heaps.slib.TileFlipMode));
                     super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var var35: Int;
         var decoGrid2: Array<Int>;
@@ -153,7 +153,7 @@ class Astrolab extends BiomeDisp {
         }
     }, null, null);
                 case "astrolabEntrance":
-                    t = this.level.slib.getTile("alcovesmall", 3, 0.0, 0.0, null);
+                    t = this.level.slib.getTile("alcovesmall", 3, (null : libs.heaps.slib.TileFlipMode));
                     super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var var27: Int;
         var decoGrid2: Array<Int>;

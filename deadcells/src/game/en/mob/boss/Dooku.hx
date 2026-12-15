@@ -474,8 +474,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/DookuHumanoid0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setColorMap("DookuHumanoid", "default", null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true, true, null);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
         if (this.sbDookuFx != null) {
@@ -511,9 +511,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.started) {
             this.visible = false;
             this.spr.set_visible(false);
-            this.setAffectS(21, 99999.0, 0.0, null);
-            this.setAffectS(18, 99999.0, 0.0, null);
-            this.setAffectS(5, 99999.0, 0.0, null);
+            this.setAffectS(21, 99999.0);
+            this.setAffectS(18, 99999.0);
+            this.setAffectS(5, 99999.0);
             this.ignoreDetection = true;
         }
     }
@@ -702,7 +702,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllAffects(15);
         super.removeAllAffects(10);
         super.removeAllAffects(133);
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
         var gameHero2: en.Hero = this._level.game.hero;
         if (gameHero2 == null) {
             var143 = 99999.0;
@@ -1385,8 +1385,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var14.speed = chargeAnimSpd2 * var41;
         }
         play2.stopOnLastFrame();
-        this.setAffectS(5, inf5.charge * 1.2, 0.0, null);
-        this.setAffectS(80, inf5.charge * 1.2, 0.0, null);
+        this.setAffectS(5, inf5.charge * 1.2);
+        this.setAffectS(80, inf5.charge * 1.2);
         var cd2: tool.Cooldown = this.cd;
         var var70: Float = Math.ffloor(inf5.charge * 1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1669332992);
@@ -1456,7 +1456,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.grabbedHero.spr.get_anim().play("Choke", null, null).loop(null);
                 lockTime = this.getOldSkillInfos("soulEater").charge + inf5.lockAiAfter + 0.1;
                 this.grabbedHero.lockControlsS(lockTime);
-                this.grabbedHero.setAffectS(80, lockTime, 0.0, null);
+                this.grabbedHero.setAffectS(80, lockTime);
                 this.setDepth(Const.DP_ROOM_MAIN);
                 this.forcedNextAttack = en.mob.boss.DookuAction.SoulEater;
                 this.resetAndWait(inf5.lockAiAfter);
@@ -3935,7 +3935,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var13: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha = cast(inf, Float);
         var14 = var13;
         var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, cast 1, 0.0, (switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).charge * (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).chargeMul * 1000.0);
-        (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).setAffectS(5, (switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).charge * (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).chargeMul + 1.0, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).setAffectS(5, (switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).charge * (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).chargeMul + 1.0);
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.get_anim().play("atkSoulDrainLoad", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).chargeAnimSpd, Float);
@@ -3974,7 +3974,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).dir = var64;
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).removeAllAffects(5);
-        (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).setAffectS(5, cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).chargeMul * 0.4, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).setAffectS(5, cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).chargeMul * 0.4);
     }
 
     public static function __anon_29219(arg0: __ClosureCtx_14621): Void {

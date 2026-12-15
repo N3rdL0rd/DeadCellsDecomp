@@ -36,7 +36,7 @@ class VineLadder extends en.Interactive {
         this.radius = 16.799999999999997;
         this.hei = this.radius * 2.0;
         super.set_targetable(false);
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         super.disableAllPhysics();
     }
 

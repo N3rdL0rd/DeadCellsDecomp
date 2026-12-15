@@ -41,7 +41,7 @@ class BonePillar extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bonePillar.atlas"), "bonePillarIdle", 0.5, 1.0, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("bonePillarIdle", 0, 0.5, null, true, null);
+        this.spr.get_anim().registerStateAnim("bonePillarIdle", 0, 0.5, null);
     }
 
     public override function behaviourAi(): Void {

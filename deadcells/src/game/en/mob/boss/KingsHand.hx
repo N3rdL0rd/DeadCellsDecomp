@@ -298,13 +298,13 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/HotK0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setColorMap("HotK", "default", null);
-        this.spr.get_anim().registerStateAnim(super.getOldSkillInfos("parry").chargeAnim, 13, null, () -> this.cd.fastCheck.exists(1843396608), true, null);
+        this.spr.get_anim().registerStateAnim(super.getOldSkillInfos("parry").chargeAnim, 13, null, () -> this.cd.fastCheck.exists(1843396608));
         this.spr.get_anim().registerStateAnim("runShield", 12, null, function(): Bool {
         if (this.cd.fastCheck.exists(134217728)) {
             return !this.cd.fastCheck.exists(1845493760);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("summon", 11, null, function(): Bool {
         var var2: LevelMap;
         var var24: LevelMap;
@@ -376,8 +376,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var18 = false;
         }
         return !var18;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -452,10 +452,10 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.fastCheck.exists(1845493760), true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.fastCheck.exists(1845493760));
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var42: Array<String> = ["idle"];
         var var140_src = ["land"];
@@ -687,7 +687,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var propsMove: Float = cast(inf4.props.move, Float);
             var70.bump(var71 * propsMove, 0.0, true);
         }
-        this.setAffectS(5, inf4.charge * 0.9, 0.0, null);
+        this.setAffectS(5, inf4.charge * 0.9);
         this.disableRepellingForS(inf4.charge * 0.9, true);
         var play2: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -828,7 +828,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk8.playChargeSfx(null, null, false, 0.0, null);
         this.lookAt(this.aTarget);
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 38, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 16.0, inf8.charge, 16754176);
-        this.setAffectS(5, inf8.charge * 0.9, 0.0, null);
+        this.setAffectS(5, inf8.charge * 0.9);
         this.disableRepellingForS(inf8.charge * 0.9, true);
         return;
     };
@@ -1225,7 +1225,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (bossRushModifiers3.hasShockers) {
                 shoker = new en.mob.Shocker(this._level, Std.int(tx), var83, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), this.trueLifeTier);
                 shoker.init();
-                shoker.setAffectS(63, 99999.0, 0.0, null);
+                shoker.setAffectS(63, 99999.0);
                 shoker.gravity /= 2.0;
             } else {
                 b = new en.inter.KingsHandBomb(this._level, Std.int(tx), var83, inf12);
@@ -1311,7 +1311,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDirChange(var50);
         }
         this.dir = var50;
-        this.setAffectS(5, inf13.charge + 1.0, 0.0, null);
+        this.setAffectS(5, inf13.charge + 1.0);
         Audio.ME.playUIEvent(hxd.Res.load(inf13.sfxCharge).toSound(), null);
         return;
     };
@@ -1779,8 +1779,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var178 = this._level.map;
         }
         var e1: en.Mob = en.Mob.create(k, var176, var177, var73, var178.mobDmgTier);
-        e1.setAffectS(35, 99999.0, 0.0, null);
-        e1.setAffectS(63, 3.0, 0.0, null);
+        e1.setAffectS(35, 99999.0);
+        e1.setAffectS(63, 3.0);
         e1.setNemesisTarget(this.aTarget);
         var i: Int = 0;
         var countAffect2: Int = super.countAffect(115);
@@ -1791,10 +1791,10 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         e1.reveal();
         if (cast(elite, Bool)) {
             e1.setElite(true);
-            e1.setAffectS(28, 1.0, 0.0, null);
+            e1.setAffectS(28, 1.0);
             e1.lockAiS(3.0);
         } else {
-            e1.setAffectS(28, 1.0, 0.0, null);
+            e1.setAffectS(28, 1.0);
             e1.lockAiS(1.5);
         }
         return e1;
@@ -1856,7 +1856,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.tryToPreventDeath(a, prevLife);
         this.life = 1;
         this._level.viewport.track(this, null);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         super.lockAiS(99999.0);
         super.interruptSkills();
         super.cancelVelocities();
@@ -3727,7 +3727,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onLand(floors: Float): Void {
-        super.setAffectS(63, 99999.0, 0.0, null);
+        super.setAffectS(63, 99999.0);
         super.onLand(floors);
         if (floors >= 0.2) {
             this._level.viewport.shakeS(0.5, 0.5, 0.5);
@@ -4553,7 +4553,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             if (this.action == en.mob.boss.KHAction.KH_OutOfCombat) {
-                super.setAffectS(5, 0.1, 0.0, null);
+                super.setAffectS(5, 0.1);
                 super.disableRepellingForS(0.1, true);
             }
             if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
@@ -4641,7 +4641,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             tool.atk.AttackUtils.hit(a, e1);
                             if (a.isSuccess()) {
                                 infProps2 = inf.props;
-                                e1.setAffectS(8, cast(inf.props.duration, Float), 0.0, null);
+                                e1.setAffectS(8, cast(inf.props.duration, Float));
                                 dir3 = this.dir;
                                 e1.bump(this.dir * 1.2, 0.0, null);
                             } else {

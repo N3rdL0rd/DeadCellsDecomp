@@ -84,7 +84,7 @@ class Medusa extends en.mob.Boss {
         super.setAffectResist(88, 0.35);
         if (!this._level.game.isTraining()) {
             super.lockAiS(99999.0);
-            super.setAffectS(5, 99999.0, 0.0, null);
+            super.setAffectS(5, 99999.0);
         } else {
             super.removeAllAffects(5);
         }
@@ -393,8 +393,8 @@ class Medusa extends en.mob.Boss {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("Stun", 10, 1.0, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("Stun", 10, 1.0, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("Land", 9, 1.0, function(): Bool {
         var var2: LevelMap;
         var pivot2: LevelMap;
@@ -469,9 +469,9 @@ class Medusa extends en.mob.Boss {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("Walk", 1, 1.0, () -> this.isWalking(), true, null);
-        this.spr.get_anim().registerStateAnim("Idle", 0, 1.0, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("Walk", 1, 1.0, () -> this.isWalking());
+        this.spr.get_anim().registerStateAnim("Idle", 0, 1.0, null);
         this.spr.get_anim().registerTransition("Land", "Idle", "Rise", 1.0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var51: Array<String> = ["Walk"];
@@ -994,7 +994,7 @@ class Medusa extends en.mob.Boss {
             }
             if (var90 == this.dir) {
                 if (e1.dir == ((this.cx + this.xr) * 24.0 < (e1.cx + e1.xr) * 24.0 ? -1 : 1)) {
-                    e1.setAffectS(46, cast(inf.props.duration, Float), 0.0, null);
+                    e1.setAffectS(46, cast(inf.props.duration, Float));
                     if (Std.is(e1, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
                         get5 = this.cd.fastCheck.get(1694498816);
@@ -1226,7 +1226,7 @@ class Medusa extends en.mob.Boss {
         super.lockAiS(99999.0);
         super.interruptSkills();
         super.cancelVelocities();
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         var cd2: tool.Cooldown = this.cd;
         var var47: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);

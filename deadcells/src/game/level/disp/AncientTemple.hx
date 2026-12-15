@@ -774,7 +774,7 @@ class AncientTemple extends BiomeDisp {
             var viewport4: Viewport = levelFx.viewport;
             var var84: Float = viewport4.realY + viewport4.hei * 0.5 + 200.0;
             var py: Float = var77 + Math.random() * (var84 - var77) + levelFx.viewport.dy * 65.0;
-            var p: HParticle = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, false, null);
+            var p: HParticle = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : { var __alloc: Int; }));
             var levelFx8: Fx = this.level.fx;
             var var99: Float = (1.0 + Math.random()) * -1.0;
             var pT: h2d.Tile = p.t;
@@ -811,7 +811,7 @@ class AncientTemple extends BiomeDisp {
             var viewport9: Viewport = levelFx12.viewport;
             var var217: Float = viewport9.realY + viewport9.hei * 0.5 + 200.0;
             py = var208 + Math.random() * (var217 - var208) + levelFx12.viewport.dy * 65.0;
-            p = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, false, null);
+            p = this.level.fx.allocExternal(this.fxBgBatch, this.level.fx.getTile("foliageParallaxC"), px, py, (null : { var __alloc: Int; }));
             var levelFx13: Fx = this.level.fx;
             var var244: Float = (1.0 + Math.random()) * -1.0;
             var pT2: h2d.Tile = p.t;
@@ -855,7 +855,7 @@ class AncientTemple extends BiomeDisp {
     public function renderBackground(): Void {
         var atlas: SpriteLib = this.level.slib;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, 0.0, 0.0, null), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
         e.posChanged = true;
         e.y = -1.0;
         var pVwid: Float = p.vwid;
@@ -880,7 +880,7 @@ class AncientTemple extends BiomeDisp {
         p.x = 0.0;
         p.posChanged = true;
         p.y = pBounds3.yMax - pBounds3.yMin;
-        var t: h2d.Tile = atlas.getTile("bg/" + "linearGradientAlpha", 0, 0.0, 0.0, null);
+        var t: h2d.Tile = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);

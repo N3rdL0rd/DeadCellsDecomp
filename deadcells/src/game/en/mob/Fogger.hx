@@ -38,7 +38,7 @@ class Fogger extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/fogger_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
     public override function behaviourAi(): Void {
@@ -246,7 +246,7 @@ class Fogger extends en.Mob {
                                 e1._infos = Data.mob.byId.get(e1.type);
                             }
                             if (!cast(e1._infos.props.cannotBeShield, Bool) && !e1.cd.fastCheck.exists(322961408)) {
-                                e1.setAffectS(48, 0.3, 0.0, null);
+                                e1.setAffectS(48, 0.3);
                             }
                         }
                     }

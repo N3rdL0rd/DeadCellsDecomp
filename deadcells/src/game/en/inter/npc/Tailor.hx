@@ -43,10 +43,10 @@ class Tailor extends en.inter.Npc {
             return this.headFlip;
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("taylorTalk", 2, 0.25, () -> this.cd.fastCheck.exists(228589568), true, null);
-        this.spr.get_anim().registerStateAnim("taylorIdleFlip", 1, 0.25, () -> this.headFlip, true, null);
-        this.spr.get_anim().registerStateAnim("taylorIdle", 0, 0.25, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("taylorTalk", 2, 0.25, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("taylorIdleFlip", 1, 0.25, () -> this.headFlip);
+        this.spr.get_anim().registerStateAnim("taylorIdle", 0, 0.25, null);
         Assets.lib.get("atlas/heroSkins.atlas");
     }
 

@@ -418,7 +418,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var18 = false;
         }
         return var18 && this.action != en.mob.boss.BossAction.Shovel;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 12, null, function(): Bool {
         var var4: LevelMap;
         var var25: LevelMap;
@@ -478,7 +478,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return false;
         }
         return false;
-    }, true, null);
+    });
         var anim: AnimManager = this.spr.get_anim();
         var var28: Array<String> = ["idle"];
         var var78_src = ["standUp"];
@@ -6896,8 +6896,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var10 = this._level.map;
         }
         var e: en.Mob = en.Mob.create(k, var6, cx2, roomFloorY2, var10.mobDmgTier);
-        e.setAffectS(35, 99999.0, 0.0, null);
-        e.setAffectS(63, 3.0, 0.0, null);
+        e.setAffectS(35, 99999.0);
+        e.setAffectS(63, 3.0);
         e.setNemesisTarget(this.aTarget);
         var i: Int = 0;
         var countAffect2: Int = super.countAffect(115);
@@ -7452,7 +7452,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var104) {
             this.cancelCeilingWalk();
         }
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         Boot.ME.slowMo(1.5, 0.3, true, false);
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {

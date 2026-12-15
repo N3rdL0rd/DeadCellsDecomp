@@ -68,7 +68,7 @@ class DookuInteractionsManager extends Entity {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/DookuHumanoid0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setColorMap("DookuHumanoid", "default", null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
         this.spr.blendMode = h2d.BlendMode.Alpha;
         super.set_sprAlpha(0.0);
     }

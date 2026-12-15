@@ -22,7 +22,7 @@ class DookuHead extends Entity {
         super(lvl, x, y);
         this.hei = 24.0;
         this.radius = 24.0;
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         super.disableAllPhysics();
         this.dooku = dooku;
         this.hero = this._level.game.hero;

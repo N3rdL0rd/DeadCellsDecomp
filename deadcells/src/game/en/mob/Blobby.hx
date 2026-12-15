@@ -126,8 +126,8 @@ class Blobby extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, 0.5, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -202,9 +202,9 @@ class Blobby extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, 0.5, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, 0.5, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, 0.5, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, 0.5, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", 0.5, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", 0.5, null, null);
     }
@@ -1416,7 +1416,7 @@ class Blobby extends en.Mob {
         var var12: (Void -> Float);
         var var14: ((Float) -> Void);
         var var21: (Void -> Void);
-        (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).setAffectS(5, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).charge + (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).lockAiAfter, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).setAffectS(5, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).charge + (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).lockAiAfter);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).tw;
         var var11: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY;
         if (var11 == null) {

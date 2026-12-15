@@ -207,19 +207,19 @@ class Collector extends en.mob.Boss {
         var get2: SpriteLib = Assets.lib.get("atlas/observatoryBoss.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/observatoryBoss0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("deathIdle", 13, null, () -> this.mode == en.mob.boss.BCMode.WaitForDeath, true, null);
+        this.spr.get_anim().registerStateAnim("deathIdle", 13, null, () -> this.mode == en.mob.boss.BCMode.WaitForDeath);
         this.spr.get_anim().registerStateAnim("laserLoad", 12, null, function(): Bool {
         if (this.mode == en.mob.boss.BCMode.LaserBeam) {
             return this.laserBeamSkill != null && this.laserBeamSkill.chargeF > 0.0 || this.curLaser > 0;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("dash", 12, null, function(): Bool {
         if (this.mode == en.mob.boss.BCMode.Dash) {
             return this.cd.fastCheck.exists(27262976);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var var2: LevelMap;
         var var28: LevelMap;
@@ -297,8 +297,8 @@ class Collector extends en.mob.Boss {
             return false;
         }
         return !var75;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.cd.fastCheck.exists(31457280), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.cd.fastCheck.exists(31457280));
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -373,7 +373,7 @@ class Collector extends en.mob.Boss {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("spin", 8, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -448,7 +448,7 @@ class Collector extends en.mob.Boss {
             return this.cd.fastCheck.exists(25165824);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("spinLoad", 8, null, function(): Bool {
         var var2: LevelMap;
         var var25: LevelMap;
@@ -520,9 +520,9 @@ class Collector extends en.mob.Boss {
             var18 = false;
         }
         return var18 && this.spinSkill != null && this.spinSkill.chargeF > 0.0;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("lethalHit", "deathIdle", "lethalHitDeathIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "dashLoad", "idleDashLoad", null, null, null);
         this.spr.get_anim().registerTransition("drink", "idle", "drinkIdle", null, null, null);
@@ -975,7 +975,7 @@ class Collector extends en.mob.Boss {
                 }
                 super.lockAiS(99999.0);
                 super.cleanDOT();
-                super.setAffectS(5, 99999.0, 0.0, null);
+                super.setAffectS(5, 99999.0);
                 this.isSafe = true;
             case 3:
                 this.stepPhase3++;
@@ -1155,7 +1155,7 @@ class Collector extends en.mob.Boss {
         var var9: Array<Dynamic> = announced1001;
         var9[0] = false;
         this.spr.get_anim().play("stomp", null, null);
-        this.setAffectS(5, inf.charge * 0.9, 0.0, null);
+        this.setAffectS(5, inf.charge * 0.9);
         return;
     };
         this.bigStompSkill.dynOnCharging = (this_) -> {
@@ -1438,7 +1438,7 @@ class Collector extends en.mob.Boss {
                 a.addTag(14);
                 tool.atk.AttackUtils.hit(a, o1);
                 if (a.isSuccess()) {
-                    o1.setAffectS(8, 1.0, 0.0, null);
+                    o1.setAffectS(8, 1.0);
                 }
             }
         }
@@ -2587,7 +2587,7 @@ class Collector extends en.mob.Boss {
                 tool.atk.AttackUtils.hit(ad, o1);
                 if (ad.isSuccess()) {
                     o1.bumpAwayFrom(this, null, null);
-                    o1.setAffectS(8, 0.5, 0.0, null);
+                    o1.setAffectS(8, 0.5);
                 }
             }
         }
@@ -2610,7 +2610,7 @@ class Collector extends en.mob.Boss {
         if (sprGroupName != "pillar") {
             this.spr.get_anim().play("pillarLoad", null, null).loop(null);
         }
-        this.setAffectS(43, 2.0, 0.0, null);
+        this.setAffectS(43, 2.0);
         var var33: en.mob.boss.Collector = this;
         var33.curFW--;
         return;
@@ -2796,7 +2796,7 @@ class Collector extends en.mob.Boss {
         }
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("teleport", null, null).loop(null);
-        this.setAffectS(28, 99999.0, 0.0, null);
+        this.setAffectS(28, 99999.0);
         var cd3: tool.Cooldown = this.cd;
         var var73: Float = Math.ffloor((inf5.charge + 1.0) * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1566572544);
@@ -3084,7 +3084,7 @@ class Collector extends en.mob.Boss {
                 }
                 this.lockAiS(99999.0);
                 this.cleanDOT();
-                this.setAffectS(5, 99999.0, 0.0, null);
+                this.setAffectS(5, 99999.0);
                 this.isSafe = true;
             case 3:
                 this.stepPhase3++;
@@ -3708,7 +3708,7 @@ class Collector extends en.mob.Boss {
             }
             if (var54) {
                 this._level.game.hero.stopClimbing();
-                this._level.game.hero.setAffectS(8, 0.5, 0.0, null);
+                this._level.game.hero.setAffectS(8, 0.5);
             }
         }
     }
@@ -4153,7 +4153,7 @@ class Collector extends en.mob.Boss {
             get2.frames = 0.0;
             cd2.fastCheck.remove(get2.k);
         }
-        super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float), 0.0, null);
+        super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float));
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
         this.diminishingReturns[2] = 0;
@@ -4593,7 +4593,7 @@ class Collector extends en.mob.Boss {
         this.mode = en.mob.boss.BCMode.Idle;
         this.offsetCamY = -50;
         super.removeAllAffects(5);
-        super.setAffectS(63, 3.0, 0.0, null);
+        super.setAffectS(63, 3.0);
         this.spr.get_anim().stopWithStateAnims();
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
@@ -5364,7 +5364,7 @@ class Collector extends en.mob.Boss {
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_potion_grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this.delayer.addS(null, (__anon_29147).bind(__ClosureCtx_14560.Ctx(temp, this)), 1.3333333333333333);
         if (this.drinkPhase < 4) {
-            super.setAffectS(28, 99999.0, 0.0, null);
+            super.setAffectS(28, 99999.0);
         }
         super.setAffectResist(15, 1.0);
         super.setAffectResist(23, 1.0);
@@ -5387,7 +5387,7 @@ class Collector extends en.mob.Boss {
         if (var95 <= 5.0) {
             Boot.ME.slowMo(1.0, 0.3, null, null);
             this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_hit_slow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-            this._level.game.hero.setAffectS(8, 1.0, 0.0, null);
+            this._level.game.hero.setAffectS(8, 1.0);
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
             if (gameHero2 == null) {
@@ -5439,7 +5439,7 @@ class Collector extends en.mob.Boss {
         collDrink.dy = -0.7;
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_drop_potion.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this.endDrinkPhase();
-        super.setAffectS(8, 4.0, 0.0, null);
+        super.setAffectS(8, 4.0);
     }
 
     public function canSwitchPhase(): Bool {
@@ -6473,7 +6473,7 @@ class Collector extends en.mob.Boss {
         super.cancelVelocities();
         super.cleanDOT();
         super.removeAllAffects(94);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         Boot.ME.slowMo(2.0, 0.3, true, false);
         this.mode = en.mob.boss.BCMode.WaitForDeath;
         var gameHero6: en.Hero = this._level.game.hero;
@@ -7164,7 +7164,7 @@ class Collector extends en.mob.Boss {
                         }
                         if (var302) {
                             this._level.game.hero.stopClimbing();
-                            this._level.game.hero.setAffectS(8, 1.0, 0.0, null);
+                            this._level.game.hero.setAffectS(8, 1.0);
                         }
                         this.spinSpeed = 0.0;
                     }
@@ -7592,7 +7592,7 @@ class Collector extends en.mob.Boss {
                                 infProps = inf.props;
                                 propsStunTime = cast(inf.props.stunTime, Float);
                                 diminishingFactor = e1.getDiminishingFactor(2, 1, 6, null);
-                                e1.setAffectS(8, propsStunTime * diminishingFactor, 0.0, null);
+                                e1.setAffectS(8, propsStunTime * diminishingFactor);
                                 dir3 = this.dir;
                                 e1.bump(this.dir * 0.03, 0.0, null);
                             }
@@ -8939,7 +8939,7 @@ class Collector extends en.mob.Boss {
             var5 = get3.frames;
         }
         var5 /= (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.baseFps;
-        var50.setAffectS(6, var5, 0.0, null);
+        var50.setAffectS(6, var5);
         var get4: tool.Cooldown.CdInst = (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.fastCheck.get(25165824);
         var var60: en.mob.boss.Collector = (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; });
         if (get4 == null) {

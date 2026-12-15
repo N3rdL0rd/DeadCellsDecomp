@@ -45,8 +45,8 @@ class FloatingPlatform extends en.Interactive {
         var var17: Array<Entity> = ([] : Array<Entity>);
         var17[31] = cast null;
         this.snappeds = var17;
-        super.setAffectS(25, 99999.0, 0.0, null);
-        super.setAffectS(76, 99999.0, 0.0, null);
+        super.setAffectS(25, 99999.0);
+        super.setAffectS(76, 99999.0);
         this.isAlwaysUpdated = true;
         this.collisionMode = CollisionMode.None;
         this.attractPoint = new tool.CPoint(this.cx, this.cy);

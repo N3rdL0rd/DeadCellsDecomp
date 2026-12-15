@@ -38,7 +38,7 @@ class Teleportation extends GameCinematic {
         var df: Int = 66;
         var ds: Float = df / 60.0;
         hero.spr.get_anim().play("teleport", null, null);
-        hero.setAffectS(4, ds + 0.9, 0.0, null);
+        hero.setAffectS(4, ds + 0.9);
         hero.disableRepellingForS(ds + 1.2, true);
         hero.lockControlsS(2.5);
         var heroCd: tool.Cooldown = hero.cd;

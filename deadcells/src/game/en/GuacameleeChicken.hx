@@ -70,7 +70,7 @@ class GuacameleeChicken extends Entity {
         var var29: Float;
         super.initGfx();
         super.initSprite(Assets.gameElements, "chickenBlue_fly", 0.5, cast 1, null, false, null, null);
-        this.spr.get_anim().registerStateAnim("chickenBlue_fly", 0, 1.0, null, true, null);
+        this.spr.get_anim().registerStateAnim("chickenBlue_fly", 0, 1.0, null);
         if (this.hasItem) {
             var29 = 1.0;
         } else {

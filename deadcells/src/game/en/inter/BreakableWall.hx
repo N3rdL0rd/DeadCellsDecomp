@@ -46,8 +46,8 @@ class BreakableWall extends en.Interactive {
         this.cwid = width;
         this.chei = height;
         super.setPosPixel((x + width * 0.5) * 24.0, (y + height) * 24);
-        this.setAffectS(25, 99999.0, 0.0, null);
-        this.setAffectS(76, 99999.0, 0.0, null);
+        this.setAffectS(25, 99999.0);
+        this.setAffectS(76, 99999.0);
         var halfWid: Int = Std.int(this.cwid / 2.0);
         var chei2: Int = this.chei;
         for (dy in 0...chei2) {

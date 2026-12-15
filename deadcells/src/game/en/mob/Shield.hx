@@ -40,7 +40,7 @@ class Shield extends en.Mob {
         spr2.scaleX = var44;
         spr2.posChanged = true;
         spr2.scaleY = var44;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 3, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -118,7 +118,7 @@ class Shield extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -193,7 +193,7 @@ class Shield extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -275,8 +275,8 @@ class Shield extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
         var var31: Array<String> = ["idle", "walk"];
         var var97_src = ["land"];
@@ -564,7 +564,7 @@ class Shield extends en.Mob {
                 }
                 this._level.fx.customMask(2142719, cast(var28, Float), 0.04, 0.1, 0.15000000000000002, null);
                 a.source.bump(-a.source.dir * 0.1, -0.3, null);
-                a.source.setAffectS(8, 0.25, 0.0, null);
+                a.source.setAffectS(8, 0.25);
             }
         }
     }
@@ -663,7 +663,7 @@ class Shield extends en.Mob {
                                 e.bump(var155 * var157, -0.1, null);
                                 if (atk.isSuccess()) {
                                     propsStunTime = cast(super.getOldSkillInfos("dash").props.stunTime, Float);
-                                    e.setAffectS(8, propsStunTime, 0.0, null);
+                                    e.setAffectS(8, propsStunTime);
                                 }
                                 cd3 = this.cd;
                                 get3 = cd3.fastCheck.get(1170210816);

@@ -59,7 +59,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         }
         if (this._level.game.data.debt > 0) {
             var e: Tooltip = super.createLargeTip(null);
-            e.iconText(Assets.fx.getTile("iconGold", 0, 0.0, 0.0, null), GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_PAY ::moneyLeftToPay::", { _moneyLeftToPay: this._level.game.data.debt }), 11607601, null);
+            e.iconText(Assets.fx.getTile("iconGold", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_PAY ::moneyLeftToPay::", { _moneyLeftToPay: this._level.game.data.debt }), 11607601, null);
         } else {
             var e1: LightTip = super.createLightTip(null);
             e1.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);

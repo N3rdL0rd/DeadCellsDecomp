@@ -91,7 +91,7 @@ class S_HeroWorm extends en.Mob {
                 }
             }
         }
-        super.setAffectS(5, 1.0, 0.0, null);
+        super.setAffectS(5, 1.0);
         this.dontStopBullets = true;
         this.colLayer = 32;
         var gameData: tool.GameData = this._level.game.data;
@@ -139,7 +139,7 @@ class S_HeroWorm extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, 0.5, 0.9, null, null, null, null);
-        this.spr.get_anim().registerStateAnim("friendlyWorm", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("friendlyWorm", 0, null, null);
         var var24: Float = Math.random() * 0.09999999999999998;
         this.sprScaleX = this.sprScaleY = 0.9 + var24;
         super.disableBar();

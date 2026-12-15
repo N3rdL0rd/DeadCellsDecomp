@@ -51,7 +51,7 @@ class FlyingShooter extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/eyeFly_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setDepth(Const.DP_FOREGROUND);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
     public override function get_shootX(): Float {
@@ -141,7 +141,7 @@ class FlyingShooter extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            super.setAffectS(8, cast(this._infos.props.duration, Float), 0.0, null);
+            super.setAffectS(8, cast(this._infos.props.duration, Float));
         }
     }
 

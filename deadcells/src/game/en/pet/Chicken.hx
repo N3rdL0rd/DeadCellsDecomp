@@ -130,7 +130,7 @@ class Chicken extends en.Pet {
             var18 = false;
         }
         return !var18 && this.delayedDirVal != 0;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
         var var2: LevelMap;
         var var24: LevelMap;
@@ -202,10 +202,10 @@ class Chicken extends en.Pet {
             var18 = false;
         }
         return !var18;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("chickenPick", 2, null, () -> this.cd.fastCheck.exists(-1902116864), true, null);
-        this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0, true, null);
-        this.spr.get_anim().registerStateAnim("chickenIdleSide", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("chickenPick", 2, null, () -> this.cd.fastCheck.exists(-1902116864));
+        this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
+        this.spr.get_anim().registerStateAnim("chickenIdleSide", 0, null, null);
         this.sprScaleX = this.sprScaleY = 1.5;
         super.set_easeSpritePos(true);
     }

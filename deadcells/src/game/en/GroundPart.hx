@@ -291,7 +291,7 @@ class GroundPart extends Entity {
             }
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, var81, null, e);
             if (a.isSuccess()) {
-                e.setAffectS(8, cast 4, 0.0, null);
+                e.setAffectS(8, cast 4);
             }
         }
     }

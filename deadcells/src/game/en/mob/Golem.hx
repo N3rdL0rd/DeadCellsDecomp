@@ -63,8 +63,8 @@ class Golem extends en.Mob {
             return this.cd.fastCheck.exists(46137344);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -142,7 +142,7 @@ class Golem extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -217,9 +217,9 @@ class Golem extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("Idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("Idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "Idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "Idle", "stunIdle", null, null, null);
         var var95: Null<Float> = 0.5;

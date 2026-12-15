@@ -42,9 +42,9 @@ class ExplosiveBarrel extends en.Interactive {
         super.set_targetable(true);
         this.activationPriority = 2.0;
         this.bumpResistance = 1.0;
-        this.setAffectS(25, 99999.0, 0.0, null);
-        this.setAffectS(26, 99999.0, 0.0, null);
-        this.setAffectS(76, 99999.0, 0.0, null);
+        this.setAffectS(25, 99999.0);
+        this.setAffectS(26, 99999.0);
+        this.setAffectS(76, 99999.0);
         this.hei = 28.799999999999997;
         this.radius = 24.0 * (activatedByHero ? 1.2 : 0.8);
         this.activated = false;

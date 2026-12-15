@@ -24,6 +24,6 @@ class JumpBack extends tool.skill.OldMobSkill {
         var owner3: Entity = this.owner;
         var owner2: Entity = this.owner;
         pr.Game.ME.curLevel.fx.landSmoke((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, null);
-        super.playReleaseSfx(null, null, false, 0.0, null);
+        super.playReleaseSfx(null, null);
     }
 }

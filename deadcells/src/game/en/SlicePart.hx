@@ -36,8 +36,8 @@ class SlicePart extends Entity {
         }
         this.dir = var33;
         super.setPosPixel(x, y);
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
         super.disableRepellingForS(99999.0, null);
         this.baseWeight = 0.0;
         this.frict = 1.0;

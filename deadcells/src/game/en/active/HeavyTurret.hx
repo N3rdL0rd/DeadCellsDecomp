@@ -595,7 +595,7 @@ class HeavyTurret extends en.active.Turret {
             }
             var8 = item3._itemData;
         }
-        this_.setAffectS(8, cast(var8.props.duration, Float) * this_.getDiminishingFactor(13, 1, 3, null), 0.0, null);
+        this_.setAffectS(8, cast(var8.props.duration, Float) * this_.getDiminishingFactor(13, 1, 3, null));
         this_.bump(b.dir * 0.3 * this_.getDiminishingFactor(63, 10, 30, null), 0.0, null);
         return;
     };
@@ -681,7 +681,7 @@ class HeavyTurret extends en.active.Turret {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.affects[37].length <= 0) {
-            this.parent.setAffectS(51, 0.1, 0.0, null);
+            this.parent.setAffectS(51, 0.1);
         }
     }
 

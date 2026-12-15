@@ -43,7 +43,7 @@ class RunicShrine extends en.Interactive {
             var12 = this._level.game.user;
         }
         this.isSealed = var12.br_numActivated() < neededRunes;
-        super.setAffectS(80, 99999.0, 0.0, null);
+        super.setAffectS(80, 99999.0);
     }
 
     public override function initGfx(): Void {
@@ -1460,7 +1460,7 @@ class RunicShrine extends en.Interactive {
             if ((by.inventory.countItemKind("QuarterUp") : Int) % 4 == 3) {
                 new TierItemFound(by, this, this.item, this.icon.x, this.icon.y, null);
             } else {
-                new TwitchUpItemFound(by, this, this.item, this.icon.x, this.icon.y, (_arg) -> by.setAffectS(5, 0.3, 0.0, null));
+                new TwitchUpItemFound(by, this, this.item, this.icon.x, this.icon.y, (_arg) -> by.setAffectS(5, 0.3));
             }
         } else {
             var itemKind2: tool.InventItemKind = this.item.kind;
@@ -1596,7 +1596,7 @@ class RunicShrine extends en.Interactive {
                 var25 = true;
             }
             if (var25) {
-                new TwitchUpItemFound(by, this, this.item, this.icon.x, this.icon.y, (_arg) -> by.setAffectS(5, 0.3, 0.0, null));
+                new TwitchUpItemFound(by, this, this.item, this.icon.x, this.icon.y, (_arg) -> by.setAffectS(5, 0.3));
             } else {
                 new TierItemFound(by, this, this.item, this.icon.x, this.icon.y, null);
             }

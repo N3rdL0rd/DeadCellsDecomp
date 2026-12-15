@@ -146,7 +146,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var var102: Float = super.getEndX() / 24.0;
         var var104: Float = super.getEndY() / 24.0;
         var chainDistance: Float = Math.sqrt((var95 - var102) * (var95 - var102) + (var100 - var104) * (var100 - var104));
-        var var113: Float = chainDistance / (Assets.gameElements.getTile("chainBank", 0, 0.0, 0.0, null).width / 24.0);
+        var var113: Float = chainDistance / (Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode)).width / 24.0);
         if (var113 > 0.0) {
             var var117: Int = Std.int(var113 + 0.5);
             var120 = (var117 < var113 ? var117 + 1 : var117);
@@ -192,11 +192,11 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 e.smooth = null;
             }
             var161 = this.cx + (this.rot != 0 && this.rot != 2 ? 0 : 1);
-            tile = Assets.gameElements.getTile("chainBank", 0, 0.0, 0.0, null);
+            tile = Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode));
             width2 = tile.width;
             var175 = var161 * 24 + tile.width * i * dirX;
             var178 = this.cy * 24;
-            tile2 = Assets.gameElements.getTile("chainBank", 0, 0.0, 0.0, null);
+            tile2 = Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode));
             width3 = tile2.width;
             var191 = var178 + tile2.width * i * dirY;
             e.posChanged = true;

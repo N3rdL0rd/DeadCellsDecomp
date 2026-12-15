@@ -226,7 +226,7 @@ class DookuFireBall extends en.Bullet {
     }
 
     public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {
-        e.setAffectS(6, 0.1, 0.0, null);
+        e.setAffectS(6, 0.1);
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

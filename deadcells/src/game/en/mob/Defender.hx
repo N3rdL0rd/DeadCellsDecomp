@@ -52,7 +52,7 @@ class Defender extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            super.setAffectS(8, cast(this._infos.props.directHitStunDuration, Float), 0.0, null);
+            super.setAffectS(8, cast(this._infos.props.directHitStunDuration, Float));
         }
     }
 
@@ -148,8 +148,8 @@ class Defender extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -224,15 +224,15 @@ class Defender extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("run", 8, cast 2, function(): Bool {
         if (this.dx + this.bdx != 0.0) {
             return this.cd.fastCheck.exists(199229440);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, cast 4, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, cast 4, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("atk", "idle", "atkIdle", 0.5, null, null);
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", 0.75, null, null);
         this.spr.get_anim().registerTransition("walk", "atkLoad", "idleAtkLoad", 0.75, null, null);
@@ -3130,7 +3130,7 @@ class Defender extends en.Mob {
                 var1489 = false;
             }
             if (var1489) {
-                this.protege.setAffectS(28, cast(this.shieldInfos.props.duration, Float), 0.0, null);
+                this.protege.setAffectS(28, cast(this.shieldInfos.props.duration, Float));
                 protege5 = this.protege;
                 protege6 = this.protege;
                 this._level.fx.shielderLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (protege5.cx + protege5.xr) * 24.0, (protege6.cy + protege6.yr) * 24.0 - protege6.hei * 0.5, Math.random() * 10.0 * (Std.random(2) * 2 - 1), 3635440);

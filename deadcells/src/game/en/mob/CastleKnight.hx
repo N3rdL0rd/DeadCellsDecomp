@@ -111,8 +111,8 @@ class CastleKnight extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("atkTornado", 9, null, () -> this.isSpinning(), true, null);
+    });
+        this.spr.get_anim().registerStateAnim("atkTornado", 9, null, () -> this.isSpinning());
         this.spr.get_anim().registerStateAnim("land", 3, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -187,9 +187,9 @@ class CastleKnight extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "walk", "rise", null, null, null);
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad ", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
@@ -2122,7 +2122,7 @@ class CastleKnight extends en.Mob {
                     if (var1341) {
                         continue;
                     }
-                    e1.setAffectS(68, 0.1, 0.0, null);
+                    e1.setAffectS(68, 0.1);
                     e1Dx = e1.dx;
                     e1Cx19 = e1.cx;
                     e1Cx20 = e1.cx;
@@ -2813,7 +2813,7 @@ class CastleKnight extends en.Mob {
             var7 = get3.frames;
         }
         var7 /= (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.baseFps;
-        var51.setAffectS(6, var7, 0.0, null);
+        var51.setAffectS(6, var7);
         var get4: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.fastCheck.get(25165824);
         var var61: en.mob.CastleKnight = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; });
         if (get4 == null) {

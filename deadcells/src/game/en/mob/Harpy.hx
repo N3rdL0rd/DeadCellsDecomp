@@ -124,7 +124,7 @@ class Harpy extends en.Mob {
             return this.isUnconscious();
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 10, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -199,10 +199,10 @@ class Harpy extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.get_mvFly() != null && this.get_mvFly().speed > 0.1, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.get_mvFly() != null && this.get_mvFly().speed > 0.1);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("idle", "stun", "idleToStun", null, null, null);
         this.spr.get_anim().registerTransition("idle", "walk", "idleToWalk", null, null, null);
         this.spr.get_anim().registerTransition("walk", "idle", "walkToIdle", null, null, null);
@@ -1757,7 +1757,7 @@ class Harpy extends en.Mob {
             var19 = false;
         }
         if (!var19 && super.isUnconscious() && this.collisionMode == CollisionMode.None && !this.cd.fastCheck.exists(1717567488)) {
-            super.setAffectS(63, 4.0, 0.0, null);
+            super.setAffectS(63, 4.0);
             super.enableAllPhysics();
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);

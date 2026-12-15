@@ -17,7 +17,7 @@ class PlagueDoctor extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/doctor.atlas"), "DoctorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("DoctorIdle", 0, 0.2, null, true, null);
+        this.spr.get_anim().registerStateAnim("DoctorIdle", 0, 0.2, null);
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }

@@ -64,7 +64,7 @@ class RotatingBall extends en.LevelTrap {
         var eRawTile2: h2d.Tile;
         var eRawTile3: h2d.Tile;
         var var163: Float;
-        var var49: Float = this.radius / Assets.gameElements.getTile("chain", 0, 0.0, 0.0, null).width;
+        var var49: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
         if (var49 > 0.0) {
             var var52: Int = Std.int(var49 + 0.5);
             var14 = (var52 < var49 ? var52 + 1 : var52);
@@ -373,7 +373,7 @@ class RotatingBall extends en.LevelTrap {
                         }
                         this.onHitHero(hero);
                     }
-                    e1.setAffectS(8, 0.15, 0.0, null);
+                    e1.setAffectS(8, 0.15);
                     if (e1 == null) {
                         var235 = this.dir;
                     } else {

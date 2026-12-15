@@ -286,7 +286,7 @@ class ItemDrop extends en.Interactive {
             }
             this.pickOnTouch = true;
         } else {
-            super.setAffectS(31, 99999.0, 0.0, null);
+            super.setAffectS(31, 99999.0);
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
                 dataItem4 = Data.item;
@@ -1132,20 +1132,20 @@ class ItemDrop extends en.Interactive {
         }
         if (var17) {
             if (this.item.hasAffix("QuadDamage")) {
-                bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad", 0, 0.0, 0.0, null), null);
+                bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad", 0, (null : libs.heaps.slib.TileFlipMode)), null);
             } else {
                 if (this.item.hasAffix("DoubleDamage")) {
-                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble", 0, 0.0, 0.0, null), null);
+                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                 } else {
                     if (this.item.hasAffix("Leech")) {
-                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectLeech", 0, 0.0, 0.0, null), null);
+                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectLeech", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                     } else {
                         for (a in this.item.affixes) {
                             dataAffix = Data.affix;
                             byId2 = dataAffix.byId;
                             affix = dataAffix.byId.get(a);
                             if (affix.group == 3 && !cast(affix.commonProps.isBadAffix, Bool)) {
-                                bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar", 0, 0.0, 0.0, null), null);
+                                bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                                 break;
                             }
                         }
@@ -1155,10 +1155,10 @@ class ItemDrop extends en.Interactive {
         } else {
             if (this.item.isHealing()) {
                 if (this.item.hasAffix("InfectedFood")) {
-                    bmp = new h2d.Bitmap(Assets.ui.getTile("iconNegativeAffix12", 0, 0.0, 0.0, null), null);
+                    bmp = new h2d.Bitmap(Assets.ui.getTile("iconNegativeAffix12", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                 } else {
                     if (this.item.hasAffix("CursedFood")) {
-                        bmp = new h2d.Bitmap(Assets.ui.getTile("iconCursed12", 0, 0.0, 0.0, null), null);
+                        bmp = new h2d.Bitmap(Assets.ui.getTile("iconCursed12", 0, (null : libs.heaps.slib.TileFlipMode)), null);
                     }
                 }
             }

@@ -62,8 +62,8 @@ class BatDasher extends en.mob.Bat {
         super.initGfx();
         super.initSprite(Assets.gameElements, this.getAnimName(), 0.5, 0.5, Const.DP_FOREGROUND, true, null, null);
         super.setGlowColor(16744448, 16711680, null, null);
-        this.spr.get_anim().registerStateAnim(this.getAnimName() + "Sleep", 1, null, () -> !this.awake, true, null);
-        this.spr.get_anim().registerStateAnim(this.getAnimName(), 0, 0.5, null, true, null);
+        this.spr.get_anim().registerStateAnim(this.getAnimName() + "Sleep", 1, null, () -> !this.awake);
+        this.spr.get_anim().registerStateAnim(this.getAnimName(), 0, 0.5, null);
         super.set_easeSpritePos(true);
     }
 
@@ -495,7 +495,7 @@ class BatDasher extends en.mob.Bat {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        super.setAffectS(8, 0.3, 0.0, null);
+        super.setAffectS(8, 0.3);
     }
 
     public override function wakeUp(): Void {

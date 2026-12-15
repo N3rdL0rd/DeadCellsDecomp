@@ -72,7 +72,7 @@ class Cavern extends BiomeDisp {
                     framesLength2 = frames.length;
                     for (i in 0...framesLength2) {
                         if (frames[i] != null) {
-                            this.rockCeilingDeck.push(this.level.slib.getTile(k1, i, 0.0, 0.0, null));
+                            this.rockCeilingDeck.push(this.level.slib.getTile(k1, i, (null : libs.heaps.slib.TileFlipMode)));
                         }
                     }
                 } else {
@@ -1116,7 +1116,7 @@ class Cavern extends BiomeDisp {
             var40 = atlas.groups.get(var102);
         }
         for (var108 in var40.anim) {
-            var105.push(atlas.getTile(var102, var108, 0.0, 0.0, null));
+            var105.push(atlas.getTile(var102, var108, (null : libs.heaps.slib.TileFlipMode)));
         }
         var tilesC: Array<h2d.Tile> = var105;
         var var114: String = "bg/" + "bgB";
@@ -1127,7 +1127,7 @@ class Cavern extends BiomeDisp {
             var119 = atlas.groups.get(var114);
         }
         for (var123 in var119.anim) {
-            var47.push(atlas.getTile(var114, var123, 0.0, 0.0, null));
+            var47.push(atlas.getTile(var114, var123, (null : libs.heaps.slib.TileFlipMode)));
         }
         var tilesB: Array<h2d.Tile> = var47;
         var var131: String = "bg/" + "bgA";
@@ -1138,7 +1138,7 @@ class Cavern extends BiomeDisp {
             var136 = atlas.groups.get(var131);
         }
         for (var140 in var136.anim) {
-            tilesA.push(atlas.getTile(var131, var140, 0.0, 0.0, null));
+            tilesA.push(atlas.getTile(var131, var140, (null : libs.heaps.slib.TileFlipMode)));
         }
         var p1: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
         var l: ParallaxLayer = p1.createLayer(0, 0.0, 0.0);
@@ -1215,7 +1215,7 @@ class Cavern extends BiomeDisp {
         p.x = 0.0;
         p.posChanged = true;
         p.y = pBounds.yMax - pBounds.yMin;
-        var t: h2d.Tile = this.level.slib.getTile("bg/linearGradientAlpha", 0, 0.0, 0.0, null);
+        var t: h2d.Tile = this.level.slib.getTile("bg/linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);

@@ -238,7 +238,7 @@ class RootBomb extends en.gr.GrenadeSkill {
             props2 = item8._itemData.props;
             duration4 = props2.duration;
             var155 = cast(props2.duration, Float) * e.getDiminishingFactor(17, 5, 15, null);
-            e.setAffectS(15, var155, 0.0, null);
+            e.setAffectS(15, var155);
             parent2 = (cast this.parent : en.Hero);
             item4 = this.item;
             item5 = this.item;

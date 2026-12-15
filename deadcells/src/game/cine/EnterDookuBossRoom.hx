@@ -55,9 +55,9 @@ class EnterDookuBossRoom {
         var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(this.h._level.entitiesByClass, 30847);
         this.boss.visible = false;
         this.boss.spr.set_visible(false);
-        this.boss.setAffectS(21, 99999.0, 0.0, null);
-        this.boss.setAffectS(18, 99999.0, 0.0, null);
-        this.boss.setAffectS(5, 99999.0, 0.0, null);
+        this.boss.setAffectS(21, 99999.0);
+        this.boss.setAffectS(18, 99999.0);
+        this.boss.setAffectS(5, 99999.0);
         this.boss.ignoreDetection = true;
         var boss2: en.mob.Boss = this.boss;
         if (boss2._level == null) {

@@ -48,10 +48,10 @@ class Knight extends en.inter.Npc {
             return this.headFlip;
         }
         return false;
-    }, true, null);
-            this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568), true, null);
-            this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip, true, null);
-            this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null, true, null);
+    });
+            this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568));
+            this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
+            this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null);
         }
     }
 
@@ -354,7 +354,7 @@ class Knight extends en.inter.Npc {
                 gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, 2.0, null), 0, null);
                 gc3.cm.__add(__anon_25877, 0, "");
                 gc3.cm.__add(__anon_25878, 100, null);
-                gc3.cm.__add(() -> this.h.setAffectS(0, 99999.0, 0.0, null), 0, null);
+                gc3.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
                 gc3.cm.__add(__anon_25880, 500, null);
                 gc3.cm.__add(function() {
         var cd2: tool.Cooldown;
@@ -555,7 +555,7 @@ class Knight extends en.inter.Npc {
                 gc4.cm.__add(() -> gc4.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.6, -this.dir, 2.0, null), 0, null);
                 gc4.cm.__add(__anon_25915, 0, "");
                 gc4.cm.__add(__anon_25916, 100, null);
-                gc4.cm.__add(() -> this.h.setAffectS(0, 99999.0, 0.0, null), 0, null);
+                gc4.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
                 gc4.cm.__add(__anon_25918, 500, null);
                 gc4.cm.__add(function() {
         var cd2: tool.Cooldown;

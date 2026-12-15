@@ -89,7 +89,7 @@ class PullBomb extends en.LevelTrap {
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
                     var121 = (this.isOpponent(e) ? 0.5 : 1.5);
-                    e.setAffectS(8, var121, 0.0, null);
+                    e.setAffectS(8, var121);
                 }
             }
         }
@@ -226,7 +226,7 @@ class PullBomb extends en.LevelTrap {
             var191 = py;
         }
         e.bump(var138, var191, null);
-        e.setAffectS(68, 0.1, 0.0, null);
+        e.setAffectS(68, 0.1);
         var eCd2: tool.Cooldown = e.cd;
         var var199: Float = 0.06 * e.cd.baseFps;
         if (eCd2.fastCheck.exists(792723456)) {

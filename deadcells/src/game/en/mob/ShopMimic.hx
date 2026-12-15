@@ -165,7 +165,7 @@ class ShopMimic extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ShopMimic0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var skin: String = "";
         var var54: Int = Type.enumIndex(this.merchantType);
         skin = switch (var54) {
@@ -270,7 +270,7 @@ class ShopMimic extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnimWithDuration("loadJump", 21, cast(this.walkBounceInf.props.delay, Float), function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -346,7 +346,7 @@ class ShopMimic extends en.Mob {
         }
         return false;
     }, false, null);
-        this.spr.get_anim().registerStateAnim("stun", 20, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+        this.spr.get_anim().registerStateAnim("stun", 20, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 19, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -421,7 +421,7 @@ class ShopMimic extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
@@ -985,7 +985,7 @@ class ShopMimic extends en.Mob {
             }
             if (objectMap && tool.atk.AttackUtils.createFromMobAndHit(this, this.midRangeInf.power, null, o1).isSuccess()) {
                 o1.bump(0.0, -cast(this.midRangeInf.props.bump, Float), null);
-                o1.setAffectS(8, cast(this.midRangeInf.props.stunTime, Float), 0.0, null);
+                o1.setAffectS(8, cast(this.midRangeInf.props.stunTime, Float));
             }
         }
     };
@@ -1347,13 +1347,13 @@ class ShopMimic extends en.Mob {
             this.lookAt(this.aTarget);
             (this.afterHookDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null);
             this.hookObj.hooked.setPosCase(Std.int(this.cx + cast(this.hookInf.props.width, Float) * this.dir), this.cy, null, null);
-            this.hookObj.hooked.setAffectS(15, cast(this.hookInf.props.duration, Float), 0.0, null);
+            this.hookObj.hooked.setAffectS(15, cast(this.hookInf.props.duration, Float));
             this._level.fx.roots(this.hookObj.hooked, 1.5, 8186742, true);
         }
     };
         this.hookObj.onHook = function(e: Entity) {
         e.cancelVelocities();
-        e.setAffectS(8, cast(this.hookInf.props.stunTime, Float), 0.0, null);
+        e.setAffectS(8, cast(this.hookInf.props.stunTime, Float));
         e.lookAt(this);
     };
         var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
@@ -2089,7 +2089,7 @@ class ShopMimic extends en.Mob {
             if (var58 && tool.atk.AttackUtils.createFromMobAndHit(this, this.bAtkPowerInf.power, null, o1).isSuccess()) {
                 var affect: Null<Int> = this.rseed.arrayPick((cast this.bAtkPowerAffects : Array<Dynamic>));
                 o1.bump(0.0, -cast(this.bAtkPowerInf.props.bump, Float), null);
-                o1.setAffectS(8, cast(this.bAtkPowerInf.props.stunTime, Float), 0.0, null);
+                o1.setAffectS(8, cast(this.bAtkPowerInf.props.stunTime, Float));
                 o1.setAffectS(cast(affect, Int), cast(this.bAtkPowerInf.props.duration, Float), this.bAtkPowerInf.props.power2, null);
             }
         }
@@ -2160,7 +2160,7 @@ class ShopMimic extends en.Mob {
         this._level.fx.healing(this, 16777215);
         this._level.fx.impact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 20, 16777215, 1.0);
     };
-            this.bAtkFood.dynOnInterrupt = (r) -> this.setAffectS(8, cast(this.bAtkFoodInf.props.stunTime, Float), 0.0, null);
+            this.bAtkFood.dynOnInterrupt = (r) -> this.setAffectS(8, cast(this.bAtkFoodInf.props.stunTime, Float));
         }
         var objectMap: haxe.ds.ObjectMap<Dynamic,Int> = new haxe.ds.ObjectMap<Dynamic,Int>();
         objectMap.set(this.melee, 50);
@@ -2791,7 +2791,7 @@ class ShopMimic extends en.Mob {
         if (var41) {
             this.bAtkShield.interrupt();
             (this.afterParryDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null);
-            a.source.setAffectS(8, cast(this.bAtkShieldInf.props.stunTime, Float), 0.0, null);
+            a.source.setAffectS(8, cast(this.bAtkShieldInf.props.stunTime, Float));
             var aSource3: Entity = a.source;
             var aSource: Entity = a.source;
             var propsBump: Float = cast(this.bAtkShieldInf.props.bump, Float);

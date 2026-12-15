@@ -133,7 +133,7 @@ class EnterThroneRoom extends GameCinematic {
         var arg0Throne2: en.inter.Throne = this.throne;
         pr.Game.ME.curLevel.fx.throneShieldStart((arg0Throne.cx + arg0Throne.xr) * 24.0, (arg0Throne2.cy + arg0Throne2.yr) * 24.0 - arg0Throne2.hei * 0.5 - 15.0, 50.0, 70.0);
     }, 0, null);
-                this.cm.__add(() -> this.throne.setAffectS(28, 99999.0, 0.0, null), 0, null);
+                this.cm.__add(() -> this.throne.setAffectS(28, 99999.0), 0, null);
                 this.cm.__add(__anon_12394, 1100, null);
             }
         }

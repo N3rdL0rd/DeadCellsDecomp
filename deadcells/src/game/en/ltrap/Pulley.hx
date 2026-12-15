@@ -626,7 +626,7 @@ class Pulley extends en.LevelTrap {
             _tween.onEnd = function() {
         this.end = true;
         if (this.triggeredFromHero) {
-            pr.Game.ME.hero.setAffectS(4, 99999.0, 0.0, null);
+            pr.Game.ME.hero.setAffectS(4, 99999.0);
         }
         this.setDepth(Const.DP_ROOM_MAIN_BACK);
     };
@@ -2051,7 +2051,7 @@ class Pulley extends en.LevelTrap {
                             }
                         }
                     }
-                    pr.Game.ME.hero.setAffectS(5, 0.3, 0.0, null);
+                    pr.Game.ME.hero.setAffectS(5, 0.3);
                 }
                 hero3 = pr.Game.ME.hero;
                 pr.Game.ME.hero.setPosPixel(this.heroXOnRope, (hero3.cy + hero3.yr) * 24.0);

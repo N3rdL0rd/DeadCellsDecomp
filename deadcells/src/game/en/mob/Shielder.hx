@@ -43,7 +43,7 @@ class Shielder extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "shielder", 0.5, 0.95, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("shielder", 0, null, null, true, null);
+        this.spr.get_anim().registerStateAnim("shielder", 0, null, null);
         var var32: Null<Float> = 0.5;
         var var34: Null<Float> = 0.95;
         if (var34 == null) {
@@ -307,7 +307,7 @@ class Shielder extends en.Mob {
                                     e1._infos = Data.mob.byId.get(e1.type);
                                 }
                                 if (!cast(e1._infos.props.cannotBeShield, Bool) && !e1.cd.fastCheck.exists(322961408) && !e1.hidden) {
-                                    e1.setAffectS(28, 0.4, 0.0, null);
+                                    e1.setAffectS(28, 0.4);
                                     if (!this.isOnScreen && !e1.isOnScreen) {
                                         continue;
                                     }

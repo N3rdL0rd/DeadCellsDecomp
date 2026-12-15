@@ -131,7 +131,7 @@ class Mimic extends en.Mob {
             return false;
         }
         return var7 / this.cd.baseFps >= 0.1;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get3: LevelMap;
         var var26: LevelMap;
@@ -209,8 +209,8 @@ class Mimic extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get3: LevelMap;
         var var26: LevelMap;
@@ -285,9 +285,9 @@ class Mimic extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("run", 5, null, this.isWalking, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("run", 5, null, this.isWalking);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleLoadJump", cast 1, null, null);
@@ -1871,7 +1871,7 @@ class Mimic extends en.Mob {
                 if (a.isSuccess()) {
                     var792 = (switch (inf) { case __ClosureCtx_13472.Ctx(__param, _, _): __param; });
                     props3 = var792.props;
-                    e1.setAffectS(8, cast(var792.props.stunTime, Float), 0.0, null);
+                    e1.setAffectS(8, cast(var792.props.stunTime, Float));
                 }
             }
         }

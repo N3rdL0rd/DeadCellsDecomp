@@ -23,12 +23,12 @@ class InternMerchant extends en.inter.Npc {
         super.initGfx();
         if (en.inter.npc.InternMerchant.alter) {
             super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "MerchantSmallIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmallIdleFlip", 1, 0.2, () -> this.headFlip, true, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmallIdle", 0, 0.2, null, true, null);
+            this.spr.get_anim().registerStateAnim("MerchantSmallIdleFlip", 1, 0.2, () -> this.headFlip);
+            this.spr.get_anim().registerStateAnim("MerchantSmallIdle", 0, 0.2, null);
         } else {
             super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "MerchantSmall2Idle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmall2IdleFlip", 1, 0.2, () -> this.headFlip, true, null);
-            this.spr.get_anim().registerStateAnim("MerchantSmall2Idle", 0, 0.2, null, true, null);
+            this.spr.get_anim().registerStateAnim("MerchantSmall2IdleFlip", 1, 0.2, () -> this.headFlip);
+            this.spr.get_anim().registerStateAnim("MerchantSmall2Idle", 0, 0.2, null);
         }
         var internMerchantAlter: Bool = en.inter.npc.InternMerchant.alter;
         en.inter.npc.InternMerchant.alter = !internMerchantAlter;

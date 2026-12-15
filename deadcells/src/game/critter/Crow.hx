@@ -151,7 +151,7 @@ class Crow extends Critter {
                 spr8.onAnimManAlloc(spr8._animManager);
             }
         }
-        spr8._animManager.registerStateAnim("critterCrowFly", 3, 0.4 * this.spd, () -> this.fleeing, true, null);
+        spr8._animManager.registerStateAnim("critterCrowFly", 3, 0.4 * this.spd, () -> this.fleeing);
         var spr3: HSpriteBE = this.spr;
         if (spr3._animManager == null) {
             spr3._animManager = new AnimManager(spr3);
@@ -162,7 +162,7 @@ class Crow extends Critter {
                 spr3.onAnimManAlloc(spr3._animManager);
             }
         }
-        spr3._animManager.registerStateAnim("critterCrowPick", 2, null, () -> this.cd.fastCheck.exists(343932928), true, null);
+        spr3._animManager.registerStateAnim("critterCrowPick", 2, null, () -> this.cd.fastCheck.exists(343932928));
         var spr4: HSpriteBE = this.spr;
         if (spr4._animManager == null) {
             spr4._animManager = new AnimManager(spr4);
@@ -173,7 +173,7 @@ class Crow extends Critter {
                 spr4.onAnimManAlloc(spr4._animManager);
             }
         }
-        spr4._animManager.registerStateAnim("critterCrowIdleBack", 1, null, () -> this.cd.fastCheck.exists(348127232), true, null);
+        spr4._animManager.registerStateAnim("critterCrowIdleBack", 1, null, () -> this.cd.fastCheck.exists(348127232));
         var spr5: HSpriteBE = this.spr;
         if (spr5._animManager == null) {
             spr5._animManager = new AnimManager(spr5);
@@ -184,7 +184,7 @@ class Crow extends Critter {
                 spr5.onAnimManAlloc(spr5._animManager);
             }
         }
-        spr5._animManager.registerStateAnim("critterCrowIdle", 0, null, null, true, null);
+        spr5._animManager.registerStateAnim("critterCrowIdle", 0, null, null);
         var spr6: HSpriteBE = this.spr;
         if (spr6._animManager == null) {
             spr6._animManager = new AnimManager(spr6);

@@ -48,7 +48,7 @@ class CrossbowMan extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/CrossbowMan0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setGlowColor(16744448, 16711680, null, null);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/CrossbowMan_tracks.json", hxd.res.Resource));
-        this.spr.get_anim().registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+        this.spr.get_anim().registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -126,7 +126,7 @@ class CrossbowMan extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -201,7 +201,7 @@ class CrossbowMan extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 1, 1.75, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -283,8 +283,8 @@ class CrossbowMan extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
     }
@@ -1545,7 +1545,7 @@ class CrossbowMan extends en.Mob {
                     e1.bump(var808, var814 * cast(oldSkillInfos3.props.bump, Float), null);
                 }
                 if (ta.isSuccess()) {
-                    e1.setAffectS(8, super.getOldSkillInfos("shoot").lockAiAfter * e1.getDiminishingFactor(26, 1, 3, null), 0.0, null);
+                    e1.setAffectS(8, super.getOldSkillInfos("shoot").lockAiAfter * e1.getDiminishingFactor(26, 1, 3, null));
                 }
             }
         }

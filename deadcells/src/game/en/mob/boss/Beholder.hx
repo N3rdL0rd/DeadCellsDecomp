@@ -414,7 +414,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var51 = Math.sqrt(var52);
             }
             if (var51 <= 8.0) {
-                h.setAffectS(8, 1.0, 0.0, null);
+                h.setAffectS(8, 1.0);
                 if (h == null) {
                     var81 = this.dir;
                 } else {
@@ -2913,7 +2913,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bHidden = !show;
         if (this.bHidden) {
             en.loot.Ammo.dropFromEntity(this, null, null);
-            this.setAffectS(5, 99999.0, 0.0, null);
+            this.setAffectS(5, 99999.0);
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             var var14: (Void -> Dynamic) = () -> viewport2.zoom;
@@ -2962,7 +2962,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var30 = this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6;
             }
             if (var30) {
-                this.setAffectS(5, 99999.0, 0.0, null);
+                this.setAffectS(5, 99999.0);
             } else {
                 this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (ttcl.cx + ttcl.xr) * 24.0, (ttcl.cy + ttcl.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
             }
@@ -3006,7 +3006,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllAffects(15);
         super.cleanDOT();
         this.onStun();
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
         this.dashTo(this.initialX, this.initialY, 0.25, () -> this.bossLevelUp());
     }
 
@@ -3034,7 +3034,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var _tween: Tween = Tweenie.inlineL357(tw2, var7, var9, null, 24.0 * this.radiusC, 200.0);
         if (this.bossLevel != 1) {
             this._level.viewport.track(this, null);
-            this._level.game.hero.setAffectS(5, 1.1, 0.0, null);
+            this._level.game.hero.setAffectS(5, 1.1);
             this.delayer.addS(null, () -> this._level.viewport.track(this._level.game.hero, null), 1.0);
         }
         if (this.bossLevel == 1) {
@@ -3309,7 +3309,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             cd3.fastCheck.remove(get3.k);
         }
         super.cleanDOT();
-        this.setAffectS(5, 99999.0, 0.0, null);
+        this.setAffectS(5, 99999.0);
         super.get_mvFly().stop();
         if (this.speedDash != null) {
             this.endDash(true);

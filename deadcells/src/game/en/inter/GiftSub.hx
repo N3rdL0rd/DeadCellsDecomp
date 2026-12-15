@@ -113,8 +113,8 @@ class GiftSub extends en.Interactive {
             zombie.dx = -0.2;
             zombie.dy = -0.4;
             zombie.setNemesisTarget(this._level.game.hero);
-            zombie.setAffectS(8, 1.5, 0.0, null);
-            zombie.setAffectS(66, 99999.0, 0.0, null);
+            zombie.setAffectS(8, 1.5);
+            zombie.setAffectS(66, 99999.0);
             zombie.addToLoot(LootType.InvItem(tool.InventItem.fromItem("HugeGem", null)));
             zombie.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
             var var60: pr.Level = this._level;
@@ -137,8 +137,8 @@ class GiftSub extends en.Interactive {
             mage360.eliteAnger();
             mage360.dx = 0.2;
             mage360.dy = -0.5;
-            mage360.setAffectS(8, 2.0, 0.0, null);
-            mage360.setAffectS(66, 99999.0, 0.0, null);
+            mage360.setAffectS(8, 2.0);
+            mage360.setAffectS(66, 99999.0);
             mage360.setNemesisTarget(this._level.game.hero);
             mage360.addToLoot(LootType.InvItem(tool.InventItem.fromItem("BigGem", null)));
             mage360.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));

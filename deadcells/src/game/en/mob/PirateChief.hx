@@ -49,7 +49,7 @@ class PirateChief extends en.Mob {
         spr2.scaleX = var32;
         spr2.posChanged = true;
         spr2.scaleY = var32;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
+        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -127,7 +127,7 @@ class PirateChief extends en.Mob {
             return false;
         }
         return !var71;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -202,7 +202,7 @@ class PirateChief extends en.Mob {
             return this.cd.fastCheck.exists(65011712);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
@@ -284,8 +284,8 @@ class PirateChief extends en.Mob {
             return !this.aiLocked();
         }
         return false;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
         this.spr.get_anim().registerTransition("idle", "bashLoad", "idleBashLoad", null, null, null);
@@ -4180,7 +4180,7 @@ class PirateChief extends en.Mob {
                 tool.atk.AttackUtils.hit(atk, e1);
                 if (atk.isSuccess()) {
                     infProps = inf.props;
-                    e1.setAffectS(8, cast(inf.props.stunTime, Float), 0.0, null);
+                    e1.setAffectS(8, cast(inf.props.stunTime, Float));
                     dir4 = this.dir;
                     e1.bump(this.dir * 0.03, 0.0, null);
                 } else {

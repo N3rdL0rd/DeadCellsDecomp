@@ -62,8 +62,8 @@ class FisherBarqueExit extends en.inter.Exit {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/fisherman.atlas"), "fishermanBoat/fishermanBoatIdle", 0.5, 0.8074, Const.DP_FOREGROUND, null, null, null);
-        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatIdle", 0, 0.2, null, true, null);
-        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatTalk", 1, 0.2, () -> this.cd.fastCheck.exists(226492416), true, null);
+        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatIdle", 0, 0.2, null);
+        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatTalk", 1, 0.2, () -> this.cd.fastCheck.exists(226492416));
         this.baseY = (this.cy + this.yr) * 24.0;
         super.set_easeSpritePos(true);
         this.isAlwaysUpdated = true;

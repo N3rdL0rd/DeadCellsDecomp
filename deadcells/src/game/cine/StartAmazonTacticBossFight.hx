@@ -204,9 +204,9 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }
         var spotTacEnd: Marker = var141.getMarker("CustomSpot", "airShootLeft");
         if (this.servanteSurvival != null) {
-            this.servanteSurvival.setAffectS(27, 99999.0, 0.0, null);
-            this.servanteSurvival.setAffectS(25, 99999.0, 0.0, null);
-            this.servanteSurvival.setAffectS(5, 99999.0, 0.0, null);
+            this.servanteSurvival.setAffectS(27, 99999.0);
+            this.servanteSurvival.setAffectS(25, 99999.0);
+            this.servanteSurvival.setAffectS(5, 99999.0);
             this.servanteSurvival.didIntroduce = true;
             var servanteSurvivalCd2: tool.Cooldown = this.servanteSurvival.cd;
             var var172: Float = Math.ffloor(99999.0 * this.servanteSurvival.cd.baseFps * 1000.0) / 1000.0;
@@ -280,9 +280,9 @@ class StartAmazonTacticBossFight extends GameCinematic {
             }
             this.manager.inFightAmazon = 0;
         }
-        servante.setAffectS(27, 99999.0, 0.0, null);
-        servante.setAffectS(25, 99999.0, 0.0, null);
-        servante.setAffectS(5, 99999.0, 0.0, null);
+        servante.setAffectS(27, 99999.0);
+        servante.setAffectS(25, 99999.0);
+        servante.setAffectS(5, 99999.0);
         servante.teleJump.interrupt();
         if (hero._level == null) {
             var284 = null;

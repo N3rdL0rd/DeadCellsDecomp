@@ -27,7 +27,7 @@ class Lava extends en.LevelTrap {
         this.cwid = w;
         this.chei = h;
         this.onScreenPadding = 50;
-        super.setAffectS(73, 99999.0, 0.0, null);
+        super.setAffectS(73, 99999.0);
     }
 
     public static function adjustLavaBounds(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>): Void {

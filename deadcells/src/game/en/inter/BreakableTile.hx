@@ -45,8 +45,8 @@ class BreakableTile extends en.Interactive {
         this.setPosPixel(x * 24, y * 24);
         this.xr = 0.5;
         this.yr = 1.0;
-        this.setAffectS(25, 99999.0, 0.0, null);
-        this.setAffectS(76, 99999.0, 0.0, null);
+        this.setAffectS(25, 99999.0);
+        this.setAffectS(76, 99999.0);
         var halfWid: Int = Std.int(this.cwid / 2.0);
         var lvlMap: LevelMap = lvl.map;
         var cdat: Int = lvlMap.collisions[this.cx + this.cy * lvlMap.wid];

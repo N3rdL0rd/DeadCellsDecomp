@@ -126,7 +126,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var baseWeight: Float;
     public var collisionMode: CollisionMode;
     public var hasEntityTouchChecks: Bool;
-    public var affects: Array<Dynamic>;
+    public var affects: Array<Array<Dynamic>>;
     public var customStatuses: Array<String>;
     public var affectResists: Array<Float>;
     public var icons: Array<StatusIcon>;
@@ -4091,7 +4091,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 if (var97) {
                     var102 = 2.0 + Math.random() * 2.0;
-                    this.setAffectS(8, var102, 0.0, null);
+                    this.setAffectS(8, var102);
                 }
                 if (x == 89 && this.hasReceivedAffix("BleedPoison")) {
                     inf = Data.affix.byId.get("BleedPoison");
@@ -6040,13 +6040,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function canBeHit(): Bool {
-        var var7: Array<Dynamic>;
-        if (!this.destroyed) {
-            var7 = this.affects[5];
-        } else {
+        if (this.destroyed) {
             return false;
         }
-        return var7.length <= 0;
+        return this.affects[5].length <= 0;
     }
 
     public function canBeHitBy(by: Entity): Bool {
@@ -7557,7 +7554,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             if (var167) {
                 inf = Data.item.byId.get("P_DeployedDmg");
-                this._level.game.hero.setAffectS(58, cast(inf.props.duration, Float), 0.0, null);
+                this._level.game.hero.setAffectS(58, cast(inf.props.duration, Float));
             }
         }
     }
@@ -11577,7 +11574,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var1556 = Math.sqrt(var1558);
                     }
                     if ((cast 9) * this.powerDistMul * (this.parent.lastPf == this.lastPf ? 2 : 1) < var1556) {
-                        this.setAffectS(37, 0.1, 0.0, null);
+                        this.setAffectS(37, 0.1);
                     } else {
                         this.removeAllAffects(37);
                     }
@@ -11652,7 +11649,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         this._level.fx.noPower((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                     }
                 } else {
-                    this.setAffectS(37, 0.1, 0.0, null);
+                    this.setAffectS(37, 0.1);
                 }
             }
         }

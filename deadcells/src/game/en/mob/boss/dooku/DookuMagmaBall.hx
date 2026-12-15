@@ -27,7 +27,7 @@ class DookuMagmaBall extends Entity {
         this.ox = x;
         this.oy = y;
         this.frict = 1.0;
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this.isAlwaysUpdated = true;
         super.disableAllPhysics();
     }

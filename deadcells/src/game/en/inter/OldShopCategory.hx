@@ -23,7 +23,7 @@ class OldShopCategory extends en.Interactive {
         this.frict = 0.7;
         this.hei = 38.400000000000006;
         this.baseWeight = 0.0;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
     }
 
     public override function initGfx(): Void {
@@ -36,7 +36,7 @@ class OldShopCategory extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
         if (this.oldCat == null) {
-            t = Assets.gameElements.getTile("shopCatReroll", 0, 0.0, 0.0, null);
+            t = Assets.gameElements.getTile("shopCatReroll", 0, (null : libs.heaps.slib.TileFlipMode));
         } else {
             var oldCat2: Null<Int> = this.oldCat;
             if (oldCat2 == null) {
@@ -53,7 +53,7 @@ class OldShopCategory extends en.Interactive {
                     default: "todoRed";
                 }
             }
-            t = Assets.gameElements.getTile(var24, 0, 0.0, 0.0, null);
+            t = Assets.gameElements.getTile(var24, 0, (null : libs.heaps.slib.TileFlipMode));
         }
         this.icon = new h2d.Bitmap(t, null);
         var iconTile: h2d.Tile = this.icon.tile;

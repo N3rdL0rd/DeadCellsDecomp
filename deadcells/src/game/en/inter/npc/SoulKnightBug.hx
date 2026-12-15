@@ -15,7 +15,7 @@ class SoulKnightBug extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/legacyBug.atlas"), "idle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("idle", 0, 0.3, null, true, null);
+        this.spr.get_anim().registerStateAnim("idle", 0, 0.3, null);
     }
 
     public override function canBeActivated(by: en.Hero): Bool {

@@ -1702,7 +1702,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(99999.0);
         super.cancelVelocities();
         Audio.ME.overrideMusicVolume(0.0, 1.0);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this.curAction = en.mob.boss.DookuBeastAction.Idle;
         this.onWall = false;
         this._level.game.hero.collisionMode = CollisionMode.Normal;
@@ -4038,7 +4038,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.CdInst;
         this.cancelVelocities();
         var var23: Float = cast(inf1.props.duration, Float) * this.get_diffReduc();
-        this.setAffectS(5, var23, 0.0, null);
+        this.setAffectS(5, var23);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var var38: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.get_diffReduc() * cd3.baseFps * 1000.0) / 1000.0;
@@ -9472,8 +9472,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var11 = this._level.map;
         }
         var e: en.Mob = en.Mob.create(k, var7, posX, posY, var11.mobDmgTier);
-        e.setAffectS(35, 99999.0, 0.0, null);
-        e.setAffectS(63, 3.0, 0.0, null);
+        e.setAffectS(35, 99999.0);
+        e.setAffectS(63, 3.0);
         e.setNemesisTarget(this.aTarget);
         e.disableDeathSplatter = true;
         e.disableSplatter = true;
@@ -9487,10 +9487,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         e.reveal();
         if (cast(elite, Bool)) {
             e.setElite(true);
-            e.setAffectS(28, 1.0, 0.0, null);
+            e.setAffectS(28, 1.0);
             e.lockAiS(3.0);
         } else {
-            e.setAffectS(28, 1.0, 0.0, null);
+            e.setAffectS(28, 1.0);
             e.lockAiS(1.5);
         }
         if (k == "HauntedArmor") {
@@ -10909,7 +10909,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var543: Null<Float>;
         var var90: Null<Float>;
         if (this.magmaBall != null) {
-            super.setAffectS(5, 2.0, 0.0, null);
+            super.setAffectS(5, 2.0);
         }
         if (this.cd.fastCheck.exists(1637875712)) {
             this.dy = 0.0;
@@ -19358,7 +19358,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var57: spine.Event;
         var var325: Int;
         var objects4: Array<Dynamic>;
-        (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).setAffectS(5, 15.0, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).setAffectS(5, 15.0);
         (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).isOnBg = false;
         (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).isGoingBg = true;
         (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).frict = 1.0;
@@ -19894,7 +19894,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public static function __anon_29318(_arg: __ClosureCtx_14701, this_: Float): Void {
         (switch (_arg) { case __ClosureCtx_14701.Ctx(__param, _): __param; }).resetAndWait((switch (_arg) { case __ClosureCtx_14701.Ctx(_, __param): __param; }).lockAiAfter);
-        (switch (_arg) { case __ClosureCtx_14701.Ctx(__param, _): __param; }).setAffectS(5, 15.0, 0.0, null);
+        (switch (_arg) { case __ClosureCtx_14701.Ctx(__param, _): __param; }).setAffectS(5, 15.0);
     }
 
     public static function __anon_29320(arg0: __ClosureCtx_14716, fogShader: Int, index: Int): Void {
@@ -21322,9 +21322,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.setPosPixel((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).targetGrabPf.get_pfCenterX(), (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).targetGrabPf.get_rFootY());
                 (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.spr.get_anim().stopWithStateAnims();
                 (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.unlockControls();
-                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.setAffectS(8, cast((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).grabInf.props.duration, Float), 0.0, null);
-                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.setAffectS(63, cast((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).grabInf.props.duration, Float), 0.0, null);
-                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.setAffectS(0, cast((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).grabInf.props.duration, Float), 0.0, null);
+                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.setAffectS(8, cast((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).grabInf.props.duration, Float));
+                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.setAffectS(63, cast((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).grabInf.props.duration, Float));
+                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.setAffectS(0, cast((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).grabInf.props.duration, Float));
                 (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.interruptHeroSkills();
                 atk = tool.atk.AttackUtils.createFromMob((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }), (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).grabInf.power, null);
                 atk.addTag(7);

@@ -18,8 +18,8 @@ class FakeDooku extends Entity {
         super(lvl, x, y);
         this.hei = 50.400000000000006;
         this.radius = 48.0;
-        super.setAffectS(21, 99999.0, 0.0, null);
-        super.setAffectS(18, 99999.0, 0.0, null);
+        super.setAffectS(21, 99999.0);
+        super.setAffectS(18, 99999.0);
         this.hasEntityTouchChecks = false;
         super.disableAllPhysics();
     }

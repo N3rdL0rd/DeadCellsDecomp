@@ -342,7 +342,7 @@ class TierItemFound extends GameCinematic {
         return;
     }, 0, null);
             this.cm.__add(__anon_16429, 0, "anim");
-            this.cm.__add(() -> hero.setAffectS(5, 0.3, 0.0, null), 0, null);
+            this.cm.__add(() -> hero.setAffectS(5, 0.3), 0, null);
             this.cm.__add(() -> this.destroyed = true, 0, null);
         } else {
             this.destroyItem(fromShrine, e);
@@ -355,7 +355,7 @@ class TierItemFound extends GameCinematic {
             if (onComplete != null) {
                 onComplete(true);
             }
-            hero.setAffectS(5, 0.3, 0.0, null);
+            hero.setAffectS(5, 0.3);
             this.destroyed = true;
         }
     }

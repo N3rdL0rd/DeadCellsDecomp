@@ -226,7 +226,7 @@ class Observatory extends Astrolab {
                                     }
                                 } else {
                                     if (m.customId == "observatoryArcLeft") {
-                                        t = this.level.slib.getTile("observatoryArc", 0, 0.0, 0.0, null);
+                                        t = this.level.slib.getTile("observatoryArc", 0, (null : libs.heaps.slib.TileFlipMode));
                                         var7 = r.x;
                                         var7 = r.x + m.cx;
                                         var7 *= 24;

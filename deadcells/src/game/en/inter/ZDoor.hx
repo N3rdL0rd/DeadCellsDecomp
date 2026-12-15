@@ -40,7 +40,7 @@ class ZDoor extends en.Interactive {
         this.hei = 96.0;
         this.activationPriority = 1.0;
         this.onScreenPadding = 200;
-        super.setAffectS(31, 99999.0, 0.0, null);
+        super.setAffectS(31, 99999.0);
         if (this._level == null) {
             var13 = null;
         } else {

@@ -190,7 +190,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             return !this.startHolding;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("jumpUp", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -265,7 +265,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             return !this.cd.fastCheck.exists(2097152);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("jumpDown", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -340,7 +340,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             return !this.cd.fastCheck.exists(2097152);
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("stun", 9, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -415,7 +415,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             return !this.startHolding;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("stun", 1, 1.75, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
@@ -497,7 +497,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             return !this.startHolding;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
         var var2: LevelMap;
         var var24: LevelMap;
@@ -572,7 +572,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             return !this.startHolding;
         }
         return false;
-    }, true, null);
+    });
         this.spr.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
         this.spr.get_anim().play("wait", null, null).loop(null);
@@ -623,7 +623,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var var8: LevelMap;
         var var79: Float;
         super.initSkills();
-        super.setAffectS(64, 99999.0, 0.0, null);
+        super.setAffectS(64, 99999.0);
         if (this._level == null) {
             var8 = null;
         } else {
@@ -4725,10 +4725,10 @@ class AmazonTactic extends en.mob.AmazonBase {
             cd3.fastCheck.remove(get4.k);
         }
         super.cancelVelocities();
-        super.setAffectS(5, 99999.0, 0.0, null);
-        super.setAffectS(27, 99999.0, 0.0, null);
-        super.setAffectS(80, 99999.0, 0.0, null);
-        super.setAffectS(76, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
+        super.setAffectS(27, 99999.0);
+        super.setAffectS(80, 99999.0);
+        super.setAffectS(76, 99999.0);
         Boot.ME.slowMo(1.5, 0.3, true, false);
         if (this.inSecondBossFight) {
             if (this.manager.amazonSurvival != null) {

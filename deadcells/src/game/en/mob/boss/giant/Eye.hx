@@ -30,7 +30,7 @@ class Eye extends en.Mob {
         this.giant = giant;
         this.radius = 24.0;
         super.disableAllPhysics(true);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this.hasGravity = true;
         this.gravity = 0.065 * 2.0;
         this.frict = 0.85;
@@ -62,8 +62,8 @@ class Eye extends en.Mob {
         this.giant.rightHand.lockAiS(99999.0);
         this.giant.leftHand.resetAction();
         this.giant.rightHand.resetAction();
-        this.giant.leftHand.setAffectS(5, 99999.0, 0.0, null);
-        this.giant.rightHand.setAffectS(5, 99999.0, 0.0, null);
+        this.giant.leftHand.setAffectS(5, 99999.0);
+        this.giant.rightHand.setAffectS(5, 99999.0);
         if (this._level == null) {
             var11 = null;
         } else {
@@ -197,7 +197,7 @@ class Eye extends en.Mob {
         this.poppedOut = false;
         this.poppingIn = true;
         super.set_targetable(false);
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         super.cleanDOT();
         this.stableTime = 0.0;
     }

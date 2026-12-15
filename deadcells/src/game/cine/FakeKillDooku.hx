@@ -36,7 +36,7 @@ class SpawnTheBeast extends Entity {
         this.collisionMode = CollisionMode.None;
         this.radius = 0.0;
         this.isAlwaysUpdated = true;
-        super.setAffectS(5, 99999.0, 0.0, null);
+        super.setAffectS(5, 99999.0);
         this.container = new TopFx(null);
         pr.Game.ME.hero._level.scroller.addChildAt(this.container, Const.DP_FOREGROUND_FX);
         this.mask = new h2d.Bitmap(h2d.Tile.fromColor(16777215, 1, 1, null, null), this.container);

@@ -49,10 +49,10 @@ class Buer extends en.Mob {
             return this.cd.fastCheck.exists(1702887424);
         }
         return true;
-    }, true, null);
-        this.spr.get_anim().registerStateAnim("Load", 3, null, () -> this.hasSkillCharging(), true, null);
-        this.spr.get_anim().registerStateAnim("Stun", 2, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15, true, null);
-        this.spr.get_anim().registerStateAnim("Walk", 0, null, null, true, null);
+    });
+        this.spr.get_anim().registerStateAnim("Load", 3, null, () -> this.hasSkillCharging());
+        this.spr.get_anim().registerStateAnim("Stun", 2, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.get_anim().registerStateAnim("Walk", 0, null, null);
         var fxBuer: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxBuer);
         if (fxBuer != null) {
             this.backFx = new HSprite(fxBuer, "fxBuerIdle", 0, null);
@@ -69,10 +69,10 @@ class Buer extends en.Mob {
             return this.cd.fastCheck.exists(1702887424);
         }
         return true;
-    }, true, null);
-        this.backFx.get_anim().registerStateAnim("fxBuerLoad", 3, null, () -> this.hasSkillCharging(), true, null);
-        this.backFx.get_anim().registerStateAnim("fxBuerWalk", 1, null, () -> this.isWalking(), true, null);
-        this.backFx.get_anim().registerStateAnim("fxBuerIdle", 0, null, () -> this.affects[8].length <= 0, true, null);
+    });
+        this.backFx.get_anim().registerStateAnim("fxBuerLoad", 3, null, () -> this.hasSkillCharging());
+        this.backFx.get_anim().registerStateAnim("fxBuerWalk", 1, null, () -> this.isWalking());
+        this.backFx.get_anim().registerStateAnim("fxBuerIdle", 0, null, () -> this.affects[8].length <= 0);
     }
 
     public override function disposeGfx(): Void {
@@ -724,7 +724,7 @@ class Buer extends en.Mob {
             super.bump(cast(bumpDir, Int) * 0.3, -0.25, null);
         }
         super.lockAiS(inf.lockAiAfter);
-        super.setAffectS(63, 2.0, 0.0, null);
+        super.setAffectS(63, 2.0);
         if (turnBack) {
             var var41: Int = (this.dir * -1 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var41) {
@@ -749,7 +749,7 @@ class Buer extends en.Mob {
             super.bump(cast(bumpDir, Int) * 0.9, -1.0, null);
         }
         super.lockAiS(inf.lockAiAfter);
-        super.setAffectS(63, 3.0, 0.0, null);
+        super.setAffectS(63, 3.0);
         if (turnBack) {
             var var44: Int = (this.dir * -1 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var44) {
