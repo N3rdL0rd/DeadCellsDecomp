@@ -190,7 +190,8 @@ class Grenade extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         this.initSprite(Assets.gameElements, "mine", 0.5, cast 1, Const.DP_FOREGROUND, null, null, null);
-        if (this.color != null) {
+        var b: Bool = (cast this.color : Dynamic) != null;
+        if (b) {
             super.createLight(cast(this.color, Int), 0.7, 1.5 + Math.random() * 0.30000000000000004, null);
         }
         super.set_easeSpritePos(true);
@@ -1651,7 +1652,8 @@ if (var123 <= 0.0) {
 
     public function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
         if (playSound) {
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var la: level.LevelAudio = this._level.lAudio;
+            la.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         }
         var e: en.gr.RepeledGrenade = new en.gr.RepeledGrenade(pr.Game.ME.hero, this, item, tier);
         e.init();

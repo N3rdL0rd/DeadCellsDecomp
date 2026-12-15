@@ -153,19 +153,21 @@ class SlicePart extends Entity {
     }
 
     public function generateSliceMask(): h3d.mat.Texture {
-        var var24: Bool;
         var p: hxd.Pixels = hxd.Pixels.alloc(en.SlicePart.SLICE_MASK_WID, en.SlicePart.SLICE_MASK_HEI, hxd.PixelFormat.BGRA);
         if (this.isUnderSliceLine == null) {
             this.isUnderSliceLine = (y, x) -> y >= x;
         }
+        var wid: Int = en.SlicePart.SLICE_MASK_WID;
         var var18: Int = 0;
-        while (var18 < en.SlicePart.SLICE_MASK_WID) {
+        while (var18 < wid) {
             var x: Int = var18;
             var18++;
             var var9: Int = 0;
-            while (var9 < en.SlicePart.SLICE_MASK_HEI) {
+            var hei: Int = en.SlicePart.SLICE_MASK_HEI;
+            while (var9 < hei) {
                 var y: Int = var9;
                 var9++;
+                var var24: Bool;
                 if (this.inverted) {
                     var24 = !this.isUnderSliceLine(y, x);
                 } else {

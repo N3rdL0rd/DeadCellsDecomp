@@ -221,7 +221,8 @@ class MIChallengeRoom extends Entity {
     }
 
     public function tpFeedback(from: tool.FPoint): Void {
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/trap_electric_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        la.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/trap_electric_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var hero2: en.Hero = this.hero;
         var hero3: en.Hero = this.hero;
         this._level.fx.entityTeleport(from.x, from.y, (hero2.cx + hero2.xr) * 24.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, 16711680);

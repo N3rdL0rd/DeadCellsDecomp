@@ -235,24 +235,13 @@ class AmazonManager extends Entity {
     }
 
     public function startFightMusic(playIntro: Bool): Void {
-        var var16: hxd.res.Sound;
-        var var17: Null<Float>;
         var amazonInfo: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get("AmazonSurvival");
         var introMusic: String = amazonInfo.props.combatMusicIntro;
         var loopMusic: String = amazonInfo.props.combatMusic;
-        var var11: Audio = Audio.ME;
         var get2: hxd.res.Sound = tool.MusicManager.get(amazonInfo.props.combatMusic, null);
-        if (playIntro) {
-            var16 = tool.MusicManager.get(amazonInfo.props.combatMusicIntro, null);
-        } else {
-            var16 = null;
-        }
-        if (playIntro) {
-            var17 = 0.75;
-        } else {
-            var17 = cast 0;
-        }
-        var11.overrideMusic(get2, var16, var17);
+        var var16: hxd.res.Sound = playIntro ? tool.MusicManager.get(amazonInfo.props.combatMusicIntro, null) : null;
+        var var17: Null<Float> = playIntro ? 0.75 : cast 0;
+        Audio.ME.overrideMusic(get2, var16, var17);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -2358,7 +2347,7 @@ class AmazonManager extends Entity {
                     }
                     var138 = var140.getRoomAt(gameHero8.cx, gameHero8.cy);
                 }
-                delayer2.addS(null, (__anon_18400).bind(__ClosureCtx_7437.Ctx(dropSanicBlueprint2, var138.x + marker.cx + 12, this.hero.cy)), 0.5);
+                delayer2.addS(null, () -> __anon_18400(__ClosureCtx_7437.Ctx(dropSanicBlueprint2, var138.x + marker.cx + 12, this.hero.cy)), 0.5);
                 this.shouldDropSanicBlueprint = false;
                 c = 17663;
                 this._level.game.hero.setHeadMode(tool.HeadMode.Electric(c, c), 3.0, null);

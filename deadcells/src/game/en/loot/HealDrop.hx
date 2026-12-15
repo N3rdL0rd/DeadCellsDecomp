@@ -185,7 +185,8 @@ class HealDrop extends en.Loot {
 
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_food.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        la.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_food.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onLand(floors: Float): Void {

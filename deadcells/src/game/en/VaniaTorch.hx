@@ -147,7 +147,7 @@ class VaniaTorch extends Entity {
             }
             this.fxEmitter.padding = 50;
             this.fxEmitter.tickS = 0.3;
-            var var45: (Void -> Void) = (__anon_21583).bind(__ClosureCtx_8229.Ctx(fx.torchFlame, this.fxEmitter.x, this.fxEmitter.y, bd.fxTorchEmitterColor));
+            var var45: (Void -> Void) = () -> __anon_21583(__ClosureCtx_8229.Ctx(fx.torchFlame, this.fxEmitter.x, this.fxEmitter.y, bd.fxTorchEmitterColor));
             this.fxEmitter.onUpdate = var45;
         }
         this.lightSpr = bd.addLightFX(bd.fxTorch);

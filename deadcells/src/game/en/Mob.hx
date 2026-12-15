@@ -1477,7 +1477,7 @@ class Mob extends Entity {
         if (h == null) {
             var2 = this.dir;
         } else {
-            var2 = ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            var2 = ((this.cx + this.xr) * 24.0 > (h.cx + h.xr) * 24.0 ? -1 : 1);
         }
         var var18: Int = (var2 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var18) {
@@ -1573,7 +1573,6 @@ class Mob extends Entity {
     }
 
     public function delayedRevealS(s: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.hidden || this.cd.fastCheck.exists(343932928)) {
             return;
         }
@@ -1583,21 +1582,22 @@ class Mob extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var21: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(343932928);
-            if (get2 == null || var21 >= get2.frames || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+            if (get2 != null && var21 < get2.frames) {
+                return;
+            }
+            if (var21 <= 0.0 && get2 != null) {
+                if (get2 != null) {
+                    cd2.cdList.remove(get2);
+                    get2.frames = 0.0;
+                    cd2.fastCheck.remove(get2.k);
+                }
+            } else {
+                if (get2 != null) {
+                    get2.frames = var21;
                 } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(343932928, var21);
-                        cd2.fastCheck.set(343932928, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
+                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(343932928, var21);
+                    cd2.fastCheck.set(343932928, cdInst);
+                    cd2.cdList.push(cdInst);
                 }
             }
         }
@@ -1822,12 +1822,7 @@ class Mob extends Entity {
     }
 
     public function lookAtDelayed(e: Entity): Bool {
-        var var3: Int;
-        if (e == null) {
-            var3 = this.dir;
-        } else {
-            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var3: Int = e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
         return this.setDirDelayed(var3);
     }
 
@@ -1902,7 +1897,8 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        for (s in this._infos.skill) {
+        var arr: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }> = cast this._infos.skill;
+        for (s in arr) {
             if (s.id == id) {
                 return s;
             }
@@ -1914,7 +1910,8 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        for (s in this._infos.newSkill) {
+        var arr: Array<{ var area: Array<Dynamic>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Dynamic>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Dynamic>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Dynamic>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<Dynamic>; var triggerFlags: Int; }> = cast this._infos.newSkill;
+        for (s in arr) {
             if (s.id == id) {
                 return s;
             }
@@ -2156,7 +2153,7 @@ class Mob extends Entity {
         this.interruptRunningEliteSkills();
         return;
     };
-        this.aggrTeleport.dynOnExecute = (__anon_21234).bind(__ClosureCtx_7991.Ctx(inf, sfxRelease, this), _);
+        this.aggrTeleport.dynOnExecute = (__lam0: Float) -> __anon_21234(__ClosureCtx_7991.Ctx(inf, sfxRelease, this), __lam0);
         this.necroTeleport = this.createOldSkill("necromancedTeleport", null);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getEliteSkillInfos("necromancedTeleport");
         if (inf1 != null) {
@@ -2330,7 +2327,7 @@ class Mob extends Entity {
         this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, ang[0], inf.radius * 24.0, inf.charge, 16711680, null);
         return;
         };
-        atk.dynOnExecute = (__anon_21244).bind(__ClosureCtx_7993.Ctx(this, inf), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_21244(__ClosureCtx_7993.Ctx(this, inf), __lam0);
         this.eSpecialAtkUpdate = () -> {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
@@ -2523,8 +2520,8 @@ class Mob extends Entity {
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius * 1.75);
         atk.canUse = () -> !this.cd.fastCheck.exists(77594624);
-        atk.dynOnCharging = (__anon_21249).bind(__ClosureCtx_7993.Ctx(this, inf), _);
-        atk.dynOnExecute = (__anon_21250).bind(__ClosureCtx_7993.Ctx(this, inf), _);
+        atk.dynOnCharging = (__lam0: Float) -> __anon_21249(__ClosureCtx_7993.Ctx(this, inf), __lam0);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_21250(__ClosureCtx_7993.Ctx(this, inf), __lam0);
         this.eSpecialAtkUpdate = () -> {
         var var11: Bool;
         var cdInst: tool.Cooldown.CdInst;
@@ -2748,7 +2745,7 @@ class Mob extends Entity {
         return !(arg0Cx < 0 || arg0Cx >= var5.wid || arg0Cy < 0 || arg0Cy >= var5.hei || var5.collisions[arg0Cx + arg0Cy * var5.wid] & 1 != 0);
         };
         atk.dynOnChargeStart = () -> this._level.fx.linePreviewBasic((this.cx + this.xr) * 24.0 - cast(inf.props.distance, Float) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), 0.0, cast(inf.props.distance, Float) * 2.0 * 24.0, inf.charge, 11800078);
-        atk.dynOnExecute = (__anon_21256).bind(__ClosureCtx_7993.Ctx(this, inf), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_21256(__ClosureCtx_7993.Ctx(this, inf), __lam0);
         this.eSpecialAtkUpdate = () -> {
         var var16: LevelMap;
         var wid2: Int;
@@ -5288,7 +5285,7 @@ class Mob extends Entity {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getEliteSkillInfos("shieldPylon");
         this.eSpecialInfos = inf;
         this.eliteSkillId = "shieldPylon";
-        this.eSpecialAtkUpdate = (__anon_21283).bind(__ClosureCtx_7993.Ctx(this, inf));
+        this.eSpecialAtkUpdate = () -> __anon_21283(__ClosureCtx_7993.Ctx(this, inf));
     };
             if (this.eliteSkillId != null && this.eliteSkillId != "shieldPylon" || Std.is(this, en.mob.Shield) || Std.is(this, en.mob.Rampager) || Std.is(this, en.mob.Stomper) || Std.is(this, en.mob.Bomber) || Std.is(this, en.mob.Demon) || Std.is(this, en.mob.Golem)) {
                 var277 = 0;
@@ -5661,26 +5658,26 @@ class Mob extends Entity {
     }
 
     public function queueAttack(a: tool.skill.OldMobSkill, requiresTargetInArea: Bool, data: Null<Int>): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.queuedOldSkill = { a: a, reqTargetInArea: requiresTargetInArea, data: data };
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(327155712);
-        if (get2 == null || var20 >= get2.frames || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var20 < get2.frames) {
+            return;
+        }
+        if (var20 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var20;
             } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(327155712, var20);
-                    cd2.fastCheck.set(327155712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(327155712, var20);
+                cd2.fastCheck.set(327155712, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
@@ -6514,7 +6511,8 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        for (it in this._infos.mobTags) {
+        var tags: Array<{ var tag: String; }> = cast this._infos.mobTags;
+        for (it in tags) {
             if (it.tag == t) {
                 return true;
             }
@@ -6523,23 +6521,19 @@ class Mob extends Entity {
     }
 
     public override function isUnconscious(): Bool {
-        var var13: Array<Dynamic>;
         if (!super.isUnconscious() && (this.cd == null || !this.cd.fastCheck.exists(46137344)) && !this.hidden) {
-            var13 = this.affects[33];
+            return this.affects[33].length > 0;
         } else {
             return true;
         }
-        return var13.length > 0;
     }
 
     public override function moveBlocked(): Bool {
-        var var12: Array<Dynamic>;
         if (!super.moveBlocked() && (this.cd == null || !this.cd.fastCheck.exists(46137344))) {
-            var12 = this.affects[33];
+            return this.affects[33].length > 0;
         } else {
             return true;
         }
-        return var12.length > 0;
     }
 
     public function onTemporaryDeath(): Void {
@@ -7614,7 +7608,7 @@ class Mob extends Entity {
             var var1202: hl.NativeArray<Array<Dynamic>> = new hl.NativeArray<Array<Dynamic>>(1);
             var1202[0] = this._team.members.copy();
             var membersCopy: Array<Array<Dynamic>> = cast hl.types.ArrayObj.alloc(var1202);
-            g.onTrigger = (__anon_21319).bind(__ClosureCtx_8023.Ctx(inf, g, membersCopy, this._level.game.hero.tacticTier, this));
+            g.onTrigger = () -> __anon_21319(__ClosureCtx_8023.Ctx(inf, g, membersCopy, this._level.game.hero.tacticTier, this));
         }
         if (this.affects[106].length > 0) {
             var inf2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("MarkBow");
@@ -7903,7 +7897,7 @@ class Mob extends Entity {
             }
             if (var1621) {
                 inf1 = Data.affix.byId.get("DeathFire");
-                Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf1.props.radius, Float)), (__anon_21334).bind(__ClosureCtx_8025.Ctx(this, inf1), _, _));
+                Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf1.props.radius, Float)), (__lam0: Int, __lam1: Int) -> __anon_21334(__ClosureCtx_8025.Ctx(this, inf1), __lam0, __lam1));
             }
             if (super.hasReceivedAffix("DeathFreeze")) {
                 inf11 = Data.affix.byId.get("DeathFreeze");
@@ -8027,7 +8021,7 @@ class Mob extends Entity {
                     }
                 }
                 if (maxDotValue > 0.0) {
-                    Bresenham.iterateDisc(this.cx, this.cy, this.poisonPropagationRange, (__anon_21337).bind(__ClosureCtx_8029.Ctx(this, maxDotValue), _, _));
+                    Bresenham.iterateDisc(this.cx, this.cy, this.poisonPropagationRange, (__lam0: Int, __lam1: Int) -> __anon_21337(__ClosureCtx_8029.Ctx(this, maxDotValue), __lam0, __lam1));
                 }
             }
             if (super.hasReceivedAffix("GlobalShieldOnKill")) {
@@ -8428,7 +8422,7 @@ class Mob extends Entity {
             }
             g1.dx = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             g1.dy = -(0.3 + Math.random() * 0.2);
-            g1.onTrigger = (__anon_21346).bind(__ClosureCtx_8031.Ctx(this, g1, this._level.fx));
+            g1.onTrigger = () -> __anon_21346(__ClosureCtx_8031.Ctx(this, g1, this._level.fx));
         }
         if (this.canBeNecromanced()) {
             this.createNecromancySpot();
@@ -9196,11 +9190,12 @@ class Mob extends Entity {
                 tool.log.LogUtils.logError("Cant get charging skill", cast { fileName: "src/en/Mob.hx", lineNumber: 2588, className: "en.Mob", methodName: "checkForBreach" });
                 return;
             }
-            var breachDamage2: Float = this.breachDamage;
+            var m: Mob = this;
+            var breachDamage2: Float = m.breachDamage;
             var aRawFinalDmg: Float = a.rawFinalDmg;
             var var32: Int = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0)));
             var var35: Float = 1.0 + a.breachBonus;
-            this.breachDamage = breachDamage2 + var32 * (var35 < 0.0 ? 0.0 : (var35 > 10.0 ? 10.0 : var35)) * (this.elite ? 0.08 : 1.0 - breachResistance);
+            m.breachDamage = breachDamage2 + var32 * (var35 < 0.0 ? 0.0 : (var35 > 10.0 ? 10.0 : var35)) * (this.elite ? 0.08 : 1.0 - breachResistance);
             if (this.breachDamage >= this.breachDamageThreshold) {
                 this.breachDamage -= this.breachDamageThreshold;
                 this.onBreach(a);
@@ -11256,28 +11251,28 @@ class Mob extends Entity {
     }
 
     public function interruptRunningEliteSkills(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.eSpecialAtkInterrupt != null) {
             this.eSpecialAtkInterrupt();
         }
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(62914560);
-        if (get2 == null || var18 >= get2.frames || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var18 < get2.frames) {
+            return;
+        }
+        if (var18 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var18;
             } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(62914560, var18);
-                    cd2.fastCheck.set(62914560, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(62914560, var18);
+                cd2.fastCheck.set(62914560, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
@@ -13002,49 +12997,49 @@ class Mob extends Entity {
     }
 
     public function lockAiF(frames: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var15: Float = Math.ffloor(frames * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
-        if (get2 == null || var15 >= get2.frames) {
-            if (var15 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var15 < get2.frames) {
+            return;
+        }
+        if (var15 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var15;
             } else {
-                if (get2 != null) {
-                    get2.frames = var15;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(54525952, var15);
-                    cd2.fastCheck.set(54525952, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(54525952, var15);
+                cd2.fastCheck.set(54525952, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
 
     public function lockAiS(sec: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
-        if (get2 == null || var18 >= get2.frames) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var18 < get2.frames) {
+            return;
+        }
+        if (var18 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var18;
             } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(54525952, var18);
-                    cd2.fastCheck.set(54525952, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(54525952, var18);
+                cd2.fastCheck.set(54525952, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
@@ -13162,8 +13157,9 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        if (this._infos.genTags & 1 << 2 == 0 && !this.elite) {
-            if (this.affects[104].length > 0) {
+        var s: Int = 2;
+        if (this._infos.genTags & (1 << s) == 0) {
+            if (!this.elite && this.affects[104].length > 0) {
                 return 0.33 * super.getBumpResistanceFactor();
             }
         }
@@ -15217,16 +15213,14 @@ class Mob extends Entity {
     }
 
     public function canBeBackStabbed(): Bool {
-        var var16: Array<Dynamic>;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
         if (!cast(this._infos.props.cannotBeBackstabbed, Bool)) {
-            var16 = this.affects[43];
+            return this.affects[43].length <= 0;
         } else {
             return false;
         }
-        return var16.length <= 0;
     }
 
     public override function canUpdate(): Bool {

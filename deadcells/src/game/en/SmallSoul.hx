@@ -74,7 +74,8 @@ class SmallSoul extends Entity {
     public function overrideColor(color: Int, offColor: Null<Int>): Void {
         var var3: Int;
         this.mainColor = color;
-        if (offColor != null) {
+        var b: Bool = (cast offColor : Dynamic) != null;
+        if (b) {
             var3 = cast(offColor, Int);
         } else {
             var3 = color;

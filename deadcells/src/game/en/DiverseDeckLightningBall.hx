@@ -44,7 +44,7 @@ class DiverseDeckLightningBall extends Entity {
         super.initGfx();
         super.initSprite(Assets.fxWeapon, "fxOrbeSTS", 0.5, 0.5, Const.DP_FOREGROUND, false, null, null);
         super.set_easeSpritePos(true);
-        this.spr.get_anim().registerStateAnim("fxOrbeSTS", 0, cast 1, () -> true);
+        this.spr.get_anim().registerStateAnim("fxOrbeSTS", 0, cast 1, () -> true, true, null);
     }
 
     public override function get_targetSprPosY(): Float {

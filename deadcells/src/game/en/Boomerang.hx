@@ -300,16 +300,12 @@ class Boomerang extends Entity {
     }
 
     public override function onStep(): Void {
-        var var2: LevelMap;
         super.onStep();
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = this._level == null ? null : this._level.map;
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (!(cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || var2.collisions[cx2 + cy2 * var2.wid] & 1 != 0)) {
+        var b: Bool = !(cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || (var2.collisions[cx2 + cy2 * var2.wid] & 1) != 0);
+        if (b) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             lastStablePt2.cx = this.cx;
             lastStablePt2.cy = this.cy;

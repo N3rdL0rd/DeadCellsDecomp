@@ -287,10 +287,7 @@ class CrossEntity extends Entity {
         super.initGfx();
         this.initSprite(Assets.gameElements, "crossAvril", 0.5, 0.5, Const.DP_ROOM_MAIN_FX, null, null, null);
         super.set_easeSpritePos(true);
-        var var20: Int = 0;
-        while (var20 < en.CrossEntity.NB_ONION) {
-            var i: Int = var20;
-            var20++;
+        for (i in 0...en.CrossEntity.NB_ONION) {
             this.initFakeCross(i);
         }
     }

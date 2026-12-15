@@ -148,7 +148,7 @@ class Hero extends Entity {
     public var footStepWetPipeSounds: Array<hxd.res.Sound>;
     public var footStepAdd: Array<hxd.res.Sound>;
     public var customHitSound: Array<hxd.res.Sound>;
-    public var customAtkSound: Array<Dynamic>;
+    public var customAtkSound: Array<hxd.res.Sound>;
     public var footStepFramesWalk: Array<Int>;
     public var footStepFramesRun: Array<Int>;
     public var footStepFramesRunDance: Array<Int>;
@@ -1398,8 +1398,7 @@ class Hero extends Entity {
                 var11 = (c1, c2) -> c2.birth - c1.birth;
             }
             caltrops.sort(var11);
-            var caltropsLength: Int = caltrops.length;
-            for (i in 0...caltropsLength) {
+            for (i in 0...caltrops.length) {
                 caltrops[i].birth = 0 - i;
             }
         }
@@ -1577,19 +1576,9 @@ class Hero extends Entity {
     }
 
     public function getSkinInfo(): { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } {
-        var var1: User;
-        var var8: User;
-        if (this._level == null) {
-            var1 = null;
-        } else {
-            var1 = this._level.game.user;
-        }
+        var var1: User = this._level == null ? null : this._level.game.user;
         if (var1 != null) {
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.game.user;
-            }
+            var var8: User = this._level == null ? null : this._level.game.user;
             return var8.getHeroSkinInfos();
         }
         if (pr.Game.ME != null && pr.Game.ME.user != null) {
@@ -1599,13 +1588,8 @@ class Hero extends Entity {
     }
 
     public function applySkin(skinId: String): Void {
-        var var2: User;
+        var var2: User = this._level == null ? null : this._level.game.user;
         var oldLib: SpriteLib;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.game.user;
-        }
         var var6: String = skinId;
         if (skinId == null) {
             var6 = "PrisonerDefault";
@@ -1623,11 +1607,7 @@ class Hero extends Entity {
             throw var6 + " is not a Skin ID !";
         }
         var2.heroSkin = var6;
-        if (this.spr == null) {
-            oldLib = null;
-        } else {
-            oldLib = this.spr.lib;
-        }
+        oldLib = this.spr == null ? null : this.spr.lib;
         this.disposeGfx();
         this.initGfx();
         if (oldLib != null && oldLib.children.length == 0) {
@@ -1728,19 +1708,14 @@ class Hero extends Entity {
     }
 
     public function hasSkin(model: String, itemId: String): Bool {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
+        var var3: User = this._level == null ? null : this._level.game.user;
+        if (var3 == null || this.getSkinInfo() == null) {
+            return false;
         }
-        if (var3 != null && this.getSkinInfo() != null) {
-            if (model != null) {
-                return this.getSkinInfo().model == model;
-            }
-            return itemId != null && this.getSkinInfo().item == itemId;
+        if (model != null) {
+            return this.getSkinInfo().model == model;
         }
-        return false;
+        return itemId != null && this.getSkinInfo().item == itemId;
     }
 
     public function hasAPurpleSkin(): Bool {
@@ -3619,7 +3594,8 @@ this.applyHudLockFade();
         if (this.inventory.hasItem("P_Food") && (i.isSmallHealing() || i.isLargeHealing())) {
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_Food");
             this.setAffectS(118, cast(inf.props.duration, Float), cast 1, null);
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var la: level.LevelAudio = this._level.lAudio;
+            la.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }
     }
 
@@ -10569,26 +10545,26 @@ this.applyHudLockFade();
     }
 
     public function setHeadMode(m: tool.HeadMode, durationS: Float, id: Null<Int>): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.heroHead.pushHeadMode(m, durationS, id);
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(durationS * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(360710144);
-        if (get2 == null || var21 >= get2.frames || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var21 < get2.frames) {
+            return;
+        }
+        if (var21 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var21;
             } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(360710144, var21);
-                    cd2.fastCheck.set(360710144, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(360710144, var21);
+                cd2.fastCheck.set(360710144, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
@@ -11461,49 +11437,49 @@ this.applyHudLockFade();
     }
 
     public function lockControlsF(frames: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var15: Float = Math.ffloor(frames * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(255852544);
-        if (get2 == null || var15 >= get2.frames) {
-            if (var15 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var15 < get2.frames) {
+            return;
+        }
+        if (var15 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var15;
             } else {
-                if (get2 != null) {
-                    get2.frames = var15;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(255852544, var15);
-                    cd2.fastCheck.set(255852544, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(255852544, var15);
+                cd2.fastCheck.set(255852544, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
 
     public function lockControlsS(sec: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(255852544);
-        if (get2 == null || var18 >= get2.frames) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var18 < get2.frames) {
+            return;
+        }
+        if (var18 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var18;
             } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(255852544, var18);
-                    cd2.fastCheck.set(255852544, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(255852544, var18);
+                cd2.fastCheck.set(255852544, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
@@ -11804,25 +11780,25 @@ this.applyHudLockFade();
     }
 
     public function blink(frames: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var15: Float = Math.ffloor(frames * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1514143744);
-        if (get2 == null || var15 >= get2.frames || !false) {
-            if (var15 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var15 < get2.frames) {
+            return;
+        }
+        if (var15 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var15;
             } else {
-                if (get2 != null) {
-                    get2.frames = var15;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1514143744, var15);
-                    cd2.fastCheck.set(1514143744, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1514143744, var15);
+                cd2.fastCheck.set(1514143744, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
@@ -14288,26 +14264,26 @@ this.applyHudLockFade();
     }
 
     public function _setPerkCooldownS(item: tool.InventItem, s: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var19: Int = 239075328 | (item.permanentId & 2097151);
         var var23: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var19);
-        if (get2 == null || var23 >= get2.frames || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+        if (get2 != null && var23 < get2.frames) {
+            return;
+        }
+        if (var23 <= 0.0 && get2 != null) {
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
+        } else {
+            if (get2 != null) {
+                get2.frames = var23;
             } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var19, var23);
-                    cd2.fastCheck.set(var19, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(var19, var23);
+                cd2.fastCheck.set(var19, cdInst);
+                cd2.cdList.push(cdInst);
             }
         }
     }
@@ -23819,7 +23795,8 @@ this.applyHudLockFade();
 
     public override function onEnterWater(): Void {
         super.onEnterWater();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/hero/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        la.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/hero/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -30673,7 +30650,8 @@ this.applyHudLockFade();
 
     public function onBuffEnds(): Void {
         this._level.fx.kingsSpearPowerOut(this);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/end_buff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        la.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/end_buff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function heal(v: Int): Void {
