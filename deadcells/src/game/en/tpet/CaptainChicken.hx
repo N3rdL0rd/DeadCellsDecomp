@@ -8,8 +8,20 @@ import level.Platform;
 import level.Room;
 import libs.RandDeck;
 class CaptainChicken extends en.TwitchPet {
+    public static function getCurrent(): en.tpet.CaptainChicken {
+        if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
+            if (pr.Game.ME.curLevel.entitiesByClass != null) {
+                for (e in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 26113) : Array<en.tpet.CaptainChicken>)) {
+                    if (e.life > 0 && !e.destroyed) {
+                        return e;
+                    }
+                }
+            }
+            return null;
+        }
+        return null;
+    }
     public static var __eclids: Array<Int> = [26113, 584, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.tpet.CaptainChicken);
 
     public var color: Int;
     public var tx: Float;
@@ -51,19 +63,7 @@ class CaptainChicken extends en.TwitchPet {
         this.stopFlight();
     }
 
-    public static function getCurrent(): en.tpet.CaptainChicken {
-        if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            if (pr.Game.ME.curLevel.entitiesByClass != null) {
-                for (e in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 26113) : Array<en.tpet.CaptainChicken>)) {
-                    if (e.life > 0 && !e.destroyed) {
-                        return e;
-                    }
-                }
-            }
-            return null;
-        }
-        return null;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.tpet.CaptainChicken);
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
@@ -2470,11 +2470,7 @@ class CaptainChicken extends en.TwitchPet {
         var var12: String;
         var var14: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var18: Int = input2.get(inPos2);
+        var var18: Int = __ctx.input.get(__ctx.inPos++);
         if (var18 == 128) {
             var18 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2486,21 +2482,13 @@ class CaptainChicken extends en.TwitchPet {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.ty = float2;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var37: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var39: Int = input3.get(inPos3);
+        var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.delayedDirVal = var39;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var48: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var50: Int = input4.get(inPos4);
+        var var50: Int = __ctx.input.get(__ctx.inPos++);
         if (var50 == 128) {
             var50 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2512,11 +2500,7 @@ class CaptainChicken extends en.TwitchPet {
             __ctx.inPos += var50 - 1;
         }
         this.userNick = var12;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var65: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var67: Int = input5.get(inPos5);
+        var var67: Int = __ctx.input.get(__ctx.inPos++);
         if (var67 == 128) {
             var67 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

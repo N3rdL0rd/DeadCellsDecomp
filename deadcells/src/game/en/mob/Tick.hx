@@ -858,11 +858,7 @@ class Tick extends en.Mob {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.sprYOffset = float3;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var35: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var37: Int = input2.get(inPos2);
+        var var37: Int = __ctx.input.get(__ctx.inPos++);
         if (var37 == 128) {
             var37 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

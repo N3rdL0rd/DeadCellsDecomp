@@ -148,10 +148,7 @@ class PiggyBankKid extends en.inter.Npc {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.crying = input2.get(inPos2) != 0;
+        this.crying = __ctx.input.get(__ctx.inPos++) != 0;
         this.piggy = (cast __ctx.getRef(en.inter.PiggyBank, en.inter.PiggyBank.__clid) : en.inter.PiggyBank);
     }
 

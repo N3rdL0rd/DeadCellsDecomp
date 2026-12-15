@@ -108,10 +108,7 @@ class BankDoorSign extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.droppedKey = input2.get(inPos2) != 0;
+        this.droppedKey = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public static function __anon_23221(): Void {

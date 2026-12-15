@@ -291,7 +291,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnExecute = (__anon_29550).bind(__ClosureCtx_14883.Ctx(inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_29550(__ClosureCtx_14883.Ctx(inf, atk, this), __lam0);
         atk.addSurroundingCircle(20.0);
     }
 
@@ -773,9 +773,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.body.addChildAt(this.rightShoulderFx, 16);
         this.body.addChildAt(this.sbFxNormal, 30);
         this.body.addChildAt(this.sbFxAdd, 33);
-        var var487: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var487[0] = cast { inner: 15554833, outer: 15026451 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var487);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.leftShoulderGlow.addShader(glowShader) : GlowKey);
         (cast this.rightShoulderGlow.addShader(glowShader) : GlowKey);
@@ -2637,13 +2635,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rmap: RandMap = new RandMap(wid, NOISE_FREQS, NOISE_WEIGHTS, null);
         for (i in 0...wid) {
             v = rmap.data[i];
-            var19 = (__anon_29555).bind(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
+            var19 = () -> __anon_29555(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
             this.delayer.addS(null, var19, v * 2.0);
         }
         rmap.shuffle();
         for (i in 0...wid) {
             v = rmap.data[i];
-            var127 = (__anon_29556).bind(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
+            var127 = () -> __anon_29556(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
             this.delayer.addS(null, var127, 3.0 + v * 2.0);
         }
         var cd2: tool.Cooldown = this.cd;
@@ -4010,12 +4008,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             points = cast this.leftShoulderSlotPoints;
         }
         if (oldCharges < newCharges) {
-            this.delayer.addS("handCharge", (__anon_29565).bind(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.05);
-            this.delayer.addS("braceCharge", (__anon_29566).bind(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.1);
-            this.delayer.addS("lowerCharge", (__anon_29567).bind(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.15);
-            this.delayer.addS("upperCharge", (__anon_29568).bind(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.2);
-            this.delayer.addS("shoulderCharge", (__anon_29569).bind(__ClosureCtx_14907.Ctx(shoulder, color, fadeOutTime, this)), 0.25);
-            this.delayer.addS("shoulderSlot", (__anon_29570).bind(__ClosureCtx_14909.Ctx(right, newCharges, shoulder, points, this)), 0.3);
+            this.delayer.addS("handCharge", () -> __anon_29565(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.05);
+            this.delayer.addS("braceCharge", () -> __anon_29566(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.1);
+            this.delayer.addS("lowerCharge", () -> __anon_29567(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.15);
+            this.delayer.addS("upperCharge", () -> __anon_29568(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.2);
+            this.delayer.addS("shoulderCharge", () -> __anon_29569(__ClosureCtx_14907.Ctx(shoulder, color, fadeOutTime, this)), 0.25);
+            this.delayer.addS("shoulderSlot", () -> __anon_29570(__ClosureCtx_14909.Ctx(right, newCharges, shoulder, points, this)), 0.3);
         } else {
             if (newCharges < oldCharges) {
                 diff = oldCharges - newCharges;
@@ -4079,7 +4077,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setRightFloorState(walkable: Bool): Void {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
-            if (this.combatZoneCXMid < e.cx) {
+            if (e.cx > this.combatZoneCXMid) {
                 if (walkable) {
                     e.close();
                 } else {
@@ -4592,11 +4590,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.unserialize(__ctx);
         this.leftHand = (cast __ctx.getRef(en.mob.boss.giant.Hand, en.mob.boss.giant.Hand.__clid) : en.mob.boss.giant.Hand);
         this.rightHand = (cast __ctx.getRef(en.mob.boss.giant.Hand, en.mob.boss.giant.Hand.__clid) : en.mob.boss.giant.Hand);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var48: Int = input2.get(inPos2);
+        var var48: Int = __ctx.input.get(__ctx.inPos++);
         if (var48 == 128) {
             var48 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4620,31 +4614,19 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.rightEyeTargetX = float2;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var81: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var83: Int = input3.get(inPos3);
+        var var83: Int = __ctx.input.get(__ctx.inPos++);
         if (var83 == 128) {
             var83 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.leftSuperCharges = var83;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var93: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var95: Int = input4.get(inPos4);
+        var var95: Int = __ctx.input.get(__ctx.inPos++);
         if (var95 == 128) {
             var95 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.rightSuperCharges = var95;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var105: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var107: Int = input5.get(inPos5);
+        var var107: Int = __ctx.input.get(__ctx.inPos++);
         if (var107 == 128) {
             var107 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4656,17 +4638,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.weakenedTime = float4;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.lastHeroSide = input6.get(inPos6) != 0;
+        this.lastHeroSide = __ctx.input.get(__ctx.inPos++) != 0;
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.stableHeroTime = float5;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.stableHeroSide = input7.get(inPos7) != 0;
+        this.stableHeroSide = __ctx.input.get(__ctx.inPos++) != 0;
         var float6: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.moveTargetX = float6;
@@ -4676,15 +4652,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float8: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.moveTargetTime = float8;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.moveTargetReached = input8.get(inPos8) != 0;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var167: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var169: Int = input9.get(inPos9);
+        this.moveTargetReached = __ctx.input.get(__ctx.inPos++) != 0;
+        var var169: Int = __ctx.input.get(__ctx.inPos++);
         if (var169 == 128) {
             var169 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4698,11 +4667,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.moveTargetReachedSignal = var34;
         var __e: en.mob.boss.giant.GHAction = hxbit.enumSer.Macros.En_mob_boss_giant_GHAction.doUnserialize(__ctx);
         this.forcedNextAttack = __e;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var186: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var188: Int = input10.get(inPos10);
+        var var188: Int = __ctx.input.get(__ctx.inPos++);
         if (var188 == 128) {
             var188 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4712,10 +4677,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bossRushModifiers = null;
         } else {
             fbits--;
-            var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            __ctx.inPos = inPos11 + 1;
-            var enabled: Bool = input11.get(inPos11) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var idleTimeMultiplier: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var onLevelUpLockTimeMultiplier: Float = __ctx.input.getFloat(__ctx.inPos);

@@ -330,7 +330,7 @@ class Rat extends en.Mob {
         this.setGlowColor(16735022, null, null, null);
         return;
     };
-        atk.dynOnExecute = (__anon_28458).bind(__ClosureCtx_13706.Ctx(inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_28458(__ClosureCtx_13706.Ctx(inf, atk, this), __lam0);
         atk.dynOnInterrupt = function(r: Float) {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);

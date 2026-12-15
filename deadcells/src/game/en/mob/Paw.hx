@@ -25,9 +25,7 @@ class Paw extends tool.Chain {
     public function setGlowColor(inner: Int, outer: Int): Void {
         var glowShader: GlowKey = (cast this.chainSpriteBatch.getShader(GlowKey) : GlowKey);
         if (glowShader != null) {
-            var var9: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var9[0] = cast { inner: inner, outer: outer };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var9);
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: inner, outer: outer }];
             glowShader.setGlowDatas(colorsData);
         }
     }
@@ -154,8 +152,7 @@ class Paw extends tool.Chain {
                     segment.updateSprite();
                 }
             }
-            var lastSegmentIndex2: Int = this.lastSegmentIndex;
-            for (i in 0...lastSegmentIndex2) {
+            for (i in 0...(this.lastSegmentIndex)) {
                 segment = this.chainSegments[i];
                 if (segment.sprite.groupName != "paw") {
                     segmentSprite2 = segment.sprite;

@@ -729,11 +729,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var15: Int = input2.get(inPos2);
+        var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
             var15 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

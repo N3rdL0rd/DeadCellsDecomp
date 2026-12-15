@@ -4750,76 +4750,38 @@ class ItemDrop extends en.Interactive {
         __ctx.inPos += 4;
         this.deinterlaceBumpStrength = float;
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isNew = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.inArmory = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.floating = input4.get(inPos4) != 0;
+        this.isNew = __ctx.input.get(__ctx.inPos++) != 0;
+        this.inArmory = __ctx.input.get(__ctx.inPos++) != 0;
+        this.floating = __ctx.input.get(__ctx.inPos++) != 0;
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.floatCpt = float2;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.landed = input5.get(inPos5) != 0;
+        this.landed = __ctx.input.get(__ctx.inPos++) != 0;
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.dr = float3;
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.rspd = float4;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var64: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        if (input6.get(inPos6) == 0) {
+        if (__ctx.input.get(__ctx.inPos++) == 0) {
             this.dxAfterFloat = null;
         } else {
             var float5: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.dxAfterFloat = float5;
         }
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var76: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        if (input7.get(inPos7) == 0) {
+        if (__ctx.input.get(__ctx.inPos++) == 0) {
             this.dyAfterFloat = null;
         } else {
             var float6: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.dyAfterFloat = float6;
         }
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.allowSale = input8.get(inPos8) != 0;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.wasHidden = input9.get(inPos9) != 0;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        __ctx.inPos = inPos10 + 1;
-        this.pickLocked = input10.get(inPos10) != 0;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        __ctx.inPos = inPos11 + 1;
-        this.pickOnTouch = input11.get(inPos11) != 0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        __ctx.inPos = inPos12 + 1;
-        this.midFx = input12.get(inPos12) != 0;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.longPressPickup = input13.get(inPos13) != 0;
+        this.allowSale = __ctx.input.get(__ctx.inPos++) != 0;
+        this.wasHidden = __ctx.input.get(__ctx.inPos++) != 0;
+        this.pickLocked = __ctx.input.get(__ctx.inPos++) != 0;
+        this.pickOnTouch = __ctx.input.get(__ctx.inPos++) != 0;
+        this.midFx = __ctx.input.get(__ctx.inPos++) != 0;
+        this.longPressPickup = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

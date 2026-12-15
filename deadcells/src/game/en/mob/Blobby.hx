@@ -245,8 +245,8 @@ class Blobby extends en.Mob {
         return true;
     };
         atk.canUseOn = (e) -> Std.is(e, en.Hero);
-        atk.dynOnChargeStart = (__anon_27440).bind(__ClosureCtx_12355.Ctx(inf, atk, this));
-        atk.dynOnChargeComplete = (__anon_27445).bind(__ClosureCtx_12355.Ctx(inf, atk, this));
+        atk.dynOnChargeStart = () -> __anon_27440(__ClosureCtx_12355.Ctx(inf, atk, this));
+        atk.dynOnChargeComplete = () -> __anon_27445(__ClosureCtx_12355.Ctx(inf, atk, this));
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bodySlam");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var offset: Float = -18.0;
@@ -1128,7 +1128,7 @@ class Blobby extends en.Mob {
         b.trailColor2 = cast(this._infos.flesh2, Int);
         b.tail = en.BulletTail.Line(16758801, 0.4, null);
         b.isHeavy = true;
-        var var29: ((Entity, tool.atk.AttackData) -> Void) = (__anon_27460).bind(__ClosureCtx_12369.Ctx(this, inf2, b), _, _);
+        var var29: ((Entity, tool.atk.AttackData) -> Void) = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_27460(__ClosureCtx_12369.Ctx(this, inf2, b), __lam0, __lam1);
         b.onBulletHit = var29;
         return var29;
     };

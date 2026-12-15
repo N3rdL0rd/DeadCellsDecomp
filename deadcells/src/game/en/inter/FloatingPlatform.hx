@@ -1044,20 +1044,10 @@ class FloatingPlatform extends en.Interactive {
         var e0: Entity;
         var var27: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.enabled = input2.get(inPos2) != 0;
+        this.enabled = __ctx.input.get(__ctx.inPos++) != 0;
         this.attractPoint = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.active = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var42: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var44: Int = input4.get(inPos4);
+        this.active = __ctx.input.get(__ctx.inPos++) != 0;
+        var var44: Int = __ctx.input.get(__ctx.inPos++);
         if (var44 == 128) {
             var44 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1077,61 +1067,37 @@ class FloatingPlatform extends en.Interactive {
             var13 = var54;
         }
         this.snappeds = var13;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var67: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var69: Int = input5.get(inPos5);
+        var var69: Int = __ctx.input.get(__ctx.inPos++);
         if (var69 == 128) {
             var69 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.lastCy = var69;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var79: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var81: Int = input6.get(inPos6);
+        var var81: Int = __ctx.input.get(__ctx.inPos++);
         if (var81 == 128) {
             var81 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.offsetX = var81;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var91: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var93: Int = input7.get(inPos7);
+        var var93: Int = __ctx.input.get(__ctx.inPos++);
         if (var93 == 128) {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.offsetY = var93;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var103: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var105: Int = input8.get(inPos8);
+        var var105: Int = __ctx.input.get(__ctx.inPos++);
         if (var105 == 128) {
             var105 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.chei = var105;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var115: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var117: Int = input9.get(inPos9);
+        var var117: Int = __ctx.input.get(__ctx.inPos++);
         if (var117 == 128) {
             var117 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cwid = var117;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var127: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var129: Int = input10.get(inPos10);
+        var var129: Int = __ctx.input.get(__ctx.inPos++);
         if (var129 == 128) {
             var129 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

@@ -159,6 +159,9 @@ class Mob extends Entity {
     public var darknessReductionOnKill: Float;
     public var wetStatusDuration: Float;
     public var isHitAddInfection: Bool;
+    public dynamic function onBodyPartCreated(bodyParts: Array<Dynamic>): Void {
+    }
+
     public var breachDamage: Float;
     public var pawGroundOffset: Int;
 
@@ -17706,11 +17709,7 @@ class Mob extends Entity {
         var var8: String;
         var var301: Array<LootType>;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var39: Int = input2.get(inPos2);
+        var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17722,11 +17721,7 @@ class Mob extends Entity {
             __ctx.inPos += var39 - 1;
         }
         this.type = v0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var54: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var56: Int = input3.get(inPos3);
+        var var56: Int = __ctx.input.get(__ctx.inPos++);
         if (var56 == 128) {
             var56 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17738,11 +17733,7 @@ class Mob extends Entity {
             __ctx.inPos += var56 - 1;
         }
         this.forcedBlueprint = v0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var74: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var76: Int = input4.get(inPos4);
+        var var76: Int = __ctx.input.get(__ctx.inPos++);
         if (var76 == 128) {
             var76 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17752,35 +17743,20 @@ class Mob extends Entity {
             this.delayedVolte = null;
         } else {
             fbits--;
-            var input5: haxe.io.Bytes = __ctx.input;
-            var inPos5: Int = __ctx.inPos;
-            var var87: Int = inPos5;
-            __ctx.inPos = inPos5 + 1;
-            var dir: Int = input5.get(inPos5);
+            var dir: Int = __ctx.input.get(__ctx.inPos++);
             if (dir == 128) {
                 dir = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var12: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            var tf: Int = input6.get(inPos6);
+            var tf: Int = __ctx.input.get(__ctx.inPos++);
             if (tf == 128) {
                 tf = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.delayedVolte = { dir: dir, tf: tf };
         }
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.allowHitOverlapAnims = input7.get(inPos7) != 0;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var113: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var115: Int = input8.get(inPos8);
+        this.allowHitOverlapAnims = __ctx.input.get(__ctx.inPos++) != 0;
+        var var115: Int = __ctx.input.get(__ctx.inPos++);
         if (var115 == 128) {
             var115 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17795,39 +17771,23 @@ class Mob extends Entity {
                 if (var123 <= 0) {
                     break;
                 }
-                input9 = __ctx.input;
-                inPos9 = __ctx.inPos;
-                var128 = inPos9;
-                __ctx.inPos = inPos9 + 1;
-                k0 = input9.get(inPos9);
+                k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                input10 = __ctx.input;
-                inPos10 = __ctx.inPos;
-                var139 = inPos10;
-                __ctx.inPos = inPos10 + 1;
-                var15.set(k0, input10.get(inPos10) != 0);
+                var15.set(k0, __ctx.input.get(__ctx.inPos++) != 0);
             }
         }
         this.attackeds = var15;
         this.move = (cast __ctx.getRef(tool.AutoMove, tool.AutoMove.__clid) : tool.AutoMove);
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var147: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var149: Int = input11.get(inPos11);
+        var var149: Int = __ctx.input.get(__ctx.inPos++);
         if (var149 == 128) {
             var149 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.pfEndMinDist = var149;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var159: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var161: Int = input12.get(inPos12);
+        var var161: Int = __ctx.input.get(__ctx.inPos++);
         if (var161 == 128) {
             var161 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17845,15 +17805,8 @@ class Mob extends Entity {
         this.threatList = var21;
         this.aTarget = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
         this.nemesisTarget = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.elite = input13.get(inPos13) != 0;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var195: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        var var197: Int = input14.get(inPos14);
+        this.elite = __ctx.input.get(__ctx.inPos++) != 0;
+        var var197: Int = __ctx.input.get(__ctx.inPos++);
         if (var197 == 128) {
             var197 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17875,21 +17828,13 @@ class Mob extends Entity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.multGlobalCD = float2;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var229: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var231: Int = input15.get(inPos15);
+        var var231: Int = __ctx.input.get(__ctx.inPos++);
         if (var231 == 128) {
             var231 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.trueLifeTier = var231;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var241: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var243: Int = input16.get(inPos16);
+        var var243: Int = __ctx.input.get(__ctx.inPos++);
         if (var243 == 128) {
             var243 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17901,29 +17846,18 @@ class Mob extends Entity {
             __ctx.inPos += var243 - 1;
         }
         this.eliteSkillId = var8;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var261: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var263: Int = input17.get(inPos17);
+        var var263: Int = __ctx.input.get(__ctx.inPos++);
         if (var263 == 128) {
             var263 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.revivals = var263;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        __ctx.inPos = inPos18 + 1;
-        this.hidden = input18.get(inPos18) != 0;
+        this.hidden = __ctx.input.get(__ctx.inPos++) != 0;
         this.revealer = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.revealDurationS = float3;
-        var input19: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        var var290: Int = inPos19;
-        __ctx.inPos = inPos19 + 1;
-        var var292: Int = input19.get(inPos19);
+        var var292: Int = __ctx.input.get(__ctx.inPos++);
         if (var292 == 128) {
             var292 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17939,15 +17873,8 @@ class Mob extends Entity {
             }
         }
         this.flawlessLoots = var301;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        __ctx.inPos = inPos20 + 1;
-        this.disableSplatter = input20.get(inPos20) != 0;
-        var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        var var318: Int = inPos21;
-        __ctx.inPos = inPos21 + 1;
-        var var320: Int = input21.get(inPos21);
+        this.disableSplatter = __ctx.input.get(__ctx.inPos++) != 0;
+        var var320: Int = __ctx.input.get(__ctx.inPos++);
         if (var320 == 128) {
             var320 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -17957,9 +17884,6 @@ class Mob extends Entity {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.Mob.__eclids;
-    }
-
-    public dynamic function onBodyPartCreated(bodyParts: Array<Dynamic>): Void {
     }
 
     public static function __anon_19349(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {

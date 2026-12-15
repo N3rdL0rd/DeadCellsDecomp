@@ -756,26 +756,13 @@ class Spikes extends en.LevelTrap {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var10: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.blood = input2.get(inPos2) != 0;
+        this.blood = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.ang = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.inGround = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.natural = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var37: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var39: Int = input5.get(inPos5);
+        this.inGround = __ctx.input.get(__ctx.inPos++) != 0;
+        this.natural = __ctx.input.get(__ctx.inPos++) != 0;
+        var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -787,11 +774,7 @@ class Spikes extends en.LevelTrap {
             __ctx.inPos += var39 - 1;
         }
         this.variant = var10;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var54: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var v0: Int = input6.get(inPos6);
+        var v0: Int = __ctx.input.get(__ctx.inPos++);
         if (v0 == 128) {
             v0 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

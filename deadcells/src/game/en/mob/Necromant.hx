@@ -214,10 +214,10 @@ class Necromant extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("melee");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, true, null);
-        atk.dynOnChargeStart = (__anon_28338).bind(__ClosureCtx_13531.Ctx(inf, atk, this));
-        atk.dynOnAttackAnim = (__anon_28339).bind(__ClosureCtx_13531.Ctx(inf, atk, this));
-        atk.dynOnChargeComplete = (__anon_28340).bind(__ClosureCtx_13531.Ctx(inf, atk, this));
-        atk.dynOnTouchEntity = (__anon_28341).bind(__ClosureCtx_13533.Ctx(inf, this), _);
+        atk.dynOnChargeStart = () -> __anon_28338(__ClosureCtx_13531.Ctx(inf, atk, this));
+        atk.dynOnAttackAnim = () -> __anon_28339(__ClosureCtx_13531.Ctx(inf, atk, this));
+        atk.dynOnChargeComplete = () -> __anon_28340(__ClosureCtx_13531.Ctx(inf, atk, this));
+        atk.dynOnTouchEntity = (__lam0: Entity) -> __anon_28341(__ClosureCtx_13533.Ctx(inf, this), __lam0);
         var reviveTarget: Array<Entity> = [null];
         this.reviveSkillInf = super.getOldSkillInfos("revive");
         this.reviveSkill = super.createOldSkill("revive", null);
@@ -465,8 +465,7 @@ class Necromant extends en.Mob {
         }
         all = cast all.concat(cast var85);
         var chooser: tool.DecisionHelper = new tool.DecisionHelper((cast all : Array<Dynamic>));
-        var chooserElementsCount: Int = chooser.elementsCount;
-        for (var99 in 0...chooserElementsCount) {
+        for (var99 in 0...(chooser.elementsCount)) {
             if (!chooser.all[var99].out) {
                 item2 = chooser.all[var99].item;
                 if (item2 == null) {
@@ -490,8 +489,7 @@ class Necromant extends en.Mob {
             }
         }
         if (this.aTarget != null) {
-            var chooserElementsCount2: Int = chooser.elementsCount;
-            for (var144 in 0...chooserElementsCount2) {
+            for (var144 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[var144].out) {
                     var153 = chooser.all[var144];
                     score2 = var153.score;
@@ -513,8 +511,7 @@ class Necromant extends en.Mob {
                 }
             }
         }
-        var chooserElementsCount3: Int = chooser.elementsCount;
-        for (var199 in 0...chooserElementsCount3) {
+        for (var199 in 0...(chooser.elementsCount)) {
             if (!chooser.all[var199].out) {
                 var208 = chooser.all[var199];
                 score3 = var208.score;
@@ -534,8 +531,7 @@ class Necromant extends en.Mob {
                 var208.score = score3 + -var220;
             }
         }
-        var chooserElementsCount4: Int = chooser.elementsCount;
-        for (var256 in 0...chooserElementsCount4) {
+        for (var256 in 0...(chooser.elementsCount)) {
             if (!chooser.all[var256].out) {
                 chooser.all[var256].item;
                 var272 = chooser.all[var256];
@@ -855,11 +851,7 @@ class Necromant extends en.Mob {
         var var8: Array<Entity>;
         var e0: Entity;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var19: Int = input2.get(inPos2);
+        var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

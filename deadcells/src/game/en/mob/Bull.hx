@@ -349,7 +349,7 @@ class Bull extends en.Mob {
             }
             this.currentTarget = e;
             var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.infCharge.power, null);
-            ad.onHit = (__anon_27651).bind(__ClosureCtx_12637.Ctx(ad, this), _, _);
+            ad.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_27651(__ClosureCtx_12637.Ctx(ad, this), __lam0, __lam1);
             tool.atk.AttackUtils.hit(ad, this.currentTarget);
             return;
         }

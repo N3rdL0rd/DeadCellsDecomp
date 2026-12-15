@@ -191,11 +191,7 @@ class GodRay extends en.Deco {
         this.speedAlpha = float3;
         var __e: en.deco.Dust = hxbit.enumSer.Macros.En_deco_Dust.doUnserialize(__ctx);
         this.dust = __e;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var25: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var27: Int = input2.get(inPos2);
+        var var27: Int = __ctx.input.get(__ctx.inPos++);
         if (var27 == 128) {
             var27 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

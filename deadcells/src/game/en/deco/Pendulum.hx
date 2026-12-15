@@ -846,11 +846,7 @@ class Pendulum extends en.Deco {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var35: Int = input2.get(inPos2);
+        var var35: Int = __ctx.input.get(__ctx.inPos++);
         if (var35 == 128) {
             var35 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -862,11 +858,7 @@ class Pendulum extends en.Deco {
             __ctx.inPos += var35 - 1;
         }
         this.idChain = var8;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var50: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var52: Int = input3.get(inPos3);
+        var var52: Int = __ctx.input.get(__ctx.inPos++);
         if (var52 == 128) {
             var52 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -878,11 +870,7 @@ class Pendulum extends en.Deco {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.posY = float2;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var71: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var73: Int = input4.get(inPos4);
+        var var73: Int = __ctx.input.get(__ctx.inPos++);
         if (var73 == 128) {
             var73 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -933,39 +921,24 @@ class Pendulum extends en.Deco {
         var float17: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.ceilY = float17;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var157: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        if (input5.get(inPos5) == 0) {
+        if (__ctx.input.get(__ctx.inPos++) == 0) {
             this.forcedCeilY = null;
         } else {
             var float18: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.forcedCeilY = float18;
         }
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.isTingling = input6.get(inPos6) != 0;
+        this.isTingling = __ctx.input.get(__ctx.inPos++) != 0;
         var float19: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.weightMult = float19;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var181: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var183: Int = input7.get(inPos7);
+        var var183: Int = __ctx.input.get(__ctx.inPos++);
         if (var183 == 128) {
             var183 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.offsetY = var183;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var192: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var194: Int = input8.get(inPos8);
+        var var194: Int = __ctx.input.get(__ctx.inPos++);
         if (var194 == 128) {
             var194 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

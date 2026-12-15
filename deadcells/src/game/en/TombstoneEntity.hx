@@ -1104,41 +1104,23 @@ class TombstoneEntity extends Entity {
         var var18: Array<en.Mob>;
         var e0: en.Mob;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var27: Int = input2.get(inPos2);
+        var var27: Int = __ctx.input.get(__ctx.inPos++);
         if (var27 == 128) {
             var27 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.modelNum = var27;
         this.weaponItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.killOnLand = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.etheral = input4.get(inPos4) != 0;
+        this.killOnLand = __ctx.input.get(__ctx.inPos++) != 0;
+        this.etheral = __ctx.input.get(__ctx.inPos++) != 0;
         this.doomedMob = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var52: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var54: Int = input5.get(inPos5);
+        var var54: Int = __ctx.input.get(__ctx.inPos++);
         if (var54 == 128) {
             var54 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.wave = var54;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var63: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var65: Int = input6.get(inPos6);
+        var var65: Int = __ctx.input.get(__ctx.inPos++);
         if (var65 == 128) {
             var65 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

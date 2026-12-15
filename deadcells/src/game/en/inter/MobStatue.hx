@@ -478,14 +478,8 @@ class MobStatue extends Entity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.brig = float2;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isReleased = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.canBeReleased = input3.get(inPos3) != 0;
+        this.isReleased = __ctx.input.get(__ctx.inPos++) != 0;
+        this.canBeReleased = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

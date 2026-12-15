@@ -7,8 +7,12 @@ import libs.heaps.slib.SpritePivot;
 import ui.icon.Icon;
 
 class PreciousItem extends en.Loot {
+    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem): en.loot.PreciousItem {
+        var e: en.loot.PreciousItem = new en.loot.PreciousItem(lvl, x, y, i);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [16024, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.PreciousItem);
 
     public var item: tool.InventItem;
     public var icon: Icon;
@@ -53,11 +57,7 @@ class PreciousItem extends en.Loot {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem): en.loot.PreciousItem {
-        var e: en.loot.PreciousItem = new en.loot.PreciousItem(lvl, x, y, i);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.PreciousItem);
 
     public override function initGfx(): Void {
         var var14: String = "";

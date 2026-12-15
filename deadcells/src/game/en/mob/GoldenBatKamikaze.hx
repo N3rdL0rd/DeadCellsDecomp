@@ -80,7 +80,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
             this.colorBlink(16769588, cast 1, 0.1);
         }
     };
-        atk.dynOnExecute = (__anon_27966).bind(__ClosureCtx_13065.Ctx(inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27966(__ClosureCtx_13065.Ctx(inf, atk, this), __lam0);
     }
 
     public override function dropLoot(): Void {

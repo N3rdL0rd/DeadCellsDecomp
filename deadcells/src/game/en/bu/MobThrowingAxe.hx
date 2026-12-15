@@ -414,11 +414,7 @@ class MobThrowingAxe extends en.Bullet {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var10: Int = input2.get(inPos2);
+        var var10: Int = __ctx.input.get(__ctx.inPos++);
         if (var10 == 128) {
             var10 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -427,10 +423,7 @@ class MobThrowingAxe extends en.Bullet {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.accel = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.comingBack = input3.get(inPos3) != 0;
+        this.comingBack = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

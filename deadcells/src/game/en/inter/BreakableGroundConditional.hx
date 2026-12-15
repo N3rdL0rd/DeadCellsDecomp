@@ -166,11 +166,7 @@ class BreakableGroundConditional extends en.inter.BreakableGround {
         var v0: String;
         var var8: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var11: Int = input2.get(inPos2);
+        var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -182,11 +178,7 @@ class BreakableGroundConditional extends en.inter.BreakableGround {
             __ctx.inPos += var11 - 1;
         }
         this.unlockItem = v0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var26: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var28: Int = input3.get(inPos3);
+        var var28: Int = __ctx.input.get(__ctx.inPos++);
         if (var28 == 128) {
             var28 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

@@ -89,10 +89,7 @@ class Harpoon extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isActivated = input2.get(inPos2) != 0;
+        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
         this.target = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
         this.door = (cast __ctx.getRef(en.inter.door.TriggeredDoor, en.inter.door.TriggeredDoor.__clid) : en.inter.door.TriggeredDoor);
     }

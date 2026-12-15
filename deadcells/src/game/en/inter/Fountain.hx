@@ -563,16 +563,10 @@ class Fountain extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.used = input2.get(inPos2) != 0;
+        this.used = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.darkPow = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.broken = input3.get(inPos3) != 0;
+        this.broken = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

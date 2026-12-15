@@ -1571,7 +1571,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         this._level.fx.chargeCaster(this, this_, 15286550);
         return;
     };
-        atk.dynOnChargeComplete = (__anon_27208).bind(__ClosureCtx_12108.Ctx(inf, atk, this));
+        atk.dynOnChargeComplete = () -> __anon_27208(__ClosureCtx_12108.Ctx(inf, atk, this));
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         if (this.bossRushModifiers.modifiersEnabled && this.tacticBossRushModifiers.shootChargeTriggerDelay > 0.0) {
@@ -1581,7 +1581,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         this.targetedShootMaxRow = Std.int(var79);
         atk1.addFrontRect(cast(inf1.props.range, Int), 3.0, null, null, null);
-        var targetedShootArrowFxStarted: Array<Dynamic> = [false];
+        var targetedShootArrowFxStarted: Array<Bool> = [false];
         var killTargetedShootFx: (Void -> Void) = function() {
         if (this.amazonTargetedShootArrowFx != null) {
             this.amazonTargetedShootArrowFx.kill();
@@ -2091,7 +2091,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.targetedShootRowCounter = 0;
         return;
     };
-        atk3.dynOnExecute = (__anon_27219).bind(__ClosureCtx_12121.Ctx(this, inf3, atk3), _);
+        atk3.dynOnExecute = (__lam0: Float) -> __anon_27219(__ClosureCtx_12121.Ctx(this, inf3, atk3), __lam0);
         atk3.dynOnInterrupt = function(r: Float) {
         if (this.amazonAirShootArrowFx != null) {
             this.amazonAirShootArrowFx.kill();
@@ -3518,9 +3518,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         var checkHeroDistUpToSpot: Array<Float> = [0.0];
         var checkSpotHasHeroOnTrajectory: Bool = true;
         var checkLine: { var angle: Float; var centerX: Float; var centerY: Float; } = null;
-        var isInIdealRange: ((Float) -> Bool) = (__anon_27230).bind(__ClosureCtx_6337.Ctx(minPreferredDistance, maxPreferredDistance), _);
-        var spawnSpotsLength: Int = this.spawnSpots.length;
-        for (i in 0...spawnSpotsLength) {
+        var isInIdealRange: ((Float) -> Bool) = (__lam0: Float) -> __anon_27230(__ClosureCtx_6337.Ctx(minPreferredDistance, maxPreferredDistance), __lam0);
+        for (i in 0...(this.spawnSpots.length)) {
             checkSpot = this.spawnSpots[i];
             if (oldSpot.cx == checkSpot.cx && oldSpot.cy == checkSpot.cy) {
                 continue;
@@ -3679,7 +3678,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var skillRange: Null<Int> = super.getOldSkillInfos("shoot").props.range;
         var heroSafeDistanceOffset: Int = 192;
-        var checkHeroSafeDist: ((Entity, Float, Bool) -> Bool) = (__anon_27232).bind(__ClosureCtx_12139.Ctx(distSelfToHero, heroSafeDistanceOffset), _, _, _);
+        var checkHeroSafeDist: ((Entity, Float, Bool) -> Bool) = (__lam0: Entity, __lam1: Float, __lam2: Bool) -> __anon_27232(__ClosureCtx_12139.Ctx(distSelfToHero, heroSafeDistanceOffset), __lam0, __lam1, __lam2);
         var getEntityZone: ((Entity, Int, Int, Int) -> Int) = function(entity: Entity, lowY: Int, middleY: Int, highY: Int): Int {
         var verticalDistToHero: Int = entity.cy - this._level.game.hero.cy;
         if (verticalDistToHero < highY) {
@@ -5016,16 +5015,16 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
     }, 0, null);
             if (this.manager.activeAmazon.length == 1) {
-                gc.cm.__add((__anon_27278).bind(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27278(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
                 gc.cm.__add(__anon_27280, 0, "deathAnim");
-                gc.cm.__add((__anon_27281).bind(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
-                gc.cm.__add((__anon_27283).bind(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27281(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27283(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
             } else {
                 gc.cm.__add(() -> this.checkForBossRushEnrage(), 0, null);
                 gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
                 gc.cm.__add(__anon_27287, 1300, null);
-                gc.cm.__add((__anon_27288).bind(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
-                gc.cm.__add((__anon_27290).bind(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27288(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27290(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
             }
             gc.cm.__add(__anon_27292, 350, null);
             gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
@@ -5264,11 +5263,7 @@ class AmazonTactic extends en.mob.AmazonBase {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var19: Int = input2.get(inPos2);
+        var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5278,11 +5273,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.tacticBossRushModifiers = null;
         } else {
             fbits--;
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            var var28: Int = inPos3;
-            __ctx.inPos = inPos3 + 1;
-            var airShootArrowCount: Int = input3.get(inPos3);
+            var airShootArrowCount: Int = __ctx.input.get(__ctx.inPos++);
             if (airShootArrowCount == 128) {
                 airShootArrowCount = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -5560,7 +5551,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         for (i in 0...arrowCount) {
             charge = (switch (arg0) { case __ClosureCtx_12121.Ctx(_, __param, _): __param; }).charge / (2 * arrowCount / 3.0) * i;
-            (switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }).delayer.addS(null, (__anon_27221).bind(__ClosureCtx_12125.Ctx((switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12121.Ctx(_, __param, _): __param; }), a)), charge);
+            (switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }).delayer.addS(null, () -> __anon_27221(__ClosureCtx_12125.Ctx((switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12121.Ctx(_, __param, _): __param; }), a)), charge);
         }
     }
 

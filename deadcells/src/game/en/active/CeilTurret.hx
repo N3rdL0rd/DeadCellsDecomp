@@ -1411,11 +1411,7 @@ class CeilTurret extends en.active.Turret {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var15: Int = input2.get(inPos2);
+        var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
             var15 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1424,20 +1420,10 @@ class CeilTurret extends en.active.Turret {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.snapTimer = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.snapped = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.floating = input4.get(inPos4) != 0;
+        this.snapped = __ctx.input.get(__ctx.inPos++) != 0;
+        this.floating = __ctx.input.get(__ctx.inPos++) != 0;
         this.target = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var43: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var45: Int = input5.get(inPos5);
+        var var45: Int = __ctx.input.get(__ctx.inPos++);
         if (var45 == 128) {
             var45 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

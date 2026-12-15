@@ -1274,21 +1274,13 @@ class SewerTtcl extends en.Mob {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var9: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var13: Int = input2.get(inPos2);
+        var var13: Int = __ctx.input.get(__ctx.inPos++);
         if (var13 == 128) {
             var13 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.bLevel = var13;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var22: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var24: Int = input3.get(inPos3);
+        var var24: Int = __ctx.input.get(__ctx.inPos++);
         if (var24 == 128) {
             var24 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1300,11 +1292,7 @@ class SewerTtcl extends en.Mob {
             __ctx.inPos += var24 - 1;
         }
         this.idLevel = var9;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var39: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var41: Int = input4.get(inPos4);
+        var var41: Int = __ctx.input.get(__ctx.inPos++);
         if (var41 == 128) {
             var41 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

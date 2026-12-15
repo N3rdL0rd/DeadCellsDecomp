@@ -1108,11 +1108,7 @@ class ShopBooth extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var16: Int = input2.get(inPos2);
+        var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

@@ -206,11 +206,7 @@ class PiggyBank extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.kid = (cast __ctx.getRef(en.inter.npc.PiggyBankKid, en.inter.npc.PiggyBankKid.__clid) : en.inter.npc.PiggyBankKid);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var13: Int = input2.get(inPos2);
+        var var13: Int = __ctx.input.get(__ctx.inPos++);
         if (var13 == 128) {
             var13 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

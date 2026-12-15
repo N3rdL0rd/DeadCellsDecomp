@@ -573,7 +573,7 @@ class Arbiter extends en.Mob {
         }
         return;
     };
-        atk.dynOnExecute = (__anon_27331).bind(__ClosureCtx_12192.Ctx(shootId, baseAng, inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27331(__ClosureCtx_12192.Ctx(shootId, baseAng, inf, atk, this), __lam0);
         atk.canUseOn = function(e: Entity): Bool {
         var ang: Float;
         var var31: Int;
@@ -636,7 +636,7 @@ class Arbiter extends en.Mob {
         play2.stopOnLastFrame();
         return;
     };
-        atk1.dynOnExecute = (__anon_27335).bind(__ClosureCtx_12199.Ctx(shootId, angDelta, baseAng, this, inf1, atk1), _);
+        atk1.dynOnExecute = (__lam0: Float) -> __anon_27335(__ClosureCtx_12199.Ctx(shootId, angDelta, baseAng, this, inf1, atk1), __lam0);
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(cast 11);
@@ -662,7 +662,7 @@ class Arbiter extends en.Mob {
         play2.stopOnLastFrame();
         return;
     };
-        atk2.dynOnExecute = (__anon_27338).bind(__ClosureCtx_12199.Ctx(shootId, angDelta, baseAng, this, inf2, atk2), _);
+        atk2.dynOnExecute = (__lam0: Float) -> __anon_27338(__ClosureCtx_12199.Ctx(shootId, angDelta, baseAng, this, inf2, atk2), __lam0);
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf3.id, this, null);
         this.dodge.useSoundsFromMob(inf3);
@@ -1404,11 +1404,7 @@ class Arbiter extends en.Mob {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.distAngMax = float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var12: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var14: Int = input2.get(inPos2);
+        var var14: Int = __ctx.input.get(__ctx.inPos++);
         if (var14 == 128) {
             var14 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

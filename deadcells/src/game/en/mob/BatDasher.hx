@@ -1072,15 +1072,8 @@ class BatDasher extends en.mob.Bat {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.remainingDist = float3;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.charging = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var33: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var35: Int = input3.get(inPos3);
+        this.charging = __ctx.input.get(__ctx.inPos++) != 0;
+        var var35: Int = __ctx.input.get(__ctx.inPos++);
         if (var35 == 128) {
             var35 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

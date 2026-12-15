@@ -12,8 +12,12 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
 class RootTrap extends en.Active {
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.RootTrap {
+        var e: en.active.RootTrap = new en.active.RootTrap(h, cx, cy, i);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [37695, 30318, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.RootTrap);
 
     public var victim: en.Mob;
     public var targetLoss: Float;
@@ -24,11 +28,7 @@ class RootTrap extends en.Active {
         this.dy = -(0.1 + Math.random() * 0.24999999999999997);
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.RootTrap {
-        var e: en.active.RootTrap = new en.active.RootTrap(h, cx, cy, i);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.RootTrap);
 
     public override function initGfx(): Void {
         super.initGfx();

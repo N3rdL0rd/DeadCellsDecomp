@@ -6,8 +6,19 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 class FireflyElite extends en.Interactive {
+    public static function getFromOwner(e: Entity): en.inter.FireflyElite {
+        if (e.life <= 0 || e.destroyed) {
+            return null;
+        }
+        var var9: Array<en.inter.FireflyElite> = pr.Level.inlineL41(e._level.entitiesByClass, 776);
+        for (se in var9) {
+            if (se.life > 0 && !se.destroyed && se.parent == e) {
+                return se;
+            }
+        }
+        return null;
+    }
     public static var __eclids: Array<Int> = [776, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.FireflyElite);
 
     public var color: Int;
     public var tx: Float;
@@ -40,18 +51,7 @@ class FireflyElite extends en.Interactive {
         this.isAlwaysUpdated = true;
     }
 
-    public static function getFromOwner(e: Entity): en.inter.FireflyElite {
-        if (e.life <= 0 || e.destroyed) {
-            return null;
-        }
-        var var9: Array<en.inter.FireflyElite> = pr.Level.inlineL41(e._level.entitiesByClass, 776);
-        for (se in var9) {
-            if (se.life > 0 && !se.destroyed && se.parent == e) {
-                return se;
-            }
-        }
-        return null;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.FireflyElite);
 
     public override function get_shootX(): Float {
         return (this.cx + this.xr) * 24.0;
@@ -3003,11 +3003,7 @@ class FireflyElite extends en.Interactive {
         var var911: Int;
         var var921: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var83: Int = input2.get(inPos2);
+        var var83: Int = __ctx.input.get(__ctx.inPos++);
         if (var83 == 128) {
             var83 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3019,11 +3015,7 @@ class FireflyElite extends en.Interactive {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.ty = float2;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var102: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var104: Int = input3.get(inPos3);
+        var var104: Int = __ctx.input.get(__ctx.inPos++);
         if (var104 == 128) {
             var104 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3044,24 +3036,14 @@ class FireflyElite extends en.Interactive {
             var execAnim: String = null;
             var chargeAnimSpd: Null<Float> = null;
             var chargeAnim: String = null;
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            __ctx.inPos = inPos4 + 1;
-            var allowInAir: Bool = input4.get(inPos4) != 0;
-            var input5: haxe.io.Bytes = __ctx.input;
-            var inPos5: Int = __ctx.inPos;
-            __ctx.inPos = inPos5 + 1;
-            var allowSameSkillNearby: Bool = input5.get(inPos5) != 0;
+            var allowInAir: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var allowSameSkillNearby: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var breachResistance: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var charge: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             if (fbits & 1 != 0) {
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var138 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                var140 = input6.get(inPos6);
+                var140 = __ctx.input.get(__ctx.inPos++);
                 if (var140 == 128) {
                     var140 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3075,11 +3057,7 @@ class FireflyElite extends en.Interactive {
                 chargeAnim = var30;
             }
             if (fbits & 2 != 0) {
-                input7 = __ctx.input;
-                inPos7 = __ctx.inPos;
-                var158 = inPos7;
-                __ctx.inPos = inPos7 + 1;
-                if (input7.get(inPos7) == 0) {
+                if (__ctx.input.get(__ctx.inPos++) == 0) {
                     chargeAnimSpd = null;
                 } else {
                     float4 = __ctx.input.getFloat(__ctx.inPos);
@@ -3089,16 +3067,9 @@ class FireflyElite extends en.Interactive {
             }
             var coolDown: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input8: haxe.io.Bytes = __ctx.input;
-            var inPos8: Int = __ctx.inPos;
-            __ctx.inPos = inPos8 + 1;
-            var disableAnnounceFx: Bool = input8.get(inPos8) != 0;
+            var disableAnnounceFx: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 4 != 0) {
-                input9 = __ctx.input;
-                inPos9 = __ctx.inPos;
-                var184 = inPos9;
-                __ctx.inPos = inPos9 + 1;
-                var186 = input9.get(inPos9);
+                var186 = __ctx.input.get(__ctx.inPos++);
                 if (var186 == 128) {
                     var186 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3112,11 +3083,7 @@ class FireflyElite extends en.Interactive {
                 execAnim = var196;
             }
             if (fbits & 8 != 0) {
-                input10 = __ctx.input;
-                inPos10 = __ctx.inPos;
-                var208 = inPos10;
-                __ctx.inPos = inPos10 + 1;
-                if (input10.get(inPos10) == 0) {
+                if (__ctx.input.get(__ctx.inPos++) == 0) {
                     execAnimSpd = null;
                 } else {
                     float5 = __ctx.input.getFloat(__ctx.inPos);
@@ -3125,11 +3092,7 @@ class FireflyElite extends en.Interactive {
                 }
             }
             if (fbits & 16 != 0) {
-                input11 = __ctx.input;
-                inPos11 = __ctx.inPos;
-                var224 = inPos11;
-                __ctx.inPos = inPos11 + 1;
-                var226 = input11.get(inPos11);
+                var226 = __ctx.input.get(__ctx.inPos++);
                 if (var226 == 128) {
                     var226 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3142,21 +3105,13 @@ class FireflyElite extends en.Interactive {
                 }
                 fxId = var236;
             }
-            var input12: haxe.io.Bytes = __ctx.input;
-            var inPos12: Int = __ctx.inPos;
-            var var245: Int = inPos12;
-            __ctx.inPos = inPos12 + 1;
-            var hitFrame: Int = input12.get(inPos12);
+            var hitFrame: Int = __ctx.input.get(__ctx.inPos++);
             if (hitFrame == 128) {
                 hitFrame = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             if (fbits & 32 != 0) {
-                input13 = __ctx.input;
-                inPos13 = __ctx.inPos;
-                var259 = inPos13;
-                __ctx.inPos = inPos13 + 1;
-                var261 = input13.get(inPos13);
+                var261 = __ctx.input.get(__ctx.inPos++);
                 if (var261 == 128) {
                     var261 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3169,25 +3124,15 @@ class FireflyElite extends en.Interactive {
                 }
                 id = var269;
             }
-            var input14: haxe.io.Bytes = __ctx.input;
-            var inPos14: Int = __ctx.inPos;
-            __ctx.inPos = inPos14 + 1;
-            var ignoreGlobalCD: Bool = input14.get(inPos14) != 0;
+            var ignoreGlobalCD: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var lockAiAfter: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input15: haxe.io.Bytes = __ctx.input;
-            var inPos15: Int = __ctx.inPos;
-            __ctx.inPos = inPos15 + 1;
-            var manual: Bool = input15.get(inPos15) != 0;
+            var manual: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 64 != 0) {
                 power = __ctx.getDynamic();
             }
             if (fbits & 128 != 0) {
-                input16 = __ctx.input;
-                inPos16 = __ctx.inPos;
-                var301 = inPos16;
-                __ctx.inPos = inPos16 + 1;
-                var303 = input16.get(inPos16);
+                var303 = __ctx.input.get(__ctx.inPos++);
                 if (var303 == 128) {
                     var303 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3229,11 +3174,7 @@ class FireflyElite extends en.Interactive {
                     bump = null;
                     ang = null;
                     if (fbits1 & 1 != 0) {
-                        input17 = __ctx.input;
-                        inPos17 = __ctx.inPos;
-                        var317 = inPos17;
-                        __ctx.inPos = inPos17 + 1;
-                        if (input17.get(inPos17) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             ang = null;
                         } else {
                             float6 = __ctx.input.getFloat(__ctx.inPos);
@@ -3242,11 +3183,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 2 != 0) {
-                        input18 = __ctx.input;
-                        inPos18 = __ctx.inPos;
-                        var332 = inPos18;
-                        __ctx.inPos = inPos18 + 1;
-                        if (input18.get(inPos18) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             bump = null;
                         } else {
                             float7 = __ctx.input.getFloat(__ctx.inPos);
@@ -3255,41 +3192,23 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 4 != 0) {
-                        input19 = __ctx.input;
-                        inPos19 = __ctx.inPos;
-                        var349 = inPos19;
-                        __ctx.inPos = inPos19 + 1;
-                        get2 = input19.get(inPos19);
+                        get2 = __ctx.input.get(__ctx.inPos++);
                         if (get2 == 0) {
                             canCancelOtherSkills = null;
                         } else {
-                            input20 = __ctx.input;
-                            inPos20 = __ctx.inPos;
-                            __ctx.inPos = inPos20 + 1;
-                            canCancelOtherSkills = input20.get(inPos20) != 0;
+                            canCancelOtherSkills = __ctx.input.get(__ctx.inPos++) != 0;
                         }
                     }
                     if (fbits1 & 8 != 0) {
-                        input21 = __ctx.input;
-                        inPos21 = __ctx.inPos;
-                        var365 = inPos21;
-                        __ctx.inPos = inPos21 + 1;
-                        get3 = input21.get(inPos21);
+                        get3 = __ctx.input.get(__ctx.inPos++);
                         if (get3 == 0) {
                             canTriggerThroughWall = null;
                         } else {
-                            input22 = __ctx.input;
-                            inPos22 = __ctx.inPos;
-                            __ctx.inPos = inPos22 + 1;
-                            canTriggerThroughWall = input22.get(inPos22) != 0;
+                            canTriggerThroughWall = __ctx.input.get(__ctx.inPos++) != 0;
                         }
                     }
                     if (fbits1 & 16 != 0) {
-                        input23 = __ctx.input;
-                        inPos23 = __ctx.inPos;
-                        var383 = inPos23;
-                        __ctx.inPos = inPos23 + 1;
-                        if (input23.get(inPos23) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             chance = null;
                         } else {
                             float8 = __ctx.input.getFloat(__ctx.inPos);
@@ -3298,19 +3217,11 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 32 != 0) {
-                        input24 = __ctx.input;
-                        inPos24 = __ctx.inPos;
-                        var400 = inPos24;
-                        __ctx.inPos = inPos24 + 1;
-                        get4 = input24.get(inPos24);
+                        get4 = __ctx.input.get(__ctx.inPos++);
                         if (get4 == 0) {
                             count = null;
                         } else {
-                            input25 = __ctx.input;
-                            inPos25 = __ctx.inPos;
-                            var406 = inPos25;
-                            __ctx.inPos = inPos25 + 1;
-                            var408 = input25.get(inPos25);
+                            var408 = __ctx.input.get(__ctx.inPos++);
                             if (var408 == 128) {
                                 var408 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3319,11 +3230,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 64 != 0) {
-                        input26 = __ctx.input;
-                        inPos26 = __ctx.inPos;
-                        var421 = inPos26;
-                        __ctx.inPos = inPos26 + 1;
-                        if (input26.get(inPos26) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             delay = null;
                         } else {
                             float9 = __ctx.input.getFloat(__ctx.inPos);
@@ -3332,11 +3239,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 128 != 0) {
-                        input27 = __ctx.input;
-                        inPos27 = __ctx.inPos;
-                        var438 = inPos27;
-                        __ctx.inPos = inPos27 + 1;
-                        if (input27.get(inPos27) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             distance = null;
                         } else {
                             float10 = __ctx.input.getFloat(__ctx.inPos);
@@ -3345,19 +3248,11 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 256 != 0) {
-                        input28 = __ctx.input;
-                        inPos28 = __ctx.inPos;
-                        var455 = inPos28;
-                        __ctx.inPos = inPos28 + 1;
-                        get5 = input28.get(inPos28);
+                        get5 = __ctx.input.get(__ctx.inPos++);
                         if (get5 == 0) {
                             dps = null;
                         } else {
-                            input29 = __ctx.input;
-                            inPos29 = __ctx.inPos;
-                            var462 = inPos29;
-                            __ctx.inPos = inPos29 + 1;
-                            var464 = input29.get(inPos29);
+                            var464 = __ctx.input.get(__ctx.inPos++);
                             if (var464 == 128) {
                                 var464 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3366,11 +3261,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 512 != 0) {
-                        input30 = __ctx.input;
-                        inPos30 = __ctx.inPos;
-                        var478 = inPos30;
-                        __ctx.inPos = inPos30 + 1;
-                        if (input30.get(inPos30) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration = null;
                         } else {
                             float11 = __ctx.input.getFloat(__ctx.inPos);
@@ -3379,11 +3270,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 1024 != 0) {
-                        input31 = __ctx.input;
-                        inPos31 = __ctx.inPos;
-                        var495 = inPos31;
-                        __ctx.inPos = inPos31 + 1;
-                        if (input31.get(inPos31) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration2 = null;
                         } else {
                             float12 = __ctx.input.getFloat(__ctx.inPos);
@@ -3392,11 +3279,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 2048 != 0) {
-                        input32 = __ctx.input;
-                        inPos32 = __ctx.inPos;
-                        var512 = inPos32;
-                        __ctx.inPos = inPos32 + 1;
-                        if (input32.get(inPos32) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             effectCD = null;
                         } else {
                             float13 = __ctx.input.getFloat(__ctx.inPos);
@@ -3405,11 +3288,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 4096 != 0) {
-                        input33 = __ctx.input;
-                        inPos33 = __ctx.inPos;
-                        var529 = inPos33;
-                        __ctx.inPos = inPos33 + 1;
-                        if (input33.get(inPos33) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             frict = null;
                         } else {
                             float14 = __ctx.input.getFloat(__ctx.inPos);
@@ -3418,11 +3297,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 8192 != 0) {
-                        input34 = __ctx.input;
-                        inPos34 = __ctx.inPos;
-                        var546 = inPos34;
-                        __ctx.inPos = inPos34 + 1;
-                        if (input34.get(inPos34) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             height = null;
                         } else {
                             float15 = __ctx.input.getFloat(__ctx.inPos);
@@ -3431,11 +3306,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 16384 != 0) {
-                        input35 = __ctx.input;
-                        inPos35 = __ctx.inPos;
-                        var563 = inPos35;
-                        __ctx.inPos = inPos35 + 1;
-                        if (input35.get(inPos35) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             life = null;
                         } else {
                             float16 = __ctx.input.getFloat(__ctx.inPos);
@@ -3444,11 +3315,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 32768 != 0) {
-                        input36 = __ctx.input;
-                        inPos36 = __ctx.inPos;
-                        var580 = inPos36;
-                        __ctx.inPos = inPos36 + 1;
-                        if (input36.get(inPos36) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             lock = null;
                         } else {
                             float17 = __ctx.input.getFloat(__ctx.inPos);
@@ -3457,19 +3324,11 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 65536 != 0) {
-                        input37 = __ctx.input;
-                        inPos37 = __ctx.inPos;
-                        var597 = inPos37;
-                        __ctx.inPos = inPos37 + 1;
-                        get6 = input37.get(inPos37);
+                        get6 = __ctx.input.get(__ctx.inPos++);
                         if (get6 == 0) {
                             max = null;
                         } else {
-                            input38 = __ctx.input;
-                            inPos38 = __ctx.inPos;
-                            var604 = inPos38;
-                            __ctx.inPos = inPos38 + 1;
-                            var606 = input38.get(inPos38);
+                            var606 = __ctx.input.get(__ctx.inPos++);
                             if (var606 == 128) {
                                 var606 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3478,11 +3337,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 131072 != 0) {
-                        input39 = __ctx.input;
-                        inPos39 = __ctx.inPos;
-                        var620 = inPos39;
-                        __ctx.inPos = inPos39 + 1;
-                        var622 = input39.get(inPos39);
+                        var622 = __ctx.input.get(__ctx.inPos++);
                         if (var622 == 128) {
                             var622 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -3496,11 +3351,7 @@ class FireflyElite extends en.Interactive {
                         mob = var32;
                     }
                     if (fbits1 & 262144 != 0) {
-                        input40 = __ctx.input;
-                        inPos40 = __ctx.inPos;
-                        var642 = inPos40;
-                        __ctx.inPos = inPos40 + 1;
-                        if (input40.get(inPos40) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             move = null;
                         } else {
                             float18 = __ctx.input.getFloat(__ctx.inPos);
@@ -3512,19 +3363,11 @@ class FireflyElite extends en.Interactive {
                         power2 = __ctx.getDynamic();
                     }
                     if (fbits1 & 1048576 != 0) {
-                        input41 = __ctx.input;
-                        inPos41 = __ctx.inPos;
-                        var662 = inPos41;
-                        __ctx.inPos = inPos41 + 1;
-                        get7 = input41.get(inPos41);
+                        get7 = __ctx.input.get(__ctx.inPos++);
                         if (get7 == 0) {
                             range = null;
                         } else {
-                            input42 = __ctx.input;
-                            inPos42 = __ctx.inPos;
-                            var669 = inPos42;
-                            __ctx.inPos = inPos42 + 1;
-                            var671 = input42.get(inPos42);
+                            var671 = __ctx.input.get(__ctx.inPos++);
                             if (var671 == 128) {
                                 var671 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3533,11 +3376,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 2097152 != 0) {
-                        input43 = __ctx.input;
-                        inPos43 = __ctx.inPos;
-                        var685 = inPos43;
-                        __ctx.inPos = inPos43 + 1;
-                        if (input43.get(inPos43) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             speed = null;
                         } else {
                             float19 = __ctx.input.getFloat(__ctx.inPos);
@@ -3546,11 +3385,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 4194304 != 0) {
-                        input44 = __ctx.input;
-                        inPos44 = __ctx.inPos;
-                        var702 = inPos44;
-                        __ctx.inPos = inPos44 + 1;
-                        if (input44.get(inPos44) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             stayDuration = null;
                         } else {
                             float20 = __ctx.input.getFloat(__ctx.inPos);
@@ -3559,11 +3394,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 8388608 != 0) {
-                        input45 = __ctx.input;
-                        inPos45 = __ctx.inPos;
-                        var719 = inPos45;
-                        __ctx.inPos = inPos45 + 1;
-                        if (input45.get(inPos45) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             stunTime = null;
                         } else {
                             float21 = __ctx.input.getFloat(__ctx.inPos);
@@ -3572,11 +3403,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 16777216 != 0) {
-                        input46 = __ctx.input;
-                        inPos46 = __ctx.inPos;
-                        var736 = inPos46;
-                        __ctx.inPos = inPos46 + 1;
-                        if (input46.get(inPos46) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             tick = null;
                         } else {
                             float22 = __ctx.input.getFloat(__ctx.inPos);
@@ -3585,11 +3412,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 33554432 != 0) {
-                        input47 = __ctx.input;
-                        inPos47 = __ctx.inPos;
-                        var753 = inPos47;
-                        __ctx.inPos = inPos47 + 1;
-                        if (input47.get(inPos47) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDelay = null;
                         } else {
                             float23 = __ctx.input.getFloat(__ctx.inPos);
@@ -3598,11 +3421,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 67108864 != 0) {
-                        input48 = __ctx.input;
-                        inPos48 = __ctx.inPos;
-                        var770 = inPos48;
-                        __ctx.inPos = inPos48 + 1;
-                        if (input48.get(inPos48) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDelay2 = null;
                         } else {
                             float24 = __ctx.input.getFloat(__ctx.inPos);
@@ -3611,11 +3430,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 134217728 != 0) {
-                        input49 = __ctx.input;
-                        inPos49 = __ctx.inPos;
-                        var787 = inPos49;
-                        __ctx.inPos = inPos49 + 1;
-                        if (input49.get(inPos49) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDistance = null;
                         } else {
                             float25 = __ctx.input.getFloat(__ctx.inPos);
@@ -3624,11 +3439,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 268435456 != 0) {
-                        input50 = __ctx.input;
-                        inPos50 = __ctx.inPos;
-                        var804 = inPos50;
-                        __ctx.inPos = inPos50 + 1;
-                        if (input50.get(inPos50) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             width = null;
                         } else {
                             float26 = __ctx.input.getFloat(__ctx.inPos);
@@ -3637,11 +3448,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 536870912 != 0) {
-                        input51 = __ctx.input;
-                        inPos51 = __ctx.inPos;
-                        var821 = inPos51;
-                        __ctx.inPos = inPos51 + 1;
-                        if (input51.get(inPos51) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             x = null;
                         } else {
                             float27 = __ctx.input.getFloat(__ctx.inPos);
@@ -3650,11 +3457,7 @@ class FireflyElite extends en.Interactive {
                         }
                     }
                     if (fbits1 & 1073741824 != 0) {
-                        input52 = __ctx.input;
-                        inPos52 = __ctx.inPos;
-                        var838 = inPos52;
-                        __ctx.inPos = inPos52 + 1;
-                        if (input52.get(inPos52) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             y = null;
                         } else {
                             float28 = __ctx.input.getFloat(__ctx.inPos);
@@ -3668,11 +3471,7 @@ class FireflyElite extends en.Interactive {
             var radius: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             if (fbits & 256 != 0) {
-                input53 = __ctx.input;
-                inPos53 = __ctx.inPos;
-                var861 = inPos53;
-                __ctx.inPos = inPos53 + 1;
-                var863 = input53.get(inPos53);
+                var863 = __ctx.input.get(__ctx.inPos++);
                 if (var863 == 128) {
                     var863 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3686,11 +3485,7 @@ class FireflyElite extends en.Interactive {
                 sfxCharge = var873;
             }
             if (fbits & 512 != 0) {
-                input54 = __ctx.input;
-                inPos54 = __ctx.inPos;
-                var885 = inPos54;
-                __ctx.inPos = inPos54 + 1;
-                var887 = input54.get(inPos54);
+                var887 = __ctx.input.get(__ctx.inPos++);
                 if (var887 == 128) {
                     var887 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3704,11 +3499,7 @@ class FireflyElite extends en.Interactive {
                 sfxHit = var897;
             }
             if (fbits & 1024 != 0) {
-                input55 = __ctx.input;
-                inPos55 = __ctx.inPos;
-                var909 = inPos55;
-                __ctx.inPos = inPos55 + 1;
-                var911 = input55.get(inPos55);
+                var911 = __ctx.input.get(__ctx.inPos++);
                 if (var911 == 128) {
                     var911 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3725,18 +3516,11 @@ class FireflyElite extends en.Interactive {
         }
         this.skillInf = v0;
         this.parentMob = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
-        var input56: haxe.io.Bytes = __ctx.input;
-        var inPos56: Int = __ctx.inPos;
-        __ctx.inPos = inPos56 + 1;
-        this.canShoot = input56.get(inPos56) != 0;
+        this.canShoot = __ctx.input.get(__ctx.inPos++) != 0;
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.shootAng = float3;
-        var input57: haxe.io.Bytes = __ctx.input;
-        var inPos57: Int = __ctx.inPos;
-        var var942: Int = inPos57;
-        __ctx.inPos = inPos57 + 1;
-        var var944: Int = input57.get(inPos57);
+        var var944: Int = __ctx.input.get(__ctx.inPos++);
         if (var944 == 128) {
             var944 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

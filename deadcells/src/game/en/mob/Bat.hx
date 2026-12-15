@@ -718,13 +718,12 @@ class Bat extends en.Mob {
         return false;
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
         if (!this.awake) {
             if (this.canWakeUp()) {
                 this.wakeUp();
             } else {
-                dy = 0.0;
-                dx = 0.0;
+                dx = dy = 0.0;
             }
         }
         super.bump(dx, dy, ignoreResist);
@@ -1079,10 +1078,7 @@ class Bat extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.awake = input2.get(inPos2) != 0;
+        this.awake = __ctx.input.get(__ctx.inPos++) != 0;
         this.attach = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
     }
 }

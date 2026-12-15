@@ -74,7 +74,8 @@ class AmazonManager extends Entity {
     public var openedDoors: Bool;
     public var afterImageAmazon: HSprite;
     public var fireAmbientChannel: hxd.snd.Channel;
-    public var smogGradientInBossFightMode: Bool;
+    public dynamic function onBossFightCinematicStarted(): Void {
+    }
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero) {
         this.smogGradientInBossFightMode = false;
@@ -2752,89 +2753,47 @@ class AmazonManager extends Entity {
         this.amazonSurvival = (cast __ctx.getRef(en.mob.AmazonSurvival, en.mob.AmazonSurvival.__clid) : en.mob.AmazonSurvival);
         this.amazonTactic = (cast __ctx.getRef(en.mob.AmazonTactic, en.mob.AmazonTactic.__clid) : en.mob.AmazonTactic);
         this.amazonBrutal = (cast __ctx.getRef(en.mob.AmazonBrutal, en.mob.AmazonBrutal.__clid) : en.mob.AmazonBrutal);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.fireScroll = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.fireInitDone = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.chaseStarted = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.fireStarted = input5.get(inPos5) != 0;
+        this.fireScroll = __ctx.input.get(__ctx.inPos++) != 0;
+        this.fireInitDone = __ctx.input.get(__ctx.inPos++) != 0;
+        this.chaseStarted = __ctx.input.get(__ctx.inPos++) != 0;
+        this.fireStarted = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.fireTargetY = float;
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.currentFireSpeed = float2;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.noChase = input6.get(inPos6) != 0;
+        this.noChase = __ctx.input.get(__ctx.inPos++) != 0;
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.heroYOnBossRoomStart = float3;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var80: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var82: Int = input7.get(inPos7);
+        var var82: Int = __ctx.input.get(__ctx.inPos++);
         if (var82 == 128) {
             var82 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.fightAmazonIndex = var82;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var91: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var93: Int = input8.get(inPos8);
+        var var93: Int = __ctx.input.get(__ctx.inPos++);
         if (var93 == 128) {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.restCycle = var93;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var102: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var104: Int = input9.get(inPos9);
+        var var104: Int = __ctx.input.get(__ctx.inPos++);
         if (var104 == 128) {
             var104 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.chasePhase = var104;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        __ctx.inPos = inPos10 + 1;
-        this.playerQuitedLastBossFight = input10.get(inPos10) != 0;
+        this.playerQuitedLastBossFight = __ctx.input.get(__ctx.inPos++) != 0;
         this.fireStopDuringBossSpot = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.gameTimeAtStartS = float4;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        __ctx.inPos = inPos11 + 1;
-        this.sanicAchievementChecked = input11.get(inPos11) != 0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        __ctx.inPos = inPos12 + 1;
-        this.shouldDropSanicBlueprint = input12.get(inPos12) != 0;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.openedDoors = input13.get(inPos13) != 0;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
-        this.smogGradientInBossFightMode = input14.get(inPos14) != 0;
+        this.sanicAchievementChecked = __ctx.input.get(__ctx.inPos++) != 0;
+        this.shouldDropSanicBlueprint = __ctx.input.get(__ctx.inPos++) != 0;
+        this.openedDoors = __ctx.input.get(__ctx.inPos++) != 0;
+        this.smogGradientInBossFightMode = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
@@ -2844,8 +2803,7 @@ class AmazonManager extends Entity {
     public dynamic function onBossFightRoomLeft(): Void {
     }
 
-    public dynamic function onBossFightCinematicStarted(): Void {
-    }
+    public var smogGradientInBossFightMode: Bool;
 
     public static function __anon_18400(f: __ClosureCtx_7437): Void {
         (switch (f) { case __ClosureCtx_7437.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_7437.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_7437.Ctx(_, _, __param): __param; }));

@@ -257,9 +257,9 @@ class MIChallengeRoom extends Entity {
             if (this.retryCount < 3) {
                 gc = new GameCinematic();
                 gc.cm.__beginNewQueue();
-                gc.cm.__add(__anon_19315, 800, null);
+                gc.cm.__add(() -> {}, 800, null);
                 gc.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame(), 0, null);
-                gc.cm.__add(__anon_19317, 1100, null);
+                gc.cm.__add(() -> {}, 1100, null);
                 gc.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
         if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
@@ -268,9 +268,9 @@ class MIChallengeRoom extends Entity {
         arg0Hero.dir = 1;
     }, 0, null);
                 gc.cm.__add(() -> this.openDoor(), 0, null);
-                gc.cm.__add(__anon_19320, 200, null);
+                gc.cm.__add(() -> {}, 200, null);
                 gc.cm.__add(() -> this.hero.spr.get_anim().play("determined", null, null).stopOnLastFrame(), 0, null);
-                gc.cm.__add(__anon_19322, 1000, null);
+                gc.cm.__add(() -> {}, 1000, null);
                 gc.cm.__add(() -> gc.destroyed = true, 0, null);
             } else {
                 this.openDoor();
@@ -284,7 +284,7 @@ class MIChallengeRoom extends Entity {
                 this.hero.spr.get_anim().stopWithStateAnims();
                 gc1 = new GameCinematic();
                 gc1.cm.__beginNewQueue();
-                gc1.cm.__add(__anon_19324, 1000, null);
+                gc1.cm.__add(() -> {}, 1000, null);
                 gc1.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
         if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
@@ -293,7 +293,7 @@ class MIChallengeRoom extends Entity {
         arg0Hero.dir = 1;
     }, 0, null);
                 gc1.cm.__add(() -> this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame(), 0, null);
-                gc1.cm.__add(__anon_19327, 1500, null);
+                gc1.cm.__add(() -> {}, 1500, null);
                 gc1.cm.__add(() -> gc1.destroyed = true, 0, null);
             }
         }
@@ -374,15 +374,8 @@ class MIChallengeRoom extends Entity {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.respawnSpot = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.active = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var21: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var23: Int = input3.get(inPos3);
+        this.active = __ctx.input.get(__ctx.inPos++) != 0;
+        var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -395,21 +388,4 @@ class MIChallengeRoom extends Entity {
         return en.MIChallengeRoom.__eclids;
     }
 
-    public static function __anon_19315(): Void {
-    }
-
-    public static function __anon_19317(): Void {
-    }
-
-    public static function __anon_19320(): Void {
-    }
-
-    public static function __anon_19322(): Void {
-    }
-
-    public static function __anon_19324(): Void {
-    }
-
-    public static function __anon_19327(): Void {
-    }
 }

@@ -257,14 +257,14 @@ class Defender extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.fastCheck.exists(199229440) && this.protege == null;
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
-        atk.dynOnChargeStart = (__anon_27786).bind(__ClosureCtx_12814.Ctx(inf, atk, this));
-        atk.dynOnAttackAnim = (__anon_27787).bind(__ClosureCtx_12814.Ctx(inf, atk, this));
-        atk.dynOnTouchEntity = (__anon_27788).bind(__ClosureCtx_12816.Ctx(inf, this), _);
+        atk.dynOnChargeStart = () -> __anon_27786(__ClosureCtx_12814.Ctx(inf, atk, this));
+        atk.dynOnAttackAnim = () -> __anon_27787(__ClosureCtx_12814.Ctx(inf, atk, this));
+        atk.dynOnTouchEntity = (__lam0: Entity) -> __anon_27788(__ClosureCtx_12816.Ctx(inf, this), __lam0);
         inf = super.getOldSkillInfos("run");
         var s: OldSkill = super.createOldSkill(inf.id, null);
         s.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
         s.useSoundsFromMob(inf);
-        s.dynOnExecute = (__anon_27789).bind(__ClosureCtx_12818.Ctx(this, inf, s), _);
+        s.dynOnExecute = (__lam0: Float) -> __anon_27789(__ClosureCtx_12818.Ctx(this, inf, s), __lam0);
     }
 
     public override function getMoveSpeedMul(): Float {
@@ -768,8 +768,7 @@ class Defender extends en.Mob {
                 var291.push(intIterator.next());
             }
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var291 : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var305 in 0...dhElementsCount) {
+            for (var305 in 0...(dh.elementsCount)) {
                 dhAll = cast dh.all;
                 if (!dh.all[var305].out) {
                     dhAll2 = cast dh.all;
@@ -789,8 +788,7 @@ class Defender extends en.Mob {
                     dh.all[var305].out = true;
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var335 in 0...dhElementsCount2) {
+            for (var335 in 0...(dh.elementsCount)) {
                 dhAll4 = cast dh.all;
                 if (!dh.all[var335].out) {
                     dhAll5 = cast dh.all;
@@ -807,8 +805,7 @@ class Defender extends en.Mob {
                     var355.score = score2 + (this.shieldInfos.radius * 0.5 >= var360 ? 3.0 : 0.0);
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var369 in 0...dhElementsCount3) {
+            for (var369 in 0...(dh.elementsCount)) {
                 dhAll7 = cast dh.all;
                 if (!dh.all[var369].out) {
                     dhAll8 = cast dh.all;
@@ -822,8 +819,7 @@ class Defender extends en.Mob {
                     var389.score += (var386 < 0.0 ? -var386 : var386) * 0.2;
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var400 in 0...dhElementsCount4) {
+            for (var400 in 0...(dh.elementsCount)) {
                 dhAll10 = cast dh.all;
                 if (!dh.all[var400].out) {
                     dhAll11 = cast dh.all;
@@ -1448,8 +1444,7 @@ class Defender extends en.Mob {
                     var409.score = score3 + var1033;
                 }
             }
-            var dhElementsCount5: Int = dh.elementsCount;
-            for (var1038 in 0...dhElementsCount5) {
+            for (var1038 in 0...(dh.elementsCount)) {
                 dhAll13 = cast dh.all;
                 if (!dh.all[var1038].out) {
                     dhAll14 = cast dh.all;
@@ -1461,8 +1456,7 @@ class Defender extends en.Mob {
                     var1054.score += (this.cx < this.protege.cx && item11 < this.protege.cx || this.protege.cx < this.cx && this.protege.cx < item11 ? 1.0 : 0.0);
                 }
             }
-            var dhElementsCount6: Int = dh.elementsCount;
-            for (var1072 in 0...dhElementsCount6) {
+            for (var1072 in 0...(dh.elementsCount)) {
                 dhAll16 = cast dh.all;
                 if (!dh.all[var1072].out) {
                     dhAll17 = cast dh.all;
@@ -3192,11 +3186,7 @@ class Defender extends en.Mob {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.protege = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var13: Int = input2.get(inPos2);
+        var var13: Int = __ctx.input.get(__ctx.inPos++);
         if (var13 == 128) {
             var13 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

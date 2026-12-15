@@ -534,23 +534,13 @@ class UnstableGround extends en.LevelTrap {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.openedDurationS = float2;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.ready = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var25: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var27: Int = input3.get(inPos3);
+        this.ready = __ctx.input.get(__ctx.inPos++) != 0;
+        var var27: Int = __ctx.input.get(__ctx.inPos++);
         if (var27 == 128) {
             var27 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.width = var27;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.unstable = input4.get(inPos4) != 0;
+        this.unstable = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

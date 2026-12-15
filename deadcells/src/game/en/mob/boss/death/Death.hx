@@ -261,7 +261,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.scytheCombo = super.createOldMobSkill(inf);
         this.scytheCombo.setTimers(inf.charge, this.adaptCDDuration(inf.coolDown), null);
         this.scytheCombo.addFrontRect(inf.radius, 10.0, null, null, null);
-        this.scytheCombo.dynOnChargeStart = (__anon_30103).bind(__ClosureCtx_15270.Ctx(inf, this));
+        this.scytheCombo.dynOnChargeStart = () -> __anon_30103(__ClosureCtx_15270.Ctx(inf, this));
         this.scytheCombo.dynOnCharging = (this_) -> {
         var gameHero: en.Hero;
         var gameHero2: en.Hero;
@@ -317,7 +317,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.resistAllAffects();
         return;
     };
-        this.scytheCombo.dynOnExecute = (__anon_30107).bind(__ClosureCtx_15270.Ctx(inf, this), _);
+        this.scytheCombo.dynOnExecute = (__lam0: Float) -> __anon_30107(__ClosureCtx_15270.Ctx(inf, this), __lam0);
         this.scytheCombo.dynOnTouchEntity = (this_) -> {
         var cdInst: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -399,7 +399,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bigScytheAtkDown = super.createOldMobSkill(inf1);
         this.bigScytheAtkDown.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
         this.bigScytheAtkDown.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
-        this.bigScytheAtkDown.dynOnChargeStart = (__anon_30110).bind(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf1));
+        this.bigScytheAtkDown.dynOnChargeStart = () -> __anon_30110(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf1));
         this.bigScytheAtkDown.dynOnCharging = function(r: Float) {
         var var5: String;
         var var26: Int;
@@ -423,8 +423,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.dir = var39;
         }
     };
-        this.bigScytheAtkDown.dynOnAttackAnim = (__anon_30114).bind(__ClosureCtx_15279.Ctx(this, inf1));
-        this.bigScytheAtkDown.dynOnExecute = (__anon_30116).bind(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf1), _);
+        this.bigScytheAtkDown.dynOnAttackAnim = () -> __anon_30114(__ClosureCtx_15279.Ctx(this, inf1));
+        this.bigScytheAtkDown.dynOnExecute = (__lam0: Float) -> __anon_30116(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf1), __lam0);
         this.bigScytheAtkDown.dynOnTouchEntity = (inf) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         a.addTag(7);
@@ -530,7 +530,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        this.bigScytheAtkUp.dynOnExecute = (__anon_30121).bind(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf2), _);
+        this.bigScytheAtkUp.dynOnExecute = (__lam0: Float) -> __anon_30121(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf2), __lam0);
         this.bigScytheAtkUp.dynOnTouchEntity = (inf) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
         a.addTag(7);
@@ -569,7 +569,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("scytheThrow");
         this.scytheThrow = super.createOldMobSkill(inf3);
         this.scytheThrow.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
-        this.scytheThrow.dynOnChargeStart = (__anon_30124).bind(__ClosureCtx_15279.Ctx(this, inf3));
+        this.scytheThrow.dynOnChargeStart = () -> __anon_30124(__ClosureCtx_15279.Ctx(this, inf3));
         this.scytheThrow.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -579,7 +579,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.resistAllAffects();
         return;
     };
-        this.scytheThrow.dynOnExecute = (__anon_30127).bind(__ClosureCtx_15279.Ctx(this, inf3), _);
+        this.scytheThrow.dynOnExecute = (__lam0: Float) -> __anon_30127(__ClosureCtx_15279.Ctx(this, inf3), __lam0);
         this.scytheThrow.dynOnInterrupt = function(ratio: Float) {
         var cdInst: tool.Cooldown.CdInst;
         this.currentAction = en.mob.boss.death.DeathAction.None;
@@ -708,7 +708,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulBlast = super.createOldMobSkill(inf5);
         this.soulBlast.setTimers(inf5.charge, this.adaptCDDuration(inf5.coolDown), null);
         this.soulBlast.addSurroundingCircle(inf5.radius);
-        this.soulBlast.dynOnChargeStart = (__anon_30134).bind(__ClosureCtx_15279.Ctx(this, inf5));
+        this.soulBlast.dynOnChargeStart = () -> __anon_30134(__ClosureCtx_15279.Ctx(this, inf5));
         this.soulBlast.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf5.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -1150,7 +1150,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         preshotFx0.fadeOutSpeed = 99.0;
         preshotFx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
         preshotFx0.y = this.groundY + preshotFxOffsetY;
-        preshotFx0.onUpdate = (__anon_30150).bind(__ClosureCtx_15290.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, this), _);
+        preshotFx0.onUpdate = (__lam0: HParticle) -> __anon_30150(__ClosureCtx_15290.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, this), __lam0);
         var fx3: Fx = this._level.fx;
         var sbFx3: HSpriteBatch = this.sbFx;
         var var86: Float = this.cx + this.xr;
@@ -1161,7 +1161,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         preshotFx1.fadeOutSpeed = 99.0;
         preshotFx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
         preshotFx1.y = this.groundY + preshotFxOffsetY;
-        preshotFx1.onUpdate = (__anon_30151).bind(__ClosureCtx_15292.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, preshotFx0, this), _);
+        preshotFx1.onUpdate = (__lam0: HParticle) -> __anon_30151(__ClosureCtx_15292.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, preshotFx0, this), __lam0);
         var fx4: Fx = this._level.fx;
         var sbFx4: HSpriteBatch = this.sbFx;
         var var122: Float = this.cx + this.xr;
@@ -1172,7 +1172,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         preshotFx2.fadeOutSpeed = 99.0;
         preshotFx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
         preshotFx2.y = this.groundY + preshotFxOffsetY;
-        preshotFx2.onUpdate = (__anon_30152).bind(__ClosureCtx_15294.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, this, preshotFx1), _);
+        preshotFx2.onUpdate = (__lam0: HParticle) -> __anon_30152(__ClosureCtx_15294.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, this, preshotFx1), __lam0);
     }
 
     public function scythePreshotFx_exec(preshotFxOffsetX: Int, preshotFxOffsetY: Int, inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }): Void {
@@ -2233,7 +2233,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
     }, 0, null);
-        gc.cm.__add((__anon_30162).bind(__ClosureCtx_15302.Ctx(this, gc)), 0, null);
+        gc.cm.__add(() -> __anon_30162(__ClosureCtx_15302.Ctx(this, gc)), 0, null);
         gc.cm.__add(() -> this.move.gotoPixel(moveDestX * 24, moveDestY * 24, true), 0, null);
         gc.cm.__add(() -> this.move.speed = 0.17, 0, null);
         gc.cm.__add(__anon_30166, 0, "targetReached");
@@ -3358,11 +3358,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var e01: en.mob.boss.death.SoulOrb;
         super.unserialize(__ctx);
         this.scythe = (cast __ctx.getRef(en.mob.boss.death.DeathScythe, en.mob.boss.death.DeathScythe.__clid) : en.mob.boss.death.DeathScythe);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var31: Int = input2.get(inPos2);
+        var var31: Int = __ctx.input.get(__ctx.inPos++);
         if (var31 == 128) {
             var31 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3378,21 +3374,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         this.ultiChains = var12;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var47: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var49: Int = input3.get(inPos3);
+        var var49: Int = __ctx.input.get(__ctx.inPos++);
         if (var49 == 128) {
             var49 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.soulLevel = var49;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var59: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var61: Int = input4.get(inPos4);
+        var var61: Int = __ctx.input.get(__ctx.inPos++);
         if (var61 == 128) {
             var61 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3408,15 +3396,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         this.soulOrbs = var71;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.isChokingHero = input5.get(inPos5) != 0;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var90: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var92: Int = input6.get(inPos6);
+        this.isChokingHero = __ctx.input.get(__ctx.inPos++) != 0;
+        var var92: Int = __ctx.input.get(__ctx.inPos++);
         if (var92 == 128) {
             var92 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3428,17 +3409,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             fbits--;
             var cdMul: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input7: haxe.io.Bytes = __ctx.input;
-            var inPos7: Int = __ctx.inPos;
-            __ctx.inPos = inPos7 + 1;
-            var enabled: Bool = input7.get(inPos7) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var lockMul: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input8: haxe.io.Bytes = __ctx.input;
-            var inPos8: Int = __ctx.inPos;
-            var var119: Int = inPos8;
-            __ctx.inPos = inPos8 + 1;
-            var soulsToSteal: Int = input8.get(inPos8);
+            var soulsToSteal: Int = __ctx.input.get(__ctx.inPos++);
             if (soulsToSteal == 128) {
                 soulsToSteal = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;

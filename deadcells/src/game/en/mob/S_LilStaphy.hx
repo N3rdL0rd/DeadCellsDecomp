@@ -240,8 +240,7 @@ class S_LilStaphy extends en.pet.PetMob {
         var angRange: Float = Math.PI;
         var stepAng: Float = angRange / ((this.get_isGrownUp() ? 8 : 4) + 1);
         var offset: Float = (Math.PI - angRange) / 2.0;
-        var var60: Int = (this.get_isGrownUp() ? 8 : 4);
-        for (i in 0...var60) {
+        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
             paws2 = cast this.paws;
             animatedPaw = new en.mob.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/staphy_n.png", hxd.res.Image) : hxd.res.Image)));
             paws2[i] = animatedPaw;
@@ -339,8 +338,7 @@ class S_LilStaphy extends en.pet.PetMob {
             var10.push({ x: var16.cx, y: var16.cy });
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var10 : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var48 in 0...dhElementsCount) {
+        for (var48 in 0...(dh.elementsCount)) {
             if (!dh.all[var48].out) {
                 var62 = Math.abs(this.tJumpTarget.cx - (cast dh.all[var48].item : { var x: Int; var y: Int; }).x);
                 if (!(cast(this.teleJumpInf.props.range, Int) >= var62)) {
@@ -348,8 +346,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 }
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var72 in 0...dhElementsCount2) {
+        for (var72 in 0...(dh.elementsCount)) {
             if (!dh.all[var72].out) {
                 item2 = dh.all[var72].item;
                 viewport2 = this._level.viewport;
@@ -364,8 +361,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 var113.score += (var31 ? 2.0 : 0.0);
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var121 in 0...dhElementsCount3) {
+        for (var121 in 0...(dh.elementsCount)) {
             if (!dh.all[var121].out) {
                 dh.all[var121].item;
                 var137 = dh.all[var121];
@@ -531,7 +527,7 @@ class S_LilStaphy extends en.pet.PetMob {
         this.superbite1.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        this.superbite1.dynOnExecute = (__anon_28531).bind(__ClosureCtx_13829.Ctx(this, inf), _);
+        this.superbite1.dynOnExecute = (__lam0: Float) -> __anon_28531(__ClosureCtx_13829.Ctx(this, inf), __lam0);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("superBite2");
         this.superbite2Area = new tool.Area(24.0 * inf1.radius, null);
         this.superbite2Area.setRelativePos(this, 0.0, -this.grownUpHeight / 2.0);
@@ -2393,8 +2389,7 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public function setPawsForJumping(): Void {
         var paw: en.mob.AnimatedPaw;
-        var var3: Int = (this.get_isGrownUp() ? 8 : 4);
-        for (i in 0...var3) {
+        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
             paw = this.paws[i];
             paw.setRelativeToParent();
         }
@@ -2409,8 +2404,7 @@ class S_LilStaphy extends en.pet.PetMob {
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
-        var var3: Int = (this.get_isGrownUp() ? 8 : 4);
-        for (i in 0...var3) {
+        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
             paw = this.paws[i];
             paw.unsetRelativeToParent();
             paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
@@ -3170,8 +3164,7 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         if (var101 && !super.hasSkillCharging() && !super.aiLocked()) {
             var fPoint: tool.FPoint = new tool.FPoint((this.cx + this.xr) * 24.0 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dx + this.bdx), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dy + this.bdy));
-            var var140: Int = (this.get_isGrownUp() ? 8 : 4);
-            for (i in 0...var140) {
+            for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
                 paw = this.paws[i];
                 if (paw != null) {
                     pt = paw.anchoredPoint;
@@ -3234,8 +3227,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 }
             }
         }
-        var var281: Int = (this.get_isGrownUp() ? 8 : 4);
-        for (i in 0...var281) {
+        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
             if (this.paws[i] != null) {
                 this.paws[i].update(this.getMoveSpeedMul());
             }
@@ -3298,8 +3290,7 @@ class S_LilStaphy extends en.pet.PetMob {
         var paw: en.mob.AnimatedPaw;
         var pawAnchoredPoint: tool.FPoint;
         super.onHeroTeleport();
-        var var3: Int = (this.get_isGrownUp() ? 8 : 4);
-        for (i in 0...var3) {
+        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
             paw = this.paws[i];
             paw.anchoredPoint = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
             pawAnchoredPoint = paw.anchoredPoint;

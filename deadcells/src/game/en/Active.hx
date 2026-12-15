@@ -105,21 +105,13 @@ class DeltaCell implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         this.e = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var8: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var14: Int = input2.get(inPos2);
+        var var14: Int = __ctx.input.get(__ctx.inPos++);
         if (var14 == 128) {
             var14 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.dx = var14;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var23: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var25: Int = input3.get(inPos3);
+        var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -129,8 +121,105 @@ class DeltaCell implements hxbit.Serializable {
 }
 
 class Active extends Entity {
+    public static function create(from: en.Hero, g: en.Grenade, ii: tool.InventItem): en.Active {
+        var var11: String = "";
+        var e: en.Active;
+        var cannon: en.active.Cannon;
+        var ceilTurret: en.active.CeilTurret;
+        var crusher: en.active.Crusher;
+        var fireTurret: en.active.FireTurret;
+        var groundSaw: en.active.GroundSaw;
+        var heavyTurret: en.active.HeavyTurret;
+        var horizontalTurret: en.active.HorizontalTurret;
+        var rootTrap: en.active.RootTrap;
+        var standardTurret: en.active.StandardTurret;
+        var teslaCoil: en.active.TeslaCoil;
+        g.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/active/barrel_break1.wav", hxd.res.Sound) : hxd.res.Sound);
+        var iiKind: tool.InventItemKind = ii.kind;
+        switch (iiKind) {
+            case Weapon(enumParam65):
+                var11 = enumParam65;
+            case Active(enumParam66):
+                var11 = enumParam66;
+            case Talisman(enumParam67):
+                var11 = enumParam67;
+            case BagItem(enumParam68):
+                var11 = enumParam68;
+            case __D_Passive:
+                var11 = null;
+            case Consumable(enumParam69):
+                var11 = enumParam69;
+            case PreciousLoot(enumParam70):
+                var11 = enumParam70;
+            case Meta(enumParam71):
+                var11 = enumParam71;
+            case Perk(enumParam72):
+                var11 = enumParam72;
+            case Skin(enumParam73):
+                var11 = enumParam73;
+            case Head(enumParam74):
+                var11 = enumParam74;
+            case Aspect(enumParam75):
+                var11 = enumParam75;
+            case BossRushStatueUnlock(enumParam76):
+                var11 = enumParam76;
+        }
+        if (var11 == null) {
+            e = null;
+        } else {
+            switch (var11) {
+                case "Cannon":
+                    cannon = new en.active.Cannon(from, g.cx, g.cy, ii);
+                    cannon.init();
+                    e = cannon;
+                case "CeilTurret":
+                    ceilTurret = new en.active.CeilTurret(from, g.cx, g.cy, ii);
+                    ceilTurret.init();
+                    e = ceilTurret;
+                case "Crusher":
+                    crusher = new en.active.Crusher(from, g.cx, g.cy, ii);
+                    crusher.init();
+                    e = crusher;
+                case "FireTurret":
+                    fireTurret = new en.active.FireTurret(from, g.cx, g.cy, ii);
+                    fireTurret.init();
+                    e = fireTurret;
+                case "GroundSaw":
+                    groundSaw = new en.active.GroundSaw(from, g.cx, g.cy, ii);
+                    groundSaw.init();
+                    e = groundSaw;
+                case "HeavyTurret":
+                    heavyTurret = new en.active.HeavyTurret(from, g.cx, g.cy, ii);
+                    heavyTurret.init();
+                    e = heavyTurret;
+                case "HorizontalTurret":
+                    horizontalTurret = new en.active.HorizontalTurret(from, g.cx, g.cy, ii);
+                    horizontalTurret.init();
+                    e = horizontalTurret;
+                case "RootTrap":
+                    rootTrap = new en.active.RootTrap(from, g.cx, g.cy, ii);
+                    rootTrap.init();
+                    e = rootTrap;
+                case "StandardTurret":
+                    standardTurret = new en.active.StandardTurret(from, g.cx, g.cy, ii);
+                    standardTurret.init();
+                    e = standardTurret;
+                case "TeslaCoil":
+                    teslaCoil = new en.active.TeslaCoil(from, g.cx, g.cy, ii);
+                    teslaCoil.init();
+                    e = teslaCoil;
+                default:
+                    e = null;
+            }
+        }
+        if (e == null) {
+            throw "Unknown active entity: " + Std.string(ii);
+        }
+        e.initStats();
+        e.deploy();
+        return e;
+    }
     public static var __clid: Int = hxbit.Serializer.registerClass(en.Active);
-    public static var __eclids: Array<Int> = [30318, 38538];
 
     public var item: tool.InventItem;
     public var deployPoint: tool.CPoint;
@@ -387,104 +476,7 @@ class Active extends Entity {
         }
     }
 
-    public static function create(from: en.Hero, g: en.Grenade, ii: tool.InventItem): en.Active {
-        var var11: String = "";
-        var e: en.Active;
-        var cannon: en.active.Cannon;
-        var ceilTurret: en.active.CeilTurret;
-        var crusher: en.active.Crusher;
-        var fireTurret: en.active.FireTurret;
-        var groundSaw: en.active.GroundSaw;
-        var heavyTurret: en.active.HeavyTurret;
-        var horizontalTurret: en.active.HorizontalTurret;
-        var rootTrap: en.active.RootTrap;
-        var standardTurret: en.active.StandardTurret;
-        var teslaCoil: en.active.TeslaCoil;
-        g.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/active/barrel_break1.wav", hxd.res.Sound) : hxd.res.Sound);
-        var iiKind: tool.InventItemKind = ii.kind;
-        switch (iiKind) {
-            case Weapon(enumParam65):
-                var11 = enumParam65;
-            case Active(enumParam66):
-                var11 = enumParam66;
-            case Talisman(enumParam67):
-                var11 = enumParam67;
-            case BagItem(enumParam68):
-                var11 = enumParam68;
-            case __D_Passive:
-                var11 = null;
-            case Consumable(enumParam69):
-                var11 = enumParam69;
-            case PreciousLoot(enumParam70):
-                var11 = enumParam70;
-            case Meta(enumParam71):
-                var11 = enumParam71;
-            case Perk(enumParam72):
-                var11 = enumParam72;
-            case Skin(enumParam73):
-                var11 = enumParam73;
-            case Head(enumParam74):
-                var11 = enumParam74;
-            case Aspect(enumParam75):
-                var11 = enumParam75;
-            case BossRushStatueUnlock(enumParam76):
-                var11 = enumParam76;
-        }
-        if (var11 == null) {
-            e = null;
-        } else {
-            switch (var11) {
-                case "Cannon":
-                    cannon = new en.active.Cannon(from, g.cx, g.cy, ii);
-                    cannon.init();
-                    e = cannon;
-                case "CeilTurret":
-                    ceilTurret = new en.active.CeilTurret(from, g.cx, g.cy, ii);
-                    ceilTurret.init();
-                    e = ceilTurret;
-                case "Crusher":
-                    crusher = new en.active.Crusher(from, g.cx, g.cy, ii);
-                    crusher.init();
-                    e = crusher;
-                case "FireTurret":
-                    fireTurret = new en.active.FireTurret(from, g.cx, g.cy, ii);
-                    fireTurret.init();
-                    e = fireTurret;
-                case "GroundSaw":
-                    groundSaw = new en.active.GroundSaw(from, g.cx, g.cy, ii);
-                    groundSaw.init();
-                    e = groundSaw;
-                case "HeavyTurret":
-                    heavyTurret = new en.active.HeavyTurret(from, g.cx, g.cy, ii);
-                    heavyTurret.init();
-                    e = heavyTurret;
-                case "HorizontalTurret":
-                    horizontalTurret = new en.active.HorizontalTurret(from, g.cx, g.cy, ii);
-                    horizontalTurret.init();
-                    e = horizontalTurret;
-                case "RootTrap":
-                    rootTrap = new en.active.RootTrap(from, g.cx, g.cy, ii);
-                    rootTrap.init();
-                    e = rootTrap;
-                case "StandardTurret":
-                    standardTurret = new en.active.StandardTurret(from, g.cx, g.cy, ii);
-                    standardTurret.init();
-                    e = standardTurret;
-                case "TeslaCoil":
-                    teslaCoil = new en.active.TeslaCoil(from, g.cx, g.cy, ii);
-                    teslaCoil.init();
-                    e = teslaCoil;
-                default:
-                    e = null;
-            }
-        }
-        if (e == null) {
-            throw "Unknown active entity: " + Std.string(ii);
-        }
-        e.initStats();
-        e.deploy();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [30318, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -2797,11 +2789,7 @@ class Active extends Entity {
         super.unserialize(__ctx);
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
         this.deployPoint = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var12: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var25: Int = input2.get(inPos2);
+        var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2816,11 +2804,7 @@ class Active extends Entity {
                 if (var32 <= 0) {
                     break;
                 }
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var36 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                k0 = input3.get(inPos3);
+                k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;

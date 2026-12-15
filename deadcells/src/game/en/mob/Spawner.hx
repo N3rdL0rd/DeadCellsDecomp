@@ -701,7 +701,7 @@ class Spawner extends en.Mob {
                             var553 = (tx < (this.cx + this.xr) * 24.0 ? 1 : -1);
                             var558 = Math.random() * 0.005000000000000001;
                             this.dr = dr2 + var553 * (0.015 + var558);
-                            this._level.game.delayer.addS(null, (__anon_28755).bind(__ClosureCtx_14111.Ctx(closest, this, pt, tx, ty)), 0.4);
+                            this._level.game.delayer.addS(null, () -> __anon_28755(__ClosureCtx_14111.Ctx(closest, this, pt, tx, ty)), 0.4);
                             life3 = this.life;
                             if (this._infos == null) {
                                 this._infos = Data.mob.byId.get(this.type);

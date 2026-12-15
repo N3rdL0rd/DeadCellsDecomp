@@ -329,8 +329,7 @@ class Blowgunner extends en.Mob {
         var var611: tool.DecisionHelper.DecisionElement;
         var propsDistance: Float = cast(this.teleJumpInf.props.distance, Float);
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var62 in 0...dhElementsCount) {
+        for (var62 in 0...(dh.elementsCount)) {
             if (!dh.all[var62].out) {
                 item2 = dh.all[var62].item;
                 if (this._level == null) {
@@ -406,16 +405,14 @@ class Blowgunner extends en.Mob {
                 dh.all[var62].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var202 in 0...dhElementsCount2) {
+        for (var202 in 0...(dh.elementsCount)) {
             if (!dh.all[var202].out) {
                 var210 = dh.all[var202];
                 var210.score += (this.cy < (dh.all[var202].item : h2d.col.IPoint).y ? -100.0 : 0.0);
             }
         }
         if (this.aTarget != null) {
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var224 in 0...dhElementsCount3) {
+            for (var224 in 0...(dh.elementsCount)) {
                 if (!dh.all[var224].out) {
                     item3 = dh.all[var224].item;
                     if (this._level == null) {
@@ -427,8 +424,7 @@ class Blowgunner extends en.Mob {
                     var242.score += (var238.platformGrid[item3.x + (item3.y + 1) * var238.wid] != this.aTarget.get_pf() ? 20.0 : 0.0);
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var264 in 0...dhElementsCount4) {
+            for (var264 in 0...(dh.elementsCount)) {
                 if (!dh.all[var264].out) {
                     item4 = dh.all[var264].item;
                     aTarget2 = this.aTarget;
@@ -440,16 +436,14 @@ class Blowgunner extends en.Mob {
                     var297.score += Math.sqrt((var281 - var291) * (var281 - var291) + (var287 - var294) * (var287 - var294)) * 2.0;
                 }
             }
-            var dhElementsCount5: Int = dh.elementsCount;
-            for (var311 in 0...dhElementsCount5) {
+            for (var311 in 0...(dh.elementsCount)) {
                 if (!dh.all[var311].out) {
                     item5 = dh.all[var311].item;
                     var326 = dh.all[var311];
                     var326.score += (this.aTarget.sightCheckCase(item5.x, item5.y - 1, true, null) ? 5.0 : 0.0);
                 }
             }
-            var dhElementsCount6: Int = dh.elementsCount;
-            for (var339 in 0...dhElementsCount6) {
+            for (var339 in 0...(dh.elementsCount)) {
                 if (!dh.all[var339].out) {
                     item6 = dh.all[var339].item;
                     aTarget3 = this.aTarget;
@@ -464,8 +458,7 @@ class Blowgunner extends en.Mob {
                 }
             }
         }
-        var dhElementsCount7: Int = dh.elementsCount;
-        for (var394 in 0...dhElementsCount7) {
+        for (var394 in 0...(dh.elementsCount)) {
             if (!dh.all[var394].out) {
                 item7 = dh.all[var394].item;
                 viewport2 = this._level.viewport;
@@ -480,8 +473,7 @@ class Blowgunner extends en.Mob {
                 var439.score += (var436 ? 5.0 : 0.0);
             }
         }
-        var dhElementsCount8: Int = dh.elementsCount;
-        for (var447 in 0...dhElementsCount8) {
+        for (var447 in 0...(dh.elementsCount)) {
             if (!dh.all[var447].out) {
                 item8 = dh.all[var447].item;
                 var464 = this.cx + this.xr;
@@ -492,8 +484,7 @@ class Blowgunner extends en.Mob {
                 var483.score += Math.sqrt((var464 - var476) * (var464 - var476) + (var472 - var480) * (var472 - var480));
             }
         }
-        var dhElementsCount9: Int = dh.elementsCount;
-        for (var498 in 0...dhElementsCount9) {
+        for (var498 in 0...(dh.elementsCount)) {
             if (!dh.all[var498].out) {
                 var507 = dh.all[var498];
                 score3 = var507.score;
@@ -534,8 +525,7 @@ class Blowgunner extends en.Mob {
                 var507.score = score3 + var534;
             }
         }
-        var dhElementsCount10: Int = dh.elementsCount;
-        for (var595 in 0...dhElementsCount10) {
+        for (var595 in 0...(dh.elementsCount)) {
             if (!dh.all[var595].out) {
                 dh.all[var595].item;
                 var611 = dh.all[var595];
@@ -578,15 +568,15 @@ class Blowgunner extends en.Mob {
         super.initSkills();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
         this.shoot = super.createOldMobSkill(inf);
-        var announced: Array<Dynamic> = [false];
+        var announced: Array<Bool> = [false];
         var lastAngle: Array<Float> = [0.0];
         var totalTimeBeforeAnnouce: Float = inf.charge - 0.32 - 0.2;
         this.shootOffsetDist = cast(inf.props.distance, Float);
         this.shootOffsetX = cast(inf.props.x, Float);
         this.shootOffsetY = cast(inf.props.y, Float);
         this.shoot.addSurroundingCircle(cast 11);
-        this.shoot.dynOnChargeStart = (__anon_27468).bind(__ClosureCtx_12385.Ctx(inf, announced, lastAngle, this));
-        this.shoot.dynOnCharging = (__anon_27470).bind(__ClosureCtx_12387.Ctx(announced, lastAngle, totalTimeBeforeAnnouce, this), _);
+        this.shoot.dynOnChargeStart = () -> __anon_27468(__ClosureCtx_12385.Ctx(inf, announced, lastAngle, this));
+        this.shoot.dynOnCharging = (__lam0: Float) -> __anon_27470(__ClosureCtx_12387.Ctx(announced, lastAngle, totalTimeBeforeAnnouce, this), __lam0);
         this.shoot.dynOnAnnounce = () -> {
         var var30: Int;
         var ang: Null<Float>;
@@ -2909,8 +2899,7 @@ class Blowgunner extends en.Mob {
             return null;
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast super.get_pf().getPoints() : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var11 in 0...dhElementsCount) {
+        for (var11 in 0...(dh.elementsCount)) {
             if (!dh.all[var11].out) {
                 item2 = dh.all[var11].item;
                 var17 = this.move.canGoto(item2.cx, item2.cy);
@@ -2929,8 +2918,7 @@ class Blowgunner extends en.Mob {
                 dh.all[var11].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var74 in 0...dhElementsCount2) {
+        for (var74 in 0...(dh.elementsCount)) {
             if (!dh.all[var74].out) {
                 item3 = dh.all[var74].item;
                 aTarget2 = this.aTarget;
@@ -2944,8 +2932,7 @@ class Blowgunner extends en.Mob {
                 var108.score = score2 + ((cast 11) >= var116 ? 5.0 : 0.0);
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var123 in 0...dhElementsCount3) {
+        for (var123 in 0...(dh.elementsCount)) {
             if (!dh.all[var123].out) {
                 var132 = dh.all[var123];
                 score3 = var132.score;
@@ -2972,8 +2959,7 @@ class Blowgunner extends en.Mob {
                 var132.score = score3 + ((cast 11) * var193 < var170 ? 5.0 : 0.0);
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var199 in 0...dhElementsCount4) {
+        for (var199 in 0...(dh.elementsCount)) {
             if (!dh.all[var199].out) {
                 var208 = dh.all[var199];
                 score4 = var208.score;
@@ -3007,8 +2993,7 @@ class Blowgunner extends en.Mob {
                 var208.score = score4 + (var243 ? 3.0 : 0.0);
             }
         }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var248 in 0...dhElementsCount5) {
+        for (var248 in 0...(dh.elementsCount)) {
             if (!dh.all[var248].out) {
                 item6 = dh.all[var248].item;
                 aTarget5 = this.aTarget;
@@ -3020,8 +3005,7 @@ class Blowgunner extends en.Mob {
                 var285.score += -Math.sqrt((var266 - var278) * (var266 - var278) + (var274 - var282) * (var274 - var282)) * 0.1;
             }
         }
-        var dhElementsCount6: Int = dh.elementsCount;
-        for (var303 in 0...dhElementsCount6) {
+        for (var303 in 0...(dh.elementsCount)) {
             if (!dh.all[var303].out) {
                 dh.all[var303].item;
                 var319 = dh.all[var303];

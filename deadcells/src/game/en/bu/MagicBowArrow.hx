@@ -4,8 +4,10 @@ package en.bu;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 class MagicBowArrow extends en.Bullet {
+    public static function mod(a: Float, n: Float): Float {
+        return a - Math.floor(a / n) * n;
+    }
     public static var __eclids: Array<Int> = [11010, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.MagicBowArrow);
 
     public var target: Entity;
     public var speed: Float;
@@ -25,9 +27,7 @@ class MagicBowArrow extends en.Bullet {
         this.homingAngleThreshold = homingAng;
     }
 
-    public static function mod(a: Float, n: Float): Float {
-        return a - Math.floor(a / n) * n;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.MagicBowArrow);
 
     public override function initOrigin(x: Float, y: Float): Void {
         super.initOrigin(x, y);
@@ -1165,10 +1165,7 @@ class MagicBowArrow extends en.Bullet {
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.homingAngleThreshold = float5;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.distanceCheckPassed = input2.get(inPos2) != 0;
+        this.distanceCheckPassed = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override dynamic function onReachMaxDist(): Void {

@@ -636,11 +636,7 @@ class SuspendedWeight extends Entity {
         var var24: Int;
         var e0: Int;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var28: Int = input2.get(inPos2);
+        var var28: Int = __ctx.input.get(__ctx.inPos++);
         if (var28 == 128) {
             var28 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -653,11 +649,7 @@ class SuspendedWeight extends Entity {
         __ctx.inPos += 4;
         this.scaleFade = float2;
         this.source = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var48: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var50: Int = input3.get(inPos4);
+        var var50: Int = __ctx.input.get(__ctx.inPos++);
         if (var50 == 128) {
             var50 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -669,23 +661,10 @@ class SuspendedWeight extends Entity {
             __ctx.inPos += var50 - 1;
         }
         this.weightName = var15;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.canHit = input4.get(inPos5) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.detached = input5.get(inPos6) != 0;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.triggered = input6.get(inPos7) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var85: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var87: Int = input7.get(inPos8);
+        this.canHit = __ctx.input.get(__ctx.inPos++) != 0;
+        this.detached = __ctx.input.get(__ctx.inPos++) != 0;
+        this.triggered = __ctx.input.get(__ctx.inPos++) != 0;
+        var var87: Int = __ctx.input.get(__ctx.inPos++);
         if (var87 == 128) {
             var87 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -696,11 +675,7 @@ class SuspendedWeight extends Entity {
             var20 = ([] : Array<Int>);
             var var100: Int = var87 - 1;
             for (var22 in 0...var100) {
-                input8 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var24 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                e0 = input8.get(inPos3);
+                e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;

@@ -125,11 +125,7 @@ class AnimatedPaintingBase extends en.Deco {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.speed = float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var16: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var18: Int = input2.get(inPos2);
+        var var18: Int = __ctx.input.get(__ctx.inPos++);
         if (var18 == 128) {
             var18 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -141,9 +137,6 @@ class AnimatedPaintingBase extends en.Deco {
             __ctx.inPos += var18 - 1;
         }
         this.group = var9;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.hasNorm = input3.get(inPos3) != 0;
+        this.hasNorm = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

@@ -11,8 +11,12 @@ import libs.heaps.slib.SpritePivot;
 import ui.hud.HeartCounter;
 
 class Heart extends en.Loot {
+    public static function create(lvl: pr.Level, x: Int, y: Int, big: Bool = false): en.loot.Heart {
+        var e: en.loot.Heart = new en.loot.Heart(lvl, x, y, big);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [35536, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Heart);
 
     public var big: Bool;
     public var forbiddenFx: HSprite;
@@ -58,11 +62,7 @@ class Heart extends en.Loot {
         this.gravity = 0.02;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, big: Bool = false): en.loot.Heart {
-        var e: en.loot.Heart = new en.loot.Heart(lvl, x, y, big);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Heart);
 
     public override function initGfx(): Void {
         super.initGfx();

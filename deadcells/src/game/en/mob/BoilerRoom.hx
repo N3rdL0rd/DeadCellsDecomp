@@ -240,9 +240,7 @@ class BoilerRoom extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var var32: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var32[0] = cast { inner: propsColor, outer: this._infos.props.color2 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var32);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: propsColor, outer: this._infos.props.color2 }];
         this.eyeGlowShader.setGlowDatas(colorsData);
         this._level.scroller.addChildAt(this.eye, Const.DP_ROOM_MAIN);
     }
@@ -286,8 +284,7 @@ class BoilerRoom extends en.Mob {
         var glowInnerColor2: Null<Int>;
         this.tentacles = ([] : Array<en.mob.AnimatedPaw>);
         var stepAng: Float = 2.0 * Math.PI / this.tentacleCount;
-        var tentacleCount2: Int = this.tentacleCount;
-        for (i in 0...tentacleCount2) {
+        for (i in 0...(this.tentacleCount)) {
             tentacles2 = cast this.tentacles;
             if (this.black) {
                 var13 = Assets.lib.get("atlas/blackboilerroom.atlas");
@@ -417,29 +414,29 @@ class BoilerRoom extends en.Mob {
         }
         inf = super.getOldSkillInfos("ccTop");
         var atk: OldSkill = super.createOldSkill("ccTop", null);
-        var announced: Array<Dynamic> = [false];
+        var announced: Array<Bool> = [false];
         atk.setTimers(inf.charge, inf.coolDown, null);
         atk.hitFrame = inf.hitFrame * 2;
         atk.useSoundsFromMob(inf);
-        atk.dynOnChargeStart = (__anon_27488).bind(__ClosureCtx_12410.Ctx(inf, atk, announced, this));
-        atk.dynOnCharging = (__anon_27491).bind(__ClosureCtx_12410.Ctx(inf, atk, announced, this), _);
-        atk.dynOnChargeComplete = (__anon_27494).bind(__ClosureCtx_12415.Ctx(atk, this));
-        atk.dynOnExecute = (__anon_27498).bind(__ClosureCtx_12419.Ctx(inf, this), _);
-        atk.dynOnAttackAnim = (__anon_27499).bind(__ClosureCtx_12421.Ctx(inf, atk, this));
+        atk.dynOnChargeStart = () -> __anon_27488(__ClosureCtx_12410.Ctx(inf, atk, announced, this));
+        atk.dynOnCharging = (__lam0: Float) -> __anon_27491(__ClosureCtx_12410.Ctx(inf, atk, announced, this), __lam0);
+        atk.dynOnChargeComplete = () -> __anon_27494(__ClosureCtx_12415.Ctx(atk, this));
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27498(__ClosureCtx_12419.Ctx(inf, this), __lam0);
+        atk.dynOnAttackAnim = () -> __anon_27499(__ClosureCtx_12421.Ctx(inf, atk, this));
         inf = super.getOldSkillInfos("ccBot");
         if (this.areaVertBot == null) {
             this.areaVertBot = new tool.Area(inf.radius * 24.0, cast(inf.props.height, Float) * 24.0);
             this.areaVertBot.setRelativePos(this, 0.0, this.areaVertBot.heiPx * 0.5);
         }
         var atk2: OldSkill = super.createOldSkill("ccBot", null);
-        var announced1: Array<Dynamic> = [false];
+        var announced1: Array<Bool> = [false];
         atk2.setTimers(inf.charge, inf.coolDown, null);
         atk2.hitFrame = inf.hitFrame * 2;
         atk2.useSoundsFromMob(inf);
-        atk2.dynOnChargeStart = (__anon_27500).bind(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1));
-        atk2.dynOnCharging = (__anon_27503).bind(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1), _);
-        atk2.dynOnChargeComplete = (__anon_27506).bind(__ClosureCtx_12428.Ctx(this, atk2));
-        atk2.dynOnExecute = (__anon_27510).bind(__ClosureCtx_12432.Ctx(this, inf), _);
+        atk2.dynOnChargeStart = () -> __anon_27500(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1));
+        atk2.dynOnCharging = (__lam0: Float) -> __anon_27503(__ClosureCtx_12423.Ctx(this, inf, atk2, announced1), __lam0);
+        atk2.dynOnChargeComplete = () -> __anon_27506(__ClosureCtx_12428.Ctx(this, atk2));
+        atk2.dynOnExecute = (__lam0: Float) -> __anon_27510(__ClosureCtx_12432.Ctx(this, inf), __lam0);
         atk2.dynOnAttackAnim = () -> {
         if (inf.fxId != null) {
             var p: HParticle = this._level.fx.playEnmAnimTop(inf.fxId, (this.cx + this.xr) * 24.0, this.animPositionY, this.dir, 1.0, atk2.getCastSpeed(), null);
@@ -448,7 +445,7 @@ class BoilerRoom extends en.Mob {
         return;
     };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccBody");
-        var announced2: Array<Dynamic> = [false];
+        var announced2: Array<Bool> = [false];
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
         atk1.setTimers(inf1.charge, inf1.coolDown, null);
@@ -459,9 +456,9 @@ class BoilerRoom extends en.Mob {
         }
         return false;
     };
-        atk1.dynOnChargeStart = (__anon_27513).bind(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1));
-        atk1.dynOnCharging = (__anon_27518).bind(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1), _);
-        atk1.dynOnChargeComplete = (__anon_27523).bind(__ClosureCtx_12441.Ctx(this, atk1));
+        atk1.dynOnChargeStart = () -> __anon_27513(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1));
+        atk1.dynOnCharging = (__lam0: Float) -> __anon_27518(__ClosureCtx_12436.Ctx(this, inf1, announced2, atk1), __lam0);
+        atk1.dynOnChargeComplete = () -> __anon_27523(__ClosureCtx_12441.Ctx(this, atk1));
         atk1.dynOnTouchEntity = (inf) -> {
         var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         tool.atk.AttackUtils.hit(attackData, inf);
@@ -5306,8 +5303,7 @@ class BoilerRoom extends en.Mob {
                 runFactor = cast 1;
             }
             var offset: tool.FPoint = new tool.FPoint((this.cx + this.xr) * 24.0 + 168.0 * (this.dx + this.bdx), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 168.0 * (this.dy + this.bdy));
-            var tentacleCount2: Int = this.tentacleCount;
-            for (i in 0...tentacleCount2) {
+            for (i in 0...(this.tentacleCount)) {
                 tentacle = this.tentacles[i];
                 pt = tentacle.anchoredPoint;
                 if (!tentacle.cd.fastCheck.exists(945815552) && !tentacle.cd.fastCheck.exists(148897792) || (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) > 28224.0) {
@@ -5343,8 +5339,7 @@ class BoilerRoom extends en.Mob {
                 }
             }
         }
-        var tentacleCount3: Int = this.tentacleCount;
-        for (i in 0...tentacleCount3) {
+        for (i in 0...(this.tentacleCount)) {
             if (this.tentacles[i] != null) {
                 this.tentacles[i].update(this.getMoveSpeedMul());
             }
@@ -5408,8 +5403,7 @@ class BoilerRoom extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             super.setGlowColor(cast(propsColor2, Int), this._infos.props.color2, null, null);
-            var tentacleCount3: Int = this.tentacleCount;
-            for (i in 0...tentacleCount3) {
+            for (i in 0...(this.tentacleCount)) {
                 var135 = this.tentacles[i];
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -5443,8 +5437,7 @@ class BoilerRoom extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             super.setGlowColor(cast(glowInnerColor3, Int), this._infos.glowOuterColor, null, null);
-            var tentacleCount2: Int = this.tentacleCount;
-            for (i in 0...tentacleCount2) {
+            for (i in 0...(this.tentacleCount)) {
                 var27 = this.tentacles[i];
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -6052,10 +6045,7 @@ class BoilerRoom extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.black = input2.get(inPos2) != 0;
+        this.black = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public static function __anon_6276(var0: (Void -> Dynamic)): Float {

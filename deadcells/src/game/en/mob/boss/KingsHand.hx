@@ -540,7 +540,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = (__anon_29581).bind(__ClosureCtx_14922.Ctx(inf, atk, this));
+        atk.dynOnChargeComplete = () -> __anon_29581(__ClosureCtx_14922.Ctx(inf, atk, this));
         atk.dynOnTouchEntity = (this_) -> {
         var var9: Int;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
@@ -769,7 +769,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk6.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk6.dynOnChargeComplete = (__anon_29605).bind(__ClosureCtx_14927.Ctx(this, inf6, atk6));
+        atk6.dynOnChargeComplete = () -> __anon_29605(__ClosureCtx_14927.Ctx(this, inf6, atk6));
         atk6.dynOnTouchEntity = (inf) -> {
         var var9: Int;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf6.power, null, inf);
@@ -1073,7 +1073,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         var tPoint: tool.FPoint = new tool.FPoint(0.0, 0.0);
-        var tLocked: Array<Dynamic> = [false];
+        var tLocked: Array<Bool> = [false];
         var inf11: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grenade");
         var atk10: tool.skill.OldMobSkill = super.createOldMobSkill(inf11);
         var lastGrenFx: Array<HParticle> = ([] : Array<HParticle>);
@@ -1154,7 +1154,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk10.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk10.dynOnCharging = (__anon_29625).bind(__ClosureCtx_14941.Ctx(this, tPoint, tLocked, lastGrenFx), _);
+        atk10.dynOnCharging = (__lam0: Float) -> __anon_29625(__ClosureCtx_14941.Ctx(this, tPoint, tLocked, lastGrenFx), __lam0);
         atk10.dynOnAnnounce = () -> {
         var var1: Array<Dynamic> = tLocked;
         var1[0] = true;
@@ -1165,7 +1165,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dir = var21;
         return;
     };
-        atk10.dynOnExecute = (__anon_29627).bind(__ClosureCtx_14947.Ctx(this, tPoint, inf11, atk10, lastGrenFx), _);
+        atk10.dynOnExecute = (__lam0: Float) -> __anon_29627(__ClosureCtx_14947.Ctx(this, tPoint, inf11, atk10, lastGrenFx), __lam0);
         var inf12: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("castMegaBomb");
         var atk11: tool.skill.OldMobSkill = super.createOldMobSkill(inf12);
         atk11.canUse = () -> !this.bossRushModifiers.hasShockers || (pr.Level.inlineL41(this._level.entitiesByClass, 15555) : Array<Dynamic>).length > 1;
@@ -1659,7 +1659,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function delayedHit(atk: tool.skill.OldMobSkill, area: tool.Area, onTouch: ((Entity) -> Void), sec: Float): Void {
-        this.delayer.addS(null, (__anon_29641).bind(__ClosureCtx_14956.Ctx(area, onTouch, this)), sec);
+        this.delayer.addS(null, () -> __anon_29641(__ClosureCtx_14956.Ctx(area, onTouch, this)), sec);
     }
 
     public function pushScarf(pow_: Float): Void {
@@ -1709,8 +1709,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             xs.push(cx);
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast xs : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var83 in 0...dhElementsCount) {
+        for (var83 in 0...(dh.elementsCount)) {
             if (!dh.all[var83].out) {
                 cast(dh.all[var83].item, Int);
                 var96 = dh.all[var83];
@@ -1871,7 +1870,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         gameHero4.bump(var31 * 0.7, -0.15, null);
         var gc: GameCinematic = new GameCinematic();
-        var unlockHeadItems: (Void -> Void) = (__anon_29642).bind(__ClosureCtx_14963.Ctx(a, this));
+        var unlockHeadItems: (Void -> Void) = () -> __anon_29642(__ClosureCtx_14963.Ctx(a, this));
         en.loot.Ammo.dropFromEntity(this, null, null);
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> Boot.ME.slowMo(1.5, 0.6, true, null), 0, null);
@@ -1913,7 +1912,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this._level.fx.customMask(11865614, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
     }, 0, null);
-        gc.cm.__add((__anon_29649).bind(__ClosureCtx_14965.Ctx(gc, this)), 0, null);
+        gc.cm.__add(() -> __anon_29649(__ClosureCtx_14965.Ctx(gc, this)), 0, null);
         gc.cm.__add(__anon_29651, 2900, null);
         gc.cm.__add(() -> this._level.viewport.bumpAng(-1.57, cast 2), 0, null);
         gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_char2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
@@ -5214,31 +5213,19 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.stompRight = float3;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var45: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var47: Int = input2.get(inPos2);
+        var var47: Int = __ctx.input.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.stompY = var47;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var56: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var58: Int = input3.get(inPos3);
+        var var58: Int = __ctx.input.get(__ctx.inPos++);
         if (var58 == 128) {
             var58 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.combatPhase = var58;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var67: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var69: Int = input4.get(inPos4);
+        var var69: Int = __ctx.input.get(__ctx.inPos++);
         if (var69 == 128) {
             var69 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5263,21 +5250,13 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.curActionTimeF = float4;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var95: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var97: Int = input5.get(inPos5);
+        var var97: Int = __ctx.input.get(__ctx.inPos++);
         if (var97 == 128) {
             var97 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.shieldChargeCpt = var97;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var107: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var109: Int = input6.get(inPos6);
+        var var109: Int = __ctx.input.get(__ctx.inPos++);
         if (var109 == 128) {
             var109 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5287,40 +5266,20 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bossRushModifiers = null;
         } else {
             fbits--;
-            var input7: haxe.io.Bytes = __ctx.input;
-            var inPos7: Int = __ctx.inPos;
-            __ctx.inPos = inPos7 + 1;
-            var chargeChainAttack: Bool = input7.get(inPos7) != 0;
-            var input8: haxe.io.Bytes = __ctx.input;
-            var inPos8: Int = __ctx.inPos;
-            __ctx.inPos = inPos8 + 1;
-            var enabled: Bool = input8.get(inPos8) != 0;
-            var input9: haxe.io.Bytes = __ctx.input;
-            var inPos9: Int = __ctx.inPos;
-            __ctx.inPos = inPos9 + 1;
-            var hasShockers: Bool = input9.get(inPos9) != 0;
-            var input10: haxe.io.Bytes = __ctx.input;
-            var inPos10: Int = __ctx.inPos;
-            var var138: Int = inPos10;
-            __ctx.inPos = inPos10 + 1;
-            var stompChain: Int = input10.get(inPos10);
+            var chargeChainAttack: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var hasShockers: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var stompChain: Int = __ctx.input.get(__ctx.inPos++);
             if (stompChain == 128) {
                 stompChain = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            var var148: Int = inPos11;
-            __ctx.inPos = inPos11 + 1;
-            var stompChainNumber: Int = input11.get(inPos11);
+            var stompChainNumber: Int = __ctx.input.get(__ctx.inPos++);
             if (stompChainNumber == 128) {
                 stompChainNumber = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input12: haxe.io.Bytes = __ctx.input;
-            var inPos12: Int = __ctx.inPos;
-            __ctx.inPos = inPos12 + 1;
-            var tougherElitePhase: Bool = input12.get(inPos12) != 0;
+            var tougherElitePhase: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             this.bossRushModifiers = { chargeChainAttack: chargeChainAttack, enabled: enabled, hasShockers: hasShockers, stompChain: stompChain, stompChainNumber: stompChainNumber, tougherElitePhase: tougherElitePhase };
         }
     }

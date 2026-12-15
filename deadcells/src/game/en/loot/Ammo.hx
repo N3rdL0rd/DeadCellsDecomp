@@ -11,8 +11,43 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
 class Ammo extends en.Loot {
-    public static var __eclids: Array<Int> = [60619, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Ammo);
+    public static function dropFromEntity(e: Entity, n: Null<Int> = 9999, immediateGrab: Null<Bool> = false): Bool {
+        var bSnappedEnt: Entity;
+        var var25: Bool;
+        var var27: Int;
+        var var1: Null<Int>;
+        if (cast(n, Int) < 0) {
+            return false;
+        }
+        var any: Bool = false;
+        for (b in (cast pr.Level.inlineL41(e._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+            if (b.snappedEnt != null) {
+                bSnappedEnt = b.snappedEnt;
+                var25 = bSnappedEnt.life > 0 && !bSnappedEnt.destroyed;
+            } else {
+                var25 = false;
+            }
+            if (var25 && (e == null || b.snappedEnt == e)) {
+                b.fallFromEntity(immediateGrab);
+                var27 = cast(n, Int);
+                var1 = var27 - 1;
+                any = true;
+                if (cast(var1, Int) <= 0) {
+                    break;
+                }
+            }
+        }
+        return any;
+    }
+    public static function countOnEntity(e: Entity): Int {
+        var n: Int = 0;
+        for (b in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+            if (b.snappedEnt == e) {
+                n++;
+            }
+        }
+        return n;
+    }
 
     public var item: tool.InventItem;
     public var dr: Float;
@@ -64,44 +99,9 @@ class Ammo extends en.Loot {
         return e;
     }
 
-    public static function countOnEntity(e: Entity): Int {
-        var n: Int = 0;
-        for (b in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
-            if (b.snappedEnt == e) {
-                n++;
-            }
-        }
-        return n;
-    }
+    public static var __eclids: Array<Int> = [60619, 35645, 38538];
 
-    public static function dropFromEntity(e: Entity, n: Null<Int> = 9999, immediateGrab: Null<Bool> = false): Bool {
-        var bSnappedEnt: Entity;
-        var var25: Bool;
-        var var27: Int;
-        var var1: Null<Int>;
-        if (cast(n, Int) < 0) {
-            return false;
-        }
-        var any: Bool = false;
-        for (b in (cast pr.Level.inlineL41(e._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
-            if (b.snappedEnt != null) {
-                bSnappedEnt = b.snappedEnt;
-                var25 = bSnappedEnt.life > 0 && !bSnappedEnt.destroyed;
-            } else {
-                var25 = false;
-            }
-            if (var25 && (e == null || b.snappedEnt == e)) {
-                b.fallFromEntity(immediateGrab);
-                var27 = cast(n, Int);
-                var1 = var27 - 1;
-                any = true;
-                if (cast(var1, Int) <= 0) {
-                    break;
-                }
-            }
-        }
-        return any;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Ammo);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -1106,22 +1106,14 @@ class Ammo extends en.Loot {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.baseAng = float4;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var46: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var48: Int = input2.get(inPos2);
+        var var48: Int = __ctx.input.get(__ctx.inPos++);
         if (var48 == 128) {
             var48 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.bounces = var48;
         this.snappedEnt = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var59: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var61: Int = input3.get(inPos3);
+        var var61: Int = __ctx.input.get(__ctx.inPos++);
         if (var61 == 128) {
             var61 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1131,11 +1123,7 @@ class Ammo extends en.Loot {
             this.snapOff = null;
         } else {
             fbits--;
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            var var70: Int = inPos4;
-            __ctx.inPos = inPos4 + 1;
-            var dir: Int = input4.get(inPos4);
+            var dir: Int = __ctx.input.get(__ctx.inPos++);
             if (dir == 128) {
                 dir = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -1146,25 +1134,19 @@ class Ammo extends en.Loot {
             __ctx.inPos += 4;
             this.snapOff = { dir: dir, ox: ox, oy: oy };
         }
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.allowManualRecovery = input5.get(inPos5) != 0;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.stuckInWall = input6.get(inPos6) != 0;
+        this.allowManualRecovery = __ctx.input.get(__ctx.inPos++) != 0;
+        this.stuckInWall = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
-    public dynamic function doCustomUpdate(): Void {
-    }
-
-    public dynamic function doCustomFx(): Void {
+    public dynamic function onManualPickUp(): Void {
     }
 
     public dynamic function beforeFallFromEntity(): Void {
     }
 
-    public dynamic function onManualPickUp(): Void {
+    public dynamic function doCustomFx(): Void {
+    }
+
+    public dynamic function doCustomUpdate(): Void {
     }
 }

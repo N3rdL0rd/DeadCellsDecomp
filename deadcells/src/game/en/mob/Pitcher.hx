@@ -402,8 +402,7 @@ class Pitcher extends en.Mob {
             }
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast tiles : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var61 in 0...dhElementsCount) {
+        for (var61 in 0...(dh.elementsCount)) {
             if (!dh.all[var61].out) {
                 item2 = dh.all[var61].item;
                 var73 = item2.cx - this.cx;
@@ -426,8 +425,7 @@ class Pitcher extends en.Mob {
                 dh.all[var61].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var102 in 0...dhElementsCount2) {
+        for (var102 in 0...(dh.elementsCount)) {
             if (!dh.all[var102].out && (function(pt: tool.CPoint): Bool {
         var var11: LevelMap;
         var pt2X: Int;
@@ -450,8 +448,7 @@ class Pitcher extends en.Mob {
                 dh.all[var102].out = true;
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var125 in 0...dhElementsCount3) {
+        for (var125 in 0...(dh.elementsCount)) {
             if (!dh.all[var125].out) {
                 item3 = dh.all[var125].item;
                 if (!hasSpikes(item3) && !hasPlant(item3) && !hasSpikerZone(item3) && this.getSpikedSatyrNearby(item3) == null) {
@@ -487,8 +484,7 @@ class Pitcher extends en.Mob {
                 dh.all[var125].out = true;
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var175 in 0...dhElementsCount4) {
+        for (var175 in 0...(dh.elementsCount)) {
             if (!dh.all[var175].out) {
                 item4 = dh.all[var175].item;
                 var192 = this.cx + this.xr;
@@ -503,8 +499,7 @@ class Pitcher extends en.Mob {
                 dh.all[var175].out = true;
             }
         }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var224 in 0...dhElementsCount5) {
+        for (var224 in 0...(dh.elementsCount)) {
             if (!dh.all[var224].out) {
                 item5 = dh.all[var224].item;
                 var247 = !(this.cx < item5.cx && this.dir == 1 || item5.cx < this.cx && this.dir == -1);
@@ -515,44 +510,38 @@ class Pitcher extends en.Mob {
                 dh.all[var224].out = true;
             }
         }
-        var dhElementsCount6: Int = dh.elementsCount;
-        for (var256 in 0...dhElementsCount6) {
+        for (var256 in 0...(dh.elementsCount)) {
             if (!dh.all[var256].out) {
                 var265 = dh.all[var256];
                 var265.score += (hasPlant(dh.all[var256].item) ? 5.0 : 0.0);
             }
         }
-        var dhElementsCount7: Int = dh.elementsCount;
-        for (var280 in 0...dhElementsCount7) {
+        for (var280 in 0...(dh.elementsCount)) {
             if (!dh.all[var280].out) {
                 var289 = dh.all[var280];
                 var289.score += (hasSpikerZone(dh.all[var280].item) ? 4.0 : 0.0);
             }
         }
-        var dhElementsCount8: Int = dh.elementsCount;
-        for (var305 in 0...dhElementsCount8) {
+        for (var305 in 0...(dh.elementsCount)) {
             if (!dh.all[var305].out) {
                 var314 = dh.all[var305];
                 var314.score += (this.getSpikedSatyrNearby(dh.all[var305].item) != null ? 3.0 : 0.0);
             }
         }
-        var dhElementsCount9: Int = dh.elementsCount;
-        for (var330 in 0...dhElementsCount9) {
+        for (var330 in 0...(dh.elementsCount)) {
             if (!dh.all[var330].out) {
                 var339 = dh.all[var330];
                 var339.score += (hasSpikes(dh.all[var330].item) ? 2.0 : 0.0);
             }
         }
-        var dhElementsCount10: Int = dh.elementsCount;
-        for (var355 in 0...dhElementsCount10) {
+        for (var355 in 0...(dh.elementsCount)) {
             if (!dh.all[var355].out) {
                 dh.all[var355].item;
                 var371 = dh.all[var355];
                 var371.score += Math.random() * 3.0;
             }
         }
-        var dhElementsCount11: Int = dh.elementsCount;
-        for (var381 in 0...dhElementsCount11) {
+        for (var381 in 0...(dh.elementsCount)) {
             if (!dh.all[var381].out) {
                 item6 = dh.all[var381].item;
                 var398 = this.cx + this.xr;
@@ -825,7 +814,7 @@ class Pitcher extends en.Mob {
         hxbit.Serializer.UID++;
         var21[0] = -1;
         var18[0] = -1;
-        var tLocked: Array<Dynamic> = [false];
+        var tLocked: Array<Bool> = [false];
         inf1 = super.getOldSkillInfos("throwHardy");
         this.throwHardyAtk = super.createOldMobSkill(inf1);
         this.throwHardyAtk.addSurroundingCircle(inf1.radius);
@@ -921,7 +910,7 @@ class Pitcher extends en.Mob {
         this.throwHardyAtk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.throwHardyAtk.dynOnCharging = (__anon_28420).bind(__ClosureCtx_13641.Ctx(this, tLocked, var21, var18), _);
+        this.throwHardyAtk.dynOnCharging = (__lam0: Float) -> __anon_28420(__ClosureCtx_13641.Ctx(this, tLocked, var21, var18), __lam0);
         this.throwHardyAtk.dynOnAnnounce = () -> {
         var var1: Array<Dynamic> = tLocked;
         var1[0] = true;
@@ -1160,7 +1149,7 @@ class Pitcher extends en.Mob {
         b.maxDist = cast(inf2.props.distance, Float) * 24.0;
         b.tail = en.BulletTail.Line(16758801, 0.4, null);
         b.isHeavy = true;
-        b.onBulletHit = (__anon_28431).bind(__ClosureCtx_13649.Ctx(this, inf2, b), _, _);
+        b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_28431(__ClosureCtx_13649.Ctx(this, inf2, b), __lam0, __lam1);
         return;
     };
     }

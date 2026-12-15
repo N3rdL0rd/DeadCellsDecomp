@@ -1458,8 +1458,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
             gc.cm.__add(() -> e.open(), 0, null);
         }
-        gc.cm.__add((__anon_29703).bind(__ClosureCtx_14991.Ctx(gc, this)), 0, null);
-        gc.cm.__add((__anon_29705).bind(__ClosureCtx_14991.Ctx(gc, this)), 0, null);
+        gc.cm.__add(() -> __anon_29703(__ClosureCtx_14991.Ctx(gc, this)), 0, null);
+        gc.cm.__add(() -> __anon_29705(__ClosureCtx_14991.Ctx(gc, this)), 0, null);
         gc.cm.__add(__anon_29707, 500, null);
         gc.cm.__add(() -> this.kill(), 0, null);
         gc.cm.__add(() -> gc.destroyed = true, 0, null);
@@ -4020,8 +4020,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     };
-        atk.dynOnChargeStart = (__anon_29722).bind(__ClosureCtx_15003.Ctx(atk, this));
-        atk.dynOnChargeComplete = (__anon_29724).bind(__ClosureCtx_15003.Ctx(atk, this));
+        atk.dynOnChargeStart = () -> __anon_29722(__ClosureCtx_15003.Ctx(atk, this));
+        atk.dynOnChargeComplete = () -> __anon_29724(__ClosureCtx_15003.Ctx(atk, this));
     }
 
     public function goToSide(): Void {
@@ -4643,7 +4643,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.landDirt(x * 24.0, this.lastWaterY);
         var var75: Int = Math.floor(curOff);
         for (i in 1...var75) {
-            this.delayer.addS(null, (__anon_29730).bind(__ClosureCtx_15005.Ctx(this, x, i)), i * 0.1);
+            this.delayer.addS(null, () -> __anon_29730(__ClosureCtx_15005.Ctx(this, x, i)), i * 0.1);
         }
         return;
     });
@@ -6246,9 +6246,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnCharging = (__anon_29735).bind(__ClosureCtx_15012.Ctx(x, this), _);
-        atk.dynOnAnnounce = (__anon_29737).bind(__ClosureCtx_15012.Ctx(x, this));
-        atk.dynOnChargeComplete = (__anon_29739).bind(__ClosureCtx_15012.Ctx(x, this));
+        atk.dynOnCharging = (__lam0: Float) -> __anon_29735(__ClosureCtx_15012.Ctx(x, this), __lam0);
+        atk.dynOnAnnounce = () -> __anon_29737(__ClosureCtx_15012.Ctx(x, this));
+        atk.dynOnChargeComplete = () -> __anon_29739(__ClosureCtx_15012.Ctx(x, this));
         atk.dynOnInterrupt = function(_arg: Float) {
         this.leftArm.anim.set_visible(false);
         this.rightArm.anim.set_visible(false);
@@ -6269,7 +6269,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     };
-        atk.dynOnChargeStart = (__anon_29743).bind(__ClosureCtx_15015.Ctx(delays, atk, this));
+        atk.dynOnChargeStart = () -> __anon_29743(__ClosureCtx_15015.Ctx(delays, atk, this));
         atk.dynOnCharging = (this_) -> {
         var var11: Bool;
         var cdInst: tool.Cooldown.CdInst;
@@ -6314,7 +6314,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk.dynOnChargeComplete = (__anon_29749).bind(__ClosureCtx_15019.Ctx(duration, delays, this));
+        atk.dynOnChargeComplete = () -> __anon_29749(__ClosureCtx_15019.Ctx(duration, delays, this));
         atk.dynOnInterrupt = (_arg) -> this.delayer.cancelById("furyFx");
         return atk;
     }
@@ -6386,8 +6386,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function initRandomFury(): Void {
         var duration: Float = 5.0;
         var var3: Array<Float> = ([] : Array<Float>);
-        var furyArmsLength: Int = this.furyArms.length;
-        for (i in 0...furyArmsLength) {
+        for (i in 0...(this.furyArms.length)) {
             var3.push(i * duration / (this.battleground.length / 2.0 + 1.0));
         }
         var temp: Array<Float> = var3;
@@ -7227,8 +7226,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.spitInf);
         var wid: Float = (this.battleground.length + 1) * 0.5;
         atk.addFrontRect(wid, 20.0, wid, null, null);
-        atk.dynOnChargeStart = (__anon_29765).bind(__ClosureCtx_15003.Ctx(atk, this));
-        atk.dynOnExecute = (__anon_29768).bind(__ClosureCtx_15040.Ctx(wid, this), _);
+        atk.dynOnChargeStart = () -> __anon_29765(__ClosureCtx_15003.Ctx(atk, this));
+        atk.dynOnExecute = (__lam0: Float) -> __anon_29768(__ClosureCtx_15040.Ctx(wid, this), __lam0);
     }
 
     public function initDiagonalSlash(): Void {
@@ -7833,14 +7832,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
     };
-        atk.dynOnChargeComplete = (__anon_29779).bind(__ClosureCtx_15050.Ctx(originalX, originalY, this));
-        atk.dynOnInterrupt = (__anon_29785).bind(__ClosureCtx_15050.Ctx(originalX, originalY, this), _);
+        atk.dynOnChargeComplete = () -> __anon_29779(__ClosureCtx_15050.Ctx(originalX, originalY, this));
+        atk.dynOnInterrupt = (__lam0: Float) -> __anon_29785(__ClosureCtx_15050.Ctx(originalX, originalY, this), __lam0);
     }
 
     public function initHarvest(): Void {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.harvestInf);
         atk.addFrontRect(this.harvestInf.radius, 20.0, cast -2, null, null);
-        atk.dynOnChargeStart = (__anon_29790).bind(__ClosureCtx_15003.Ctx(atk, this));
+        atk.dynOnChargeStart = () -> __anon_29790(__ClosureCtx_15003.Ctx(atk, this));
         atk.dynOnAnnounce = function() {
         this.leftArm.announce();
         this.rightArm.announce();
@@ -8547,11 +8546,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var12: Int = input2.get(inPos2);
+        var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8561,14 +8556,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bossRushModifiers = null;
         } else {
             fbits--;
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            __ctx.inPos = inPos3 + 1;
-            var enabled: Bool = input3.get(inPos3) != 0;
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            __ctx.inPos = inPos4 + 1;
-            var furiesOnEveryPhase: Bool = input4.get(inPos4) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var furiesOnEveryPhase: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             this.bossRushModifiers = { enabled: enabled, furiesOnEveryPhase: furiesOnEveryPhase };
         }
     }

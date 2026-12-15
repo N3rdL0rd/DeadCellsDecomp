@@ -168,8 +168,7 @@ class Fugitive extends en.Mob {
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pairs : Array<Dynamic>));
         var rseed: Rand = new Rand(this.cx + this.cy * 1000);
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var99 in 0...dhElementsCount) {
+        for (var99 in 0...(dh.elementsCount)) {
             if (!dh.all[var99].out) {
                 item2 = dh.all[var99].item;
                 var33 = item2.a.walkY - item2.a.cy <= 3 || item2.b.walkY - item2.b.cy <= 3;
@@ -180,8 +179,7 @@ class Fugitive extends en.Mob {
                 dh.all[var99].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var130 in 0...dhElementsCount2) {
+        for (var130 in 0...(dh.elementsCount)) {
             if (!dh.all[var130].out) {
                 item3 = dh.all[var130].item;
                 if (this._level == null) {
@@ -243,8 +241,7 @@ class Fugitive extends en.Mob {
                 dh.all[var130].out = true;
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var282 in 0...dhElementsCount3) {
+        for (var282 in 0...(dh.elementsCount)) {
             if (!dh.all[var282].out) {
                 item4 = dh.all[var282].item;
                 var300 = item4.a.cx - item4.b.cx;
@@ -259,8 +256,7 @@ class Fugitive extends en.Mob {
                 dh.all[var282].out = true;
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var315 in 0...dhElementsCount4) {
+        for (var315 in 0...(dh.elementsCount)) {
             if (!dh.all[var315].out) {
                 item5 = dh.all[var315].item;
                 if (this._level == null) {
@@ -401,8 +397,7 @@ class Fugitive extends en.Mob {
                 dh.all[var315].out = true;
             }
         }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var704 in 0...dhElementsCount5) {
+        for (var704 in 0...(dh.elementsCount)) {
             if (!dh.all[var704].out) {
                 item6 = dh.all[var704].item;
                 var722 = item6.a.cx - item6.b.cx;
@@ -410,8 +405,7 @@ class Fugitive extends en.Mob {
                 var725.score += (var722 < 0 ? -var722 : var722);
             }
         }
-        var dhElementsCount6: Int = dh.elementsCount;
-        for (var735 in 0...dhElementsCount6) {
+        for (var735 in 0...(dh.elementsCount)) {
             if (!dh.all[var735].out) {
                 item7 = dh.all[var735].item;
                 var753 = item7.a.cy - item7.b.cy;
@@ -675,7 +669,7 @@ class Fugitive extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = (__anon_27954).bind(__ClosureCtx_13044.Ctx(inf, atk, this));
+        atk.dynOnChargeComplete = () -> __anon_27954(__ClosureCtx_13044.Ctx(inf, atk, this));
         atk.dynOnInterrupt = (_arg) -> this.onChargeEnd();
         this.chargeInfo = inf;
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("thrust");
@@ -1308,15 +1302,8 @@ class Fugitive extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.charged = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var18: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var20: Int = input3.get(inPos3);
+        this.charged = __ctx.input.get(__ctx.inPos++) != 0;
+        var var20: Int = __ctx.input.get(__ctx.inPos++);
         if (var20 == 128) {
             var20 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

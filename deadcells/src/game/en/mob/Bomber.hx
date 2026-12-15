@@ -902,7 +902,7 @@ class Bomber extends en.Mob {
         atk.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnExecute = (__anon_27540).bind(__ClosureCtx_12465.Ctx(inf, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27540(__ClosureCtx_12465.Ctx(inf, this), __lam0);
         atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bomb");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
@@ -914,9 +914,9 @@ class Bomber extends en.Mob {
         hxbit.Serializer.UID++;
         var27[0] = 0;
         var25[0] = 0;
-        atk1.dynOnChargeStart = (__anon_27543).bind(__ClosureCtx_12468.Ctx(this, inf1, atk1, var27, var25));
-        atk1.dynOnAttackAnim = (__anon_27544).bind(__ClosureCtx_12470.Ctx(this, inf1, atk1));
-        atk1.dynOnExecute = (__anon_27545).bind(__ClosureCtx_12474.Ctx(this, inf1, var27, var25), _);
+        atk1.dynOnChargeStart = () -> __anon_27543(__ClosureCtx_12468.Ctx(this, inf1, atk1, var27, var25));
+        atk1.dynOnAttackAnim = () -> __anon_27544(__ClosureCtx_12470.Ctx(this, inf1, atk1));
+        atk1.dynOnExecute = (__lam0: Float) -> __anon_27545(__ClosureCtx_12474.Ctx(this, inf1, var27, var25), __lam0);
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("skyDive");
         this.diveHei = cast(inf2.props.distance, Float);
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
@@ -1708,7 +1708,7 @@ class Bomber extends en.Mob {
         return;
     };
         s.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 10795474);
-        s.dynOnExecute = (__anon_27554).bind(__ClosureCtx_12482.Ctx(this, inf1, s), _);
+        s.dynOnExecute = (__lam0: Float) -> __anon_27554(__ClosureCtx_12482.Ctx(this, inf1, s), __lam0);
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
@@ -3665,10 +3665,7 @@ class Bomber extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isFlying = input2.get(inPos2) != 0;
+        this.isFlying = __ctx.input.get(__ctx.inPos++) != 0;
         this.flyTo = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;

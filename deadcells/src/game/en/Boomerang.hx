@@ -906,19 +906,19 @@ class Boomerang extends Entity {
         return en.Boomerang.__eclids;
     }
 
-    public dynamic function onFixedUpdate(): Void {
-    }
-
-    public dynamic function onPostUpdate(): Void {
-    }
-
-    public dynamic function onObstacle(): Void {
+    public dynamic function onDispose(): Void {
     }
 
     public dynamic function onTouchTarget(e: Entity): Bool {
         return false;
     }
 
-    public dynamic function onDispose(): Void {
+    public dynamic function onObstacle(): Void {
+    }
+
+    public dynamic function onPostUpdate(): Void {
+    }
+
+    public dynamic function onFixedUpdate(): Void {
     }
 }

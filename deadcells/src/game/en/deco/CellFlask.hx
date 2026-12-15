@@ -1124,11 +1124,7 @@ class CellFlask extends en.deco.Pendulum {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var17: Int = input2.get(inPos2);
+        var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
             var17 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1141,20 +1137,13 @@ class CellFlask extends en.deco.Pendulum {
         }
         this.nameFlask = var8;
         this.invItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var33: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var35: Int = input3.get(inPos3);
+        var var35: Int = __ctx.input.get(__ctx.inPos++);
         if (var35 == 128) {
             var35 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.zone = var35;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.isFree = input4.get(inPos4) != 0;
+        this.isFree = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -231,7 +231,7 @@ class TimeKeeperBot extends en.Mob {
         this.dash.setTimers(this.dashInf.charge, this.dashInf.coolDown, null);
         this.dash.useSoundsFromMob(this.dashInf);
         this.dash.hitFrame = this.dashInf.hitFrame;
-        this.dash.dynOnChargeStart = (__anon_28849).bind(__ClosureCtx_14269.Ctx(distance, this));
+        this.dash.dynOnChargeStart = () -> __anon_28849(__ClosureCtx_14269.Ctx(distance, this));
         this.dash.dynOnCharging = (this_) -> {
         var lMap2: LevelMap;
         var var51: Int;
@@ -265,7 +265,7 @@ class TimeKeeperBot extends en.Mob {
         return;
     };
         this.dash.dynOnChargeComplete = () -> this.dash.playReleaseSfx(null, null, false, 0.0, null);
-        this.dash.dynOnExecute = (__anon_28852).bind(__ClosureCtx_14269.Ctx(distance, this), _);
+        this.dash.dynOnExecute = (__lam0: Float) -> __anon_28852(__ClosureCtx_14269.Ctx(distance, this), __lam0);
         this.dash.dynOnInterrupt = (_arg) -> this.endDash(true);
         this.smokebombInf = super.getOldSkillInfos("smokeBomb");
         this.smokebomb = super.createOldSkill("smokeBomb", null);
@@ -325,8 +325,7 @@ class TimeKeeperBot extends en.Mob {
             }
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfs : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var12 in 0...dhElementsCount) {
+        for (var12 in 0...(dh.elementsCount)) {
             if (!dh.all[var12].out) {
                 item2 = dh.all[var12].item;
                 var31 = item2.wid <= 6 || item2.wid > 20;
@@ -337,38 +336,33 @@ class TimeKeeperBot extends en.Mob {
                 dh.all[var12].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var77 in 0...dhElementsCount2) {
+        for (var77 in 0...(dh.elementsCount)) {
             if (!dh.all[var77].out) {
                 var86 = dh.all[var77];
                 var86.score += (!(dh.all[var77].item : Platform).hasRoomType("Combat") ? -40.0 : 0.0);
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var101 in 0...dhElementsCount3) {
+        for (var101 in 0...(dh.elementsCount)) {
             if (!dh.all[var101].out) {
                 var118 = this.cy - (dh.all[var101].item : Platform).walkY;
                 var121 = dh.all[var101];
                 var121.score += (var118 < 0.0 ? -var118 : var118);
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var130 in 0...dhElementsCount4) {
+        for (var130 in 0...(dh.elementsCount)) {
             if (!dh.all[var130].out) {
                 item3 = dh.all[var130].item;
                 var146 = dh.all[var130];
                 var146.score += (this.aTarget != null && this.aTarget.get_pf() != null && item3.walkY == this.aTarget.get_pf().walkY ? -20.0 : 0.0);
             }
         }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var159 in 0...dhElementsCount5) {
+        for (var159 in 0...(dh.elementsCount)) {
             if (!dh.all[var159].out) {
                 var168 = dh.all[var159];
                 var168.score += (dh.all[var159].item : Platform).wid - 10;
             }
         }
-        var dhElementsCount6: Int = dh.elementsCount;
-        for (var186 in 0...dhElementsCount6) {
+        for (var186 in 0...(dh.elementsCount)) {
             if (!dh.all[var186].out) {
                 var195 = dh.all[var186];
                 score2 = var195.score;
@@ -380,8 +374,7 @@ class TimeKeeperBot extends en.Mob {
                 var195.score = score2 + var210;
             }
         }
-        var dhElementsCount7: Int = dh.elementsCount;
-        for (var214 in 0...dhElementsCount7) {
+        for (var214 in 0...(dh.elementsCount)) {
             if (!dh.all[var214].out) {
                 dh.all[var214].item;
                 var230 = dh.all[var214];

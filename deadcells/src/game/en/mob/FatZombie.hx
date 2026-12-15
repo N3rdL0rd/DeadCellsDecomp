@@ -391,7 +391,7 @@ class FatZombie extends en.Mob {
         }
         return;
     };
-        var var30: (Void -> (Void -> Void)) = (__anon_27915).bind(__ClosureCtx_12972.Ctx(this, destX, destY, peakY, inf1, atk));
+        var var30: (Void -> (Void -> Void)) = () -> __anon_27915(__ClosureCtx_12972.Ctx(this, destX, destY, peakY, inf1, atk));
         var69 = var30;
         atk.dynOnChargeComplete = var69;
     }
@@ -595,11 +595,7 @@ class FatZombie extends en.Mob {
         var var12: Int;
         var e0: Int;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var17: Int = input2.get(inPos2);
+        var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
             var17 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -610,11 +606,7 @@ class FatZombie extends en.Mob {
             var8 = ([] : Array<Int>);
             var var30: Int = var17 - 1;
             for (var10 in 0...var30) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var12 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                e0 = input3.get(inPos3);
+                e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -623,10 +615,7 @@ class FatZombie extends en.Mob {
             }
         }
         this.atkFrames = var8;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.jumping = input4.get(inPos4) != 0;
+        this.jumping = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public static function __anon_6276(var0: (Void -> Dynamic)): Float {
@@ -700,7 +689,7 @@ class FatZombie extends en.Mob {
         _tween = tw3.create_(var114, var116, null, (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, __param, _, _): __param; })[0], TType.TBurnIn, cast(duration, Float) / 2.0 * 1000.0);
         var jumpYtw: Tween = _tween;
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).tweens.push(_tween);
-        var var43: (Void -> (Void -> Void)) = (__anon_27920).bind(__ClosureCtx_12976.Ctx((switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, __param, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, __param, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, _, __param): __param; }), duration));
+        var var43: (Void -> (Void -> Void)) = () -> __anon_27920(__ClosureCtx_12976.Ctx((switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, __param, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, __param, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, _, __param): __param; }), duration));
         var46 = var43;
         _tween.onEnd = var46;
         return var46;
@@ -759,7 +748,7 @@ class FatZombie extends en.Mob {
         var _tween: Tween = tw2.create_(var42, var44, null, var131 * 24, var45, var140 * 1000.0);
         var landtw: Tween = _tween;
         (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }).tweens.push(_tween);
-        var var47: (Void -> Void) = (__anon_27923).bind(__ClosureCtx_12979.Ctx((switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, _, __param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, _, _, __param, _): __param; }), landCY));
+        var var47: (Void -> Void) = () -> __anon_27923(__ClosureCtx_12979.Ctx((switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, _, __param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, _, _, __param, _): __param; }), landCY));
         _tween.onEnd = var47;
         return var47;
     }

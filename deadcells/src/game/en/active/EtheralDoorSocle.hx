@@ -4,8 +4,12 @@ package en.active;
 import libs.heaps.slib.HSprite;
 
 class EtheralDoorSocle extends en.Active {
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem, door: en.inter.door.EtheralDoor): en.active.EtheralDoorSocle {
+        var e: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(h, cx, cy, i, door);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [58953, 30318, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.EtheralDoorSocle);
 
     public var door: en.inter.door.EtheralDoor;
 
@@ -18,11 +22,7 @@ class EtheralDoorSocle extends en.Active {
         this.radius = door.radius;
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem, door: en.inter.door.EtheralDoor): en.active.EtheralDoorSocle {
-        var e: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(h, cx, cy, i, door);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.EtheralDoorSocle);
 
     public override function initGfx(): Void {
         super.initGfx();

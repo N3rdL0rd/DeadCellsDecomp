@@ -7,8 +7,12 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class HealDrop extends en.Loot {
+    public static function create(lvl: pr.Level, x: Int, y: Int, healPct: Float): en.loot.HealDrop {
+        var e: en.loot.HealDrop = new en.loot.HealDrop(lvl, x, y, healPct);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [53189, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.HealDrop);
 
     public var dr: Float;
     public var healPct: Float;
@@ -77,11 +81,7 @@ class HealDrop extends en.Loot {
         this.frict = 0.92 + Math.random() * 0.039999999999999925;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, healPct: Float): en.loot.HealDrop {
-        var e: en.loot.HealDrop = new en.loot.HealDrop(lvl, x, y, healPct);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.HealDrop);
 
     public override function initGfx(): Void {
         var var55: LibGroup;

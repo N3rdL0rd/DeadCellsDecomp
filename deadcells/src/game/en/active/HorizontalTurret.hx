@@ -8,7 +8,11 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class HorizontalTurret extends en.active.Turret {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.active.HorizontalTurret);
-    public static var __eclids: Array<Int> = [39015, 41031, 30318, 38538];
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.HorizontalTurret {
+        var e: en.active.HorizontalTurret = new en.active.HorizontalTurret(h, cx, cy, i);
+        e.init();
+        return e;
+    }
 
     public var rangeCase: Int;
     public var bow0: HSprite;
@@ -22,11 +26,7 @@ class HorizontalTurret extends en.active.Turret {
         this.set_rightBow(false);
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.HorizontalTurret {
-        var e: en.active.HorizontalTurret = new en.active.HorizontalTurret(h, cx, cy, i);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [39015, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -653,11 +653,7 @@ class HorizontalTurret extends en.active.Turret {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var8: Int = input2.get(inPos2);
+        var var8: Int = __ctx.input.get(__ctx.inPos++);
         if (var8 == 128) {
             var8 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

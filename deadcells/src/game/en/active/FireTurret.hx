@@ -12,7 +12,11 @@ import libs.heaps.slib.SpritePivot;
 
 class FireTurret extends en.active.Turret {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.active.FireTurret);
-    public static var __eclids: Array<Int> = [64149, 41031, 30318, 38538];
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.FireTurret {
+        var e: en.active.FireTurret = new en.active.FireTurret(h, cx, cy, i);
+        e.init();
+        return e;
+    }
 
     public var rangeCase: Int;
     public var leftMax: Int;
@@ -24,11 +28,7 @@ class FireTurret extends en.active.Turret {
         this.radius = 21.6;
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.FireTurret {
-        var e: en.active.FireTurret = new en.active.FireTurret(h, cx, cy, i);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [64149, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -1516,31 +1516,19 @@ class FireTurret extends en.active.Turret {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var10: Int = input2.get(inPos2);
+        var var10: Int = __ctx.input.get(__ctx.inPos++);
         if (var10 == 128) {
             var10 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.rangeCase = var10;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var19: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var21: Int = input3.get(inPos3);
+        var var21: Int = __ctx.input.get(__ctx.inPos++);
         if (var21 == 128) {
             var21 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.leftMax = var21;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var30: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var32: Int = input4.get(inPos4);
+        var var32: Int = __ctx.input.get(__ctx.inPos++);
         if (var32 == 128) {
             var32 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

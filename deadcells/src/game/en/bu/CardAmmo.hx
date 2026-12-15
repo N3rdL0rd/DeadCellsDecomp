@@ -2,7 +2,11 @@
 package en.bu;
 class CardAmmo extends en.loot.Ammo {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.CardAmmo);
-    public static var __eclids: Array<Int> = [53977, 60619, 35645, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, w: tool.weap.ThrowingCards): en.bu.CardAmmo {
+        var e: en.bu.CardAmmo = new en.bu.CardAmmo(lvl, x, y, i, w);
+        e.init();
+        return e;
+    }
 
     public var fromWeapon: tool.weap.ThrowingCards;
 
@@ -11,11 +15,7 @@ class CardAmmo extends en.loot.Ammo {
         this.fromWeapon = w;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, w: tool.weap.ThrowingCards): en.bu.CardAmmo {
-        var e: en.bu.CardAmmo = new en.bu.CardAmmo(lvl, x, y, i, w);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [53977, 60619, 35645, 38538];
 
     public override function init(): Void {
         var cdInst: tool.Cooldown.CdInst;

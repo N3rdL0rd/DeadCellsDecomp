@@ -53,7 +53,7 @@ class Worm extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnAttackAnim = (__anon_28924).bind(__ClosureCtx_14377.Ctx(atk, this));
+        atk.dynOnAttackAnim = () -> __anon_28924(__ClosureCtx_14377.Ctx(atk, this));
         atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
     }
 
@@ -2035,11 +2035,7 @@ class Worm extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var8: Int = input2.get(inPos2);
+        var var8: Int = __ctx.input.get(__ctx.inPos++);
         if (var8 == 128) {
             var8 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

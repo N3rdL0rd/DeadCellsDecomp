@@ -7,8 +7,20 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 class ShieldPylon extends en.Interactive {
+    public static function countFor(e: Entity): Int {
+        if (e.life <= 0 || e.destroyed) {
+            return 0;
+        }
+        var n: Int = 0;
+        var var9: Array<en.inter.ShieldPylon> = pr.Level.inlineL41(e._level.entitiesByClass, 55878);
+        for (se in var9) {
+            if (se.life > 0 && !se.destroyed && se.parent == e) {
+                n++;
+            }
+        }
+        return n;
+    }
     public static var __eclids: Array<Int> = [55878, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ShieldPylon);
 
     public var shieldTarget: Entity;
     public var color: Int;
@@ -32,19 +44,7 @@ class ShieldPylon extends en.Interactive {
         this.colLayer = 1073741824;
     }
 
-    public static function countFor(e: Entity): Int {
-        if (e.life <= 0 || e.destroyed) {
-            return 0;
-        }
-        var n: Int = 0;
-        var var9: Array<en.inter.ShieldPylon> = pr.Level.inlineL41(e._level.entitiesByClass, 55878);
-        for (se in var9) {
-            if (se.life > 0 && !se.destroyed && se.parent == e) {
-                n++;
-            }
-        }
-        return n;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ShieldPylon);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -919,11 +919,7 @@ class ShieldPylon extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.shieldTarget = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var13: Int = input2.get(inPos2);
+        var var13: Int = __ctx.input.get(__ctx.inPos++);
         if (var13 == 128) {
             var13 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

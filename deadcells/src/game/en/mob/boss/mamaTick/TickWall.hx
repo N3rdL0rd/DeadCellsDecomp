@@ -208,8 +208,7 @@ class TickWall extends en.inter.ForceField {
         var var52: spine.Event;
         var var292: Int;
         var objects2: Array<Dynamic>;
-        var armsLength: Int = this.arms.length;
-        for (i in 0...armsLength) {
+        for (i in 0...(this.arms.length)) {
             arm = this.arms[i];
             if (arm.anim.visible) {
                 continue;
@@ -518,8 +517,7 @@ class TickWall extends en.inter.ForceField {
         var var52: spine.Event;
         var var290: Int;
         var objects2: Array<Dynamic>;
-        var armsLength: Int = this.arms.length;
-        for (i in 0...armsLength) {
+        for (i in 0...(this.arms.length)) {
             if (!this.arms[i].anim.visible) {
                 continue;
             }

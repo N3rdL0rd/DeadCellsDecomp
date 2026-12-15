@@ -569,44 +569,26 @@ class Boss extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var15: Int = input2.get(inPos2);
+        var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
             var15 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.bossLevel = var15;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var24: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var26: Int = input3.get(inPos3);
+        var var26: Int = __ctx.input.get(__ctx.inPos++);
         if (var26 == 128) {
             var26 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.offsetCamX = var26;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var35: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var37: Int = input4.get(inPos4);
+        var var37: Int = __ctx.input.get(__ctx.inPos++);
         if (var37 == 128) {
             var37 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.offsetCamY = var37;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.cameraTrackingDisabled = input5.get(inPos5) != 0;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.ready = input6.get(inPos6) != 0;
+        this.cameraTrackingDisabled = __ctx.input.get(__ctx.inPos++) != 0;
+        this.ready = __ctx.input.get(__ctx.inPos++) != 0;
         this.battleZone = (cast __ctx.getRef(Marker, Marker.__clid) : Marker);
     }
 }

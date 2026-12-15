@@ -328,9 +328,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
                 gc.cm.__add(() -> e.open(), 0, null);
             }
-            gc.cm.__add((__anon_28957).bind(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_28959).bind(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_28961).bind(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_28957(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_28959(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_28961(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
             gc.cm.__add(__anon_28963, 0, "anim");
             gc.cm.__add(__anon_28964, 500, null);
             gc.cm.__add(() -> this.kill(), 0, null);
@@ -541,7 +541,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.chargeCaster(this, r, 16711680);
         this._level.fx.chargeExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 16711680);
     };
-            atk1.dynOnExecute = (__anon_28975).bind(__ClosureCtx_14435.Ctx(this, inf1, atk1), _);
+            atk1.dynOnExecute = (__lam0: Float) -> __anon_28975(__ClosureCtx_14435.Ctx(this, inf1, atk1), __lam0);
             atk1.getSameSkillLockDuration = (chargeF, cooldownF) -> chargeF + cooldownF + 60.0 * cast(inf1.props.duration2, Float);
         }
         if (this.bossLevel < 3) {
@@ -713,7 +713,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             map2 = var209._level.map;
             var212 = this;
             cy4 = var212.cy;
-            delayer2.addS(null, (__anon_28982).bind(__ClosureCtx_12071.Ctx(var41, (var204 + 0.5) * 24.0, (map2.getGroundY(cx, var212.cy) + 1) * 24)), d * 0.05);
+            delayer2.addS(null, () -> __anon_28982(__ClosureCtx_12071.Ctx(var41, (var204 + 0.5) * 24.0, (map2.getGroundY(cx, var212.cy) + 1) * 24)), d * 0.05);
         }
         var var230: Int = Std.int(cast(dist, Float) + minDist);
         for (d in 0...var230) {
@@ -748,7 +748,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             map3 = var300._level.map;
             var303 = this;
             cy7 = var303.cy;
-            delayer3.addS(null, (__anon_28983).bind(__ClosureCtx_12071.Ctx(var294, (var295 + 0.5) * 24.0, (map3.getGroundY(cx, var303.cy) + 1) * 24)), d * 0.05);
+            delayer3.addS(null, () -> __anon_28983(__ClosureCtx_12071.Ctx(var294, (var295 + 0.5) * 24.0, (map3.getGroundY(cx, var303.cy) + 1) * 24)), d * 0.05);
         }
         return;
     };
@@ -1741,23 +1741,10 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.walkPhase = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.isJumping = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.shouldScream = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var34: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var36: Int = input5.get(inPos5);
+        this.walkPhase = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isJumping = __ctx.input.get(__ctx.inPos++) != 0;
+        this.shouldScream = __ctx.input.get(__ctx.inPos++) != 0;
+        var var36: Int = __ctx.input.get(__ctx.inPos++);
         if (var36 == 128) {
             var36 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1771,10 +1758,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (fbits & 1 != 0) {
                 bossRushClone = (cast __ctx.getRef(en.mob.boss.Behemoth, en.mob.boss.Behemoth.__clid) : en.mob.boss.Behemoth);
             }
-            var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            __ctx.inPos = inPos6 + 1;
-            var enabled: Bool = input6.get(inPos6) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             this.bossRushModifiers = { bossRushClone: bossRushClone, enabled: enabled };
         }
     }

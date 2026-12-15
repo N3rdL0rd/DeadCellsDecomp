@@ -346,8 +346,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
-        a.dynOnExecute = (__anon_27037).bind(__ClosureCtx_12019.Ctx(this, inf), _);
-        a.dynOnTouchEntity = (__anon_27038).bind(__ClosureCtx_12019.Ctx(this, inf), _);
+        a.dynOnExecute = (arg0: Float) -> __anon_27037(__ClosureCtx_12019.Ctx(this, inf), arg0);
+        a.dynOnTouchEntity = (arg0: Entity) -> __anon_27038(__ClosureCtx_12019.Ctx(this, inf), arg0);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkB");
         var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         w = inf1.radius * 24.0;
@@ -463,8 +463,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var distToTarget: Array<Float> = [0.0];
         var angleToTarget: Array<Float> = [0.0];
         var fxStartY: Array<Float> = [0.0];
-        var spinFeedbackStarted: Array<Dynamic> = [false];
-        var startSpinFeedback: (Void -> Void) = (__anon_27051).bind(__ClosureCtx_12022.Ctx(this, a3, spinFeedbackStarted));
+        var spinFeedbackStarted: Array<Bool> = [false];
+        var startSpinFeedback: (Void -> Void) = () -> __anon_27051(__ClosureCtx_12022.Ctx(this, a3, spinFeedbackStarted));
         a3.dynOnChargeStart = () -> {
         var var9: Float;
         var var1: Array<Dynamic> = spinFeedbackStarted;
@@ -693,7 +693,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this._level.fx.aggressiveTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
         return;
     };
-        s.dynOnChargeComplete = (__anon_27060).bind(__ClosureCtx_12032.Ctx(this, s));
+        s.dynOnChargeComplete = () -> __anon_27060(__ClosureCtx_12032.Ctx(this, s));
     }
 
     public function findSpotInBossRoom(): Void {
@@ -935,7 +935,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     public function nextSkill(): Void {
         this.hitCountOnDash = 0;
         this.currentSkill++;
-        if (this.skillsPattern.length - 1 < this.currentSkill) {
+        if (this.currentSkill > this.skillsPattern.length - 1) {
             this.currentSkill = 0;
         }
     }
@@ -2110,31 +2110,27 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 pfCells.push(x2);
             }
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var53 in 0...dhElementsCount) {
+            for (var53 in 0...(dh.elementsCount)) {
                 if (!dh.all[var53].out) {
                     var57 = dh.all[var53];
                     var57.score += (cast(dh.all[var53].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var70 in 0...dhElementsCount2) {
+            for (var70 in 0...(dh.elementsCount)) {
                 if (!dh.all[var70].out) {
                     var86 = (cast(dh.all[var70].item, Int) : Int) - this.aTarget.cx;
                     var88 = dh.all[var70];
                     var88.score += ((var86 < 0 ? -var86 : var86) < 3 ? -5.0 : 0.0);
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var99 in 0...dhElementsCount3) {
+            for (var99 in 0...(dh.elementsCount)) {
                 if (!dh.all[var99].out) {
                     item2 = cast(dh.all[var99].item, Int);
                     var115 = dh.all[var99];
                     var115.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var133 in 0...dhElementsCount4) {
+            for (var133 in 0...(dh.elementsCount)) {
                 if (!dh.all[var133].out) {
                     var149 = (cast(dh.all[var133].item, Int) : Int) - this.aTarget.cx;
                     var152 = dh.all[var133];
@@ -2274,16 +2270,16 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }, 0, null);
         gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
         if (this.manager.activeAmazon.length == 1) {
-            gc.cm.__add((__anon_27067).bind(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_27067(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
             gc.cm.__add(__anon_27069, 0, "deathAnim");
-            gc.cm.__add((__anon_27070).bind(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_27072).bind(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_27070(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_27072(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
         } else {
             gc.cm.__add(() -> this.checkForBossRushEnrage(), 0, null);
             gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
             gc.cm.__add(__anon_27076, 1300, null);
-            gc.cm.__add((__anon_27077).bind(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_27079).bind(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_27077(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_27079(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
         }
         gc.cm.__add(__anon_27081, 350, null);
         gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
@@ -2659,19 +2655,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var13: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.forcedTp = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.earlyDashPhase = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var34: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var36: Int = input4.get(inPos4);
+        this.forcedTp = __ctx.input.get(__ctx.inPos++) != 0;
+        this.earlyDashPhase = __ctx.input.get(__ctx.inPos++) != 0;
+        var var36: Int = __ctx.input.get(__ctx.inPos++);
         if (var36 == 128) {
             var36 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2681,35 +2667,20 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.targetWallPos = null;
         } else {
             fbits--;
-            var input5: haxe.io.Bytes = __ctx.input;
-            var inPos5: Int = __ctx.inPos;
-            var var45: Int = inPos5;
-            __ctx.inPos = inPos5 + 1;
-            var x: Int = input5.get(inPos5);
+            var x: Int = __ctx.input.get(__ctx.inPos++);
             if (x == 128) {
                 x = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var11: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            var y: Int = input6.get(inPos6);
+            var y: Int = __ctx.input.get(__ctx.inPos++);
             if (y == 128) {
                 y = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.targetWallPos = { x: x, y: y };
         }
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.walking = input7.get(inPos7) != 0;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var72: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var74: Int = input8.get(inPos8);
+        this.walking = __ctx.input.get(__ctx.inPos++) != 0;
+        var var74: Int = __ctx.input.get(__ctx.inPos++);
         if (var74 == 128) {
             var74 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2722,11 +2693,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         this.wallSide = var13;
         this.spotInBossRoom = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var92: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var94: Int = input9.get(inPos9);
+        var var94: Int = __ctx.input.get(__ctx.inPos++);
         if (var94 == 128) {
             var94 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

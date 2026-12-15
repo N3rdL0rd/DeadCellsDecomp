@@ -9,8 +9,31 @@ import ui.LightTip;
 import libs.data.GetText;
 
 class PetMob extends en.Mob {
-    public static var __eclids: Array<Int> = [35936, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.pet.PetMob);
+    public static function find(e: Entity, i: tool.InventItem): en.pet.PetMob {
+        if (e.life <= 0 || e.destroyed) {
+            return null;
+        }
+        var var10: Array<en.pet.PetMob> = pr.Level.inlineL41(e._level.entitiesByClass, 35936);
+        for (se in var10) {
+            if (se.life > 0 && !se.destroyed && se.parent == e && se.item.permanentId == i.permanentId) {
+                return se;
+            }
+        }
+        return null;
+    }
+    public static function findAll(e: Entity, i: tool.InventItem): Array<Dynamic> {
+        if (e.life <= 0 || e.destroyed) {
+            return null;
+        }
+        var array: Array<en.pet.PetMob> = ([] : Array<en.pet.PetMob>);
+        var var12: Array<en.pet.PetMob> = pr.Level.inlineL41(e._level.entitiesByClass, 35936);
+        for (se in var12) {
+            if (se.life > 0 && !se.destroyed && se.parent == e && se.item.permanentId == i.permanentId) {
+                array.push(se);
+            }
+        }
+        return (array.length > 0 ? array : null);
+    }
 
     public var item: tool.InventItem;
     public var _baseInfCache: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -45,12 +68,6 @@ class PetMob extends en.Mob {
         this.needsLongPress = true;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem, maxDuplicates: Int = 0): en.pet.PetMob {
-        var e: en.pet.PetMob = new en.pet.PetMob(lvl, x, y, kind, dmgTier, lifeTier, parent, item, maxDuplicates);
-        e.init();
-        return e;
-    }
-
     public static function tryToBuff(e: Entity, i: tool.InventItem): Null<Bool> {
         var petMobs: Array<en.pet.PetMob> = cast en.pet.PetMob.findAll(e, i);
         if (petMobs == null) {
@@ -66,32 +83,15 @@ class PetMob extends en.Mob {
         return hasBuffed;
     }
 
-    public static function findAll(e: Entity, i: tool.InventItem): Array<Dynamic> {
-        if (e.life <= 0 || e.destroyed) {
-            return null;
-        }
-        var array: Array<en.pet.PetMob> = ([] : Array<en.pet.PetMob>);
-        var var12: Array<en.pet.PetMob> = pr.Level.inlineL41(e._level.entitiesByClass, 35936);
-        for (se in var12) {
-            if (se.life > 0 && !se.destroyed && se.parent == e && se.item.permanentId == i.permanentId) {
-                array.push(se);
-            }
-        }
-        return (array.length > 0 ? array : null);
+    public static function create(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem, maxDuplicates: Int = 0): en.pet.PetMob {
+        var e: en.pet.PetMob = new en.pet.PetMob(lvl, x, y, kind, dmgTier, lifeTier, parent, item, maxDuplicates);
+        e.init();
+        return e;
     }
 
-    public static function find(e: Entity, i: tool.InventItem): en.pet.PetMob {
-        if (e.life <= 0 || e.destroyed) {
-            return null;
-        }
-        var var10: Array<en.pet.PetMob> = pr.Level.inlineL41(e._level.entitiesByClass, 35936);
-        for (se in var10) {
-            if (se.life > 0 && !se.destroyed && se.parent == e && se.item.permanentId == i.permanentId) {
-                return se;
-            }
-        }
-        return null;
-    }
+    public static var __eclids: Array<Int> = [35936, 32068, 38538];
+
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.pet.PetMob);
 
     public function getDepopSound(): hxd.res.Sound {
         return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound) : hxd.res.Sound);
@@ -1526,26 +1526,15 @@ class PetMob extends en.Mob {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var18: Int = input2.get(inPos2);
+        var var18: Int = __ctx.input.get(__ctx.inPos++);
         if (var18 == 128) {
             var18 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.followDistance = var18;
         this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.canBePet = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var35: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var37: Int = input4.get(inPos4);
+        this.canBePet = __ctx.input.get(__ctx.inPos++) != 0;
+        var var37: Int = __ctx.input.get(__ctx.inPos++);
         if (var37 == 128) {
             var37 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

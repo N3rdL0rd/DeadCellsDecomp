@@ -95,7 +95,7 @@ class BonePillar extends en.Mob {
         atk.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnExecute = (__anon_27558).bind(__ClosureCtx_12498.Ctx(inf, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27558(__ClosureCtx_12498.Ctx(inf, this), __lam0);
         atk.dynNeedFacing = () -> false;
     }
 

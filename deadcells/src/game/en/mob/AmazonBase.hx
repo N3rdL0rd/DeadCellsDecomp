@@ -177,7 +177,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var var10: { var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; } = { inner: glowInnerColor2, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FLASK_GLOW_KEY };
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -185,10 +184,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var var14: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(2);
-            var14[0] = cast var10;
-            var14[1] = cast { inner: glowInnerColor3, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var14);
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor2, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FLASK_GLOW_KEY }, { inner: glowInnerColor3, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
             super.setGlowDatas(colorsData, null);
         }
     }
@@ -555,8 +551,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         if (!far) {
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var139 in 0...dhElementsCount) {
+            for (var139 in 0...(dh.elementsCount)) {
                 if (!dh.all[var139].out) {
                     var146 = dh.all[var139];
                     score2 = var146.score;
@@ -580,8 +575,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
         } else {
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var195 in 0...dhElementsCount2) {
+            for (var195 in 0...(dh.elementsCount)) {
                 if (!dh.all[var195].out) {
                     var203 = dh.all[var195];
                     score3 = var203.score;
@@ -606,8 +600,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
         }
         if (close) {
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var263 in 0...dhElementsCount3) {
+            for (var263 in 0...(dh.elementsCount)) {
                 if (!dh.all[var263].out) {
                     var271 = dh.all[var263];
                     score4 = var271.score;
@@ -679,8 +672,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var443 in 0...dhElementsCount5) {
+        for (var443 in 0...(dh.elementsCount)) {
             if (!dh.all[var443].out) {
                 item6 = dh.all[var443].item;
                 if (this._level == null) {
@@ -694,8 +686,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
         }
         if (far == false) {
-            var dhElementsCount6: Int = dh.elementsCount;
-            for (var482 in 0...dhElementsCount6) {
+            for (var482 in 0...(dh.elementsCount)) {
                 if (!dh.all[var482].out && (function(pt: tool.CPoint): Bool {
         var var6: LevelMap;
         var mArray: Array<Dynamic>;
@@ -730,8 +721,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     dh.all[var482].out = true;
                 }
             }
-            var dhElementsCount7: Int = dh.elementsCount;
-            for (var505 in 0...dhElementsCount7) {
+            for (var505 in 0...(dh.elementsCount)) {
                 if (!dh.all[var505].out) {
                     var514 = dh.all[var505];
                     var514.score += (function(pt: tool.CPoint): Float {
@@ -784,8 +774,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     })(dh.all[var505].item);
                 }
             }
-            var dhElementsCount8: Int = dh.elementsCount;
-            for (var529 in 0...dhElementsCount8) {
+            for (var529 in 0...(dh.elementsCount)) {
                 if (!dh.all[var529].out && (function(pt: tool.CPoint): Bool {
         var var3: LevelMap;
         var ptCx: Int;
@@ -816,8 +805,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
         } else {
-            var dhElementsCount9: Int = dh.elementsCount;
-            for (var553 in 0...dhElementsCount9) {
+            for (var553 in 0...(dh.elementsCount)) {
                 if (!dh.all[var553].out && (function(pt: tool.CPoint): Bool {
         var var3: LevelMap;
         var ptCx: Int;
@@ -850,8 +838,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        var dhElementsCount10: Int = dh.elementsCount;
-        for (var577 in 0...dhElementsCount10) {
+        for (var577 in 0...(dh.elementsCount)) {
             if (!dh.all[var577].out && (function(pt: tool.CPoint): Bool {
         var var3: LevelMap;
         var ptCx: Int;
@@ -1049,31 +1036,27 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var142 in 0...dhElementsCount) {
+            for (var142 in 0...(dh.elementsCount)) {
                 if (!dh.all[var142].out) {
                     var149 = dh.all[var142];
                     var149.score += (cast(dh.all[var142].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var163 in 0...dhElementsCount2) {
+            for (var163 in 0...(dh.elementsCount)) {
                 if (!dh.all[var163].out) {
                     var178 = (cast(dh.all[var163].item, Int) : Int) - this.aTarget.cx;
                     var181 = dh.all[var163];
                     var181.score += ((var178 < 0 ? -var178 : var178) < 3 ? -10.0 : 0.0);
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var192 in 0...dhElementsCount3) {
+            for (var192 in 0...(dh.elementsCount)) {
                 if (!dh.all[var192].out) {
                     item2 = cast(dh.all[var192].item, Int);
                     var207 = dh.all[var192];
                     var207.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var225 in 0...dhElementsCount4) {
+            for (var225 in 0...(dh.elementsCount)) {
                 if (!dh.all[var225].out) {
                     item3 = cast(dh.all[var225].item, Int);
                     if (closeCombatServant) {
@@ -1088,8 +1071,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
             this.checkSisters(true);
-            var dhElementsCount5: Int = dh.elementsCount;
-            for (var261 in 0...dhElementsCount5) {
+            for (var261 in 0...(dh.elementsCount)) {
                 if (!dh.all[var261].out && (function(x: Int): Bool {
         var var3: LevelMap;
         var walkY2: Int;
@@ -2390,99 +2372,37 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.tpAwayFromHeroBool = input2.get(inPos2) != 0;
+        this.tpAwayFromHeroBool = __ctx.input.get(__ctx.inPos++) != 0;
         this.manager = (cast __ctx.getRef(en.AmazonManager, en.AmazonManager.__clid) : en.AmazonManager);
         this.teleportTo = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.spinning = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.dashPhase = input4.get(inPos4) != 0;
+        this.spinning = __ctx.input.get(__ctx.inPos++) != 0;
+        this.dashPhase = __ctx.input.get(__ctx.inPos++) != 0;
         this.currentBossRoom = (cast __ctx.getRef(Room, Room.__clid) : Room);
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.playingDelayTpAction = input5.get(inPos5) != 0;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.didTriggerDoor = input6.get(inPos6) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.inFirstBossFight = input7.get(inPos7) != 0;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.inSecondBossFight = input8.get(inPos8) != 0;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.inThirdBossFight = input9.get(inPos9) != 0;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        __ctx.inPos = inPos10 + 1;
-        this.didIntroduce = input10.get(inPos10) != 0;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        __ctx.inPos = inPos11 + 1;
-        this.nextIsTPBool = input11.get(inPos11) != 0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        __ctx.inPos = inPos12 + 1;
-        this.endBossFightBool = input12.get(inPos12) != 0;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.onWall = input13.get(inPos13) != 0;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
-        this.hasFight = input14.get(inPos14) != 0;
+        this.playingDelayTpAction = __ctx.input.get(__ctx.inPos++) != 0;
+        this.didTriggerDoor = __ctx.input.get(__ctx.inPos++) != 0;
+        this.inFirstBossFight = __ctx.input.get(__ctx.inPos++) != 0;
+        this.inSecondBossFight = __ctx.input.get(__ctx.inPos++) != 0;
+        this.inThirdBossFight = __ctx.input.get(__ctx.inPos++) != 0;
+        this.didIntroduce = __ctx.input.get(__ctx.inPos++) != 0;
+        this.nextIsTPBool = __ctx.input.get(__ctx.inPos++) != 0;
+        this.endBossFightBool = __ctx.input.get(__ctx.inPos++) != 0;
+        this.onWall = __ctx.input.get(__ctx.inPos++) != 0;
+        this.hasFight = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.waitTimeDesync = float;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var122: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var124: Int = input15.get(inPos15);
+        var var124: Int = __ctx.input.get(__ctx.inPos++);
         if (var124 == 128) {
             var124 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.currentSkill = var124;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        __ctx.inPos = inPos16 + 1;
-        this.invicibleOutsideBossRoom = input16.get(inPos16) != 0;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        __ctx.inPos = inPos17 + 1;
-        this.hasDotsResistance = input17.get(inPos17) != 0;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        __ctx.inPos = inPos18 + 1;
-        this.fledChase = input18.get(inPos18) != 0;
-        var input19: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        __ctx.inPos = inPos19 + 1;
-        this.playingPotionAnim = input19.get(inPos19) != 0;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        __ctx.inPos = inPos20 + 1;
-        this.playingDeathAnim = input20.get(inPos20) != 0;
-        var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        var var168: Int = inPos21;
-        __ctx.inPos = inPos21 + 1;
-        var var170: Int = input21.get(inPos21);
+        this.invicibleOutsideBossRoom = __ctx.input.get(__ctx.inPos++) != 0;
+        this.hasDotsResistance = __ctx.input.get(__ctx.inPos++) != 0;
+        this.fledChase = __ctx.input.get(__ctx.inPos++) != 0;
+        this.playingPotionAnim = __ctx.input.get(__ctx.inPos++) != 0;
+        this.playingDeathAnim = __ctx.input.get(__ctx.inPos++) != 0;
+        var var170: Int = __ctx.input.get(__ctx.inPos++);
         if (var170 == 128) {
             var170 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2492,14 +2412,8 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             this.bossRushModifiers = null;
         } else {
             fbits--;
-            var input22: haxe.io.Bytes = __ctx.input;
-            var inPos22: Int = __ctx.inPos;
-            __ctx.inPos = inPos22 + 1;
-            var enabled: Bool = input22.get(inPos22) != 0;
-            var input23: haxe.io.Bytes = __ctx.input;
-            var inPos23: Int = __ctx.inPos;
-            __ctx.inPos = inPos23 + 1;
-            var modifiersEnabled: Bool = input23.get(inPos23) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var modifiersEnabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             this.bossRushModifiers = { enabled: enabled, modifiersEnabled: modifiersEnabled };
         }
     }

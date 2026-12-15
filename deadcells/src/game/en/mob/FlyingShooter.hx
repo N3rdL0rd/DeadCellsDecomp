@@ -105,7 +105,7 @@ class FlyingShooter extends en.Mob {
         atk.dynOnAttackAnim = () -> this.lookAt(this.aTarget);
         atk.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 16711680);
         atk.dynOnAnnounce = __anon_27945;
-        atk.dynOnExecute = (__anon_27946).bind(__ClosureCtx_13024.Ctx(inf, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27946(__ClosureCtx_13024.Ctx(inf, this), __lam0);
     }
 
     public override function inDetectArea(e: Entity): Bool {
@@ -326,8 +326,7 @@ class FlyingShooter extends en.Mob {
             }
             var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.aTarget.cx, this.aTarget.cy, 12);
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var206 in 0...dhElementsCount) {
+            for (var206 in 0...(dh.elementsCount)) {
                 if (!dh.all[var206].out) {
                     item2 = dh.all[var206].item;
                     if (this._level == null) {
@@ -377,24 +376,21 @@ class FlyingShooter extends en.Mob {
                     dh.all[var206].out = true;
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var321 in 0...dhElementsCount2) {
+            for (var321 in 0...(dh.elementsCount)) {
                 if (!dh.all[var321].out) {
                     dh.all[var321].item;
                     var337 = dh.all[var321];
                     var337.score += Math.random() * 3.0;
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var347 in 0...dhElementsCount3) {
+            for (var347 in 0...(dh.elementsCount)) {
                 if (!dh.all[var347].out) {
                     item3 = dh.all[var347].item;
                     var363 = dh.all[var347];
                     var363.score += (this.aTarget.sightCheckCase(item3.x, item3.y, false, null) ? 4.0 : 0.0);
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var375 in 0...dhElementsCount4) {
+            for (var375 in 0...(dh.elementsCount)) {
                 if (!dh.all[var375].out) {
                     item4 = dh.all[var375].item;
                     aTarget6 = this.aTarget;
@@ -406,8 +402,7 @@ class FlyingShooter extends en.Mob {
                     var412.score += (Math.sqrt((var393 - var405) * (var393 - var405) + (var401 - var409) * (var401 - var409)) <= 6.0 ? -10.0 : 0.0);
                 }
             }
-            var dhElementsCount5: Int = dh.elementsCount;
-            for (var429 in 0...dhElementsCount5) {
+            for (var429 in 0...(dh.elementsCount)) {
                 if (!dh.all[var429].out) {
                     var438 = dh.all[var429];
                     score2 = var438.score;

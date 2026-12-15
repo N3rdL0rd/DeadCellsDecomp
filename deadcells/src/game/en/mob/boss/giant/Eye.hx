@@ -487,20 +487,11 @@ class Eye extends en.Mob {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.giant = (cast __ctx.getRef(en.mob.boss.Giant, en.mob.boss.Giant.__clid) : en.mob.boss.Giant);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.poppedOut = input2.get(inPos2) != 0;
+        this.poppedOut = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.stableTime = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.poppingIn = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.right = input4.get(inPos4) != 0;
+        this.poppingIn = __ctx.input.get(__ctx.inPos++) != 0;
+        this.right = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

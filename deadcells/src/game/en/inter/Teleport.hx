@@ -1683,17 +1683,8 @@ class Teleport extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.opened = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.revealed = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.broken = input4.get(inPos4) != 0;
+        this.opened = __ctx.input.get(__ctx.inPos++) != 0;
+        this.revealed = __ctx.input.get(__ctx.inPos++) != 0;
+        this.broken = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

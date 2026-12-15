@@ -65,9 +65,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         if (this.superCharges >= 3) {
             return this.superCharges;
         }
-        var var5: Int = this.superCharges + 1;
-        this.superCharges = var5;
-        return var5;
+        return ++this.superCharges;
     }
 
     public override function canChoose(): Bool {
@@ -356,7 +354,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         var239 = false;
                     }
                     if (var239) {
-                        var47 = (__anon_30279).bind(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cx + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
+                        var47 = () -> __anon_30279(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cx + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                         this.delayer.addS(null, var47, d * 0.05);
                     } else {
                         keepGoing = true;
@@ -455,7 +453,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                             var120 = false;
                         }
                         if (var120) {
-                            var31 = (__anon_30280).bind(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
+                            var31 = () -> __anon_30280(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                             this.delayer.addS(null, var31, d * 0.05);
                         } else {
                             keepLeft = false;
@@ -483,7 +481,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                             var187 = false;
                         }
                         if (var187) {
-                            var206 = (__anon_30281).bind(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
+                            var206 = () -> __anon_30281(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                             this.delayer.addS(null, var206, d * 0.05);
                         } else {
                             keepRight = true;
@@ -1021,21 +1019,13 @@ class Hand extends en.mob.boss.giant.HandBase {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var9: Int = input2.get(inPos2);
+        var var9: Int = __ctx.input.get(__ctx.inPos++);
         if (var9 == 128) {
             var9 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.superCharges = var9;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var18: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var20: Int = input3.get(inPos3);
+        var var20: Int = __ctx.input.get(__ctx.inPos++);
         if (var20 == 128) {
             var20 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

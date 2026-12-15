@@ -470,20 +470,13 @@ class DookuManager extends Entity {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var17: Int = input2.get(inPos2);
+        var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
             var17 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.phase = var17;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.noDamage = input3.get(inPos3) != 0;
+        this.noDamage = __ctx.input.get(__ctx.inPos++) != 0;
         this.fe = (cast __ctx.getRef(en.FocusEntity, en.FocusEntity.__clid) : en.FocusEntity);
     }
 

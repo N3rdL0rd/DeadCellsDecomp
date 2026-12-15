@@ -618,42 +618,26 @@ class GardenerSickleBullet extends en.Bullet {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var16: Int = input2.get(inPos2);
+        var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.rotDir = var16;
         this.otherSickle = (cast __ctx.getRef(en.bu.GardenerSickleBullet, en.bu.GardenerSickleBullet.__clid) : en.bu.GardenerSickleBullet);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var26: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var28: Int = input3.get(inPos3);
+        var var28: Int = __ctx.input.get(__ctx.inPos++);
         if (var28 == 128) {
             var28 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.deathCount = var28;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var37: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var39: Int = input4.get(inPos4);
+        var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.hitCount = var39;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var48: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var50: Int = input5.get(inPos5);
+        var var50: Int = __ctx.input.get(__ctx.inPos++);
         if (var50 == 128) {
             var50 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

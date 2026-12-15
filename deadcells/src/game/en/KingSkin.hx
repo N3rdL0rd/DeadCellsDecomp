@@ -781,11 +781,7 @@ class KingSkin extends Entity {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.runSpd = float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var12: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var14: Int = input2.get(inPos2);
+        var var14: Int = __ctx.input.get(__ctx.inPos++);
         if (var14 == 128) {
             var14 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

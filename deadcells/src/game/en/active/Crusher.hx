@@ -6,8 +6,12 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 
 class Crusher extends en.Active {
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.Crusher {
+        var e: en.active.Crusher = new en.active.Crusher(h, cx, cy, i);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [63447, 30318, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.Crusher);
 
     public var maxUses: Int;
 
@@ -59,11 +63,7 @@ class Crusher extends en.Active {
         this.maxUses = Std.int(cast(var8.props.uses, Int));
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.Crusher {
-        var e: en.active.Crusher = new en.active.Crusher(h, cx, cy, i);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.Crusher);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -1378,11 +1378,7 @@ class Crusher extends en.Active {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var8: Int = input2.get(inPos2);
+        var var8: Int = __ctx.input.get(__ctx.inPos++);
         if (var8 == 128) {
             var8 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

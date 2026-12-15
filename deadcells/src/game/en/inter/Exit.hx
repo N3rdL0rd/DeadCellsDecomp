@@ -1069,11 +1069,7 @@ class Exit extends en.Interactive {
         var v0: String;
         var var8: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var12: Int = input2.get(inPos2);
+        var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1085,11 +1081,7 @@ class Exit extends en.Interactive {
             __ctx.inPos += var12 - 1;
         }
         this.destLevel = v0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var27: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var29: Int = input3.get(inPos3);
+        var var29: Int = __ctx.input.get(__ctx.inPos++);
         if (var29 == 128) {
             var29 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1101,9 +1093,6 @@ class Exit extends en.Interactive {
             __ctx.inPos += var29 - 1;
         }
         this.destName = var8;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.locked = input4.get(inPos4) != 0;
+        this.locked = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

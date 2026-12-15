@@ -7188,32 +7188,27 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.heavyMobDeath(this, 6785688);
         en.BodyPart.fromEntity(this, [5669022], 1.0, null, null, null, null, null, null);
         en.BodyPart.fromEntity(this, [5669022], 1.0, null, null, null, null, null, null);
-        var mushesSideLength: Int = this.mushesSide.length;
-        for (i in 0...mushesSideLength) {
+        for (i in 0...(this.mushesSide.length)) {
             if (this.mushesSide[i] != null) {
                 this.mushesSide[i].kill();
             }
         }
-        var mushesLength: Int = this.mushes.length;
-        for (i in 0...mushesLength) {
+        for (i in 0...(this.mushes.length)) {
             if (this.mushes[i] != null) {
                 this.mushes[i].kill();
             }
         }
-        var mobsLength: Int = this.mobs.length;
-        for (i in 0...mobsLength) {
+        for (i in 0...(this.mobs.length)) {
             if (this.mobs[i] != null) {
                 this.mobs[i].kill();
             }
         }
-        var sicklesArLength: Int = this.sicklesAr.length;
-        for (i in 0...sicklesArLength) {
+        for (i in 0...(this.sicklesAr.length)) {
             if (this.sicklesAr[i] != null) {
                 this.sicklesAr[i].kill();
             }
         }
-        var seedsLength: Int = this.seeds.length;
-        for (i in 0...seedsLength) {
+        for (i in 0...(this.seeds.length)) {
             if (this.seeds[i] != null) {
                 this.seeds[i].kill();
             }
@@ -7566,8 +7561,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
                 }
             }
-            gc.cm.__add((__anon_29538).bind(__ClosureCtx_14867.Ctx(gc, this)), 0, null);
-            gc.cm.__add((__anon_29540).bind(__ClosureCtx_14867.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_29538(__ClosureCtx_14867.Ctx(gc, this)), 0, null);
+            gc.cm.__add(() -> __anon_29540(__ClosureCtx_14867.Ctx(gc, this)), 0, null);
             gc.cm.__add(__anon_29542, 2000, null);
             gc.cm.__add(() -> this.kill(), 0, null);
             gc.cm.__add(() -> gc.destroyed = true, 0, null);
@@ -8430,69 +8425,39 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.lastAction = __e;
         var __e1: en.mob.boss.Phase = hxbit.enumSer.Macros.En_mob_boss_Phase.doUnserialize(__ctx);
         this.phaseName = __e1;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var7: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var41: Int = input2.get(inPos2);
+        var var41: Int = __ctx.input.get(__ctx.inPos++);
         if (var41 == 128) {
             var41 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.phase = var41;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.walkPhase = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.isJumping = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var63: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var65: Int = input5.get(inPos5);
+        this.walkPhase = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isJumping = __ctx.input.get(__ctx.inPos++) != 0;
+        var var65: Int = __ctx.input.get(__ctx.inPos++);
         if (var65 == 128) {
             var65 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.shortRangeMax = var65;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var74: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var76: Int = input6.get(inPos6);
+        var var76: Int = __ctx.input.get(__ctx.inPos++);
         if (var76 == 128) {
             var76 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.midRangeMin = var76;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var85: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var87: Int = input7.get(inPos7);
+        var var87: Int = __ctx.input.get(__ctx.inPos++);
         if (var87 == 128) {
             var87 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.midRangeMax = var87;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var96: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var98: Int = input8.get(inPos8);
+        var var98: Int = __ctx.input.get(__ctx.inPos++);
         if (var98 == 128) {
             var98 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.rangeDash = var98;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var107: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var109: Int = input9.get(inPos9);
+        var var109: Int = __ctx.input.get(__ctx.inPos++);
         if (var109 == 128) {
             var109 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8501,21 +8466,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.maxSpeed = float;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var123: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var125: Int = input10.get(inPos10);
+        var var125: Int = __ctx.input.get(__ctx.inPos++);
         if (var125 == 128) {
             var125 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.currentNbLoop = var125;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var134: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var136: Int = input11.get(inPos11);
+        var var136: Int = __ctx.input.get(__ctx.inPos++);
         if (var136 == 128) {
             var136 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8524,111 +8481,67 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.curActionTimeF = float2;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var150: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var152: Int = input12.get(inPos12);
+        var var152: Int = __ctx.input.get(__ctx.inPos++);
         if (var152 == 128) {
             var152 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.nbBounce = var152;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        var var161: Int = inPos13;
-        __ctx.inPos = inPos13 + 1;
-        var var163: Int = input13.get(inPos13);
+        var var163: Int = __ctx.input.get(__ctx.inPos++);
         if (var163 == 128) {
             var163 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.hoeLoop = var163;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var172: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        var var174: Int = input14.get(inPos14);
+        var var174: Int = __ctx.input.get(__ctx.inPos++);
         if (var174 == 128) {
             var174 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.forkLoop = var174;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var183: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var185: Int = input15.get(inPos15);
+        var var185: Int = __ctx.input.get(__ctx.inPos++);
         if (var185 == 128) {
             var185 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.sicklesLoop = var185;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var194: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var196: Int = input16.get(inPos16);
+        var var196: Int = __ctx.input.get(__ctx.inPos++);
         if (var196 == 128) {
             var196 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.shovelLoop = var196;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var205: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var207: Int = input17.get(inPos17);
+        var var207: Int = __ctx.input.get(__ctx.inPos++);
         if (var207 == 128) {
             var207 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.mainRoomCenterX = var207;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        var var216: Int = inPos18;
-        __ctx.inPos = inPos18 + 1;
-        var var218: Int = input18.get(inPos18);
+        var var218: Int = __ctx.input.get(__ctx.inPos++);
         if (var218 == 128) {
             var218 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.mainRoomLeftX = var218;
-        var input19: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        var var227: Int = inPos19;
-        __ctx.inPos = inPos19 + 1;
-        var var229: Int = input19.get(inPos19);
+        var var229: Int = __ctx.input.get(__ctx.inPos++);
         if (var229 == 128) {
             var229 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.mainRoomRightX = var229;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        var var238: Int = inPos20;
-        __ctx.inPos = inPos20 + 1;
-        var var240: Int = input20.get(inPos20);
+        var var240: Int = __ctx.input.get(__ctx.inPos++);
         if (var240 == 128) {
             var240 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.roomOffsetX = var240;
-        var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        var var249: Int = inPos21;
-        __ctx.inPos = inPos21 + 1;
-        var var251: Int = input21.get(inPos21);
+        var var251: Int = __ctx.input.get(__ctx.inPos++);
         if (var251 == 128) {
             var251 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.roomOffsetY = var251;
-        var input22: haxe.io.Bytes = __ctx.input;
-        var inPos22: Int = __ctx.inPos;
-        var var260: Int = inPos22;
-        __ctx.inPos = inPos22 + 1;
-        var var262: Int = input22.get(inPos22);
+        var var262: Int = __ctx.input.get(__ctx.inPos++);
         if (var262 == 128) {
             var262 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8640,11 +8553,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.initialTimer = float4;
-        var input23: haxe.io.Bytes = __ctx.input;
-        var inPos23: Int = __ctx.inPos;
-        var var281: Int = inPos23;
-        __ctx.inPos = inPos23 + 1;
-        var var283: Int = input23.get(inPos23);
+        var var283: Int = __ctx.input.get(__ctx.inPos++);
         if (var283 == 128) {
             var283 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8654,31 +8563,15 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bossRushModifiers = null;
         } else {
             fbits--;
-            var input24: haxe.io.Bytes = __ctx.input;
-            var inPos24: Int = __ctx.inPos;
-            __ctx.inPos = inPos24 + 1;
-            var enabled: Bool = input24.get(inPos24) != 0;
-            var input25: haxe.io.Bytes = __ctx.input;
-            var inPos25: Int = __ctx.inPos;
-            var var298: Int = inPos25;
-            __ctx.inPos = inPos25 + 1;
-            var moreSeeds: Int = input25.get(inPos25);
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var moreSeeds: Int = __ctx.input.get(__ctx.inPos++);
             if (moreSeeds == 128) {
                 moreSeeds = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input26: haxe.io.Bytes = __ctx.input;
-            var inPos26: Int = __ctx.inPos;
-            __ctx.inPos = inPos26 + 1;
-            var sicklesOnEveryAttack: Bool = input26.get(inPos26) != 0;
-            var input27: haxe.io.Bytes = __ctx.input;
-            var inPos27: Int = __ctx.inPos;
-            __ctx.inPos = inPos27 + 1;
-            var spawnPitcher: Bool = input27.get(inPos27) != 0;
-            var input28: haxe.io.Bytes = __ctx.input;
-            var inPos28: Int = __ctx.inPos;
-            __ctx.inPos = inPos28 + 1;
-            var spawnSpiker: Bool = input28.get(inPos28) != 0;
+            var sicklesOnEveryAttack: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var spawnPitcher: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var spawnSpiker: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             this.bossRushModifiers = { enabled: enabled, moreSeeds: moreSeeds, sicklesOnEveryAttack: sicklesOnEveryAttack, spawnPitcher: spawnPitcher, spawnSpiker: spawnSpiker };
         }
     }

@@ -512,28 +512,15 @@ class RunicZDoor extends en.inter.ZDoor {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isArrival = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.isOpen = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var20: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var22: Int = input4.get(inPos4);
+        this.isArrival = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
+        var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.neededRunes = var22;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.isSealed = input5.get(inPos5) != 0;
+        this.isSealed = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

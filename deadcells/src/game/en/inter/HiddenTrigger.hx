@@ -2995,15 +2995,8 @@ class HiddenTrigger extends en.Interactive {
         var var14: String;
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.used = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var28: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var30: Int = input3.get(inPos3);
+        this.used = __ctx.input.get(__ctx.inPos++) != 0;
+        var var30: Int = __ctx.input.get(__ctx.inPos++);
         if (var30 == 128) {
             var30 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3023,11 +3016,7 @@ class HiddenTrigger extends en.Interactive {
             __ctx.inPos += 4;
             this.r = { h: h, w: w, x: x, y: y };
         }
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var60: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var62: Int = input4.get(inPos4);
+        var var62: Int = __ctx.input.get(__ctx.inPos++);
         if (var62 == 128) {
             var62 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3039,11 +3028,7 @@ class HiddenTrigger extends en.Interactive {
             __ctx.inPos += var62 - 1;
         }
         this.genericEventId = var14;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var79: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var81: Int = input5.get(inPos5);
+        var var81: Int = __ctx.input.get(__ctx.inPos++);
         if (var81 == 128) {
             var81 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

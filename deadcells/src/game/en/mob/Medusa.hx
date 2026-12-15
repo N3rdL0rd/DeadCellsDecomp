@@ -552,7 +552,7 @@ class Medusa extends en.mob.Boss {
         this.updateSightCone();
         return;
     };
-        atk.dynOnAttackAnim = (__anon_28247).bind(__ClosureCtx_13432.Ctx(inf, atk, this));
+        atk.dynOnAttackAnim = () -> __anon_28247(__ClosureCtx_13432.Ctx(inf, atk, this));
         atk.dynOnExecute = (this_) -> {
         var cdInst: tool.Cooldown.CdInst;
         this._level.lDisp.tgSmoke.alpha = 1.0;
@@ -673,7 +673,7 @@ class Medusa extends en.mob.Boss {
     };
         atk1.dynOnTouchEntity = (inf) -> {
         var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        atkData.onHit = (__anon_28255).bind(__ClosureCtx_13441.Ctx(this, inf1, atkData), _, _);
+        atkData.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_28255(__ClosureCtx_13441.Ctx(this, inf1, atkData), __lam0, __lam1);
         tool.atk.AttackUtils.hit(atkData, inf);
         return;
     };
@@ -760,7 +760,7 @@ class Medusa extends en.mob.Boss {
     };
         atk2.dynOnTouchEntity = (inf) -> {
         var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
-        atkData.onHit = (__anon_28260).bind(__ClosureCtx_13441.Ctx(this, inf2, atkData), _, _);
+        atkData.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_28260(__ClosureCtx_13441.Ctx(this, inf2, atkData), __lam0, __lam1);
         tool.atk.AttackUtils.hit(atkData, inf);
         return;
     };
@@ -1288,10 +1288,10 @@ class Medusa extends en.mob.Boss {
         this.isPlayingDeathAnim = true;
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add((__anon_28271).bind(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
+        gc.cm.__add(() -> __anon_28271(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
         gc.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_medusa_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
-        gc.cm.__add((__anon_28274).bind(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
-        gc.cm.__add((__anon_28276).bind(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
+        gc.cm.__add(() -> __anon_28274(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
+        gc.cm.__add(() -> __anon_28276(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
         gc.cm.__add(__anon_28278, 0, "anim");
         gc.cm.__add(__anon_28279, 500, null);
         gc.cm.__add(() -> this.isPlayingDeathAnim = false, 0, null);
@@ -1405,10 +1405,7 @@ class Medusa extends en.mob.Boss {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isPlayingDeathAnim = input2.get(inPos2) != 0;
+        this.isPlayingDeathAnim = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

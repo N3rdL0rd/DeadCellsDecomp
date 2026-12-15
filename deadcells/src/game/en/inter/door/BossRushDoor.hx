@@ -670,11 +670,7 @@ class BossRushDoor extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var14: Int = input2.get(inPos2);
+        var var14: Int = __ctx.input.get(__ctx.inPos++);
         if (var14 == 128) {
             var14 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -686,20 +682,13 @@ class BossRushDoor extends en.Interactive {
             __ctx.inPos += var14 - 1;
         }
         this.bossRushType = var8;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var29: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var31: Int = input3.get(inPos3);
+        var var31: Int = __ctx.input.get(__ctx.inPos++);
         if (var31 == 128) {
             var31 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.typeIdx = var31;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.locked = input4.get(inPos4) != 0;
+        this.locked = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.lockFactor = float;

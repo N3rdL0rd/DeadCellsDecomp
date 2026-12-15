@@ -503,12 +503,12 @@ class Duelist extends en.Mob {
         }
         return false;
     };
-        this.dashBehindAtk.dynOnExecute = (__anon_27842).bind(__ClosureCtx_12877.Ctx(this, distBehind), _);
+        this.dashBehindAtk.dynOnExecute = (__lam0: Float) -> __anon_27842(__ClosureCtx_12877.Ctx(this, distBehind), __lam0);
         var fxs: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         fxs.set("thrust1", "fxDuelistAtkA/fxDuelistAtkA");
         fxs.set("thrust2", "fxDuelistAtkB/fxDuelistAtkB");
         fxs.set("thrust3", "fxDuelistAtkB/fxDuelistAtkB");
-        var initThrust: ((String, String) -> ((Float) -> Void)) = (__anon_27843).bind(__ClosureCtx_12888.Ctx(this, fxs), _, _);
+        var initThrust: ((String, String) -> ((Float) -> Void)) = (__lam0: String, __lam1: String) -> __anon_27843(__ClosureCtx_12888.Ctx(this, fxs), __lam0, __lam1);
         initThrust("thrust1", "thrust2");
         initThrust("thrust2", "thrust3");
         initThrust("thrust3", null);
@@ -918,7 +918,7 @@ class Duelist extends en.Mob {
         }
         return;
     };
-        atk.dynOnTouchEntity = (__anon_27847).bind(__ClosureCtx_12886.Ctx((switch (arg0) { case __ClosureCtx_12888.Ctx(__param, _): __param; }), inf), _);
+        atk.dynOnTouchEntity = (__lam0: Entity) -> __anon_27847(__ClosureCtx_12886.Ctx((switch (arg0) { case __ClosureCtx_12888.Ctx(__param, _): __param; }), inf), __lam0);
         var var19: ((Float) -> Void) = function(fxs: Float) {
         (switch (arg0) { case __ClosureCtx_12888.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (arg0) { case __ClosureCtx_12888.Ctx(__param, _): __param; }).resetQueuedOldSkill();

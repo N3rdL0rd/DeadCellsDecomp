@@ -609,25 +609,14 @@ class PerkMaster extends en.inter.Npc {
         var get2: Int;
         var v0: Bool;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var19: Int = input2.get(inPos2);
+        var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.speechId = var19;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.inBag = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var34: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var36: Int = input4.get(inPos4);
+        this.inBag = __ctx.input.get(__ctx.inPos++) != 0;
+        var var36: Int = __ctx.input.get(__ctx.inPos++);
         if (var36 == 128) {
             var36 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -642,11 +631,7 @@ class PerkMaster extends en.inter.Npc {
                 if (var43 <= 0) {
                     break;
                 }
-                input5 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var47 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                var49 = input5.get(inPos5);
+                var49 = __ctx.input.get(__ctx.inPos++);
                 if (var49 == 128) {
                     var49 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -657,21 +642,13 @@ class PerkMaster extends en.inter.Npc {
                     k0 = __ctx.input.getString(__ctx.inPos, var49 - 1, null);
                     __ctx.inPos += var49 - 1;
                 }
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var64 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                get2 = input6.get(inPos6);
+                get2 = __ctx.input.get(__ctx.inPos++);
                 v0 = get2 != 0;
                 var10.set(k0, v0);
             }
         }
         this.perkAllowBypass = var10;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var70: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var72: Int = input7.get(inPos7);
+        var var72: Int = __ctx.input.get(__ctx.inPos++);
         if (var72 == 128) {
             var72 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

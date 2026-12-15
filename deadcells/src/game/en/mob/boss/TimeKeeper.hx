@@ -548,7 +548,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.shurikenShootAttk.playReleaseSfx(null, null, false, 0.0, null);
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
     };
-        this.shurikenShootAttk.dynOnExecute = (__anon_29985).bind(__ClosureCtx_15191.Ctx(inf, ang, this), _);
+        this.shurikenShootAttk.dynOnExecute = (__lam0: Float) -> __anon_29985(__ClosureCtx_15191.Ctx(inf, ang, this), __lam0);
         this.frontArea = new tool.Area(super.getOldSkillInfos("front").radius * 24.0, null);
         this.frontArea.setRelativePos(this, this.frontArea.widPx / 24.0 * 24.0 * 0.5, 0.0);
         this.symFrontArea = new tool.Area(super.getOldSkillInfos("front").radius * 24.0, null);
@@ -710,7 +710,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpRadiusAttk.dynOnExecute(r);
     };
         inf = super.getOldSkillInfos("front");
-        var announced: Array<Dynamic> = [false];
+        var announced: Array<Bool> = [false];
         this.frontAttk = super.createOldSkill("front", null);
         this.frontAttk.setTimers(inf.charge, this.adaptCDDuration(inf.coolDown), null);
         this.frontAttk.hitFrame = inf.hitFrame;
@@ -743,7 +743,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.frontAttk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.frontAttk.dynOnCharging = (__anon_29995).bind(__ClosureCtx_15196.Ctx(this, announced), _);
+        this.frontAttk.dynOnCharging = (__lam0: Float) -> __anon_29995(__ClosureCtx_15196.Ctx(this, announced), __lam0);
         this.frontAttk.dynOnAttackAnim = function() {
         var var59: Float;
         var var100: Float;
@@ -788,10 +788,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     };
         this.frontAttk.dynOnChargeComplete = () -> this.frontAttk.playReleaseSfx(null, null, false, 0.0, null);
-        this.frontAttk.dynOnExecute = (__anon_29998).bind(__ClosureCtx_15198.Ctx(this, inf), _);
+        this.frontAttk.dynOnExecute = (__lam0: Float) -> __anon_29998(__ClosureCtx_15198.Ctx(this, inf), __lam0);
         this.frontAttk.dynOnInterrupt = (r) -> this.endFrontAttk();
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hook");
-        var announced1: Array<Dynamic> = [false];
+        var announced1: Array<Bool> = [false];
         this.hookAttack = super.createOldSkill("hook", null);
         this.hookAttack.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
         this.hookAttack.hitFrame = inf1.hitFrame;
@@ -966,7 +966,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigFront");
-        var announced2: Array<Dynamic> = [false];
+        var announced2: Array<Bool> = [false];
         this.bigFrontAttk = super.createOldSkill("bigFront", null);
         this.bigFrontAttk.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
         this.bigFrontAttk.hitFrame = inf2.hitFrame;
@@ -1387,7 +1387,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashHitArea.setRelativePos(this, this.radius, 0.0);
         var distance: Array<Float> = [0.0];
         var rDist: Array<Float> = [0.0];
-        var announced3: Array<Dynamic> = [false];
+        var announced3: Array<Bool> = [false];
         this.dashAttk = super.createOldSkill("dash", null);
         this.dashAttk.setTimers(inf4.charge, this.adaptCDDuration(inf4.coolDown), null);
         this.dashAttk.useSoundsFromMob(inf4);
@@ -1431,7 +1431,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashAttk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.dashAttk.dynOnCharging = (__anon_30018).bind(__ClosureCtx_15205.Ctx(this, distance), _);
+        this.dashAttk.dynOnCharging = (__lam0: Float) -> __anon_30018(__ClosureCtx_15205.Ctx(this, distance), __lam0);
         this.dashAttk.dynOnChargeComplete = () -> this.dashAttk.playReleaseSfx(null, null, false, 0.0, null);
         this.dashAttk.dynOnExecute = (this_) -> {
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
@@ -3051,7 +3051,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (var237 < 8.0) {
             gc.cm.__add(() -> this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15132390, null), 0, null);
-            gc.cm.__add((__anon_30058).bind(__ClosureCtx_15213.Ctx(tpf, nextX, this)), 0, null);
+            gc.cm.__add(() -> __anon_30058(__ClosureCtx_15213.Ctx(tpf, nextX, this)), 0, null);
             gc.cm.__add(() -> this.nemesisTarget.lookAt(this), 0, null);
             gc.cm.__add(() -> this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044), 0, null);
             gc.cm.__add(__anon_30061, 500, null);
@@ -4858,85 +4858,50 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.resistStun = float2;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var31: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var33: Int = input2.get(inPos2);
+        var var33: Int = __ctx.input.get(__ctx.inPos++);
         if (var33 == 128) {
             var33 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.shortRangeMax = var33;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var42: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var44: Int = input3.get(inPos3);
+        var var44: Int = __ctx.input.get(__ctx.inPos++);
         if (var44 == 128) {
             var44 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.midRangeMin = var44;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var53: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var55: Int = input4.get(inPos4);
+        var var55: Int = __ctx.input.get(__ctx.inPos++);
         if (var55 == 128) {
             var55 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.midRangeMax = var55;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var64: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var66: Int = input5.get(inPos5);
+        var var66: Int = __ctx.input.get(__ctx.inPos++);
         if (var66 == 128) {
             var66 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.longRangeMin = var66;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var75: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var77: Int = input6.get(inPos6);
+        var var77: Int = __ctx.input.get(__ctx.inPos++);
         if (var77 == 128) {
             var77 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.rangeHook = var77;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var86: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var88: Int = input7.get(inPos7);
+        var var88: Int = __ctx.input.get(__ctx.inPos++);
         if (var88 == 128) {
             var88 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.dangerRange = var88;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var97: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var99: Int = input8.get(inPos8);
+        var var99: Int = __ctx.input.get(__ctx.inPos++);
         if (var99 == 128) {
             var99 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.checkIsDanger = var99;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.isBeaten = input9.get(inPos9) != 0;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var114: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var116: Int = input10.get(inPos10);
+        this.isBeaten = __ctx.input.get(__ctx.inPos++) != 0;
+        var var116: Int = __ctx.input.get(__ctx.inPos++);
         if (var116 == 128) {
             var116 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4948,10 +4913,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             fbits--;
             var cdMod: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            __ctx.inPos = inPos11 + 1;
-            var enabled: Bool = input11.get(inPos11) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var heal: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var lockMod: Float = __ctx.input.getFloat(__ctx.inPos);

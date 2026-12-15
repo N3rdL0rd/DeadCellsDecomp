@@ -538,7 +538,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return { centerX: (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0, centerY: (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5, angle: Math.PI * ((1 + cast(angDeck.pop(), Int)) / (precision + 1)), isActive: true };
     };
             }
-            atk.dynOnExecute = (__anon_29807).bind(__ClosureCtx_15071.Ctx(inf, atk, remainingAttack, charge, this, getCutLine), _);
+            atk.dynOnExecute = (__lam0: Float) -> __anon_29807(__ClosureCtx_15071.Ctx(inf, atk, remainingAttack, charge, this, getCutLine), __lam0);
         } else {
             this.initOffensiveSkills();
             this.initDefensiveSkills();
@@ -696,10 +696,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.quickMeleeAttacks.push(this.initMeleeAtk("ccQuickFull", false, [22], false, null));
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gapCloser");
         this.gapCloserSkill = super.createOldMobSkill(inf);
-        this.gapCloserSkill.dynOnExecute = (__anon_29811).bind(__ClosureCtx_15078.Ctx(inf, this), _);
+        this.gapCloserSkill.dynOnExecute = (__lam0: Float) -> __anon_29811(__ClosureCtx_15078.Ctx(inf, this), __lam0);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("swap");
         this.swapSkill = super.createOldMobSkill(inf1);
-        this.swapSkill.dynOnExecute = (__anon_29813).bind(__ClosureCtx_15081.Ctx(this, inf1), _);
+        this.swapSkill.dynOnExecute = (__lam0: Float) -> __anon_29813(__ClosureCtx_15081.Ctx(this, inf1), __lam0);
         if (!this.get_isInTutorialPhase()) {
             skillName = "lungeAttack";
             var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos(skillName);
@@ -707,7 +707,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lungeAttack.addFrontRect(inf2.radius, cast(inf2.props.height, Float), inf2.props.distance, null, null);
             this.lungeAttackArea = new tool.Area(cast(inf2.props.width, Float) * 24.0, cast(inf2.props.height, Float) * 24.0);
             this.lungeAttackArea.setRelativePos(this, this.lungeAttackArea.widPx * 0.5 + 48.0, 24.0);
-            this.lungeAttack.dynOnChargeStart = (__anon_29815).bind(__ClosureCtx_15081.Ctx(this, inf2));
+            this.lungeAttack.dynOnChargeStart = () -> __anon_29815(__ClosureCtx_15081.Ctx(this, inf2));
             this.lungeAttack.dynOnExecute = (inf) -> {
         var var18: Bool;
         var var82: Int;
@@ -806,7 +806,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var dist: Null<Float> = inf3.props.distance;
             this.firewaveAtk = super.createOldMobSkill(inf3);
             this.firewaveAtk.addFrontRect(cast(dist, Float), 3.0, (minDist : Float), null, null);
-            this.firewaveAtk.dynOnChargeStart = (__anon_29819).bind(__ClosureCtx_15081.Ctx(this, inf3));
+            this.firewaveAtk.dynOnChargeStart = () -> __anon_29819(__ClosureCtx_15081.Ctx(this, inf3));
             this.firewaveAtk.dynOnCharging = (inf) -> this.fxChargeHand(inf, inf3.charge);
             this.firewaveAtk.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
@@ -985,7 +985,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             map2 = var215._level.map;
             var218 = this;
             cy4 = var218.cy;
-            firewaveAtkDelayer.addS(null, (__anon_29825).bind(__ClosureCtx_12071_Queen.Ctx(var45, (var210 + 0.5) * 24.0, (map2.getGroundY(cx, var218.cy) + 1) * 24)), d * 0.05);
+            firewaveAtkDelayer.addS(null, () -> __anon_29825(__ClosureCtx_12071_Queen.Ctx(var45, (var210 + 0.5) * 24.0, (map2.getGroundY(cx, var218.cy) + 1) * 24)), d * 0.05);
         }
         var var236: Int = Std.int(cast(dist, Float) + minDist);
         for (d in 0...var236) {
@@ -1022,7 +1022,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             map3 = var307._level.map;
             var310 = this;
             cy7 = var310.cy;
-            firewaveAtkDelayer2.addS(null, (__anon_29826).bind(__ClosureCtx_12071_Queen.Ctx(var301, (var302 + 0.5) * 24.0, (map3.getGroundY(cx, var310.cy) + 1) * 24)), d * 0.05);
+            firewaveAtkDelayer2.addS(null, () -> __anon_29826(__ClosureCtx_12071_Queen.Ctx(var301, (var302 + 0.5) * 24.0, (map3.getGroundY(cx, var310.cy) + 1) * 24)), d * 0.05);
         }
         return;
     };
@@ -1746,7 +1746,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.get_isInTutorialPhase()) {
             skillName = "grabHero";
             var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos(skillName);
-            var announced: Array<Dynamic> = [false];
+            var announced: Array<Bool> = [false];
             this.grabAttack = super.createOldMobSkill(inf5);
             this.grabAttack.addFrontCircle(inf5.radius, false, null);
             this.grabAttack.canUseOn = (e) -> Std.is(e, en.Hero);
@@ -2096,7 +2096,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.shockWaveAtk = super.createOldMobSkill(inf7);
             this.shockWaveAtk.addSurroundingCircle(inf7.radius, cast(inf7.props.x, Float) * 24.0, cast(inf7.props.y, Float) * 24.0);
             this.shockWaveAtk.dynNeedFacing = () -> false;
-            this.shockWaveAtk.dynOnChargeStart = (__anon_29847).bind(__ClosureCtx_15081.Ctx(this, inf7));
+            this.shockWaveAtk.dynOnChargeStart = () -> __anon_29847(__ClosureCtx_15081.Ctx(this, inf7));
             this.shockWaveAtk.dynOnAttackAnim = () -> {
         if (inf7.execAnim != null) {
             var play2: AnimManager = this.spr.get_anim().play(inf7.execAnim, null, null);
@@ -3100,7 +3100,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.repelBulletSkillInf = inf2;
             var nbBullet: Array<Int> = [0];
             var capturedBullets: Array<Array<Dynamic>> = [];
-            var announced: Array<Dynamic> = [false];
+            var announced: Array<Bool> = [false];
             var incomingBulletsConsidered: Array<Array<en.Bullet>> = ([([] : Array<en.Bullet>)] : Array<Array<en.Bullet>>);
             this.repelBulletSkill = super.createOldMobSkill(inf2);
             this.repelBulletSkill.addFrontRect(inf2.radius, cast(inf2.props.height, Float), inf2.props.x, inf2.props.y, false);
@@ -3726,7 +3726,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.switchToDefensive();
         return;
     };
-            this.repelBulletSkill.dynOnInterrupt = (__anon_29873).bind(__ClosureCtx_15102.Ctx(this, capturedBullets), _);
+            this.repelBulletSkill.dynOnInterrupt = (__lam0: Float) -> __anon_29873(__ClosureCtx_15102.Ctx(this, capturedBullets), __lam0);
         }
         if (!this.get_isInTutorialPhase()) {
             skillName = "disableGrenade";
@@ -3810,7 +3810,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-            this.disableGrenadeSkill.dynOnCharging = (__anon_29876).bind(__ClosureCtx_15105.Ctx(this, slowTimeF), _);
+            this.disableGrenadeSkill.dynOnCharging = (__lam0: Float) -> __anon_29876(__ClosureCtx_15105.Ctx(this, slowTimeF), __lam0);
             var disableGrenadeSkill2: tool.skill.OldMobSkill = this.disableGrenadeSkill;
             var var147: (Void -> AnimManager) = () -> {
         var fxId2: String = inf3.fxId;
@@ -4588,7 +4588,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.maxFallBeforeTp = cast(inf6.props.max, Int);
         this.maxFallLeniency = cast(inf6.props.count, Int);
         this.fallTpSkill = super.createOldMobSkill(inf6);
-        this.fallTpSkill.dynOnExecute = (__anon_29889).bind(__ClosureCtx_15097.Ctx(this, tpReactions, inf6), _);
+        this.fallTpSkill.dynOnExecute = (__lam0: Float) -> __anon_29889(__ClosureCtx_15097.Ctx(this, tpReactions, inf6), __lam0);
         if (!this.get_isInTutorialPhase()) {
             skillName = "destroyTurret";
             var inf7: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos(skillName);
@@ -4707,7 +4707,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var startY: Array<Float> = ([] : Array<Float>);
             var targetX: Array<Float> = ([] : Array<Float>);
             var targetY: Array<Float> = ([] : Array<Float>);
-            var hadGravity: Array<Dynamic> = [false];
+            var hadGravity: Array<Bool> = [false];
             this.killPetSkill = super.createOldMobSkill(inf8);
             this.killPetSkill.canUse = function(): Bool {
         if (this.focusedPet != null && !this.focusedPet.destroyed) {
@@ -5159,10 +5159,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.get_isInTutorialPhase()) {
             skillName = "dispelAOE";
             var inf9: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos(skillName);
-            var attackAnimDone: Array<Dynamic> = [false];
+            var attackAnimDone: Array<Bool> = [false];
             this.dispellAOESkill = super.createOldMobSkill(inf9);
             this.dispellAOESkill.addSurroundingCircle(inf9.radius);
-            this.dispellAOESkill.dynOnChargeStart = (__anon_29905).bind(__ClosureCtx_15090.Ctx(this, inf9, attackAnimDone));
+            this.dispellAOESkill.dynOnChargeStart = () -> __anon_29905(__ClosureCtx_15090.Ctx(this, inf9, attackAnimDone));
             this.dispellAOESkill.dynOnCharging = (inf) -> {
         var var6: Bool = attackAnimDone[0];
         if (!var6) {
@@ -5210,7 +5210,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return clearedOne;
     };
             var dispellAOESkill3: tool.skill.OldMobSkill = this.dispellAOESkill;
-            var var60: ((Float) -> (Void -> tool.atk.AttackData)) = (__anon_29910).bind(__ClosureCtx_15122.Ctx(this, inf9, clearAoeOnCx), _);
+            var var60: ((Float) -> (Void -> tool.atk.AttackData)) = (__lam0: Float) -> __anon_29910(__ClosureCtx_15122.Ctx(this, inf9, clearAoeOnCx), __lam0);
             var344 = var60;
             dispellAOESkill3.dynOnExecute = var344;
             this.dispellAOESkill.dynOnInterrupt = (r) -> this.stopHandSmoke();
@@ -5482,8 +5482,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk.dynOnExecute = (__anon_29922).bind(__ClosureCtx_15132.Ctx(skillName, atk, this), _);
-        atk.dynOnTouchEntity = (__anon_29923).bind(__ClosureCtx_15135.Ctx(attackTags, inf, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_29922(__ClosureCtx_15132.Ctx(skillName, atk, this), __lam0);
+        atk.dynOnTouchEntity = (__lam0: Entity) -> __anon_29923(__ClosureCtx_15135.Ctx(attackTags, inf, this), __lam0);
         atk.dynOnInterrupt = (r) -> this.switchToDefensive();
         return atk;
     }
@@ -7215,7 +7215,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var30 = (_setV) -> hoverRatio[0] = cast(_setV, Float);
                 var31 = var30;
                 _tween = tw2.create_(var29, var31, null, 1.0, TType.TEaseOut, loadDuration * 1000.0);
-                _tween.onUpdate = (__anon_29929).bind(__ClosureCtx_15065.Ctx(hoverRatio, this));
+                _tween.onUpdate = () -> __anon_29929(__ClosureCtx_15065.Ctx(hoverRatio, this));
                 this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_split_anim.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             }
             return;
@@ -8768,11 +8768,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             this._level.viewport.track(this, null);
-            var pickBossCellThenDo: (((Void -> Void)) -> Void) = (__anon_29942).bind(__ClosureCtx_15164.Ctx(bossCell, this), _);
+            var pickBossCellThenDo: (((Void -> Void)) -> Void) = (__lam0: (Void -> Void)) -> __anon_29942(__ClosureCtx_15164.Ctx(bossCell, this), __lam0);
             if (this.cd.fastCheck.exists(-1514143744)) {
                 pickBossCellThenDo(this.kill);
             } else {
-                new QueenDefeated(this, (__anon_29944).bind(__ClosureCtx_15166.Ctx(pickBossCellThenDo, this)));
+                new QueenDefeated(this, () -> __anon_29944(__ClosureCtx_15166.Ctx(pickBossCellThenDo, this)));
             }
             this._level.game.endGameLoots = this.loots.copy();
         } else {
@@ -11796,11 +11796,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var43: Int = input2.get(inPos2);
+        var var43: Int = __ctx.input.get(__ctx.inPos++);
         if (var43 == 128) {
             var43 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -11810,67 +11806,39 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.attackDealtMemory = null;
         } else {
             fbits--;
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            var var52: Int = inPos3;
-            __ctx.inPos = inPos3 + 1;
-            var dodged: Int = input3.get(inPos3);
+            var dodged: Int = __ctx.input.get(__ctx.inPos++);
             if (dodged == 128) {
                 dodged = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            var var10: Int = inPos4;
-            __ctx.inPos = inPos4 + 1;
-            var gotAway: Int = input4.get(inPos4);
+            var gotAway: Int = __ctx.input.get(__ctx.inPos++);
             if (gotAway == 128) {
                 gotAway = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input5: haxe.io.Bytes = __ctx.input;
-            var inPos5: Int = __ctx.inPos;
-            var var12: Int = inPos5;
-            __ctx.inPos = inPos5 + 1;
-            var hit: Int = input5.get(inPos5);
+            var hit: Int = __ctx.input.get(__ctx.inPos++);
             if (hit == 128) {
                 hit = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var14: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            var miss: Int = input6.get(inPos6);
+            var miss: Int = __ctx.input.get(__ctx.inPos++);
             if (miss == 128) {
                 miss = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input7: haxe.io.Bytes = __ctx.input;
-            var inPos7: Int = __ctx.inPos;
-            var var16: Int = inPos7;
-            __ctx.inPos = inPos7 + 1;
-            var parried: Int = input7.get(inPos7);
+            var parried: Int = __ctx.input.get(__ctx.inPos++);
             if (parried == 128) {
                 parried = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input8: haxe.io.Bytes = __ctx.input;
-            var inPos8: Int = __ctx.inPos;
-            var var18: Int = inPos8;
-            __ctx.inPos = inPos8 + 1;
-            var rolledAcross: Int = input8.get(inPos8);
+            var rolledAcross: Int = __ctx.input.get(__ctx.inPos++);
             if (rolledAcross == 128) {
                 rolledAcross = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.attackDealtMemory = { dodged: dodged, gotAway: gotAway, hit: hit, miss: miss, parried: parried, rolledAcross: rolledAcross };
         }
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var108: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var110: Int = input9.get(inPos9);
+        var var110: Int = __ctx.input.get(__ctx.inPos++);
         if (var110 == 128) {
             var110 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -11880,140 +11848,79 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.attackReceivedMemory = null;
         } else {
             fbits--;
-            var input10: haxe.io.Bytes = __ctx.input;
-            var inPos10: Int = __ctx.inPos;
-            var var121: Int = inPos10;
-            __ctx.inPos = inPos10 + 1;
-            var fall: Int = input10.get(inPos10);
+            var fall: Int = __ctx.input.get(__ctx.inPos++);
             if (fall == 128) {
                 fall = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            var var132: Int = inPos11;
-            __ctx.inPos = inPos11 + 1;
-            var grenade: Int = input11.get(inPos11);
+            var grenade: Int = __ctx.input.get(__ctx.inPos++);
             if (grenade == 128) {
                 grenade = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input12: haxe.io.Bytes = __ctx.input;
-            var inPos12: Int = __ctx.inPos;
-            var var143: Int = inPos12;
-            __ctx.inPos = inPos12 + 1;
-            var melee: Int = input12.get(inPos12);
+            var melee: Int = __ctx.input.get(__ctx.inPos++);
             if (melee == 128) {
                 melee = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input13: haxe.io.Bytes = __ctx.input;
-            var inPos13: Int = __ctx.inPos;
-            var var154: Int = inPos13;
-            __ctx.inPos = inPos13 + 1;
-            var other: Int = input13.get(inPos13);
+            var other: Int = __ctx.input.get(__ctx.inPos++);
             if (other == 128) {
                 other = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input14: haxe.io.Bytes = __ctx.input;
-            var inPos14: Int = __ctx.inPos;
-            var var165: Int = inPos14;
-            __ctx.inPos = inPos14 + 1;
-            var pet: Int = input14.get(inPos14);
+            var pet: Int = __ctx.input.get(__ctx.inPos++);
             if (pet == 128) {
                 pet = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input15: haxe.io.Bytes = __ctx.input;
-            var inPos15: Int = __ctx.inPos;
-            var var176: Int = inPos15;
-            __ctx.inPos = inPos15 + 1;
-            var ranged: Int = input15.get(inPos15);
+            var ranged: Int = __ctx.input.get(__ctx.inPos++);
             if (ranged == 128) {
                 ranged = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input16: haxe.io.Bytes = __ctx.input;
-            var inPos16: Int = __ctx.inPos;
-            var var21: Int = inPos16;
-            __ctx.inPos = inPos16 + 1;
-            var turret: Int = input16.get(inPos16);
+            var turret: Int = __ctx.input.get(__ctx.inPos++);
             if (turret == 128) {
                 turret = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
-            var input17: haxe.io.Bytes = __ctx.input;
-            var inPos17: Int = __ctx.inPos;
-            var var23: Int = inPos17;
-            __ctx.inPos = inPos17 + 1;
-            var zone: Int = input17.get(inPos17);
+            var zone: Int = __ctx.input.get(__ctx.inPos++);
             if (zone == 128) {
                 zone = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.attackReceivedMemory = { fall: fall, grenade: grenade, melee: melee, other: other, pet: pet, ranged: ranged, turret: turret, zone: zone };
         }
-        var input18: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        __ctx.inPos = inPos18 + 1;
-        this.initialAttackDone = input18.get(inPos18) != 0;
-        var input19: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        var var212: Int = inPos19;
-        __ctx.inPos = inPos19 + 1;
-        var var214: Int = input19.get(inPos19);
+        this.initialAttackDone = __ctx.input.get(__ctx.inPos++) != 0;
+        var var214: Int = __ctx.input.get(__ctx.inPos++);
         if (var214 == 128) {
             var214 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.nbQuickStrike = var214;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        var var224: Int = inPos20;
-        __ctx.inPos = inPos20 + 1;
-        var var226: Int = input20.get(inPos20);
+        var var226: Int = __ctx.input.get(__ctx.inPos++);
         if (var226 == 128) {
             var226 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.nbCombo = var226;
-        var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        var var236: Int = inPos21;
-        __ctx.inPos = inPos21 + 1;
-        var var238: Int = input21.get(inPos21);
+        var var238: Int = __ctx.input.get(__ctx.inPos++);
         if (var238 == 128) {
             var238 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.nbTeleport = var238;
-        var input22: haxe.io.Bytes = __ctx.input;
-        var inPos22: Int = __ctx.inPos;
-        __ctx.inPos = inPos22 + 1;
-        this.comboEnderDone = input22.get(inPos22) != 0;
-        var input23: haxe.io.Bytes = __ctx.input;
-        var inPos23: Int = __ctx.inPos;
-        var var255: Int = inPos23;
-        __ctx.inPos = inPos23 + 1;
-        var var257: Int = input23.get(inPos23);
+        this.comboEnderDone = __ctx.input.get(__ctx.inPos++) != 0;
+        var var257: Int = __ctx.input.get(__ctx.inPos++);
         if (var257 == 128) {
             var257 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.shieldAnnoyanceLevel = var257;
-        var input24: haxe.io.Bytes = __ctx.input;
-        var inPos24: Int = __ctx.inPos;
-        __ctx.inPos = inPos24 + 1;
-        this.preventFallingFromBump = input24.get(inPos24) != 0;
+        this.preventFallingFromBump = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.eyeDir = float;
-        var input25: haxe.io.Bytes = __ctx.input;
-        var inPos25: Int = __ctx.inPos;
-        var var279: Int = inPos25;
-        __ctx.inPos = inPos25 + 1;
-        var var281: Int = input25.get(inPos25);
+        var var281: Int = __ctx.input.get(__ctx.inPos++);
         if (var281 == 128) {
             var281 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -12023,32 +11930,17 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bossRushModifiers = null;
         } else {
             fbits--;
-            var input26: haxe.io.Bytes = __ctx.input;
-            var inPos26: Int = __ctx.inPos;
-            __ctx.inPos = inPos26 + 1;
-            var enabled: Bool = input26.get(inPos26) != 0;
-            var input27: haxe.io.Bytes = __ctx.input;
-            var inPos27: Int = __ctx.inPos;
-            __ctx.inPos = inPos27 + 1;
-            var invincibilityOnSlicePhase: Bool = input27.get(inPos27) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var invincibilityOnSlicePhase: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var sliceDamageMul: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input28: haxe.io.Bytes = __ctx.input;
-            var inPos28: Int = __ctx.inPos;
-            __ctx.inPos = inPos28 + 1;
-            var sliceOnEverySwordHit: Bool = input28.get(inPos28) != 0;
+            var sliceOnEverySwordHit: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var slicePhaseCdMul: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.bossRushModifiers = { enabled: enabled, invincibilityOnSlicePhase: invincibilityOnSlicePhase, sliceDamageMul: sliceDamageMul, sliceOnEverySwordHit: sliceOnEverySwordHit, slicePhaseCdMul: slicePhaseCdMul };
         }
-        var input29: haxe.io.Bytes = __ctx.input;
-        var inPos29: Int = __ctx.inPos;
-        __ctx.inPos = inPos29 + 1;
-        this.isAntiShieldCombo = input29.get(inPos29) != 0;
-        var input30: haxe.io.Bytes = __ctx.input;
-        var inPos30: Int = __ctx.inPos;
-        __ctx.inPos = inPos30 + 1;
-        this.isInPlaceForCutScreen = input30.get(inPos30) != 0;
+        this.isAntiShieldCombo = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isInPlaceForCutScreen = __ctx.input.get(__ctx.inPos++) != 0;
         this.focusedActive = (cast __ctx.getRef(en.Active, en.Active.__clid) : en.Active);
         this.focusedGrenade = (cast __ctx.getRef(en.Grenade, en.Grenade.__clid) : en.Grenade);
         this.focusedPet = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
@@ -12074,7 +11966,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, _, _, __param, _): __param; }).safeSpot = { centerX: var8, centerY: var75 - var78 };
         }
         var cutLine: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; } = (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, _, _, _, __param): __param; })();
-        var charged: Array<Dynamic> = [false];
+        var charged: Array<Bool> = [false];
         var event: Event = (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, _, _, __param, _): __param; })._level.lAudio.playEventAt((switch (inf) { case __ClosureCtx_15071.Ctx(_, __param, _, _, _, _): __param; }).sfxCharge, cutLine.centerX, cutLine.centerY, null, null, null);
         event.holdWhile(() -> charged[0], false, (switch (inf) { case __ClosureCtx_15071.Ctx(_, __param, _, _, _, _): __param; }).sfxCharge.getData().get_duration(), null);
         (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, _, _, __param, _): __param; })._level.fx.queenCutLine(cutLine);

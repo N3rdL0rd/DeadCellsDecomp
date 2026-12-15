@@ -3,7 +3,11 @@ package en.loot;
 
 class BrBlueprint extends en.loot.Blueprint {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.BrBlueprint);
-    public static var __eclids: Array<Int> = [15542, 60887, 35645, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false): en.loot.BrBlueprint {
+        var e: en.loot.BrBlueprint = new en.loot.BrBlueprint(lvl, x, y, k, rarity, flawless);
+        e.init();
+        return e;
+    }
 
     public var partRarity: Int;
     public var flawless: Bool;
@@ -15,11 +19,7 @@ class BrBlueprint extends en.loot.Blueprint {
         this.flawless = flawless;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false): en.loot.BrBlueprint {
-        var e: en.loot.BrBlueprint = new en.loot.BrBlueprint(lvl, x, y, k, rarity, flawless);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [15542, 60887, 35645, 38538];
 
     public override function getBackgroundImage(): String {
         return (this.flawless ? "scrollStatueRare" : "scrollStatue");

@@ -10,26 +10,41 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 
 class Lava extends en.LevelTrap {
-    public static var __eclids: Array<Int> = [5471, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.Lava);
-
-    public var cwid: Int;
-    public var chei: Int;
-    public var surface: HSprite;
-
-    public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int) {
-        super(lvl, x, y);
-        this.xr = 0.0;
-        this.yr = 0.2;
-        this.radius = 14.399999999999999;
-        this.hei = 24.0;
-        super.disableAllPhysics();
-        this.cwid = w;
-        this.chei = h;
-        this.onScreenPadding = 50;
-        super.setAffectS(73, 99999.0);
+    public static function moveNeighbourLavaDownTo(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>, ref: tool.CRect): Void {
+        var lRect: tool.CRect;
+        var var12: Bool;
+        var old: Int;
+        var room: Room;
+        var var54: Int;
+        var refCy: Int;
+        var lRect2: tool.CRect;
+        var var57: Int;
+        var lRect3: tool.CRect;
+        for (l in lavas) {
+            if (l.rect != ref && l.rect.cy < ref.cy) {
+                lRect = l.rect;
+                var12 = ref.cx >= lRect.cx - (ref.wid - 1) && lRect.cx + lRect.wid - 1 >= ref.cx && ref.cy >= lRect.cy - (ref.hei - 1) && lRect.cy + lRect.hei - 1 >= ref.cy;
+            } else {
+                var12 = false;
+            }
+            if (var12) {
+                old = l.rect.cy;
+                room = map.getRoomAt(l.rect.cx + 1, l.rect.cy);
+                var54 = room.y + room.hei - 4;
+                refCy = ref.cy;
+                lRect2 = l.rect;
+                if (var54 < refCy) {
+                    var57 = var54;
+                } else {
+                    var57 = refCy;
+                }
+                lRect2.cy = var57;
+                lRect3 = l.rect;
+                lRect3.hei -= l.rect.cy - old;
+                en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, l.rect);
+            }
+        }
     }
-
     public static function adjustLavaBounds(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>): Void {
         var var4: ((Dynamic, Dynamic) -> Int);
         var touchesLava: Bool;
@@ -134,41 +149,26 @@ class Lava extends en.LevelTrap {
         }
     }
 
-    public static function moveNeighbourLavaDownTo(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>, ref: tool.CRect): Void {
-        var lRect: tool.CRect;
-        var var12: Bool;
-        var old: Int;
-        var room: Room;
-        var var54: Int;
-        var refCy: Int;
-        var lRect2: tool.CRect;
-        var var57: Int;
-        var lRect3: tool.CRect;
-        for (l in lavas) {
-            if (l.rect != ref && l.rect.cy < ref.cy) {
-                lRect = l.rect;
-                var12 = ref.cx >= lRect.cx - (ref.wid - 1) && lRect.cx + lRect.wid - 1 >= ref.cx && ref.cy >= lRect.cy - (ref.hei - 1) && lRect.cy + lRect.hei - 1 >= ref.cy;
-            } else {
-                var12 = false;
-            }
-            if (var12) {
-                old = l.rect.cy;
-                room = map.getRoomAt(l.rect.cx + 1, l.rect.cy);
-                var54 = room.y + room.hei - 4;
-                refCy = ref.cy;
-                lRect2 = l.rect;
-                if (var54 < refCy) {
-                    var57 = var54;
-                } else {
-                    var57 = refCy;
-                }
-                lRect2.cy = var57;
-                lRect3 = l.rect;
-                lRect3.hei -= l.rect.cy - old;
-                en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, l.rect);
-            }
-        }
+    public var cwid: Int;
+    public var chei: Int;
+    public var surface: HSprite;
+
+    public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int) {
+        super(lvl, x, y);
+        this.xr = 0.0;
+        this.yr = 0.2;
+        this.radius = 14.399999999999999;
+        this.hei = 24.0;
+        super.disableAllPhysics();
+        this.cwid = w;
+        this.chei = h;
+        this.onScreenPadding = 50;
+        super.setAffectS(73, 99999.0);
     }
+
+    public static var __eclids: Array<Int> = [5471, 41441, 38538];
+
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.Lava);
 
     public override function canBeHit(): Bool {
         return false;
@@ -956,21 +956,13 @@ class Lava extends en.LevelTrap {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var9: Int = input2.get(inPos2);
+        var var9: Int = __ctx.input.get(__ctx.inPos++);
         if (var9 == 128) {
             var9 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cwid = var9;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var18: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var20: Int = input3.get(inPos3);
+        var var20: Int = __ctx.input.get(__ctx.inPos++);
         if (var20 == 128) {
             var20 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

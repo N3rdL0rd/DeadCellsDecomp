@@ -215,7 +215,7 @@ class LeapingDuelyst extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float) + 3.0, 3.0, null, null, null);
         atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
-        atk.dynOnExecute = (__anon_28206).bind(__ClosureCtx_13367.Ctx(inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_28206(__ClosureCtx_13367.Ctx(inf, atk, this), __lam0);
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null, false, 0.0, null);
         this.spr.get_anim().play("jumpAtkLoad", null, null).loop(null);

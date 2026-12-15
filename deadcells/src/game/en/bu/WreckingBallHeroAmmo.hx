@@ -3,7 +3,11 @@ package en.bu;
 
 class WreckingBallHeroAmmo extends en.loot.Ammo {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.WreckingBallHeroAmmo);
-    public static var __eclids: Array<Int> = [44534, 60619, 35645, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, w: tool.weap.WreckingBall, innerColor: Int, outerColor: Int): en.bu.WreckingBallHeroAmmo {
+        var e: en.bu.WreckingBallHeroAmmo = new en.bu.WreckingBallHeroAmmo(lvl, x, y, i, w, innerColor, outerColor);
+        e.init();
+        return e;
+    }
 
     public var fromWeapon: tool.weap.WreckingBall;
     public var glowInnerColor: Int;
@@ -16,11 +20,7 @@ class WreckingBallHeroAmmo extends en.loot.Ammo {
         this.glowOuterColor = outerColor;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, w: tool.weap.WreckingBall, innerColor: Int, outerColor: Int): en.bu.WreckingBallHeroAmmo {
-        var e: en.bu.WreckingBallHeroAmmo = new en.bu.WreckingBallHeroAmmo(lvl, x, y, i, w, innerColor, outerColor);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [44534, 60619, 35645, 38538];
 
     public override function shouldSave(): Bool {
         return false;

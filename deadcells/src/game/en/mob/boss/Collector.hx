@@ -1145,7 +1145,7 @@ class Collector extends en.mob.Boss {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigStomp");
         var bigStompArea: tool.Area = new tool.Area(24.0 * inf.radius, cast 72);
         bigStompArea.setRelativePos(this, 0.0, 0.0);
-        var announced1001: Array<Dynamic> = [false];
+        var announced1001: Array<Bool> = [false];
         this.bigStompSkill = super.createOldSkill("bigStomp", null);
         this.bigStompSkill.setTimers(inf.charge, inf.coolDown, null);
         this.bigStompSkill.useSoundsFromMob(inf);
@@ -1860,7 +1860,7 @@ class Collector extends en.mob.Boss {
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("smallDash");
         this.smallDashArea = new tool.Area(96.0, cast 72);
         this.smallDashArea.setRelativePos(this, this.smallDashArea.widPx * 0.5 + 48.0, 24.0);
-        var announced1: Array<Dynamic> = [false];
+        var announced1: Array<Bool> = [false];
         this.smallDashSkill = super.createOldSkill("smallDash", null);
         this.smallDashSkill.setTimers(inf1.charge, inf1.coolDown, null);
         this.smallDashSkill.useSoundsFromMob(inf1);
@@ -2005,7 +2005,7 @@ class Collector extends en.mob.Boss {
         this.lookAt(this.aTarget);
         this.spinSpeed = 0.0;
     };
-        this.spinSkill.dynOnExecute = (__anon_29089).bind(__ClosureCtx_14545.Ctx(this, inf2), _);
+        this.spinSkill.dynOnExecute = (__lam0: Float) -> __anon_29089(__ClosureCtx_14545.Ctx(this, inf2), __lam0);
         this.spinSkill.dynOnInterrupt = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd2: tool.Cooldown;
@@ -2216,7 +2216,7 @@ class Collector extends en.mob.Boss {
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("laserBeam");
         this.laserBeamArea = new tool.Area(48.0 * inf3.radius, 24.0 * cast(inf3.props.height, Float));
         this.laserBeamArea.setRelativePos(this, 0.0, this.laserBeamArea.heiPx * 0.5 + 24.0);
-        var announced2: Array<Dynamic> = [false];
+        var announced2: Array<Bool> = [false];
         this.laserBeamSkill = super.createOldSkill("laserBeam", null);
         this.laserBeamSkill.useMobSkillInfos(inf3, 1.0);
         this.laserBeamSkill.dynOnChargeStart = () -> {
@@ -2599,7 +2599,7 @@ class Collector extends en.mob.Boss {
     };
         this.laserBeamSkill.dynOnInterrupt = (_arg) -> this.endLaserBeamPhase(true);
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("fireWalls");
-        var announced3: Array<Dynamic> = [false];
+        var announced3: Array<Bool> = [false];
         this.fireWallsSkill = super.createOldSkill("fireWalls", null);
         this.fireWallsSkill.useMobSkillInfos(inf4, 1.0);
         this.fireWallsSkill.dynOnChargeStart = () -> {
@@ -2665,7 +2665,7 @@ class Collector extends en.mob.Boss {
         hxbit.Serializer.UID++;
         var28[0] = -1;
         var26[0] = -1;
-        var announced4: Array<Dynamic> = [false];
+        var announced4: Array<Bool> = [false];
         this.throwBombSkill = super.createOldSkill("throwBomb", null);
         this.throwBombSkill.useMobSkillInfos(inf5, 1.0);
         this.throwBombSkill.dynOnChargeStart = () -> {
@@ -2740,7 +2740,7 @@ class Collector extends en.mob.Boss {
         return;
     };
         inf5 = super.getOldSkillInfos("energyBall");
-        var announced5: Array<Dynamic> = [false];
+        var announced5: Array<Bool> = [false];
         var eb: Array<en.mob.boss.collector.CollectorEnergyBall> = [null];
         this.energyBallSkill = super.createOldSkill("energyBall", null);
         this.energyBallSkill.useSoundsFromMob(inf5);
@@ -2760,7 +2760,7 @@ class Collector extends en.mob.Boss {
         eb[0].sprScaleX = eb[0].sprScaleY = 0.0;
         return;
     };
-        this.energyBallSkill.dynOnCharging = (__anon_29118).bind(__ClosureCtx_14543.Ctx(this, eb), _);
+        this.energyBallSkill.dynOnCharging = (__lam0: Float) -> __anon_29118(__ClosureCtx_14543.Ctx(this, eb), __lam0);
         this.energyBallSkill.dynOnExecute = (this_) -> {
         eb[0].launchTo(this.nemesisTarget);
         this.energyBallSkill.playReleaseSfx(null, null, false, 0.0, null);
@@ -2991,7 +2991,7 @@ class Collector extends en.mob.Boss {
             var42.setPosCase(var193, var195.y + marker.cy, null, null);
         }
         this._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
-        this._level.delayer.addS(null, (__anon_29137).bind(__ClosureCtx_14560.Ctx(false, this)), 0.1);
+        this._level.delayer.addS(null, () -> __anon_29137(__ClosureCtx_14560.Ctx(false, this)), 0.1);
         this._level.delayer.addS(null, function() {
         var arg0Phase: Int = this.phase;
         switch (arg0Phase) {
@@ -5362,7 +5362,7 @@ class Collector extends en.mob.Boss {
         super.cleanDOT();
         var temp: Bool = this.drinkPhase >= 4;
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_potion_grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        this.delayer.addS(null, (__anon_29147).bind(__ClosureCtx_14560.Ctx(temp, this)), 1.3333333333333333);
+        this.delayer.addS(null, () -> __anon_29147(__ClosureCtx_14560.Ctx(temp, this)), 1.3333333333333333);
         if (this.drinkPhase < 4) {
             super.setAffectS(28, 99999.0);
         }
@@ -6040,7 +6040,7 @@ class Collector extends en.mob.Boss {
                         var105 = var107.getRoomAt(this.cx, this.cy);
                     }
                     if (cy3 == var105.y + lSpot.cy) {
-                        var22.open((__anon_29153).bind(__ClosureCtx_14574.Ctx(mobs, this, var22)));
+                        var22.open(() -> __anon_29153(__ClosureCtx_14574.Ctx(mobs, this, var22)));
                         break;
                     }
                 }
@@ -6093,7 +6093,7 @@ class Collector extends en.mob.Boss {
                         var153 = var155.getRoomAt(this.cx, this.cy);
                     }
                     if (cy4 == var153.y + lSpot.cy) {
-                        var221.open((__anon_29156).bind(__ClosureCtx_14574.Ctx(mobs, this, var221)));
+                        var221.open(() -> __anon_29156(__ClosureCtx_14574.Ctx(mobs, this, var221)));
                         break;
                     }
                 }
@@ -8672,11 +8672,7 @@ class Collector extends en.mob.Boss {
         this.mode = __e;
         __e = hxbit.enumSer.Macros.En_mob_boss_BCMode.doUnserialize(__ctx);
         this.lastMode = __e;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var6: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var38: Int = input2.get(inPos2);
+        var var38: Int = __ctx.input.get(__ctx.inPos++);
         if (var38 == 128) {
             var38 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8688,49 +8684,27 @@ class Collector extends en.mob.Boss {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.initialTimer = float2;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var57: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var59: Int = input3.get(inPos5);
+        var var59: Int = __ctx.input.get(__ctx.inPos++);
         if (var59 == 128) {
             var59 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.stepPhase1 = var59;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var68: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var70: Int = input4.get(inPos6);
+        var var70: Int = __ctx.input.get(__ctx.inPos++);
         if (var70 == 128) {
             var70 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.stepPhase2 = var70;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var79: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var81: Int = input5.get(inPos7);
+        var var81: Int = __ctx.input.get(__ctx.inPos++);
         if (var81 == 128) {
             var81 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.stepPhase3 = var81;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.isSafe = input6.get(inPos8) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.hasBeenInterrupted = input7.get(inPos9) != 0;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var103: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var105: Int = input8.get(inPos10);
+        this.isSafe = __ctx.input.get(__ctx.inPos++) != 0;
+        this.hasBeenInterrupted = __ctx.input.get(__ctx.inPos++) != 0;
+        var var105: Int = __ctx.input.get(__ctx.inPos++);
         if (var105 == 128) {
             var105 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8741,11 +8715,7 @@ class Collector extends en.mob.Boss {
             var17 = ([] : Array<Int>);
             var var118: Int = var105 - 1;
             for (var19 in 0...var118) {
-                input9 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var21 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                e02 = input9.get(inPos3);
+                e02 = __ctx.input.get(__ctx.inPos++);
                 if (e02 == 128) {
                     e02 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -8754,85 +8724,50 @@ class Collector extends en.mob.Boss {
             }
         }
         this.cxsBomb = var17;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var132: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var134: Int = input10.get(inPos11);
+        var var134: Int = __ctx.input.get(__ctx.inPos++);
         if (var134 == 128) {
             var134 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cyBomb = var134;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var144: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var146: Int = input11.get(inPos12);
+        var var146: Int = __ctx.input.get(__ctx.inPos++);
         if (var146 == 128) {
             var146 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numAtkBeforePause = var146;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        var var156: Int = inPos13;
-        __ctx.inPos = inPos13 + 1;
-        var var158: Int = input12.get(inPos13);
+        var var158: Int = __ctx.input.get(__ctx.inPos++);
         if (var158 == 128) {
             var158 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.drinkPhase = var158;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
-        this.hasDrink = input13.get(inPos14) != 0;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var175: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var177: Int = input14.get(inPos15);
+        this.hasDrink = __ctx.input.get(__ctx.inPos++) != 0;
+        var var177: Int = __ctx.input.get(__ctx.inPos++);
         if (var177 == 128) {
             var177 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.curSmallDash = var177;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var187: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var189: Int = input15.get(inPos16);
+        var var189: Int = __ctx.input.get(__ctx.inPos++);
         if (var189 == 128) {
             var189 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.curLaser = var189;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var199: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var201: Int = input16.get(inPos17);
+        var var201: Int = __ctx.input.get(__ctx.inPos++);
         if (var201 == 128) {
             var201 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.curFW = var201;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        var var211: Int = inPos18;
-        __ctx.inPos = inPos18 + 1;
-        var var213: Int = input17.get(inPos18);
+        var var213: Int = __ctx.input.get(__ctx.inPos++);
         if (var213 == 128) {
             var213 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.curEB = var213;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        var var222: Int = inPos19;
-        __ctx.inPos = inPos19 + 1;
-        var var224: Int = input18.get(inPos19);
+        var var224: Int = __ctx.input.get(__ctx.inPos++);
         if (var224 == 128) {
             var224 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -8843,11 +8778,7 @@ class Collector extends en.mob.Boss {
             var26 = ([] : Array<String>);
             var var236: Int = var224 - 1;
             for (var29 in 0...var236) {
-                input19 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var31 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                var239 = input19.get(inPos4);
+                var239 = __ctx.input.get(__ctx.inPos++);
                 if (var239 == 128) {
                     var239 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -8862,21 +8793,13 @@ class Collector extends en.mob.Boss {
             }
         }
         this.randomSay = var26;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        var var256: Int = inPos20;
-        __ctx.inPos = inPos20 + 1;
-        var var258: Int = input20.get(inPos20);
+        var var258: Int = __ctx.input.get(__ctx.inPos++);
         if (var258 == 128) {
             var258 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.currentSay = var258;
-        var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        var var268: Int = inPos21;
-        __ctx.inPos = inPos21 + 1;
-        var var270: Int = input21.get(inPos21);
+        var var270: Int = __ctx.input.get(__ctx.inPos++);
         if (var270 == 128) {
             var270 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

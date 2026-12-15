@@ -528,9 +528,6 @@ class SecretLever extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.portal = (cast __ctx.getRef(en.inter.Portal, en.inter.Portal.__clid) : en.inter.Portal);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isUsed = input2.get(inPos2) != 0;
+        this.isUsed = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

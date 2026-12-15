@@ -233,19 +233,9 @@ class DeadCultist extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.hasBlueprintToDrop = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.hasBeenActivated = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var20: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var22: Int = input4.get(inPos4);
+        this.hasBlueprintToDrop = __ctx.input.get(__ctx.inPos++) != 0;
+        this.hasBeenActivated = __ctx.input.get(__ctx.inPos++) != 0;
+        var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

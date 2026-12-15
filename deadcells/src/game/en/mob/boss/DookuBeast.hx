@@ -2430,7 +2430,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.laserInf);
         atk.ignoreInterrupt = true;
         atk.addSurroundingCircle(this.laserInf.radius);
-        var announced: Array<Dynamic> = [false];
+        var announced: Array<Bool> = [false];
         atk.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
         var var36: spine.AnimationState.TrackEntry;
@@ -2729,7 +2729,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk.dynOnCharging = (__anon_29277).bind(__ClosureCtx_14684.Ctx(atk, announced, this), _);
+        atk.dynOnCharging = (__lam0: Float) -> __anon_29277(__ClosureCtx_14684.Ctx(atk, announced, this), __lam0);
         atk.dynOnExecute = (this_) -> {
         var var22: spine.AnimationState.TrackEntry;
         var tracks2: Array<Dynamic>;
@@ -3059,7 +3059,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(this.onHeroLaserInf);
         atk1.ignoreInterrupt = true;
         atk1.addSurroundingCircle(this.onHeroLaserInf.radius);
-        var announced1: Array<Dynamic> = [false];
+        var announced1: Array<Bool> = [false];
         atk1.dynOnChargeStart = () -> {
         var var31: spine.AnimationState.TrackEntry;
         var tracks2: Array<Dynamic>;
@@ -3359,13 +3359,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk1.dynOnExecute = (__anon_29281).bind(__ClosureCtx_14692.Ctx(this, atk1), _);
+        atk1.dynOnExecute = (__lam0: Float) -> __anon_29281(__ClosureCtx_14692.Ctx(this, atk1), __lam0);
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("targetHeadLaser");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk2.ignoreInterrupt = true;
         atk2.addSurroundingCircle(inf.radius);
-        var announced2: Array<Dynamic> = [false];
-        atk2.dynOnChargeStart = (__anon_29285).bind(__ClosureCtx_14695.Ctx(this, inf, atk2, announced2));
+        var announced2: Array<Bool> = [false];
+        atk2.dynOnChargeStart = () -> __anon_29285(__ClosureCtx_14695.Ctx(this, inf, atk2, announced2));
         atk2.dynOnCharging = (this_) -> {
         var var19: Float;
         var var25: Array<Dynamic>;
@@ -3385,7 +3385,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk2.dynOnExecute = (__anon_29287).bind(__ClosureCtx_14697.Ctx(this, inf, atk2), _);
+        atk2.dynOnExecute = (__lam0: Float) -> __anon_29287(__ClosureCtx_14697.Ctx(this, inf, atk2), __lam0);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("screenFlight");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk3.ignoreInterrupt = true;
@@ -4081,12 +4081,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.stompFxWarningTop = fx2.playDookuAnim(sbDookuFx2, "fxOutsideWarning/fxOutsideWarning", pfCenterX, this._level.viewport.y - this._level.viewport.hei / 2.0 + 96.0, 1, false, 90, null, null);
         return;
     };
-        atk4.dynOnExecute = (__anon_29292).bind(__ClosureCtx_14697.Ctx(this, inf2, atk4), _);
+        atk4.dynOnExecute = (__lam0: Float) -> __anon_29292(__ClosureCtx_14697.Ctx(this, inf2, atk4), __lam0);
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("platformStomp");
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk5.addSurroundingCircle(inf3.radius);
-        var announced3: Array<Dynamic> = [false];
-        atk5.dynOnChargeStart = (__anon_29296).bind(__ClosureCtx_14695.Ctx(this, inf3, atk5, announced3));
+        var announced3: Array<Bool> = [false];
+        atk5.dynOnChargeStart = () -> __anon_29296(__ClosureCtx_14695.Ctx(this, inf3, atk5, announced3));
         atk5.dynOnCharging = (atk) -> {
         var chargeF2: Float;
         var var52: Float;
@@ -4118,7 +4118,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk6.ignoreInterrupt = true;
         atk6.addSurroundingCircle(inf4.radius);
-        atk6.dynOnExecute = (__anon_29302).bind(__ClosureCtx_14697.Ctx(this, inf4, atk6), _);
+        atk6.dynOnExecute = (__lam0: Float) -> __anon_29302(__ClosureCtx_14697.Ctx(this, inf4, atk6), __lam0);
         var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grabWall");
         var s: OldSkill = super.createOldSkill(inf5.id, null);
         s.ignoreInterrupt = true;
@@ -4403,7 +4403,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
     };
-        s.dynOnCharging = (__anon_29307).bind(__ClosureCtx_14708.Ctx(this, s), _);
+        s.dynOnCharging = (__lam0: Float) -> __anon_29307(__ClosureCtx_14708.Ctx(this, s), __lam0);
         s.dynOnExecute = function(_arg: Float) {
         this.onWall = true;
         this.forcedNextAttack = en.mob.boss.DookuBeastAction.WallRocks;
@@ -4420,14 +4420,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.onScream();
     };
         s1.dynOnCharging = (r) -> this._level.viewport.shakeS(0.3, 0.3, 0.4);
-        s1.dynOnExecute = (__anon_29311).bind(__ClosureCtx_14708.Ctx(this, s1), _);
+        s1.dynOnExecute = (__lam0: Float) -> __anon_29311(__ClosureCtx_14708.Ctx(this, s1), __lam0);
         inf = super.getOldSkillInfos("goBackground");
         var s2: OldSkill = super.createOldSkill(inf.id, null);
         s2.ignoreInterrupt = true;
         s2.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
-        s2.dynOnChargeStart = (__anon_29314).bind(__ClosureCtx_14708.Ctx(this, s2));
+        s2.dynOnChargeStart = () -> __anon_29314(__ClosureCtx_14708.Ctx(this, s2));
         s2.dynOnCharging = __anon_29317;
-        s2.dynOnExecute = (__anon_29318).bind(__ClosureCtx_14701.Ctx(this, inf), _);
+        s2.dynOnExecute = (__lam0: Float) -> __anon_29318(__ClosureCtx_14701.Ctx(this, inf), __lam0);
         this.phaseAttackInf = super.getOldSkillInfos("phaseAttack");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(this.phaseAttackInf);
         atk7.addSurroundingCircle(this.phaseAttackInf.radius);
@@ -4553,7 +4553,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         alertGradient11.alpha = 0.0;
         this._level.scroller.addChildAt(alertGradient11, Const.DP_FOREGROUND_FX);
         this.alertGradients.push(alertGradient11);
-        var createSmoke: ((Int, Int) -> Void) = (__anon_29320).bind(__ClosureCtx_14716.Ctx(this, fogShader), _, _);
+        var createSmoke: ((Int, Int) -> Void) = (__lam0: Int, __lam1: Int) -> __anon_29320(__ClosureCtx_14716.Ctx(this, fogShader), __lam0, __lam1);
         createSmoke(0, 0);
         createSmoke(1, 0);
         createSmoke(2, 0);
@@ -6375,11 +6375,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.sprite.lerpGlowColorTo(11982760, 3700253);
         return;
     };
-        atk8.dynOnExecute = (__anon_29335).bind(__ClosureCtx_14697.Ctx(this, inf, atk8), _);
+        atk8.dynOnExecute = (__lam0: Float) -> __anon_29335(__ClosureCtx_14697.Ctx(this, inf, atk8), __lam0);
         this.grabInf = super.getOldSkillInfos("grab");
         var atk9: tool.skill.OldMobSkill = super.createOldMobSkill(this.grabInf);
         atk9.addSurroundingCircle(this.grabInf.radius);
-        var announced4: Array<Dynamic> = [false];
+        var announced4: Array<Bool> = [false];
         atk9.chargeMul = this.get_diffReduc();
         atk9.dynOnChargeStart = () -> {
         var var27: spine.AnimationState.TrackEntry;
@@ -6705,7 +6705,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk9.dynOnExecute = (__anon_29343).bind(__ClosureCtx_14692.Ctx(this, atk9), _);
+        atk9.dynOnExecute = (__lam0: Float) -> __anon_29343(__ClosureCtx_14692.Ctx(this, atk9), __lam0);
         atk9.dynOnInterrupt = function(_arg: Float) {
         var var24: spine.AnimationState.TrackEntry;
         var tracks2: Array<Dynamic>;
@@ -9316,8 +9316,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var curSpawnOrder: Array<Int> = batVolleySpawnOrder.copy();
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, null);
         a.addTag(7);
-        var var34: Int = count;
-        for (sx in 0...var34) {
+        for (sx in 0...(count)) {
             delay = sx * delayQ;
             this.delayer.addS("shootBat", () -> {
         var dir: Int = (dirX == -1 ? -1 : 1);
@@ -13146,11 +13145,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.laserS = float5;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var106: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var108: Int = input2.get(inPos4);
+        var var108: Int = __ctx.input.get(__ctx.inPos++);
         if (var108 == 128) {
             var108 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13161,11 +13156,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var15 = ([] : Array<{ var pf: Int; var pos: Int; }>);
             var var119: Int = var108 - 1;
             for (var18 in 0...var119) {
-                input3 = __ctx.input;
-                inPos2 = __ctx.inPos;
-                var20 = inPos2;
-                __ctx.inPos = inPos2 + 1;
-                var122 = input3.get(inPos2);
+                var122 = __ctx.input.get(__ctx.inPos++);
                 if (var122 == 128) {
                     var122 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13173,20 +13164,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var122 == 0) {
                     e0 = null;
                 } else {
-                    input4 = __ctx.input;
-                    inPos5 = __ctx.inPos;
-                    var133 = inPos5;
-                    __ctx.inPos = inPos5 + 1;
-                    var135 = input4.get(inPos5);
+                    var135 = __ctx.input.get(__ctx.inPos++);
                     if (var135 == 128) {
                         var135 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                    input5 = __ctx.input;
-                    inPos6 = __ctx.inPos;
-                    var25 = inPos6;
-                    __ctx.inPos = inPos6 + 1;
-                    var145 = input5.get(inPos6);
+                    var145 = __ctx.input.get(__ctx.inPos++);
                     if (var145 == 128) {
                         var145 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -13197,21 +13180,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         this.actualTl = var15;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var156: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var158: Int = input6.get(inPos7);
+        var var158: Int = __ctx.input.get(__ctx.inPos++);
         if (var158 == 128) {
             var158 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.targetIndex = var158;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var168: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var170: Int = input7.get(inPos8);
+        var var170: Int = __ctx.input.get(__ctx.inPos++);
         if (var170 == 128) {
             var170 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13219,45 +13194,24 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.queueCount = var170;
         this.targetHLPf = (cast __ctx.getRef(en.inter.DookuBreakableFloor, en.inter.DookuBreakableFloor.__clid) : en.inter.DookuBreakableFloor);
         this.targetStpPf = (cast __ctx.getRef(en.inter.DookuBreakableFloor, en.inter.DookuBreakableFloor.__clid) : en.inter.DookuBreakableFloor);
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.onWall = input8.get(inPos9) != 0;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var192: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var194: Int = input9.get(inPos10);
+        this.onWall = __ctx.input.get(__ctx.inPos++) != 0;
+        var var194: Int = __ctx.input.get(__ctx.inPos++);
         if (var194 == 128) {
             var194 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.pickedWallIdx = var194;
         this.basePos = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var206: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var208: Int = input10.get(inPos11);
+        var var208: Int = __ctx.input.get(__ctx.inPos++);
         if (var208 == 128) {
             var208 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.fireCount = var208;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        __ctx.inPos = inPos12 + 1;
-        this.isGoingBg = input11.get(inPos12) != 0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.isOnBg = input12.get(inPos13) != 0;
+        this.isGoingBg = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isOnBg = __ctx.input.get(__ctx.inPos++) != 0;
         this.magmaBall = (cast __ctx.getRef(en.mob.boss.dooku.DookuMagmaBall, en.mob.boss.dooku.DookuMagmaBall.__clid) : en.mob.boss.dooku.DookuMagmaBall);
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var234: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        var var236: Int = input13.get(inPos14);
+        var var236: Int = __ctx.input.get(__ctx.inPos++);
         if (var236 == 128) {
             var236 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13267,11 +13221,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float6: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.grabS = float6;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var256: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var258: Int = input14.get(inPos15);
+        var var258: Int = __ctx.input.get(__ctx.inPos++);
         if (var258 == 128) {
             var258 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13286,11 +13236,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.nextAnticipatedAttack = __e;
         __e = hxbit.enumSer.Macros.En_mob_boss_DookuBeastAction.doUnserialize(__ctx);
         this.forcedNextAttack = __e;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var273: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var275: Int = input15.get(inPos16);
+        var var275: Int = __ctx.input.get(__ctx.inPos++);
         if (var275 == 128) {
             var275 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13321,26 +13267,16 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var float13: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var bigLaserPlatformMoveMul: Float = float13;
-            var input16: haxe.io.Bytes = __ctx.input;
-            var inPos17: Int = __ctx.inPos;
-            __ctx.inPos = inPos17 + 1;
-            var enabled: Bool = input16.get(inPos17) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var float14: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var fireballDelayMul: Float = float14;
             var float15: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var firepillarCountMul: Float = float15;
-            var input17: haxe.io.Bytes = __ctx.input;
-            var inPos18: Int = __ctx.inPos;
-            __ctx.inPos = inPos18 + 1;
-            var grabHeal: Bool = input17.get(inPos18) != 0;
+            var grabHeal: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 1 != 0) {
-                input18 = __ctx.input;
-                inPos19 = __ctx.inPos;
-                var341 = inPos19;
-                __ctx.inPos = inPos19 + 1;
-                var343 = input18.get(inPos19);
+                var343 = __ctx.input.get(__ctx.inPos++);
                 if (var343 == 128) {
                     var343 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13351,11 +13287,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var59 = ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>);
                     var358 = var343 - 1;
                     for (var60 in 0...var358) {
-                        input19 = __ctx.input;
-                        inPos3 = __ctx.inPos;
-                        var62 = inPos3;
-                        __ctx.inPos = inPos3 + 1;
-                        var361 = input19.get(inPos3);
+                        var361 = __ctx.input.get(__ctx.inPos++);
                         if (var361 == 128) {
                             var361 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -13363,38 +13295,22 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (var361 == 0) {
                             e1 = null;
                         } else {
-                            input20 = __ctx.input;
-                            inPos20 = __ctx.inPos;
-                            var372 = inPos20;
-                            __ctx.inPos = inPos20 + 1;
-                            var374 = input20.get(inPos20);
+                            var374 = __ctx.input.get(__ctx.inPos++);
                             if (var374 == 128) {
                                 var374 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input21 = __ctx.input;
-                            inPos21 = __ctx.inPos;
-                            var67 = inPos21;
-                            __ctx.inPos = inPos21 + 1;
-                            var384 = input21.get(inPos21);
+                            var384 = __ctx.input.get(__ctx.inPos++);
                             if (var384 == 128) {
                                 var384 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input22 = __ctx.input;
-                            inPos22 = __ctx.inPos;
-                            var69 = inPos22;
-                            __ctx.inPos = inPos22 + 1;
-                            var394 = input22.get(inPos22);
+                            var394 = __ctx.input.get(__ctx.inPos++);
                             if (var394 == 128) {
                                 var394 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input23 = __ctx.input;
-                            inPos23 = __ctx.inPos;
-                            var71 = inPos23;
-                            __ctx.inPos = inPos23 + 1;
-                            var404 = input23.get(inPos23);
+                            var404 = __ctx.input.get(__ctx.inPos++);
                             if (var404 == 128) {
                                 var404 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -13413,11 +13329,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             __ctx.inPos += 4;
             var laserSpeedMul: Float = float17;
             if (fbits & 2 != 0) {
-                input24 = __ctx.input;
-                inPos24 = __ctx.inPos;
-                var428 = inPos24;
-                __ctx.inPos = inPos24 + 1;
-                var430 = input24.get(inPos24);
+                var430 = __ctx.input.get(__ctx.inPos++);
                 if (var430 == 128) {
                     var430 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13428,11 +13340,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var440 = ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>);
                     var446 = var430 - 1;
                     for (var447 in 0...var446) {
-                        input25 = __ctx.input;
-                        inPos25 = __ctx.inPos;
-                        var450 = inPos25;
-                        __ctx.inPos = inPos25 + 1;
-                        var452 = input25.get(inPos25);
+                        var452 = __ctx.input.get(__ctx.inPos++);
                         if (var452 == 128) {
                             var452 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -13441,38 +13349,22 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             e1 = null;
                             var65 = e1;
                         } else {
-                            input26 = __ctx.input;
-                            inPos26 = __ctx.inPos;
-                            var465 = inPos26;
-                            __ctx.inPos = inPos26 + 1;
-                            var467 = input26.get(inPos26);
+                            var467 = __ctx.input.get(__ctx.inPos++);
                             if (var467 == 128) {
                                 var467 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input27 = __ctx.input;
-                            inPos27 = __ctx.inPos;
-                            var477 = inPos27;
-                            __ctx.inPos = inPos27 + 1;
-                            var479 = input27.get(inPos27);
+                            var479 = __ctx.input.get(__ctx.inPos++);
                             if (var479 == 128) {
                                 var479 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input28 = __ctx.input;
-                            inPos28 = __ctx.inPos;
-                            var489 = inPos28;
-                            __ctx.inPos = inPos28 + 1;
-                            var491 = input28.get(inPos28);
+                            var491 = __ctx.input.get(__ctx.inPos++);
                             if (var491 == 128) {
                                 var491 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input29 = __ctx.input;
-                            inPos29 = __ctx.inPos;
-                            var501 = inPos29;
-                            __ctx.inPos = inPos29 + 1;
-                            var503 = input29.get(inPos29);
+                            var503 = __ctx.input.get(__ctx.inPos++);
                             if (var503 == 128) {
                                 var503 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -13492,11 +13384,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             __ctx.inPos += 4;
             var spawnMobMul: Float = float19;
             if (fbits & 4 != 0) {
-                input30 = __ctx.input;
-                inPos30 = __ctx.inPos;
-                var528 = inPos30;
-                __ctx.inPos = inPos30 + 1;
-                var530 = input30.get(inPos30);
+                var530 = __ctx.input.get(__ctx.inPos++);
                 if (var530 == 128) {
                     var530 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13507,11 +13395,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var540 = ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>);
                     var546 = var530 - 1;
                     for (var547 in 0...var546) {
-                        input31 = __ctx.input;
-                        inPos31 = __ctx.inPos;
-                        var550 = inPos31;
-                        __ctx.inPos = inPos31 + 1;
-                        var552 = input31.get(inPos31);
+                        var552 = __ctx.input.get(__ctx.inPos++);
                         if (var552 == 128) {
                             var552 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -13520,38 +13404,22 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             e1 = null;
                             var651 = e1;
                         } else {
-                            input32 = __ctx.input;
-                            inPos32 = __ctx.inPos;
-                            var565 = inPos32;
-                            __ctx.inPos = inPos32 + 1;
-                            var567 = input32.get(inPos32);
+                            var567 = __ctx.input.get(__ctx.inPos++);
                             if (var567 == 128) {
                                 var567 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input33 = __ctx.input;
-                            inPos33 = __ctx.inPos;
-                            var577 = inPos33;
-                            __ctx.inPos = inPos33 + 1;
-                            var579 = input33.get(inPos33);
+                            var579 = __ctx.input.get(__ctx.inPos++);
                             if (var579 == 128) {
                                 var579 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input34 = __ctx.input;
-                            inPos34 = __ctx.inPos;
-                            var589 = inPos34;
-                            __ctx.inPos = inPos34 + 1;
-                            var591 = input34.get(inPos34);
+                            var591 = __ctx.input.get(__ctx.inPos++);
                             if (var591 == 128) {
                                 var591 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input35 = __ctx.input;
-                            inPos35 = __ctx.inPos;
-                            var601 = inPos35;
-                            __ctx.inPos = inPos35 + 1;
-                            var603 = input35.get(inPos35);
+                            var603 = __ctx.input.get(__ctx.inPos++);
                             if (var603 == 128) {
                                 var603 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -18269,7 +18137,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             vel = (propsSpeed + ((Std.int(var115) & 1073741823) : Int) % 10007 / 10007.0 * (propsDistance - propsSpeed)) * (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).get_wallDir();
             dmg = (switch (arg0) { case __ClosureCtx_14697.Ctx(_, __param, _): __param; }).power;
             delayer2 = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).delayer;
-            var44 = (__anon_29303).bind(__ClosureCtx_14704.Ctx((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).createRock, x, y, vel, cast(dmg, Int)));
+            var44 = () -> __anon_29303(__ClosureCtx_14704.Ctx((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).createRock, x, y, vel, cast(dmg, Int)));
             rseed5 = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).rseed;
             seed4 = rseed5.seed;
             var135 = (rseed5.seed * 16807.0) % 2147483647.0;
@@ -18278,7 +18146,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             bossRushModifiers2 = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).bossRushModifiers;
             if (bossRushModifiers2.enabled && i == rockCount - 1) {
                 delayer3 = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).delayer;
-                var50 = (__anon_29304).bind(__ClosureCtx_14704.Ctx((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).createRock, x, y, vel, cast(dmg, Int)));
+                var50 = () -> __anon_29304(__ClosureCtx_14704.Ctx((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).createRock, x, y, vel, cast(dmg, Int)));
                 propsDuration = (switch (arg0) { case __ClosureCtx_14697.Ctx(_, __param, _): __param; }).props.duration;
                 rseed6 = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).rseed;
                 var165 = (rseed6.seed * 16807.0) % 2147483647.0;
@@ -19947,7 +19815,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var38: ((Dynamic) -> Void) = (_setV) -> alertSmoke.alpha = cast(_setV, Float);
         var39 = var38;
         var _tween: Tween = Tweenie.inlineL357(tw2, var37, var39, cast 0, 1.0, 9.0 * (switch (arg0) { case __ClosureCtx_14716.Ctx(__param, _): __param; }).get_diffReduc() * 1000.0);
-        var var44: (Void -> Tween) = (__anon_29323).bind(__ClosureCtx_14712.Ctx((switch (arg0) { case __ClosureCtx_14716.Ctx(__param, _): __param; }), index, alertSmoke));
+        var var44: (Void -> Tween) = () -> __anon_29323(__ClosureCtx_14712.Ctx((switch (arg0) { case __ClosureCtx_14716.Ctx(__param, _): __param; }), index, alertSmoke));
         var46 = var44;
         _tween.onEnd = var46;
         (cast alertSmoke.addShader((switch (arg0) { case __ClosureCtx_14716.Ctx(_, __param): __param; })) : Foggy);
@@ -20070,7 +19938,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cy = batVolley.cy;
                 dirX = batVolley.dirX;
                 dirY = batVolley.dirY;
-                var47 = (__anon_29340).bind(__ClosureCtx_14718.Ctx(cast ((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).spawnBatVolley), cx, cy, dirX, dirY, count, delayQ, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null)));
+                var47 = () -> __anon_29340(__ClosureCtx_14718.Ctx(cast ((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).spawnBatVolley), cx, cy, dirX, dirY, count, delayQ, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null)));
                 (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).delayer.addS(null, var47, volleyDelay * i);
             }
         }

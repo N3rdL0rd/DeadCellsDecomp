@@ -276,15 +276,8 @@ class ExitToQueenTrigger extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.used = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var21: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var23: Int = input3.get(inPos3);
+        this.used = __ctx.input.get(__ctx.inPos++) != 0;
+        var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -304,11 +297,7 @@ class ExitToQueenTrigger extends en.Interactive {
             __ctx.inPos += 4;
             this.r = { h: h, w: w, x: x, y: y };
         }
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var53: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var55: Int = input4.get(inPos4);
+        var var55: Int = __ctx.input.get(__ctx.inPos++);
         if (var55 == 128) {
             var55 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

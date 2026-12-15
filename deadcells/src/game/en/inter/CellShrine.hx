@@ -1506,51 +1506,33 @@ class CellShrine extends en.Interactive {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.floatCpt = float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.landed = input2.get(inPos2) != 0;
+        this.landed = __ctx.input.get(__ctx.inPos++) != 0;
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.dr = float2;
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.rspd = float3;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var33: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        if (input3.get(inPos3) == 0) {
+        if (__ctx.input.get(__ctx.inPos++) == 0) {
             this.dxAfterFloat = null;
         } else {
             var float4: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.dxAfterFloat = float4;
         }
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var45: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        if (input4.get(inPos4) == 0) {
+        if (__ctx.input.get(__ctx.inPos++) == 0) {
             this.dyAfterFloat = null;
         } else {
             var float5: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.dyAfterFloat = float5;
         }
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var59: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var61: Int = input5.get(inPos5);
+        var var61: Int = __ctx.input.get(__ctx.inPos++);
         if (var61 == 128) {
             var61 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cells = var61;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.spouting = input6.get(inPos6) != 0;
+        this.spouting = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

@@ -11,8 +11,12 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
 class Gem extends en.Loot {
+    public static function create(lvl: pr.Level, x: Int, y: Int, val: Int, combo: Bool = false): en.loot.Gem {
+        var e: en.loot.Gem = new en.loot.Gem(lvl, x, y, val, combo);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [17924, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Gem);
 
     public var value: Int;
     public var fromCombo: Bool;
@@ -84,11 +88,7 @@ class Gem extends en.Loot {
         this.frict = 0.92 + Math.random() * 0.039999999999999925;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, val: Int, combo: Bool = false): en.loot.Gem {
-        var e: en.loot.Gem = new en.loot.Gem(lvl, x, y, val, combo);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Gem);
 
     public override function initGfx(): Void {
         var var53: LibGroup;
@@ -351,19 +351,12 @@ class Gem extends en.Loot {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var9: Int = input2.get(inPos2);
+        var var9: Int = __ctx.input.get(__ctx.inPos++);
         if (var9 == 128) {
             var9 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.value = var9;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.fromCombo = input3.get(inPos3) != 0;
+        this.fromCombo = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

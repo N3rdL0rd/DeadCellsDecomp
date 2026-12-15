@@ -591,21 +591,14 @@ class Flail extends Entity {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.baseDx = float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var18: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var20: Int = input2.get(inPos2);
+        var var20: Int = __ctx.input.get(__ctx.inPos++);
         if (var20 == 128) {
             var20 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.radiusForHero = var20;
         this.owner = (cast __ctx.getRef(en.mob.OrbLauncher, en.mob.OrbLauncher.__clid) : en.mob.OrbLauncher);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.isLaunched = input3.get(inPos3) != 0;
+        this.isLaunched = __ctx.input.get(__ctx.inPos++) != 0;
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.hitPower = float2;

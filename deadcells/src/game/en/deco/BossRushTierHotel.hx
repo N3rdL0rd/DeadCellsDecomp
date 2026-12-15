@@ -399,10 +399,7 @@ class BossRushTierHotel extends Entity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.activated = input2.get(inPos2) != 0;
+        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
         this.brutalityButton = (cast __ctx.getRef(en.inter.button.BossRushTierButton, en.inter.button.BossRushTierButton.__clid) : en.inter.button.BossRushTierButton);
         this.tacticButton = (cast __ctx.getRef(en.inter.button.BossRushTierButton, en.inter.button.BossRushTierButton.__clid) : en.inter.button.BossRushTierButton);
         this.survivalButton = (cast __ctx.getRef(en.inter.button.BossRushTierButton, en.inter.button.BossRushTierButton.__clid) : en.inter.button.BossRushTierButton);

@@ -181,11 +181,7 @@ class ShootGridPattern implements hxbit.Serializable {
         var input3: haxe.io.Bytes;
         var inPos3: Int;
         var e0: Bool;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var17: Int = input2.get(inPos2);
+        var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
             var17 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -196,29 +192,18 @@ class ShootGridPattern implements hxbit.Serializable {
             var8 = [];
             var var28: Int = var17 - 1;
             for (var11 in 0...var28) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                __ctx.inPos = inPos3 + 1;
-                e0 = input3.get(inPos3) != 0;
+                e0 = __ctx.input.get(__ctx.inPos++) != 0;
                 var8[var11] = e0;
             }
         }
         this.grid = var8;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var37: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var39: Int = input4.get(inPos4);
+        var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.wid = var39;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var49: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var51: Int = input5.get(inPos5);
+        var var51: Int = __ctx.input.get(__ctx.inPos++);
         if (var51 == 128) {
             var51 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -377,9 +362,7 @@ class HandBase extends en.Mob {
             hSprite.smooth = null;
         }
         this.overFx = hSprite;
-        var var25: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var25[0] = cast { inner: 15554833, outer: 15026451 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var25);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var99: Null<Float> = 0.5;
@@ -840,7 +823,7 @@ class HandBase extends en.Mob {
         inf = super.getOldSkillInfos("shootGrid");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk3.dynOnChargeStart = () -> atk3.playChargeSfx(null, null, false, 0.0, null);
-        atk3.dynOnExecute = (__anon_30260).bind(__ClosureCtx_15468.Ctx(this, dir, shootAng, inf, atk3), _);
+        atk3.dynOnExecute = (__lam0: Float) -> __anon_30260(__ClosureCtx_15468.Ctx(this, dir, shootAng, inf, atk3), __lam0);
         atk3.dynOnInterrupt = function(_arg: Float) {
         this.delayer.cancelById("shootBall");
         var arg0Cd: tool.Cooldown = this.cd;
@@ -1890,7 +1873,7 @@ class HandBase extends en.Mob {
                         var199 = false;
                     }
                     if (var199) {
-                        var40 = (__anon_30277).bind(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
+                        var40 = () -> __anon_30277(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                         this.delayer.addS(null, var40, d * 0.05);
                     } else {
                         keepLeft = false;
@@ -1918,7 +1901,7 @@ class HandBase extends en.Mob {
                         var268 = false;
                     }
                     if (var268) {
-                        var287 = (__anon_30278).bind(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
+                        var287 = () -> __anon_30278(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                         this.delayer.addS(null, var287, d * 0.05);
                     } else {
                         keepRight = true;
@@ -2281,21 +2264,11 @@ class HandBase extends en.Mob {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var23: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.right = input2.get(inPos2) != 0;
+        this.right = __ctx.input.get(__ctx.inPos++) != 0;
         this.giant = (cast __ctx.getRef(en.mob.boss.Giant, en.mob.boss.Giant.__clid) : en.mob.boss.Giant);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.forceClosed = input3.get(inPos3) != 0;
+        this.forceClosed = __ctx.input.get(__ctx.inPos++) != 0;
         this.shootGrid = (cast __ctx.getRef(en.mob.boss.giant.HandBase.ShootGridPattern, en.mob.boss.giant.HandBase.ShootGridPattern.__clid) : en.mob.boss.giant.HandBase.ShootGridPattern);
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var41: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var43: Int = input4.get(inPos4);
+        var var43: Int = __ctx.input.get(__ctx.inPos++);
         if (var43 == 128) {
             var43 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2306,10 +2279,7 @@ class HandBase extends en.Mob {
         this.idleTime = float;
         var __e: en.mob.boss.giant.GHAction = hxbit.enumSer.Macros.En_mob_boss_giant_GHAction.doUnserialize(__ctx);
         this.curAction = __e;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.landed = input5.get(inPos5) != 0;
+        this.landed = __ctx.input.get(__ctx.inPos++) != 0;
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.moveTargetX = float2;
@@ -2322,15 +2292,8 @@ class HandBase extends en.Mob {
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.moveTargetTime = float5;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.moveTargetReached = input6.get(inPos6) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var91: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var93: Int = input7.get(inPos7);
+        this.moveTargetReached = __ctx.input.get(__ctx.inPos++) != 0;
+        var var93: Int = __ctx.input.get(__ctx.inPos++);
         if (var93 == 128) {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2342,15 +2305,8 @@ class HandBase extends en.Mob {
             __ctx.inPos += var93 - 1;
         }
         this.moveTargetSkill = var23;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.laserViseOnlyOnNextShoot = input8.get(inPos8) != 0;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var115: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var117: Int = input9.get(inPos9);
+        this.laserViseOnlyOnNextShoot = __ctx.input.get(__ctx.inPos++) != 0;
+        var var117: Int = __ctx.input.get(__ctx.inPos++);
         if (var117 == 128) {
             var117 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

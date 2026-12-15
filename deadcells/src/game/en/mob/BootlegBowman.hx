@@ -235,7 +235,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         this.lookAt(this.aTarget);
         return;
     };
-        this.bowAtk.dynOnExecute = (__anon_27580).bind(__ClosureCtx_12538.Ctx(inf, this), _);
+        this.bowAtk.dynOnExecute = (__lam0: Float) -> __anon_27580(__ClosureCtx_12538.Ctx(inf, this), __lam0);
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
         this.teleJump.setTeleJumpData(this.jumpData);
@@ -1148,8 +1148,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         }
         var chooser1: tool.DecisionHelper = new tool.DecisionHelper((cast jumpChoices : Array<Dynamic>));
         if (this.aTarget.get_pf() == pf) {
-            var chooser1ElementsCount: Int = chooser1.elementsCount;
-            for (var778 in 0...chooser1ElementsCount) {
+            for (var778 in 0...(chooser1.elementsCount)) {
                 chooser1All = cast chooser1.all;
                 if (!chooser1.all[var778].out) {
                     chooser1All2 = cast chooser1.all;
@@ -1180,8 +1179,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var799.score = score2 + (var804 == var806 ? -100.0 : 0.0);
                 }
             }
-            var chooser1ElementsCount2: Int = chooser1.elementsCount;
-            for (var823 in 0...chooser1ElementsCount2) {
+            for (var823 in 0...(chooser1.elementsCount)) {
                 chooser1All4 = cast chooser1.all;
                 if (!chooser1.all[var823].out) {
                     chooser1All5 = cast chooser1.all;
@@ -1213,8 +1211,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                 }
             }
         }
-        var chooser1ElementsCount3: Int = chooser1.elementsCount;
-        for (var868 in 0...chooser1ElementsCount3) {
+        for (var868 in 0...(chooser1.elementsCount)) {
             chooser1All7 = cast chooser1.all;
             if (!chooser1.all[var868].out) {
                 chooser1All8 = cast chooser1.all;
@@ -1239,8 +1236,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                 var902.score += (var899 ? 10.0 : 0.0);
             }
         }
-        var chooser1ElementsCount4: Int = chooser1.elementsCount;
-        for (var910 in 0...chooser1ElementsCount4) {
+        for (var910 in 0...(chooser1.elementsCount)) {
             chooser1All10 = cast chooser1.all;
             if (!chooser1.all[var910].out) {
                 chooser1All11 = cast chooser1.all;
@@ -1252,8 +1248,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                 var919.score = score4 + ((cast var70.item : { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }).jumpDest == null ? -100.0 : 0.0);
             }
         }
-        var chooser1ElementsCount5: Int = chooser1.elementsCount;
-        for (var934 in 0...chooser1ElementsCount5) {
+        for (var934 in 0...(chooser1.elementsCount)) {
             chooser1All13 = cast chooser1.all;
             if (!chooser1.all[var934].out) {
                 chooser1All14 = cast chooser1.all;
@@ -1607,11 +1602,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         var var15: Int;
         var y: Int;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var25: Int = input2.get(inPos2);
+        var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1624,11 +1615,7 @@ class BootlegBowman extends en.mob.BootlegBase {
             var jumpOrigin: tool.CPoint = null;
             var jumpDest: { var x: Int; var y: Int; } = null;
             if (fbits & 1 != 0) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var37 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var39 = input3.get(inPos3);
+                var39 = __ctx.input.get(__ctx.inPos++);
                 if (var39 == 128) {
                     var39 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1638,20 +1625,12 @@ class BootlegBowman extends en.mob.BootlegBase {
                     jumpDest = null;
                 } else {
                     fbits1--;
-                    input4 = __ctx.input;
-                    inPos4 = __ctx.inPos;
-                    var48 = inPos4;
-                    __ctx.inPos = inPos4 + 1;
-                    x = input4.get(inPos4);
+                    x = __ctx.input.get(__ctx.inPos++);
                     if (x == 128) {
                         x = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                    input5 = __ctx.input;
-                    inPos5 = __ctx.inPos;
-                    var15 = inPos5;
-                    __ctx.inPos = inPos5 + 1;
-                    y = input5.get(inPos5);
+                    y = __ctx.input.get(__ctx.inPos++);
                     if (y == 128) {
                         y = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;

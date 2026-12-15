@@ -1130,19 +1130,11 @@ class OldShopCategory extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var get2: Int = input2.get(inPos2);
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.oldCat = null;
         } else {
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            var var13: Int = inPos3;
-            __ctx.inPos = inPos3 + 1;
-            var v0: Int = input3.get(inPos3);
+            var v0: Int = __ctx.input.get(__ctx.inPos++);
             if (v0 == 128) {
                 v0 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;

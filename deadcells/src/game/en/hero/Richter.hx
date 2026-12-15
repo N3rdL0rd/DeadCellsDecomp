@@ -13,8 +13,12 @@ import shader.ColorBlend;
 import shader.ColorMap;
 import UserStats;
 class Richter extends en.Hero {
+    public static function create(game: pr.Game): en.hero.Richter {
+        var e: en.hero.Richter = new en.hero.Richter(game);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [47917, 60929, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.hero.Richter);
 
     public var wasRunning: Bool;
 
@@ -29,11 +33,7 @@ class Richter extends en.Hero {
         this.gravityFrict = 0.95;
     }
 
-    public static function create(game: pr.Game): en.hero.Richter {
-        var e: en.hero.Richter = new en.hero.Richter(game);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.hero.Richter);
 
     public override function init(): Void {
         this.inventory.removeAllEquipments();

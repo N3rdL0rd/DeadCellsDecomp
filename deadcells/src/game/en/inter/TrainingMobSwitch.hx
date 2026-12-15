@@ -272,9 +272,6 @@ class TrainingMobSwitch extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isActivated = input2.get(inPos2) != 0;
+        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

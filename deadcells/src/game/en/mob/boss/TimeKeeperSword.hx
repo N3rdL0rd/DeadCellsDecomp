@@ -713,22 +713,14 @@ class TimeKeeperSword extends Entity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var13: Int = input2.get(inPos2);
+        var var13: Int = __ctx.input.get(__ctx.inPos++);
         if (var13 == 128) {
             var13 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.heiC = var13;
         this.be = (cast __ctx.getRef(en.mob.boss.TimeKeeper, en.mob.boss.TimeKeeper.__clid) : en.mob.boss.TimeKeeper);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var23: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var25: Int = input3.get(inPos3);
+        var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

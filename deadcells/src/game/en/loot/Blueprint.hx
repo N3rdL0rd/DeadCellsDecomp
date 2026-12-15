@@ -16,8 +16,12 @@ import ui.LogManager;
 import ui.icon.Icon;
 
 class Blueprint extends en.Loot {
+    public static function create(lvl: pr.Level, x: Int, y: Int, k: String): en.loot.Blueprint {
+        var e: en.loot.Blueprint = new en.loot.Blueprint(lvl, x, y, k);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [60887, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Blueprint);
 
     public var itemId: String;
     public var icon: Icon;
@@ -51,11 +55,7 @@ class Blueprint extends en.Loot {
         super.lockFor(99999.0);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, k: String): en.loot.Blueprint {
-        var e: en.loot.Blueprint = new en.loot.Blueprint(lvl, x, y, k);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Blueprint);
 
     public override function canBeActivated(by: en.Hero): Bool {
         var var12: Bool;
@@ -1601,11 +1601,7 @@ class Blueprint extends en.Loot {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var11: Int = input2.get(inPos2);
+        var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1617,11 +1613,7 @@ class Blueprint extends en.Loot {
             __ctx.inPos += var11 - 1;
         }
         this.itemId = v0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var26: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var28: Int = input3.get(inPos3);
+        var var28: Int = __ctx.input.get(__ctx.inPos++);
         if (var28 == 128) {
             var28 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

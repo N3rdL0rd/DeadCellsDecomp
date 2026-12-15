@@ -3501,15 +3501,8 @@ class TreasureChest extends en.Interactive {
         var e01: String;
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isOpen = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var31: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var33: Int = input3.get(inPos3);
+        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
+        var var33: Int = __ctx.input.get(__ctx.inPos++);
         if (var33 == 128) {
             var33 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3525,11 +3518,7 @@ class TreasureChest extends en.Interactive {
             }
         }
         this.contents = var9;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var48: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var50: Int = input4.get(inPos4);
+        var var50: Int = __ctx.input.get(__ctx.inPos++);
         if (var50 == 128) {
             var50 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3540,11 +3529,7 @@ class TreasureChest extends en.Interactive {
             var60 = ([] : Array<String>);
             var var66: Int = var50 - 1;
             for (var67 in 0...var66) {
-                input5 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var70 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                var72 = input5.get(inPos5);
+                var72 = __ctx.input.get(__ctx.inPos++);
                 if (var72 == 128) {
                     var72 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3559,11 +3544,7 @@ class TreasureChest extends en.Interactive {
             }
         }
         this.mobContent = var60;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var89: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var91: Int = input6.get(inPos6);
+        var var91: Int = __ctx.input.get(__ctx.inPos++);
         if (var91 == 128) {
             var91 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3575,21 +3556,13 @@ class TreasureChest extends en.Interactive {
             __ctx.inPos += var91 - 1;
         }
         this.blueprint = v0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var109: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var111: Int = input7.get(inPos7);
+        var var111: Int = __ctx.input.get(__ctx.inPos++);
         if (var111 == 128) {
             var111 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.popDir = var111;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var121: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var123: Int = input8.get(inPos8);
+        var var123: Int = __ctx.input.get(__ctx.inPos++);
         if (var123 == 128) {
             var123 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3604,13 +3577,7 @@ class TreasureChest extends en.Interactive {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.chainFall = float3;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.isTrapped = input9.get(inPos9) != 0;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        __ctx.inPos = inPos10 + 1;
-        this.isFocused = input10.get(inPos10) != 0;
+        this.isTrapped = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isFocused = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

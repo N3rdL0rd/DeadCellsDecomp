@@ -1807,11 +1807,7 @@ class Examinable extends en.Interactive {
         var var8: String;
         var var10: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var19: Int = input2.get(inPos2);
+        var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1823,11 +1819,7 @@ class Examinable extends en.Interactive {
             __ctx.inPos += var19 - 1;
         }
         this.customId = var8;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var34: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var36: Int = input3.get(inPos3);
+        var var36: Int = __ctx.input.get(__ctx.inPos++);
         if (var36 == 128) {
             var36 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1840,11 +1832,7 @@ class Examinable extends en.Interactive {
         }
         this.tipLabel = var10;
         this.loreMan = (cast __ctx.getRef(LoreManager, LoreManager.__clid) : LoreManager);
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var53: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var v0: Int = input4.get(inPos4);
+        var v0: Int = __ctx.input.get(__ctx.inPos++);
         if (v0 == 128) {
             v0 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

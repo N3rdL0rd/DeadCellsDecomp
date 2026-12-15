@@ -279,7 +279,7 @@ class StompSkeleton extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontRect(inf.radius, 3.0, null, null, null);
-        a.dynOnExecute = (__anon_28797).bind(__ClosureCtx_14183.Ctx(this, inf, a), _);
+        a.dynOnExecute = (__lam0: Float) -> __anon_28797(__ClosureCtx_14183.Ctx(this, inf, a), __lam0);
     }
 
     public override function fixedUpdate(): Void {
@@ -364,7 +364,7 @@ class StompSkeleton extends en.Mob {
                             keepLeft = false;
                         }
                         if (var123) {
-                            var29 = (__anon_28798).bind(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.stompGroundY + 1) * 24, this.hellStompInf.props.power2));
+                            var29 = () -> __anon_28798(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.stompGroundY + 1) * 24, this.hellStompInf.props.power2));
                             this.delayer.addS(null, var29, d * 0.05);
                         }
                         if (keepRight) {
@@ -392,7 +392,7 @@ class StompSkeleton extends en.Mob {
                             keepRight = false;
                         }
                         if (var181) {
-                            var198 = (__anon_28799).bind(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.stompGroundY + 1) * 24, this.hellStompInf.props.power2));
+                            var198 = () -> __anon_28799(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.stompGroundY + 1) * 24, this.hellStompInf.props.power2));
                             this.delayer.addS(null, var198, d * 0.05);
                         }
                     }
@@ -814,35 +814,20 @@ class StompSkeleton extends en.Mob {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.moveTargetTime = float3;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.moveTargetReached = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var33: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var35: Int = input3.get(inPos3);
+        this.moveTargetReached = __ctx.input.get(__ctx.inPos++) != 0;
+        var var35: Int = __ctx.input.get(__ctx.inPos++);
         if (var35 == 128) {
             var35 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.consecutiveStompCount = var35;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var44: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var46: Int = input4.get(inPos4);
+        var var46: Int = __ctx.input.get(__ctx.inPos++);
         if (var46 == 128) {
             var46 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.stompGroundY = var46;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var55: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var57: Int = input5.get(inPos5);
+        var var57: Int = __ctx.input.get(__ctx.inPos++);
         if (var57 == 128) {
             var57 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

@@ -294,11 +294,7 @@ class LaserGlaiveBullet extends en.Bullet {
         var var8: Array<Entity>;
         var e0: Entity;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var21: Int = input2.get(inPos2);
+        var var21: Int = __ctx.input.get(__ctx.inPos++);
         if (var21 == 128) {
             var21 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -314,11 +310,7 @@ class LaserGlaiveBullet extends en.Bullet {
             }
         }
         this.hitEntities = var8;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var36: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var38: Int = input3.get(inPos3);
+        var var38: Int = __ctx.input.get(__ctx.inPos++);
         if (var38 == 128) {
             var38 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -330,11 +322,7 @@ class LaserGlaiveBullet extends en.Bullet {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.bounceDmgMul = float2;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var58: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var60: Int = input4.get(inPos4);
+        var var60: Int = __ctx.input.get(__ctx.inPos++);
         if (var60 == 128) {
             var60 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

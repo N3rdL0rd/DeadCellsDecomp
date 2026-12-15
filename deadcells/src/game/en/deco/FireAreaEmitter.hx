@@ -158,19 +158,12 @@ class FireAreaEmitter extends en.Deco {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var9: Int = input2.get(inPos2);
+        var var9: Int = __ctx.input.get(__ctx.inPos++);
         if (var9 == 128) {
             var9 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.width = var9;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.blue = input3.get(inPos3) != 0;
+        this.blue = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

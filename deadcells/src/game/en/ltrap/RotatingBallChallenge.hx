@@ -638,10 +638,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.useOnChallenge = input2.get(inPos2) != 0;
+        this.useOnChallenge = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

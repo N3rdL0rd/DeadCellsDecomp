@@ -10,97 +10,6 @@ import steam.Api;
 import en.loot.HealDrop;
 import en.loot.Ammo;
 class Loot extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.Loot);
-    public static var __eclids: Array<Int> = [35645, 38538];
-
-    public var floating: Bool;
-    public var lifeTimer: Float;
-    public var magnetDist: Float;
-    public var pickDist: Float;
-    public var magneting: Bool;
-    public var magnetedTo: Entity;
-    public var magnetFrames: Float;
-    public var tailColor: Null<Int>;
-    public var destroyOnEnd: Bool;
-    public var needSightToMagnet: Bool;
-    public var magnetMaxDurationS: Float;
-    public var canBePickedByEntity: Bool;
-
-    public function new(lvl: pr.Level, x: Int, y: Int) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        this.canBePickedByEntity = false;
-        this.magnetMaxDurationS = 2.7;
-        this.needSightToMagnet = true;
-        this.destroyOnEnd = false;
-        this.magnetFrames = 0.0;
-        this.magneting = false;
-        super(lvl, x, y);
-        this.tailColor = 33023;
-        this.magnetDist = 1.5;
-        this.pickDist = cast 1;
-        if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = 0.5;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
-        }
-        this.floating = true;
-        this.baseWeight = 0.0;
-        if ((cast -1) <= 0.0) {
-            this.lifeTimer = -1.0;
-        } else {
-            this.lifeTimer = 60.0 * (cast -1);
-        }
-        this.magnetedTo = null;
-        super.set_easeSpritePos(true);
-        var cd2: tool.Cooldown = this.cd;
-        var var54: Float = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || var54 >= get2.frames || !false) {
-            if (var54 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var54;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(371195904, var54);
-                    cd2.fastCheck.set(371195904, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
-        this.dy = -(0.3 + Math.random() * 0.5);
-        this.frict = 0.92;
-        var cd3: tool.Cooldown = this.cd;
-        var var85: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(377487360);
-        if (get3 == null || var85 >= get3.frames || !false) {
-            if (var85 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var85;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(377487360, var85);
-                    cd3.fastCheck.set(377487360, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
-        this.lockFor(0.4 + Math.random() * 0.19999999999999996);
-        this.colLayer = 0;
-    }
-
     public static function create(lk: LootType, lvl: pr.Level, cx: Int, cy: Int): en.Loot {
         var v: Int;
         var dlc2: String;
@@ -223,6 +132,97 @@ class Loot extends Entity {
                 return null;
         }
     }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.Loot);
+
+    public var floating: Bool;
+    public var lifeTimer: Float;
+    public var magnetDist: Float;
+    public var pickDist: Float;
+    public var magneting: Bool;
+    public var magnetedTo: Entity;
+    public var magnetFrames: Float;
+    public var tailColor: Null<Int>;
+    public var destroyOnEnd: Bool;
+    public var needSightToMagnet: Bool;
+    public var magnetMaxDurationS: Float;
+    public var canBePickedByEntity: Bool;
+
+    public function new(lvl: pr.Level, x: Int, y: Int) {
+        var cdInst: tool.Cooldown.CdInst;
+        var cdInst2: tool.Cooldown.CdInst;
+        this.canBePickedByEntity = false;
+        this.magnetMaxDurationS = 2.7;
+        this.needSightToMagnet = true;
+        this.destroyOnEnd = false;
+        this.magnetFrames = 0.0;
+        this.magneting = false;
+        super(lvl, x, y);
+        this.tailColor = 33023;
+        this.magnetDist = 1.5;
+        this.pickDist = cast 1;
+        if (this.spr != null) {
+            var sprPivot: SpritePivot = this.spr.pivot;
+            sprPivot.centerFactorX = 0.5;
+            sprPivot.centerFactorY = 0.5;
+            sprPivot.usingFactor = true;
+            sprPivot.isUndefined = false;
+        }
+        this.floating = true;
+        this.baseWeight = 0.0;
+        if ((cast -1) <= 0.0) {
+            this.lifeTimer = -1.0;
+        } else {
+            this.lifeTimer = 60.0 * (cast -1);
+        }
+        this.magnetedTo = null;
+        super.set_easeSpritePos(true);
+        var cd2: tool.Cooldown = this.cd;
+        var var54: Float = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * this.cd.baseFps * 1000.0) / 1000.0;
+        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
+        if (get2 == null || var54 >= get2.frames || !false) {
+            if (var54 <= 0.0 && get2 != null) {
+                if (get2 != null) {
+                    cd2.cdList.remove(get2);
+                    get2.frames = 0.0;
+                    cd2.fastCheck.remove(get2.k);
+                }
+            } else {
+                if (get2 != null) {
+                    get2.frames = var54;
+                } else {
+                    cdInst = new tool.Cooldown.CdInst(371195904, var54);
+                    cd2.fastCheck.set(371195904, cdInst);
+                    cd2.cdList.push(cdInst);
+                }
+            }
+        }
+        this.dy = -(0.3 + Math.random() * 0.5);
+        this.frict = 0.92;
+        var cd3: tool.Cooldown = this.cd;
+        var var85: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(377487360);
+        if (get3 == null || var85 >= get3.frames || !false) {
+            if (var85 <= 0.0 && get3 != null) {
+                if (get3 != null) {
+                    cd3.cdList.remove(get3);
+                    get3.frames = 0.0;
+                    cd3.fastCheck.remove(get3.k);
+                }
+            } else {
+                if (get3 != null) {
+                    get3.frames = var85;
+                } else {
+                    cdInst2 = new tool.Cooldown.CdInst(377487360, var85);
+                    cd3.fastCheck.set(377487360, cdInst2);
+                    cd3.cdList.push(cdInst2);
+                }
+            }
+        }
+        this.lockFor(0.4 + Math.random() * 0.19999999999999996);
+        this.colLayer = 0;
+    }
+
+    public static var __eclids: Array<Int> = [35645, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -2417,10 +2417,7 @@ class Loot extends Entity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        var var3: Bool = input2.get(inPos2) != 0;
+        var var3: Bool = __ctx.input.get(__ctx.inPos++) != 0;
         if (this.spr != null) {
             var sprPivot: SpritePivot = this.spr.pivot;
             sprPivot.centerFactorX = 0.5;
@@ -2438,48 +2435,28 @@ class Loot extends Entity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.pickDist = float2;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.magneting = input3.get(inPos3) != 0;
+        this.magneting = __ctx.input.get(__ctx.inPos++) != 0;
         this.magnetedTo = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.magnetFrames = float3;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var58: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var get2: Int = input4.get(inPos4);
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.tailColor = null;
         } else {
-            var input5: haxe.io.Bytes = __ctx.input;
-            var inPos5: Int = __ctx.inPos;
-            var var64: Int = inPos5;
-            __ctx.inPos = inPos5 + 1;
-            var var66: Int = input5.get(inPos5);
+            var var66: Int = __ctx.input.get(__ctx.inPos++);
             if (var66 == 128) {
                 var66 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.tailColor = var66;
         }
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.destroyOnEnd = input6.get(inPos6) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.needSightToMagnet = input7.get(inPos7) != 0;
+        this.destroyOnEnd = __ctx.input.get(__ctx.inPos++) != 0;
+        this.needSightToMagnet = __ctx.input.get(__ctx.inPos++) != 0;
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.magnetMaxDurationS = float4;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.canBePickedByEntity = input8.get(inPos8) != 0;
+        this.canBePickedByEntity = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

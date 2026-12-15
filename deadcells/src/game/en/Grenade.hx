@@ -566,7 +566,59 @@ class Grenade extends Entity {
         var ss: Float = 0.98 + Math.random() * 0.010000000000000009;
         var g: Float = 0.07 + Math.random() * 0.22999999999999998;
         var t: Array<Float> = [60.0 * (0.2 + Math.random() * 0.2)];
-        this._level.game.createChildProcess((__anon_18630).bind(__ClosureCtx_7693.Ctx(s, sdx, sdy, sdr, ss, g, t, this), _), function(_arg: Process) {
+        this._level.game.createChildProcess(function(__arg0: Process) {if (s.destroyed) {
+    __arg0.destroyed = true;
+}
+var var18: HSprite = s;
+var var22: Float = var18.rotation + sdr[0] * this.get_tmod();
+var18.posChanged = true;
+var18.rotation = var22;
+var var24: HSprite = s;
+var var36: Float = var24.x + sdx[0] * this.get_tmod();
+var24.posChanged = true;
+var24.x = var36;
+var var38: HSprite = s;
+var var50: Float = var38.y + sdy[0] * this.get_tmod();
+var38.posChanged = true;
+var38.y = var50;
+var var52: Array<Float> = sdy;
+var var54: Float = var52[0];
+var tmod2: Float = this.get_tmod();
+var52[0] = var54 + g * tmod2;
+var var13: Array<Float> = sdx;
+var var71: Float = var13[0];
+var tmod: Float = this.get_tmod();
+var13[0] = var71 * Math.pow(0.99, tmod);
+var var76: Array<Float> = sdy;
+var var82: Float = var76[0];
+var tmod3: Float = this.get_tmod();
+var76[0] = var82 * Math.pow(0.98, tmod3);
+var var88: Array<Float> = sdr;
+var var94: Float = var88[0];
+var tmod4: Float = this.get_tmod();
+var88[0] = var94 * Math.pow(0.95, tmod4);
+var var100: HSprite = s;
+var var103: Float = var100.scaleX * ss;
+var100.posChanged = true;
+var100.scaleX = var103;
+var var105: HSprite = s;
+var var108: Float = var105.scaleY * ss;
+var105.posChanged = true;
+var105.scaleY = var108;
+var var110: Array<Float> = t;
+var var116: Float = var110[0];
+var var117: en.Grenade = this;
+var110[0] = var116 - var117.get_tmod();
+var var123: Float = t[0];
+if (var123 <= 0.0) {
+    var var128: HSprite = s;
+    var128.alpha -= 0.03;
+    var alpha2: Float = s.alpha;
+    if (alpha2 <= 0.0) {
+        __arg0.destroyed = true;
+    }
+}
+}, function(_arg: Process) {
         if (s != null && s.parent != null) {
             s.parent.removeChild(s);
         }
@@ -1896,31 +1948,14 @@ class Grenade extends Entity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.triggerOnGround = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.triggerOnWall = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.triggerOnTouchOpponent = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var38: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var get2: Int = input5.get(inPos5);
+        this.triggerOnGround = __ctx.input.get(__ctx.inPos++) != 0;
+        this.triggerOnWall = __ctx.input.get(__ctx.inPos++) != 0;
+        this.triggerOnTouchOpponent = __ctx.input.get(__ctx.inPos++) != 0;
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.color = null;
         } else {
-            var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var44: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            var var46: Int = input6.get(inPos6);
+            var var46: Int = __ctx.input.get(__ctx.inPos++);
             if (var46 == 128) {
                 var46 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -1933,18 +1968,12 @@ class Grenade extends Entity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.bounceY = float2;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.throwOnCreate = input7.get(inPos7) != 0;
+        this.throwOnCreate = __ctx.input.get(__ctx.inPos++) != 0;
         this.origin = (cast __ctx.getRef(tool.FPoint, tool.FPoint.__clid) : tool.FPoint);
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.dmgMul = float3;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.useFakePhysics = input8.get(inPos8) != 0;
+        this.useFakePhysics = __ctx.input.get(__ctx.inPos++) != 0;
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.baseSpd = float4;
@@ -1952,117 +1981,51 @@ class Grenade extends Entity {
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.curvePow = float5;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var101: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var103: Int = input9.get(inPos9);
+        var var103: Int = __ctx.input.get(__ctx.inPos++);
         if (var103 == 128) {
             var103 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.offTailX = var103;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var113: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var115: Int = input10.get(inPos10);
+        var var115: Int = __ctx.input.get(__ctx.inPos++);
         if (var115 == 128) {
             var115 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.offTailY = var115;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        __ctx.inPos = inPos11 + 1;
-        this.isMinorGrenade = input11.get(inPos11) != 0;
+        this.isMinorGrenade = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.Grenade.__eclids;
     }
 
-    public dynamic function canTouch(e: Entity): Bool {
-        return true;
+    public dynamic function onDispose(): Void {
+    }
+
+    public dynamic function onPostUpdate(): Void {
+    }
+
+    public dynamic function onFixedUpdate(): Void {
+    }
+
+    public dynamic function onWallBounce(): Void {
+    }
+
+    public dynamic function onGroundBounce(): Void {
+    }
+
+    public dynamic function onAboutToExplode(): Void {
+    }
+
+    public dynamic function onTrigger(): Void {
     }
 
     public dynamic function canTrigger(): Bool {
         return true;
     }
 
-    public dynamic function onTrigger(): Void {
-    }
-
-    public dynamic function onAboutToExplode(): Void {
-    }
-
-    public dynamic function onGroundBounce(): Void {
-    }
-
-    public dynamic function onWallBounce(): Void {
-    }
-
-    public dynamic function onFixedUpdate(): Void {
-    }
-
-    public dynamic function onPostUpdate(): Void {
-    }
-
-    public dynamic function onDispose(): Void {
-    }
-
-    public static function __anon_18630(s: __ClosureCtx_7693, sdx: Process): Void {
-        if ((switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; }).destroyed) {
-            sdx.destroyed = true;
-        }
-        var var18: HSprite = (switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; });
-        var var22: Float = var18.rotation + (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, __param, _, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; }).get_tmod();
-        var18.posChanged = true;
-        var18.rotation = var22;
-        var var24: HSprite = (switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; });
-        var var36: Float = var24.x + (switch (s) { case __ClosureCtx_7693.Ctx(_, __param, _, _, _, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; }).get_tmod();
-        var24.posChanged = true;
-        var24.x = var36;
-        var var38: HSprite = (switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; });
-        var var50: Float = var38.y + (switch (s) { case __ClosureCtx_7693.Ctx(_, _, __param, _, _, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; }).get_tmod();
-        var38.posChanged = true;
-        var38.y = var50;
-        var var52: Array<Float> = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, __param, _, _, _, _, _): __param; });
-        var var54: Float = var52[0];
-        var tmod2: Float = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; }).get_tmod();
-        var52[0] = var54 + (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, __param, _, _): __param; }) * tmod2;
-        var var13: Array<Float> = (switch (s) { case __ClosureCtx_7693.Ctx(_, __param, _, _, _, _, _, _): __param; });
-        var var71: Float = var13[0];
-        var tmod: Float = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; }).get_tmod();
-        var13[0] = var71 * Math.pow(0.99, tmod);
-        var var76: Array<Float> = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, __param, _, _, _, _, _): __param; });
-        var var82: Float = var76[0];
-        var tmod3: Float = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; }).get_tmod();
-        var76[0] = var82 * Math.pow(0.98, tmod3);
-        var var88: Array<Float> = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, __param, _, _, _, _): __param; });
-        var var94: Float = var88[0];
-        var tmod4: Float = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; }).get_tmod();
-        var88[0] = var94 * Math.pow(0.95, tmod4);
-        var var100: HSprite = (switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; });
-        var var103: Float = var100.scaleX * (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, __param, _, _, _): __param; });
-        var100.posChanged = true;
-        var100.scaleX = var103;
-        var var105: HSprite = (switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; });
-        var var108: Float = var105.scaleY * (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, __param, _, _, _): __param; });
-        var105.posChanged = true;
-        var105.scaleY = var108;
-        var var110: Array<Float> = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, __param, _): __param; });
-        var var116: Float = var110[0];
-        var var117: en.Grenade = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, _, __param): __param; });
-        var110[0] = var116 - var117.get_tmod();
-        var var123: Float = (switch (s) { case __ClosureCtx_7693.Ctx(_, _, _, _, _, _, __param, _): __param; })[0];
-        if (var123 <= 0.0) {
-            var var128: HSprite = (switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; });
-            var128.alpha -= 0.03;
-            var alpha2: Float = (switch (s) { case __ClosureCtx_7693.Ctx(__param, _, _, _, _, _, _, _): __param; }).alpha;
-            if (alpha2 <= 0.0) {
-                sdx.destroyed = true;
-            }
-        }
+    public dynamic function canTouch(e: Entity): Bool {
+        return true;
     }
 }

@@ -415,11 +415,7 @@ class DookuInteractionsManager extends Entity {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var15: Int = input2.get(inPos2);
+        var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
             var15 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -431,11 +427,7 @@ class DookuInteractionsManager extends Entity {
             __ctx.inPos += var15 - 1;
         }
         this.type = v0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var30: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var32: Int = input3.get(inPos3);
+        var var32: Int = __ctx.input.get(__ctx.inPos++);
         if (var32 == 128) {
             var32 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

@@ -1246,7 +1246,7 @@ class ShopMimic extends en.Mob {
             }
         }
     };
-        var announced: Array<Dynamic> = [false];
+        var announced: Array<Bool> = [false];
         this.hookInf = super.getOldSkillInfos("hook");
         var targetGetterFunction: (Void -> Array<Dynamic>) = function(): Array<Dynamic> {
         var ret: Array<Entity> = ([] : Array<Entity>);
@@ -1273,7 +1273,7 @@ class ShopMimic extends en.Mob {
         }
         return;
     };
-        this.hook.dynOnCharging = (__anon_28710).bind(__ClosureCtx_14056.Ctx(this, announced), _);
+        this.hook.dynOnCharging = (__lam0: Float) -> __anon_28710(__ClosureCtx_14056.Ctx(this, announced), __lam0);
         this.hook.dynOnAttackAnim = function() {
         var var20: LibGroup;
         var arg0FxHook: HSprite = this.fxHook;
@@ -1716,7 +1716,7 @@ class ShopMimic extends en.Mob {
         return;
     };
             this.bAtkRanged.dynOnAttackAnim = () -> this.bAtkRanged.playReleaseSfx(null, null, false, 0.0, null);
-            this.bAtkRanged.dynOnExecute = (__anon_28727).bind(__ClosureCtx_14062.Ctx(this, shootDir), _);
+            this.bAtkRanged.dynOnExecute = (__lam0: Float) -> __anon_28727(__ClosureCtx_14062.Ctx(this, shootDir), __lam0);
         }
         if (this.bonusAtkType == en.mob.BonusAttackType.Shield || this.bonusAtkType == en.mob.BonusAttackType.All) {
             this.bAtkShieldInf = super.getOldSkillInfos("bAtkShield");
@@ -2222,8 +2222,7 @@ class ShopMimic extends en.Mob {
         }
         this.meleeDeckDh = new tool.DecisionHelper((cast this.meleeDeck : Array<Dynamic>));
         var meleeDeckDh2: tool.DecisionHelper = this.meleeDeckDh;
-        var elementsCount2: Int = meleeDeckDh2.elementsCount;
-        for (var335 in 0...elementsCount2) {
+        for (var335 in 0...(meleeDeckDh2.elementsCount)) {
             if (!meleeDeckDh2.all[var335].out) {
                 var342 = meleeDeckDh2.all[var335];
                 var342.score += cast(this.meleeDeckWeights.get(meleeDeckDh2.all[var335].item), Int);
@@ -2237,8 +2236,7 @@ class ShopMimic extends en.Mob {
         }
         this.midRangeDeckDh = new tool.DecisionHelper((cast this.midRangeDeck : Array<Dynamic>));
         var midRangeDeckDh2: tool.DecisionHelper = this.midRangeDeckDh;
-        var elementsCount3: Int = midRangeDeckDh2.elementsCount;
-        for (var372 in 0...elementsCount3) {
+        for (var372 in 0...(midRangeDeckDh2.elementsCount)) {
             if (!midRangeDeckDh2.all[var372].out) {
                 var381 = midRangeDeckDh2.all[var372];
                 var381.score += cast(this.midRangeDeckWeights.get(midRangeDeckDh2.all[var372].item), Int);
@@ -2252,8 +2250,7 @@ class ShopMimic extends en.Mob {
         }
         this.rangedDeckDh = new tool.DecisionHelper((cast this.rangedDeck : Array<Dynamic>));
         var rangedDeckDh2: tool.DecisionHelper = this.rangedDeckDh;
-        var elementsCount4: Int = rangedDeckDh2.elementsCount;
-        for (var413 in 0...elementsCount4) {
+        for (var413 in 0...(rangedDeckDh2.elementsCount)) {
             if (!rangedDeckDh2.all[var413].out) {
                 var422 = rangedDeckDh2.all[var413];
                 var422.score += cast(this.rangedDeckWeights.get(rangedDeckDh2.all[var413].item), Int);
@@ -2267,8 +2264,7 @@ class ShopMimic extends en.Mob {
         }
         this.afterHookDeckDh = new tool.DecisionHelper((cast this.afterHookDeck : Array<Dynamic>));
         var afterHookDeckDh2: tool.DecisionHelper = this.afterHookDeckDh;
-        var elementsCount5: Int = afterHookDeckDh2.elementsCount;
-        for (var454 in 0...elementsCount5) {
+        for (var454 in 0...(afterHookDeckDh2.elementsCount)) {
             if (!afterHookDeckDh2.all[var454].out) {
                 var463 = afterHookDeckDh2.all[var454];
                 var463.score += cast(this.afterHookDeckWeights.get(afterHookDeckDh2.all[var454].item), Int);
@@ -2283,8 +2279,7 @@ class ShopMimic extends en.Mob {
             }
             this.afterParryDeckDh = new tool.DecisionHelper((cast this.afterParryDeck : Array<Dynamic>));
             var afterParryDeckDh2: tool.DecisionHelper = this.afterParryDeckDh;
-            var elementsCount6: Int = afterParryDeckDh2.elementsCount;
-            for (var496 in 0...elementsCount6) {
+            for (var496 in 0...(afterParryDeckDh2.elementsCount)) {
                 if (!afterParryDeckDh2.all[var496].out) {
                     var505 = afterParryDeckDh2.all[var496];
                     var505.score += cast(this.afterParryDeckWeights.get(afterParryDeckDh2.all[var496].item), Int);
@@ -2672,8 +2667,7 @@ class ShopMimic extends en.Mob {
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var8 : Array<Dynamic>));
         if (this.cd.fastCheck.exists(1738539008)) {
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var55 in 0...dhElementsCount) {
+            for (var55 in 0...(dh.elementsCount)) {
                 if (!dh.all[var55].out) {
                     var69 = Math.abs(this.aTarget.cx - (cast dh.all[var55].item : { var x: Int; var y: Int; }).x);
                     if (!(cast(this.jumpAwayInf.props.distance, Float) >= var69)) {
@@ -2681,8 +2675,7 @@ class ShopMimic extends en.Mob {
                     }
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var78 in 0...dhElementsCount2) {
+            for (var78 in 0...(dh.elementsCount)) {
                 if (!dh.all[var78].out) {
                     item2 = dh.all[var78].item;
                     viewport2 = this._level.viewport;
@@ -2697,8 +2690,7 @@ class ShopMimic extends en.Mob {
                     var119.score += (var32 ? 2.0 : 0.0);
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var127 in 0...dhElementsCount3) {
+            for (var127 in 0...(dh.elementsCount)) {
                 if (!dh.all[var127].out) {
                     item3 = dh.all[var127].item;
                     aTarget3 = this.aTarget;
@@ -2710,8 +2702,7 @@ class ShopMimic extends en.Mob {
                     var163.score += Math.sqrt((var145 - var157) * (var145 - var157) + (var153 - var160) * (var153 - var160));
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var175 in 0...dhElementsCount4) {
+            for (var175 in 0...(dh.elementsCount)) {
                 if (!dh.all[var175].out) {
                     dh.all[var175].item;
                     var191 = dh.all[var175];
@@ -2719,8 +2710,7 @@ class ShopMimic extends en.Mob {
                 }
             }
         } else {
-            var dhElementsCount5: Int = dh.elementsCount;
-            for (var201 in 0...dhElementsCount5) {
+            for (var201 in 0...(dh.elementsCount)) {
                 if (!dh.all[var201].out) {
                     var220 = Math.abs(this.aTarget.cx - (cast dh.all[var201].item : { var x: Int; var y: Int; }).x);
                     if (!(cast(this.teleJumpInf.props.range, Int) * (1.0 + Math.abs(this.aTarget.dx) * 2.0) >= var220)) {
@@ -2728,8 +2718,7 @@ class ShopMimic extends en.Mob {
                     }
                 }
             }
-            var dhElementsCount6: Int = dh.elementsCount;
-            for (var241 in 0...dhElementsCount6) {
+            for (var241 in 0...(dh.elementsCount)) {
                 if (!dh.all[var241].out) {
                     item4 = dh.all[var241].item;
                     viewport3 = this._level.viewport;
@@ -2744,16 +2733,14 @@ class ShopMimic extends en.Mob {
                     var287.score += (var284 ? 2.0 : 0.0);
                 }
             }
-            var dhElementsCount7: Int = dh.elementsCount;
-            for (var295 in 0...dhElementsCount7) {
+            for (var295 in 0...(dh.elementsCount)) {
                 if (!dh.all[var295].out) {
                     var313 = (cast dh.all[var295].item : { var x: Int; var y: Int; }).x - this.aTarget.cx;
                     var316 = dh.all[var295];
                     var316.score += ((var313 > 0.0 ? 1 : (var313 < 0.0 ? -1 : 0)) == this.aTarget.dir ? 10.0 : 0.0);
                 }
             }
-            var dhElementsCount8: Int = dh.elementsCount;
-            for (var329 in 0...dhElementsCount8) {
+            for (var329 in 0...(dh.elementsCount)) {
                 if (!dh.all[var329].out) {
                     item5 = dh.all[var329].item;
                     aTarget4 = this.aTarget;
@@ -2765,8 +2752,7 @@ class ShopMimic extends en.Mob {
                     var366.score += Math.sqrt((var347 - var359) * (var347 - var359) + (var355 - var363) * (var355 - var363));
                 }
             }
-            var dhElementsCount9: Int = dh.elementsCount;
-            for (var381 in 0...dhElementsCount9) {
+            for (var381 in 0...(dh.elementsCount)) {
                 if (!dh.all[var381].out) {
                     dh.all[var381].item;
                     var397 = dh.all[var381];
@@ -2964,10 +2950,7 @@ class ShopMimic extends en.Mob {
         super.unserialize(__ctx);
         var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
         this.merchantType = __e;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.hasShot = input2.get(inPos2) != 0;
+        this.hasShot = __ctx.input.get(__ctx.inPos++) != 0;
         var __e1: en.mob.BonusAttackType = hxbit.enumSer.Macros.En_mob_BonusAttackType.doUnserialize(__ctx);
         this.bonusAtkType = __e1;
     }

@@ -328,7 +328,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         }
         return;
         };
-        atk.dynOnTouchEntity = (__anon_27622).bind(__ClosureCtx_12588.Ctx(this, inf), _);
+        atk.dynOnTouchEntity = (__lam0: Entity) -> __anon_27622(__ClosureCtx_12588.Ctx(this, inf), __lam0);
         return atk;
     };
         var swordAttackA: tool.skill.OldMobSkill = initMeleeAttack("swordAttackA", "fxSaberA", "swordAttackB");

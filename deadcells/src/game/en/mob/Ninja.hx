@@ -253,10 +253,9 @@ class Ninja extends en.Mob {
         this.sprScaleX = this.sprScaleY = 0.9 + var126;
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
         if (this.crawlX >= 0) {
-            dy = 0.0;
-            dx = 0.0;
+            dx = dy = 0.0;
         }
         super.bump(dx, dy, ignoreResist);
     }
@@ -472,7 +471,7 @@ class Ninja extends en.Mob {
     };
         s.setTimers(inf3.charge, inf3.coolDown, null);
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
-        var s1: OldSkill = super.createOldSkill(inf4.id, (__anon_28368).bind(__ClosureCtx_13563.Ctx(this, s), _));
+        var s1: OldSkill = super.createOldSkill(inf4.id, (__lam0: Float) -> __anon_28368(__ClosureCtx_13563.Ctx(this, s), __lam0));
         s1.useSoundsFromMob(inf4);
         s1.setTimers(inf4.charge, inf4.coolDown, null);
         s1.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 9711313);
@@ -1256,11 +1255,7 @@ class Ninja extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var8: Int = input2.get(inPos2);
+        var var8: Int = __ctx.input.get(__ctx.inPos++);
         if (var8 == 128) {
             var8 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

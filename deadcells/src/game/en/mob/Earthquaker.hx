@@ -441,7 +441,7 @@ class Earthquaker extends en.Mob {
         }
         return;
     };
-        atk.dynOnExecute = (__anon_27856).bind(__ClosureCtx_12902.Ctx(inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27856(__ClosureCtx_12902.Ctx(inf, atk, this), __lam0);
         atk.dynOnTouchEntity = (this_) -> {
         var var14: Bool;
         var var10: LevelMap;
@@ -3578,11 +3578,7 @@ class Earthquaker extends en.Mob {
         var var12: Int;
         var e0: Int;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var16: Int = input2.get(inPos2);
+        var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3593,11 +3589,7 @@ class Earthquaker extends en.Mob {
             var8 = ([] : Array<Int>);
             var var29: Int = var16 - 1;
             for (var10 in 0...var29) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var12 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                e0 = input3.get(inPos3);
+                e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3606,11 +3598,7 @@ class Earthquaker extends en.Mob {
             }
         }
         this.fallCxs = var8;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var43: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var45: Int = input4.get(inPos4);
+        var var45: Int = __ctx.input.get(__ctx.inPos++);
         if (var45 == 128) {
             var45 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

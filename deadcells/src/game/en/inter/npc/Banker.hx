@@ -517,53 +517,31 @@ class Banker extends en.inter.Npc {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var12: Int = input2.get(inPos2);
+        var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.speechId = var12;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var21: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var23: Int = input3.get(inPos3);
+        var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.doorSpeechId = var23;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.onHoliday = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var38: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var get2: Int = input5.get(inPos5);
+        this.onHoliday = __ctx.input.get(__ctx.inPos++) != 0;
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.bankVisitCount = null;
         } else {
-            var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var44: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            var var46: Int = input6.get(inPos6);
+            var var46: Int = __ctx.input.get(__ctx.inPos++);
             if (var46 == 128) {
                 var46 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.bankVisitCount = var46;
         }
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.dropKeyOnCine = input7.get(inPos7) != 0;
+        this.dropKeyOnCine = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

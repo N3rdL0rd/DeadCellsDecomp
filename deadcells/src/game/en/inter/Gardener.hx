@@ -665,14 +665,8 @@ class Gardener extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.hasBeenActivated = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.isGone = input3.get(inPos3) != 0;
+        this.hasBeenActivated = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isGone = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public static function __anon_23911(): Void {

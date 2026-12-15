@@ -480,7 +480,7 @@ class Enforcer extends en.Mob {
         }
         return;
         };
-        var var22: ((Entity) -> Void) = (__anon_27896).bind(__ClosureCtx_12948.Ctx(skillName, this, inf), _);
+        var var22: ((Entity) -> Void) = (__lam0: Entity) -> __anon_27896(__ClosureCtx_12948.Ctx(skillName, this, inf), __lam0);
         atk.dynOnTouchEntity = var22;
         return var22;
     };
@@ -496,7 +496,7 @@ class Enforcer extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnAttackAnim = (__anon_27899).bind(__ClosureCtx_12944.Ctx(this, inf, atk));
+        atk.dynOnAttackAnim = () -> __anon_27899(__ClosureCtx_12944.Ctx(this, inf, atk));
         atk.dynOnChargeComplete = () -> {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
@@ -1883,10 +1883,7 @@ class Enforcer extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.shielded = input2.get(inPos2) != 0;
+        this.shielded = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.shieldHealth = float;

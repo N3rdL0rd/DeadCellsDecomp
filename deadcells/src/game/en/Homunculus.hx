@@ -19,8 +19,42 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
 class Homunculus extends Entity {
+    public static function cancelIfHere(cx: Int, cy: Int): Void {
+        var var29: Bool;
+        var var40: Bool;
+        var h: en.Homunculus;
+        if (pr.Game.ME != null && !pr.Game.ME.destroyed && pr.Game.ME.hero != null) {
+            var hero2: en.Hero = pr.Game.ME.hero;
+            var29 = !(hero2.life > 0 && !hero2.destroyed);
+        } else {
+            var29 = true;
+        }
+        if (var29) {
+            return;
+        }
+        if (!pr.Game.ME.hasCinematic()) {
+            return;
+        }
+        var homuncSkill: tool.mainSkills.Homunculus = (cast pr.Game.ME.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
+        if (homuncSkill == null) {
+            return;
+        }
+        if (homuncSkill.hero._level != null) {
+            var homuncSkillHero: en.Hero = homuncSkill.hero;
+            var40 = homuncSkillHero.life > 0 && !homuncSkillHero.destroyed;
+        } else {
+            var40 = false;
+        }
+        if (var40 && (homuncSkill.hero._level.entitiesByClass.get(17969) : Array<Dynamic>).length > 0) {
+            h = (homuncSkill.hero._level.entitiesByClass.get(17969) : Array<Dynamic>)[0];
+        } else {
+            return;
+        }
+        if (h != null && h.life > 0 && !h.destroyed && h.cx == cx && h.cy == cy && h.attachedToHero) {
+            h.comeBack();
+        }
+    }
     public static var __clid: Int = hxbit.Serializer.registerClass(en.Homunculus);
-    public static var __eclids: Array<Int> = [17969, 38538];
 
     public var forCinematic: Bool;
     public var attachedToHero: Bool;
@@ -141,41 +175,7 @@ class Homunculus extends Entity {
         this.isAlwaysUpdated = true;
     }
 
-    public static function cancelIfHere(cx: Int, cy: Int): Void {
-        var var29: Bool;
-        var var40: Bool;
-        var h: en.Homunculus;
-        if (pr.Game.ME != null && !pr.Game.ME.destroyed && pr.Game.ME.hero != null) {
-            var hero2: en.Hero = pr.Game.ME.hero;
-            var29 = !(hero2.life > 0 && !hero2.destroyed);
-        } else {
-            var29 = true;
-        }
-        if (var29) {
-            return;
-        }
-        if (!pr.Game.ME.hasCinematic()) {
-            return;
-        }
-        var homuncSkill: tool.mainSkills.Homunculus = (cast pr.Game.ME.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
-        if (homuncSkill == null) {
-            return;
-        }
-        if (homuncSkill.hero._level != null) {
-            var homuncSkillHero: en.Hero = homuncSkill.hero;
-            var40 = homuncSkillHero.life > 0 && !homuncSkillHero.destroyed;
-        } else {
-            var40 = false;
-        }
-        if (var40 && (homuncSkill.hero._level.entitiesByClass.get(17969) : Array<Dynamic>).length > 0) {
-            h = (homuncSkill.hero._level.entitiesByClass.get(17969) : Array<Dynamic>)[0];
-        } else {
-            return;
-        }
-        if (h != null && h.life > 0 && !h.destroyed && h.cx == cx && h.cy == cy && h.attachedToHero) {
-            h.comeBack();
-        }
-    }
+    public static var __eclids: Array<Int> = [17969, 38538];
 
     public override function init(): Void {
         super.init();
@@ -12597,14 +12597,8 @@ class Homunculus extends Entity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.forCinematic = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.attachedToHero = input3.get(inPos3) != 0;
+        this.forCinematic = __ctx.input.get(__ctx.inPos++) != 0;
+        this.attachedToHero = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.frameWalkSpd = float;
@@ -12617,37 +12611,23 @@ class Homunculus extends Entity {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.accelFactor = float4;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var56: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var58: Int = input4.get(inPos4);
+        var var58: Int = __ctx.input.get(__ctx.inPos++);
         if (var58 == 128) {
             var58 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.jumpExtra = var58;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.wallClimbing = input5.get(inPos5) != 0;
+        this.wallClimbing = __ctx.input.get(__ctx.inPos++) != 0;
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.rotation = float5;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var79: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var81: Int = input6.get(inPos6);
+        var var81: Int = __ctx.input.get(__ctx.inPos++);
         if (var81 == 128) {
             var81 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.color = var81;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.hasMoveSounds = input7.get(inPos7) != 0;
+        this.hasMoveSounds = __ctx.input.get(__ctx.inPos++) != 0;
         this.victim = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
         this.grabbed = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
         this.item = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);

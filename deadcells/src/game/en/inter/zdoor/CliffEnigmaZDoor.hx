@@ -323,9 +323,6 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         super.unserialize(__ctx);
         var __e: en.inter.zdoor.CliffRuneCombo = hxbit.enumSer.Macros.En_inter_zdoor_CliffRuneCombo.doUnserialize(__ctx);
         this.runes = __e;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.correctFound = input2.get(inPos2) != 0;
+        this.correctFound = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

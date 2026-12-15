@@ -1802,7 +1802,7 @@ class Comboter extends en.Mob {
             if (!var148) {
                 break;
             }
-            var39 = (__anon_27712).bind(__ClosureCtx_12071_Comboter.Ctx(shockWaveHit, (this.cx + o * this.dir + 0.5) * 24.0, (this.cy + this.yr) * 24.0));
+            var39 = () -> __anon_27712(__ClosureCtx_12071_Comboter.Ctx(shockWaveHit, (this.cx + o * this.dir + 0.5) * 24.0, (this.cy + this.yr) * 24.0));
             slash2.delayer.addS(null, var39, 0.1 * o / (cast(inf2.props.distance, Float) + 1.0));
         }
         return;
@@ -2592,7 +2592,7 @@ class Comboter extends en.Mob {
         }
         return;
     };
-        atk.canUseOn = (__anon_27715).bind(__ClosureCtx_12729.Ctx(this, maxDist), _);
+        atk.canUseOn = (__lam0: Entity) -> __anon_27715(__ClosureCtx_12729.Ctx(this, maxDist), __lam0);
         atk.dynOnChargeComplete = () -> {
         var fx2: Fx;
         var var35: en.mob.Comboter;

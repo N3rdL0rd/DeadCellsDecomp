@@ -2949,11 +2949,7 @@ class ScreamerSword extends Entity {
         var var887: Int;
         var var897: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var80: Int = input2.get(inPos2);
+        var var80: Int = __ctx.input.get(__ctx.inPos++);
         if (var80 == 128) {
             var80 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2974,24 +2970,14 @@ class ScreamerSword extends Entity {
             var execAnim: String = null;
             var chargeAnimSpd: Null<Float> = null;
             var chargeAnim: String = null;
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            __ctx.inPos = inPos3 + 1;
-            var allowInAir: Bool = input3.get(inPos3) != 0;
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            __ctx.inPos = inPos4 + 1;
-            var allowSameSkillNearby: Bool = input4.get(inPos4) != 0;
+            var allowInAir: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var allowSameSkillNearby: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var breachResistance: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var charge: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             if (fbits & 1 != 0) {
-                input5 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var114 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                var116 = input5.get(inPos5);
+                var116 = __ctx.input.get(__ctx.inPos++);
                 if (var116 == 128) {
                     var116 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3005,11 +2991,7 @@ class ScreamerSword extends Entity {
                 chargeAnim = var27;
             }
             if (fbits & 2 != 0) {
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var134 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                if (input6.get(inPos6) == 0) {
+                if (__ctx.input.get(__ctx.inPos++) == 0) {
                     chargeAnimSpd = null;
                 } else {
                     float = __ctx.input.getFloat(__ctx.inPos);
@@ -3019,16 +3001,9 @@ class ScreamerSword extends Entity {
             }
             var coolDown: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input7: haxe.io.Bytes = __ctx.input;
-            var inPos7: Int = __ctx.inPos;
-            __ctx.inPos = inPos7 + 1;
-            var disableAnnounceFx: Bool = input7.get(inPos7) != 0;
+            var disableAnnounceFx: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 4 != 0) {
-                input8 = __ctx.input;
-                inPos8 = __ctx.inPos;
-                var160 = inPos8;
-                __ctx.inPos = inPos8 + 1;
-                var162 = input8.get(inPos8);
+                var162 = __ctx.input.get(__ctx.inPos++);
                 if (var162 == 128) {
                     var162 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3042,11 +3017,7 @@ class ScreamerSword extends Entity {
                 execAnim = var172;
             }
             if (fbits & 8 != 0) {
-                input9 = __ctx.input;
-                inPos9 = __ctx.inPos;
-                var184 = inPos9;
-                __ctx.inPos = inPos9 + 1;
-                if (input9.get(inPos9) == 0) {
+                if (__ctx.input.get(__ctx.inPos++) == 0) {
                     execAnimSpd = null;
                 } else {
                     float2 = __ctx.input.getFloat(__ctx.inPos);
@@ -3055,11 +3026,7 @@ class ScreamerSword extends Entity {
                 }
             }
             if (fbits & 16 != 0) {
-                input10 = __ctx.input;
-                inPos10 = __ctx.inPos;
-                var200 = inPos10;
-                __ctx.inPos = inPos10 + 1;
-                var202 = input10.get(inPos10);
+                var202 = __ctx.input.get(__ctx.inPos++);
                 if (var202 == 128) {
                     var202 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3072,21 +3039,13 @@ class ScreamerSword extends Entity {
                 }
                 fxId = var212;
             }
-            var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            var var221: Int = inPos11;
-            __ctx.inPos = inPos11 + 1;
-            var hitFrame: Int = input11.get(inPos11);
+            var hitFrame: Int = __ctx.input.get(__ctx.inPos++);
             if (hitFrame == 128) {
                 hitFrame = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             if (fbits & 32 != 0) {
-                input12 = __ctx.input;
-                inPos12 = __ctx.inPos;
-                var235 = inPos12;
-                __ctx.inPos = inPos12 + 1;
-                var237 = input12.get(inPos12);
+                var237 = __ctx.input.get(__ctx.inPos++);
                 if (var237 == 128) {
                     var237 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3099,25 +3058,15 @@ class ScreamerSword extends Entity {
                 }
                 id = var245;
             }
-            var input13: haxe.io.Bytes = __ctx.input;
-            var inPos13: Int = __ctx.inPos;
-            __ctx.inPos = inPos13 + 1;
-            var ignoreGlobalCD: Bool = input13.get(inPos13) != 0;
+            var ignoreGlobalCD: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var lockAiAfter: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input14: haxe.io.Bytes = __ctx.input;
-            var inPos14: Int = __ctx.inPos;
-            __ctx.inPos = inPos14 + 1;
-            var manual: Bool = input14.get(inPos14) != 0;
+            var manual: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 64 != 0) {
                 power = __ctx.getDynamic();
             }
             if (fbits & 128 != 0) {
-                input15 = __ctx.input;
-                inPos15 = __ctx.inPos;
-                var277 = inPos15;
-                __ctx.inPos = inPos15 + 1;
-                var279 = input15.get(inPos15);
+                var279 = __ctx.input.get(__ctx.inPos++);
                 if (var279 == 128) {
                     var279 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3159,11 +3108,7 @@ class ScreamerSword extends Entity {
                     bump = null;
                     ang = null;
                     if (fbits1 & 1 != 0) {
-                        input16 = __ctx.input;
-                        inPos16 = __ctx.inPos;
-                        var293 = inPos16;
-                        __ctx.inPos = inPos16 + 1;
-                        if (input16.get(inPos16) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             ang = null;
                         } else {
                             float3 = __ctx.input.getFloat(__ctx.inPos);
@@ -3172,11 +3117,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 2 != 0) {
-                        input17 = __ctx.input;
-                        inPos17 = __ctx.inPos;
-                        var308 = inPos17;
-                        __ctx.inPos = inPos17 + 1;
-                        if (input17.get(inPos17) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             bump = null;
                         } else {
                             float4 = __ctx.input.getFloat(__ctx.inPos);
@@ -3185,41 +3126,23 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 4 != 0) {
-                        input18 = __ctx.input;
-                        inPos18 = __ctx.inPos;
-                        var325 = inPos18;
-                        __ctx.inPos = inPos18 + 1;
-                        get2 = input18.get(inPos18);
+                        get2 = __ctx.input.get(__ctx.inPos++);
                         if (get2 == 0) {
                             canCancelOtherSkills = null;
                         } else {
-                            input19 = __ctx.input;
-                            inPos19 = __ctx.inPos;
-                            __ctx.inPos = inPos19 + 1;
-                            canCancelOtherSkills = input19.get(inPos19) != 0;
+                            canCancelOtherSkills = __ctx.input.get(__ctx.inPos++) != 0;
                         }
                     }
                     if (fbits1 & 8 != 0) {
-                        input20 = __ctx.input;
-                        inPos20 = __ctx.inPos;
-                        var341 = inPos20;
-                        __ctx.inPos = inPos20 + 1;
-                        get3 = input20.get(inPos20);
+                        get3 = __ctx.input.get(__ctx.inPos++);
                         if (get3 == 0) {
                             canTriggerThroughWall = null;
                         } else {
-                            input21 = __ctx.input;
-                            inPos21 = __ctx.inPos;
-                            __ctx.inPos = inPos21 + 1;
-                            canTriggerThroughWall = input21.get(inPos21) != 0;
+                            canTriggerThroughWall = __ctx.input.get(__ctx.inPos++) != 0;
                         }
                     }
                     if (fbits1 & 16 != 0) {
-                        input22 = __ctx.input;
-                        inPos22 = __ctx.inPos;
-                        var359 = inPos22;
-                        __ctx.inPos = inPos22 + 1;
-                        if (input22.get(inPos22) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             chance = null;
                         } else {
                             float5 = __ctx.input.getFloat(__ctx.inPos);
@@ -3228,19 +3151,11 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 32 != 0) {
-                        input23 = __ctx.input;
-                        inPos23 = __ctx.inPos;
-                        var376 = inPos23;
-                        __ctx.inPos = inPos23 + 1;
-                        get4 = input23.get(inPos23);
+                        get4 = __ctx.input.get(__ctx.inPos++);
                         if (get4 == 0) {
                             count = null;
                         } else {
-                            input24 = __ctx.input;
-                            inPos24 = __ctx.inPos;
-                            var382 = inPos24;
-                            __ctx.inPos = inPos24 + 1;
-                            var384 = input24.get(inPos24);
+                            var384 = __ctx.input.get(__ctx.inPos++);
                             if (var384 == 128) {
                                 var384 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3249,11 +3164,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 64 != 0) {
-                        input25 = __ctx.input;
-                        inPos25 = __ctx.inPos;
-                        var397 = inPos25;
-                        __ctx.inPos = inPos25 + 1;
-                        if (input25.get(inPos25) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             delay = null;
                         } else {
                             float6 = __ctx.input.getFloat(__ctx.inPos);
@@ -3262,11 +3173,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 128 != 0) {
-                        input26 = __ctx.input;
-                        inPos26 = __ctx.inPos;
-                        var414 = inPos26;
-                        __ctx.inPos = inPos26 + 1;
-                        if (input26.get(inPos26) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             distance = null;
                         } else {
                             float7 = __ctx.input.getFloat(__ctx.inPos);
@@ -3275,19 +3182,11 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 256 != 0) {
-                        input27 = __ctx.input;
-                        inPos27 = __ctx.inPos;
-                        var431 = inPos27;
-                        __ctx.inPos = inPos27 + 1;
-                        get5 = input27.get(inPos27);
+                        get5 = __ctx.input.get(__ctx.inPos++);
                         if (get5 == 0) {
                             dps = null;
                         } else {
-                            input28 = __ctx.input;
-                            inPos28 = __ctx.inPos;
-                            var438 = inPos28;
-                            __ctx.inPos = inPos28 + 1;
-                            var440 = input28.get(inPos28);
+                            var440 = __ctx.input.get(__ctx.inPos++);
                             if (var440 == 128) {
                                 var440 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3296,11 +3195,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 512 != 0) {
-                        input29 = __ctx.input;
-                        inPos29 = __ctx.inPos;
-                        var454 = inPos29;
-                        __ctx.inPos = inPos29 + 1;
-                        if (input29.get(inPos29) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration = null;
                         } else {
                             float8 = __ctx.input.getFloat(__ctx.inPos);
@@ -3309,11 +3204,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 1024 != 0) {
-                        input30 = __ctx.input;
-                        inPos30 = __ctx.inPos;
-                        var471 = inPos30;
-                        __ctx.inPos = inPos30 + 1;
-                        if (input30.get(inPos30) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration2 = null;
                         } else {
                             float9 = __ctx.input.getFloat(__ctx.inPos);
@@ -3322,11 +3213,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 2048 != 0) {
-                        input31 = __ctx.input;
-                        inPos31 = __ctx.inPos;
-                        var488 = inPos31;
-                        __ctx.inPos = inPos31 + 1;
-                        if (input31.get(inPos31) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             effectCD = null;
                         } else {
                             float10 = __ctx.input.getFloat(__ctx.inPos);
@@ -3335,11 +3222,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 4096 != 0) {
-                        input32 = __ctx.input;
-                        inPos32 = __ctx.inPos;
-                        var505 = inPos32;
-                        __ctx.inPos = inPos32 + 1;
-                        if (input32.get(inPos32) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             frict = null;
                         } else {
                             float11 = __ctx.input.getFloat(__ctx.inPos);
@@ -3348,11 +3231,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 8192 != 0) {
-                        input33 = __ctx.input;
-                        inPos33 = __ctx.inPos;
-                        var522 = inPos33;
-                        __ctx.inPos = inPos33 + 1;
-                        if (input33.get(inPos33) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             height = null;
                         } else {
                             float12 = __ctx.input.getFloat(__ctx.inPos);
@@ -3361,11 +3240,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 16384 != 0) {
-                        input34 = __ctx.input;
-                        inPos34 = __ctx.inPos;
-                        var539 = inPos34;
-                        __ctx.inPos = inPos34 + 1;
-                        if (input34.get(inPos34) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             life = null;
                         } else {
                             float13 = __ctx.input.getFloat(__ctx.inPos);
@@ -3374,11 +3249,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 32768 != 0) {
-                        input35 = __ctx.input;
-                        inPos35 = __ctx.inPos;
-                        var556 = inPos35;
-                        __ctx.inPos = inPos35 + 1;
-                        if (input35.get(inPos35) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             lock = null;
                         } else {
                             float14 = __ctx.input.getFloat(__ctx.inPos);
@@ -3387,19 +3258,11 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 65536 != 0) {
-                        input36 = __ctx.input;
-                        inPos36 = __ctx.inPos;
-                        var573 = inPos36;
-                        __ctx.inPos = inPos36 + 1;
-                        get6 = input36.get(inPos36);
+                        get6 = __ctx.input.get(__ctx.inPos++);
                         if (get6 == 0) {
                             max = null;
                         } else {
-                            input37 = __ctx.input;
-                            inPos37 = __ctx.inPos;
-                            var580 = inPos37;
-                            __ctx.inPos = inPos37 + 1;
-                            var582 = input37.get(inPos37);
+                            var582 = __ctx.input.get(__ctx.inPos++);
                             if (var582 == 128) {
                                 var582 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3408,11 +3271,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 131072 != 0) {
-                        input38 = __ctx.input;
-                        inPos38 = __ctx.inPos;
-                        var596 = inPos38;
-                        __ctx.inPos = inPos38 + 1;
-                        var598 = input38.get(inPos38);
+                        var598 = __ctx.input.get(__ctx.inPos++);
                         if (var598 == 128) {
                             var598 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -3426,11 +3285,7 @@ class ScreamerSword extends Entity {
                         mob = var29;
                     }
                     if (fbits1 & 262144 != 0) {
-                        input39 = __ctx.input;
-                        inPos39 = __ctx.inPos;
-                        var618 = inPos39;
-                        __ctx.inPos = inPos39 + 1;
-                        if (input39.get(inPos39) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             move = null;
                         } else {
                             float15 = __ctx.input.getFloat(__ctx.inPos);
@@ -3442,19 +3297,11 @@ class ScreamerSword extends Entity {
                         power2 = __ctx.getDynamic();
                     }
                     if (fbits1 & 1048576 != 0) {
-                        input40 = __ctx.input;
-                        inPos40 = __ctx.inPos;
-                        var638 = inPos40;
-                        __ctx.inPos = inPos40 + 1;
-                        get7 = input40.get(inPos40);
+                        get7 = __ctx.input.get(__ctx.inPos++);
                         if (get7 == 0) {
                             range = null;
                         } else {
-                            input41 = __ctx.input;
-                            inPos41 = __ctx.inPos;
-                            var645 = inPos41;
-                            __ctx.inPos = inPos41 + 1;
-                            var647 = input41.get(inPos41);
+                            var647 = __ctx.input.get(__ctx.inPos++);
                             if (var647 == 128) {
                                 var647 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3463,11 +3310,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 2097152 != 0) {
-                        input42 = __ctx.input;
-                        inPos42 = __ctx.inPos;
-                        var661 = inPos42;
-                        __ctx.inPos = inPos42 + 1;
-                        if (input42.get(inPos42) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             speed = null;
                         } else {
                             float16 = __ctx.input.getFloat(__ctx.inPos);
@@ -3476,11 +3319,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 4194304 != 0) {
-                        input43 = __ctx.input;
-                        inPos43 = __ctx.inPos;
-                        var678 = inPos43;
-                        __ctx.inPos = inPos43 + 1;
-                        if (input43.get(inPos43) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             stayDuration = null;
                         } else {
                             float17 = __ctx.input.getFloat(__ctx.inPos);
@@ -3489,11 +3328,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 8388608 != 0) {
-                        input44 = __ctx.input;
-                        inPos44 = __ctx.inPos;
-                        var695 = inPos44;
-                        __ctx.inPos = inPos44 + 1;
-                        if (input44.get(inPos44) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             stunTime = null;
                         } else {
                             float18 = __ctx.input.getFloat(__ctx.inPos);
@@ -3502,11 +3337,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 16777216 != 0) {
-                        input45 = __ctx.input;
-                        inPos45 = __ctx.inPos;
-                        var712 = inPos45;
-                        __ctx.inPos = inPos45 + 1;
-                        if (input45.get(inPos45) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             tick = null;
                         } else {
                             float19 = __ctx.input.getFloat(__ctx.inPos);
@@ -3515,11 +3346,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 33554432 != 0) {
-                        input46 = __ctx.input;
-                        inPos46 = __ctx.inPos;
-                        var729 = inPos46;
-                        __ctx.inPos = inPos46 + 1;
-                        if (input46.get(inPos46) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDelay = null;
                         } else {
                             float20 = __ctx.input.getFloat(__ctx.inPos);
@@ -3528,11 +3355,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 67108864 != 0) {
-                        input47 = __ctx.input;
-                        inPos47 = __ctx.inPos;
-                        var746 = inPos47;
-                        __ctx.inPos = inPos47 + 1;
-                        if (input47.get(inPos47) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDelay2 = null;
                         } else {
                             float21 = __ctx.input.getFloat(__ctx.inPos);
@@ -3541,11 +3364,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 134217728 != 0) {
-                        input48 = __ctx.input;
-                        inPos48 = __ctx.inPos;
-                        var763 = inPos48;
-                        __ctx.inPos = inPos48 + 1;
-                        if (input48.get(inPos48) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDistance = null;
                         } else {
                             float22 = __ctx.input.getFloat(__ctx.inPos);
@@ -3554,11 +3373,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 268435456 != 0) {
-                        input49 = __ctx.input;
-                        inPos49 = __ctx.inPos;
-                        var780 = inPos49;
-                        __ctx.inPos = inPos49 + 1;
-                        if (input49.get(inPos49) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             width = null;
                         } else {
                             float23 = __ctx.input.getFloat(__ctx.inPos);
@@ -3567,11 +3382,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 536870912 != 0) {
-                        input50 = __ctx.input;
-                        inPos50 = __ctx.inPos;
-                        var797 = inPos50;
-                        __ctx.inPos = inPos50 + 1;
-                        if (input50.get(inPos50) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             x = null;
                         } else {
                             float24 = __ctx.input.getFloat(__ctx.inPos);
@@ -3580,11 +3391,7 @@ class ScreamerSword extends Entity {
                         }
                     }
                     if (fbits1 & 1073741824 != 0) {
-                        input51 = __ctx.input;
-                        inPos51 = __ctx.inPos;
-                        var814 = inPos51;
-                        __ctx.inPos = inPos51 + 1;
-                        if (input51.get(inPos51) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             y = null;
                         } else {
                             float25 = __ctx.input.getFloat(__ctx.inPos);
@@ -3598,11 +3405,7 @@ class ScreamerSword extends Entity {
             var radius: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             if (fbits & 256 != 0) {
-                input52 = __ctx.input;
-                inPos52 = __ctx.inPos;
-                var837 = inPos52;
-                __ctx.inPos = inPos52 + 1;
-                var839 = input52.get(inPos52);
+                var839 = __ctx.input.get(__ctx.inPos++);
                 if (var839 == 128) {
                     var839 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3616,11 +3419,7 @@ class ScreamerSword extends Entity {
                 sfxCharge = var849;
             }
             if (fbits & 512 != 0) {
-                input53 = __ctx.input;
-                inPos53 = __ctx.inPos;
-                var861 = inPos53;
-                __ctx.inPos = inPos53 + 1;
-                var863 = input53.get(inPos53);
+                var863 = __ctx.input.get(__ctx.inPos++);
                 if (var863 == 128) {
                     var863 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3634,11 +3433,7 @@ class ScreamerSword extends Entity {
                 sfxHit = var873;
             }
             if (fbits & 1024 != 0) {
-                input54 = __ctx.input;
-                inPos54 = __ctx.inPos;
-                var885 = inPos54;
-                __ctx.inPos = inPos54 + 1;
-                var887 = input54.get(inPos54);
+                var887 = __ctx.input.get(__ctx.inPos++);
                 if (var887 == 128) {
                     var887 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3655,10 +3450,7 @@ class ScreamerSword extends Entity {
         }
         this.inf = v0;
         this.scr = (cast __ctx.getRef(en.mob.Screamer, en.mob.Screamer.__clid) : en.mob.Screamer);
-        var input55: haxe.io.Bytes = __ctx.input;
-        var inPos55: Int = __ctx.inPos;
-        __ctx.inPos = inPos55 + 1;
-        this.isActivated = input55.get(inPos55) != 0;
+        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

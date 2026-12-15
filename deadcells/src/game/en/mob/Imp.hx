@@ -205,8 +205,7 @@ class Imp extends en.Mob {
         var var225: tool.DecisionHelper.DecisionElement;
         var propsDistance: Float = cast(this.teleJump.infos.props.distance, Float);
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var49 in 0...dhElementsCount) {
+        for (var49 in 0...(dh.elementsCount)) {
             if (!dh.all[var49].out) {
                 item2 = dh.all[var49].item;
                 if (this._level == null) {
@@ -248,8 +247,7 @@ class Imp extends en.Mob {
                 dh.all[var49].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var125 in 0...dhElementsCount2) {
+        for (var125 in 0...(dh.elementsCount)) {
             if (!dh.all[var125].out) {
                 item3 = dh.all[var125].item;
                 gameHero = this._level.game.hero;
@@ -261,8 +259,7 @@ class Imp extends en.Mob {
                 var157.score += Math.sqrt((var141 - var151) * (var141 - var151) + (var147 - var154) * (var147 - var154)) * 5.0;
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var171 in 0...dhElementsCount3) {
+        for (var171 in 0...(dh.elementsCount)) {
             if (!dh.all[var171].out) {
                 item4 = dh.all[var171].item;
                 if (this._level == null) {
@@ -274,8 +271,7 @@ class Imp extends en.Mob {
                 var190.score += (var186.platformGrid[item4.x + (item4.y + 1) * var186.wid] != super.get_pf() ? 35.0 : 0.0);
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var209 in 0...dhElementsCount4) {
+        for (var209 in 0...(dh.elementsCount)) {
             if (!dh.all[var209].out) {
                 dh.all[var209].item;
                 var225 = dh.all[var209];

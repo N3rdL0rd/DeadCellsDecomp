@@ -1133,11 +1133,7 @@ class ShopReroll extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var12: Int = input2.get(inPos2);
+        var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1149,40 +1145,24 @@ class ShopReroll extends en.Interactive {
             __ctx.inPos += var12 - 1;
         }
         this.cat = v0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var27: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var get2: Int = input3.get(inPos3);
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.oldCat = null;
         } else {
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            var var33: Int = inPos4;
-            __ctx.inPos = inPos4 + 1;
-            var v01: Int = input4.get(inPos4);
+            var v01: Int = __ctx.input.get(__ctx.inPos++);
             if (v01 == 128) {
                 v01 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.oldCat = v01;
         }
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var45: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var47: Int = input5.get(inPos5);
+        var var47: Int = __ctx.input.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.boothX = var47;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var57: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var59: Int = input6.get(inPos6);
+        var var59: Int = __ctx.input.get(__ctx.inPos++);
         if (var59 == 128) {
             var59 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

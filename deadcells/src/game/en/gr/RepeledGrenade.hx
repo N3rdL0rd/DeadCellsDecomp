@@ -152,10 +152,10 @@ class RepeledGrenade extends en.Grenade {
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
     }
 
-    public dynamic function onAfterHit(target: Entity, atk: tool.atk.AttackData): Void {
+    public dynamic function onBeforeHit(target: Entity, atk: tool.atk.AttackData): Void {
     }
 
-    public dynamic function onBeforeHit(target: Entity, atk: tool.atk.AttackData): Void {
+    public dynamic function onAfterHit(target: Entity, atk: tool.atk.AttackData): Void {
     }
 
     public override dynamic function onTrigger(): Void {

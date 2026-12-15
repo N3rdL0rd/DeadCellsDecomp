@@ -3528,11 +3528,7 @@ class BossRushChest extends en.Interactive {
         var var104: Int;
         var var106: Int;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var28: Int = input2.get(inPos2);
+        var var28: Int = __ctx.input.get(__ctx.inPos++);
         if (var28 == 128) {
             var28 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3548,11 +3544,7 @@ class BossRushChest extends en.Interactive {
             }
         }
         this.contents = var8;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var43: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var45: Int = input3.get(inPos3);
+        var var45: Int = __ctx.input.get(__ctx.inPos++);
         if (var45 == 128) {
             var45 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3563,11 +3555,7 @@ class BossRushChest extends en.Interactive {
             var55 = ([] : Array<{ var flawless: Bool; var kind: String; var step: Int; }>);
             var var61: Int = var45 - 1;
             for (var62 in 0...var61) {
-                input4 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var65 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                var67 = input4.get(inPos4);
+                var67 = __ctx.input.get(__ctx.inPos++);
                 if (var67 == 128) {
                     var67 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3576,16 +3564,9 @@ class BossRushChest extends en.Interactive {
                     e01 = null;
                 } else {
                     var21 = null;
-                    input5 = __ctx.input;
-                    inPos5 = __ctx.inPos;
-                    __ctx.inPos = inPos5 + 1;
-                    var22 = input5.get(inPos5) != 0;
+                    var22 = __ctx.input.get(__ctx.inPos++) != 0;
                     if (var67 - 1 & 1 != 0) {
-                        input6 = __ctx.input;
-                        inPos6 = __ctx.inPos;
-                        var87 = inPos6;
-                        __ctx.inPos = inPos6 + 1;
-                        var89 = input6.get(inPos6);
+                        var89 = __ctx.input.get(__ctx.inPos++);
                         if (var89 == 128) {
                             var89 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -3598,11 +3579,7 @@ class BossRushChest extends en.Interactive {
                         }
                         var21 = var25;
                     }
-                    input7 = __ctx.input;
-                    inPos7 = __ctx.inPos;
-                    var104 = inPos7;
-                    __ctx.inPos = inPos7 + 1;
-                    var106 = input7.get(inPos7);
+                    var106 = __ctx.input.get(__ctx.inPos++);
                     if (var106 == 128) {
                         var106 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3613,33 +3590,19 @@ class BossRushChest extends en.Interactive {
             }
         }
         this.blueprints = var55;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var118: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var120: Int = input8.get(inPos8);
+        var var120: Int = __ctx.input.get(__ctx.inPos++);
         if (var120 == 128) {
             var120 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.contentPopIdx = var120;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var130: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var132: Int = input9.get(inPos9);
+        var var132: Int = __ctx.input.get(__ctx.inPos++);
         if (var132 == 128) {
             var132 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.bpPopIdx = var132;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        __ctx.inPos = inPos10 + 1;
-        this.isOpen = input10.get(inPos10) != 0;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        __ctx.inPos = inPos11 + 1;
-        this.isFocused = input11.get(inPos11) != 0;
+        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isFocused = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

@@ -536,7 +536,7 @@ class Demon extends en.Mob {
         b.tail = en.BulletTail.Line(16711680, 1.0, null);
         b.sprScaleX = b.sprScaleY = 0.5;
         b.onBlock = (this_) -> this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 26.400000000000002, 16777088, 16739328);
-        b.onBulletHit = (__anon_27816).bind(__ClosureCtx_12844.Ctx(this, b), _, _);
+        b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_27816(__ClosureCtx_12844.Ctx(this, b), __lam0, __lam1);
         this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         atk = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         var b1: en.bu.FireBall = new en.bu.FireBall(this, atk, ang, cast(inf3.props.speed, Float) - 0.1);
@@ -3126,16 +3126,9 @@ class Demon extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isFlying = input2.get(inPos2) != 0;
+        this.isFlying = __ctx.input.get(__ctx.inPos++) != 0;
         this.flyTo = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var18: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var20: Int = input3.get(inPos3);
+        var var20: Int = __ctx.input.get(__ctx.inPos++);
         if (var20 == 128) {
             var20 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

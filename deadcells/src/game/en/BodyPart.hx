@@ -10,9 +10,95 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
 class BodyPart extends Entity {
+    public static function fromEntity(from: Entity, colors: Array<Int>, scale: Float, movePower: Null<Float> = 1.0, front: Null<Bool> = false, num: Null<Int> = -1, haveBlood: Null<Bool> = true, customBodyPart: String, customBloodBodyPart: String): Array<en.BodyPart> {
+        var dir: Int;
+        var n: Null<Int>;
+        var var51: Int;
+        var var57: Int;
+        if (from.lastAtkData == null) {
+            dir = -from.dir;
+        } else {
+            dir = from.lastAtkData.dirSourceToTarget();
+        }
+        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        if (cast(num, Int) > 0) {
+            n = num;
+        } else {
+            var var45: Float = from.hei / 24.0;
+            var var47: Float = (var45 < 1.0 ? 1.0 : var45);
+            var var48: Float = 4.0 * var47;
+            if (4.0 * var47 > 0.0) {
+                var51 = Std.int(var48 + 0.5);
+                n = (var51 < var48 ? var51 + 1 : var51);
+            } else {
+                if (var48 < 0.0) {
+                    var57 = Std.int(var48 - 0.5);
+                    n = (var57 < var48 ? var57 + 1 : var57);
+                } else {
+                    n = 0;
+                }
+            }
+        }
+        var cidx: Int = 0;
+        var bodyPartArray: Array<en.BodyPart> = ([] : Array<en.BodyPart>);
+        var i: Int = 0;
+        while (i < cast(n, Int)) {
+            i++;
+            var j: Int = 0;
+            while (j < 2) {
+                j++;
+                var e: en.BodyPart = null;
+                if (Std.is(from, en.mob.boss.Behemoth)) {
+                    var var31: pr.Level = from._level;
+                    var var78: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 72.0, false) * from.dir;
+                    var var91: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, 12.0);
+                    var var33: Null<Bool> = front;
+                    var var34: Null<Bool> = haveBlood;
+                    if (haveBlood == null) {
+                        var34 = true;
+                    }
+                    if (front == null) {
+                        var33 = false;
+                    }
+                    e = new en.BodyPart(var31, var78, var91, from.receivedAffixes, colors[cidx], 7278867, var33, var34, customBodyPart, customBloodBodyPart);
+                    e.init();
+                } else {
+                    var var97: pr.Level = from._level;
+                    var var108: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 6.0, true);
+                    var var121: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, from.hei);
+                    var var122: Null<Bool> = front;
+                    var var123: Null<Bool> = haveBlood;
+                    if (haveBlood == null) {
+                        var123 = true;
+                    }
+                    if (front == null) {
+                        var122 = false;
+                    }
+                    e = new en.BodyPart(var97, var108, var121, from.receivedAffixes, colors[cidx], 7278867, var122, var123, customBodyPart, customBloodBodyPart);
+                    e.init();
+                }
+                var var143: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
+                e.setBrutalityTier(var143);
+                e.setSurvivalTier(var143);
+                e.setTacticTier(var143);
+                var eSprScaleY: Float = e.sprScaleY;
+                var var146: Float = e.sprScaleX + e.sprScaleY;
+                e.sprScaleX = e.sprScaleY = var146 * 0.5 * scale;
+                var var157: Float = cast(movePower, Float) * dir * rnd(-0.07, 0.15);
+                var var158: Int = e.__uid;
+                e.dx = var157 * ((e.__uid : Int) % 3 == 0 ? 2 : 1);
+                e.dy = cast(movePower, Float) * (-0.5 + Math.random() * 0.3);
+                cidx++;
+                if (cidx >= colors.length) {
+                    cidx = 0;
+                }
+                bodyPartArray.push(e);
+            }
+        }
+        return bodyPartArray;
+    }
     public static var cadaverExp: String = "cadaverExp";
     public static var __clid: Int = hxbit.Serializer.registerClass(en.BodyPart);
-    public static var __eclids: Array<Int> = [9747, 38538];
 
     public var dr: Float;
     public var bounces: Int;
@@ -145,93 +231,7 @@ class BodyPart extends Entity {
         }
     }
 
-    public static function fromEntity(from: Entity, colors: Array<Int>, scale: Float, movePower: Null<Float> = 1.0, front: Null<Bool> = false, num: Null<Int> = -1, haveBlood: Null<Bool> = true, customBodyPart: String, customBloodBodyPart: String): Array<en.BodyPart> {
-        var dir: Int;
-        var n: Null<Int>;
-        var var51: Int;
-        var var57: Int;
-        if (from.lastAtkData == null) {
-            dir = -from.dir;
-        } else {
-            dir = from.lastAtkData.dirSourceToTarget();
-        }
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
-        if (cast(num, Int) > 0) {
-            n = num;
-        } else {
-            var var45: Float = from.hei / 24.0;
-            var var47: Float = (var45 < 1.0 ? 1.0 : var45);
-            var var48: Float = 4.0 * var47;
-            if (4.0 * var47 > 0.0) {
-                var51 = Std.int(var48 + 0.5);
-                n = (var51 < var48 ? var51 + 1 : var51);
-            } else {
-                if (var48 < 0.0) {
-                    var57 = Std.int(var48 - 0.5);
-                    n = (var57 < var48 ? var57 + 1 : var57);
-                } else {
-                    n = 0;
-                }
-            }
-        }
-        var cidx: Int = 0;
-        var bodyPartArray: Array<en.BodyPart> = ([] : Array<en.BodyPart>);
-        var i: Int = 0;
-        while (i < cast(n, Int)) {
-            i++;
-            var j: Int = 0;
-            while (j < 2) {
-                j++;
-                var e: en.BodyPart = null;
-                if (Std.is(from, en.mob.boss.Behemoth)) {
-                    var var31: pr.Level = from._level;
-                    var var78: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 72.0, false) * from.dir;
-                    var var91: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, 12.0);
-                    var var33: Null<Bool> = front;
-                    var var34: Null<Bool> = haveBlood;
-                    if (haveBlood == null) {
-                        var34 = true;
-                    }
-                    if (front == null) {
-                        var33 = false;
-                    }
-                    e = new en.BodyPart(var31, var78, var91, from.receivedAffixes, colors[cidx], 7278867, var33, var34, customBodyPart, customBloodBodyPart);
-                    e.init();
-                } else {
-                    var var97: pr.Level = from._level;
-                    var var108: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 6.0, true);
-                    var var121: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, from.hei);
-                    var var122: Null<Bool> = front;
-                    var var123: Null<Bool> = haveBlood;
-                    if (haveBlood == null) {
-                        var123 = true;
-                    }
-                    if (front == null) {
-                        var122 = false;
-                    }
-                    e = new en.BodyPart(var97, var108, var121, from.receivedAffixes, colors[cidx], 7278867, var122, var123, customBodyPart, customBloodBodyPart);
-                    e.init();
-                }
-                var var143: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
-                e.setBrutalityTier(var143);
-                e.setSurvivalTier(var143);
-                e.setTacticTier(var143);
-                var eSprScaleY: Float = e.sprScaleY;
-                var var146: Float = e.sprScaleX + e.sprScaleY;
-                e.sprScaleX = e.sprScaleY = var146 * 0.5 * scale;
-                var var157: Float = cast(movePower, Float) * dir * rnd(-0.07, 0.15);
-                var var158: Int = e.__uid;
-                e.dx = var157 * ((e.__uid : Int) % 3 == 0 ? 2 : 1);
-                e.dy = cast(movePower, Float) * (-0.5 + Math.random() * 0.3);
-                cidx++;
-                if (cidx >= colors.length) {
-                    cidx = 0;
-                }
-                bodyPartArray.push(e);
-            }
-        }
-        return bodyPartArray;
-    }
+    public static var __eclids: Array<Int> = [9747, 38538];
 
     public override function initGfx(): Void {
         var var5: HSpriteBatch;
@@ -1920,55 +1920,32 @@ class BodyPart extends Entity {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.dr = float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var23: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var25: Int = input2.get(inPos2);
+        var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.bounces = var25;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var34: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var36: Int = input3.get(inPos3);
+        var var36: Int = __ctx.input.get(__ctx.inPos++);
         if (var36 == 128) {
             var36 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.maxBounces = var36;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var45: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var47: Int = input4.get(inPos4);
+        var var47: Int = __ctx.input.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.col = var47;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var56: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var58: Int = input5.get(inPos5);
+        var var58: Int = __ctx.input.get(__ctx.inPos++);
         if (var58 == 128) {
             var58 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.bloodCol = var58;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.isFront = input6.get(inPos6) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var73: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var75: Int = input7.get(inPos7);
+        this.isFront = __ctx.input.get(__ctx.inPos++) != 0;
+        var var75: Int = __ctx.input.get(__ctx.inPos++);
         if (var75 == 128) {
             var75 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1980,11 +1957,7 @@ class BodyPart extends Entity {
             __ctx.inPos += var75 - 1;
         }
         this.customBodyPart = var14;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var90: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var92: Int = input8.get(inPos8);
+        var var92: Int = __ctx.input.get(__ctx.inPos++);
         if (var92 == 128) {
             var92 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1996,10 +1969,7 @@ class BodyPart extends Entity {
             __ctx.inPos += var92 - 1;
         }
         this.customBloodBodyPart = var16;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.haveBlood = input9.get(inPos9) != 0;
+        this.haveBlood = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -104,7 +104,7 @@ class S_ZombieFly extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = (__anon_28608).bind(__ClosureCtx_13886.Ctx(atk, this));
+        atk.dynOnChargeComplete = () -> __anon_28608(__ClosureCtx_13886.Ctx(atk, this));
         atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("flee");
         this.flee = new OldSkill(inf1.id, this, this.onFlee);
@@ -3722,11 +3722,7 @@ class S_ZombieFly extends en.Mob {
         __ctx.inPos += 4;
         this.angSpeedFctr = float3;
         this.linked = (cast __ctx.getRef(en.mob.S_ZombieFly, en.mob.S_ZombieFly.__clid) : en.mob.S_ZombieFly);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var100: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var102: Int = input2.get(inPos2);
+        var var102: Int = __ctx.input.get(__ctx.inPos++);
         if (var102 == 128) {
             var102 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3747,24 +3743,14 @@ class S_ZombieFly extends en.Mob {
             var execAnim: String = null;
             var chargeAnimSpd: Null<Float> = null;
             var chargeAnim: String = null;
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            __ctx.inPos = inPos3 + 1;
-            var allowInAir: Bool = input3.get(inPos3) != 0;
-            var input4: haxe.io.Bytes = __ctx.input;
-            var inPos4: Int = __ctx.inPos;
-            __ctx.inPos = inPos4 + 1;
-            var allowSameSkillNearby: Bool = input4.get(inPos4) != 0;
+            var allowInAir: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var allowSameSkillNearby: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var breachResistance: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var charge: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             if (fbits & 1 != 0) {
-                input5 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var136 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                var138 = input5.get(inPos5);
+                var138 = __ctx.input.get(__ctx.inPos++);
                 if (var138 == 128) {
                     var138 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3778,11 +3764,7 @@ class S_ZombieFly extends en.Mob {
                 chargeAnim = var33;
             }
             if (fbits & 2 != 0) {
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var156 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                if (input6.get(inPos6) == 0) {
+                if (__ctx.input.get(__ctx.inPos++) == 0) {
                     chargeAnimSpd = null;
                 } else {
                     float4 = __ctx.input.getFloat(__ctx.inPos);
@@ -3792,16 +3774,9 @@ class S_ZombieFly extends en.Mob {
             }
             var coolDown: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input7: haxe.io.Bytes = __ctx.input;
-            var inPos7: Int = __ctx.inPos;
-            __ctx.inPos = inPos7 + 1;
-            var disableAnnounceFx: Bool = input7.get(inPos7) != 0;
+            var disableAnnounceFx: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 4 != 0) {
-                input8 = __ctx.input;
-                inPos8 = __ctx.inPos;
-                var182 = inPos8;
-                __ctx.inPos = inPos8 + 1;
-                var184 = input8.get(inPos8);
+                var184 = __ctx.input.get(__ctx.inPos++);
                 if (var184 == 128) {
                     var184 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3815,11 +3790,7 @@ class S_ZombieFly extends en.Mob {
                 execAnim = var194;
             }
             if (fbits & 8 != 0) {
-                input9 = __ctx.input;
-                inPos9 = __ctx.inPos;
-                var206 = inPos9;
-                __ctx.inPos = inPos9 + 1;
-                if (input9.get(inPos9) == 0) {
+                if (__ctx.input.get(__ctx.inPos++) == 0) {
                     execAnimSpd = null;
                 } else {
                     float5 = __ctx.input.getFloat(__ctx.inPos);
@@ -3828,11 +3799,7 @@ class S_ZombieFly extends en.Mob {
                 }
             }
             if (fbits & 16 != 0) {
-                input10 = __ctx.input;
-                inPos10 = __ctx.inPos;
-                var222 = inPos10;
-                __ctx.inPos = inPos10 + 1;
-                var224 = input10.get(inPos10);
+                var224 = __ctx.input.get(__ctx.inPos++);
                 if (var224 == 128) {
                     var224 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3845,21 +3812,13 @@ class S_ZombieFly extends en.Mob {
                 }
                 fxId = var234;
             }
-            var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            var var243: Int = inPos11;
-            __ctx.inPos = inPos11 + 1;
-            var hitFrame: Int = input11.get(inPos11);
+            var hitFrame: Int = __ctx.input.get(__ctx.inPos++);
             if (hitFrame == 128) {
                 hitFrame = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             if (fbits & 32 != 0) {
-                input12 = __ctx.input;
-                inPos12 = __ctx.inPos;
-                var257 = inPos12;
-                __ctx.inPos = inPos12 + 1;
-                var259 = input12.get(inPos12);
+                var259 = __ctx.input.get(__ctx.inPos++);
                 if (var259 == 128) {
                     var259 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3872,25 +3831,15 @@ class S_ZombieFly extends en.Mob {
                 }
                 id = var267;
             }
-            var input13: haxe.io.Bytes = __ctx.input;
-            var inPos13: Int = __ctx.inPos;
-            __ctx.inPos = inPos13 + 1;
-            var ignoreGlobalCD: Bool = input13.get(inPos13) != 0;
+            var ignoreGlobalCD: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var lockAiAfter: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input14: haxe.io.Bytes = __ctx.input;
-            var inPos14: Int = __ctx.inPos;
-            __ctx.inPos = inPos14 + 1;
-            var manual: Bool = input14.get(inPos14) != 0;
+            var manual: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 64 != 0) {
                 power = __ctx.getDynamic();
             }
             if (fbits & 128 != 0) {
-                input15 = __ctx.input;
-                inPos15 = __ctx.inPos;
-                var299 = inPos15;
-                __ctx.inPos = inPos15 + 1;
-                var301 = input15.get(inPos15);
+                var301 = __ctx.input.get(__ctx.inPos++);
                 if (var301 == 128) {
                     var301 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3932,11 +3881,7 @@ class S_ZombieFly extends en.Mob {
                     bump = null;
                     ang = null;
                     if (fbits1 & 1 != 0) {
-                        input16 = __ctx.input;
-                        inPos16 = __ctx.inPos;
-                        var315 = inPos16;
-                        __ctx.inPos = inPos16 + 1;
-                        if (input16.get(inPos16) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             ang = null;
                         } else {
                             float6 = __ctx.input.getFloat(__ctx.inPos);
@@ -3945,11 +3890,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 2 != 0) {
-                        input17 = __ctx.input;
-                        inPos17 = __ctx.inPos;
-                        var330 = inPos17;
-                        __ctx.inPos = inPos17 + 1;
-                        if (input17.get(inPos17) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             bump = null;
                         } else {
                             float7 = __ctx.input.getFloat(__ctx.inPos);
@@ -3958,41 +3899,23 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 4 != 0) {
-                        input18 = __ctx.input;
-                        inPos18 = __ctx.inPos;
-                        var347 = inPos18;
-                        __ctx.inPos = inPos18 + 1;
-                        get2 = input18.get(inPos18);
+                        get2 = __ctx.input.get(__ctx.inPos++);
                         if (get2 == 0) {
                             canCancelOtherSkills = null;
                         } else {
-                            input19 = __ctx.input;
-                            inPos19 = __ctx.inPos;
-                            __ctx.inPos = inPos19 + 1;
-                            canCancelOtherSkills = input19.get(inPos19) != 0;
+                            canCancelOtherSkills = __ctx.input.get(__ctx.inPos++) != 0;
                         }
                     }
                     if (fbits1 & 8 != 0) {
-                        input20 = __ctx.input;
-                        inPos20 = __ctx.inPos;
-                        var363 = inPos20;
-                        __ctx.inPos = inPos20 + 1;
-                        get3 = input20.get(inPos20);
+                        get3 = __ctx.input.get(__ctx.inPos++);
                         if (get3 == 0) {
                             canTriggerThroughWall = null;
                         } else {
-                            input21 = __ctx.input;
-                            inPos21 = __ctx.inPos;
-                            __ctx.inPos = inPos21 + 1;
-                            canTriggerThroughWall = input21.get(inPos21) != 0;
+                            canTriggerThroughWall = __ctx.input.get(__ctx.inPos++) != 0;
                         }
                     }
                     if (fbits1 & 16 != 0) {
-                        input22 = __ctx.input;
-                        inPos22 = __ctx.inPos;
-                        var381 = inPos22;
-                        __ctx.inPos = inPos22 + 1;
-                        if (input22.get(inPos22) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             chance = null;
                         } else {
                             float8 = __ctx.input.getFloat(__ctx.inPos);
@@ -4001,19 +3924,11 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 32 != 0) {
-                        input23 = __ctx.input;
-                        inPos23 = __ctx.inPos;
-                        var398 = inPos23;
-                        __ctx.inPos = inPos23 + 1;
-                        get4 = input23.get(inPos23);
+                        get4 = __ctx.input.get(__ctx.inPos++);
                         if (get4 == 0) {
                             count = null;
                         } else {
-                            input24 = __ctx.input;
-                            inPos24 = __ctx.inPos;
-                            var404 = inPos24;
-                            __ctx.inPos = inPos24 + 1;
-                            var406 = input24.get(inPos24);
+                            var406 = __ctx.input.get(__ctx.inPos++);
                             if (var406 == 128) {
                                 var406 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -4022,11 +3937,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 64 != 0) {
-                        input25 = __ctx.input;
-                        inPos25 = __ctx.inPos;
-                        var419 = inPos25;
-                        __ctx.inPos = inPos25 + 1;
-                        if (input25.get(inPos25) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             delay = null;
                         } else {
                             float9 = __ctx.input.getFloat(__ctx.inPos);
@@ -4035,11 +3946,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 128 != 0) {
-                        input26 = __ctx.input;
-                        inPos26 = __ctx.inPos;
-                        var436 = inPos26;
-                        __ctx.inPos = inPos26 + 1;
-                        if (input26.get(inPos26) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             distance = null;
                         } else {
                             float10 = __ctx.input.getFloat(__ctx.inPos);
@@ -4048,19 +3955,11 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 256 != 0) {
-                        input27 = __ctx.input;
-                        inPos27 = __ctx.inPos;
-                        var453 = inPos27;
-                        __ctx.inPos = inPos27 + 1;
-                        get5 = input27.get(inPos27);
+                        get5 = __ctx.input.get(__ctx.inPos++);
                         if (get5 == 0) {
                             dps = null;
                         } else {
-                            input28 = __ctx.input;
-                            inPos28 = __ctx.inPos;
-                            var460 = inPos28;
-                            __ctx.inPos = inPos28 + 1;
-                            var462 = input28.get(inPos28);
+                            var462 = __ctx.input.get(__ctx.inPos++);
                             if (var462 == 128) {
                                 var462 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -4069,11 +3968,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 512 != 0) {
-                        input29 = __ctx.input;
-                        inPos29 = __ctx.inPos;
-                        var476 = inPos29;
-                        __ctx.inPos = inPos29 + 1;
-                        if (input29.get(inPos29) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration = null;
                         } else {
                             float11 = __ctx.input.getFloat(__ctx.inPos);
@@ -4082,11 +3977,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 1024 != 0) {
-                        input30 = __ctx.input;
-                        inPos30 = __ctx.inPos;
-                        var493 = inPos30;
-                        __ctx.inPos = inPos30 + 1;
-                        if (input30.get(inPos30) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration2 = null;
                         } else {
                             float12 = __ctx.input.getFloat(__ctx.inPos);
@@ -4095,11 +3986,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 2048 != 0) {
-                        input31 = __ctx.input;
-                        inPos31 = __ctx.inPos;
-                        var510 = inPos31;
-                        __ctx.inPos = inPos31 + 1;
-                        if (input31.get(inPos31) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             effectCD = null;
                         } else {
                             float13 = __ctx.input.getFloat(__ctx.inPos);
@@ -4108,11 +3995,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 4096 != 0) {
-                        input32 = __ctx.input;
-                        inPos32 = __ctx.inPos;
-                        var527 = inPos32;
-                        __ctx.inPos = inPos32 + 1;
-                        if (input32.get(inPos32) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             frict = null;
                         } else {
                             float14 = __ctx.input.getFloat(__ctx.inPos);
@@ -4121,11 +4004,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 8192 != 0) {
-                        input33 = __ctx.input;
-                        inPos33 = __ctx.inPos;
-                        var544 = inPos33;
-                        __ctx.inPos = inPos33 + 1;
-                        if (input33.get(inPos33) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             height = null;
                         } else {
                             float15 = __ctx.input.getFloat(__ctx.inPos);
@@ -4134,11 +4013,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 16384 != 0) {
-                        input34 = __ctx.input;
-                        inPos34 = __ctx.inPos;
-                        var561 = inPos34;
-                        __ctx.inPos = inPos34 + 1;
-                        if (input34.get(inPos34) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             life = null;
                         } else {
                             float16 = __ctx.input.getFloat(__ctx.inPos);
@@ -4147,11 +4022,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 32768 != 0) {
-                        input35 = __ctx.input;
-                        inPos35 = __ctx.inPos;
-                        var578 = inPos35;
-                        __ctx.inPos = inPos35 + 1;
-                        if (input35.get(inPos35) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             lock = null;
                         } else {
                             float17 = __ctx.input.getFloat(__ctx.inPos);
@@ -4160,19 +4031,11 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 65536 != 0) {
-                        input36 = __ctx.input;
-                        inPos36 = __ctx.inPos;
-                        var595 = inPos36;
-                        __ctx.inPos = inPos36 + 1;
-                        get6 = input36.get(inPos36);
+                        get6 = __ctx.input.get(__ctx.inPos++);
                         if (get6 == 0) {
                             max = null;
                         } else {
-                            input37 = __ctx.input;
-                            inPos37 = __ctx.inPos;
-                            var602 = inPos37;
-                            __ctx.inPos = inPos37 + 1;
-                            var604 = input37.get(inPos37);
+                            var604 = __ctx.input.get(__ctx.inPos++);
                             if (var604 == 128) {
                                 var604 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -4181,11 +4044,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 131072 != 0) {
-                        input38 = __ctx.input;
-                        inPos38 = __ctx.inPos;
-                        var618 = inPos38;
-                        __ctx.inPos = inPos38 + 1;
-                        var620 = input38.get(inPos38);
+                        var620 = __ctx.input.get(__ctx.inPos++);
                         if (var620 == 128) {
                             var620 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -4199,11 +4058,7 @@ class S_ZombieFly extends en.Mob {
                         mob = var35;
                     }
                     if (fbits1 & 262144 != 0) {
-                        input39 = __ctx.input;
-                        inPos39 = __ctx.inPos;
-                        var640 = inPos39;
-                        __ctx.inPos = inPos39 + 1;
-                        if (input39.get(inPos39) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             move = null;
                         } else {
                             float18 = __ctx.input.getFloat(__ctx.inPos);
@@ -4215,19 +4070,11 @@ class S_ZombieFly extends en.Mob {
                         power2 = __ctx.getDynamic();
                     }
                     if (fbits1 & 1048576 != 0) {
-                        input40 = __ctx.input;
-                        inPos40 = __ctx.inPos;
-                        var660 = inPos40;
-                        __ctx.inPos = inPos40 + 1;
-                        get7 = input40.get(inPos40);
+                        get7 = __ctx.input.get(__ctx.inPos++);
                         if (get7 == 0) {
                             range = null;
                         } else {
-                            input41 = __ctx.input;
-                            inPos41 = __ctx.inPos;
-                            var667 = inPos41;
-                            __ctx.inPos = inPos41 + 1;
-                            var669 = input41.get(inPos41);
+                            var669 = __ctx.input.get(__ctx.inPos++);
                             if (var669 == 128) {
                                 var669 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -4236,11 +4083,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 2097152 != 0) {
-                        input42 = __ctx.input;
-                        inPos42 = __ctx.inPos;
-                        var683 = inPos42;
-                        __ctx.inPos = inPos42 + 1;
-                        if (input42.get(inPos42) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             speed = null;
                         } else {
                             float19 = __ctx.input.getFloat(__ctx.inPos);
@@ -4249,11 +4092,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 4194304 != 0) {
-                        input43 = __ctx.input;
-                        inPos43 = __ctx.inPos;
-                        var700 = inPos43;
-                        __ctx.inPos = inPos43 + 1;
-                        if (input43.get(inPos43) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             stayDuration = null;
                         } else {
                             float20 = __ctx.input.getFloat(__ctx.inPos);
@@ -4262,11 +4101,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 8388608 != 0) {
-                        input44 = __ctx.input;
-                        inPos44 = __ctx.inPos;
-                        var717 = inPos44;
-                        __ctx.inPos = inPos44 + 1;
-                        if (input44.get(inPos44) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             stunTime = null;
                         } else {
                             float21 = __ctx.input.getFloat(__ctx.inPos);
@@ -4275,11 +4110,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 16777216 != 0) {
-                        input45 = __ctx.input;
-                        inPos45 = __ctx.inPos;
-                        var734 = inPos45;
-                        __ctx.inPos = inPos45 + 1;
-                        if (input45.get(inPos45) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             tick = null;
                         } else {
                             float22 = __ctx.input.getFloat(__ctx.inPos);
@@ -4288,11 +4119,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 33554432 != 0) {
-                        input46 = __ctx.input;
-                        inPos46 = __ctx.inPos;
-                        var751 = inPos46;
-                        __ctx.inPos = inPos46 + 1;
-                        if (input46.get(inPos46) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDelay = null;
                         } else {
                             float23 = __ctx.input.getFloat(__ctx.inPos);
@@ -4301,11 +4128,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 67108864 != 0) {
-                        input47 = __ctx.input;
-                        inPos47 = __ctx.inPos;
-                        var768 = inPos47;
-                        __ctx.inPos = inPos47 + 1;
-                        if (input47.get(inPos47) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDelay2 = null;
                         } else {
                             float24 = __ctx.input.getFloat(__ctx.inPos);
@@ -4314,11 +4137,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 134217728 != 0) {
-                        input48 = __ctx.input;
-                        inPos48 = __ctx.inPos;
-                        var785 = inPos48;
-                        __ctx.inPos = inPos48 + 1;
-                        if (input48.get(inPos48) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             triggerDistance = null;
                         } else {
                             float25 = __ctx.input.getFloat(__ctx.inPos);
@@ -4327,11 +4146,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 268435456 != 0) {
-                        input49 = __ctx.input;
-                        inPos49 = __ctx.inPos;
-                        var802 = inPos49;
-                        __ctx.inPos = inPos49 + 1;
-                        if (input49.get(inPos49) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             width = null;
                         } else {
                             float26 = __ctx.input.getFloat(__ctx.inPos);
@@ -4340,11 +4155,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 536870912 != 0) {
-                        input50 = __ctx.input;
-                        inPos50 = __ctx.inPos;
-                        var819 = inPos50;
-                        __ctx.inPos = inPos50 + 1;
-                        if (input50.get(inPos50) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             x = null;
                         } else {
                             float27 = __ctx.input.getFloat(__ctx.inPos);
@@ -4353,11 +4164,7 @@ class S_ZombieFly extends en.Mob {
                         }
                     }
                     if (fbits1 & 1073741824 != 0) {
-                        input51 = __ctx.input;
-                        inPos51 = __ctx.inPos;
-                        var836 = inPos51;
-                        __ctx.inPos = inPos51 + 1;
-                        if (input51.get(inPos51) == 0) {
+                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                             y = null;
                         } else {
                             float28 = __ctx.input.getFloat(__ctx.inPos);
@@ -4371,11 +4178,7 @@ class S_ZombieFly extends en.Mob {
             var radius: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             if (fbits & 256 != 0) {
-                input52 = __ctx.input;
-                inPos52 = __ctx.inPos;
-                var859 = inPos52;
-                __ctx.inPos = inPos52 + 1;
-                var861 = input52.get(inPos52);
+                var861 = __ctx.input.get(__ctx.inPos++);
                 if (var861 == 128) {
                     var861 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -4389,11 +4192,7 @@ class S_ZombieFly extends en.Mob {
                 sfxCharge = var871;
             }
             if (fbits & 512 != 0) {
-                input53 = __ctx.input;
-                inPos53 = __ctx.inPos;
-                var883 = inPos53;
-                __ctx.inPos = inPos53 + 1;
-                var885 = input53.get(inPos53);
+                var885 = __ctx.input.get(__ctx.inPos++);
                 if (var885 == 128) {
                     var885 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -4407,11 +4206,7 @@ class S_ZombieFly extends en.Mob {
                 sfxHit = var895;
             }
             if (fbits & 1024 != 0) {
-                input54 = __ctx.input;
-                inPos54 = __ctx.inPos;
-                var907 = inPos54;
-                __ctx.inPos = inPos54 + 1;
-                var909 = input54.get(inPos54);
+                var909 = __ctx.input.get(__ctx.inPos++);
                 if (var909 == 128) {
                     var909 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;

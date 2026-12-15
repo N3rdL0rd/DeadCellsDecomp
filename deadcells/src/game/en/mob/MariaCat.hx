@@ -354,8 +354,7 @@ class MariaCat extends en.Mob {
         this.positionDecisionHelper.resetWithItems((cast fleeCandidatePositions : Array<Dynamic>));
         if (this.lastJumpPos != null) {
             var positionDecisionHelper2: tool.DecisionHelper = this.positionDecisionHelper;
-            var elementsCount2: Int = positionDecisionHelper2.elementsCount;
-            for (var169 in 0...elementsCount2) {
+            for (var169 in 0...(positionDecisionHelper2.elementsCount)) {
                 if (!positionDecisionHelper2.all[var169].out) {
                     item2 = positionDecisionHelper2.all[var169].item;
                     x2 = item2.x;
@@ -374,8 +373,7 @@ class MariaCat extends en.Mob {
         }
         if (this.maria != null) {
             var positionDecisionHelper3: tool.DecisionHelper = this.positionDecisionHelper;
-            var elementsCount3: Int = positionDecisionHelper3.elementsCount;
-            for (var213 in 0...elementsCount3) {
+            for (var213 in 0...(positionDecisionHelper3.elementsCount)) {
                 if (!positionDecisionHelper3.all[var213].out) {
                     var222 = positionDecisionHelper3.all[var213];
                     score2 = var222.score;
@@ -390,8 +388,7 @@ class MariaCat extends en.Mob {
             }
         }
         var positionDecisionHelper4: tool.DecisionHelper = this.positionDecisionHelper;
-        var elementsCount4: Int = positionDecisionHelper4.elementsCount;
-        for (var256 in 0...elementsCount4) {
+        for (var256 in 0...(positionDecisionHelper4.elementsCount)) {
             if (!positionDecisionHelper4.all[var256].out) {
                 item4 = positionDecisionHelper4.all[var256].item;
                 if (this._level == null) {
@@ -404,8 +401,7 @@ class MariaCat extends en.Mob {
             }
         }
         var positionDecisionHelper5: tool.DecisionHelper = this.positionDecisionHelper;
-        var elementsCount5: Int = positionDecisionHelper5.elementsCount;
-        for (var295 in 0...elementsCount5) {
+        for (var295 in 0...(positionDecisionHelper5.elementsCount)) {
             if (!positionDecisionHelper5.all[var295].out) {
                 item5 = positionDecisionHelper5.all[var295].item;
                 var311 = positionDecisionHelper5.all[var295];
@@ -419,8 +415,7 @@ class MariaCat extends en.Mob {
             }
         }
         var positionDecisionHelper6: tool.DecisionHelper = this.positionDecisionHelper;
-        var elementsCount6: Int = positionDecisionHelper6.elementsCount;
-        for (var326 in 0...elementsCount6) {
+        for (var326 in 0...(positionDecisionHelper6.elementsCount)) {
             if (!positionDecisionHelper6.all[var326].out) {
                 positionDecisionHelper6.all[var326].item;
                 var342 = positionDecisionHelper6.all[var326];

@@ -198,14 +198,8 @@ class SonicBolt extends en.Bullet {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.hasLight = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.shouldCrit = input3.get(inPos3) != 0;
+        this.hasLight = __ctx.input.get(__ctx.inPos++) != 0;
+        this.shouldCrit = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {

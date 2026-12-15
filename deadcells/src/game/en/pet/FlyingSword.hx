@@ -5543,11 +5543,7 @@ class FlyingSword extends en.Pet {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var14: Int = input2.get(inPos2);
+        var var14: Int = __ctx.input.get(__ctx.inPos++);
         if (var14 == 128) {
             var14 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5555,11 +5551,7 @@ class FlyingSword extends en.Pet {
         this.fxColor = var14;
         this.replacedWeaponItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
         this.weaponItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var29: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var31: Int = input3.get(inPos3);
+        var var31: Int = __ctx.input.get(__ctx.inPos++);
         if (var31 == 128) {
             var31 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

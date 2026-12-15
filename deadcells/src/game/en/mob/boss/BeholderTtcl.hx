@@ -611,7 +611,7 @@ class BeholderTtcl extends en.Mob {
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = () -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this.strokeAtk.dynOnExecute = (__anon_29050).bind(__ClosureCtx_14508.Ctx(inf, this), _);
+        this.strokeAtk.dynOnExecute = (__lam0: Float) -> __anon_29050(__ClosureCtx_14508.Ctx(inf, this), __lam0);
         this.strokeAtk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         this.strokeAtk.dynOnInterrupt = function(_arg: Float) {
         var var12: (Void -> Float);
@@ -1708,10 +1708,7 @@ class BeholderTtcl extends en.Mob {
         var var19: String;
         super.unserialize(__ctx);
         this.bldr = (cast __ctx.getRef(en.mob.boss.Beholder, en.mob.boss.Beholder.__clid) : en.mob.boss.Beholder);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this._isInGround = input2.get(inPos2) != 0;
+        this._isInGround = __ctx.input.get(__ctx.inPos++) != 0;
         if (this._isInGround) {
             super.removeAllAffects(23);
             super.removeAllAffects(8);
@@ -1725,50 +1722,30 @@ class BeholderTtcl extends en.Mob {
             super.setAffectResist(15, this.resistRoot);
             super.removeAllAffects(5);
         }
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var45: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var47: Int = input3.get(inPos3);
+        var var47: Int = __ctx.input.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.heiC = var47;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var56: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var58: Int = input4.get(inPos4);
+        var var58: Int = __ctx.input.get(__ctx.inPos++);
         if (var58 == 128) {
             var58 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.bLevel = var58;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var67: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var get2: Int = input5.get(inPos5);
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.destX = null;
         } else {
-            var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var73: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            var var75: Int = input6.get(inPos6);
+            var var75: Int = __ctx.input.get(__ctx.inPos++);
             if (var75 == 128) {
                 var75 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.destX = var75;
         }
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var85: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var87: Int = input7.get(inPos7);
+        var var87: Int = __ctx.input.get(__ctx.inPos++);
         if (var87 == 128) {
             var87 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1783,10 +1760,7 @@ class BeholderTtcl extends en.Mob {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.timeLeftOffGround = float4;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.sweepEnable = input8.get(inPos8) != 0;
+        this.sweepEnable = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.resistRoot = float;

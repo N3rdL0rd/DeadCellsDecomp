@@ -1071,10 +1071,7 @@ class Torch extends en.Bullet {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.fireActive = input2.get(inPos2) != 0;
+        this.fireActive = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

@@ -486,11 +486,7 @@ class FireWall extends Entity {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.curHei = float2;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var26: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var28: Int = input2.get(inPos2);
+        var var28: Int = __ctx.input.get(__ctx.inPos++);
         if (var28 == 128) {
             var28 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -506,6 +502,24 @@ class FireWall extends Entity {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.FireWall.__eclids;
+    }
+
+    public dynamic function getSfxLoop(): hxd.res.Sound {
+        return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_flame_loop.wav", hxd.res.Sound) : hxd.res.Sound);
+    }
+
+    public dynamic function onFixedUpdate(): Void {
+    }
+
+    public dynamic function createTouchAttack(): tool.atk.AttackData {
+        var ad: tool.atk.AttackData;
+        if (Std.is(this.mob, en.mob.boss.Collector)) {
+            ad = tool.atk.AttackUtils.createFromCollector((cast this.mob : en.mob.boss.Collector), this.skillInfos.power, null);
+        } else {
+            ad = tool.atk.AttackUtils.createFromMob(this.mob, this.skillInfos.power, null);
+        }
+        ad.addTag(14);
+        return ad;
     }
 
     public dynamic function playFx(): Void {
@@ -541,23 +555,5 @@ class FireWall extends Entity {
             this._level.fx.fireWallRock(this, this.radius * 24.0 * 1.1, this.hei);
             this._level.fx.fireWall(this, this.radius * 24.0 * 1.1, this.hei);
         }
-    }
-
-    public dynamic function createTouchAttack(): tool.atk.AttackData {
-        var ad: tool.atk.AttackData;
-        if (Std.is(this.mob, en.mob.boss.Collector)) {
-            ad = tool.atk.AttackUtils.createFromCollector((cast this.mob : en.mob.boss.Collector), this.skillInfos.power, null);
-        } else {
-            ad = tool.atk.AttackUtils.createFromMob(this.mob, this.skillInfos.power, null);
-        }
-        ad.addTag(14);
-        return ad;
-    }
-
-    public dynamic function onFixedUpdate(): Void {
-    }
-
-    public dynamic function getSfxLoop(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_flame_loop.wav", hxd.res.Sound) : hxd.res.Sound);
     }
 }

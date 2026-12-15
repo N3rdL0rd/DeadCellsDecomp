@@ -10,7 +10,11 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class SharkAmmo extends en.loot.Ammo {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.SharkAmmo);
-    public static var __eclids: Array<Int> = [11566, 60619, 35645, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, parent: Entity): en.bu.SharkAmmo {
+        var e: en.bu.SharkAmmo = new en.bu.SharkAmmo(lvl, x, y, i, parent);
+        e.init();
+        return e;
+    }
 
     public var victim: Entity;
     public var hero: en.Hero;
@@ -84,11 +88,7 @@ class SharkAmmo extends en.loot.Ammo {
         this.hei *= cast(itemProps.size, Float);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, parent: Entity): en.bu.SharkAmmo {
-        var e: en.bu.SharkAmmo = new en.bu.SharkAmmo(lvl, x, y, i, parent);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [11566, 60619, 35645, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();

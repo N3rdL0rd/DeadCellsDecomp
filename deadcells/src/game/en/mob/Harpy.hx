@@ -2047,9 +2047,6 @@ class Harpy extends en.Mob {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.chargeSpeed = float3;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.charging = input2.get(inPos2) != 0;
+        this.charging = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

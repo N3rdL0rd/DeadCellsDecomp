@@ -347,7 +347,7 @@ class Minimoth extends en.Mob {
             map2 = var185._level.map;
             var188 = this;
             cy4 = var188.cy;
-            waveDelayer.addS(null, (__anon_28314).bind(__ClosureCtx_12071.Ctx(var37, (var180 + 0.5) * 24.0, (map2.getGroundY(cx, var188.cy) + 1) * 24)), d * 0.05);
+            waveDelayer.addS(null, () -> __anon_28314(__ClosureCtx_12071.Ctx(var37, (var180 + 0.5) * 24.0, (map2.getGroundY(cx, var188.cy) + 1) * 24)), d * 0.05);
         }
         var var210: Int = Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float));
         for (d in 1...var210) {
@@ -384,7 +384,7 @@ class Minimoth extends en.Mob {
             map3 = var280._level.map;
             var283 = this;
             cy7 = var283.cy;
-            waveDelayer2.addS(null, (__anon_28315).bind(__ClosureCtx_12071.Ctx(var274, (var275 + 0.5) * 24.0, (map3.getGroundY(cx, var283.cy) + 1) * 24)), d * 0.05);
+            waveDelayer2.addS(null, () -> __anon_28315(__ClosureCtx_12071.Ctx(var274, (var275 + 0.5) * 24.0, (map3.getGroundY(cx, var283.cy) + 1) * 24)), d * 0.05);
         }
         return;
     };

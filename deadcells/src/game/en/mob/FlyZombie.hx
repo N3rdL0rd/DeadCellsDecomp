@@ -608,11 +608,7 @@ class FlyZombie extends en.Mob {
         var var8: Array<en.mob.S_ZombieFly>;
         var e0: en.mob.S_ZombieFly;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var19: Int = input2.get(inPos2);
+        var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

@@ -160,8 +160,7 @@ class WeakHomunculusHead extends Entity {
             throw "Unknown group " + "bodyPart";
         }
         var max: Int = (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length;
-        var partsLength: Int = this.parts.length;
-        for (i in 0...partsLength) {
+        for (i in 0...(this.parts.length)) {
             var28 = i % max;
             var29 = 0.5;
             var30 = 0.9;
@@ -205,8 +204,7 @@ class WeakHomunculusHead extends Entity {
             this._level.scroller.addChildAt(e1, layer);
             this.backParts[i] = e1;
         }
-        var partsLength3: Int = this.parts.length;
-        for (i in 0...partsLength3) {
+        for (i in 0...(this.parts.length)) {
             var145 = i % max;
             var147 = 0.5;
             var149 = 0.9;
@@ -1879,8 +1877,7 @@ class WeakHomunculusHead extends Entity {
         }
         var pcx: Int = 0;
         var pcy: Int = 0;
-        var partsLength: Int = this.parts.length;
-        for (i in 0...partsLength) {
+        for (i in 0...(this.parts.length)) {
             var44 = i;
             var892 = 6.28 * var44;
             parts2 = cast this.parts;
@@ -2749,8 +2746,7 @@ class WeakHomunculusHead extends Entity {
                 var32 = var231.opponentsIterator.reset(var231);
             }
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var32.toArray() : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var35 in 0...dhElementsCount) {
+            for (var35 in 0...(dh.elementsCount)) {
                 dhAll = cast dh.all;
                 if (!dh.all[var35].out) {
                     dhAll2 = cast dh.all;
@@ -3405,8 +3401,7 @@ class WeakHomunculusHead extends Entity {
                     dh.all[var35].out = true;
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var894 in 0...dhElementsCount2) {
+            for (var894 in 0...(dh.elementsCount)) {
                 dhAll4 = cast dh.all;
                 if (!dh.all[var894].out) {
                     dhAll5 = cast dh.all;
@@ -3430,8 +3425,7 @@ class WeakHomunculusHead extends Entity {
                     dh.all[var894].out = true;
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var966 in 0...dhElementsCount3) {
+            for (var966 in 0...(dh.elementsCount)) {
                 dhAll7 = cast dh.all;
                 if (!dh.all[var966].out) {
                     dhAll8 = cast dh.all;
@@ -3465,8 +3459,7 @@ class WeakHomunculusHead extends Entity {
                     dh.all[var966].out = true;
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var1007 in 0...dhElementsCount4) {
+            for (var1007 in 0...(dh.elementsCount)) {
                 dhAll10 = cast dh.all;
                 if (!dh.all[var1007].out) {
                     dhAll11 = cast dh.all;

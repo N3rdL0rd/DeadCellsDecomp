@@ -321,8 +321,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var96 in 0...dhElementsCount) {
+        for (var96 in 0...(dh.elementsCount)) {
             if (!dh.all[var96].out) {
                 item2 = dh.all[var96].item;
                 viewport2 = this._level.viewport;
@@ -337,8 +336,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var138.score += (var135 ? 100.0 : 0.0);
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var146 in 0...dhElementsCount2) {
+        for (var146 in 0...(dh.elementsCount)) {
             if (!dh.all[var146].out) {
                 var155 = dh.all[var146];
                 score2 = var155.score;
@@ -363,8 +361,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var155.score = score2 + var180;
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var206 in 0...dhElementsCount3) {
+        for (var206 in 0...(dh.elementsCount)) {
             if (!dh.all[var206].out) {
                 item4 = dh.all[var206].item;
                 var223 = this.cx + this.xr;
@@ -375,8 +372,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var242.score += -Math.sqrt((var223 - var235) * (var223 - var235) + (var231 - var239) * (var231 - var239));
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var258 in 0...dhElementsCount4) {
+        for (var258 in 0...(dh.elementsCount)) {
             if (!dh.all[var258].out) {
                 dh.all[var258].item;
                 var274 = dh.all[var258];

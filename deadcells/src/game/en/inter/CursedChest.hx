@@ -4017,16 +4017,9 @@ class CursedChest extends en.Interactive {
         var var13: Array<tool.InventItem>;
         var e0: tool.InventItem;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isOpen = input2.get(inPos2) != 0;
+        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
         this.opener = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var31: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var33: Int = input3.get(inPos3);
+        var var33: Int = __ctx.input.get(__ctx.inPos++);
         if (var33 == 128) {
             var33 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4042,21 +4035,13 @@ class CursedChest extends en.Interactive {
             }
         }
         this.contents = var13;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var49: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var51: Int = input4.get(inPos4);
+        var var51: Int = __ctx.input.get(__ctx.inPos++);
         if (var51 == 128) {
             var51 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.popDir = var51;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var61: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var63: Int = input5.get(inPos5);
+        var var63: Int = __ctx.input.get(__ctx.inPos++);
         if (var63 == 128) {
             var63 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4071,9 +4056,6 @@ class CursedChest extends en.Interactive {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.chainFall = float3;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.isFocused = input6.get(inPos6) != 0;
+        this.isFocused = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

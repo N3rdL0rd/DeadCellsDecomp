@@ -9,8 +9,12 @@ import libs.heaps.slib.SpritePivot;
 import ui.UpgradeCell;
 
 class GenericCell extends en.Loot {
+    public static function create(lvl: pr.Level, x: Int, y: Int, hasLight: Bool = true, scale: Float = 1.0, colorOverride: Null<Int>): en.loot.GenericCell {
+        var e: en.loot.GenericCell = new en.loot.GenericCell(lvl, x, y, hasLight, scale, colorOverride);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [58390, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.GenericCell);
 
     public var stuckToHead: Bool;
     public var scale: Float;
@@ -68,11 +72,7 @@ class GenericCell extends en.Loot {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, hasLight: Bool = true, scale: Float = 1.0, colorOverride: Null<Int>): en.loot.GenericCell {
-        var e: en.loot.GenericCell = new en.loot.GenericCell(lvl, x, y, hasLight, scale, colorOverride);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.GenericCell);
 
     public override function initGfx(): Void {
         var var75: Float;
@@ -502,44 +502,23 @@ class GenericCell extends en.Loot {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.stuckToHead = input2.get(inPos2) != 0;
+        this.stuckToHead = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.scale = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.hasLight = input3.get(inPos3) != 0;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.disableStats = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var35: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var37: Int = input5.get(inPos5);
+        this.hasLight = __ctx.input.get(__ctx.inPos++) != 0;
+        this.disableStats = __ctx.input.get(__ctx.inPos++) != 0;
+        var var37: Int = __ctx.input.get(__ctx.inPos++);
         if (var37 == 128) {
             var37 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.value = var37;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var46: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var get2: Int = input6.get(inPos6);
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.colorOverride = null;
         } else {
-            var input7: haxe.io.Bytes = __ctx.input;
-            var inPos7: Int = __ctx.inPos;
-            var var52: Int = inPos7;
-            __ctx.inPos = inPos7 + 1;
-            var var54: Int = input7.get(inPos7);
+            var var54: Int = __ctx.input.get(__ctx.inPos++);
             if (var54 == 128) {
                 var54 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;

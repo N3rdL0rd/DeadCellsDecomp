@@ -999,11 +999,7 @@ class BarrelSpawner extends Entity {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.elapsedTime = float3;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var24: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var26: Int = input2.get(inPos2);
+        var var26: Int = __ctx.input.get(__ctx.inPos++);
         if (var26 == 128) {
             var26 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

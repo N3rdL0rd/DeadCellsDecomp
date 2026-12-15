@@ -434,7 +434,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var n: Int = 30;
         for (i in 0...n) {
-            this.delayer.addMs(null, (__anon_28993).bind(__ClosureCtx_14458.Ctx(this, n, i)), 50 * i);
+            this.delayer.addMs(null, () -> __anon_28993(__ClosureCtx_14458.Ctx(this, n, i)), 50 * i);
         }
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
@@ -1574,8 +1574,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashAtk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        this.dashAtk.dynOnCharging = (__anon_29005).bind(__ClosureCtx_14472.Ctx(destX, destY, this), _);
-        this.dashAtk.dynOnExecute = (__anon_29006).bind(__ClosureCtx_14474.Ctx(destX, destY, inf, this), _);
+        this.dashAtk.dynOnCharging = (__lam0: Float) -> __anon_29005(__ClosureCtx_14472.Ctx(destX, destY, this), __lam0);
+        this.dashAtk.dynOnExecute = (__lam0: Float) -> __anon_29006(__ClosureCtx_14474.Ctx(destX, destY, inf, this), __lam0);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("spikesShoot");
         this.shootSpikesAtk = super.createOldSkill("spikesShoot", null);
         this.shootSpikesAtk.setTimers(inf1.charge, inf1.coolDown, null);
@@ -1638,7 +1638,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.megaShootSpikesAtk = super.createOldSkill("megaSpikesShoot", null);
         this.megaShootSpikesAtk.setTimers(inf.charge, inf.coolDown, null);
         this.megaShootSpikesAtk.useSoundsFromMob(inf);
-        this.megaShootSpikesAtk.dynOnExecute = (__anon_29013).bind(__ClosureCtx_14478.Ctx(this, numTime), _);
+        this.megaShootSpikesAtk.dynOnExecute = (__lam0: Float) -> __anon_29013(__ClosureCtx_14478.Ctx(this, numTime), __lam0);
         this.megaShootSpikesAtk.dynOnInterrupt = (r) -> this.setPlatformsState(false);
         if (this.bossLevel < 3) {
             return;
@@ -1664,7 +1664,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.warningShockBeholder((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius + inf.radius * 1.1 * 24.0, 15466502);
         return;
     };
-        this.shockAtk.dynOnExecute = (__anon_29018).bind(__ClosureCtx_14480.Ctx(this, inf), _);
+        this.shockAtk.dynOnExecute = (__lam0: Float) -> __anon_29018(__ClosureCtx_14480.Ctx(this, inf), __lam0);
     }
 
     public function spikesAreaTouched(): Array<Entity> {
@@ -2069,8 +2069,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("megaSpikesShoot");
         this.curNumShootSpikes--;
         this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_shot.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
-        var numSpikesThrowed2: Int = this.numSpikesThrowed;
-        for (i in 0...numSpikesThrowed2) {
+        for (i in 0...(this.numSpikesThrowed)) {
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
             (new en.bu.BeholderSpike(this, atk, Math.PI / (this.numSpikesThrowed + 1) * (i + 1))).init();
         }
@@ -3766,8 +3765,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var359.x = var377;
                 var356++;
             }
-            var chainLeftLength: Int = this.chainLeft.length;
-            for (var32 in 0...chainLeftLength) {
+            for (var32 in 0...(this.chainLeft.length)) {
                 var383 = this.chainLeft[var32];
                 var56 = var32 + 1;
                 var389 = this.chainLeft[var56];
@@ -3860,8 +3858,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var522.x = var543;
                 var519++;
             }
-            var chainRightLength: Int = this.chainRight.length;
-            for (var56 in 0...chainRightLength) {
+            for (var56 in 0...(this.chainRight.length)) {
                 var549 = this.chainRight[var56];
                 var556 = this.chainRight[var56 + 1];
                 if (var556 == null) {
@@ -3952,8 +3949,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var691.x = var712;
                 var686++;
             }
-            var chainTopLength: Int = this.chainTop.length;
-            for (var717 in 0...chainTopLength) {
+            for (var717 in 0...(this.chainTop.length)) {
                 var719 = this.chainTop[var717];
                 var726 = this.chainTop[var717 + 1];
                 if (var726 == null) {
@@ -4872,18 +4868,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var14: Array<tool.CPoint>;
         var e0: tool.CPoint;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.bHidden = input2.get(inPos2) != 0;
+        this.bHidden = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.radiusC = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var45: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var47: Int = input3.get(inPos3);
+        var var47: Int = __ctx.input.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4895,11 +4884,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.initialY = float3;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var66: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var68: Int = input4.get(inPos4);
+        var var68: Int = __ctx.input.get(__ctx.inPos++);
         if (var68 == 128) {
             var68 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4918,92 +4903,52 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.defaultZoom = float4;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.canBreath = input5.get(inPos5) != 0;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.isDying = input6.get(inPos6) != 0;
+        this.canBreath = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isDying = __ctx.input.get(__ctx.inPos++) != 0;
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.dxChainLR = float5;
         var float6: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.dxChainTop = float6;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var112: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var114: Int = input7.get(inPos7);
+        var var114: Int = __ctx.input.get(__ctx.inPos++);
         if (var114 == 128) {
             var114 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.y_offsetChainLR = var114;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var124: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var get2: Int = input8.get(inPos8);
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.isZoomed = null;
         } else {
-            var input9: haxe.io.Bytes = __ctx.input;
-            var inPos9: Int = __ctx.inPos;
-            __ctx.inPos = inPos9 + 1;
-            this.isZoomed = input9.get(inPos9) != 0;
+            this.isZoomed = __ctx.input.get(__ctx.inPos++) != 0;
         }
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var138: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var140: Int = input10.get(inPos10);
+        var var140: Int = __ctx.input.get(__ctx.inPos++);
         if (var140 == 128) {
             var140 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.speedBreathing = var140;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var150: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var152: Int = input11.get(inPos11);
+        var var152: Int = __ctx.input.get(__ctx.inPos++);
         if (var152 == 128) {
             var152 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numSpikesThrowed = var152;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var162: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var164: Int = input12.get(inPos12);
+        var var164: Int = __ctx.input.get(__ctx.inPos++);
         if (var164 == 128) {
             var164 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numShootSpikes = var164;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        var var174: Int = inPos13;
-        __ctx.inPos = inPos13 + 1;
-        var var176: Int = input13.get(inPos13);
+        var var176: Int = __ctx.input.get(__ctx.inPos++);
         if (var176 == 128) {
             var176 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.curNumShootSpikes = var176;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
-        this.nextIsMegaShoot = input14.get(inPos14) != 0;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var193: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var195: Int = input15.get(inPos15);
+        this.nextIsMegaShoot = __ctx.input.get(__ctx.inPos++) != 0;
+        var var195: Int = __ctx.input.get(__ctx.inPos++);
         if (var195 == 128) {
             var195 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5015,15 +4960,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             fbits--;
             var cdMod: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var input16: haxe.io.Bytes = __ctx.input;
-            var inPos16: Int = __ctx.inPos;
-            __ctx.inPos = inPos16 + 1;
-            var enabled: Bool = input16.get(inPos16) != 0;
-            var input17: haxe.io.Bytes = __ctx.input;
-            var inPos17: Int = __ctx.inPos;
-            var var215: Int = inPos17;
-            __ctx.inPos = inPos17 + 1;
-            var moreTentacles: Int = input17.get(inPos17);
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var moreTentacles: Int = __ctx.input.get(__ctx.inPos++);
             if (moreTentacles == 128) {
                 moreTentacles = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;

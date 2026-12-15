@@ -1509,9 +1509,6 @@ class LegendaryAltar extends en.Interactive {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.locked = input2.get(inPos2) != 0;
+        this.locked = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

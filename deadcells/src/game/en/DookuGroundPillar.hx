@@ -410,11 +410,7 @@ class DookuGroundPillar extends Entity {
         var var12: String;
         super.unserialize(__ctx);
         this.dooku = (cast __ctx.getRef(en.mob.boss.Dooku, en.mob.boss.Dooku.__clid) : en.mob.boss.Dooku);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var16: Int = input2.get(inPos2);
+        var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

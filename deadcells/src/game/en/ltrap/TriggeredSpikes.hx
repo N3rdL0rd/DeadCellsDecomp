@@ -240,11 +240,7 @@ class TriggeredSpikes extends en.ltrap.Spikes {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var11: Int = input2.get(inPos2);
+        var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

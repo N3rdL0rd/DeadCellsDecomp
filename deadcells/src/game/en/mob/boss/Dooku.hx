@@ -680,8 +680,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.delayer.cancelById("onLevelUp");
         this.delayer.cancelById("shootExploBall");
-        var var114: Int = (cast(this.shootAngInf.props.count, Int) : Int) * 2;
-        for (i in 0...var114) {
+        for (i in 0...((cast(this.shootAngInf.props.count, Int) : Int) * 2)) {
             this.delayer.cancelById("shootExploBall" + i);
         }
         this.spr.get_anim().stopWithoutStateAnims(null, null);
@@ -731,11 +730,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> Audio.ME.stopMusic(1.5), 0, null);
         gc.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_death.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
-        gc.cm.__add((__anon_29174).bind(__ClosureCtx_14596.Ctx(this, gc)), 0, null);
+        gc.cm.__add(() -> __anon_29174(__ClosureCtx_14596.Ctx(this, gc)), 0, null);
         gc.cm.__add(__anon_29176, 0, "next1");
         gc.cm.__add(() -> FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, cast 1, null), 0, null);
         gc.cm.__add(() -> this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 400.79999999999995, this.dir, false, 1.0, cast 1), 0, null);
-        gc.cm.__add((__anon_29179).bind(__ClosureCtx_14596.Ctx(this, gc)), 0, null);
+        gc.cm.__add(() -> __anon_29179(__ClosureCtx_14596.Ctx(this, gc)), 0, null);
         gc.cm.__add(__anon_29183, 0, "next2");
         gc.cm.__add(() -> this.spr.alpha = 0.0, 0, null);
         gc.cm.__add(() -> this.spr.set_visible(false), 0, null);
@@ -1170,7 +1169,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.sayCombatTaunt();
         return;
     };
-        atk.dynOnExecute = (__anon_29193).bind(__ClosureCtx_14610.Ctx(inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_29193(__ClosureCtx_14610.Ctx(inf, atk, this), __lam0);
         atk.dynOnInterrupt = (_arg) -> this.delayer.cancelById("shootBall");
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("magmaBall");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
@@ -1249,7 +1248,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (maxDelay < delay) {
                 maxDelay = delay;
             }
-            this.delayer.addS("shootMagmaBall", (__anon_29199).bind(__ClosureCtx_14616.Ctx(this, inf1, atk1, shootAng, speed, sx)), delay);
+            this.delayer.addS("shootMagmaBall", () -> __anon_29199(__ClosureCtx_14616.Ctx(this, inf1, atk1, shootAng, speed, sx)), delay);
         }
         var waitTime: Float = inf1.lockAiAfter;
         var bossRushModifiers3: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
@@ -1259,7 +1258,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 waitTime = this.bossRushModifiers.magmaBallCd;
             }
         }
-        this.delayer.addS("shootMagmaBall", (__anon_29202).bind(__ClosureCtx_14619.Ctx(this, waitTime)), maxDelay);
+        this.delayer.addS("shootMagmaBall", () -> __anon_29202(__ClosureCtx_14619.Ctx(this, waitTime)), maxDelay);
         return;
     };
         atk1.dynOnInterrupt = (_arg) -> this.delayer.cancelById("shootMagmaBall");
@@ -1285,7 +1284,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dir = 1;
         return;
     };
-        atk2.dynOnExecute = (__anon_29205).bind(__ClosureCtx_14625.Ctx(this, inf2, atk2, spawnOrder), _);
+        atk2.dynOnExecute = (__lam0: Float) -> __anon_29205(__ClosureCtx_14625.Ctx(this, inf2, atk2, spawnOrder), __lam0);
         atk2.dynOnInterrupt = (_arg) -> this.delayer.cancelById("shootBat");
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shadowStep");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
@@ -1294,8 +1293,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel >= 3) {
             atk3.chargeMul = this.speedMultiplier;
         }
-        atk3.dynOnChargeStart = (__anon_29211).bind(__ClosureCtx_14621.Ctx(this, inf3, atk3));
-        atk3.dynOnExecute = (__anon_29214).bind(__ClosureCtx_14621.Ctx(this, inf3, atk3), _);
+        atk3.dynOnChargeStart = () -> __anon_29211(__ClosureCtx_14621.Ctx(this, inf3, atk3));
+        atk3.dynOnExecute = (__lam0: Float) -> __anon_29214(__ClosureCtx_14621.Ctx(this, inf3, atk3), __lam0);
         atk3.dynOnInterrupt = function(_arg: Float) {
         this.removeAllAffects(5);
         if (this.curAction != en.mob.boss.DookuAction.Idle) {
@@ -1306,7 +1305,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addSurroundingCircle(inf4.radius);
         atk4.canUse = () -> this.cd.fastCheck.exists(39845888);
-        atk4.dynOnChargeStart = (__anon_29219).bind(__ClosureCtx_14621.Ctx(this, inf4, atk4));
+        atk4.dynOnChargeStart = () -> __anon_29219(__ClosureCtx_14621.Ctx(this, inf4, atk4));
         atk4.dynOnExecute = (inf) -> {
         var var40: Int;
         var var4: Float;
@@ -1350,7 +1349,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk5.dynOnChargeStart = () -> this.sayCombatTaunt();
         atk5.dynOnCharging = __anon_29225;
         atk5.dynOnAttackAnim = __anon_29226;
-        atk5.dynOnExecute = (__anon_29227).bind(__ClosureCtx_14614.Ctx(this, atk5), _);
+        atk5.dynOnExecute = (__lam0: Float) -> __anon_29227(__ClosureCtx_14614.Ctx(this, atk5), __lam0);
         atk5.dynOnInterrupt = function(r: Float) {
         var propsCount: Null<Int> = this.shootAngInf.props.count;
         for (i in 0...cast(propsCount, Int)) {
@@ -1363,7 +1362,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk6.dynOnChargeStart = () -> this.sayCombatTaunt();
         atk6.dynOnCharging = __anon_29232;
         atk6.dynOnAttackAnim = __anon_29233;
-        atk6.dynOnExecute = (__anon_29234).bind(__ClosureCtx_14621.Ctx(this, inf, atk6), _);
+        atk6.dynOnExecute = (__lam0: Float) -> __anon_29234(__ClosureCtx_14621.Ctx(this, inf, atk6), __lam0);
         atk6.dynOnInterrupt = __anon_29236;
         var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grab");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
@@ -1502,7 +1501,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf6: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("soulEater");
         var atk8: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
         var ticksDone: Array<Int> = [0];
-        var var44: (Void -> Int) = (__anon_29241).bind(__ClosureCtx_14637.Ctx(this, atk8, ticksDone));
+        var var44: (Void -> Int) = () -> __anon_29241(__ClosureCtx_14637.Ctx(this, atk8, ticksDone));
         var197 = var44;
         atk8.dynOnChargeStart = var197;
         atk8.dynOnCharging = (inf) -> {
@@ -1607,7 +1606,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atk8.dynOnAttackAnim = __anon_29245;
-        atk8.dynOnChargeComplete = (__anon_29246).bind(__ClosureCtx_14621.Ctx(this, inf6, atk8));
+        atk8.dynOnChargeComplete = () -> __anon_29246(__ClosureCtx_14621.Ctx(this, inf6, atk8));
         var var46: ((Float) -> Int) = (this_) -> {
         var var6: Float;
         var var3: en.mob.boss.Dooku = this;
@@ -1821,9 +1820,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atk.dynOnChargeComplete = () -> atk.playReleaseSfx(null, null, false, 0.0, null);
-        atk.dynOnExecute = (__anon_29256).bind(__ClosureCtx_14651.Ctx(comboAttack, inf, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_29256(__ClosureCtx_14651.Ctx(comboAttack, inf, this), __lam0);
         atk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
-        atk.dynOnInterrupt = (__anon_29258).bind(__ClosureCtx_14653.Ctx(inf, this), _);
+        atk.dynOnInterrupt = (__lam0: Float) -> __anon_29258(__ClosureCtx_14653.Ctx(inf, this), __lam0);
         return atk;
     }
 
@@ -2282,8 +2281,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
         var h: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius)) : Array<Dynamic>));
-        var hElementsCount: Int = h.elementsCount;
-        for (var54 in 0...hElementsCount) {
+        for (var54 in 0...(h.elementsCount)) {
             if (!h.all[var54].out) {
                 item2 = h.all[var54].item;
                 if (this._level == null) {
@@ -2312,8 +2310,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 h.all[var54].out = true;
             }
         }
-        var hElementsCount2: Int = h.elementsCount;
-        for (var105 in 0...hElementsCount2) {
+        for (var105 in 0...(h.elementsCount)) {
             if (!h.all[var105].out) {
                 item3 = h.all[var105].item;
                 if (this._level == null) {
@@ -2330,8 +2327,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 h.all[var105].out = true;
             }
         }
-        var hElementsCount3: Int = h.elementsCount;
-        for (var137 in 0...hElementsCount3) {
+        for (var137 in 0...(h.elementsCount)) {
             if (!h.all[var137].out) {
                 item4 = h.all[var137].item;
                 var152 = this.cx + this.xr;
@@ -2347,8 +2343,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         if (addRandom) {
-            var hElementsCount4: Int = h.elementsCount;
-            for (var182 in 0...hElementsCount4) {
+            for (var182 in 0...(h.elementsCount)) {
                 if (!h.all[var182].out) {
                     h.all[var182].item;
                     var198 = h.all[var182];
@@ -2432,8 +2427,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         switch (teleportDistance) {
             case CloseToTarget:
-                var hElementsCount9: Int = h.elementsCount;
-                for (var378 in 0...hElementsCount9) {
+                for (var378 in 0...(h.elementsCount)) {
                     if (!h.all[var378].out) {
                         var387 = h.all[var378];
                         score2 = var387.score;
@@ -2448,8 +2442,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             case FarFromTarget:
-                var hElementsCount10: Int = h.elementsCount;
-                for (var423 in 0...hElementsCount10) {
+                for (var423 in 0...(h.elementsCount)) {
                     if (!h.all[var423].out) {
                         var432 = h.all[var423];
                         score3 = var432.score;
@@ -2464,8 +2457,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             case MidDistance:
-                var hElementsCount11: Int = h.elementsCount;
-                for (var471 in 0...hElementsCount11) {
+                for (var471 in 0...(h.elementsCount)) {
                     if (!h.all[var471].out) {
                         var480 = h.all[var471];
                         score4 = var480.score;
@@ -3371,45 +3363,26 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var293: Int;
         var e1: Int;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.started = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var52: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var54: Int = input3.get(inPos6);
+        this.started = __ctx.input.get(__ctx.inPos++) != 0;
+        var var54: Int = __ctx.input.get(__ctx.inPos++);
         if (var54 == 128) {
             var54 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.tcx = var54;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var63: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var65: Int = input4.get(inPos7);
+        var var65: Int = __ctx.input.get(__ctx.inPos++);
         if (var65 == 128) {
             var65 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.tcy = var65;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var74: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var76: Int = input5.get(inPos8);
+        var var76: Int = __ctx.input.get(__ctx.inPos++);
         if (var76 == 128) {
             var76 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.lockedDir = var76;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var85: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var87: Int = input6.get(inPos9);
+        var var87: Int = __ctx.input.get(__ctx.inPos++);
         if (var87 == 128) {
             var87 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3420,71 +3393,44 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var12 = [];
             var var98: Int = var87 - 1;
             for (var15 in 0...var98) {
-                input7 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                __ctx.inPos = inPos3 + 1;
-                e0 = input7.get(inPos3) != 0;
+                e0 = __ctx.input.get(__ctx.inPos++) != 0;
                 var12[var15] = e0;
             }
         }
         this.shootGrid = var12;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var107: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var109: Int = input8.get(inPos10);
+        var var109: Int = __ctx.input.get(__ctx.inPos++);
         if (var109 == 128) {
             var109 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.shootGridWid = var109;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var119: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var121: Int = input9.get(inPos11);
+        var var121: Int = __ctx.input.get(__ctx.inPos++);
         if (var121 == 128) {
             var121 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.shootGridHei = var121;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var131: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var133: Int = input10.get(inPos12);
+        var var133: Int = __ctx.input.get(__ctx.inPos++);
         if (var133 == 128) {
             var133 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.battleZoneWid = var133;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        var var143: Int = inPos13;
-        __ctx.inPos = inPos13 + 1;
-        if (input11.get(inPos13) == 0) {
+        if (__ctx.input.get(__ctx.inPos++) == 0) {
             this.battleZoneLeftX = null;
         } else {
             var float: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.battleZoneLeftX = float;
         }
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var155: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        if (input12.get(inPos14) == 0) {
+        if (__ctx.input.get(__ctx.inPos++) == 0) {
             this.battleZoneGroundY = null;
         } else {
             var float7: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             this.battleZoneGroundY = float7;
         }
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var169: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var171: Int = input13.get(inPos15);
+        var var171: Int = __ctx.input.get(__ctx.inPos++);
         if (var171 == 128) {
             var171 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3495,29 +3441,18 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var181 = [];
             var var187: Int = var171 - 1;
             for (var23 in 0...var187) {
-                input14 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                __ctx.inPos = inPos4 + 1;
-                e0 = input14.get(inPos4) != 0;
+                e0 = __ctx.input.get(__ctx.inPos++) != 0;
                 var181[var23] = e0;
             }
         }
         this.magmaBall = var181;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var197: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var199: Int = input15.get(inPos16);
+        var var199: Int = __ctx.input.get(__ctx.inPos++);
         if (var199 == 128) {
             var199 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.magmaBallWid = var199;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var209: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var211: Int = input16.get(inPos17);
+        var var211: Int = __ctx.input.get(__ctx.inPos++);
         if (var211 == 128) {
             var211 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3529,11 +3464,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.nextAnticipatedAttack = __e;
         __e = hxbit.enumSer.Macros.En_mob_boss_DookuAction.doUnserialize(__ctx);
         this.forcedNextAttack = __e;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        var var221: Int = inPos18;
-        __ctx.inPos = inPos18 + 1;
-        var var223: Int = input17.get(inPos18);
+        var var223: Int = __ctx.input.get(__ctx.inPos++);
         if (var223 == 128) {
             var223 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3547,10 +3478,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var float8: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var batSpeedMul: Float = float8;
-            var input18: haxe.io.Bytes = __ctx.input;
-            var inPos19: Int = __ctx.inPos;
-            __ctx.inPos = inPos19 + 1;
-            var enabled: Bool = input18.get(inPos19) != 0;
+            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             var float2: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             var fireBallAdditionalDelay: Float = float2;
@@ -3567,11 +3495,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             __ctx.inPos += 4;
             var magmaBallSpeed: Float = float6;
             if (fbits & 1 != 0) {
-                input19 = __ctx.input;
-                inPos20 = __ctx.inPos;
-                var274 = inPos20;
-                __ctx.inPos = inPos20 + 1;
-                var276 = input19.get(inPos20);
+                var276 = __ctx.input.get(__ctx.inPos++);
                 if (var276 == 128) {
                     var276 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3582,11 +3506,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var40 = ([] : Array<Int>);
                     var290 = var276 - 1;
                     for (var42 in 0...var290) {
-                        input20 = __ctx.input;
-                        inPos5 = __ctx.inPos;
-                        var44 = inPos5;
-                        __ctx.inPos = inPos5 + 1;
-                        var293 = input20.get(inPos5);
+                        var293 = __ctx.input.get(__ctx.inPos++);
                         if (var293 == 128) {
                             var293 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -3683,7 +3603,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (maxDelay < delay) {
                 maxDelay = delay;
             }
-            (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).delayer.addS("shootBall", (__anon_29194).bind(__ClosureCtx_14608.Ctx((switch (inf) { case __ClosureCtx_14610.Ctx(__param, _, _): __param; }), (switch (inf) { case __ClosureCtx_14610.Ctx(_, __param, _): __param; }), (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }), shootAng, speed, sx)), delay);
+            (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).delayer.addS("shootBall", () -> __anon_29194(__ClosureCtx_14608.Ctx((switch (inf) { case __ClosureCtx_14610.Ctx(__param, _, _): __param; }), (switch (inf) { case __ClosureCtx_14610.Ctx(_, __param, _): __param; }), (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }), shootAng, speed, sx)), delay);
         }
         var delayer2: Delayer = (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).delayer;
         var var75: (Void -> Void) = function() {

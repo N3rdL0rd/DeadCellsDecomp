@@ -8,8 +8,24 @@ import shader.ColorMap;
 import ui.Tooltip;
 
 class UsableBody extends en.Interactive {
+    public static function createFromExistingHero(h: en.Hero): en.UsableBody {
+        var var7: User;
+        var var2: pr.Level = h._level;
+        var hCx: Int = h.cx;
+        var hCy: Int = h.cy;
+        var hDir: Int = h.dir;
+        if (h._level == null) {
+            var7 = null;
+        } else {
+            var7 = h._level.game.user;
+        }
+        var usableBody: en.UsableBody = new en.UsableBody(var2, hCx, hCy, hDir, var7.heroSkin);
+        usableBody.init();
+        usableBody.xr = h.xr;
+        usableBody.yr = h.yr;
+        return usableBody;
+    }
     public static var __eclids: Array<Int> = [10111, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.UsableBody);
 
     public var skinId: String;
     public var skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; };
@@ -29,23 +45,7 @@ class UsableBody extends en.Interactive {
         super.disableAllPhysics();
     }
 
-    public static function createFromExistingHero(h: en.Hero): en.UsableBody {
-        var var7: User;
-        var var2: pr.Level = h._level;
-        var hCx: Int = h.cx;
-        var hCy: Int = h.cy;
-        var hDir: Int = h.dir;
-        if (h._level == null) {
-            var7 = null;
-        } else {
-            var7 = h._level.game.user;
-        }
-        var usableBody: en.UsableBody = new en.UsableBody(var2, hCx, hCy, hDir, var7.heroSkin);
-        usableBody.init();
-        usableBody.xr = h.xr;
-        usableBody.yr = h.yr;
-        return usableBody;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.UsableBody);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -2604,11 +2604,7 @@ class UsableBody extends en.Interactive {
         var var769: String;
         var float13: Float;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var71: Int = input2.get(inPos2);
+        var var71: Int = __ctx.input.get(__ctx.inPos++);
         if (var71 == 128) {
             var71 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2620,11 +2616,7 @@ class UsableBody extends en.Interactive {
             __ctx.inPos += var71 - 1;
         }
         this.skinId = v01;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var86: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var88: Int = input3.get(inPos4);
+        var var88: Int = __ctx.input.get(__ctx.inPos++);
         if (var88 == 128) {
             var88 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2642,11 +2634,7 @@ class UsableBody extends en.Interactive {
             var consoleCmdId: String = null;
             var colorMap: String = null;
             if (fbits & 1 != 0) {
-                input4 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var102 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                var104 = input4.get(inPos5);
+                var104 = __ctx.input.get(__ctx.inPos++);
                 if (var104 == 128) {
                     var104 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2660,11 +2648,7 @@ class UsableBody extends en.Interactive {
                 colorMap = var20;
             }
             if (fbits & 2 != 0) {
-                input5 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var123 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                var125 = input5.get(inPos6);
+                var125 = __ctx.input.get(__ctx.inPos++);
                 if (var125 == 128) {
                     var125 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2678,11 +2662,7 @@ class UsableBody extends en.Interactive {
                 consoleCmdId = var135;
             }
             if (fbits & 4 != 0) {
-                input6 = __ctx.input;
-                inPos7 = __ctx.inPos;
-                var147 = inPos7;
-                __ctx.inPos = inPos7 + 1;
-                var149 = input6.get(inPos7);
+                var149 = __ctx.input.get(__ctx.inPos++);
                 if (var149 == 128) {
                     var149 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2693,11 +2673,7 @@ class UsableBody extends en.Interactive {
                     var22 = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationMask: Null<Int>; @:optional var animationSpeed: Null<Float>; var glowInner: Int; var glowKey: Int; @:optional var glowOuter: Null<Int>; @:optional var isAnimated: Null<Bool>; }>);
                     var162 = var149 - 1;
                     for (var25 in 0...var162) {
-                        input7 = __ctx.input;
-                        inPos3 = __ctx.inPos;
-                        var27 = inPos3;
-                        __ctx.inPos = inPos3 + 1;
-                        var165 = input7.get(inPos3);
+                        var165 = __ctx.input.get(__ctx.inPos++);
                         if (var165 == 128) {
                             var165 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -2712,11 +2688,7 @@ class UsableBody extends en.Interactive {
                             var34 = null;
                             var35 = null;
                             if (var173 & 1 != 0) {
-                                input8 = __ctx.input;
-                                inPos8 = __ctx.inPos;
-                                var179 = inPos8;
-                                __ctx.inPos = inPos8 + 1;
-                                if (input8.get(inPos8) == 0) {
+                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                                     var35 = null;
                                 } else {
                                     float = __ctx.input.getFloat(__ctx.inPos);
@@ -2725,19 +2697,11 @@ class UsableBody extends en.Interactive {
                                 }
                             }
                             if (var173 & 2 != 0) {
-                                input9 = __ctx.input;
-                                inPos9 = __ctx.inPos;
-                                var194 = inPos9;
-                                __ctx.inPos = inPos9 + 1;
-                                get2 = input9.get(inPos9);
+                                get2 = __ctx.input.get(__ctx.inPos++);
                                 if (get2 == 0) {
                                     var34 = null;
                                 } else {
-                                    input10 = __ctx.input;
-                                    inPos10 = __ctx.inPos;
-                                    var200 = inPos10;
-                                    __ctx.inPos = inPos10 + 1;
-                                    var202 = input10.get(inPos10);
+                                    var202 = __ctx.input.get(__ctx.inPos++);
                                     if (var202 == 128) {
                                         var202 = __ctx.input.getInt32(__ctx.inPos);
                                         __ctx.inPos += 4;
@@ -2746,11 +2710,7 @@ class UsableBody extends en.Interactive {
                                 }
                             }
                             if (var173 & 4 != 0) {
-                                input11 = __ctx.input;
-                                inPos11 = __ctx.inPos;
-                                var215 = inPos11;
-                                __ctx.inPos = inPos11 + 1;
-                                if (input11.get(inPos11) == 0) {
+                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                                     var33 = null;
                                 } else {
                                     float9 = __ctx.input.getFloat(__ctx.inPos);
@@ -2758,38 +2718,22 @@ class UsableBody extends en.Interactive {
                                     var33 = float9;
                                 }
                             }
-                            input12 = __ctx.input;
-                            inPos12 = __ctx.inPos;
-                            var229 = inPos12;
-                            __ctx.inPos = inPos12 + 1;
-                            var231 = input12.get(inPos12);
+                            var231 = __ctx.input.get(__ctx.inPos++);
                             if (var231 == 128) {
                                 var231 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
-                            input13 = __ctx.input;
-                            inPos13 = __ctx.inPos;
-                            var40 = inPos13;
-                            __ctx.inPos = inPos13 + 1;
-                            var242 = input13.get(inPos13);
+                            var242 = __ctx.input.get(__ctx.inPos++);
                             if (var242 == 128) {
                                 var242 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
                             if (var173 & 8 != 0) {
-                                input14 = __ctx.input;
-                                inPos14 = __ctx.inPos;
-                                var253 = inPos14;
-                                __ctx.inPos = inPos14 + 1;
-                                get3 = input14.get(inPos14);
+                                get3 = __ctx.input.get(__ctx.inPos++);
                                 if (get3 == 0) {
                                     var32 = null;
                                 } else {
-                                    input15 = __ctx.input;
-                                    inPos15 = __ctx.inPos;
-                                    var260 = inPos15;
-                                    __ctx.inPos = inPos15 + 1;
-                                    var262 = input15.get(inPos15);
+                                    var262 = __ctx.input.get(__ctx.inPos++);
                                     if (var262 == 128) {
                                         var262 = __ctx.input.getInt32(__ctx.inPos);
                                         __ctx.inPos += 4;
@@ -2798,18 +2742,11 @@ class UsableBody extends en.Interactive {
                                 }
                             }
                             if (var173 & 16 != 0) {
-                                input16 = __ctx.input;
-                                inPos16 = __ctx.inPos;
-                                var275 = inPos16;
-                                __ctx.inPos = inPos16 + 1;
-                                get4 = input16.get(inPos16);
+                                get4 = __ctx.input.get(__ctx.inPos++);
                                 if (get4 == 0) {
                                     var31 = null;
                                 } else {
-                                    input17 = __ctx.input;
-                                    inPos17 = __ctx.inPos;
-                                    __ctx.inPos = inPos17 + 1;
-                                    var31 = input17.get(inPos17) != 0;
+                                    var31 = __ctx.input.get(__ctx.inPos++) != 0;
                                 }
                             }
                             e2 = { animationIntensity: var35, animationMask: var34, animationSpeed: var33, glowInner: var231, glowKey: var242, glowOuter: var32, isAnimated: var31 };
@@ -2819,26 +2756,15 @@ class UsableBody extends en.Interactive {
                 }
                 glowData = var22;
             }
-            var input18: haxe.io.Bytes = __ctx.input;
-            var inPos18: Int = __ctx.inPos;
-            var var290: Int = inPos18;
-            __ctx.inPos = inPos18 + 1;
-            var var292: Int = input18.get(inPos18);
+            var var292: Int = __ctx.input.get(__ctx.inPos++);
             if (var292 == 128) {
                 var292 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var group: Int = var292;
-            var input19: haxe.io.Bytes = __ctx.input;
-            var inPos19: Int = __ctx.inPos;
-            __ctx.inPos = inPos19 + 1;
-            var head: Bool = input19.get(inPos19) != 0;
+            var head: Bool = __ctx.input.get(__ctx.inPos++) != 0;
             if (fbits & 8 != 0) {
-                input20 = __ctx.input;
-                inPos20 = __ctx.inPos;
-                var311 = inPos20;
-                __ctx.inPos = inPos20 + 1;
-                var313 = input20.get(inPos20);
+                var313 = __ctx.input.get(__ctx.inPos++);
                 if (var313 == 128) {
                     var313 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2849,11 +2775,7 @@ class UsableBody extends en.Interactive {
                     var323 = ([] : Array<{ var head: String; }>);
                     var329 = var313 - 1;
                     for (var330 in 0...var329) {
-                        input21 = __ctx.input;
-                        inPos21 = __ctx.inPos;
-                        var333 = inPos21;
-                        __ctx.inPos = inPos21 + 1;
-                        var335 = input21.get(inPos21);
+                        var335 = __ctx.input.get(__ctx.inPos++);
                         if (var335 == 128) {
                             var335 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -2863,11 +2785,7 @@ class UsableBody extends en.Interactive {
                         } else {
                             var19 = null;
                             if (var335 - 1 & 1 != 0) {
-                                input22 = __ctx.input;
-                                inPos22 = __ctx.inPos;
-                                var351 = inPos22;
-                                __ctx.inPos = inPos22 + 1;
-                                var353 = input22.get(inPos22);
+                                var353 = __ctx.input.get(__ctx.inPos++);
                                 if (var353 == 128) {
                                     var353 = __ctx.input.getInt32(__ctx.inPos);
                                     __ctx.inPos += 4;
@@ -2888,11 +2806,7 @@ class UsableBody extends en.Interactive {
                 incompatibleHeads = var323;
             }
             if (fbits & 16 != 0) {
-                input23 = __ctx.input;
-                inPos23 = __ctx.inPos;
-                var376 = inPos23;
-                __ctx.inPos = inPos23 + 1;
-                var378 = input23.get(inPos23);
+                var378 = __ctx.input.get(__ctx.inPos++);
                 if (var378 == 128) {
                     var378 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2906,11 +2820,7 @@ class UsableBody extends en.Interactive {
                 item = var388;
             }
             if (fbits & 32 != 0) {
-                input24 = __ctx.input;
-                inPos24 = __ctx.inPos;
-                var400 = inPos24;
-                __ctx.inPos = inPos24 + 1;
-                var402 = input24.get(inPos24);
+                var402 = __ctx.input.get(__ctx.inPos++);
                 if (var402 == 128) {
                     var402 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2923,26 +2833,15 @@ class UsableBody extends en.Interactive {
                 }
                 model = var412;
             }
-            var input25: haxe.io.Bytes = __ctx.input;
-            var inPos25: Int = __ctx.inPos;
-            __ctx.inPos = inPos25 + 1;
-            var onlyDefaultHead: Bool = input25.get(inPos25) != 0;
-            var input26: haxe.io.Bytes = __ctx.input;
-            var inPos26: Int = __ctx.inPos;
-            var var427: Int = inPos26;
-            __ctx.inPos = inPos26 + 1;
-            var var429: Int = input26.get(inPos26);
+            var onlyDefaultHead: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+            var var429: Int = __ctx.input.get(__ctx.inPos++);
             if (var429 == 128) {
                 var429 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var scarfBlendMode: Int = var429;
             if (fbits & 64 != 0) {
-                input27 = __ctx.input;
-                inPos27 = __ctx.inPos;
-                var442 = inPos27;
-                __ctx.inPos = inPos27 + 1;
-                var444 = input27.get(inPos27);
+                var444 = __ctx.input.get(__ctx.inPos++);
                 if (var444 == 128) {
                     var444 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2953,11 +2852,7 @@ class UsableBody extends en.Interactive {
                     var454 = ([] : Array<{ var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; }>);
                     var460 = var444 - 1;
                     for (var461 in 0...var460) {
-                        input28 = __ctx.input;
-                        inPos28 = __ctx.inPos;
-                        var464 = inPos28;
-                        __ctx.inPos = inPos28 + 1;
-                        var466 = input28.get(inPos28);
+                        var466 = __ctx.input.get(__ctx.inPos++);
                         if (var466 == 128) {
                             var466 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -2975,19 +2870,11 @@ class UsableBody extends en.Interactive {
                             float2 = __ctx.input.getFloat(__ctx.inPos);
                             __ctx.inPos += 4;
                             if (var476 & 1 != 0) {
-                                input29 = __ctx.input;
-                                inPos29 = __ctx.inPos;
-                                var496 = inPos29;
-                                __ctx.inPos = inPos29 + 1;
-                                get5 = input29.get(inPos29);
+                                get5 = __ctx.input.get(__ctx.inPos++);
                                 if (get5 == 0) {
                                     var479 = null;
                                 } else {
-                                    input30 = __ctx.input;
-                                    inPos30 = __ctx.inPos;
-                                    var503 = inPos30;
-                                    __ctx.inPos = inPos30 + 1;
-                                    var505 = input30.get(inPos30);
+                                    var505 = __ctx.input.get(__ctx.inPos++);
                                     if (var505 == 128) {
                                         var505 = __ctx.input.getInt32(__ctx.inPos);
                                         __ctx.inPos += 4;
@@ -2997,29 +2884,17 @@ class UsableBody extends en.Interactive {
                             }
                             float3 = __ctx.input.getFloat(__ctx.inPos);
                             __ctx.inPos += 4;
-                            input31 = __ctx.input;
-                            inPos31 = __ctx.inPos;
-                            var521 = inPos31;
-                            __ctx.inPos = inPos31 + 1;
-                            var523 = input31.get(inPos31);
+                            var523 = __ctx.input.get(__ctx.inPos++);
                             if (var523 == 128) {
                                 var523 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
                             if (var476 & 2 != 0) {
-                                input32 = __ctx.input;
-                                inPos32 = __ctx.inPos;
-                                var535 = inPos32;
-                                __ctx.inPos = inPos32 + 1;
-                                get6 = input32.get(inPos32);
+                                get6 = __ctx.input.get(__ctx.inPos++);
                                 if (get6 == 0) {
                                     var478 = null;
                                 } else {
-                                    input33 = __ctx.input;
-                                    inPos33 = __ctx.inPos;
-                                    var542 = inPos33;
-                                    __ctx.inPos = inPos33 + 1;
-                                    var544 = input33.get(inPos33);
+                                    var544 = __ctx.input.get(__ctx.inPos++);
                                     if (var544 == 128) {
                                         var544 = __ctx.input.getInt32(__ctx.inPos);
                                         __ctx.inPos += 4;
@@ -3035,16 +2910,9 @@ class UsableBody extends en.Interactive {
                             __ctx.inPos += 4;
                             float7 = __ctx.input.getFloat(__ctx.inPos);
                             __ctx.inPos += 4;
-                            input34 = __ctx.input;
-                            inPos34 = __ctx.inPos;
-                            __ctx.inPos = inPos34 + 1;
-                            var59 = input34.get(inPos34) != 0;
+                            var59 = __ctx.input.get(__ctx.inPos++) != 0;
                             if (var476 & 4 != 0) {
-                                input35 = __ctx.input;
-                                inPos35 = __ctx.inPos;
-                                var583 = inPos35;
-                                __ctx.inPos = inPos35 + 1;
-                                var585 = input35.get(inPos35);
+                                var585 = __ctx.input.get(__ctx.inPos++);
                                 if (var585 == 128) {
                                     var585 = __ctx.input.getInt32(__ctx.inPos);
                                     __ctx.inPos += 4;
@@ -3062,19 +2930,11 @@ class UsableBody extends en.Interactive {
                                     var601 = null;
                                     var62 = null;
                                     if (var594 & 1 != 0) {
-                                        input36 = __ctx.input;
-                                        inPos36 = __ctx.inPos;
-                                        var607 = inPos36;
-                                        __ctx.inPos = inPos36 + 1;
-                                        get7 = input36.get(inPos36);
+                                        get7 = __ctx.input.get(__ctx.inPos++);
                                         if (get7 == 0) {
                                             var62 = null;
                                         } else {
-                                            input37 = __ctx.input;
-                                            inPos37 = __ctx.inPos;
-                                            var613 = inPos37;
-                                            __ctx.inPos = inPos37 + 1;
-                                            var615 = input37.get(inPos37);
+                                            var615 = __ctx.input.get(__ctx.inPos++);
                                             if (var615 == 128) {
                                                 var615 = __ctx.input.getInt32(__ctx.inPos);
                                                 __ctx.inPos += 4;
@@ -3083,11 +2943,7 @@ class UsableBody extends en.Interactive {
                                         }
                                     }
                                     if (var594 & 2 != 0) {
-                                        input38 = __ctx.input;
-                                        inPos38 = __ctx.inPos;
-                                        var628 = inPos38;
-                                        __ctx.inPos = inPos38 + 1;
-                                        var630 = input38.get(inPos38);
+                                        var630 = __ctx.input.get(__ctx.inPos++);
                                         if (var630 == 128) {
                                             var630 = __ctx.input.getInt32(__ctx.inPos);
                                             __ctx.inPos += 4;
@@ -3101,11 +2957,7 @@ class UsableBody extends en.Interactive {
                                         var601 = var47;
                                     }
                                     if (var594 & 4 != 0) {
-                                        input39 = __ctx.input;
-                                        inPos39 = __ctx.inPos;
-                                        var650 = inPos39;
-                                        __ctx.inPos = inPos39 + 1;
-                                        if (input39.get(inPos39) == 0) {
+                                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                                             var600 = null;
                                         } else {
                                             float8 = __ctx.input.getFloat(__ctx.inPos);
@@ -3114,34 +2966,19 @@ class UsableBody extends en.Interactive {
                                         }
                                     }
                                     if (var594 & 8 != 0) {
-                                        input40 = __ctx.input;
-                                        inPos40 = __ctx.inPos;
-                                        var665 = inPos40;
-                                        __ctx.inPos = inPos40 + 1;
-                                        get8 = input40.get(inPos40);
+                                        get8 = __ctx.input.get(__ctx.inPos++);
                                         if (get8 == 0) {
                                             var599 = null;
                                         } else {
-                                            input41 = __ctx.input;
-                                            inPos41 = __ctx.inPos;
-                                            __ctx.inPos = inPos41 + 1;
-                                            var599 = input41.get(inPos41) != 0;
+                                            var599 = __ctx.input.get(__ctx.inPos++) != 0;
                                         }
                                     }
                                     if (var594 & 16 != 0) {
-                                        input42 = __ctx.input;
-                                        inPos42 = __ctx.inPos;
-                                        var681 = inPos42;
-                                        __ctx.inPos = inPos42 + 1;
-                                        get9 = input42.get(inPos42);
+                                        get9 = __ctx.input.get(__ctx.inPos++);
                                         if (get9 == 0) {
                                             var598 = null;
                                         } else {
-                                            input43 = __ctx.input;
-                                            inPos43 = __ctx.inPos;
-                                            var688 = inPos43;
-                                            __ctx.inPos = inPos43 + 1;
-                                            var690 = input43.get(inPos43);
+                                            var690 = __ctx.input.get(__ctx.inPos++);
                                             if (var690 == 128) {
                                                 var690 = __ctx.input.getInt32(__ctx.inPos);
                                                 __ctx.inPos += 4;
@@ -3150,26 +2987,15 @@ class UsableBody extends en.Interactive {
                                         }
                                     }
                                     if (var594 & 32 != 0) {
-                                        input44 = __ctx.input;
-                                        inPos44 = __ctx.inPos;
-                                        var704 = inPos44;
-                                        __ctx.inPos = inPos44 + 1;
-                                        get10 = input44.get(inPos44);
+                                        get10 = __ctx.input.get(__ctx.inPos++);
                                         if (get10 == 0) {
                                             var597 = null;
                                         } else {
-                                            input45 = __ctx.input;
-                                            inPos45 = __ctx.inPos;
-                                            __ctx.inPos = inPos45 + 1;
-                                            var597 = input45.get(inPos45) != 0;
+                                            var597 = __ctx.input.get(__ctx.inPos++) != 0;
                                         }
                                     }
                                     if (var594 & 64 != 0) {
-                                        input46 = __ctx.input;
-                                        inPos46 = __ctx.inPos;
-                                        var722 = inPos46;
-                                        __ctx.inPos = inPos46 + 1;
-                                        if (input46.get(inPos46) == 0) {
+                                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                                             var596 = null;
                                         } else {
                                             float11 = __ctx.input.getFloat(__ctx.inPos);
@@ -3178,11 +3004,7 @@ class UsableBody extends en.Interactive {
                                         }
                                     }
                                     if (var594 & 128 != 0) {
-                                        input47 = __ctx.input;
-                                        inPos47 = __ctx.inPos;
-                                        var739 = inPos47;
-                                        __ctx.inPos = inPos47 + 1;
-                                        if (input47.get(inPos47) == 0) {
+                                        if (__ctx.input.get(__ctx.inPos++) == 0) {
                                             var595 = null;
                                         } else {
                                             float12 = __ctx.input.getFloat(__ctx.inPos);
@@ -3194,11 +3016,7 @@ class UsableBody extends en.Interactive {
                                 }
                             }
                             if (var476 & 8 != 0) {
-                                input48 = __ctx.input;
-                                inPos48 = __ctx.inPos;
-                                var757 = inPos48;
-                                __ctx.inPos = inPos48 + 1;
-                                var759 = input48.get(inPos48);
+                                var759 = __ctx.input.get(__ctx.inPos++);
                                 if (var759 == 128) {
                                     var759 = __ctx.input.getInt32(__ctx.inPos);
                                     __ctx.inPos += 4;

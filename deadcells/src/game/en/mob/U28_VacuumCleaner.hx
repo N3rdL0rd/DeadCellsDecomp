@@ -394,7 +394,7 @@ class U28_VacuumCleaner extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> atk.playReleaseSfx(null, null, false, 0.0, null);
-        atk.dynOnExecute = (__anon_28898).bind(__ClosureCtx_14316.Ctx(fxs, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_28898(__ClosureCtx_14316.Ctx(fxs, atk, this), __lam0);
         atk.dynOnChargeComplete = () -> {
         var var46: Float;
         var var52: Float;
@@ -1294,9 +1294,7 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public function updateNextIsTeleport(): Void {
-        var countForTeleport2: Int = this.countForTeleport;
-        var var6: Int = (this.countForTeleport > 0 ? 1 : 0);
-        this.countForTeleport = countForTeleport2 - var6;
+        this.countForTeleport -= (this.countForTeleport > 0 ? 1 : 0);
         this.nextIsTeleport = this.countForTeleport == 0;
     }
 
@@ -2606,11 +2604,7 @@ class U28_VacuumCleaner extends en.Mob {
         super.unserialize(__ctx);
         var __e: en.mob.VacuumState = hxbit.enumSer.Macros.En_mob_VacuumState.doUnserialize(__ctx);
         this.state = __e;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var6: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var14: Int = input2.get(inPos2);
+        var var14: Int = __ctx.input.get(__ctx.inPos++);
         if (var14 == 128) {
             var14 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2622,30 +2616,19 @@ class U28_VacuumCleaner extends en.Mob {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.groundSpikeRange = float2;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var33: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var35: Int = input3.get(inPos3);
+        var var35: Int = __ctx.input.get(__ctx.inPos++);
         if (var35 == 128) {
             var35 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.tcx = var35;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var44: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var46: Int = input4.get(inPos4);
+        var var46: Int = __ctx.input.get(__ctx.inPos++);
         if (var46 == 128) {
             var46 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.tcy = var46;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.haveSeenHero = input5.get(inPos5) != 0;
+        this.haveSeenHero = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public static function __anon_28898(fxs: __ClosureCtx_14316, atk: Float): Void {

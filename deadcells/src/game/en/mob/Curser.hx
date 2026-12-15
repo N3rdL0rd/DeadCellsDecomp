@@ -205,7 +205,7 @@ class Curser extends en.Mob {
         super.initSkills();
         var projectileAtk: tool.skill.MobSkill = (cast super.getSkill("projectile") : tool.skill.MobSkill);
         var projectileSkill: tool.skill.SkillProjectile = projectileAtk.getProjectile("curse");
-        projectileSkill.spawnCustomBullet = (__anon_27742).bind(__ClosureCtx_12769.Ctx(projectileAtk, projectileSkill, this), _, _);
+        projectileSkill.spawnCustomBullet = (__lam0: tool.atk.AttackData, __lam1: Float) -> __anon_27742(__ClosureCtx_12769.Ctx(projectileAtk, projectileSkill, this), __lam0, __lam1);
     }
 
     public override function inDetectArea(e: Entity): Bool {

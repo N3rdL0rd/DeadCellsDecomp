@@ -451,61 +451,37 @@ class PoisonSpit extends en.Bullet {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var13: Int = input2.get(inPos2);
+        var var13: Int = __ctx.input.get(__ctx.inPos++);
         if (var13 == 128) {
             var13 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.mainColor = var13;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var22: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var24: Int = input3.get(inPos3);
+        var var24: Int = __ctx.input.get(__ctx.inPos++);
         if (var24 == 128) {
             var24 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.tailColor = var24;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var33: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var35: Int = input4.get(inPos4);
+        var var35: Int = __ctx.input.get(__ctx.inPos++);
         if (var35 == 128) {
             var35 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.secondaryColor = var35;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var44: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var46: Int = input5.get(inPos5);
+        var var46: Int = __ctx.input.get(__ctx.inPos++);
         if (var46 == 128) {
             var46 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.lightColor = var46;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var55: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var57: Int = input6.get(inPos6);
+        var var57: Int = __ctx.input.get(__ctx.inPos++);
         if (var57 == 128) {
             var57 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.dirtColor = var57;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var66: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var68: Int = input7.get(inPos7);
+        var var68: Int = __ctx.input.get(__ctx.inPos++);
         if (var68 == 128) {
             var68 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

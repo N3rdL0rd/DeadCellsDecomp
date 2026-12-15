@@ -1230,21 +1230,13 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var9: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var15: Int = input2.get(inPos2);
+        var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
             var15 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.state = var15;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var24: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var26: Int = input3.get(inPos3);
+        var var26: Int = __ctx.input.get(__ctx.inPos++);
         if (var26 == 128) {
             var26 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1256,11 +1248,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             __ctx.inPos += var26 - 1;
         }
         this.frozenLabelValue = var9;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var41: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var v0: Int = input4.get(inPos4);
+        var v0: Int = __ctx.input.get(__ctx.inPos++);
         if (v0 == 128) {
             v0 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

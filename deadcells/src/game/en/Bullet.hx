@@ -46,9 +46,6 @@ class Bullet extends Entity {
     public var ammoSkin: String;
     public var tailDuration: Float;
     public var spriteName: String;
-    public var doExtraTail: (Void -> Void);
-    public var hitSound: hxd.res.Sound;
-    public var blockSound: hxd.res.Sound;
 
     public function new(from: Entity, a: tool.atk.AttackData, ang: Float, spd: Null<Float> = 1.0, spriteName: String = "smallArrow") {
         this.blockSound = null;
@@ -1303,7 +1300,32 @@ class Bullet extends Entity {
         var oscOffset: Float = Math.random() * 6.28;
         var oscPow: Array<Float> = [0.5 + Math.random() * 0.5];
         var t: Array<Float> = [60.0 * (0.2 + Math.random() * 0.2)];
-        this._level.game.createChildProcess((__anon_18462).bind(__ClosureCtx_7500.Ctx(s, baseAng, oscOffset, oscPow, t, this), _), function(_arg: Process) {
+        this._level.game.createChildProcess(function(__arg0: Process) {if (s.destroyed) {
+    __arg0.destroyed = true;
+}
+var var20: Float = Math.cos(t[0] * 0.3 + oscOffset);
+var var23: Float = baseAng;
+var var12: Float = oscPow[0];
+s.posChanged = true;
+s.rotation = var23 + var20 * 0.6 * var12;
+var var34: Array<Float> = t;
+var var40: Float = var34[0];
+var var13: en.Bullet = this;
+var34[0] = var40 - var13.get_tmod();
+var var43: Array<Float> = oscPow;
+var var49: Float = var43[0];
+var tmod: Float = this.get_tmod();
+var43[0] = var49 * Math.pow(0.92, tmod);
+var var58: Float = t[0];
+if (var58 <= 0.0) {
+    var var63: HSprite = s;
+    var63.alpha -= 0.03;
+    var alpha2: Float = s.alpha;
+    if (alpha2 <= 0.0) {
+        __arg0.destroyed = true;
+    }
+}
+}, function(_arg: Process) {
         if (s != null && s.parent != null) {
             s.parent.removeChild(s);
         }
@@ -1422,7 +1444,51 @@ class Bullet extends Entity {
         var sdy: Array<Float> = cast hl.types.ArrayBase.allocF64(var31, 1);
         var sdr: Array<Float> = [0.5 + Math.random() * 0.19999999999999996];
         var t: Array<Float> = [60.0 * (0.4 + Math.random() * 0.19999999999999996)];
-        this._level.game.createChildProcess((__anon_18464).bind(__ClosureCtx_7503.Ctx(s, sdx, sdy, sdr, t, this), _), function(_arg: Process) {
+        this._level.game.createChildProcess(function(__arg0: Process) {if (s.destroyed) {
+    __arg0.destroyed = true;
+}
+var var14: HSprite = s;
+var var18: Float = var14.rotation + sdr[0] * this.get_tmod();
+var14.posChanged = true;
+var14.rotation = var18;
+var var20: HSprite = s;
+var var32: Float = var20.x + sdx[0] * this.get_tmod();
+var20.posChanged = true;
+var20.x = var32;
+var var34: HSprite = s;
+var var46: Float = var34.y + sdy[0] * this.get_tmod();
+var34.posChanged = true;
+var34.y = var46;
+var var48: Array<Float> = sdy;
+var var54: Float = var48[0];
+var var56: en.Bullet = this;
+var48[0] = var54 + 0.4 * var56.get_tmod();
+var var60: Array<Float> = sdx;
+var var66: Float = var60[0];
+var tmod: Float = this.get_tmod();
+var60[0] = var66 * Math.pow(0.99, tmod);
+var var72: Array<Float> = sdy;
+var var78: Float = var72[0];
+var tmod2: Float = this.get_tmod();
+var72[0] = var78 * Math.pow(0.98, tmod2);
+var var84: Array<Float> = sdr;
+var var90: Float = var84[0];
+var tmod3: Float = this.get_tmod();
+var84[0] = var90 * Math.pow(0.95, tmod3);
+var var96: Array<Float> = t;
+var var102: Float = var96[0];
+var var103: en.Bullet = this;
+var96[0] = var102 - var103.get_tmod();
+var var109: Float = t[0];
+if (var109 <= 0.0) {
+    var var114: HSprite = s;
+    var114.alpha -= 0.03;
+    var alpha2: Float = s.alpha;
+    if (alpha2 <= 0.0) {
+        __arg0.destroyed = true;
+    }
+}
+}, function(_arg: Process) {
         if (s != null && s.parent != null) {
             s.parent.removeChild(s);
         }
@@ -1725,7 +1791,8 @@ class Bullet extends Entity {
                     spr2.setEmptyTexture();
                 }
             }
-            this.onBlock = __anon_18466;
+            this.onBlock = function(byEnt: Bool) {
+};
             this.tail = en.BulletTail.Line(33023, 0.7, null);
         }
     }
@@ -4561,21 +4628,13 @@ class Bullet extends Entity {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.maxDist = float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var34: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var36: Int = input2.get(inPos2);
+        var var36: Int = __ctx.input.get(__ctx.inPos++);
         if (var36 == 128) {
             var36 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.ocx = var36;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var45: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var47: Int = input3.get(inPos3);
+        var var47: Int = __ctx.input.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4587,35 +4646,13 @@ class Bullet extends Entity {
         var float3: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.oy = float3;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.ignoreWalls = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.ignoreOneWays = input5.get(inPos5) != 0;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        __ctx.inPos = inPos6 + 1;
-        this.isHeavy = input6.get(inPos6) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        __ctx.inPos = inPos7 + 1;
-        this.autoSetDir = input7.get(inPos7) != 0;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.switchToMagicOnPierce = input8.get(inPos8) != 0;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        __ctx.inPos = inPos9 + 1;
-        this.disabled = input9.get(inPos9) != 0;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var107: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var109: Int = input10.get(inPos10);
+        this.ignoreWalls = __ctx.input.get(__ctx.inPos++) != 0;
+        this.ignoreOneWays = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isHeavy = __ctx.input.get(__ctx.inPos++) != 0;
+        this.autoSetDir = __ctx.input.get(__ctx.inPos++) != 0;
+        this.switchToMagicOnPierce = __ctx.input.get(__ctx.inPos++) != 0;
+        this.disabled = __ctx.input.get(__ctx.inPos++) != 0;
+        var var109: Int = __ctx.input.get(__ctx.inPos++);
         if (var109 == 128) {
             var109 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4629,34 +4666,18 @@ class Bullet extends Entity {
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.hitLightIntensity = float5;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        __ctx.inPos = inPos11 + 1;
-        this.noCounterBullet = input11.get(inPos11) != 0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        __ctx.inPos = inPos12 + 1;
-        this.noParry = input12.get(inPos12) != 0;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.destroyOnCinematic = input13.get(inPos13) != 0;
+        this.noCounterBullet = __ctx.input.get(__ctx.inPos++) != 0;
+        this.noParry = __ctx.input.get(__ctx.inPos++) != 0;
+        this.destroyOnCinematic = __ctx.input.get(__ctx.inPos++) != 0;
         this.itemAmmoRef = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
-        this.ammoDropped = input14.get(inPos14) != 0;
+        this.ammoDropped = __ctx.input.get(__ctx.inPos++) != 0;
         var float6: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.bulletDelayF = float6;
         var float7: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.hitFrequency = float7;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var167: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var169: Int = input15.get(inPos15);
+        var var169: Int = __ctx.input.get(__ctx.inPos++);
         if (var169 == 128) {
             var169 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4671,11 +4692,7 @@ class Bullet extends Entity {
         var float8: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.tailDuration = float8;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var189: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var191: Int = input16.get(inPos16);
+        var var191: Int = __ctx.input.get(__ctx.inPos++);
         if (var191 == 128) {
             var191 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -4693,11 +4710,35 @@ class Bullet extends Entity {
         return en.Bullet.__eclids;
     }
 
-    public dynamic function onReachMaxDist(): Void {
+    public dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {
     }
 
-    public dynamic function onCountered(): Void {
+    public dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
     }
+
+    public dynamic function onBulletKill(e: Entity, atk: tool.atk.AttackData): Void {
+    }
+
+    public dynamic function onFixedUpdate(): Void {
+    }
+
+    public dynamic function onBulletDelayDone(): Void {
+    }
+
+    public dynamic function canHit(e: Entity): Bool {
+        return this.defaultCanHit(e);
+    }
+
+    public dynamic function onDispose(): Void {
+    }
+
+    public dynamic function onPostUpdate(): Void {
+    }
+
+    public dynamic function onBeforeRender(): Void {
+    }
+
+    public var doExtraTail: (Void -> Void);
 
     public dynamic function onBlock(byEntity: Bool): Void {
         if (this.itemAmmoRef == null) {
@@ -4709,109 +4750,13 @@ class Bullet extends Entity {
         }
     }
 
-    public dynamic function onBeforeRender(): Void {
+    public dynamic function onCountered(): Void {
     }
 
-    public dynamic function onPostUpdate(): Void {
-    }
+    public var hitSound: hxd.res.Sound;
 
-    public dynamic function onDispose(): Void {
-    }
+    public var blockSound: hxd.res.Sound;
 
-    public dynamic function canHit(e: Entity): Bool {
-        return this.defaultCanHit(e);
-    }
-
-    public dynamic function onBulletDelayDone(): Void {
-    }
-
-    public dynamic function onFixedUpdate(): Void {
-    }
-
-    public dynamic function onBulletKill(e: Entity, atk: tool.atk.AttackData): Void {
-    }
-
-    public dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-    }
-
-    public dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {
-    }
-
-    public static function __anon_18462(s: __ClosureCtx_7500, baseAng: Process): Void {
-        if ((switch (s) { case __ClosureCtx_7500.Ctx(__param, _, _, _, _, _): __param; }).destroyed) {
-            baseAng.destroyed = true;
-        }
-        var var20: Float = Math.cos((switch (s) { case __ClosureCtx_7500.Ctx(_, _, _, _, __param, _): __param; })[0] * 0.3 + (switch (s) { case __ClosureCtx_7500.Ctx(_, _, __param, _, _, _): __param; }));
-        var var23: Float = (switch (s) { case __ClosureCtx_7500.Ctx(_, __param, _, _, _, _): __param; });
-        var var12: Float = (switch (s) { case __ClosureCtx_7500.Ctx(_, _, _, __param, _, _): __param; })[0];
-        (switch (s) { case __ClosureCtx_7500.Ctx(__param, _, _, _, _, _): __param; }).posChanged = true;
-        (switch (s) { case __ClosureCtx_7500.Ctx(__param, _, _, _, _, _): __param; }).rotation = var23 + var20 * 0.6 * var12;
-        var var34: Array<Float> = (switch (s) { case __ClosureCtx_7500.Ctx(_, _, _, _, __param, _): __param; });
-        var var40: Float = var34[0];
-        var var13: en.Bullet = (switch (s) { case __ClosureCtx_7500.Ctx(_, _, _, _, _, __param): __param; });
-        var34[0] = var40 - var13.get_tmod();
-        var var43: Array<Float> = (switch (s) { case __ClosureCtx_7500.Ctx(_, _, _, __param, _, _): __param; });
-        var var49: Float = var43[0];
-        var tmod: Float = (switch (s) { case __ClosureCtx_7500.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var43[0] = var49 * Math.pow(0.92, tmod);
-        var var58: Float = (switch (s) { case __ClosureCtx_7500.Ctx(_, _, _, _, __param, _): __param; })[0];
-        if (var58 <= 0.0) {
-            var var63: HSprite = (switch (s) { case __ClosureCtx_7500.Ctx(__param, _, _, _, _, _): __param; });
-            var63.alpha -= 0.03;
-            var alpha2: Float = (switch (s) { case __ClosureCtx_7500.Ctx(__param, _, _, _, _, _): __param; }).alpha;
-            if (alpha2 <= 0.0) {
-                baseAng.destroyed = true;
-            }
-        }
-    }
-
-    public static function __anon_18464(s: __ClosureCtx_7503, sdx: Process): Void {
-        if ((switch (s) { case __ClosureCtx_7503.Ctx(__param, _, _, _, _, _): __param; }).destroyed) {
-            sdx.destroyed = true;
-        }
-        var var14: HSprite = (switch (s) { case __ClosureCtx_7503.Ctx(__param, _, _, _, _, _): __param; });
-        var var18: Float = var14.rotation + (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, __param, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var14.posChanged = true;
-        var14.rotation = var18;
-        var var20: HSprite = (switch (s) { case __ClosureCtx_7503.Ctx(__param, _, _, _, _, _): __param; });
-        var var32: Float = var20.x + (switch (s) { case __ClosureCtx_7503.Ctx(_, __param, _, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var20.posChanged = true;
-        var20.x = var32;
-        var var34: HSprite = (switch (s) { case __ClosureCtx_7503.Ctx(__param, _, _, _, _, _): __param; });
-        var var46: Float = var34.y + (switch (s) { case __ClosureCtx_7503.Ctx(_, _, __param, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var34.posChanged = true;
-        var34.y = var46;
-        var var48: Array<Float> = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, __param, _, _, _): __param; });
-        var var54: Float = var48[0];
-        var var56: en.Bullet = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; });
-        var48[0] = var54 + 0.4 * var56.get_tmod();
-        var var60: Array<Float> = (switch (s) { case __ClosureCtx_7503.Ctx(_, __param, _, _, _, _): __param; });
-        var var66: Float = var60[0];
-        var tmod: Float = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var60[0] = var66 * Math.pow(0.99, tmod);
-        var var72: Array<Float> = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, __param, _, _, _): __param; });
-        var var78: Float = var72[0];
-        var tmod2: Float = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var72[0] = var78 * Math.pow(0.98, tmod2);
-        var var84: Array<Float> = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, __param, _, _): __param; });
-        var var90: Float = var84[0];
-        var tmod3: Float = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var84[0] = var90 * Math.pow(0.95, tmod3);
-        var var96: Array<Float> = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, __param, _): __param; });
-        var var102: Float = var96[0];
-        var var103: en.Bullet = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, _, __param): __param; });
-        var96[0] = var102 - var103.get_tmod();
-        var var109: Float = (switch (s) { case __ClosureCtx_7503.Ctx(_, _, _, _, __param, _): __param; })[0];
-        if (var109 <= 0.0) {
-            var var114: HSprite = (switch (s) { case __ClosureCtx_7503.Ctx(__param, _, _, _, _, _): __param; });
-            var114.alpha -= 0.03;
-            var alpha2: Float = (switch (s) { case __ClosureCtx_7503.Ctx(__param, _, _, _, _, _): __param; }).alpha;
-            if (alpha2 <= 0.0) {
-                sdx.destroyed = true;
-            }
-        }
-    }
-
-    public static function __anon_18466(byEnt: Bool): Void {
+    public dynamic function onReachMaxDist(): Void {
     }
 }

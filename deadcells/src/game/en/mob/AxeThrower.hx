@@ -262,9 +262,9 @@ class AxeThrower extends en.Mob {
         atk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk.dynOnAttackAnim = (__anon_27401).bind(__ClosureCtx_12265.Ctx(atk, this));
+        atk.dynOnAttackAnim = () -> __anon_27401(__ClosureCtx_12265.Ctx(atk, this));
         atk.dynOnInterrupt = (_arg) -> this.spr.get_anim().stopWithStateAnims();
-        atk.dynOnExecute = (__anon_27403).bind(__ClosureCtx_12263.Ctx(inf, atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_27403(__ClosureCtx_12263.Ctx(inf, atk, this), __lam0);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

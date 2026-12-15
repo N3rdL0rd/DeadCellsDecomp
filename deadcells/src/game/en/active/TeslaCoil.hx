@@ -13,7 +13,11 @@ import libs.misc.Bresenham;
 
 class TeslaCoil extends en.active.Turret {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.active.TeslaCoil);
-    public static var __eclids: Array<Int> = [58319, 41031, 30318, 38538];
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.TeslaCoil {
+        var e: en.active.TeslaCoil = new en.active.TeslaCoil(h, cx, cy, i);
+        e.init();
+        return e;
+    }
 
     public var rangeCase: Int;
 
@@ -23,11 +27,7 @@ class TeslaCoil extends en.active.Turret {
         this.radius = 28.799999999999997;
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.TeslaCoil {
-        var e: en.active.TeslaCoil = new en.active.TeslaCoil(h, cx, cy, i);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [58319, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();

@@ -313,7 +313,7 @@ class HauntedArmor extends en.Mob {
         ccAtk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        ccAtk.dynOnExecute = (__anon_28044).bind(__ClosureCtx_13172.Ctx(ccInf, ccAtk, this), _);
+        ccAtk.dynOnExecute = (__lam0: Float) -> __anon_28044(__ClosureCtx_13172.Ctx(ccInf, ccAtk, this), __lam0);
         ccAtk.dynOnTouchEntity = (this_) -> tool.atk.AttackUtils.createFromMobAndHit(this, ccInf.power, null, this_);
         this.throwInf = super.getOldSkillInfos("throw");
         this.throwAtk = super.createOldMobSkill(this.throwInf);

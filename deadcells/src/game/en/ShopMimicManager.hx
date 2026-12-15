@@ -346,11 +346,7 @@ class ShopMimicManager extends Entity {
         var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
         this.type = __e;
         this.itemToEat = (cast __ctx.getRef(en.inter.ItemDrop, en.inter.ItemDrop.__clid) : en.inter.ItemDrop);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var13: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var32: Int = input2.get(inPos2);
+        var var32: Int = __ctx.input.get(__ctx.inPos++);
         if (var32 == 128) {
             var32 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

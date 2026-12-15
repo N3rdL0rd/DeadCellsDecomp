@@ -449,11 +449,7 @@ class JavelinAmmo extends Entity {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.baseAng = float4;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var37: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var39: Int = input2.get(inPos2);
+        var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -463,11 +459,7 @@ class JavelinAmmo extends Entity {
             this.snapOff = null;
         } else {
             fbits--;
-            var input3: haxe.io.Bytes = __ctx.input;
-            var inPos3: Int = __ctx.inPos;
-            var var48: Int = inPos3;
-            __ctx.inPos = inPos3 + 1;
-            var dir: Int = input3.get(inPos3);
+            var dir: Int = __ctx.input.get(__ctx.inPos++);
             if (dir == 128) {
                 dir = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -478,10 +470,7 @@ class JavelinAmmo extends Entity {
             __ctx.inPos += 4;
             this.snapOff = { dir: dir, ox: ox, oy: oy };
         }
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.stuckInWall = input4.get(inPos4) != 0;
+        this.stuckInWall = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -394,31 +394,19 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         var var10: Array<Entity>;
         var e0: Entity;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var21: Int = input2.get(inPos2);
+        var var21: Int = __ctx.input.get(__ctx.inPos++);
         if (var21 == 128) {
             var21 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.killRespawnOffset = var21;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var30: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var32: Int = input3.get(inPos3);
+        var var32: Int = __ctx.input.get(__ctx.inPos++);
         if (var32 == 128) {
             var32 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.respawnTimeBase = var32;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var41: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var43: Int = input4.get(inPos4);
+        var var43: Int = __ctx.input.get(__ctx.inPos++);
         if (var43 == 128) {
             var43 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

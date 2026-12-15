@@ -1620,11 +1620,7 @@ class Elevator extends en.Interactive {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.acceleration = float4;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var50: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var52: Int = input2.get(inPos2);
+        var var52: Int = __ctx.input.get(__ctx.inPos++);
         if (var52 == 128) {
             var52 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1633,31 +1629,19 @@ class Elevator extends en.Interactive {
         var float5: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.ty = float5;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var66: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var68: Int = input3.get(inPos3);
+        var var68: Int = __ctx.input.get(__ctx.inPos++);
         if (var68 == 128) {
             var68 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cWid = var68;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var77: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var79: Int = input4.get(inPos4);
+        var var79: Int = __ctx.input.get(__ctx.inPos++);
         if (var79 == 128) {
             var79 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.lastCy = var79;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var88: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var90: Int = input5.get(inPos5);
+        var var90: Int = __ctx.input.get(__ctx.inPos++);
         if (var90 == 128) {
             var90 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1677,71 +1661,43 @@ class Elevator extends en.Interactive {
             var16 = var100;
         }
         this.snappeds = var16;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var112: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var114: Int = input6.get(inPos6);
+        var var114: Int = __ctx.input.get(__ctx.inPos++);
         if (var114 == 128) {
             var114 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.xLeft = var114;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var124: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var126: Int = input7.get(inPos7);
+        var var126: Int = __ctx.input.get(__ctx.inPos++);
         if (var126 == 128) {
             var126 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.xRight = var126;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var136: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var138: Int = input8.get(inPos8);
+        var var138: Int = __ctx.input.get(__ctx.inPos++);
         if (var138 == 128) {
             var138 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.yTop = var138;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var148: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var150: Int = input9.get(inPos9);
+        var var150: Int = __ctx.input.get(__ctx.inPos++);
         if (var150 == 128) {
             var150 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.yBottom = var150;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var160: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var162: Int = input10.get(inPos10);
+        var var162: Int = __ctx.input.get(__ctx.inPos++);
         if (var162 == 128) {
             var162 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.sprLayer = var162;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var172: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var174: Int = input11.get(inPos11);
+        var var174: Int = __ctx.input.get(__ctx.inPos++);
         if (var174 == 128) {
             var174 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.middleChainLayer = var174;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var183: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var185: Int = input12.get(inPos12);
+        var var185: Int = __ctx.input.get(__ctx.inPos++);
         if (var185 == 128) {
             var185 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

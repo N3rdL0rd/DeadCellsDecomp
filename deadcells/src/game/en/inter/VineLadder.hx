@@ -1359,15 +1359,8 @@ class VineLadder extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.used = input2.get(inPos2) != 0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var14: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var16: Int = input3.get(inPos3);
+        this.used = __ctx.input.get(__ctx.inPos++) != 0;
+        var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1376,9 +1369,6 @@ class VineLadder extends en.Interactive {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.distort = float;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.goingUp = input4.get(inPos4) != 0;
+        this.goingUp = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

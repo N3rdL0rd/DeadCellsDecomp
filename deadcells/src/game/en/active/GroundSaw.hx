@@ -8,8 +8,12 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 
 class GroundSaw extends en.Active {
+    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.GroundSaw {
+        var e: en.active.GroundSaw = new en.active.GroundSaw(h, cx, cy, i);
+        e.init();
+        return e;
+    }
     public static var __eclids: Array<Int> = [44837, 30318, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.GroundSaw);
 
     public var saws: Array<{ var dr: Float; var s: Float; var x: Float; }>;
     public var sawSprites: Array<HSprite>;
@@ -70,11 +74,7 @@ class GroundSaw extends en.Active {
         super.initLife(cast(var15.props.life, Int), null);
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.GroundSaw {
-        var e: en.active.GroundSaw = new en.active.GroundSaw(h, cx, cy, i);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.GroundSaw);
 
     public override function initGfx(): Void {
         var var39: Null<Int>;
@@ -999,11 +999,7 @@ class GroundSaw extends en.Active {
         var float2: Float;
         var float3: Float;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var22: Int = input2.get(inPos2);
+        var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1014,11 +1010,7 @@ class GroundSaw extends en.Active {
             var8 = ([] : Array<{ var dr: Float; var s: Float; var x: Float; }>);
             var var33: Int = var22 - 1;
             for (var11 in 0...var33) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var13 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var36 = input3.get(inPos3);
+                var36 = __ctx.input.get(__ctx.inPos++);
                 if (var36 == 128) {
                     var36 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1038,25 +1030,14 @@ class GroundSaw extends en.Active {
             }
         }
         this.saws = var8;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.hasSound = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var70: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var72: Int = input5.get(inPos5);
+        this.hasSound = __ctx.input.get(__ctx.inPos++) != 0;
+        var var72: Int = __ctx.input.get(__ctx.inPos++);
         if (var72 == 128) {
             var72 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.left = var72;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var82: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var84: Int = input6.get(inPos6);
+        var var84: Int = __ctx.input.get(__ctx.inPos++);
         if (var84 == 128) {
             var84 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

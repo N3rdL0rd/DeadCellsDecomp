@@ -636,7 +636,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.ccTouched = false;
         this.move.stop();
     };
-        var onChargingCC: (({ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, tool.skill.OldMobSkill, Bool, Float) -> Void) = (__anon_27106).bind(__ClosureCtx_12067.Ctx(this, onTouchEntityCC), _, _, _, _);
+        var onChargingCC: (({ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, tool.skill.OldMobSkill, Bool, Float) -> Void) = (__lam0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, __lam1: tool.skill.OldMobSkill, __lam2: Bool, __lam3: Float) -> __anon_27106(__ClosureCtx_12067.Ctx(this, onTouchEntityCC), __lam0, __lam1, __lam2, __lam3);
         var onAttackAnimCC: (({ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
         var var33: Float;
         this.spr.get_anim().play(inf.execAnim, null, null);
@@ -735,7 +735,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
         }
     };
-        var onExecuteCC: (({ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, tool.skill.OldMobSkill, Bool, Float) -> Void) = (__anon_27110).bind(__ClosureCtx_12073.Ctx(this, shockWaveHit), _, _, _, _);
+        var onExecuteCC: (({ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, tool.skill.OldMobSkill, Bool, Float) -> Void) = (__lam0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, __lam1: tool.skill.OldMobSkill, __lam2: Bool, __lam3: Float) -> __anon_27110(__ClosureCtx_12073.Ctx(this, shockWaveHit), __lam0, __lam1, __lam2, __lam3);
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontCircle(inf1.radius, false, cast 1);
@@ -1000,8 +1000,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var var430: Int;
         var var455: tool.DecisionHelper.DecisionElement;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 20) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var45 in 0...dhElementsCount) {
+        for (var45 in 0...(dh.elementsCount)) {
             if (!dh.all[var45].out) {
                 item2 = dh.all[var45].item;
                 if (this._level == null) {
@@ -1043,8 +1042,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 dh.all[var45].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var121 in 0...dhElementsCount2) {
+        for (var121 in 0...(dh.elementsCount)) {
             if (!dh.all[var121].out) {
                 item3 = dh.all[var121].item;
                 aTarget2 = this.aTarget;
@@ -1056,8 +1054,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var152.score += -Math.sqrt((var136 - var146) * (var136 - var146) + (var142 - var149) * (var142 - var149));
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var165 in 0...dhElementsCount3) {
+        for (var165 in 0...(dh.elementsCount)) {
             if (!dh.all[var165].out) {
                 item4 = dh.all[var165].item;
                 if (this._level == null) {
@@ -1083,8 +1080,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var234.score += (var231 ? -5.0 : 0.0);
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var242 in 0...dhElementsCount4) {
+        for (var242 in 0...(dh.elementsCount)) {
             if (!dh.all[var242].out) {
                 item5 = dh.all[var242].item;
                 aTarget3 = this.aTarget;
@@ -1096,8 +1092,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var279.score += (Math.sqrt((var260 - var272) * (var260 - var272) + (var268 - var276) * (var268 - var276)) > 4.0 ? 5.0 : 0.0);
             }
         }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var296 in 0...dhElementsCount5) {
+        for (var296 in 0...(dh.elementsCount)) {
             if (!dh.all[var296].out) {
                 item6 = dh.all[var296].item;
                 if (this._level == null) {
@@ -1109,8 +1104,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var315.score += (var311.platformGrid[item6.x + (item6.y + 1) * var311.wid] != super.get_pf() ? 3.0 : 0.0);
             }
         }
-        var dhElementsCount6: Int = dh.elementsCount;
-        for (var334 in 0...dhElementsCount6) {
+        for (var334 in 0...(dh.elementsCount)) {
             if (!dh.all[var334].out) {
                 item7 = dh.all[var334].item;
                 if (this._level == null) {
@@ -1122,8 +1116,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var353.score += (var349.platformGrid[item7.x + (item7.y + 1) * var349.wid] == this.aTarget.get_pf() ? 15.0 : 0.0);
             }
         }
-        var dhElementsCount7: Int = dh.elementsCount;
-        for (var375 in 0...dhElementsCount7) {
+        for (var375 in 0...(dh.elementsCount)) {
             if (!dh.all[var375].out) {
                 var384 = dh.all[var375];
                 score2 = var384.score;
@@ -1161,8 +1154,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var384.score = score2 + (var424 ? -20.0 : 0.0);
             }
         }
-        var dhElementsCount8: Int = dh.elementsCount;
-        for (var439 in 0...dhElementsCount8) {
+        for (var439 in 0...(dh.elementsCount)) {
             if (!dh.all[var439].out) {
                 dh.all[var439].item;
                 var455 = dh.all[var439];
@@ -2660,16 +2652,16 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if (!this.inFirstBossFight && !this.inSecondBossFight) {
             gc.cm.__add(() -> this.startDeathAnim(), 0, null);
             if (this.manager.activeAmazon.length == 1) {
-                gc.cm.__add((__anon_27178).bind(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27178(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
                 gc.cm.__add(__anon_27180, 0, "deathAnim");
-                gc.cm.__add((__anon_27181).bind(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
-                gc.cm.__add((__anon_27183).bind(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27181(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27183(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
             } else {
                 gc.cm.__add(() -> this.checkForBossRushEnrage(), 0, null);
                 gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
                 gc.cm.__add(__anon_27187, 1300, null);
-                gc.cm.__add((__anon_27188).bind(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
-                gc.cm.__add((__anon_27190).bind(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27188(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
+                gc.cm.__add(() -> __anon_27190(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
             }
             gc.cm.__add(__anon_27192, 350, null);
             gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
@@ -3300,11 +3292,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var var134: Int;
         super.unserialize(__ctx);
         this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var9: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var38: Int = input2.get(inPos3);
+        var var38: Int = __ctx.input.get(__ctx.inPos++);
         if (var38 == 128) {
             var38 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3318,11 +3306,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             __ctx.inPos += 4;
             this.survivalBossRushModifiers = { ccChargeMultiplier: ccChargeMultiplier };
         }
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var53: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var55: Int = input3.get(inPos4);
+        var var55: Int = __ctx.input.get(__ctx.inPos++);
         if (var55 == 128) {
             var55 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3337,11 +3321,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (var63 <= 0) {
                     break;
                 }
-                input4 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var68 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                var70 = input4.get(inPos5);
+                var70 = __ctx.input.get(__ctx.inPos++);
                 if (var70 == 128) {
                     var70 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3352,11 +3332,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     k0 = __ctx.input.getString(__ctx.inPos, var70 - 1, null);
                     __ctx.inPos += var70 - 1;
                 }
-                input5 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var85 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                var87 = input5.get(inPos6);
+                var87 = __ctx.input.get(__ctx.inPos++);
                 if (var87 == 128) {
                     var87 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3371,11 +3347,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         if (var94 <= 0) {
                             break;
                         }
-                        input6 = __ctx.input;
-                        inPos7 = __ctx.inPos;
-                        var98 = inPos7;
-                        __ctx.inPos = inPos7 + 1;
-                        var100 = input6.get(inPos7);
+                        var100 = __ctx.input.get(__ctx.inPos++);
                         if (var100 == 128) {
                             var100 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -3386,11 +3358,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                             var25 = __ctx.input.getString(__ctx.inPos, var100 - 1, null);
                             __ctx.inPos += var100 - 1;
                         }
-                        input7 = __ctx.input;
-                        inPos8 = __ctx.inPos;
-                        var116 = inPos8;
-                        __ctx.inPos = inPos8 + 1;
-                        var118 = input7.get(inPos8);
+                        var118 = __ctx.input.get(__ctx.inPos++);
                         if (var118 == 128) {
                             var118 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -3401,11 +3369,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                             var126 = var118 - 1;
                             var29 = ([] : Array<Int>);
                             for (var31 in 0...var126) {
-                                input8 = __ctx.input;
-                                inPos2 = __ctx.inPos;
-                                var33 = inPos2;
-                                __ctx.inPos = inPos2 + 1;
-                                var134 = input8.get(inPos2);
+                                var134 = __ctx.input.get(__ctx.inPos++);
                                 if (var134 == 128) {
                                     var134 = __ctx.input.getInt32(__ctx.inPos);
                                     __ctx.inPos += 4;
@@ -3620,7 +3584,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             map2 = var221._level.map;
             var224 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
             cy4 = var224.cy;
-            infDelayer.addS(null, (__anon_27111).bind(__ClosureCtx_12071.Ctx(var49, (var216 + 0.5) * 24.0, (map2.getGroundY(cx, var224.cy) + 1) * 24)), delay);
+            infDelayer.addS(null, () -> __anon_27111(__ClosureCtx_12071.Ctx(var49, (var216 + 0.5) * 24.0, (map2.getGroundY(cx, var224.cy) + 1) * 24)), delay);
         }
         var backDist: Int = Std.int(cast(shockWaveHit.props.distance, Float));
         var var237: Int = backDist + 1;
@@ -3662,7 +3626,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             map3 = var301._level.map;
             var304 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
             cy7 = var304.cy;
-            infDelayer2.addS(null, (__anon_27112).bind(__ClosureCtx_12071.Ctx(var295, (var296 + 0.5) * 24.0, (map3.getGroundY(cx, var304.cy) + 1) * 24)), delay);
+            infDelayer2.addS(null, () -> __anon_27112(__ClosureCtx_12071.Ctx(var295, (var296 + 0.5) * 24.0, (map3.getGroundY(cx, var304.cy) + 1) * 24)), delay);
         }
     }
 

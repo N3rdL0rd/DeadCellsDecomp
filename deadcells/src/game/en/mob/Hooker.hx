@@ -241,7 +241,7 @@ class Hooker extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> this.spr.get_anim().play("atk", null, null);
-        atk.dynOnExecute = (__anon_28070).bind(__ClosureCtx_13202.Ctx(atk, this), _);
+        atk.dynOnExecute = (__lam0: Float) -> __anon_28070(__ClosureCtx_13202.Ctx(atk, this), __lam0);
         atk.dynOnTouchEntity = (this_) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         tool.atk.AttackUtils.hit(a, this_);

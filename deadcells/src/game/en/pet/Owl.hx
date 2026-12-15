@@ -5392,11 +5392,7 @@ class Owl extends en.Pet {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var10: Int = input2.get(inPos2);
+        var var10: Int = __ctx.input.get(__ctx.inPos++);
         if (var10 == 128) {
             var10 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

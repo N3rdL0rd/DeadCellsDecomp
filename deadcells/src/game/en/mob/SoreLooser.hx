@@ -347,8 +347,7 @@ class SoreLooser extends en.Mob {
             var5.push({ x: var12.cx, y: var12.cy });
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var35 in 0...dhElementsCount) {
+        for (var35 in 0...(dh.elementsCount)) {
             if (!dh.all[var35].out) {
                 item2 = dh.all[var35].item;
                 var57 = !(Math.abs(this.aTarget.cx - item2.x) <= 6.0 && Math.abs(this.aTarget.cx - item2.x) > 1.0);
@@ -359,15 +358,13 @@ class SoreLooser extends en.Mob {
                 dh.all[var35].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var66 in 0...dhElementsCount2) {
+        for (var66 in 0...(dh.elementsCount)) {
             if (!dh.all[var66].out) {
                 var75 = dh.all[var66];
                 var75.score += (((cast dh.all[var66].item : { var x: Int; var y: Int; }).x < this.aTarget.cx ? -1 : 1) == this.aTarget.dir ? 5.0 : 0.0);
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var94 in 0...dhElementsCount3) {
+        for (var94 in 0...(dh.elementsCount)) {
             if (!dh.all[var94].out) {
                 dh.all[var94].item;
                 var110 = dh.all[var94];
