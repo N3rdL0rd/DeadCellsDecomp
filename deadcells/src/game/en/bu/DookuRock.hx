@@ -32,19 +32,9 @@ class DookuRock extends en.Bullet {
     }
 
     public override function init(): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
         super.init();
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.sprAlpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, 250.0);
+        var getter: (Void -> Dynamic) = () -> (this.sprAlpha : Dynamic);
+        var _tween: Tween = this.tw.create_(getter, (_setV) -> this.set_sprAlpha(cast(_setV, Float)), cast 0, 1.0, null, 250.0);
     }
 
     public override function initGfx(): Void {

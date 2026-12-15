@@ -412,7 +412,8 @@ class Loot extends Entity {
         var fx2: Fx = this._level.fx;
         var var12: Float = (this.cx + this.xr) * 24.0;
         var var22: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        if (this.tailColor == null) {
+        var var9: Bool = this.tailColor == null;
+        if (var9) {
             var23 = 16711680;
         } else {
             var23 = cast(this.tailColor, Int);

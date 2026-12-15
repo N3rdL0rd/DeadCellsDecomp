@@ -225,21 +225,11 @@ class Spikes extends en.LevelTrap {
     }
 
     public function goIn(instant: Bool): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         if (instant) {
             this.sprScaleY = 0.25;
         } else {
-            var tw2: Tweenie = this.tw;
-            var var7: (Void -> Dynamic) = () -> this.sprScaleY;
-            if (var7 == null) {
-                var8 = null;
-            } else {
-                var8 = () -> cast(var7(), Float);
-            }
-            var var9: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
-            var10 = var9;
-            var _tween: Tween = tw2.create_(var8, var10, null, 0.25, TType.TBurnOut, 100.0);
+            var getter: (Void -> Dynamic) = () -> (this.sprScaleY : Dynamic);
+            var _tween: Tween = this.tw.create_(getter, (_setV) -> this.sprScaleY = cast(_setV, Float), null, 0.25, TType.TBurnOut, 100.0);
         }
         this.inGround = true;
     }

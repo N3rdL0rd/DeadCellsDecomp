@@ -51,7 +51,8 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             ui.Console.ME.logError("Unexpected ZDoor with " + Std.string(this.type) + " type");
             return;
         }
-        if (this.currentNumberOfDefenders == 0) {
+        var var8: Bool = this.currentNumberOfDefenders == 0;
+        if (var8) {
             this.open(null);
         } else {
             this.close(0);

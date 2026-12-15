@@ -9,17 +9,7 @@ import ui.Tooltip;
 
 class UsableBody extends en.Interactive {
     public static function createFromExistingHero(h: en.Hero): en.UsableBody {
-        var var7: User;
-        var var2: pr.Level = h._level;
-        var hCx: Int = h.cx;
-        var hCy: Int = h.cy;
-        var hDir: Int = h.dir;
-        if (h._level == null) {
-            var7 = null;
-        } else {
-            var7 = h._level.game.user;
-        }
-        var usableBody: en.UsableBody = new en.UsableBody(var2, hCx, hCy, hDir, var7.heroSkin);
+        var usableBody: en.UsableBody = new en.UsableBody(h._level, h.cx, h.cy, h.dir, ((h._level == null ? null : h._level.game.user) : User).heroSkin);
         usableBody.init();
         usableBody.xr = h.xr;
         usableBody.yr = h.yr;

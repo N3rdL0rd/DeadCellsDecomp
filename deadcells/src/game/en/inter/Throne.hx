@@ -269,13 +269,10 @@ class Throne extends en.Interactive {
     }
 
     public override function canBeHitBy(by: Entity): Bool {
-        var var9: Array<Dynamic>;
         if (super.canBeHitBy(by) && !this.kingIsDead()) {
-            var9 = this.affects[28];
-        } else {
-            return false;
+            return this.affects[28].length > 0;
         }
-        return var9.length > 0;
+        return false;
     }
 
     public function loseShield(): Void {

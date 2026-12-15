@@ -155,7 +155,9 @@ class MedusaHeadBullet extends en.Bullet {
         super.init();
         this.fakeOriginX = this.ox;
         this.fakeOriginY = this.oy;
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_pirate_balls_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var e: Event = la.playEventOn((cast loader.loadCache("sfx/enm/enm_pirate_balls_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.volume = 0.0;
         e.holdWhile(function(): Bool {
         if (this.life > 0 && !this.destroyed && !this.destroyed) {

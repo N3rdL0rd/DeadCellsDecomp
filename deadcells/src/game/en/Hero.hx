@@ -6111,13 +6111,10 @@ this.applyHudLockFade();
     }
 
     public function getHitSound(): hxd.res.Sound {
-        var var5: hxd.res.Sound;
         if (this.customHitSound != null && this.customHitSound.length > 0) {
-            var5 = this.customHitSound[Std.random(this.customHitSound.length - 1 + 1)];
-        } else {
-            return hxd.Res.load(this.get_infos().sounds.dmg).toSound();
+            return this.customHitSound[Std.random(this.customHitSound.length - 1 + 1)];
         }
-        return var5;
+        return hxd.Res.load(this.get_infos().sounds.dmg).toSound();
     }
 
     public function tryToPlayAtkSound(chance: Float = 0.3, baseVolume: Float = 1.0): Void {
@@ -30651,7 +30648,8 @@ this.applyHudLockFade();
     public function onBuffEnds(): Void {
         this._level.fx.kingsSpearPowerOut(this);
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/end_buff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.playEvent((cast loader.loadCache("sfx/gpfeedback/end_buff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function heal(v: Int): Void {

@@ -590,9 +590,7 @@ class BouncingStoneBullet extends en.Bullet {
 
     public function playCollisionAnim(newCx: Int, newCy: Int, newDir: Int): HParticle {
         var fx2: Fx = this._level.fx;
-        var var13: Null<Float> = 1.0;
-        var var24: Float = (Math.random() - 0.5) / 5.0;
-        var part: HParticle = fx2.playAnimOld("bouncingStoneRebound", newCx * 24, newCy * 24, newDir, var13, 0.5 + var24, null);
+        var part: HParticle = fx2.playAnimOld("bouncingStoneRebound", newCx * 24, newCy * 24, newDir, 1.0, 0.5 + (Math.random() - 0.5) / 5.0, null);
         return part;
     }
 

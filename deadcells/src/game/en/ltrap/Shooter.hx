@@ -55,17 +55,9 @@ class Shooter extends en.LevelTrap {
     }
 
     public override function init(): Void {
-        var var7: Float;
         super.init();
         this.sk = new OldSkill("shootSaw", this, (_arg) -> this.trigger());
-        var sk2: OldSkill = this.sk;
-        var coolDown2: Float = this.coolDown;
-        if (Main.ME.options.assistMode.easyTrap) {
-            var7 = this.coolDown;
-        } else {
-            var7 = 0.0;
-        }
-        sk2.setTimers(0.0, coolDown2 + var7, null);
+        this.sk.setTimers(0.0, this.coolDown + (Main.ME.options.assistMode.easyTrap ? this.coolDown : 0.0), null);
     }
 
     public function trigger(): Void {

@@ -335,7 +335,8 @@ class Door extends en.Interactive {
 
     public function getLevelAtlas(tileId: String): SpriteLib {
         var assetsCommon: SpriteLib = Assets.common;
-        if (tileId != null && 0 >= 0 && assetsCommon.groups.exists(tileId) && (assetsCommon.groups.get(tileId) : LibGroup).frames.length > 0) {
+        var i: Int = 0;
+        if (tileId != null && i >= 0 && assetsCommon.groups.exists(tileId) && (assetsCommon.groups.get(tileId) : LibGroup).frames.length > i) {
             return Assets.common;
         }
         return this._level.slib;

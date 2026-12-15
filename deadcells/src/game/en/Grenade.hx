@@ -1653,7 +1653,8 @@ if (var123 <= 0.0) {
     public function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
         if (playSound) {
             var la: level.LevelAudio = this._level.lAudio;
-            la.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            la.playEventOn((cast loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         }
         var e: en.gr.RepeledGrenade = new en.gr.RepeledGrenade(pr.Game.ME.hero, this, item, tier);
         e.init();
