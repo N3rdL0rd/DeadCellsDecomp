@@ -602,15 +602,8 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public override function onFocus(): Void {
-        var var11: String;
         super.onFocus();
-        var e: LightTip = super.createLightTip(null);
-        if (this.isBroken) {
-            var11 = GetText.inlineL113(Lang.t, "Entrer", null);
-        } else {
-            var11 = GetText.inlineL113(Lang.t, "Ouvrir", null);
-        }
-        e.addActivate(var11, null, null);
+        super.createLightTip(null).addActivate(this.isBroken ? GetText.inlineL113(Lang.t, "Entrer", null) : GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
     }
 
     public override function postUpdate(): Void {

@@ -16,7 +16,7 @@ class BlobbySpit extends en.Bullet {
     public var subSpr: Array<HSprite>;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, customSfxName: String) {
-        var customSfx: hxd.res.Sound = cast null;
+        var customSfx: hxd.res.Sound = null;
         this.rotation = 0.0;
         super(from, atk, ang, spd, null);
         this.radius = 12.0;

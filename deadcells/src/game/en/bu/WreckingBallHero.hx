@@ -191,7 +191,9 @@ class WreckingBallHero extends en.Bullet {
     public function doGroundShake(): Void {
         this._level.viewport.bumpAng(-Math.PI * 0.5, cast 1);
         this._level.viewport.shakeS(0.3, 0.7, 0.3);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.playEventOn((cast loader.loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
         this._level.fx.groundStones((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, 0.9);
     }
 

@@ -27,13 +27,15 @@ class MiniGrenade extends en.Bullet {
         this.radius = 14.399999999999999;
         this.maxDist = (cast 11) * 24.0;
         this.hasGravity = true;
-        this.gravity = 0.065 * 0.85;
+        this.gravity = (cast 0.065 : Float) * 0.85;
         this.endGravity = this.gravity * 1.3;
     }
 
     public override function init(): Void {
         super.init();
-        var loop: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwtorch_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var loop: Event = la.playEventOn((cast loader.loadCache("sfx/weapon/weapon_throwtorch_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         loop.holdWhile(this.isAlive, true, 0.0, null);
     }
 
@@ -264,10 +266,10 @@ class MiniGrenade extends en.Bullet {
         super.unserialize(__ctx);
     }
 
-    public dynamic function onExplode(): Void {
-    }
-
     public override dynamic function onBlock(byEnt: Bool): Void {
         this.onExplode();
+    }
+
+    public dynamic function onExplode(): Void {
     }
 }

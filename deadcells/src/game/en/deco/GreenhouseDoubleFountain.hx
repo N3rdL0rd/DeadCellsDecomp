@@ -22,7 +22,9 @@ class GreenhouseDoubleFountain extends en.Deco {
         this.radius = 60.0;
         this.waterfalls = ([] : Array<{ var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>);
         this.onScreenPadding = 480;
-        this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/garden_fountain.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.addAmbientPoint((cast loader.loadCache("sfx/env/garden_fountain.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6);
     }
 
     public override function initGfx(): Void {

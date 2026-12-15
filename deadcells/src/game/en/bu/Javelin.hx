@@ -22,7 +22,7 @@ class Javelin extends en.Bullet {
     public var glowOuterColor: Int;
 
     public function new(from: Entity, atk: tool.atk.AttackData, spd: Float, cxTarget: Int, cyTarget: Int, innerColor: Int, outerColor: Int, customSfxName: String) {
-        var customSfx: hxd.res.Sound = cast null;
+        var customSfx: hxd.res.Sound = null;
         this.curvePow = 1.0;
         super(from, atk, 0.0, cast 0, null);
         this.dx = 0.0;

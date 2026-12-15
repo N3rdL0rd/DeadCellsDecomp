@@ -27,7 +27,9 @@ class GreenhouseFountain extends en.Deco {
         this.heiWater = 34;
         this.waterSurfaceY = 24.0 * (this.cy + 4.3);
         this.onScreenPadding = 144;
-        this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/garden_fountain.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.2);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.addAmbientPoint((cast loader.loadCache("sfx/env/garden_fountain.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.2);
     }
 
     public override function initGfx(): Void {

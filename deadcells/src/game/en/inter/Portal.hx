@@ -308,7 +308,9 @@ class Portal extends en.Interactive {
         }
         this._level.fx.customMask(14849133, cast(var9, Float), 0.04, cast(var10, Float), cast(var10, Float) * 1.5, null);
         this._level.viewport.shakeS(0.7, 0.7, 1.5);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/portal_depop.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var la: Audio = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.playUIEvent((cast loader.loadCache("sfx/inter/portal_depop.wav", hxd.res.Sound) : hxd.res.Sound), null);
         super.destroy();
     }
 

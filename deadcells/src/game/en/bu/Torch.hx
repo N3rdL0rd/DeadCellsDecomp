@@ -34,7 +34,9 @@ class Torch extends en.Bullet {
 
     public override function init(): Void {
         super.init();
-        var loop: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwtorch_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var loop: Event = la.playEventOn((cast loader.loadCache("sfx/weapon/weapon_throwtorch_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         loop.holdWhile(this.isAlive, true, 0.0, null);
     }
 

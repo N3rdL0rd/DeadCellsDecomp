@@ -191,15 +191,15 @@ class SonicBolt extends en.Bullet {
         this.shouldCrit = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
+    public override dynamic function onBlock(byEnt: Bool): Void {
+        this._level.fx.bulletHitWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+    }
+
     public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {
         if (this.shouldCrit) {
             atk.addTag(2);
         } else {
             this.shouldCrit = true;
         }
-    }
-
-    public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.bulletHitWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
     }
 }

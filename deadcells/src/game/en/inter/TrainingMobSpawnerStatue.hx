@@ -110,7 +110,9 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         this.frontLight.globalAlpha = 1.0;
         this.backLight.globalAlpha = 1.0;
         this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/item_break2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.playEventAt((cast loader.loadCache("sfx/env/item_break2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public function updateStatueVisual(): Void {

@@ -21,7 +21,7 @@ class PetMob extends en.Mob {
         }
         return null;
     }
-    public static function findAll(e: Entity, i: tool.InventItem): Array<Dynamic> {
+    public static function findAll(e: Entity, i: tool.InventItem): Array<en.pet.PetMob> {
         if (e.life <= 0 || e.destroyed) {
             return null;
         }
@@ -69,7 +69,7 @@ class PetMob extends en.Mob {
     }
 
     public static function tryToBuff(e: Entity, i: tool.InventItem): Null<Bool> {
-        var petMobs: Array<en.pet.PetMob> = cast en.pet.PetMob.findAll(e, i);
+        var petMobs: Array<en.pet.PetMob> = en.pet.PetMob.findAll(e, i);
         if (petMobs == null) {
             return null;
         }

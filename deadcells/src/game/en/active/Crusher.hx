@@ -68,7 +68,9 @@ class Crusher extends en.Active {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "trinket", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
-        var e: Event = this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_crusher_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var e: Event = la.playEventAt((cast loader.loadCache("sfx/active/active_crusher_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
         super.setGlowColor(47871, null, null, null);
     }

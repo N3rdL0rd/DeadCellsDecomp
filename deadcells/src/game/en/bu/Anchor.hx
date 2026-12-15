@@ -133,16 +133,18 @@ class Anchor extends en.Bullet {
     }
 
     public override function onTouchGround(): Void {
-        this.onBlock = __anon_21603;
+        this.onBlock = (byEnt) -> {};
         var any: Bool = false;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 22099) : Array<en.inter.BreakableOneWay>)) {
-            if (e.cy == this.cy + 1 && this.cx >= e.cx && e.cx + e.cwid >= this.cx) {
+            if (e.cy == this.cy + 1 && e.cx <= this.cx && e.cx + e.cwid >= this.cx) {
                 any = true;
                 e.kill();
             }
         }
         if (any) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_anchorguy_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var la: level.LevelAudio = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            la.playEventAt((cast loader.loadCache("sfx/enm/enm_anchorguy_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             return;
         }
         super.onTouchGround();
@@ -586,6 +588,4 @@ class Anchor extends en.Bullet {
     public dynamic function onTouchGroundCallback(): Void {
     }
 
-    public static function __anon_21603(byEnt: Bool): Void {
-    }
 }

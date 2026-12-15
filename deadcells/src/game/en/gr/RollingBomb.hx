@@ -82,7 +82,9 @@ class RollingBomb extends en.Grenade {
 
     public override function init(): Void {
         super.init();
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_pirate_balls_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var e: Event = la.playEventOn((cast loader.loadCache("sfx/enm/enm_pirate_balls_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.volume = 0.0;
         e.holdWhile(this.isAlive, true, 0.1, function(chan: hxd.snd.Channel) {
         var var4: LevelMap;

@@ -170,17 +170,9 @@ class LockedDoorButton extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var11: Null<Int>;
         super.onFocus();
         if (this.door._closed && this.door.locked) {
-            var e: LightTip = super.createLightTip(null);
-            var var15: String = GetText.inlineL113(Lang.t, "Déverrouiller", null);
-            if (this.hasKey()) {
-                var11 = null;
-            } else {
-                var11 = 16711680;
-            }
-            e.addActivate(var15, null, var11);
+            super.createLightTip(null).addActivate(GetText.inlineL113(Lang.t, "Déverrouiller", null), null, this.hasKey() ? null : 16711680);
         }
     }
 

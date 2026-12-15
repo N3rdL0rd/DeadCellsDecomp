@@ -190,7 +190,9 @@ class Gift extends en.Interactive {
         super.onActivate(by, lp);
         this.dx = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
         this.dy = -(0.05 + Math.random() * 0.05);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5 + Math.random() * 0.09999999999999998, null, null);
+        var la: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.playEventAt((cast loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5 + Math.random() * 0.09999999999999998, null, null);
         this._level.viewport.bumpAng(-1.57, 0.4 + Math.random() * 0.29999999999999993);
     }
 

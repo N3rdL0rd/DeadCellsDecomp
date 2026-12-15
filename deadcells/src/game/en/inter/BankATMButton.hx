@@ -47,7 +47,7 @@ class BankATMButton extends en.Interactive {
         }
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "U28_MONEY_MACHINE_PROMPT ::amountGet:: || Prompt on the money where you can lend money", { _amountGet: cast 2000 }), null, null);
+        e.addActivate(GetText.inlineL113(Lang.t, "U28_MONEY_MACHINE_PROMPT ::amountGet:: || Prompt on the money where you can lend money", { _amountGet: 2000.0 }), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

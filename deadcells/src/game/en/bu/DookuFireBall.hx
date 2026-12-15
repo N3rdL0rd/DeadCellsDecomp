@@ -221,11 +221,11 @@ class DookuFireBall extends en.Bullet {
         this.color = var8;
     }
 
-    public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {
-        e.setAffectS(6, 0.1);
-    }
-
     public override dynamic function onBlock(byEnt: Bool): Void {
         this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
+    }
+
+    public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {
+        e.setAffectS(6, 0.1);
     }
 }

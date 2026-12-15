@@ -17,7 +17,7 @@ class TrainingArmoryButton extends en.Interactive {
     public var isActivated: Bool;
     public var linkedSpawners: Array<en.inter.RandomWeaponSpawner>;
     public var hasLinkedSpawners: Bool;
-    public var spawnedItemsWaves: Array<Array<Dynamic>>;
+    public var spawnedItemsWaves: Array<Array<en.inter.ItemDrop>>;
     public var flushLimit: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {

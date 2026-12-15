@@ -92,7 +92,9 @@ class DookuMagmaBall extends en.Bullet {
             }
             super.removeAllLights(true);
             super.createLight(8388608, 1.2 * cast(var9, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/purpleDLC_dookuBeast_phaseAttack_hit.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
+            var la: level.LevelAudio = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            la.playEventAt((cast loader.loadCache("sfx/enm/purpleDLC_dookuBeast_phaseAttack_hit.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
         }
     }
 
@@ -180,18 +182,8 @@ class DookuMagmaBall extends en.Bullet {
         this.baseSpd = float;
     }
 
-    public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-        var var3: Int;
-        if (e == null) {
-            var3 = this.dir;
-        } else {
-            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var28: Float = Math.abs(this.dx / 5.0);
-        e.bump(var3 * (var28 < 0.0 ? 0.0 : (var28 > 1.0 ? 1.0 : var28)), 0.0, null);
-        this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4.800000000000001 * this.baseSpd, null, null);
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * this.baseSpd, this.color);
-        this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
+    public override dynamic function onBlock(byEnt: Bool): Void {
+        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
     }
 
     public override dynamic function onCountered(): Void {
@@ -207,7 +199,17 @@ class DookuMagmaBall extends en.Bullet {
         gameHero.bump(var6 * (var26 < 0.0 ? 0.0 : (var26 > 2.0 ? 2.0 : var26)), 0.0, null);
     }
 
-    public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
+    public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
+        var var3: Int;
+        if (e == null) {
+            var3 = this.dir;
+        } else {
+            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+        }
+        var var28: Float = Math.abs(this.dx / 5.0);
+        e.bump(var3 * (var28 < 0.0 ? 0.0 : (var28 > 1.0 ? 1.0 : var28)), 0.0, null);
+        this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4.800000000000001 * this.baseSpd, null, null);
+        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * this.baseSpd, this.color);
+        this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
     }
 }
