@@ -3,10 +3,10 @@ package tool.atk;
 
 import libs.misc.Bresenham;
 import tool.Cooldown.__ClosureCtx_21884;
-class AttackTargetImpl implements tool.atk.AttackTarget {
-    public var parent: Entity;
+class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
+    public var parent: T;
 
-    public function new(parent: Entity) {
+    public function new(parent: T) {
         this.parent = parent;
     }
 

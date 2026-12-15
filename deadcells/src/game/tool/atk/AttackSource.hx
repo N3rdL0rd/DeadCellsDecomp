@@ -13,10 +13,10 @@ interface AttackSource {
     function computeBonusAdd(a0: tool.atk.AttackData, a1: Entity): Float;
 }
 
-class AttackSourceImpl implements tool.atk.AttackSource {
-    public var parent: Entity;
+class AttackSourceImpl<T:Entity> implements tool.atk.AttackSource {
+    public var parent: T;
 
-    public function new(parent: Entity) {
+    public function new(parent: T) {
         this.parent = parent;
     }
 

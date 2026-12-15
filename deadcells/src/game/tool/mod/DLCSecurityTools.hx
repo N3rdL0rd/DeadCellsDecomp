@@ -8,6 +8,10 @@ class DLCSecurityTools {
         }
         var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(_subDirName + _entry.name) : { var additionalData: String; var content: String; }).content)).doParse());
         var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_entry.getBytes().toString())).doParse());
-        return (newData : Dynamic).dlc == (oldData : Dynamic).dlc;
+        if ((newData : Dynamic).dlc != (oldData : Dynamic).dlc) {
+            return false;
+        } else {
+            return true;
+        }
     }
 }

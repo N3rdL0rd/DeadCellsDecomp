@@ -31,6 +31,22 @@ class Chain {
     public var chainSegments: Array<tool.Chain.ChainSegment>;
     public var lastSegmentIndex: Int;
 
+    public dynamic function getEndX(): Float {
+        return 0.0;
+    }
+
+    public dynamic function getEndY(): Float {
+        return 0.0;
+    }
+
+    public dynamic function getStartX(): Float {
+        return 0.0;
+    }
+
+    public dynamic function getStartY(): Float {
+        return 0.0;
+    }
+
     public function new(_lib: SpriteLib, sprName: String = "anchorChain0", lighted: Bool = false, nrmTex: h3d.mat.Texture, _offsetX: Int = 0) {
         this.lastSegmentIndex = 0;
         this.canCollide = false;
@@ -314,21 +330,6 @@ class Chain {
         }
     }
 
-    public dynamic function getStartY(): Float {
-        return 0.0;
-    }
-
-    public dynamic function getStartX(): Float {
-        return 0.0;
-    }
-
-    public dynamic function getEndY(): Float {
-        return 0.0;
-    }
-
-    public dynamic function getEndX(): Float {
-        return 0.0;
-    }
 }
 
 class ChainSegment {

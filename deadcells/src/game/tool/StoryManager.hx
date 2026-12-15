@@ -288,8 +288,7 @@ class StoryManager implements hxbit.Serializable {
         if (tool.StoryManager.DEBUG_LORE) {
             return true;
         }
-        var plannedLores2: Array<Int> = this.plannedLores;
-        for (d in plannedLores2) {
+        for (d in this.plannedLores) {
             if (ldata.worldDepth == d) {
                 return true;
             }

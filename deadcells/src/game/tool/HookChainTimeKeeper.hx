@@ -44,6 +44,18 @@ class HookChainTimeKeeper extends Process {
     public var circleDebug2: h2d.Graphics;
     public var onions: Array<HSprite>;
 
+    public dynamic function onReachNothing(): Void {
+    }
+
+    public dynamic function onRetractStart(): Void {
+    }
+
+    public dynamic function onRetractComplete(hasHookedSomeone: Bool): Void {
+    }
+
+    public dynamic function onHook(e: Entity): Void {
+    }
+
     public function new(e: en.Mob, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>), color: Null<Int>) {
         var var48: h2d.col.IPoint;
         var var154: LibGroup;
@@ -1172,15 +1184,4 @@ class HookChainTimeKeeper extends Process {
         circleDebug22.y = ownerShootYHook2;
     }
 
-    public dynamic function onHook(e: Entity): Void {
-    }
-
-    public dynamic function onRetractComplete(hasHookedSomeone: Bool): Void {
-    }
-
-    public dynamic function onRetractStart(): Void {
-    }
-
-    public dynamic function onReachNothing(): Void {
-    }
 }

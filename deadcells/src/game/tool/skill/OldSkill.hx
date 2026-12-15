@@ -385,11 +385,11 @@ class OldSkill extends Process {
         this.playSfx(this.sfxRelease, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
     }
 
-    public function playHitSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float>): Void {
+    public function playHitSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float> = null): Void {
         this.playSfx(this.sfxHit, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
     }
 
-    public function playCustomSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float>): Void {
+    public function playCustomSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float> = null): Void {
         this.playSfx(this.sfxCustom, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
     }
 

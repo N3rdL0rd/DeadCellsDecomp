@@ -44,6 +44,15 @@ class HookChainSurvival extends Process {
     public var checkCollDist: Float;
     public var enableOnionTrail: Bool;
     public var onions: Array<HSprite>;
+
+    public dynamic function onReachNothing(): Void {
+    }
+
+    public dynamic function onRetractStart(): Void {
+    }
+
+    public dynamic function onRetractComplete(): Void {
+    }
     public var lastCheck: tool.FPoint;
 
     public function new(e: en.mob.AmazonSurvival, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>), _hand: String) {
@@ -1214,12 +1223,4 @@ class HookChainSurvival extends Process {
         }
     }
 
-    public dynamic function onRetractComplete(): Void {
-    }
-
-    public dynamic function onRetractStart(): Void {
-    }
-
-    public dynamic function onReachNothing(): Void {
-    }
 }

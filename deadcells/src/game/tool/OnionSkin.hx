@@ -16,6 +16,9 @@ class OnionSkin extends h2d.Bitmap {
     public var ds: Float;
     public var frict: Float;
 
+    public dynamic function onKill(): Void {
+    }
+
     public function new(lvl: pr.Level) {
         super(null, null);
         this.level = lvl;
@@ -206,10 +209,9 @@ class OnionSkin extends h2d.Bitmap {
             if (!e.visible) {
                 return e;
             }
-            if (oldest != null && !(e.createTime < oldest.createTime)) {
-                continue;
+            if (oldest == null || oldest.createTime > e.createTime) {
+                oldest = e;
             }
-            oldest = e;
         }
         return oldest;
     }
@@ -315,8 +317,5 @@ class OnionSkin extends h2d.Bitmap {
     }
 
     public dynamic function onUpdate(): Void {
-    }
-
-    public dynamic function onKill(): Void {
     }
 }

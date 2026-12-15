@@ -35,6 +35,24 @@ class HookChain extends Process {
     public var enableOnionTrail: Bool;
     public var onions: Array<HSprite>;
 
+    public dynamic function onReachNothing(): Void {
+    }
+
+    public dynamic function onReachWall(): Void {
+    }
+
+    public dynamic function onRetractStart(): Void {
+    }
+
+    public dynamic function onRetractComplete(hasHookedSomeone: Bool): Void {
+    }
+
+    public dynamic function onHook(e: Entity): Void {
+    }
+
+    public dynamic function onBlockedBy(e: Entity): Void {
+    }
+
     public function new(e: Entity, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>)) {
         var var82: LibGroup;
         var var49: h2d.col.IPoint;
@@ -1317,21 +1335,4 @@ class HookChain extends Process {
         this.tensionOverride = var1028;
     }
 
-    public dynamic function onBlockedBy(e: Entity): Void {
-    }
-
-    public dynamic function onHook(e: Entity): Void {
-    }
-
-    public dynamic function onRetractComplete(hasHookedSomeone: Bool): Void {
-    }
-
-    public dynamic function onRetractStart(): Void {
-    }
-
-    public dynamic function onReachWall(): Void {
-    }
-
-    public dynamic function onReachNothing(): Void {
-    }
 }

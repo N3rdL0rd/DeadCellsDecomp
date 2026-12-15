@@ -1821,7 +1821,7 @@ class BaseShield extends tool.Cooldown.Weapon {
             var owner4: en.Hero = this.owner;
             var owner3: en.Hero = this.owner;
             this.owner._level.fx.hitLines((owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, 16777215, null);
-            super.playHitSfx(null, null, false, null, null);
+            super.playHitSfx(null, null);
             this.onShieldBlock(a, false);
             if (a.carrier != null) {
                 if (a.carrier != null) {
@@ -1866,7 +1866,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
         this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
-        super.playHitSfx(null, null, false, null, null);
+        super.playHitSfx(null, null);
     }
 
     public function applyStunAndBumpFromParry(a: tool.atk.AttackData): Void {

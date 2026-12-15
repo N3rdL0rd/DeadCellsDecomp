@@ -27,8 +27,9 @@ class HeavyAxe extends tool.Cooldown.Weapon {
     }
 
     public override function incrementCycle(): Void {
+        var self = this;
         if (!super.isLastCycle()) {
-            this.set_cycle(super.get_cycle() + 1);
+            self.set_cycle(self.get_cycle() + 1);
         }
         if (super.isLastCycle() && !this.shouldCrit) {
             this.shouldCrit = true;

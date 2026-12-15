@@ -768,8 +768,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         this.frames = t * 60.0;
         if (this.frames <= 0.0 && this.cx + this.cy * this.level.map.wid < this.level.fastAoeAccess.length) {
             var levelFastAoeAccess: Array<tool.LevelAreaAffect> = cast this.level.fastAoeAccess;
-            var var27: Int = this.cx + this.cy * this.level.map.wid;
-            levelFastAoeAccess[var27] = null;
+            levelFastAoeAccess[this.cx + this.cy * this.level.map.wid] = null;
         }
     }
 

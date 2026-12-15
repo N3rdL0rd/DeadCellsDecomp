@@ -5,7 +5,7 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
         super(o, i);
     }
 
-    public override function playReleaseSfx(volume: Null<Float>, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Null<Float>, pitch: Null<Float>): Void {
+    public override function playReleaseSfx(volume: Null<Float>, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Null<Float> = null, pitch: Null<Float> = null): Void {
         if (!this.owner.cd.fastCheck.exists(1530920960)) {
             super.customPlaySfx("Release", null, volume, holdCond, loop, fadeOutTime, pitch);
         }

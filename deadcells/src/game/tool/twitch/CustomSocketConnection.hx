@@ -9,6 +9,16 @@ class CustomSocketConnection {
     public var connected: Bool;
     public var connecting: Bool;
     public var destroyed: Bool;
+
+    public dynamic function onCooldownEnd(k: String, subIndex: Int): Void {
+    }
+
+    public dynamic function onMessage(type: String, data: String): Void {
+    }
+
+    public dynamic function onError(rawData: String, error: String): Void {
+    }
+
     public var buffer: String;
 
     public function new(address: String = "158.69.70.207", port: Null<Int> = 4042) {
@@ -197,12 +207,4 @@ class CustomSocketConnection {
         }
     }
 
-    public dynamic function onError(rawData: String, error: String): Void {
-    }
-
-    public dynamic function onMessage(type: String, data: String): Void {
-    }
-
-    public dynamic function onCooldownEnd(k: String, subIndex: Int): Void {
-    }
 }

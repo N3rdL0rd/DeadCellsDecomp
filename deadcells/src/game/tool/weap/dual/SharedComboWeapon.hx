@@ -44,12 +44,13 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function incrementCycle(): Void {
+        var self = this;
         if (this.share) {
             if (super.isLastCycle()) {
                 this.set_cycle(0);
                 tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Cooldown.Weapon>);
             } else {
-                this.set_cycle(this.get_cycle() + 1);
+                self.set_cycle(self.get_cycle() + 1);
                 tool.weap.dual.SharedComboWeapon.sharedCombo.push(this);
             }
         } else {

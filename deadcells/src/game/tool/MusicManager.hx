@@ -4,73 +4,11 @@ package tool;
 import steam.Api;
 
 class MusicManager {
+
     public static var defaultFolder: String;
 
-    public static function preload(musicName: String): Void {
-        if (musicName == null) {
-            return;
-        }
-        musicName = tool.MusicManager.extractMusicName(musicName);
-        for (folder in tool.MusicManager.getAllMusicFolders()) {
-            tool.MusicManager.get(musicName, folder).getData();
-        }
-    }
-
-    public static function get(musicName: String, folder: String): hxd.res.Sound {
-        if (musicName == null) {
-            return null;
-        }
-        musicName = tool.MusicManager.extractMusicName(musicName);
-        var filePath: String = tool.MusicManager.getMusicFilePath(musicName, folder);
-        if (hxd.Res.get_loader().exists(filePath)) {
-            return hxd.Res.load(filePath).toSound();
-        }
-        return hxd.Res.load(tool.MusicManager.getMusicFilePath(musicName, tool.MusicManager.get_defaultFolder())).toSound();
-    }
-
-    public static function isCurrentMusic(musicName: String): Bool {
-        return musicName != null && Audio.ME != null && Audio.ME.currentMusicName != null && tool.MusicManager.extractMusicName(Audio.ME.currentMusicName) == tool.MusicManager.extractMusicName(musicName);
-    }
-
-    public static function refreshMusic(): Void {
-        if (Audio.ME.currentMusicName == null) {
-            return;
-        }
-        var curPos: Float = Audio.ME.music.position;
-        Audio.ME.playMusic(tool.MusicManager.get(Audio.ME.currentMusicName, null), null);
-        Audio.ME.music.set_position(curPos);
-    }
-
-    public static function extractMusicName(musicFilePath: String): String {
-        var split: Array<String> = musicFilePath.split("/");
-        var name: String = split[split.length - 1];
-        var i: Int = name.indexOf(".ogg", null);
-        if (i != -1) {
-            name = name.substring(0, i);
-        }
-        return name;
-    }
-
-    public static function getMusicFilePath(musicName: String, folder: String): String {
-        if (folder == null) {
-            folder = tool.MusicManager.getMusicFolder();
-        }
-        return 'music/$folder/$musicName.ogg';
-    }
-
-    public static function getAllMusicFolders(): Array<String> {
-        var var0: Array<String> = ([] : Array<String>);
-        for (var10 in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
-            var0.push(var10.folderName);
-        }
-        return var0;
-    }
-
-    public static function getMusicFolder(): String {
-        if (Main.ME != null && Main.ME.options.musicFolder != null && tool.MusicManager.isMusicFolderDlcUnlock(Main.ME.options.musicFolder)) {
-            return Main.ME.options.musicFolder;
-        }
-        return tool.MusicManager.get_defaultFolder();
+    public static function get_defaultFolder(): String {
+        return (cast Data.musicPack.byId.get("Default") : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }).folderName;
     }
 
     public static function isMusicFolderDlcUnlock(musicFolder: String): Bool {
@@ -123,7 +61,71 @@ class MusicManager {
         return false;
     }
 
-    public static function get_defaultFolder(): String {
-        return (cast Data.musicPack.byId.get("Default") : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }).folderName;
+    public static function getMusicFolder(): String {
+        if (Main.ME != null && Main.ME.options.musicFolder != null && tool.MusicManager.isMusicFolderDlcUnlock(Main.ME.options.musicFolder)) {
+            return Main.ME.options.musicFolder;
+        }
+        return tool.MusicManager.get_defaultFolder();
     }
+
+    public static function getAllMusicFolders(): Array<String> {
+        var var0: Array<String> = ([] : Array<String>);
+        for (var10 in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
+            var0.push(var10.folderName);
+        }
+        return var0;
+    }
+
+    public static function getMusicFilePath(musicName: String, folder: String): String {
+        if (folder == null) {
+            folder = tool.MusicManager.getMusicFolder();
+        }
+        return 'music/$folder/$musicName.ogg';
+    }
+
+    public static function extractMusicName(musicFilePath: String): String {
+        var split: Array<String> = musicFilePath.split("/");
+        var name: String = split[split.length - 1];
+        var i: Int = name.indexOf(".ogg", null);
+        if (i != -1) {
+            name = name.substring(0, i);
+        }
+        return name;
+    }
+
+    public static function refreshMusic(): Void {
+        if (Audio.ME.currentMusicName == null) {
+            return;
+        }
+        var curPos: Float = Audio.ME.music.position;
+        Audio.ME.playMusic(tool.MusicManager.get(Audio.ME.currentMusicName, null), null);
+        Audio.ME.music.set_position(curPos);
+    }
+
+    public static function isCurrentMusic(musicName: String): Bool {
+        return musicName != null && Audio.ME != null && Audio.ME.currentMusicName != null && tool.MusicManager.extractMusicName(Audio.ME.currentMusicName) == tool.MusicManager.extractMusicName(musicName);
+    }
+
+    public static function get(musicName: String, folder: String): hxd.res.Sound {
+        if (musicName == null) {
+            return null;
+        }
+        musicName = tool.MusicManager.extractMusicName(musicName);
+        var filePath: String = tool.MusicManager.getMusicFilePath(musicName, folder);
+        if (hxd.Res.get_loader().exists(filePath)) {
+            return hxd.Res.load(filePath).toSound();
+        }
+        return hxd.Res.load(tool.MusicManager.getMusicFilePath(musicName, tool.MusicManager.get_defaultFolder())).toSound();
+    }
+
+    public static function preload(musicName: String): Void {
+        if (musicName == null) {
+            return;
+        }
+        musicName = tool.MusicManager.extractMusicName(musicName);
+        for (folder in tool.MusicManager.getAllMusicFolders()) {
+            tool.MusicManager.get(musicName, folder).getData();
+        }
+    }
+
 }

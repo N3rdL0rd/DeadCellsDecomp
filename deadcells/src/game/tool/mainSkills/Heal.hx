@@ -420,13 +420,14 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onUnlockItem(kind: String): Void {
+        var self = this;
         super.onUnlockItem(kind);
         if (!this.isEnabled()) {
             return;
         }
         switch (kind) {
             case "Flask1", "Flask2", "Flask3", "Flask4":
-                this.set_healings(this.get_healings() + 1);
+                self.set_healings(self.get_healings() + 1);
                 HUD.ME.setHealings(this.get_healings(), this.get_maxHealings());
         }
     }

@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.atk.atkSources;
 
-class TrapAttackSource extends tool.atk.AttackSource.AttackSourceImpl {
+class TrapAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.LevelTrap> {
     public function new(parent: en.LevelTrap) {
         super(parent);
     }

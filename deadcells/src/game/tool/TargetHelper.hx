@@ -2403,7 +2403,7 @@ class TargetHelper {
     public function getBest(): Entity {
         var best: { var e: Entity; var out: Bool; var score: Float; } = null;
         for (t in this.currents) {
-            if (!t.out && (best == null || best.score < t.score)) {
+            if (!t.out && (best == null || t.score > best.score)) {
                 best = t;
             }
         }

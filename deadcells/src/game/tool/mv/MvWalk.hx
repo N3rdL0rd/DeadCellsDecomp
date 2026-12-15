@@ -11,6 +11,9 @@ class MvWalk extends tool.AutoMove {
     public var pathFinderWeights: haxe.ds.EnumValueMap<Dynamic,Float>;
     public var canFall: Bool;
     public var curJump: { var fx: Float; var hei: Float; var ratio: Float; var spd: Float; var tx: Float; var y: Float; };
+
+    public dynamic function onEndJump(): Void {
+    }
     public var t: tool.CPoint;
     public var next: tool.CPoint;
 
@@ -1074,9 +1077,6 @@ class MvWalk extends tool.AutoMove {
             __ctx.inPos += 4;
             this.curJump = { fx: fx, hei: hei, ratio: ratio, spd: spd, tx: tx, y: y };
         }
-    }
-
-    public dynamic function onEndJump(): Void {
     }
 
     public static function __anon_36117(): Void {

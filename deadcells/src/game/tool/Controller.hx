@@ -25,6 +25,21 @@ class Controller {
     public var exclusiveList: Array<tool.Controller.ControllerAccess>;
     public var controllerAccessList: Array<tool.Controller.ControllerAccess>;
     public var triggerDeadzone: Null<Float>;
+
+    public dynamic function onPadEnabled(): Void {
+    }
+
+    public dynamic function onPadDisabled(): Void {
+    }
+
+    public dynamic function onChange(): Void {
+    }
+
+    public dynamic function onActPressed(act: Int, isKey: Bool): Void {
+        for (ca in this.controllerAccessList) {
+            ca.onActPressed(act, isKey);
+        }
+    }
     public var pressTimers: Array<Float>;
     public var framePresses: Array<Int>;
     public var needRelease: Array<Dynamic>;
@@ -598,20 +613,6 @@ class Controller {
         }
     }
 
-    public dynamic function onActPressed(act: Int, isKey: Bool): Void {
-        for (ca in this.controllerAccessList) {
-            ca.onActPressed(act, isKey);
-        }
-    }
-
-    public dynamic function onChange(): Void {
-    }
-
-    public dynamic function onPadDisabled(): Void {
-    }
-
-    public dynamic function onPadEnabled(): Void {
-    }
 }
 
 class BindingProfiles {
@@ -765,7 +766,8 @@ class ControllerAccess {
             this.parent.exclusiveId = null;
         }
         if (!disableSuspendTemp) {
-            this.parent.suspendTimer = Sys.time() + 0.07;
+            var p = this.parent;
+            p.suspendTimer = Sys.time() + 0.07;
         }
     }
 

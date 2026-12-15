@@ -27,6 +27,15 @@ class TwitchIrc {
     public var destroyed: Bool;
     public var recentMessages: haxe.ds.StringMap<Float>;
 
+    public dynamic function onSubscribe(msgId: String, subscriber: String, giftSentBy: String): Void {
+    }
+
+    public dynamic function onMessage(m: tool.TwitchMessage): Void {
+    }
+
+    public dynamic function onJoin(channel: String): Void {
+    }
+
     public function new() {
         this.destroyed = false;
         this.reconnect = Math.NaN;
@@ -455,12 +464,4 @@ class TwitchIrc {
         this.reconnect = Sys.time() + 2.0 * Math.pow(1.5, this.failure);
     }
 
-    public dynamic function onJoin(channel: String): Void {
-    }
-
-    public dynamic function onMessage(m: tool.TwitchMessage): Void {
-    }
-
-    public dynamic function onSubscribe(msgId: String, subscriber: String, giftSentBy: String): Void {
-    }
 }

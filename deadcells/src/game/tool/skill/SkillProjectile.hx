@@ -16,6 +16,13 @@ class SkillProjectile extends tool.skill.SkillEvent {
     public var pierce: Int;
     public var ignoreWalls: Bool;
 
+    public dynamic function spawnCustomBullet(skillData: tool.atk.AttackData, ang: Float): en.Bullet {
+        return null;
+    }
+
+    public dynamic function customTail(): Void {
+    }
+
     public function new(type: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, sprite: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: { var desc: String; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
         super(skill, delay, customId, trigger, minMaxRatio);
         this.type = type;
@@ -92,10 +99,4 @@ class SkillProjectile extends tool.skill.SkillEvent {
         return bullet;
     }
 
-    public dynamic function customTail(): Void {
-    }
-
-    public dynamic function spawnCustomBullet(skillData: tool.atk.AttackData, ang: Float): en.Bullet {
-        return null;
-    }
 }

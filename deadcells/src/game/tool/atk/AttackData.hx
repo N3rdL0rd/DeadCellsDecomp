@@ -26,7 +26,7 @@ class AttackData {
     public var useHeroScaling: Bool;
     public var volleyDmg: Int;
     public var inflictedDmg: Int;
-    public var tags: Array<Null<Bool>>;
+    public var tags: Array<Dynamic>;
     public var disableOneWayProtection: Bool;
     public var onHit: ((Entity, Entity) -> Void);
     public var sourceTier: Int;

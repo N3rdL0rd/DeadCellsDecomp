@@ -4,30 +4,57 @@ package tool.mod.script;
 import steam.Api;
 
 class Meta {
-    public static inline function removeSaveKey(saveKey: String): Bool {
-        return pr.Game.ME.keyModdedSave.remove(saveKey);
+
+    public static inline function isItemUnlocked(_itemName: String): Bool {
+        return Main.ME.user.itemMeta.hasUnlockedItem(_itemName);
     }
 
-    public static function getSaveKey(saveKey: String): Dynamic {
-        if (!pr.Game.ME.keyModdedSave.exists(saveKey)) {
-            return null;
+    public static function getAllLockedItemNames(): Array<String> {
+        var allLockedItems: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
+        var result: Array<String> = new Array();
+        for (item in allLockedItems) {
+            result.push(item);
         }
-        return pr.Game.ME.keyModdedSave.get(saveKey);
+        return result;
     }
 
-    public static function setSaveKey(saveKey: String, data: Dynamic): Bool {
-        if (pr.Game.ME.keyModdedSave.exists(saveKey)) {
-            return false;
+    public static function getAllUnlockedItemNames(): Array<Dynamic> {
+        var res: Array<Dynamic> = new Array();
+        res.concat(tool.mod.script.Meta.getAllUnlockedWeaponNames());
+        res.concat(tool.mod.script.Meta.getAllUnlockedSkillNames());
+        res.concat(tool.mod.script.Meta.getAllUnlockedMetaNames());
+        return res;
+    }
+
+    public static function getAllUnlockedWeaponNames(): Array<String> {
+        var unlockedWeapons: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
+        var result: Array<String> = new Array();
+        for (item in unlockedWeapons) {
+            result.push(item);
         }
-        pr.Game.ME.keyModdedSave.set(saveKey, data);
-        return true;
+        return result;
     }
 
-    public static function changeAssistModeValue(_enemyDamage: Float = 1.0, _enemyHealth: Float = 1.0, _trapDamage: Float = 1.0, _lock: Bool = false): Void {
-        Main.ME.options.assistMode.enemyDamage = _enemyDamage;
-        Main.ME.options.assistMode.enemyHealth = _enemyHealth;
-        Main.ME.options.assistMode.trapDamage = _trapDamage;
-        pr.Game.ME.lockAssistModeValues = _lock;
+    public static function getAllUnlockedSkillNames(): Array<String> {
+        var unlockedSkills: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
+        var result: Array<String> = new Array();
+        for (item in unlockedSkills) {
+            result.push(item);
+        }
+        return result;
+    }
+
+    public static function getAllUnlockedMetaNames(): Array<String> {
+        var unlockedMeta: Array<String> = Main.ME.user.itemMeta.getAllMetaUnlocked();
+        var result: Array<String> = new Array();
+        for (item in unlockedMeta) {
+            result.push(item);
+        }
+        return result;
+    }
+
+    public static inline function hasMetaRune(_runeName: String): Bool {
+        return Main.ME.user.itemMeta.hasPermanentItem(_runeName);
     }
 
     public static function hasDlc(cdbId: String): Bool {
@@ -68,55 +95,30 @@ class Meta {
         }
     }
 
-    public static inline function hasMetaRune(_runeName: String): Bool {
-        return Main.ME.user.itemMeta.hasPermanentItem(_runeName);
+    public static function changeAssistModeValue(_enemyDamage: Float = 1.0, _enemyHealth: Float = 1.0, _trapDamage: Float = 1.0, _lock: Bool = false): Void {
+        Main.ME.options.assistMode.enemyDamage = _enemyDamage;
+        Main.ME.options.assistMode.enemyHealth = _enemyHealth;
+        Main.ME.options.assistMode.trapDamage = _trapDamage;
+        pr.Game.ME.lockAssistModeValues = _lock;
     }
 
-    public static function getAllUnlockedMetaNames(): Array<String> {
-        var unlockedMeta: Array<String> = Main.ME.user.itemMeta.getAllMetaUnlocked();
-        var result: Array<String> = new Array();
-        for (item in unlockedMeta) {
-            result.push(item);
+    public static function setSaveKey(saveKey: String, data: Dynamic): Bool {
+        if (pr.Game.ME.keyModdedSave.exists(saveKey)) {
+            return false;
         }
-        return result;
+        pr.Game.ME.keyModdedSave.set(saveKey, data);
+        return true;
     }
 
-    public static function getAllUnlockedSkillNames(): Array<String> {
-        var unlockedSkills: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
-        var result: Array<String> = new Array();
-        for (item in unlockedSkills) {
-            result.push(item);
+    public static function getSaveKey(saveKey: String): Dynamic {
+        if (!pr.Game.ME.keyModdedSave.exists(saveKey)) {
+            return null;
         }
-        return result;
+        return pr.Game.ME.keyModdedSave.get(saveKey);
     }
 
-    public static function getAllUnlockedWeaponNames(): Array<String> {
-        var unlockedWeapons: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
-        var result: Array<String> = new Array();
-        for (item in unlockedWeapons) {
-            result.push(item);
-        }
-        return result;
+    public static inline function removeSaveKey(saveKey: String): Bool {
+        return pr.Game.ME.keyModdedSave.remove(saveKey);
     }
 
-    public static function getAllUnlockedItemNames(): Array<Dynamic> {
-        var res: Array<Dynamic> = new Array();
-        res.concat(tool.mod.script.Meta.getAllUnlockedWeaponNames());
-        res.concat(tool.mod.script.Meta.getAllUnlockedSkillNames());
-        res.concat(tool.mod.script.Meta.getAllUnlockedMetaNames());
-        return res;
-    }
-
-    public static function getAllLockedItemNames(): Array<String> {
-        var allLockedItems: Array<String> = Main.ME.user.itemMeta.getAllLockedItems();
-        var result: Array<String> = new Array();
-        for (item in allLockedItems) {
-            result.push(item);
-        }
-        return result;
-    }
-
-    public static inline function isItemUnlocked(_itemName: String): Bool {
-        return Main.ME.user.itemMeta.hasUnlockedItem(_itemName);
-    }
 }
