@@ -87,7 +87,7 @@ class Pointer extends Process {
         this.x = h.get_globalSprX();
         this.y = h.get_globalSprY();
         if (str != null) {
-            this.label = new Text(this.root, null, null, 1.0, null, null);
+            this.label = new Text(this.root, null, null, null, null, null);
             this.label.set_text(str);
         }
     }

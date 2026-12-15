@@ -18,7 +18,7 @@ class NewsPanel extends Process {
     public var bg: h2d.Object<Dynamic>;
     public var controller: tool.Controller.ControllerAccess;
     public var focused: Bool;
-    public var timeFocused: Float;
+
 
     public function new(p: Pkg_libs_Process) {
         this.timeFocused = 0.0;
@@ -310,4 +310,6 @@ class NewsPanel extends Process {
 
     public dynamic function onMove(): Void {
     }
+
+    public var timeFocused: Float;
 }

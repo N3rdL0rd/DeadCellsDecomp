@@ -88,7 +88,7 @@ class CustomItemChooser extends Process {
         blackBGColor.w = (var5 >>> 24) / 255.0;
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.85;
-        this.title = new Text(null, false, true, 1.0, null, null);
+        this.title = new Text(null, false, true, null, null, null);
         this.root.addChildAt(this.title, 1);
         this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
         this.fbItems.set_verticalAlign(h2d.FlowAlign.Middle);
@@ -3769,7 +3769,7 @@ class CustomItemChooser extends Process {
         statusIcon.scaleY = pixelScale;
         var var22: Int = Std.int(this.get_pixelScale() * 25.0);
         f.getProperties(statusIcon).minWidth = var22;
-        var text: Text = new Text(f, false, null, 1.0, null, null);
+        var text: Text = new Text(f, false, null, null, null, null);
         text.set_text(GetText.inlineL113(Lang.t, "Nécessite d'être débloqué auprès du Collecteur", null));
         text.maxWidthWanted = Std.int(this.fbItems.x) >> 1;
         text.onResize();

@@ -79,6 +79,8 @@ class DefaultPause extends Pause {
     public var tw2: Tween;
     public var controller: tool.Controller.ControllerAccess;
     public var locked: Bool;
+    public dynamic function uponClosing(): Void {
+    }
     public var showHUDonClose: Bool;
     public var shouldClose: Bool;
 
@@ -1261,7 +1263,7 @@ class DefaultPause extends Pause {
             this.backpackTextFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
             this.backpackTextFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
             this.backpackTextFlow.set_borderHeight(Std.int(this.get_pixelScale() * 5.0));
-            this.backpackName = new Text(this.backpackTextFlow, true, null, 1.0, null, null);
+            this.backpackName = new Text(this.backpackTextFlow, true, null, null, null, null);
             var mainTier: String = null;
             if (item != null) {
                 hero2 = pr.Game.ME.hero;
@@ -6169,9 +6171,6 @@ class DefaultPause extends Pause {
         }
         var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
         this.selection.alpha = 0.8 + var19;
-    }
-
-    public dynamic function uponClosing(): Void {
     }
 
     public static function __anon_37781(_arg: tool.Result): Void {

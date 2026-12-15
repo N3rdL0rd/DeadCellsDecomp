@@ -9,6 +9,9 @@ import ui.Text;
 import ui.icon.TierIcon;
 
 class TierBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
     public var brutalityTier: Tier;
     public var tacticTier: Tier;
     public var survivalTier: Tier;
@@ -85,10 +88,6 @@ class TierBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var var35: Int = Std.int(this.heiAsk * this.get_pixelScale());
         var var39: Int = Std.int(0.0 * this.get_pixelScale()) * 2;
         super.addBounds(relativeTo, out, 0.0, 0.0, var31, Std.int(var35 + var39));
-    }
-
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
     }
 }
 

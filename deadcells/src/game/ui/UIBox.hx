@@ -5,6 +5,9 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
 class UIBox extends h2d.Layers {
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
     public var wid: Int;
     public var hei: Int;
     public var padH: Int;
@@ -82,33 +85,34 @@ class UIBox extends h2d.Layers {
         super.addChildAt(this.sg, 2);
     }
 
-    public static function drawBoxBlueAssist(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
-        var spr: UIBox = new UIBox("boxBlueAccessibility", wid, hei, padH, padV);
-        spr.colorizeSG(colBG);
+    public static function drawBoxMain(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, col: Null<Int> = 1383997, adjust: Null<Bool> = false): UIBox {
+        var spr: UIBox = new UIBox("boxMain", wid, hei, cast(padH, Int), cast(padV, Int));
+        spr.colorizeSG(cast(col, Int));
+        if (cast(adjust, Bool)) {
+            spr.adjust();
+        }
         return spr;
     }
 
-    public static function drawBoxThink(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
-        var spr: UIBox = new UIBox("boxThink", wid, hei, padH, padV);
-        spr.colorizeSG(colBG);
+    public static function drawBoxHud(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, adjust: Null<Bool> = false): UIBox {
+        var spr: UIBox = new UIBox("boxHud", wid, hei, cast(padH, Int), cast(padV, Int));
+        if (cast(adjust, Bool)) {
+            spr.adjust();
+        }
         return spr;
     }
 
-    public static function drawBoxCollector(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
-        var spr: UIBox = new UIBox("boxCollecorDialog", wid, hei, padH, padV);
+    public static function drawBoxLegendaryOutline(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, adjust: Null<Bool> = false): UIBox {
+        var spr: UIBox = new UIBox("boxLegendary", wid, hei, cast(padH, Int), cast(padV, Int));
+        if (cast(adjust, Bool)) {
+            spr.adjust();
+        }
         return spr;
     }
 
-    public static function drawBoxDialog(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
-        var spr: UIBox = new UIBox("boxMain", wid, hei, padH, padV);
-        spr.colorizeSG(colBG);
-        spr.addSecondaryBox("boxDialog");
-        return spr;
-    }
-
-    public static function drawBoxInfo(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, col: Null<Int> = 1383997, alpha: Null<Float> = 0.8, adjust: Null<Bool> = false): UIBox {
-        var spr: UIBox = new UIBox("boxInfo", wid, hei, padH, padV);
-        spr.setBG(cast(col, Int), alpha);
+    public static function drawBoxOutline(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, col: Null<Int> = 2375795, adjust: Null<Bool> = false): UIBox {
+        var spr: UIBox = new UIBox("boxLine", wid, hei, cast(padH, Int), cast(padV, Int));
+        spr.colorizeSG(cast(col, Int));
         if (cast(adjust, Bool)) {
             spr.adjust();
         }
@@ -127,37 +131,36 @@ class UIBox extends h2d.Layers {
         return spr;
     }
 
-    public static function drawBoxOutline(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, col: Null<Int> = 2375795, adjust: Null<Bool> = false): UIBox {
-        var spr: UIBox = new UIBox("boxLine", wid, hei, cast(padH, Int), cast(padV, Int));
-        spr.colorizeSG(cast(col, Int));
+    public static function drawBoxInfo(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, col: Null<Int> = 1383997, alpha: Null<Float> = 0.8, adjust: Null<Bool> = false): UIBox {
+        var spr: UIBox = new UIBox("boxInfo", wid, hei, padH, padV);
+        spr.setBG(cast(col, Int), alpha);
         if (cast(adjust, Bool)) {
             spr.adjust();
         }
         return spr;
     }
 
-    public static function drawBoxLegendaryOutline(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, adjust: Null<Bool> = false): UIBox {
-        var spr: UIBox = new UIBox("boxLegendary", wid, hei, cast(padH, Int), cast(padV, Int));
-        if (cast(adjust, Bool)) {
-            spr.adjust();
-        }
+    public static function drawBoxDialog(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
+        var spr: UIBox = new UIBox("boxMain", wid, hei, padH, padV);
+        spr.colorizeSG(colBG);
+        spr.addSecondaryBox("boxDialog");
         return spr;
     }
 
-    public static function drawBoxHud(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, adjust: Null<Bool> = false): UIBox {
-        var spr: UIBox = new UIBox("boxHud", wid, hei, cast(padH, Int), cast(padV, Int));
-        if (cast(adjust, Bool)) {
-            spr.adjust();
-        }
+    public static function drawBoxCollector(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
+        var spr: UIBox = new UIBox("boxCollecorDialog", wid, hei, padH, padV);
         return spr;
     }
 
-    public static function drawBoxMain(wid: Float, hei: Float, padH: Null<Int> = 2, padV: Null<Int> = 6, col: Null<Int> = 1383997, adjust: Null<Bool> = false): UIBox {
-        var spr: UIBox = new UIBox("boxMain", wid, hei, cast(padH, Int), cast(padV, Int));
-        spr.colorizeSG(cast(col, Int));
-        if (cast(adjust, Bool)) {
-            spr.adjust();
-        }
+    public static function drawBoxThink(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
+        var spr: UIBox = new UIBox("boxThink", wid, hei, padH, padV);
+        spr.colorizeSG(colBG);
+        return spr;
+    }
+
+    public static function drawBoxBlueAssist(wid: Float, hei: Float, padH: Int = 2, padV: Int = 6, colBG: Int): UIBox {
+        var spr: UIBox = new UIBox("boxBlueAccessibility", wid, hei, padH, padV);
+        spr.colorizeSG(colBG);
         return spr;
     }
 
@@ -390,9 +393,5 @@ class UIBox extends h2d.Layers {
         if (this.parent != null) {
             this.parent.removeChild(this);
         }
-    }
-
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
     }
 }

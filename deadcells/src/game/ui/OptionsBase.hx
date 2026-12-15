@@ -75,12 +75,12 @@ class OptionWidget extends h2d.Flow {
         interactive2.x = this.paddingLeft;
     }
 
-    public dynamic function getGlobalY(): Float {
-        return this.options.selection.parent.globalToLocal(super.localToGlobal(null)).y;
-    }
-
     public dynamic function getGlobalX(): Float {
         return this.options.selection.parent.globalToLocal(super.localToGlobal(null)).x + this.paddingLeft;
+    }
+
+    public dynamic function getGlobalY(): Float {
+        return this.options.selection.parent.globalToLocal(super.localToGlobal(null)).y;
     }
 }
 
@@ -145,7 +145,7 @@ class OptionsBase extends Process {
         this.selection.alpha = 0.0;
         this.root.addChildAt(this.selection, 1);
         var pressTxt: String = GetText.inlineL113(Lang.t, "Appuyez sur un bouton. || XBox terminology", null);
-        this.pressText = new Text(null, true, null, 1.0, null, null);
+        this.pressText = new Text(null, true, null, null, null, null);
         this.pressText.set_text(pressTxt);
         this.pressText.set_visible(false);
         this.root.addChildAt(this.pressText, 5);

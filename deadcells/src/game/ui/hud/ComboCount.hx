@@ -8,6 +8,9 @@ import ui.ImageVerticalAlign;
 import ui.Text;
 
 class ComboCount extends h2d.Flow {
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
     public var value: Int;
     public var text: Text;
     public var multText: Text;
@@ -334,9 +337,5 @@ class ComboCount extends h2d.Flow {
         this.text.onResize();
         this.multText.onResize();
         super.reflow();
-    }
-
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
     }
 }

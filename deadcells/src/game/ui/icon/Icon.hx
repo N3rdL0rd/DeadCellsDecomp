@@ -11,11 +11,6 @@ class Icon extends h2d.Bitmap {
         super(tile, parent);
     }
 
-    public static function createMobIcon(mobKind: String, parent: h2d.Object<Dynamic>): Icon {
-        var tile: h2d.Tile = Assets.getMob(mobKind);
-        return new Icon(tile, parent);
-    }
-
     public static function createItemIcon(itemKind: String, parent: h2d.Object<Dynamic>): Icon {
         var icon: Icon;
         var tierKind: String;
@@ -45,6 +40,11 @@ class Icon extends h2d.Bitmap {
                 icon = new Icon(tile, parent);
         }
         return icon;
+    }
+
+    public static function createMobIcon(mobKind: String, parent: h2d.Object<Dynamic>): Icon {
+        var tile: h2d.Tile = Assets.getMob(mobKind);
+        return new Icon(tile, parent);
     }
 
     public function addForeground(tile: h2d.Tile): Void {

@@ -30,20 +30,12 @@ import ui.Text;
 import ui.UIBox;
 import ui.hud.Skill;
 
-enum __ClosureCtx_23716 {
-    Ctx(arg0: Null<Int>, arg1: CollectorPanel);
-}
-
 enum __ClosureCtx_23726 {
     Ctx(arg0: Int, arg1: Int, arg2: CollectorPanel);
 }
 
 enum __ClosureCtx_23733 {
     Ctx(arg0: ListEntry, arg1: tool.ItemMetaManager.ItemProgress, arg2: Bool, arg3: Bar, arg4: h2d.Bitmap, arg5: CollectorPanel);
-}
-
-enum __ClosureCtx_23736 {
-    Ctx(arg0: tool.ItemMetaManager.ItemProgress, arg1: CollectorPanel);
 }
 
 class CollectorPanel extends Process {
@@ -246,7 +238,28 @@ class CollectorPanel extends Process {
 
     public function highlightNextBluePrint(): Void {
         var i: Null<Int> = this.toHighlight.shift();
-        this.metaList.select(cast(i, Int), true, true, (__anon_36505).bind(__ClosureCtx_23716.Ctx(i, this)));
+        this.metaList.select(cast(i, Int), true, true, function() {
+        var var16: String;
+        var e: ListEntry = this.metaList.entries[cast(i, Int)];
+        e.content.set_visible(true);
+        var t: Float = this.unlockedFx(e);
+        var delayer2: Delayer = this.delayer;
+        var var21: Null<Int> = i;
+        if (var21 == null) {
+            var16 = null;
+        } else {
+            var16 = Std.string(var21);
+        }
+        delayer2.addS("highlight" + var16, function() {
+        var toHighlightLength: Int = this.toHighlight.length;
+        if (toHighlightLength > 0) {
+            this.highlightNextBluePrint();
+        } else {
+            this.metaList.select(cast(i, Int), true, true, null);
+            this.controller.manualLock = false;
+        }
+    }, t);
+    });
     }
 
     public function baseFilter(data: tool.ItemMetaManager.ItemProgress): Bool {
@@ -2351,7 +2364,18 @@ class CollectorPanel extends Process {
     public function onComplete(data: tool.ItemMetaManager.ItemProgress): Void {
         this.controller.manualLock = true;
         var t: Float = this.completeFx(data);
-        this.delayer.addS(null, (__anon_36521).bind(__ClosureCtx_23736.Ctx(data, this)), t);
+        this.delayer.addS(null, function() {
+        this.fControlLabel.set_visible(false);
+        this.blur(cast 6, 1.15);
+        new RewardPopup(Data.item.byId.get(data.itemId), function() {
+        this.controller.manualLock = false;
+        this.fControlLabel.set_visible(true);
+        this.metaList.filterEntries(this.filterEntries, null);
+        this.updateEntries();
+        this.updateItemDesc();
+        this.unblur();
+    });
+    }, t);
         this.applyEffect(data.itemId);
     }
 
@@ -3710,29 +3734,6 @@ class CollectorPanel extends Process {
         }
     }
 
-    public static function __anon_36505(i: __ClosureCtx_23716): Void {
-        var var16: String;
-        var e: ListEntry = (switch (i) { case __ClosureCtx_23716.Ctx(_, __param): __param; }).metaList.entries[cast((switch (i) { case __ClosureCtx_23716.Ctx(__param, _): __param; }), Int)];
-        e.content.set_visible(true);
-        var t: Float = (switch (i) { case __ClosureCtx_23716.Ctx(_, __param): __param; }).unlockedFx(e);
-        var delayer2: Delayer = (switch (i) { case __ClosureCtx_23716.Ctx(_, __param): __param; }).delayer;
-        var var21: Null<Int> = (switch (i) { case __ClosureCtx_23716.Ctx(__param, _): __param; });
-        if (var21 == null) {
-            var16 = null;
-        } else {
-            var16 = Std.string(var21);
-        }
-        delayer2.addS("highlight" + var16, function() {
-        var toHighlightLength: Int = (switch (i) { case __ClosureCtx_23716.Ctx(_, __param): __param; }).toHighlight.length;
-        if (toHighlightLength > 0) {
-            (switch (i) { case __ClosureCtx_23716.Ctx(_, __param): __param; }).highlightNextBluePrint();
-        } else {
-            (switch (i) { case __ClosureCtx_23716.Ctx(_, __param): __param; }).metaList.select(cast((switch (i) { case __ClosureCtx_23716.Ctx(__param, _): __param; }), Int), true, true, null);
-            (switch (i) { case __ClosureCtx_23716.Ctx(_, __param): __param; }).controller.manualLock = false;
-        }
-    }, t);
-    }
-
     public static function __anon_36508(c0: __ClosureCtx_23726, c1: HParticle): Void {
         c1.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
         var var22: Float = 0.3 + Math.random() * 0.5;
@@ -3830,18 +3831,6 @@ class CollectorPanel extends Process {
         c1.set_lifeS(0.3 + Math.random() * 0.2);
     }
 
-    public static function __anon_36521(data: __ClosureCtx_23736): Void {
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).fControlLabel.set_visible(false);
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).blur(cast 6, 1.15);
-        new RewardPopup(Data.item.byId.get((switch (data) { case __ClosureCtx_23736.Ctx(__param, _): __param; }).itemId), function() {
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).controller.manualLock = false;
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).fControlLabel.set_visible(true);
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).metaList.filterEntries((switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).filterEntries, null);
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).updateEntries();
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).updateItemDesc();
-        (switch (data) { case __ClosureCtx_23736.Ctx(_, __param): __param; }).unblur();
-    });
-    }
 }
 
 @:native("ui._CollectorPanel.MetaList")

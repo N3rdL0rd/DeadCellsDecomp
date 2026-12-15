@@ -1444,24 +1444,24 @@ class DebugPopUp extends Window {
         }
     }
 
-    public dynamic function onMap(): Void {
-    }
-
-    public dynamic function onSwapAlt(): Void {
-    }
-
-    public dynamic function onSwap(): Void {
-    }
-
-    public dynamic function onNext(): Void {
-    }
-
-    public dynamic function onPrev(): Void {
+    public dynamic function onCancel(): Void {
     }
 
     public dynamic function onClose(): Void {
     }
 
-    public dynamic function onCancel(): Void {
+    public dynamic function onPrev(): Void {
+    }
+
+    public dynamic function onNext(): Void {
+    }
+
+    public dynamic function onSwap(): Void {
+    }
+
+    public dynamic function onSwapAlt(): Void {
+    }
+
+    public dynamic function onMap(): Void {
     }
 }

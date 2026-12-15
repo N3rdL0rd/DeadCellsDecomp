@@ -65,7 +65,7 @@ class Saying extends Process {
         var root2: h2d.Layers = e._level.root;
         var8 = Const.ROOT_DP_CTX_UI;
         super.createRootInLayers(root2, var8);
-        this.tf = new Text(null, null, null, 1.0, null, null);
+        this.tf = new Text(null, null, null, null, null, null);
         var8 = 150;
         this.uMaxWid = var8;
         this.tf.customScale = Main.ME.options.dialogueTextScale;

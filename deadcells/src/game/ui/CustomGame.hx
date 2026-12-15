@@ -192,12 +192,12 @@ class CGWidget extends h2d.Flow {
         return this.isEnable;
     }
 
-    public dynamic function getGlobalY(from: h2d.Object<Dynamic>): Float {
-        return from.globalToLocal(super.localToGlobal(null)).y;
-    }
-
     public dynamic function getGlobalX(from: h2d.Object<Dynamic>): Float {
         return from.globalToLocal(super.localToGlobal(null)).x + this.paddingLeft;
+    }
+
+    public dynamic function getGlobalY(from: h2d.Object<Dynamic>): Float {
+        return from.globalToLocal(super.localToGlobal(null)).y;
     }
 }
 
@@ -404,7 +404,7 @@ class CustomGame extends Process {
         var var373: Int;
         var var383: Int;
         if (this.achievWarning == null) {
-            this.achievWarning = new Text(null, null, null, 1.0, null, null);
+            this.achievWarning = new Text(null, null, null, null, null, null);
             this.achievWarning.set_textAlign(h2d.Align.Right);
             this.achievWarning.set_textColor(16711680);
             this.root.addChildAt(this.achievWarning, 5);
@@ -1915,7 +1915,7 @@ class CustomGame extends Process {
             bmp.posChanged = true;
             bmp.scaleY = pixelScale;
         }
-        var text: Text = new Text(flow, true, null, 1.0, null, null);
+        var text: Text = new Text(flow, true, null, null, null, null);
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var56 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -3676,7 +3676,7 @@ class CustomGame extends Process {
         }
         var valueText: String = StringTools.lpad(Std.string(value), "0", numDigit);
         for (i in 0...numDigit) {
-            nText = new Text(numFlow, true, null, 1.0, null, null);
+            nText = new Text(numFlow, true, null, null, null, null);
             var76 = Std.int(this.get_pixelScale() * 8.0);
             numFlow.getProperties(nText).minWidth = var76;
             nText.set_textAlign(h2d.Align.Center);

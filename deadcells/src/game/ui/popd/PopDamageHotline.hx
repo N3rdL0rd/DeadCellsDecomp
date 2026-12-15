@@ -16,7 +16,7 @@ class PopDamageHotline extends PopDamage {
         this.textLayer = ([] : Array<Text>);
         super(e, ad, dmgIdx, big, customFont);
         for (i in 0...5) {
-            text2 = new Text(null, big, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, 1.0, null, customFont);
+            text2 = new Text(null, big, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, null, null, customFont);
             text2.set_textAlign(h2d.Align.Center);
             text2.set_text(Std.string(ad.finalDmg) + (!(1.0 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? "" : "+"));
             shad = (cast text2.addShader(new HotlineText()) : HotlineText);

@@ -9,6 +9,94 @@ import ui.ImageVerticalAlign;
 
 class Text extends h2d.HtmlText {
     public static var COLORS: haxe.ds.StringMap<Int>;
+
+    public static function onCdbReload(): Void {
+        if (Data.gui == null) {
+            return;
+        }
+        if (Text.COLORS == null) {
+            Text.COLORS = new haxe.ds.StringMap<Int>();
+        }
+        Text.COLORS.set("AF", Cdb.getGUIColor("tc_af"));
+        Text.COLORS.set("BA", Cdb.getGUIColor("tc_ba"));
+        Text.COLORS.set("BL", Cdb.getGUIColor("tc_bl"));
+        Text.COLORS.set("CC", Cdb.getGUIColor("tc_cc"));
+        Text.COLORS.set("CE", Cdb.getGUIColor("tc_ce"));
+        Text.COLORS.set("CL", Cdb.getGUIColor("tc_cl"));
+        Text.COLORS.set("CO", Cdb.getGUIColor("tc_co"));
+        Text.COLORS.set("EL", Cdb.getGUIColor("tc_el"));
+        Text.COLORS.set("FI", Cdb.getGUIColor("tc_fi"));
+        Text.COLORS.set("GO", Cdb.getGUIColor("tc_go"));
+        Text.COLORS.set("HT", Cdb.getGUIColor("tc_ht"));
+        Text.COLORS.set("IC", Cdb.getGUIColor("tc_ic"));
+        Text.COLORS.set("LE", Cdb.getGUIColor("tc_le"));
+        Text.COLORS.set("LO", Cdb.getGUIColor("tc_lo"));
+        Text.COLORS.set("MI", Cdb.getGUIColor("tc_mi"));
+        Text.COLORS.set("MO", Cdb.getGUIColor("tc_mo"));
+        Text.COLORS.set("PA", Cdb.getGUIColor("tc_pa"));
+        Text.COLORS.set("PE", Cdb.getGUIColor("tc_pe"));
+        Text.COLORS.set("RA", Cdb.getGUIColor("tc_ra"));
+        Text.COLORS.set("RO", Cdb.getGUIColor("tc_ro"));
+        Text.COLORS.set("SH", Cdb.getGUIColor("tc_sh"));
+        Text.COLORS.set("ST", Cdb.getGUIColor("tc_st"));
+        Text.COLORS.set("TE", Cdb.getGUIColor("tc_te"));
+        Text.COLORS.set("TO", Cdb.getGUIColor("tc_to"));
+        Text.COLORS.set("WE", Cdb.getGUIColor("tc_we"));
+        Text.applyTierColors();
+    }
+
+    public static function applyTierColors(): Void {
+        var var7: Int;
+        var var29: Int;
+        var var42: Int;
+        if (Text.COLORS == null) {
+            Text.onCdbReload();
+        }
+        if (Main.ME.options != null) {
+            var var12: haxe.ds.StringMap<Int> = Text.COLORS;
+            if (Main.ME.options.doOverrideBrutalityColor) {
+                var7 = Main.ME.options.overrideBrutalityColor;
+            } else {
+                var7 = Cdb.getGUIColor("tc_br");
+            }
+            var12.set("BR", var7);
+            var var20: haxe.ds.StringMap<Int> = Text.COLORS;
+            if (Main.ME.options.doOverrideTacticColor) {
+                var29 = Main.ME.options.overrideTacticColor;
+            } else {
+                var29 = Cdb.getGUIColor("tc_ta");
+            }
+            var20.set("TA", var29);
+            var var33: haxe.ds.StringMap<Int> = Text.COLORS;
+            if (Main.ME.options.doOverrideSurvivalColor) {
+                var42 = Main.ME.options.overrideSurvivalColor;
+            } else {
+                var42 = Cdb.getGUIColor("tc_su");
+            }
+            var33.set("SU", var42);
+        } else {
+            Text.COLORS.set("BR", Cdb.getGUIColor("tc_br"));
+            Text.COLORS.set("TA", Cdb.getGUIColor("tc_ta"));
+            Text.COLORS.set("SU", Cdb.getGUIColor("tc_su"));
+        }
+    }
+
+    public static function getTierColor(tier: String): Int {
+        if (Text.COLORS == null) {
+            Text.onCdbReload();
+        }
+        var var4: haxe.Constraints.IMap<Dynamic, Dynamic> = Text.COLORS;
+        var var5: String = tier;
+        switch (tier) {
+            case "Brutality":
+                var5 = "BR";
+            case "Survival":
+                var5 = "SU";
+            case "Tactic":
+                var5 = "TA";
+        }
+        return cast((cast var4 : haxe.ds.StringMap<Dynamic>).get(var5), Int);
+    }
     public static var REG_TAG: EReg = new EReg("\\{(.*?)@([A-Z]{2}|img)\\}", "g");
     public static var REG_IMG: EReg = new EReg("^[A-Za-z0-9_-]+$", "");
     public static var HTML: EReg = new EReg("[<>&]", "");
@@ -21,12 +109,16 @@ class Text extends h2d.HtmlText {
     public var customScale: Float;
     public var imageVerticalAlign: ImageVerticalAlign;
     public var customFont: { var chars: String; var font: String; };
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
     public var rawText: String;
     public var highResFont: Bool;
     public var background: HSprite;
     public var canHaveBackground: Bool;
 
-    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign, customFont: { var chars: String; var font: String; }) {
+    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Null<Float>, imageVerticalAlign: ImageVerticalAlign, customFont: { var chars: String; var font: String; }) {
+        var customScale2: Float = (customScale == null ? 1.0 : customScale);
         if (imageVerticalAlign == null) {
             imageVerticalAlign = ImageVerticalAlign.Bottom;
         }
@@ -37,7 +129,7 @@ class Text extends h2d.HtmlText {
         this.maxWidthWanted = -1.0;
         this.onResize();
         this.isMedieval = cast(isMedieval, Bool);
-        this.customScale = customScale;
+        this.customScale = customScale2;
         this.imageVerticalAlign = imageVerticalAlign;
         this.customFont = customFont;
         if (Text.COLORS == null) {
@@ -94,93 +186,6 @@ class Text extends h2d.HtmlText {
         this.initBackground();
     }
 
-    public static function getTierColor(tier: String): Int {
-        if (Text.COLORS == null) {
-            Text.onCdbReload();
-        }
-        var var4: haxe.Constraints.IMap<Dynamic, Dynamic> = Text.COLORS;
-        var var5: String = tier;
-        switch (tier) {
-            case "Brutality":
-                var5 = "BR";
-            case "Survival":
-                var5 = "SU";
-            case "Tactic":
-                var5 = "TA";
-        }
-        return cast((cast var4 : haxe.ds.StringMap<Dynamic>).get(var5), Int);
-    }
-
-    public static function applyTierColors(): Void {
-        var var7: Int;
-        var var29: Int;
-        var var42: Int;
-        if (Text.COLORS == null) {
-            Text.onCdbReload();
-        }
-        if (Main.ME.options != null) {
-            var var12: haxe.ds.StringMap<Int> = Text.COLORS;
-            if (Main.ME.options.doOverrideBrutalityColor) {
-                var7 = Main.ME.options.overrideBrutalityColor;
-            } else {
-                var7 = Cdb.getGUIColor("tc_br");
-            }
-            var12.set("BR", var7);
-            var var20: haxe.ds.StringMap<Int> = Text.COLORS;
-            if (Main.ME.options.doOverrideTacticColor) {
-                var29 = Main.ME.options.overrideTacticColor;
-            } else {
-                var29 = Cdb.getGUIColor("tc_ta");
-            }
-            var20.set("TA", var29);
-            var var33: haxe.ds.StringMap<Int> = Text.COLORS;
-            if (Main.ME.options.doOverrideSurvivalColor) {
-                var42 = Main.ME.options.overrideSurvivalColor;
-            } else {
-                var42 = Cdb.getGUIColor("tc_su");
-            }
-            var33.set("SU", var42);
-        } else {
-            Text.COLORS.set("BR", Cdb.getGUIColor("tc_br"));
-            Text.COLORS.set("TA", Cdb.getGUIColor("tc_ta"));
-            Text.COLORS.set("SU", Cdb.getGUIColor("tc_su"));
-        }
-    }
-
-    public static function onCdbReload(): Void {
-        if (Data.gui == null) {
-            return;
-        }
-        if (Text.COLORS == null) {
-            Text.COLORS = new haxe.ds.StringMap<Int>();
-        }
-        Text.COLORS.set("AF", Cdb.getGUIColor("tc_af"));
-        Text.COLORS.set("BA", Cdb.getGUIColor("tc_ba"));
-        Text.COLORS.set("BL", Cdb.getGUIColor("tc_bl"));
-        Text.COLORS.set("CC", Cdb.getGUIColor("tc_cc"));
-        Text.COLORS.set("CE", Cdb.getGUIColor("tc_ce"));
-        Text.COLORS.set("CL", Cdb.getGUIColor("tc_cl"));
-        Text.COLORS.set("CO", Cdb.getGUIColor("tc_co"));
-        Text.COLORS.set("EL", Cdb.getGUIColor("tc_el"));
-        Text.COLORS.set("FI", Cdb.getGUIColor("tc_fi"));
-        Text.COLORS.set("GO", Cdb.getGUIColor("tc_go"));
-        Text.COLORS.set("HT", Cdb.getGUIColor("tc_ht"));
-        Text.COLORS.set("IC", Cdb.getGUIColor("tc_ic"));
-        Text.COLORS.set("LE", Cdb.getGUIColor("tc_le"));
-        Text.COLORS.set("LO", Cdb.getGUIColor("tc_lo"));
-        Text.COLORS.set("MI", Cdb.getGUIColor("tc_mi"));
-        Text.COLORS.set("MO", Cdb.getGUIColor("tc_mo"));
-        Text.COLORS.set("PA", Cdb.getGUIColor("tc_pa"));
-        Text.COLORS.set("PE", Cdb.getGUIColor("tc_pe"));
-        Text.COLORS.set("RA", Cdb.getGUIColor("tc_ra"));
-        Text.COLORS.set("RO", Cdb.getGUIColor("tc_ro"));
-        Text.COLORS.set("SH", Cdb.getGUIColor("tc_sh"));
-        Text.COLORS.set("ST", Cdb.getGUIColor("tc_st"));
-        Text.COLORS.set("TE", Cdb.getGUIColor("tc_te"));
-        Text.COLORS.set("TO", Cdb.getGUIColor("tc_to"));
-        Text.COLORS.set("WE", Cdb.getGUIColor("tc_we"));
-        Text.applyTierColors();
-    }
 
     public function initBackground(): Void {
         if (Assets.ui == null) {
@@ -547,9 +552,5 @@ class Text extends h2d.HtmlText {
             this.background.set_visible(false);
         }
         super.draw(ctx);
-    }
-
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
     }
 }

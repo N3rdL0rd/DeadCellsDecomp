@@ -7,6 +7,10 @@ import ui.ControlLabel;
 class Process extends Pkg_libs_Process {
     public static var ALL: Array<Process> = [];
 
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
+
     public var blurFilter: h2d.filter.Blur;
     public var fControlLabel: h2d.Flow;
 
@@ -108,9 +112,5 @@ class Process extends Pkg_libs_Process {
     public override function onDispose(): Void {
         super.onDispose();
         Process.ALL.remove(this);
-    }
-
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
     }
 }

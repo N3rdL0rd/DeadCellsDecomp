@@ -23,6 +23,12 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.id = null;
     }
 
+    public static function action(act: Int, xr: Null<Float> = 0.0, yr: Null<Float> = 0.0, p: h2d.Object<Dynamic>): ControlIcon {
+        var controlIcon: ControlIcon = new ControlIcon(xr, yr, p);
+        controlIcon.setAction(act);
+        return controlIcon;
+    }
+
     public static function syncAll(): Void {
         for (i in ControlIcon.ALL) {
             if (i.act != null) {
@@ -30,12 +36,6 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 i.onSync();
             }
         }
-    }
-
-    public static function action(act: Int, xr: Null<Float> = 0.0, yr: Null<Float> = 0.0, p: h2d.Object<Dynamic>): ControlIcon {
-        var controlIcon: ControlIcon = new ControlIcon(xr, yr, p);
-        controlIcon.setAction(act);
-        return controlIcon;
     }
 
     public override function onAdd(): Void {
@@ -268,7 +268,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     icon.drawCircle(w * 0.5, w * 0.5, w * 0.5);
                     icon.beginFill(16777215, 0.1);
                     icon.drawCircle(w * 0.3, w * 0.3, w * 0.25);
-                    tf = new Text(this, null, null, 1.0, null, null);
+                    tf = new Text(this, null, null, null, null, null);
                     if (padKeyA == null) {
                         var34 = "?";
                     } else {
@@ -374,10 +374,10 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         }
     }
 
-    public dynamic function onSync(): Void {
-    }
-
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
+    }
+
+    public dynamic function onSync(): Void {
     }
 }

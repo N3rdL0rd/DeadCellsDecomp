@@ -179,7 +179,7 @@ class HUD extends Process {
         this.minimapCont = new h2d.Layers(this.rightFlowR);
         this.aboveMapFlow = new h2d.Flow(this.rightFlowR);
         this.aboveMapFlow.set_verticalAlign(h2d.FlowAlign.Bottom);
-        this.gameTime = new Text(this.aboveMapFlow, true, null, 1.0, null, null);
+        this.gameTime = new Text(this.aboveMapFlow, true, null, null, null, null);
         this.gameTime.set_textAlign(h2d.Align.Right);
         this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud", 0, (null : libs.heaps.slib.TileFlipMode)), null);
         this.bossCellCount.text.set_textColor(16412813);
@@ -214,7 +214,7 @@ class HUD extends Process {
         this.bmpCG = new h2d.Bitmap(Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size), flowBmp);
         var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("SpeedrunMode");
         this.bmpSM = new h2d.Bitmap(Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size), flowBmp);
-        this.curSeed = new Text(this.rightFlowR, null, null, 1.0, null, null);
+        this.curSeed = new Text(this.rightFlowR, null, null, null, null, null);
         this.curSeed.set_textAlign(h2d.Align.Right);
         this.rightFlowL = new h2d.Flow(this.rightFlow);
         this.rightFlowL.set_isVertical(true);
@@ -623,7 +623,7 @@ class HUD extends Process {
                 }
                 timeFlowP.set_minWidth(Std.int(var322 * 0.09));
             }
-            this.speedrunLastTime = new Text(timeFlowP, true, null, 1.0, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+            this.speedrunLastTime = new Text(timeFlowP, true, null, null, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
             this.speedrunLastTime.set_textAlign(h2d.Align.Right);
             this.speedrunLastTime.set_textColor(Cdb.getGUIColor("shp_timeTextColor"));
         }

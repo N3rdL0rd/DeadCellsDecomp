@@ -16,6 +16,9 @@ class HeartCounter extends h2d.Layers {
     public static var WIDTH: Int = 24;
     public static var HEIGHT: Int = 14;
 
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
     public var bg: h2d.TileGroup.ScaleGrid;
     public var icon: h2d.Bitmap;
     public var cptTxt: Text;
@@ -61,18 +64,7 @@ class HeartCounter extends h2d.Layers {
     }
 
     public function couterIncrementAnim(): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var tw3: Tweenie = HUD.ME.tw;
-        var var6: (Void -> Dynamic) = () -> this.cptTxt.customScale;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> this.cptTxt.customScale = cast(_setV, Float);
-        var9 = var8;
-        var _tween: Tween = tw3.create_(var7, var9, 1.0, 1.5, TType.TEaseOut, 200.0);
+        var _tween: Tween = HUD.ME.tw.create_(() -> this.cptTxt.customScale, (_setV) -> this.cptTxt.customScale = cast(_setV, Float), 1.0, 1.5, TType.TEaseOut, 200.0);
         var txtGrow: Tween = _tween;
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;
@@ -238,9 +230,5 @@ class HeartCounter extends h2d.Layers {
         var var11: Int = HeartCounter.HEIGHT;
         var var21: Float = this.get_pixelScale() * var11;
         super.addBounds(relativeTo, out, 0.0, 0.0, var18, Std.int(var21));
-    }
-
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
     }
 }

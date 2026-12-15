@@ -851,7 +851,7 @@ class AspectSelect extends Process {
                     var22 = enumParam1729;
             }
             var icon: Icon = Icon.createItemIcon(var22, fbAspect);
-            var tName: Text = new Text(fbAspect, true, null, 1.0, null, null);
+            var tName: Text = new Text(fbAspect, true, null, null, null, null);
             var var23: String = "Legendary";
             if (ii.hasAffix("Legendary")) {
                 langT = Lang.t;

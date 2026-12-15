@@ -45,6 +45,9 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var stateFade: Float;
     public var freezed: Bool;
     public var buffFlow: h2d.Flow;
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
     public var lowLife: Bool;
     public var bg: h2d.TileGroup.ScaleGrid;
     public var border: h2d.TileGroup.ScaleGrid;
@@ -1275,10 +1278,6 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         fInfection2.x = sbX;
         fInfection2.posChanged = true;
         fInfection2.y = var221;
-    }
-
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
     }
 
     public static function __anon_37739(infectionValue: __ClosureCtx_24504): Void {

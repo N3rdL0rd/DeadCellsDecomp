@@ -62,7 +62,7 @@ class GridSelector extends Process {
         var var3: Int = Std.int(this.get_pixelScale() * 8.0);
         var3 = mainFlow2.set_verticalSpacing(var3);
         mainFlow3.set_horizontalSpacing(var3);
-        this.title = new Text(null, false, true, 1.0, null, null);
+        this.title = new Text(null, false, true, null, null, null);
         this.title.set_text(this.getTitleText());
         this.title.set_textAlign(h2d.Align.Center);
         this.root.addChildAt(this.title, 1);
@@ -231,7 +231,7 @@ class GridSelector extends Process {
     }
 
     public function createNewSectionText(f: h2d.Flow, sectionName: String): Text {
-        var text: Text = new Text(f, null, null, 1.0, null, null);
+        var text: Text = new Text(f, null, null, null, null, null);
         text.set_text(sectionName);
         f.onBeforeReflow = () -> {
         var pixelScale: Float = this.get_pixelScale();

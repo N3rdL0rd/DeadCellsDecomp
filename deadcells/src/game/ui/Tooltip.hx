@@ -39,19 +39,8 @@ class Tooltip extends Window {
     }
 
     public function show(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
         this.visible = true;
-        var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.root.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, cast 0, 1.0, cast 200);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.root.alpha, (_setV) -> this.root.alpha = cast(_setV, Float), cast 0, 1.0, cast 200);
         super.resume();
     }
 
@@ -66,16 +55,7 @@ class Tooltip extends Window {
             this.root.set_visible((this.visible = false));
             super.pause();
         } else {
-            var tw2: Tweenie = this.tw;
-            var var9: (Void -> Dynamic) = () -> this.root.alpha;
-            if (var9 == null) {
-                var10 = null;
-            } else {
-                var10 = () -> cast(var9(), Float);
-            }
-            var var11: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-            var12 = var11;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, cast 1, 0.0, cast 300);
+            var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.root.alpha, (_setV) -> this.root.alpha = cast(_setV, Float), cast 1, 0.0, cast 300);
             var t: Tween = _tween;
             _tween.onEnd = function() {
         this.root.set_visible((this.visible = false));
@@ -91,16 +71,7 @@ class Tooltip extends Window {
         this.pos = pos;
         this.offset = Std.int(cast(off, Float));
         if (this.offset != 0) {
-            var tw2: Tweenie = this.tw;
-            var var13: (Void -> Dynamic) = () -> this.offset;
-            if (var13 == null) {
-                var14 = null;
-            } else {
-                var14 = () -> cast(var13(), Float);
-            }
-            var var15: ((Dynamic) -> Void) = (_setV) -> this.offset = cast(_setV, Int);
-            var16 = var15;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var14, var16, (this.offset + 8 : Float), this.offset, cast 250);
+            var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.offset, (_setV) -> this.offset = cast(_setV, Int), (this.offset + 8 : Float), this.offset, cast 250);
         }
         this.x = this.getTrackedX();
         this.y = this.getTrackedY();

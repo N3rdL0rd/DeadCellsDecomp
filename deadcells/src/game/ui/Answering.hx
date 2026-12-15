@@ -158,7 +158,7 @@ class AnswerBox extends Process {
         this.selColor = Color.capInt(3622255, 1.0, 0.65);
         this.bgColor = this.offColor;
         this.callback = cb;
-        this.tf = new Text(null, null, null, 1.0, null, null);
+        this.tf = new Text(null, null, null, null, null, null);
         this.tf.set_text(str);
         this.root.addChildAt(this.tf, 1);
         var var18: Null<Int> = 0;

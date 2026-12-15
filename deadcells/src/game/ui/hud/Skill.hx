@@ -26,6 +26,9 @@ class Skill extends h2d.Layers {
     public static var ICON_SIZE: Int = 24;
     public static var ICONBG_SIZE: Int = 30;
 
+    public dynamic function get_pixelScale(): Float {
+        return Main.ME.pixelScale;
+    }
     public var mainBg: UIBox;
     public var iconBgShader: RGBReplace;
     public var iconBg: HSprite;
@@ -65,7 +68,6 @@ class Skill extends h2d.Layers {
     public var availableTiers: Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>;
     public var activeTiers: Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>;
     public var tmpPoint: h2d.col.Point;
-    public var onSkillReady: (Void -> Dynamic);
 
     public function new(act: Null<Int>, p: h2d.Object<Dynamic>, ctrlBg: Bool = true, _showTierIcon: Bool = false) {
         var var22: Int;
@@ -602,7 +604,7 @@ class Skill extends h2d.Layers {
             super.addChildAt(this.maxAmmoBox, Skill.DP_AMMO);
         }
         if (this.maxAmmoText == null) {
-            this.maxAmmoText = new Text(null, null, null, 1.0, null, null);
+            this.maxAmmoText = new Text(null, null, null, null, null, null);
             super.addChildAt(this.maxAmmoText, Skill.DP_AMMO);
         }
         this.maxAmmoText.set_text(Std.string(i.getMaxAmmo()));
@@ -2947,7 +2949,7 @@ class Skill extends h2d.Layers {
             this.cptFlow.set_borderWidth(10);
             this.cptFlow.set_horizontalAlign(h2d.FlowAlign.Left);
             this.cptFlow.set_verticalAlign(h2d.FlowAlign.Top);
-            this.cptTxt = new Text(this.cptFlow, true, null, 1.0, null, null);
+            this.cptTxt = new Text(this.cptFlow, true, null, null, null, null);
             super.addChildAt(this.cptFlow, Skill.DP_BTN);
             this.onResize();
         }
@@ -3851,19 +3853,17 @@ class Skill extends h2d.Layers {
         }
     }
 
-    public dynamic function getAmmo(): Float {
-        return this.ii.ammo;
+    public dynamic function hasAmmo(): Bool {
+        return this.ii.hasTag("LimitedAmmo");
     }
 
     public dynamic function getMaxAmmo(): Int {
         return this.ii.getMaxAmmo();
     }
 
-    public dynamic function hasAmmo(): Bool {
-        return this.ii.hasTag("LimitedAmmo");
+    public dynamic function getAmmo(): Float {
+        return this.ii.ammo;
     }
 
-    public dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale;
-    }
+    public var onSkillReady: (Void -> Dynamic);
 }

@@ -456,7 +456,7 @@ class TierInfo {
         iconWeapon.scaleX = pixelScale;
         iconWeapon.posChanged = true;
         iconWeapon.scaleY = pixelScale;
-        var nameText: Text = new Text(this.fName, true, null, 1.0, null, null);
+        var nameText: Text = new Text(this.fName, true, null, null, null, null);
         var tier3: String = this.tier;
         var var34: String = "Legendary";
         if (ii.hasAffix("Legendary")) {
@@ -2273,12 +2273,12 @@ class TierInfo {
         scroll3.scaleX = pixelScale3;
         scroll3.posChanged = true;
         scroll3.scaleY = pixelScale3;
-        this.mainInfo = new Text(this.wrapper, true, null, 1.0, null, null);
+        this.mainInfo = new Text(this.wrapper, true, null, null, null, null);
         var mainInfo3: Text = this.mainInfo;
         mainInfo3.maxWidthWanted = wid - Std.int(this.get_pixelScale() * 6.0);
         mainInfo3.onResize();
         this.mainInfo.set_textColor(16777215);
-        this.descInfo = new Text(this.wrapper, true, null, 1.0, null, null);
+        this.descInfo = new Text(this.wrapper, true, null, null, null, null);
         var descInfo2: Text = this.descInfo;
         descInfo2.maxWidthWanted = wid - Std.int(this.get_pixelScale() * 6.0);
         descInfo2.onResize();

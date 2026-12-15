@@ -150,7 +150,7 @@ class LightTip extends Process {
     }
 
     public function addText(str: String, c: Null<Int> = 16777215): Text {
-        var text: Text = new Text(this.f, true, null, 1.0, null, null);
+        var text: Text = new Text(this.f, true, null, null, null, null);
         text.set_text(Std.string(str));
         text.set_textColor(cast(c, Int));
         this.texts.push(text);

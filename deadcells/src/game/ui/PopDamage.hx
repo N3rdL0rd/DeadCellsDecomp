@@ -58,7 +58,7 @@ class PopDamage extends Process {
                 var1110 = var11;
         }
         var var1111: Int = (ad.hitResult == HitResult.Critical ? 16760576 : var1110);
-        this.text = new Text(this.flow, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, null, 1.0, null, customFont);
+        this.text = new Text(this.flow, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, null, null, null, customFont);
         this.text.set_textAlign(h2d.Align.Center);
         this.text.set_text(Std.string(ad.finalDmg) + (!(1.0 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? "" : "+"));
         this.text.set_textColor(var1111);

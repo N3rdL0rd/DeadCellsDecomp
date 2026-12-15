@@ -334,7 +334,12 @@ class Options extends OptionsBase {
         this.onResize();
     }, 5, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_KEYBOARD_SEPARATOR_MORE", null), this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Capturer souris", null), GetText.inlineL113(Lang.t, "Si le jeu est actif, la souris ne peut pas quitter la zone d'affichage.", null), __anon_37151, Main.ME.options.captureMouse, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Capturer souris", null), GetText.inlineL113(Lang.t, "Si le jeu est actif, la souris ne peut pas quitter la zone d'affichage.", null), () -> {
+        var options2: std.Options = Main.ME.options;
+        var optionsCaptureMouse: Bool = Main.ME.options.captureMouse;
+        options2.captureMouse = !optionsCaptureMouse;
+        return !optionsCaptureMouse;
+    }, Main.ME.options.captureMouse, this.scrollerFlow);
         this.addCommonControlOptions();
         super.updateScroller();
     }
@@ -687,7 +692,7 @@ class Options extends OptionsBase {
         if (this.pauseUI == null) {
             super.addToggleWidget(GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION", null), GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION_DESC", null), __anon_37198, Main.ME.options.noBlood, this.scrollerFlow);
         } else {
-            var text: Text = new Text(this.scrollerFlow, true, null, 1.0, null, null);
+            var text: Text = new Text(this.scrollerFlow, true, null, null, null, null);
             text.set_text(GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION_IMPOSSIBLE", null));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -936,7 +941,7 @@ class Options extends OptionsBase {
         if (this.pauseUI == null) {
             super.addSimpleWidget(alternativeMusicName, GetText.inlineL113(Lang.t, "Choisissez le style musical de la bande-son.", null), () -> this.setSection(OptionsSection.S_Music), 5, this.scrollerFlow);
         } else {
-            var text: Text = new Text(null, true, null, 1.0, null, null);
+            var text: Text = new Text(null, true, null, null, null, null);
             text.set_text(alternativeMusicName);
             text.set_textColor(11184810);
             this.scrollerFlow.addChild(text);
@@ -976,7 +981,7 @@ class Options extends OptionsBase {
         var var179: h2d.Flow;
         this.title.set_text(GetText.inlineL113(Lang.t, "BANDES-SONS ALTERNATIVES", null));
         if (this.pauseUI != null) {
-            var text: Text = new Text(null, true, null, 1.0, null, null);
+            var text: Text = new Text(null, true, null, null, null, null);
             text.set_text(GetText.inlineL113(Lang.t, "Le changement de bande-son n'est possible qu'à l'écran titre.", null));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             this.mainFlow.addChild(text);
@@ -1121,7 +1126,7 @@ class Options extends OptionsBase {
         Lang.init();
         this.title.set_text(GetText.inlineL113(Lang.t, "LANGUE", null));
         if (this.pauseUI != null) {
-            var text: Text = new Text(null, true, null, 1.0, null, null);
+            var text: Text = new Text(null, true, null, null, null, null);
             text.set_text(GetText.inlineL113(Lang.t, "Le changement de langue n'est possible qu'à l'écran titre.", null));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             this.mainFlow.addChild(text);
@@ -1644,7 +1649,7 @@ class Options extends OptionsBase {
 
     public function addForbiddenAlertText(text: String, color: Int = 11184810): Void {
         var var37: Int;
-        var text2: Text = new Text(null, true, null, 1.0, null, null);
+        var text2: Text = new Text(null, true, null, null, null, null);
         text2.set_text(text);
         text2.set_textColor(11184810);
         this.scrollerFlow.addChild(text2);
@@ -2151,13 +2156,6 @@ class Options extends OptionsBase {
     }
 
     public static function __anon_37139(): Void {
-    }
-
-    public static function __anon_37151(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsCaptureMouse: Bool = Main.ME.options.captureMouse;
-        options2.captureMouse = !optionsCaptureMouse;
-        return !optionsCaptureMouse;
     }
 
     public static function __anon_37152(): Bool {

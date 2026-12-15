@@ -48,6 +48,8 @@ class RichterPause extends Pause {
     public var tw1: Tween;
     public var tw2: Tween;
     public var controller: tool.Controller.ControllerAccess;
+    public dynamic function uponClosing(): Void {
+    }
     public var showHUDonClose: Bool;
     public var shouldClose: Bool;
 
@@ -2458,9 +2460,6 @@ class RichterPause extends Pause {
         }
         var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
         this.selection.alpha = 0.8 + var19;
-    }
-
-    public dynamic function uponClosing(): Void {
     }
 
     public static function __anon_37826(_arg: tool.Result): Void {

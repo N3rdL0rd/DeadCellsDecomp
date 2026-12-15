@@ -104,7 +104,7 @@ class ModalPopUp extends Process {
     }
 
     public function text(str: String, col: Null<Int> = 16777215, big: Bool = false): Void {
-        var tf: Text = new Text(this.fb, big, null, 1.0, null, null);
+        var tf: Text = new Text(this.fb, big, null, null, null, null);
         tf.set_textColor(cast(col, Int));
         tf.set_text(str);
         this.texts.push(tf);
