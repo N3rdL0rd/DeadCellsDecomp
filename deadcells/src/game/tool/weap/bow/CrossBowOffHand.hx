@@ -32,7 +32,7 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
             } else {
                 var40 = Math.ffloor(var35 * 1000.0) / 1000.0;
                 get2 = ownerCd.fastCheck.get(1530920960);
-                if (get2 == null || var40 >= get2.frames || !false) {
+                if (get2 == null || !(var40 < get2.frames)) {
                     if (var40 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             ownerCd.cdList.remove(get2);

@@ -99,7 +99,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     public override function postUpdate(): Void {
         var item: tool.InventItem;
         var itemKind: tool.InventItemKind;
-        var var12: String = "";
+        var var12: String;
         var var14: Bool;
         var dashDir: Int;
         var get2: tool.Cooldown.CdInst;
@@ -291,7 +291,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     }
 
     public function spawnDeployedTrapSkill(id: Int, i: tool.InventItem, infos: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }): Void {
-        var var12: String = "";
+        var var12: String;
         var activeSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
         var entityCount: Int;
         var maxUses: Int;
@@ -855,7 +855,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var gameLog: LogManager;
         var var571: String;
         var iKind: tool.InventItemKind;
-        var var87: String = "";
+        var var87: String;
         var e6: pow.PolloPower;
         var hero2: en.Hero;
         var heroController: tool.Controller.ControllerAccess;
@@ -1163,9 +1163,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     }
 
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
-        var var8: String = "";
-        var iKind: tool.InventItemKind = i.kind;
-        switch (iKind) {
+        var var8: String;
+        switch (i.kind) {
             case Weapon(enumParam53):
                 var8 = enumParam53;
             case Active(enumParam54):
@@ -1255,7 +1254,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var passivePowerItem: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var16: String = "";
+        var var16: String;
         var var18: Bool;
         var passivePower: PassivePower = this.passivePowers[id];
         if (passivePower != null) {
@@ -1308,7 +1307,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     }
 
     public override function canUseActiveSkill(id: Int): Bool {
-        var var11: String = "";
+        var var11: String;
         var hero3: en.Hero;
         var hero2: en.Hero;
         if (!super.canUseActiveSkill(id)) {
@@ -1630,7 +1629,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var oldestPowerItem: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var30: String = "";
+        var var30: String;
         var secToFrames2: Float;
         var cdInst: tool.Cooldown.CdInst;
         if (this.hero.affects[124].length <= 0 || a.hitResult == HitResult.Block) {
@@ -1742,8 +1741,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     }
 
     public static function __anon_35977(id: __ClosureCtx_22037): Void {
-        var var15: String = "";
-        var var14: String = "";
+        var var15: String;
+        var var14: String;
         var e: en.Active;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;

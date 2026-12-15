@@ -32,7 +32,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var11: String = "";
+        var var11: String;
         var var87: Float;
         var ang: Float;
         var cdInst: tool.Cooldown.CdInst;

@@ -16,7 +16,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
-        var var10: String = "";
+        var var10: String;
         var cdInst: tool.Cooldown.CdInst;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {

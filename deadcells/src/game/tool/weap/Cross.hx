@@ -6,7 +6,7 @@ class Cross extends tool.Cooldown.Weapon {
     public var putain: Array<Dynamic>;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
-        var var11: String = "";
+        var var11: String;
         super(owner, i);
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {

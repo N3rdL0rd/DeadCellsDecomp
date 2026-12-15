@@ -49,7 +49,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         var heroInventory: tool.Inventory;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
-        var var41: String = "";
+        var var41: String;
         var cdInst2: tool.Cooldown.CdInst;
         super.onEnd();
         var hero2: en.Hero = this.hero;
@@ -298,7 +298,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
-        var var8: String = "";
+        var var8: String;
         var iKind2: tool.InventItemKind;
         var iKind: tool.InventItemKind = i.kind;
         switch (iKind) {
@@ -443,7 +443,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isItemUseful(item: tool.InventItem): Bool {
-        var var6: String = "";
+        var var6: String;
         var var8: Bool;
         if (this.isEnabled()) {
             var itemKind: tool.InventItemKind = item.kind;

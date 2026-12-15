@@ -124,7 +124,7 @@ class HandHook extends tool.Cooldown.Weapon {
         var item2: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var27: String = "";
+        var var27: String;
         var var29: Float;
         var var90: Float;
         var eCd: tool.Cooldown;

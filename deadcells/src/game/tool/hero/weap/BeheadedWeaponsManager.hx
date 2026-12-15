@@ -102,7 +102,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         var ammo2: Int;
         var var31: Bool;
         var kind2: tool.InventItemKind;
-        var var29: String = "";
+        var var29: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var36: Bool;

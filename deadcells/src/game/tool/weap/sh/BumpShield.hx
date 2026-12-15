@@ -10,7 +10,7 @@ class BumpShield extends tool.weap.BaseShield {
 
     public override function onShieldCounterSuccessful(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
         var var11: Float;
-        var var27: String = "";
+        var var27: String;
         super.onShieldCounterSuccessful(sourceAtk, fullParry);
         var sourceAtkSource: Entity = sourceAtk.source;
         var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);

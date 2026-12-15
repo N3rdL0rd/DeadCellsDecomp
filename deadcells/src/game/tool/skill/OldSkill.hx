@@ -145,7 +145,7 @@ class OldSkill extends Process {
     }
 
     public function useActiveItem(ii: tool.InventItem): Void {
-        var var9: String = "";
+        var var9: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind2: tool.InventItemKind;
         var var20: Bool;

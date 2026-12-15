@@ -331,7 +331,7 @@ class ParryBlade extends tool.Cooldown.Weapon {
         var eRadius10: Float;
         var item2: tool.InventItem;
         var itemKind: tool.InventItemKind;
-        var var31: String = "";
+        var var31: String;
         var var682: Bool;
         var var705: Float;
         var areaRelativeTo43: Entity;

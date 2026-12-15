@@ -1058,7 +1058,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
     }
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
-        var var7: String = "";
+        var var7: String;
         super.onPickItem(from, i);
         var iKind: tool.InventItemKind = i.kind;
         switch (iKind) {

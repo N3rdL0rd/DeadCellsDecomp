@@ -9,7 +9,7 @@ class BloodShield extends tool.weap.BaseShield {
     }
 
     public override function onShieldBlock(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
-        var var25: String = "";
+        var var25: String;
         var e: tool.Team.TeamIterator;
         var var65: tool.Team;
         var e11: Entity;

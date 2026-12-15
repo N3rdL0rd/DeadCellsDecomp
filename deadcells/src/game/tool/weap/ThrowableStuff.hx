@@ -12,7 +12,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         var item2: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var19: String = "";
+        var var19: String;
         var var48: Int;
         if (target.life <= 0 && atk.source != null && Std.is(atk.source, en.Hero) && Std.is(target, en.Mob)) {
             if (!(cast target : en.Mob).isTrashMob()) {
@@ -65,7 +65,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
 
     public function gainAmmo(): Void {
         var var16: Bool;
-        var var14: String = "";
+        var var14: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var21: Bool;

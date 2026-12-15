@@ -531,9 +531,9 @@ class TargetHelper {
     }
 
     public function canBeElite(pow_: Null<Float> = 1.0): Void {
-        var tE: en.Mob;
-        var var19: Bool;
         for (t in this.currents) {
+            var tE: en.Mob;
+            var var19: Bool;
             if (!t.out && Std.is(t.e, en.Mob)) {
                 tE = (cast t.e : en.Mob);
                 if (tE._infos == null) {

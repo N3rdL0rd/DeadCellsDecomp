@@ -41,7 +41,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
         var item3: tool.InventItem;
         var var199: Int;
         var assetsFxTile: tool.FxTileCache;
-        var var55: String = "";
+        var var55: String;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         super.onExecute();
@@ -397,7 +397,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
     }
 
     public function replaceItem(): Void {
-        var var15: String = "";
+        var var15: String;
         var newItem: tool.InventItem = this.item.clone(true, this.itemInf.commonProps.item);
         this.owner.inventory.replace(this.item, newItem);
         this.item = newItem;

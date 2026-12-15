@@ -26,7 +26,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     }
 
     public function getOtherWeapon(): tool.Cooldown.Weapon {
-        var var8: String = "";
+        var var8: String;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

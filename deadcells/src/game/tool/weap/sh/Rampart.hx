@@ -13,7 +13,7 @@ class Rampart extends tool.weap.BaseShield {
     public override function onShieldCounterSuccessful(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var13: String = "";
+        var var13: String;
         var cdInst: tool.Cooldown.CdInst;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
@@ -233,7 +233,7 @@ class Rampart extends tool.weap.BaseShield {
     public override function postUpdate(): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var14: String = "";
+        var var14: String;
         var var21: Bool;
         var var54: Float;
         var get2: tool.Cooldown.CdInst;

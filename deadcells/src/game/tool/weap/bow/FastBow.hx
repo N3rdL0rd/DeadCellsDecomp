@@ -113,7 +113,7 @@ class FastBow extends tool.weap.BaseBow {
         b.removeAllLights(true);
         b.createLight(glowColor2, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.beforeHit = (this_, e) -> {
-        var var13: String = "";
+        var var13: String;
         var countOnEntity2: Int = en.loot.Ammo.countOnEntity(this_);
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
@@ -157,7 +157,7 @@ class FastBow extends tool.weap.BaseBow {
         var var39: Int;
         var var20: Bool;
         var kind2: tool.InventItemKind;
-        var var18: String = "";
+        var var18: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var bSpr: Bool;

@@ -37,7 +37,7 @@ class FireBall extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var20: String = "";
+        var var20: String;
         super.onExecute();
         super.consumeAmmo();
         this.owner._level.viewport.bumpDir(this.owner.dir, null);

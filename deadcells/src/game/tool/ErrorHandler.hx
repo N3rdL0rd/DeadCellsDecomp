@@ -76,7 +76,7 @@ class ErrorHandler {
         var item: tool.InventItem = cast null;
         var itemKind: tool.InventItemKind = cast null;
         var var16: Int = 0;
-        var var20: String = "";
+        var var20: String;
         var activeItems: Array<String> = null;
         var inventoryNbActives: Int = 0;
         var itemKind2: tool.InventItemKind = cast null;

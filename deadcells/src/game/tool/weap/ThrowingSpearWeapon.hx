@@ -12,7 +12,7 @@ enum __ClosureCtx_23214 {
 class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         var var17: Bool;
-        var var15: String = "";
+        var var15: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var23: Bool;
@@ -260,7 +260,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var12: String = "";
+        var var12: String;
         var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         super.consumeAmmo();
@@ -347,7 +347,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
 
     public function resetAmmo(): Void {
         var var26: Bool;
-        var var24: String = "";
+        var var24: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var31: Bool;

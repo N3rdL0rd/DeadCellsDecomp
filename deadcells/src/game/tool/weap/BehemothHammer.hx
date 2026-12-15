@@ -149,7 +149,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         var var132: Int;
         var pf: Platform;
         var var139: Float;
-        var var35: String = "";
+        var var35: String;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var265: Bool;

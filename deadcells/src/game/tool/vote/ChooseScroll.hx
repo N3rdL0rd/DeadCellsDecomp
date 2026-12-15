@@ -59,8 +59,8 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
 
     public override function onExpire(): Void {
         var var24: String;
-        var var25: String = "";
-        var var23: String = "";
+        var var25: String;
+        var var23: String;
         var var46: h2d.Tile = cast null;
         var c: Int;
         var e: en.inter.ItemDrop;

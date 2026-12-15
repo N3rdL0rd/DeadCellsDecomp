@@ -13,7 +13,7 @@ class DualBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<Dynamic>): Void {
-        var var17: String = "";
+        var var17: String;
         var var109: Float;
         var var205: String;
         var var36: Array<Float>;

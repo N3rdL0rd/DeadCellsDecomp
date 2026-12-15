@@ -86,7 +86,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         var cdInst: tool.Cooldown.CdInst;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var28: String = "";
+        var var28: String;
         var fx2: Fx;
         var var34: tool.Area;
         var var151: tool.Area;
@@ -1828,7 +1828,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var14: String = "";
+        var var14: String;
         var var33: Bool;
         var var34: Float;
         var get2: tool.Cooldown.CdInst;

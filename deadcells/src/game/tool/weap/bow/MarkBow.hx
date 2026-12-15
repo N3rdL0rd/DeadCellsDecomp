@@ -104,7 +104,7 @@ class MarkBow extends tool.weap.BaseBow {
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var13: String = "";
+        var var13: String;
         var var19: Float;
         var typeof2: Type.ValueType;
         var var70: String;

@@ -147,7 +147,7 @@ class Shark extends tool.Cooldown.Weapon {
     }
 
     public function throwShark(): Void {
-        var var14: String = "";
+        var var14: String;
         var ang: Float = this.getTargetAng((cast 11) * 0.4, 0.2, null);
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {

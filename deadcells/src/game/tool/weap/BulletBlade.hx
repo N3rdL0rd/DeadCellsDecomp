@@ -42,7 +42,7 @@ class BulletBlade extends tool.Cooldown.Weapon {
         var e1: Entity;
         var var40: Bool;
         var kind2: tool.InventItemKind;
-        var var38: String = "";
+        var var38: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var46: Bool;

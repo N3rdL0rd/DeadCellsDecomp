@@ -16,7 +16,7 @@ class StunMace extends tool.Cooldown.Weapon {
         var var77: Float;
         var owner3: en.Hero;
         var owner4: en.Hero;
-        var var30: String = "";
+        var var30: String;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         super.onExecute();

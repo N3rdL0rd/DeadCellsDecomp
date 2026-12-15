@@ -1091,7 +1091,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
         var item2: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var24: String = "";
+        var var24: String;
         var var27: Float;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);

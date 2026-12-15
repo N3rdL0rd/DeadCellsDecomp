@@ -8,7 +8,7 @@ import libs.data.GetText.LocaleString;
 class InventItem implements hxbit.Serializable {
     public static var DEFAULT_TIER_IF_NULL: Int = 1;
     public static function fromItem(k: String, iLevel: Null<Int>): tool.InventItem {
-        var var11: String = "";
+        var var11: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind2: tool.InventItemKind;
         var var19: Bool;
@@ -336,7 +336,7 @@ class InventItem implements hxbit.Serializable {
 
     public function new(k: tool.InventItemKind) {
         var var19: Bool;
-        var var17: String = "";
+        var var17: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var25: Bool;
@@ -598,11 +598,11 @@ class InventItem implements hxbit.Serializable {
 
     public function clone(keepPermanentId: Bool, newItemKind: String): tool.InventItem {
         var dataKind: String;
-        var var11: String = "";
+        var var11: String;
         var var20: Bool;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind2: tool.InventItemKind;
-        var var19: String = "";
+        var var19: String;
         var var26: Bool;
         var var30: Int;
         var var29: Int;
@@ -930,7 +930,7 @@ class InventItem implements hxbit.Serializable {
     public function createPairedItem(): tool.InventItem {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var8: String = "";
+        var var8: String;
         if (this.hasTag("DualWeaponBase")) {
             if (this._itemData == null) {
                 dataItem = Data.item;
@@ -975,16 +975,10 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getAffixSimilarityRatio(i: tool.InventItem): Float {
-        var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: Dynamic;
         var total: Int = 0;
         var ident: Int = 0;
         for (k in this.affixes) {
-            dataAffix = Data.affix;
-            byId2 = dataAffix.byId;
-            get2 = dataAffix.byId.get(k);
-            if ((cast get2 : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).group != 2 && (cast Data.affix.byId.get(k) : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).group != 3) {
+            if ((cast Data.affix.byId.get(k) : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).group != 2 && (cast Data.affix.byId.get(k) : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).group != 3) {
                 continue;
             }
             if (i.hasAffix(k)) {
@@ -998,7 +992,7 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getRandomTierAffixCount(): Int {
-        var var7: String = "";
+        var var7: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = this.kind;
@@ -1049,7 +1043,7 @@ class InventItem implements hxbit.Serializable {
     public function getMiscAffixCount(): Int {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var8: String = "";
+        var var8: String;
         if (this.getAdjustedItemLevel() <= 1) {
             if (this._itemData == null) {
                 dataItem = Data.item;
@@ -1095,7 +1089,7 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getStatBonusCount(): Int {
-        var var7: String = "";
+        var var7: String;
         var var53: Int;
         var var54: Int;
         var var64: Int;
@@ -1254,7 +1248,7 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getDamageReduction(): Float {
-        var var11: String = "";
+        var var11: String;
         if (!this.hasDamageReduction()) {
             return 0.0;
         }
@@ -1298,7 +1292,7 @@ class InventItem implements hxbit.Serializable {
     public function hasLevels(): Bool {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var8: String = "";
+        var var8: String;
         if (!this.hasDamageBonus() && !this.hasDamageReduction()) {
             if (this._itemData == null) {
                 dataItem = Data.item;
@@ -1342,7 +1336,7 @@ class InventItem implements hxbit.Serializable {
     public function hasDamageBonus(): Bool {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var8: String = "";
+        var var8: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var13: Bool;
@@ -1468,7 +1462,7 @@ class InventItem implements hxbit.Serializable {
     public function hasDamageReduction(): Bool {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var8: String = "";
+        var var8: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var55: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -1597,7 +1591,7 @@ class InventItem implements hxbit.Serializable {
 
     public function refillAmmo(): Void {
         var var13: Bool;
-        var var11: String = "";
+        var var11: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var19: Bool;
@@ -1697,7 +1691,7 @@ class InventItem implements hxbit.Serializable {
 
     public function getMaxAmmo(): Int {
         var var11: Bool;
-        var var9: String = "";
+        var var9: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var17: Bool;
@@ -1879,7 +1873,7 @@ class InventItem implements hxbit.Serializable {
 
     public function restoreAmmoOnReload(level_: pr.Level): Void {
         var var13: Bool;
-        var var11: String = "";
+        var var11: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var19: Bool;
@@ -2062,7 +2056,7 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function canBeSold(useMeta: Null<Bool> = true): Bool {
-        var var9: String = "";
+        var var9: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var14: Bool;
@@ -2207,12 +2201,12 @@ Main.ME.user.itemMeta.getRecycleCount();
 (cast Data.item.byId.get("Recycling2") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.prct : (recycleCount == 1 ?
 (cast Data.item.byId.get("Recycling1") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.prct : cast 0);
         var var57: Float = cast(var56, Float);
-        defaultPriceWithAffixes = defaultPriceWithAffixes * var57;
+        defaultPriceWithAffixes *= var57;
         return Const.prettifyPrice(defaultPriceWithAffixes);
     }
 
     public function canReceiveAffixes(): Bool {
-        var var7: String = "";
+        var var7: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var12: Bool;
@@ -2342,7 +2336,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var get2: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
         var commonProps2: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; };
         var affixById: haxe.ds.StringMap<Dynamic>;
-        var var20: String = "";
+        var var20: String;
         var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
         var kind2: tool.InventItemKind;
         var aInfItemRestriction: Int;
@@ -2767,7 +2761,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function hasTag(k: String): Bool {
-        var var8: String = "";
+        var var8: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = this.kind;
@@ -2857,7 +2851,7 @@ Main.ME.user.itemMeta.getRecycleCount();
 
     public function addAffix(k: String, ignoreChecks: Bool = false): tool.InventItem {
         var var19: Bool;
-        var var6: String = "";
+        var var6: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var24: Bool;
@@ -3117,7 +3111,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function isHealingOrFlask(): Bool {
-        var var5: String = "";
+        var var5: String;
         if (!this.isHealing()) {
             var kind2: tool.InventItemKind = this.kind;
             switch (kind2) {
@@ -3166,7 +3160,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var var2: Options;
         var smallHealingKind: String;
         var kind2: tool.InventItemKind;
-        var var11: String = "";
+        var var11: String;
         var var12: Bool;
         var largeHealingKind: String;
         var kind3: tool.InventItemKind;
@@ -3258,10 +3252,10 @@ Main.ME.user.itemMeta.getRecycleCount();
     public function toString(): String {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var12: String = "";
+        var var12: String;
         var var63: String;
-        var var17: String = "";
-        var var20: String = "";
+        var var17: String;
+        var var20: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
         var var22: Bool;
@@ -3272,7 +3266,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var var196: Int;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
-        var var27: String = "";
+        var var27: String;
         var var32: String = "(#" + this.permanentId + ") ";
         if (this.posID != -1) {
             if (this._itemData == null) {
@@ -3519,7 +3513,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getActiveCooldown(brutalityTier: Int, tacticTier: Int, survivalTier: Int): Float {
-        var var10: String = "";
+        var var10: String;
         var var18: en.Hero;
         var var75: en.Hero;
         var var79: Float;
@@ -3660,7 +3654,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getHeartsCost(): Int {
-        var var7: String = "";
+        var var7: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = this.kind;
@@ -3737,11 +3731,11 @@ Main.ME.user.itemMeta.getRecycleCount();
     public function getGameplayDesc(extraTier: Null<Int> = 0): String {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var12: String = "";
-        var var11: String = "";
+        var var12: String;
+        var var11: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
-        var var13: String = "";
+        var var13: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -4248,11 +4242,11 @@ Main.ME.user.itemMeta.getRecycleCount();
     public function getAmbiantDesc(): String {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var11: String = "";
-        var var10: String = "";
+        var var11: String;
+        var var10: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
-        var var12: String = "";
+        var var12: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -4799,7 +4793,7 @@ Main.ME.user.itemMeta.getRecycleCount();
 
     public function _replaceVars(str: String, props: Array<Dynamic>, isAffix: Null<Bool> = false, extraTier: Null<Int> = 0): String {
         var hero: en.Hero;
-        var var21: String = "";
+        var var21: String;
         var var84: Int;
         var var27: Int;
         var var90: Int;
@@ -4867,7 +4861,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var var240: String;
         var var241: String;
         var kind3: tool.InventItemKind;
-        var var53: String = "";
+        var var53: String;
         var var389: String;
         var var391: String;
         var kind5: tool.InventItemKind;
@@ -6570,7 +6564,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     public function getHtmlName(mainTier: String, neutral: Bool = false): String {
         var onlyName: String;
         var var13: String;
-        var var12: String = "";
+        var var12: String;
         var onlyName2: String;
         var var103: String;
         var onlyName3: String;
@@ -6619,7 +6613,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var var291: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
-        var var10: String = "";
+        var var10: String;
         var var45: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
@@ -7440,8 +7434,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getOnlyName(neutral: Bool = false): String {
-        var var10: String = "";
-        var var9: String = "";
+        var var10: String;
+        var var9: String;
         var langT: GetText;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -8906,8 +8900,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     public function getDefaultPriceWithAffixes(): Int {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var16: String = "";
-        var var15: String = "";
+        var var16: String;
+        var var15: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -9563,14 +9557,10 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getBrPriceWithAffixes(): Int {
-        var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
         var p: Float = Std.int(cast 1750);
         var mul: Float = 1.0;
         for (k in this.affixes) {
-            dataAffix = Data.affix;
-            byId2 = dataAffix.byId;
-            if ((cast dataAffix.byId.get(k) : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).id == "ShopRerolled") {
+            if ((cast Data.affix.byId.get(k) : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).id == "ShopRerolled") {
                 mul += 0.1;
             }
         }
@@ -9581,8 +9571,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     public function getDefaultPriceWithoutAffixes(): Int {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var13: String = "";
-        var var12: String = "";
+        var var13: String;
+        var var12: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -10226,7 +10216,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function hasTierScaling(): Bool {
-        var var7: String = "";
+        var var7: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         if (this._itemData == null) {
@@ -10303,8 +10293,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function isAffectedByTier(owner: Entity, k: String): Bool {
-        var var13: String = "";
-        var var12: String = "";
+        var var13: String;
+        var var12: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var15: Bool;
@@ -10754,7 +10744,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function isTierCategory(k: String): Bool {
-        var var8: String = "";
+        var var8: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         if (this._itemData == null) {
@@ -10880,8 +10870,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function isSame(i: tool.InventItem): Bool {
-        var var10: String = "";
-        var var9: String = "";
+        var var10: String;
+        var var9: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind2: tool.InventItemKind;
         var var14: Bool;
@@ -11080,7 +11070,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function isGroup(g: Int): Bool {
-        var var8: String = "";
+        var var8: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = this.kind;
@@ -11118,7 +11108,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getGroup(): Null<Int> {
-        var var7: String = "";
+        var var7: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = this.kind;
@@ -11192,7 +11182,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getWeaponData(): { var airControlAlways: Bool; var allowCrouch: Bool; var cannotBeCanceledByWeapon: Bool; var isACancel: Bool; var item: String; var strikeChain: Array<Dynamic>; } {
-        var var7: String = "";
+        var var7: String;
         var get2: Dynamic;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = cast null;
         var kind4: tool.InventItemKind = cast null;
@@ -11292,7 +11282,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getShieldAbsorb(): Float {
-        var var7: String = "";
+        var var7: String;
         var v: Null<Float>;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -11413,8 +11403,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getBaseWeaponDPS(withCrit: Null<Bool> = false): Int {
-        var var10: String = "";
-        var var9: String = "";
+        var var10: String;
+        var var9: String;
         var var24: Float;
         var typeof2: Type.ValueType;
         var var202: String;
@@ -13168,7 +13158,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function activeHasDamage(): Bool {
-        var var7: String = "";
+        var var7: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = this.kind;
@@ -13243,7 +13233,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getBaseActiveDamage(): Float {
-        var var7: String = "";
+        var var7: String;
         var var12: en.Hero;
         var var66: en.Hero;
         var tier: Int;
@@ -13526,7 +13516,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function activeHasDPS(): Bool {
-        var var7: String = "";
+        var var7: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = this.kind;
@@ -13601,7 +13591,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getBaseActiveDPS(): Float {
-        var var7: String = "";
+        var var7: String;
         var var13: Float;
         var var85: String;
         var var20: Array<Float>;
@@ -13712,7 +13702,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getPetBaseActiveDPS(): Float {
-        var var7: String = "";
+        var var7: String;
         var total: Float;
         var atkTime: Float;
         var catSkill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }>;
@@ -13826,7 +13816,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function canHaveSynergy(): Bool {
-        var var7: String = "";
+        var var7: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var12: Bool;
@@ -14028,7 +14018,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function countSynergy(synergy: String, trigger: Bool): Int {
-        var var10: String = "";
+        var var10: String;
         var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
         var get2: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };

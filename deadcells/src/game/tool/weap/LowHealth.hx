@@ -9,7 +9,7 @@ class LowHealth extends tool.Cooldown.Weapon {
     }
 
     public function checkCondition(): Bool {
-        var var8: String = "";
+        var var8: String;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -100,7 +100,7 @@ class LowHealth extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var17: String = "";
+        var var17: String;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, this.checkCondition());

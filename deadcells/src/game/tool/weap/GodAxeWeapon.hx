@@ -72,7 +72,7 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var12: String = "";
+        var var12: String;
         super.onExecute();
         super.consumeAmmo();
         var range: Float = (cast 11) * 0.66;

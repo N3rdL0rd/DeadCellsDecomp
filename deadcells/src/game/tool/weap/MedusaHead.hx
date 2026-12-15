@@ -10,7 +10,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
     public var spawnedBullet: MedusaHeadBullet;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
-        var var11: String = "";
+        var var11: String;
         super(owner, i);
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
@@ -112,7 +112,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
         var cd2: tool.Cooldown = this.cd;
         var var69: Float = Math.ffloor(cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1340080128);
-        if (get2 == null || var69 >= get2.frames || !false) {
+        if (get2 == null || !(var69 < get2.frames)) {
             if (var69 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

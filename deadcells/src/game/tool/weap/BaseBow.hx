@@ -401,7 +401,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         var var11: Bool;
         var var22: Bool;
         var kind2: tool.InventItemKind;
-        var var20: String = "";
+        var var20: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var28: Bool;

@@ -10,7 +10,7 @@ class OffHandRanged extends tool.weap.BaseBow {
     }
 
     public function getMainWeapon(): tool.Cooldown.Weapon {
-        var var8: String = "";
+        var var8: String;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -56,7 +56,7 @@ class OffHandRanged extends tool.weap.BaseBow {
 
     public override function consumeAmmo(): Bool {
         var var15: Bool;
-        var var13: String = "";
+        var var13: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var mainItemKind2: tool.InventItemKind;
         var var20: Bool;
@@ -545,7 +545,7 @@ class OffHandRanged extends tool.weap.BaseBow {
     public override function updateAmmoHud(): Void {
         var var14: Bool;
         var mainItemKind: tool.InventItemKind;
-        var var12: String = "";
+        var var12: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var mainItemKind2: tool.InventItemKind;
         var var20: Bool;

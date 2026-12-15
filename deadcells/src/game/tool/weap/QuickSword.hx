@@ -89,7 +89,7 @@ class QuickSword extends tool.Cooldown.Weapon {
             var cd2: tool.Cooldown = this.cd;
             var var55: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1270874112);
-            if (get2 == null || var55 >= get2.frames || !false) {
+            if (get2 == null || !(var55 < get2.frames)) {
                 if (var55 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

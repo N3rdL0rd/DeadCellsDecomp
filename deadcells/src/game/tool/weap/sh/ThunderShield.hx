@@ -11,7 +11,7 @@ class ThunderShield extends tool.weap.BaseShield {
     public var isHoldingAndLightning: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var13: String = "";
+        var var13: String;
         this.hitIdx = 0;
         super(o, i);
         this.holdAnimId = "blockLightningShield";
@@ -1273,7 +1273,7 @@ class ThunderShield extends tool.weap.BaseShield {
     }
 
     public override function onShieldHolding(ratio: Float): Void {
-        var var29: String = "";
+        var var29: String;
         var var38: Bool;
         var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;

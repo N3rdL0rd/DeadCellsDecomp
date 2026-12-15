@@ -14,7 +14,7 @@ class Burner extends tool.Cooldown.Weapon {
         var var73: Int;
         var pf: Platform;
         var var80: Float;
-        var var30: String = "";
+        var var30: String;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         super.onExecute();
@@ -114,7 +114,7 @@ class Burner extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var13: String = "";
+        var var13: String;
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

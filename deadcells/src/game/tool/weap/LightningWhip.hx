@@ -48,7 +48,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var19: String = "";
+        var var19: String;
         var var94: Float;
         var map2: LevelMap;
         var var100: Int;

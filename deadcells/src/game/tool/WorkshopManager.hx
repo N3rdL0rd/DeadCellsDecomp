@@ -194,7 +194,7 @@ class WorkshopManager {
         }
     }
 
-    public function read(prompt: String, defValue: String = "", valid: ((String) -> Bool)): String {
+    public function read(prompt: String, defValue: String, valid: ((String) -> Bool)): String {
         var var18: String = null;
         var r: String = null;
         while (true) {

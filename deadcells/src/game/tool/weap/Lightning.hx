@@ -71,7 +71,7 @@ class Lightning extends tool.Cooldown.Weapon {
         var cdInst: tool.Cooldown.CdInst;
         var c: Null<Int>;
         var var195: Int;
-        var var30: String = "";
+        var var30: String;
         var var35: tool.Area;
         var var229: tool.Area;
         var dotDmg: Float;

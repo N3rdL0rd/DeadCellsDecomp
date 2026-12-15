@@ -1064,7 +1064,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var get3: tool.Cooldown.CdInst;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var newItemKind: tool.InventItemKind;
-        var var25: String = "";
+        var var25: String;
         var cdInst: tool.Cooldown.CdInst;
         var heroCd5: tool.Cooldown;
         var var138: Int;
@@ -1341,7 +1341,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var b: en.Bullet;
         var bSpr: HSprite;
         var pivot2: SpritePivot;
-        var var44: String = "";
+        var var44: String;
         var lib3: SpriteLib;
         var groupName2: String;
         var var45: LibGroup;

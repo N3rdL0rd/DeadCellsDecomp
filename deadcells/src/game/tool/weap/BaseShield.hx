@@ -1676,7 +1676,7 @@ class BaseShield extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
-        var var17: String = "";
+        var var17: String;
         var itemKind2: tool.InventItemKind;
         var var20: Bool;
         var var98: Entity;

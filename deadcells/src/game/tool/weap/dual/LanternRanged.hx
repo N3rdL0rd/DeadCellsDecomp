@@ -80,7 +80,7 @@ class LanternRanged extends tool.weap.BaseBow {
 
     public function gainSoul(e: Entity): Void {
         var var16: Bool;
-        var var14: String = "";
+        var var14: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var21: Bool;
@@ -207,7 +207,7 @@ class LanternRanged extends tool.weap.BaseBow {
 
     public function consumeSoul(): en.SmallSoul {
         var var16: Bool;
-        var var14: String = "";
+        var var14: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var21: Bool;
@@ -316,7 +316,7 @@ class LanternRanged extends tool.weap.BaseBow {
         var var11: Bool;
         var var22: Bool;
         var kind2: tool.InventItemKind;
-        var var20: String = "";
+        var var20: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var28: Bool;
@@ -517,7 +517,7 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public function shootSingleSoul(index: Int, total: Int, targeted: Array<Entity>): en.Bullet {
-        var var13: String = "";
+        var var13: String;
         var cdInst: tool.Cooldown.CdInst;
         var e: Entity;
         var owner2: en.Hero;

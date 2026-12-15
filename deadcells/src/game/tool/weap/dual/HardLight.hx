@@ -129,7 +129,7 @@ class HardLightSword extends tool.Cooldown.Weapon {
 class HardLightGun extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         var var17: Bool;
-        var var15: String = "";
+        var var15: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var23: Bool;
@@ -230,7 +230,7 @@ class HardLightGun extends tool.Cooldown.Weapon {
 
     public function gainAmmo(): Void {
         var var15: Bool;
-        var var13: String = "";
+        var var13: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var20: Bool;

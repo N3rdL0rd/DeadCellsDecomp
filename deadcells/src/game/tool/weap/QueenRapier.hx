@@ -284,7 +284,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }
 
     public function queenStrikeTrigger(): Void {
-        var var58: String = "";
+        var var58: String;
         var owner5: en.Hero = this.owner;
         var var113: Float = (owner5.cx + owner5.xr) * 24.0 + cast(super.get_curSkillInf().props.offsetX, Float) * this.owner.dir * 24.0;
         var owner6: en.Hero = this.owner;

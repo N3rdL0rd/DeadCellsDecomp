@@ -80,7 +80,7 @@ class IceShards extends tool.Cooldown.Weapon {
         return false;
     };
             b.onExplode = () -> {
-        var var13: String = "";
+        var var13: String;
         var e: tool.Team.TeamIterator;
         var var144: Float;
         var var145: MiniGrenade;

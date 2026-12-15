@@ -349,7 +349,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         var maxAmmo: Int;
         var var20: Bool;
         var kind2: tool.InventItemKind;
-        var var18: String = "";
+        var var18: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var25: Bool;

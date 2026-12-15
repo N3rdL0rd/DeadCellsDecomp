@@ -6066,7 +6066,7 @@ class Weapon {
     public var critFeedback: Bool;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
-        var var14: String = "";
+        var var14: String;
         var iKind2: tool.InventItemKind;
         var var87: String;
         var var89: String;
@@ -6207,7 +6207,7 @@ class Weapon {
     }
 
     public static function create(o: en.Hero, i: tool.InventItem): tool.Cooldown.Weapon {
-        var var9: String = "";
+        var var9: String;
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
@@ -6725,7 +6725,7 @@ class Weapon {
 
     public function consumeAmmo(): Bool {
         var var14: Bool;
-        var var12: String = "";
+        var var12: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var20: Bool;
@@ -7213,7 +7213,7 @@ class Weapon {
 
     public function updateAmmoHud(): Void {
         var var14: Bool;
-        var var12: String = "";
+        var var12: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var20: Bool;
@@ -10024,7 +10024,7 @@ class Weapon {
 
     public function prepare(attackSpeed: Float): Void {
         var var15: Bool;
-        var var13: String = "";
+        var var13: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var21: Bool;
@@ -13077,7 +13077,7 @@ class Weapon {
 
     public function executeFromBackpack(): Bool {
         var var14: Bool;
-        var var12: String = "";
+        var var12: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var20: Bool;
@@ -13456,7 +13456,7 @@ class Weapon {
     public function fixedUpdate(): Void {
         var var17: Bool;
         var kind2: tool.InventItemKind;
-        var var15: String = "";
+        var var15: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var23: Bool;

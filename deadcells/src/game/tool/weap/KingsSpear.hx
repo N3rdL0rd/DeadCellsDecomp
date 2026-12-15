@@ -70,7 +70,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var13: String = "";
+        var var13: String;
         var cdInst: tool.Cooldown.CdInst;
         var ownerCd2: tool.Cooldown;
         var var97: Float;

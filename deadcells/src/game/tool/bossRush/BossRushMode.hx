@@ -557,7 +557,7 @@ class BossRushMode {
     public function onLevelActivated(): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var20: String = "";
+        var var20: String;
         if (this.game.hero != null) {
             this.game.hero.interruptHeroSkills();
             this.game.hero.reduceAllActiveCooldowns(99999.0);

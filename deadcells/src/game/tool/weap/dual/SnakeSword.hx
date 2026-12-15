@@ -181,8 +181,8 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
     }
 
     public function getOtherWeapon(): tool.Cooldown.Weapon {
-        var var11: String = "";
-        var var10: String = "";
+        var var11: String;
+        var var10: String;
         var wInfosItem: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
