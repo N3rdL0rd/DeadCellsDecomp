@@ -1408,16 +1408,15 @@ class LightedLayers extends h2d.Layers {
     }
 
     public function onBeginDraw(obj: h2d.Drawable): Bool {
-        var res: Bool = false;
-        var var2: Int = Type.enumIndex(this.blendFilter);
-        switch (var2) {
-            case 0:
+        var res: Bool;
+        switch (this.blendFilter) {
+            case light.BlendFilter.OnlyOpaque:
                 res = obj.blendMode == h2d.BlendMode.None && !this.drawingBackground;
-            case 1:
+            case light.BlendFilter.OnlyTransp:
                 res = obj.blendMode != h2d.BlendMode.None;
-            case 2:
+            case light.BlendFilter.OnlyBg:
                 res = obj.blendMode == h2d.BlendMode.None && this.drawingBackground;
-            case 3:
+            case light.BlendFilter.All:
                 res = true;
         }
         if (!res) {
@@ -1602,14 +1601,14 @@ class ContextState {
     public var depthTest: h3d.mat.Compare;
     public var killAlpha: Bool;
 
-    public function new(outputs: Array<Dynamic>) {
+    public function new(outputs: Array<hxsl.Output>) {
         this.front2back = false;
         this.blendFilter = BlendFilter.All;
         this.depthWrite = false;
         this.depthTest = h3d.mat.Compare.Always;
         this.killAlpha = false;
         if (outputs != null) {
-            this.manager = new h3d.pass.ShaderManager(cast outputs);
+            this.manager = new h3d.pass.ShaderManager(outputs);
         }
     }
 }

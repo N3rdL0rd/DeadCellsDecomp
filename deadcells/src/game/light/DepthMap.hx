@@ -92,11 +92,7 @@ class DepthMap {
             (cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).layerIndex = layerIndex;
             (cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).objectIndex = this.currentObjectIndex++;
         } else {
-            var depthByObjects2: haxe.ds.ObjectMap<Dynamic,Dynamic> = this.depthByObjects;
-            var var16: { var layerIndex: Int; var objectIndex: Int; } = cast {};
-            var16.layerIndex = layerIndex;
-            var16.objectIndex = this.currentObjectIndex++;
-            depthByObjects2.set(object, var16);
+            this.depthByObjects.set(object, { layerIndex: layerIndex, objectIndex: this.currentObjectIndex++ });
         }
     }
 }

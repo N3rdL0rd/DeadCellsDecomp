@@ -22,27 +22,15 @@ class Visibility {
         this.tmpRay = new h2d.col.Ray(this.tmpPoint, this.tmpPoint);
     }
 
-    public static function compareEdge(a: Edge, b: Edge): Int {
-        if (b.angle < a.angle) {
-            return 1;
+    public static function isSameDir(dBase: Int, d: Int): Bool {
+        if (d != 0) {
+            return dBase & 255 == d || dBase >> 8 & 255 == d;
         }
-        if (a.angle < b.angle) {
-            return -1;
-        }
-        if (a.distSq < b.distSq) {
-            return 1;
-        }
-        return (b.distSq < a.distSq ? -1 : 0);
+        return false;
     }
 
-    public static function getAngleBetween(x1: Float, y1: Float, x2: Float, y2: Float): Float {
-        var dot: Float = x1 * x2 + y1 * y2;
-        var det: Float = x1 * y2 - y1 * x2;
-        var angle: Float = Math.atan2(det, dot);
-        if (angle < 0.0) {
-            angle += Math.PI * 2.0;
-        }
-        return angle;
+    public static function getEdgeDir(e: Edge): Int {
+        return Visibility.getDir(e, e.wall) | Visibility.getDir(e, e.nextWall) << 8;
     }
 
     public static function getDir(p: h2d.col.Point, w: Wall): Int {
@@ -69,15 +57,30 @@ class Visibility {
         return 0;
     }
 
-    public static function getEdgeDir(e: Edge): Int {
-        return Visibility.getDir(e, e.wall) | Visibility.getDir(e, e.nextWall) << 8;
+    public static function getAngleBetween(x1: Float, y1: Float, x2: Float, y2: Float): Float {
+        var dot: Float = x1 * x2 + y1 * y2;
+        var det: Float = x1 * y2 - y1 * x2;
+        var angle: Float = Math.atan2(det, dot);
+        if (angle < 0.0) {
+            angle += Math.PI * 2.0;
+        }
+        return angle;
     }
 
-    public static function isSameDir(dBase: Int, d: Int): Bool {
-        if (d != 0) {
-            return dBase & 255 == d || dBase >> 8 & 255 == d;
+    public static function compareEdge(a: Edge, b: Edge): Int {
+        if (a.angle > b.angle) {
+            return 1;
         }
-        return false;
+        if (a.angle < b.angle) {
+            return -1;
+        }
+        if (a.distSq < b.distSq) {
+            return 1;
+        }
+        if (a.distSq > b.distSq) {
+            return -1;
+        }
+        return 0;
     }
 
     public function addStaticWall(x1: Float, y1: Float, x2: Float, y2: Float, mask: Int = -1): Void {
