@@ -68,20 +68,44 @@ class SmashCinem extends KeyframesCinematic {
         this.waitForActionFrame = [33, 76, 119, 162, 171];
         this.texts.push(this.funnyTexts[Std.random(this.funnyTexts.length)]);
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector1.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector2.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector3.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector4.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector5.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector6.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector7.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector8.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp1 = this.speechSfxDeck;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.push((cast loaderTmp1.loadCache("sfx/npc/npc_speech_collector1.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp2 = this.speechSfxDeck;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.push((cast loaderTmp2.loadCache("sfx/npc/npc_speech_collector2.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp3 = this.speechSfxDeck;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.push((cast loaderTmp3.loadCache("sfx/npc/npc_speech_collector3.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp4 = this.speechSfxDeck;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.push((cast loaderTmp4.loadCache("sfx/npc/npc_speech_collector4.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp5 = this.speechSfxDeck;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.push((cast loaderTmp5.loadCache("sfx/npc/npc_speech_collector5.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp6 = this.speechSfxDeck;
+        var loaderTmp6 = hxd.Res.get_loader();
+        audioTmp6.push((cast loaderTmp6.loadCache("sfx/npc/npc_speech_collector6.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp7 = this.speechSfxDeck;
+        var loaderTmp7 = hxd.Res.get_loader();
+        audioTmp7.push((cast loaderTmp7.loadCache("sfx/npc/npc_speech_collector7.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp8 = this.speechSfxDeck;
+        var loaderTmp8 = hxd.Res.get_loader();
+        audioTmp8.push((cast loaderTmp8.loadCache("sfx/npc/npc_speech_collector8.wav", hxd.res.Sound) : hxd.res.Sound));
         this.speechSfxDeck.shuffle();
         this.kickSfxDeck = new RandDeck(null);
-        this.kickSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick1.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.kickSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick2.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.kickSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick3.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.kickSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick8.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp9 = this.kickSfxDeck;
+        var loaderTmp9 = hxd.Res.get_loader();
+        audioTmp9.push((cast loaderTmp9.loadCache("sfx/cine/rtc_collector_kick1.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp10 = this.kickSfxDeck;
+        var loaderTmp10 = hxd.Res.get_loader();
+        audioTmp10.push((cast loaderTmp10.loadCache("sfx/cine/rtc_collector_kick2.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp11 = this.kickSfxDeck;
+        var loaderTmp11 = hxd.Res.get_loader();
+        audioTmp11.push((cast loaderTmp11.loadCache("sfx/cine/rtc_collector_kick3.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioTmp12 = this.kickSfxDeck;
+        var loaderTmp12 = hxd.Res.get_loader();
+        audioTmp12.push((cast loaderTmp12.loadCache("sfx/cine/rtc_collector_kick8.wav", hxd.res.Sound) : hxd.res.Sound));
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("KingDefault") && Std.random(100) < 10) {
             this.kickSfxDeck.push(this.funnySfx[Std.random(this.funnySfx.length)]);
         }
@@ -285,7 +309,8 @@ class SmashCinem extends KeyframesCinematic {
         } else {
             var var87: Float = Math.ffloor(var83 * 1000.0) / 1000.0;
             var var15: CdInst = cd2._getCdObject(855638016);
-            if (var15 == null || !(var87 < var15.frames) || !false) {
+            if (var15 != null && var87 < var15.frames && false) {
+            } else {
                 if (var87 <= 0.0) {
                     if (var15 != null) {
                         cd2.cdList.remove(var15);
@@ -497,7 +522,8 @@ class SmashCinem extends KeyframesCinematic {
                     cd3 = this.cd;
                     var392 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                     var395 = cd3._getCdObject(33554432);
-                    if (var395 == null || !(var392 < var395.frames) || !false) {
+                    if (var395 != null && var392 < var395.frames && false) {
+                    } else {
                         if (var392 <= 0.0) {
                             if (var395 != null) {
                                 cd3.cdList.remove(var395);
@@ -567,7 +593,8 @@ class SmashCinem extends KeyframesCinematic {
         } else {
             var var52: Float = Math.ffloor(var49 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(209715200);
-            if (var13 == null || !(var52 < var13.frames) || !false) {
+            if (var13 != null && var52 < var13.frames && false) {
+            } else {
                 if (var52 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);

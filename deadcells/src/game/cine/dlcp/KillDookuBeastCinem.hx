@@ -51,7 +51,9 @@ class KillDookuBeastCinem extends KeyframesCinematic {
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, 500.0);
         this.music = Audio.ME.playUIEvent(tool.MusicManager.get("Purple_Ending", null), null);
-        this.sfx = Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_endingCine.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audioTmp1 = Audio.ME;
+        var loaderTmp1 = hxd.Res.get_loader();
+        this.sfx = audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_endingCine.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.next();
     });
     }

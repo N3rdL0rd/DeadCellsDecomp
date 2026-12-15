@@ -56,7 +56,8 @@ class RichterCross extends Power {
         var d: Float = this.owner.spr.get_anim().getDurationS(60.0);
         (cast this.owner : en.Hero).lockControlsS(d);
         var lAudio = this.owner._level.lAudio;
-        lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_Cross.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var loader = hxd.Res.get_loader();
+        lAudio.playEvent((cast loader.loadCache("sfx/weapon/purpleDLC_Cross.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var crossEntity: en.CrossEntity = new en.CrossEntity(this.owner, null, this.item, this.get_shootX(), this.get_shootY(), this.owner.dir);
         crossEntity.init();
     }

@@ -23,7 +23,8 @@ class QueenDefeated extends GameCinematic {
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var var38: Int = queen.cx + 2 * queen.dir;
         var var41: Int = queen.cy + 1;
-        if (!(var38 < 0 || var38 >= curLevelMap.wid || var41 < 0 || var41 >= curLevelMap.hei || curLevelMap.collisions[var38 + var41 * curLevelMap.wid] & 1 != 0)) {
+        var validPos: Bool = !(var38 < 0 || var38 >= curLevelMap.wid || var41 < 0 || var41 >= curLevelMap.hei || curLevelMap.collisions[var38 + var41 * curLevelMap.wid] & 1 != 0);
+        if (validPos) {
             var var58: Int = (-queen.dir >= 0 ? 1 : -1);
             if (queen.onDirChange != null && queen.dir != var58) {
                 queen.onDirChange(var58);

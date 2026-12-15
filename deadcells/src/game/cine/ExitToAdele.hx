@@ -72,7 +72,9 @@ class ExitToAdele extends GameCinematic {
     
         }, 0, "");
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> sfxShakeLoop[0], true, 0.1, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_DeathChain_Loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> sfxShakeLoop[0], true, 0.1, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
@@ -111,7 +113,9 @@ class ExitToAdele extends GameCinematic {
         pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -135,7 +139,9 @@ class ExitToAdele extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), chain, null, null, null).holdWhile(() -> sfxChainLoop[0], true, 0.1, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), chain, null, null, null).holdWhile(() -> sfxChainLoop[0], true, 0.1, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {

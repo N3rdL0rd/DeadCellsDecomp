@@ -66,7 +66,9 @@ class MajorItemFound extends GameCinematic {
     
         }, 0, "walk");
         this.cm.__add(function(): Void {
-        Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_meta.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0);
+        var audioTmp1 = Audio.ME;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playJingle((cast loaderTmp1.loadCache("sfx/inter/pick_meta.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0);
     }, 0, null);
         this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("what", null, null);
@@ -135,7 +137,8 @@ class MajorItemFound extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(192937984);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -287,7 +290,8 @@ class MajorItemFound extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(192937984);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

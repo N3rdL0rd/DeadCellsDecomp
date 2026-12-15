@@ -77,7 +77,9 @@ class SubTeleportation extends GameCinematic {
     
         }, 0, "");
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -101,7 +103,8 @@ class SubTeleportation extends GameCinematic {
         var teleporterCd: tool.Cooldown = teleporter.cd;
         var var16: Float = Math.ffloor(teleporter.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = teleporterCd.fastCheck.get(641728512);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
+        if (get2 != null && var16 < get2.frames && false) {
+        } else {
             if (var16 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     teleporterCd.cdList.remove(get2);

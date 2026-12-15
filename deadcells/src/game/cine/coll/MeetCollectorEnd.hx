@@ -280,7 +280,8 @@ class MeetCollectorEnd extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(171966464);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -404,7 +405,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -458,7 +460,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -554,7 +557,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var69: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var29: CdInst = cd2._getCdObject(155189248);
-        if (var29 == null || !(var69 < var29.frames) || !false) {
+        if (var29 != null && var69 < var29.frames && false) {
+        } else {
             if (var69 <= 0.0) {
                 if (var29 != null) {
                     cd2.cdList.remove(var29);
@@ -600,7 +604,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -720,7 +725,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var28: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 == null || !(var28 < var11.frames) || !false) {
+        if (var11 != null && var28 < var11.frames && false) {
+        } else {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -762,7 +768,9 @@ class MeetCollectorEnd extends GameCinematic {
     
         }, 500, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_cells_load.wav", hxd.res.Sound) : hxd.res.Sound), this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/cine/rtc_collector_cells_load.wav", hxd.res.Sound) : hxd.res.Sound), this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
@@ -772,7 +780,8 @@ class MeetCollectorEnd extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(176160768);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -838,7 +847,9 @@ class MeetCollectorEnd extends GameCinematic {
         var var23: ((Float) -> Void);
         var var45: (Void -> Float);
         var var47: ((Float) -> Void);
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound) : hxd.res.Sound), c.x, c.y, null, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound) : hxd.res.Sound), c.x, c.y, null, null, null);
         var tw3: Tweenie = this.tw;
         var var20: (Void -> Dynamic) = () -> c.x;
         if (var20 == null) {
@@ -948,7 +959,9 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var audioTmp3 = arg0CureMachine._level.lAudio;
+            var loaderTmp3 = hxd.Res.get_loader();
+            audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
                 tw2 = arg0CureMachine.tw;
@@ -979,7 +992,9 @@ class MeetCollectorEnd extends GameCinematic {
         };
                 var54 = var53;
                 tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                var audioTmp4 = arg0CureMachine._level.lAudio;
+                var loaderTmp4 = hxd.Res.get_loader();
+                audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
                     tw4 = arg0CureMachine.tw;
@@ -1015,7 +1030,8 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || !(var119 < get2.frames) || !false) {
+                    if (get2 != null && var119 < get2.frames && false) {
+                    } else {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1082,7 +1098,9 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var audioTmp5 = arg0CureMachine._level.lAudio;
+            var loaderTmp5 = hxd.Res.get_loader();
+            audioTmp5.playEventAt((cast loaderTmp5.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
                 tw2 = arg0CureMachine.tw;
@@ -1113,7 +1131,9 @@ class MeetCollectorEnd extends GameCinematic {
         };
                 var54 = var53;
                 tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                var audioTmp6 = arg0CureMachine._level.lAudio;
+                var loaderTmp6 = hxd.Res.get_loader();
+                audioTmp6.playEventAt((cast loaderTmp6.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
                     tw4 = arg0CureMachine.tw;
@@ -1149,7 +1169,8 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || !(var119 < get2.frames) || !false) {
+                    if (get2 != null && var119 < get2.frames && false) {
+                    } else {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1223,7 +1244,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -1367,7 +1389,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -1432,7 +1455,9 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var audioTmp7 = arg0CureMachine._level.lAudio;
+            var loaderTmp7 = hxd.Res.get_loader();
+            audioTmp7.playEventAt((cast loaderTmp7.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
                 tw2 = arg0CureMachine.tw;
@@ -1463,7 +1488,9 @@ class MeetCollectorEnd extends GameCinematic {
         };
                 var54 = var53;
                 tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                var audioTmp8 = arg0CureMachine._level.lAudio;
+                var loaderTmp8 = hxd.Res.get_loader();
+                audioTmp8.playEventAt((cast loaderTmp8.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
                     tw4 = arg0CureMachine.tw;
@@ -1499,7 +1526,8 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || !(var119 < get2.frames) || !false) {
+                    if (get2 != null && var119 < get2.frames && false) {
+                    } else {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1585,7 +1613,9 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var audioTmp9 = arg0CureMachine._level.lAudio;
+            var loaderTmp9 = hxd.Res.get_loader();
+            audioTmp9.playEventAt((cast loaderTmp9.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
                 tw2 = arg0CureMachine.tw;
@@ -1616,7 +1646,9 @@ class MeetCollectorEnd extends GameCinematic {
         };
                 var54 = var53;
                 tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                var audioTmp10 = arg0CureMachine._level.lAudio;
+                var loaderTmp10 = hxd.Res.get_loader();
+                audioTmp10.playEventAt((cast loaderTmp10.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
                     tw4 = arg0CureMachine.tw;
@@ -1652,7 +1684,8 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || !(var119 < get2.frames) || !false) {
+                    if (get2 != null && var119 < get2.frames && false) {
+                    } else {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1764,7 +1797,9 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var audioTmp11 = arg0CureMachine._level.lAudio;
+            var loaderTmp11 = hxd.Res.get_loader();
+            audioTmp11.playEventAt((cast loaderTmp11.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
                 tw2 = arg0CureMachine.tw;
@@ -1795,7 +1830,9 @@ class MeetCollectorEnd extends GameCinematic {
         };
                 var54 = var53;
                 tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                var audioTmp12 = arg0CureMachine._level.lAudio;
+                var loaderTmp12 = hxd.Res.get_loader();
+                audioTmp12.playEventAt((cast loaderTmp12.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
                     tw4 = arg0CureMachine.tw;
@@ -1831,7 +1868,8 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || !(var119 < get2.frames) || !false) {
+                    if (get2 != null && var119 < get2.frames && false) {
+                    } else {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -1880,7 +1918,8 @@ class MeetCollectorEnd extends GameCinematic {
         var cureMachineCd: tool.Cooldown = this.cureMachine.cd;
         var var20: Float = Math.ffloor(0.01 * this.cureMachine.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cureMachineCd.fastCheck.get(536870912);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
+        if (get2 != null && var20 < get2.frames && false) {
+        } else {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cureMachineCd.cdList.remove(get2);
@@ -1953,7 +1992,9 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var audioTmp13 = arg0CureMachine._level.lAudio;
+            var loaderTmp13 = hxd.Res.get_loader();
+            audioTmp13.playEventAt((cast loaderTmp13.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
                 tw2 = arg0CureMachine.tw;
@@ -1984,7 +2025,9 @@ class MeetCollectorEnd extends GameCinematic {
         };
                 var54 = var53;
                 tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                arg0CureMachine._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                var audioTmp14 = arg0CureMachine._level.lAudio;
+                var loaderTmp14 = hxd.Res.get_loader();
+                audioTmp14.playEventAt((cast loaderTmp14.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
                     tw4 = arg0CureMachine.tw;
@@ -2020,7 +2063,8 @@ class MeetCollectorEnd extends GameCinematic {
                     cd2 = arg0CureMachine.cd;
                     var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
                     get2 = cd2.fastCheck.get(536870912);
-                    if (get2 == null || !(var119 < get2.frames) || !false) {
+                    if (get2 != null && var119 < get2.frames && false) {
+                    } else {
                         if (var119 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 cd2.cdList.remove(get2);
@@ -2150,7 +2194,9 @@ class MeetCollectorEnd extends GameCinematic {
         play2.stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound) : hxd.res.Sound), this.collector.get_headX(), this.collector.get_headY(), null, null, null);
+        var audioTmp15 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp15 = hxd.Res.get_loader();
+        audioTmp15.playEventAt((cast loaderTmp15.loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound) : hxd.res.Sound), this.collector.get_headX(), this.collector.get_headY(), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null), 2000, null);
@@ -2166,7 +2212,9 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp16 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp16 = hxd.Res.get_loader();
+        audioTmp16.playEvent((cast loaderTmp16.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.collector.spr.get_anim().play("npcCollectorFall", null, null);
@@ -2179,7 +2227,9 @@ class MeetCollectorEnd extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_fall2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp17 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp17 = hxd.Res.get_loader();
+        audioTmp17.playEvent((cast loaderTmp17.loadCache("sfx/cine/rtc_collector_fall2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5), 300, null);
@@ -2344,7 +2394,8 @@ class MeetCollectorEnd extends GameCinematic {
         } else {
             var var153: Float = Math.ffloor(var144 * 1000.0) / 1000.0;
             var var156: CdInst = cd3._getCdObject(180355072);
-            if (var156 == null || !(var153 < var156.frames) || !false) {
+            if (var156 != null && var153 < var156.frames && false) {
+            } else {
                 if (var153 <= 0.0) {
                     if (var156 != null) {
                         cd3.cdList.remove(var156);

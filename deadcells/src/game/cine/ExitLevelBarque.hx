@@ -84,7 +84,9 @@ class ExitLevelBarque extends GameCinematic {
         this.goToDx(0.5, 2.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/fisherman_boat_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/fisherman_boat_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -131,7 +133,8 @@ class ExitLevelBarque extends GameCinematic {
         }
         hero.dy = -0.1;
         var curLevelLAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
-        curLevelLAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump_down.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var loader = hxd.Res.get_loader();
+        curLevelLAudio.playEvent((cast loader.loadCache("sfx/hero/jump_down.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         hero.ignoreGround = { cx: hero.cx, untilY: hero.cy + 2 };
         hero.collisionMode = CollisionMode.Normal;
     }

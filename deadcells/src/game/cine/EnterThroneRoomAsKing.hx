@@ -98,7 +98,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
     
         }, 300, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_kneel.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_hotk_kneel.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -133,7 +135,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -150,7 +154,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -167,7 +173,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -184,7 +192,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -201,7 +211,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp6 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp6 = hxd.Res.get_loader();
+        audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -218,7 +230,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp7 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp7 = hxd.Res.get_loader();
+        audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -232,7 +246,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("show", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_point.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp8 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp8 = hxd.Res.get_loader();
+        audioTmp8.playEvent((cast loaderTmp8.loadCache("sfx/cine/rtc_hotk_point.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.surprise(this.boss, null);
@@ -251,7 +267,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.say(GetText.inlineL113(Lang.t, "Vous lui avez volé son corps !", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_shout1.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        var audioTmp9 = Audio.ME;
+        var loaderTmp9 = hxd.Res.get_loader();
+        audioTmp9.playSpeechEvent((cast loaderTmp9.loadCache("sfx/cine/rtc_hotk_shout1.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("pasContent", null, null);
@@ -267,7 +285,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("imposteur", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_point.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp10 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp10 = hxd.Res.get_loader();
+        audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/cine/rtc_hotk_point.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -277,7 +297,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.say(GetText.inlineL113(Lang.t, "IMPOSTEUR !!", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_shout2.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        var audioTmp11 = Audio.ME;
+        var loaderTmp11 = hxd.Res.get_loader();
+        audioTmp11.playSpeechEvent((cast loaderTmp11.loadCache("sfx/cine/rtc_hotk_shout2.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -294,7 +316,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(536870912);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -349,7 +372,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var var11: (Void -> Void) = () -> this.cm.signal("running");
         var var31: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
         var var13: CdInst = cd2._getCdObject(541065216);
-        if (var13 == null || !(var31 < var13.frames) || !false) {
+        if (var13 != null && var31 < var13.frames && false) {
+        } else {
             if (var31 <= 0.0) {
                 if (var13 != null) {
                     cd2.cdList.remove(var13);
@@ -390,7 +414,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.impactY = (this.hero.cy + this.hero.yr - 1.5) * 24.0;
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_hit_hero.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp12 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp12 = hxd.Res.get_loader();
+        audioTmp12.playEvent((cast loaderTmp12.loadCache("sfx/cine/rtc_hotk_hit_hero.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.impact(this.impactX, this.impactY, 50, -1, 0.8);
@@ -430,7 +456,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(545259520);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -481,7 +508,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(549453824);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -529,7 +557,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var22: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(553648128);
-        if (var8 == null || !(var22 < var8.frames) || !false) {
+        if (var8 != null && var22 < var8.frames && false) {
+        } else {
             if (var22 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -628,7 +657,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 animFrame = anim.spr.totalFrames() - 1;
             }
             if (animFrame == 9 || animFrame == 26) {
-                pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_step.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var audioTmp13 = pr.Game.ME.curLevel.lAudio;
+                var loaderTmp13 = hxd.Res.get_loader();
+                audioTmp13.playEvent((cast loaderTmp13.loadCache("sfx/cine/rtc_hotk_step.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             }
         }
         if (this.cd.fastCheck.exists(541065216)) {
@@ -644,7 +675,9 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 animFrame = anim2.spr.totalFrames() - 1;
             }
             if (animFrame == 1 || animFrame == 7) {
-                pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_hotk_step.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var audioTmp14 = pr.Game.ME.curLevel.lAudio;
+                var loaderTmp14 = hxd.Res.get_loader();
+                audioTmp14.playEvent((cast loaderTmp14.loadCache("sfx/cine/rtc_hotk_step.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             }
         }
         if (this.cd.fastCheck.exists(545259520)) {

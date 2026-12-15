@@ -60,7 +60,9 @@ class GiantWhistle extends Power {
             var6 = item3._itemData;
         }
         super.setDurationS(cast(var6.props.duration, Float) + 0.1);
-        this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_giant_whistle_call.wav", hxd.res.Sound) : hxd.res.Sound), this.owner.get_headX(), this.owner.get_headY(), null, null, null);
+        var audioTmp1 = this.owner._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_giant_whistle_call.wav", hxd.res.Sound) : hxd.res.Sound), this.owner.get_headX(), this.owner.get_headY(), null, null, null);
         this.owner._level.fx.wakeUp(this.owner, 16777215);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
@@ -105,7 +107,8 @@ class GiantWhistle extends Power {
         }
         var var98: Float = Math.ffloor(cast(var31.props.duration, Float) * 0.5 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1971322880);
-        if (get2 == null || !(var98 < get2.frames) || !false) {
+        if (get2 != null && var98 < get2.frames && false) {
+        } else {
             if (var98 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -234,7 +237,9 @@ class GiantWhistle extends Power {
                                 e.lockAiS(0.3);
                             }
                             this.owner._level.fx.wakeUp(e);
-                            this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_giant_whistle_answer.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                            var audioTmp2 = this.owner._level.lAudio;
+                            var loaderTmp2 = hxd.Res.get_loader();
+                            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_giant_whistle_answer.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                             cd2 = this.cd;
                             cd3 = this.cd;
                             if (this.item == null) {
@@ -278,7 +283,8 @@ class GiantWhistle extends Power {
                             }
                             var163 = Math.ffloor(cast(var53.props.duration, Float) / 8.0 * cd3.baseFps * 1000.0) / 1000.0;
                             get2 = cd2.fastCheck.get(-1948254208);
-                            if (get2 == null || !(var163 < get2.frames) || !false) {
+                            if (get2 != null && var163 < get2.frames && false) {
+                            } else {
                                 if (var163 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         cd2.cdList.remove(get2);
@@ -389,7 +395,9 @@ class GiantWhistle extends Power {
                         e.lockAiS(0.3);
                     }
                     this.owner._level.fx.wakeUp(e);
-                    this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_giant_whistle_answer.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                    var audioTmp3 = this.owner._level.lAudio;
+                    var loaderTmp3 = hxd.Res.get_loader();
+                    audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/active/active_giant_whistle_answer.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                     cd4 = this.cd;
                     cd5 = this.cd;
                     if (this.item == null) {
@@ -433,7 +441,8 @@ class GiantWhistle extends Power {
                     }
                     var312 = Math.ffloor(cast(var278.props.duration, Float) / 8.0 * cd5.baseFps * 1000.0) / 1000.0;
                     get3 = cd4.fastCheck.get(-1950351360);
-                    if (get3 == null || !(var312 < get3.frames) || !false) {
+                    if (get3 != null && var312 < get3.frames && false) {
+                    } else {
                         if (var312 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd4.cdList.remove(get3);
@@ -1025,7 +1034,9 @@ class GiantWhistle extends Power {
                 this.owner._level.fx.groundStones((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, null, 1.5);
             }
             var p: HParticle = this.owner._level.fx.playAnimOld("fxGiantFist", (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1, cast 1, 1.5, true);
-            this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_giant_whistle_hit.wav", hxd.res.Sound) : hxd.res.Sound), e.get_headX(), e.get_headY(), null, null, null);
+            var audioTmp4 = this.owner._level.lAudio;
+            var loaderTmp4 = hxd.Res.get_loader();
+            audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/active/active_giant_whistle_hit.wav", hxd.res.Sound) : hxd.res.Sound), e.get_headX(), e.get_headY(), null, null, null);
             this.owner._level.viewport.shakeS(0.0, 4.0, 0.5);
             var var70: Boot = Boot.ME;
             if (this.item == null) {

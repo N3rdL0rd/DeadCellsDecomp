@@ -410,7 +410,8 @@ class Fx extends Process {
         } else {
             var var50: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
             var var18: CdInst = cd2._getCdObject(var45);
-            if (var18 == null || !(var50 < var18.frames) || !false) {
+            if (var18 != null && var50 < var18.frames && false) {
+            } else {
                 if (var50 <= 0.0) {
                     if (var18 != null) {
                         cd2.cdList.remove(var18);
@@ -1322,7 +1323,8 @@ class Fx extends Process {
             } else {
                 var54 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(576716800);
-                if (get2 == null || !(var54 < get2.frames) || !false) {
+                if (get2 != null && var54 < get2.frames && false) {
+                } else {
                     if (var54 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);
@@ -1629,7 +1631,8 @@ class Fx extends Process {
             } else {
                 var50 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(578813952);
-                if (get2 == null || !(var50 < get2.frames) || !false) {
+                if (get2 != null && var50 < get2.frames && false) {
+                } else {
                     if (var50 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             eCd.cdList.remove(get2);
@@ -4641,7 +4644,8 @@ class Fx extends Process {
         } else {
             var var49: Float = Math.ffloor(var46 * 1000.0) / 1000.0;
             var var19: CdInst = cd2._getCdObject(var44);
-            if (var19 == null || !(var49 < var19.frames) || !false) {
+            if (var19 != null && var49 < var19.frames && false) {
+            } else {
                 if (var49 <= 0.0) {
                     if (var19 != null) {
                         cd2.cdList.remove(var19);
@@ -4713,7 +4717,8 @@ class Fx extends Process {
         } else {
             var var49: Float = Math.ffloor(var46 * 1000.0) / 1000.0;
             var var19: CdInst = cd2._getCdObject(var44);
-            if (var19 == null || !(var49 < var19.frames) || !false) {
+            if (var19 != null && var49 < var19.frames && false) {
+            } else {
                 if (var49 <= 0.0) {
                     if (var19 != null) {
                         cd2.cdList.remove(var19);
@@ -4785,7 +4790,8 @@ class Fx extends Process {
         } else {
             var var48: Float = Math.ffloor(var45 * 1000.0) / 1000.0;
             var var18: CdInst = cd2._getCdObject(var43);
-            if (var18 == null || !(var48 < var18.frames) || !false) {
+            if (var18 != null && var48 < var18.frames && false) {
+            } else {
                 if (var48 <= 0.0) {
                     if (var18 != null) {
                         cd2.cdList.remove(var18);
@@ -4855,7 +4861,8 @@ class Fx extends Process {
         } else {
             var var49: Float = Math.ffloor(var46 * 1000.0) / 1000.0;
             var var19: CdInst = cd2._getCdObject(var44);
-            if (var19 == null || !(var49 < var19.frames) || !false) {
+            if (var19 != null && var49 < var19.frames && false) {
+            } else {
                 if (var49 <= 0.0) {
                     if (var19 != null) {
                         cd2.cdList.remove(var19);
@@ -4925,7 +4932,8 @@ class Fx extends Process {
         } else {
             var var48: Float = Math.ffloor(var45 * 1000.0) / 1000.0;
             var var18: CdInst = cd2._getCdObject(var43);
-            if (var18 == null || !(var48 < var18.frames) || !false) {
+            if (var18 != null && var48 < var18.frames && false) {
+            } else {
                 if (var48 <= 0.0) {
                     if (var18 != null) {
                         cd2.cdList.remove(var18);
@@ -6203,7 +6211,8 @@ class Fx extends Process {
         } else {
             var var54: Float = Math.ffloor(var51 * 1000.0) / 1000.0;
             var var17: CdInst = cd2._getCdObject(var50);
-            if (var17 == null || !(var54 < var17.frames) || !false) {
+            if (var17 != null && var54 < var17.frames && false) {
+            } else {
                 if (var54 <= 0.0) {
                     if (var17 != null) {
                         cd2.cdList.remove(var17);
@@ -6641,7 +6650,8 @@ class Fx extends Process {
         } else {
             var var49: Float = Math.ffloor(var46 * 1000.0) / 1000.0;
             var var19: CdInst = cd2._getCdObject(var45);
-            if (var19 == null || !(var49 < var19.frames) || !false) {
+            if (var19 != null && var49 < var19.frames && false) {
+            } else {
                 if (var49 <= 0.0) {
                     if (var19 != null) {
                         cd2.cdList.remove(var19);
@@ -14523,7 +14533,9 @@ class Fx extends Process {
         p.set_lifeS(99.0);
         p.groundY = groundY;
         p.onBounce = () -> {
-        this.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/glass_break.wav", hxd.res.Sound) : hxd.res.Sound), p.x, p.y, null, null, null);
+        var audioTmp1 = this.level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/inter/glass_break.wav", hxd.res.Sound) : hxd.res.Sound), p.x, p.y, null, null, null);
         p.kill();
         return;
     };
@@ -20236,7 +20248,8 @@ class Fx extends Process {
         } else {
             var var95: Float = Math.ffloor(var92 * 1000.0) / 1000.0;
             var var18: CdInst = cd2._getCdObject(var91);
-            if (var18 == null || !(var95 < var18.frames) || !false) {
+            if (var18 != null && var95 < var18.frames && false) {
+            } else {
                 if (var95 <= 0.0) {
                     if (var18 != null) {
                         cd2.cdList.remove(var18);
@@ -23084,7 +23097,8 @@ class Fx extends Process {
         } else {
             var var297: Float = Math.ffloor(var292 * 1000.0) / 1000.0;
             var var35: CdInst = cd2._getCdObject(var289);
-            if (var35 == null || !(var297 < var35.frames) || !false) {
+            if (var35 != null && var297 < var35.frames && false) {
+            } else {
                 if (var297 <= 0.0) {
                     if (var35 != null) {
                         cd2.cdList.remove(var35);
@@ -24938,7 +24952,8 @@ class Fx extends Process {
             var ownerCd: tool.Cooldown = owner.cd;
             var var150: Float = Math.ffloor((0.1 + Math.random() * 0.1) * owner.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(-2139095040);
-            if (get2 == null || !(var150 < get2.frames) || !false) {
+            if (get2 != null && var150 < get2.frames && false) {
+            } else {
                 if (var150 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);
@@ -27666,7 +27681,8 @@ class Fx extends Process {
         } else {
             var var53: Float = Math.ffloor(var49 * 1000.0) / 1000.0;
             var var20: CdInst = cd2._getCdObject(var45);
-            if (var20 == null || !(var53 < var20.frames) || !false) {
+            if (var20 != null && var53 < var20.frames && false) {
+            } else {
                 if (var53 <= 0.0) {
                     if (var20 != null) {
                         cd2.cdList.remove(var20);
@@ -28231,7 +28247,8 @@ class Fx extends Process {
         } else {
             var var52: Float = Math.ffloor(var49 * 1000.0) / 1000.0;
             var var16: CdInst = cd2._getCdObject(var48);
-            if (var16 == null || !(var52 < var16.frames) || !false) {
+            if (var16 != null && var52 < var16.frames && false) {
+            } else {
                 if (var52 <= 0.0) {
                     if (var16 != null) {
                         cd2.cdList.remove(var16);
@@ -28678,7 +28695,8 @@ class Fx extends Process {
             var var78: Int = 29360128 | (p.poolIdx & 4194303);
             var var90: Float = Math.ffloor((0.1 + Math.random() * 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
             var var22: CdInst = cd2._getCdObject(var78);
-            if (var22 == null || !(var90 < var22.frames) || !false) {
+            if (var22 != null && var90 < var22.frames && false) {
+            } else {
                 if (var90 <= 0.0) {
                     if (var22 != null) {
                         cd2.cdList.remove(var22);
@@ -28758,7 +28776,8 @@ class Fx extends Process {
             var var79: Int = 29360128 | (p.poolIdx & 4194303);
             var var91: Float = Math.ffloor((0.1 + Math.random() * 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
             var var22: CdInst = cd2._getCdObject(var79);
-            if (var22 == null || !(var91 < var22.frames) || !false) {
+            if (var22 != null && var91 < var22.frames && false) {
+            } else {
                 if (var91 <= 0.0) {
                     if (var22 != null) {
                         cd2.cdList.remove(var22);
@@ -34339,7 +34358,8 @@ class Fx extends Process {
         } else {
             var var118: Float = Math.ffloor(var115 * 1000.0) / 1000.0;
             var var27: CdInst = cd2._getCdObject(var113);
-            if (var27 == null || !(var118 < var27.frames) || !false) {
+            if (var27 != null && var118 < var27.frames && false) {
+            } else {
                 if (var118 <= 0.0) {
                     if (var27 != null) {
                         cd2.cdList.remove(var27);
@@ -34882,7 +34902,8 @@ class Fx extends Process {
         } else {
             var var53: Float = Math.ffloor(var50 * 1000.0) / 1000.0;
             var var19: CdInst = cd2._getCdObject(var48);
-            if (var19 == null || !(var53 < var19.frames) || !false) {
+            if (var19 != null && var53 < var19.frames && false) {
+            } else {
                 if (var53 <= 0.0) {
                     if (var19 != null) {
                         cd2.cdList.remove(var19);
@@ -34969,7 +34990,8 @@ class Fx extends Process {
         } else {
             var var70: Float = Math.ffloor(var66 * 1000.0) / 1000.0;
             var var20: CdInst = cd2._getCdObject(var63);
-            if (var20 == null || !(var70 < var20.frames) || !false) {
+            if (var20 != null && var70 < var20.frames && false) {
+            } else {
                 if (var70 <= 0.0) {
                     if (var20 != null) {
                         cd2.cdList.remove(var20);
@@ -35063,7 +35085,8 @@ class Fx extends Process {
         } else {
             var var53: Float = Math.ffloor(var50 * 1000.0) / 1000.0;
             var var21: CdInst = cd2._getCdObject(var49);
-            if (var21 == null || !(var53 < var21.frames) || !false) {
+            if (var21 != null && var53 < var21.frames && false) {
+            } else {
                 if (var53 <= 0.0) {
                     if (var21 != null) {
                         cd2.cdList.remove(var21);
@@ -35140,7 +35163,8 @@ class Fx extends Process {
         } else {
             var var58: Float = Math.ffloor(var55 * 1000.0) / 1000.0;
             var var19: CdInst = cd2._getCdObject(var54);
-            if (var19 == null || !(var58 < var19.frames) || !false) {
+            if (var19 != null && var58 < var19.frames && false) {
+            } else {
                 if (var58 <= 0.0) {
                     if (var19 != null) {
                         cd2.cdList.remove(var19);
@@ -35380,7 +35404,8 @@ class Fx extends Process {
         } else {
             var var54: Float = Math.ffloor(var51 * 1000.0) / 1000.0;
             var var20: CdInst = cd2._getCdObject(var50);
-            if (var20 == null || !(var54 < var20.frames) || !false) {
+            if (var20 != null && var54 < var20.frames && false) {
+            } else {
                 if (var54 <= 0.0) {
                     if (var20 != null) {
                         cd2.cdList.remove(var20);
@@ -35474,7 +35499,8 @@ class Fx extends Process {
         } else {
             var var97: Float = Math.ffloor(var94 * 1000.0) / 1000.0;
             var var18: CdInst = cd2._getCdObject(var93);
-            if (var18 == null || !(var97 < var18.frames) || !false) {
+            if (var18 != null && var97 < var18.frames && false) {
+            } else {
                 if (var97 <= 0.0) {
                     if (var18 != null) {
                         cd2.cdList.remove(var18);
@@ -35713,7 +35739,8 @@ class Fx extends Process {
         } else {
             var var57: Float = Math.ffloor(var54 * 1000.0) / 1000.0;
             var var21: CdInst = cd2._getCdObject(var53);
-            if (var21 == null || !(var57 < var21.frames) || !false) {
+            if (var21 != null && var57 < var21.frames && false) {
+            } else {
                 if (var57 <= 0.0) {
                     if (var21 != null) {
                         cd2.cdList.remove(var21);
@@ -36329,7 +36356,8 @@ class Fx extends Process {
             } else {
                 var120 = Math.ffloor(var117 * 1000.0) / 1000.0;
                 var20 = cd2._getCdObject(595591168);
-                if (var20 == null || !(var120 < var20.frames) || !false) {
+                if (var20 != null && var120 < var20.frames && false) {
+                } else {
                     if (var120 <= 0.0) {
                         if (var20 != null) {
                             cd2.cdList.remove(var20);
@@ -36368,7 +36396,8 @@ class Fx extends Process {
             } else {
                 var165 = Math.ffloor(var155 * 1000.0) / 1000.0;
                 var168 = cd3._getCdObject(599785472);
-                if (var168 == null || !(var165 < var168.frames) || !false) {
+                if (var168 != null && var165 < var168.frames && false) {
+                } else {
                     if (var165 <= 0.0) {
                         if (var168 != null) {
                             cd3.cdList.remove(var168);
@@ -36407,7 +36436,8 @@ class Fx extends Process {
             } else {
                 var218 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                 var221 = cd4._getCdObject(603979776);
-                if (var221 == null || !(var218 < var221.frames) || !false) {
+                if (var221 != null && var218 < var221.frames && false) {
+                } else {
                     if (var218 <= 0.0) {
                         if (var221 != null) {
                             cd4.cdList.remove(var221);
@@ -36445,7 +36475,8 @@ class Fx extends Process {
             } else {
                 var268 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                 var271 = cd5._getCdObject(608174080);
-                if (var271 == null || !(var268 < var271.frames) || !false) {
+                if (var271 != null && var268 < var271.frames && false) {
+                } else {
                     if (var268 <= 0.0) {
                         if (var271 != null) {
                             cd5.cdList.remove(var271);
@@ -38291,7 +38322,8 @@ class Fx extends Process {
         } else {
             var var45: Float = Math.ffloor(var42 * 1000.0) / 1000.0;
             var var17: CdInst = cd2._getCdObject(461373440);
-            if (var17 == null || !(var45 < var17.frames) || !false) {
+            if (var17 != null && var45 < var17.frames && false) {
+            } else {
                 if (var45 <= 0.0) {
                     if (var17 != null) {
                         cd2.cdList.remove(var17);
@@ -46341,7 +46373,8 @@ class Fx extends Process {
         } else {
             var var46: Float = Math.ffloor(var43 * 1000.0) / 1000.0;
             var var16: CdInst = cd2._getCdObject(864026624);
-            if (var16 == null || !(var46 < var16.frames) || !false) {
+            if (var16 != null && var46 < var16.frames && false) {
+            } else {
                 if (var46 <= 0.0) {
                     if (var16 != null) {
                         cd2.cdList.remove(var16);
@@ -48181,7 +48214,8 @@ class Fx extends Process {
             var16 = Math.ffloor(var67 * 1000.0);
             var16 /= 1000.0;
             var var18: CdInst = cd2._getCdObject(var66);
-            if (var18 == null || !(var16 < var18.frames) || !false) {
+            if (var18 != null && var16 < var18.frames && false) {
+            } else {
                 if (var16 <= 0.0) {
                     if (var18 != null) {
                         cd2.cdList.remove(var18);
@@ -48310,7 +48344,8 @@ class Fx extends Process {
             } else {
                 var243 = Math.ffloor(var235 * 1000.0) / 1000.0;
                 var244 = cd3._getCdObject(var233);
-                if (var244 == null || !(var243 < var244.frames) || !false) {
+                if (var244 != null && var243 < var244.frames && false) {
+                } else {
                     if (var243 <= 0.0) {
                         if (var244 != null) {
                             cd3.cdList.remove(var244);
@@ -48449,7 +48484,8 @@ class Fx extends Process {
             } else {
                 var523 = Math.ffloor(var515 * 1000.0) / 1000.0;
                 var525 = cd4._getCdObject(var511);
-                if (var525 == null || !(var523 < var525.frames) || !false) {
+                if (var525 != null && var523 < var525.frames && false) {
+                } else {
                     if (var523 <= 0.0) {
                         if (var525 != null) {
                             cd4.cdList.remove(var525);
@@ -49138,7 +49174,8 @@ class Fx extends Process {
             } else {
                 var112 = Math.ffloor(var108 * 1000.0) / 1000.0;
                 var33 = cd2._getCdObject(var106);
-                if (var33 == null || !(var112 < var33.frames) || !false) {
+                if (var33 != null && var112 < var33.frames && false) {
+                } else {
                     if (var112 <= 0.0) {
                         if (var33 != null) {
                             cd2.cdList.remove(var33);
@@ -49298,7 +49335,8 @@ class Fx extends Process {
             } else {
                 var363 = Math.ffloor(var355 * 1000.0) / 1000.0;
                 var365 = cd3._getCdObject(var351);
-                if (var365 == null || !(var363 < var365.frames) || !false) {
+                if (var365 != null && var363 < var365.frames && false) {
+                } else {
                     if (var363 <= 0.0) {
                         if (var365 != null) {
                             cd3.cdList.remove(var365);
@@ -49435,7 +49473,8 @@ class Fx extends Process {
             var15 = Math.ffloor(var61 * 1000.0);
             var15 /= 1000.0;
             var var17: CdInst = cd2._getCdObject(var60);
-            if (var17 == null || !(var15 < var17.frames) || !false) {
+            if (var17 != null && var15 < var17.frames && false) {
+            } else {
                 if (var15 <= 0.0) {
                     if (var17 != null) {
                         cd2.cdList.remove(var17);
@@ -49591,7 +49630,8 @@ class Fx extends Process {
             } else {
                 var307 = Math.ffloor(var299 * 1000.0) / 1000.0;
                 var309 = cd3._getCdObject(var296);
-                if (var309 == null || !(var307 < var309.frames) || !false) {
+                if (var309 != null && var307 < var309.frames && false) {
+                } else {
                     if (var307 <= 0.0) {
                         if (var309 != null) {
                             cd3.cdList.remove(var309);
@@ -57564,7 +57604,8 @@ class Fx extends Process {
         } else {
             var var112: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
             var var15: CdInst = cd2._getCdObject(713031680);
-            if (var15 == null || !(var112 < var15.frames) || !false) {
+            if (var15 != null && var112 < var15.frames && false) {
+            } else {
                 if (var112 <= 0.0) {
                     if (var15 != null) {
                         cd2.cdList.remove(var15);
@@ -57891,7 +57932,8 @@ class Fx extends Process {
             } else {
                 var110 = Math.ffloor(var107 * 1000.0) / 1000.0;
                 var20 = cd2._getCdObject(595591168);
-                if (var20 == null || !(var110 < var20.frames) || !false) {
+                if (var20 != null && var110 < var20.frames && false) {
+                } else {
                     if (var110 <= 0.0) {
                         if (var20 != null) {
                             cd2.cdList.remove(var20);
@@ -57930,7 +57972,8 @@ class Fx extends Process {
             } else {
                 var155 = Math.ffloor(var145 * 1000.0) / 1000.0;
                 var158 = cd3._getCdObject(599785472);
-                if (var158 == null || !(var155 < var158.frames) || !false) {
+                if (var158 != null && var155 < var158.frames && false) {
+                } else {
                     if (var155 <= 0.0) {
                         if (var158 != null) {
                             cd3.cdList.remove(var158);
@@ -57969,7 +58012,8 @@ class Fx extends Process {
             } else {
                 var208 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                 var211 = cd4._getCdObject(603979776);
-                if (var211 == null || !(var208 < var211.frames) || !false) {
+                if (var211 != null && var208 < var211.frames && false) {
+                } else {
                     if (var208 <= 0.0) {
                         if (var211 != null) {
                             cd4.cdList.remove(var211);
@@ -58007,7 +58051,8 @@ class Fx extends Process {
             } else {
                 var258 = Math.ffloor(3.0 * 1000.0) / 1000.0;
                 var261 = cd5._getCdObject(608174080);
-                if (var261 == null || !(var258 < var261.frames) || !false) {
+                if (var261 != null && var258 < var261.frames && false) {
+                } else {
                     if (var258 <= 0.0) {
                         if (var261 != null) {
                             cd5.cdList.remove(var261);
@@ -60623,7 +60668,8 @@ class Fx extends Process {
                 } else {
                     var150 = Math.ffloor(var145 * 1000.0) / 1000.0;
                     var39 = cd2._getCdObject(482344960);
-                    if (var39 == null || !(var150 < var39.frames) || !false) {
+                    if (var39 != null && var150 < var39.frames && false) {
+                    } else {
                         if (var150 <= 0.0) {
                             if (var39 != null) {
                                 cd2.cdList.remove(var39);

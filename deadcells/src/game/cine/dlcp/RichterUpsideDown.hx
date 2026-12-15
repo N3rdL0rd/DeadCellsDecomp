@@ -103,7 +103,9 @@ class RichterUpsideDown extends GameCinematic {
         pr.Game.ME.curLevel.fx.footKick(this.hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);

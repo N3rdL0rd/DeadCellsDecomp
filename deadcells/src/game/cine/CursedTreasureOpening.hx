@@ -64,7 +64,8 @@ class CursedTreasureOpening extends GameCinematic {
         var cd2: tool.Cooldown = chest.cd;
         var var20: Float = Math.ffloor(99999.0 * chest.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(140509184);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
+        if (get2 != null && var20 < get2.frames && false) {
+        } else {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -95,7 +96,9 @@ class CursedTreasureOpening extends GameCinematic {
         pr.Game.ME.curLevel.fx.cursedChestTongue(chest.get_headX() - 7.0, chest.get_headY() - 1.0, 0.48);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/chest_cursed_open.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/chest_cursed_open.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 

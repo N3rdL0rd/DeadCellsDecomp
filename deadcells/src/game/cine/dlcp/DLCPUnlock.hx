@@ -35,7 +35,8 @@ class DLCPUnlock extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         var var20: Float = Math.ffloor(4.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1033895936);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
+        if (get2 != null && var20 < get2.frames && false) {
+        } else {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -112,7 +113,9 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.fx.purpleSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 100.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 14706278, -1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_batsIntro.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_batsIntro.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 

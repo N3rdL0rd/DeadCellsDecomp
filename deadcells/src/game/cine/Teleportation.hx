@@ -44,7 +44,8 @@ class Teleportation extends GameCinematic {
         var heroCd: tool.Cooldown = hero.cd;
         var var84: Float = Math.ffloor((ds + 1.2) * hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1323302912);
-        if (get2 == null || !(var84 < get2.frames) || !false) {
+        if (get2 != null && var84 < get2.frames && false) {
+        } else {
             if (var84 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     heroCd.cdList.remove(get2);
@@ -96,7 +97,9 @@ class Teleportation extends GameCinematic {
             var119 = (_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float);
         }
         var _tween: Tween = curLevelTw.create_(var117, var119, cast 0, 4.0, null, (ds + 0.4) * 1000.0);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audioTmp1 = Audio.ME;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var cd3: Cooldown = this.cd;
         var var131: (Void -> Void) = () -> {
         var var11: (Void -> Float);
@@ -133,7 +136,8 @@ class Teleportation extends GameCinematic {
         var move2: (Void -> Void) = this.move;
         var var70: Float = Math.ffloor(var63 * 1000.0) / 1000.0;
         var var35: CdInst = cd2._getCdObject(796917760);
-        if (var35 == null || !(var70 < var35.frames) || !false) {
+        if (var35 != null && var70 < var35.frames && false) {
+        } else {
             if (var70 <= 0.0) {
                 if (var35 != null) {
                     cd2.cdList.remove(var35);
@@ -166,7 +170,8 @@ class Teleportation extends GameCinematic {
         var var134: Float = Math.ffloor(df * 1000.0) / 1000.0;
         var var135: Float = var134;
         var var55: CdInst = cd3._getCdObject(792723456);
-        if (var55 == null || !(var134 < var55.frames) || !false) {
+        if (var55 != null && var134 < var55.frames && false) {
+        } else {
             if (var134 <= 0.0) {
                 if (var55 != null) {
                     cd3.cdList.remove(var55);
@@ -203,7 +208,8 @@ class Teleportation extends GameCinematic {
                     move3 = this.move;
                     var186 = Math.ffloor(var180 * 1000.0) / 1000.0;
                     var188 = cd4._getCdObject(796917760);
-                    if (var188 == null || !(var186 < var188.frames) || !false) {
+                    if (var188 != null && var186 < var188.frames && false) {
+                    } else {
                         if (var186 <= 0.0) {
                             if (var188 != null) {
                                 cd4.cdList.remove(var188);
@@ -252,7 +258,8 @@ class Teleportation extends GameCinematic {
         var end2: (Void -> Void) = this.end;
         var var43: Float = Math.ffloor(var39 * 1000.0) / 1000.0;
         var var21: CdInst = cd2._getCdObject(805306368);
-        if (var21 == null || !(var43 < var21.frames) || !false) {
+        if (var21 != null && var43 < var21.frames && false) {
+        } else {
             if (var43 <= 0.0) {
                 if (var21 != null) {
                     cd2.cdList.remove(var21);
@@ -293,7 +300,9 @@ class Teleportation extends GameCinematic {
         var var42: ((Float) -> Void);
         var var101: (Void -> Float);
         var var103: ((Float) -> Void);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audioTmp2 = Audio.ME;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.hero.visible = true;
         if (Std.is(this.to, en.inter.Teleport)) {
             pr.Game.ME.curLevel.fx.teleporterEnd((cast this.to : en.inter.Teleport), 53492);
@@ -303,7 +312,8 @@ class Teleportation extends GameCinematic {
         var destroy2: (Void -> Void) = this.destroy;
         var var55: Float = Math.ffloor(var51 * 1000.0) / 1000.0;
         var var27: CdInst = cd2._getCdObject(268435456);
-        if (var27 == null || !(var55 < var27.frames) || !false) {
+        if (var27 != null && var55 < var27.frames && false) {
+        } else {
             if (var55 <= 0.0) {
                 if (var27 != null) {
                     cd2.cdList.remove(var27);

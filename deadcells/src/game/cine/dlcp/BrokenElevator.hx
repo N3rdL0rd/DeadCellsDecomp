@@ -19,7 +19,9 @@ class BrokenElevator extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_purple_garden_elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_purple_garden_elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 

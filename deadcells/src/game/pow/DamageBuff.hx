@@ -67,7 +67,8 @@ class DamageBuff extends Power {
         var cd2: tool.Cooldown = this.cd;
         var var88: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 == null || !(var88 < get2.frames) || !false) {
+        if (get2 != null && var88 < get2.frames && false) {
+        } else {
             if (var88 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -84,7 +85,9 @@ class DamageBuff extends Power {
                 }
             }
         }
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var lAudio = this.owner._level.lAudio;
+        var loader = hxd.Res.get_loader();
+        lAudio.playEvent((cast loader.loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function shouldChangeLevelWithHero(): Bool {
@@ -215,7 +218,8 @@ class DamageBuff extends Power {
         this.owner._level.fx.customMask(this.color, cast(var3, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
         this.owner._level.fx.headDotsExplosion(this.owner.get_headX(), this.owner.get_headY(), this.color);
         var lAudio = this.owner._level.lAudio;
-        lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_orb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var loader = hxd.Res.get_loader();
+        lAudio.playEvent((cast loader.loadCache("sfx/active/active_orb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function fixedUpdate(): Void {
@@ -235,7 +239,8 @@ class DamageBuff extends Power {
             } else {
                 var28 = Math.ffloor(var22 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var28 < get2.frames) || !false) {
+                if (get2 != null && var28 < get2.frames && false) {
+                } else {
                     if (var28 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

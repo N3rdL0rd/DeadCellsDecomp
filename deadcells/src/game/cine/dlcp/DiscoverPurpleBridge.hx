@@ -46,7 +46,8 @@ class DiscoverPurpleBridge extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var28: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 == null || !(var28 < var11.frames) || !false) {
+        if (var11 != null && var28 < var11.frames && false) {
+        } else {
             if (var28 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -101,7 +102,8 @@ class DiscoverPurpleBridge extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var34: Float = Math.ffloor(0.2 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var11: CdInst = cd2._getCdObject(557842432);
-        if (var11 == null || !(var34 < var11.frames) || !false) {
+        if (var11 != null && var34 < var11.frames && false) {
+        } else {
             if (var34 <= 0.0) {
                 if (var11 != null) {
                     cd2.cdList.remove(var11);
@@ -132,7 +134,8 @@ class DiscoverPurpleBridge extends GameCinematic {
         var cd3: Cooldown = curLevelViewport.cd;
         var var72: Float = Math.ffloor(0.2 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var75: CdInst = cd3._getCdObject(562036736);
-        if (var75 == null || !(var72 < var75.frames) || !false) {
+        if (var75 != null && var72 < var75.frames && false) {
+        } else {
             if (var72 <= 0.0) {
                 if (var75 != null) {
                     cd3.cdList.remove(var75);

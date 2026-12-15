@@ -31,7 +31,8 @@ class ExtraHeal extends Power {
         var cd2: tool.Cooldown = this.cd;
         var var69: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 == null || !(var69 < get2.frames) || !false) {
+        if (get2 != null && var69 < get2.frames && false) {
+        } else {
             if (var69 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -91,7 +92,9 @@ class ExtraHeal extends Power {
         var oldSkill: OldSkill = (cast this.owner : en.Hero).activeSkillsManager.getOldSkill(i);
         this.cooldownToSet = oldSkill.framesToSec(oldSkill.coolDownF);
         (cast this.owner : en.Hero).resetCooldownForItem(i);
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_dmgup.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this.owner._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_dmgup.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this.get_hudSkill().hideIcon();
     }
 

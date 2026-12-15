@@ -71,7 +71,8 @@ class BatVolley extends Power {
         var cd2: tool.Cooldown = this.cd;
         var var87: Float = Math.ffloor(14.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 == null || !(var87 < get2.frames) || !false) {
+        if (get2 != null && var87 < get2.frames && false) {
+        } else {
             if (var87 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -89,7 +90,9 @@ class BatVolley extends Power {
             }
         }
         var p: HSprite = this.owner._level.fx.playWeaponFx(o, "fxBatVolley", spd, null, null, null);
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_BatFlock.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this.owner._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/weapon/purpleDLC_BatFlock.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -377,7 +380,8 @@ class BatVolley extends Power {
         }
         var var205: Float = Math.ffloor(cast(var174.props.castTime, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1954545664);
-        if (get2 == null || !(var205 < get2.frames) || !false) {
+        if (get2 != null && var205 < get2.frames && false) {
+        } else {
             if (var205 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -767,7 +771,9 @@ class BatVolley extends Power {
             var47 = item11._itemData;
         }
         if (leftToThrow2 == var47.props.count || this.leftToThrow == 1) {
-            var e: Event = this.owner._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_BatFlock_Loop.wav", hxd.res.Sound) : hxd.res.Sound), b, 0.3, null, null);
+            var audioTmp2 = this.owner._level.lAudio;
+            var loaderTmp2 = hxd.Res.get_loader();
+            var e: Event = audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/weapon/purpleDLC_BatFlock_Loop.wav", hxd.res.Sound) : hxd.res.Sound), b, 0.3, null, null);
             e.holdWhile(() -> !b.destroyed, true, 0.2, null);
         }
         this.leftToThrow--;
@@ -848,7 +854,8 @@ class BatVolley extends Power {
             }
             var var379: Float = Math.ffloor(cast(var68.props.castTime, Float) * cd3.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1954545664);
-            if (get2 == null || !(var379 < get2.frames) || !false) {
+            if (get2 != null && var379 < get2.frames && false) {
+            } else {
                 if (var379 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

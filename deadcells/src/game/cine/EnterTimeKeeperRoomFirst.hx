@@ -64,7 +64,8 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(511705088);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -112,7 +113,9 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.boss.say(GetText.inlineL113(Lang.t, "VOUS!!!", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        var audioTmp1 = Audio.ME;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playSpeechEvent((cast loaderTmp1.loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("show", null, null);
@@ -139,7 +142,9 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.boss.spr.get_anim().play("show", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        var audioTmp2 = Audio.ME;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playSpeechEvent((cast loaderTmp2.loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "PAR VOTRE FAUTE !", null), null, null, null);
@@ -190,10 +195,14 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     
         }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_clock_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_assassin_clock_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_clock_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        var audioTmp4 = Audio.ME;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.overrideMusic((cast loaderTmp4.loadCache("sfx/cine/rtc_assassin_clock_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         topClockDisp.speedMult = -200.0;
@@ -210,7 +219,9 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_portal_open.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/rtc_assassin_portal_open.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
@@ -241,7 +252,8 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var22: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(515899392);
-        if (var8 == null || !(var22 < var8.frames) || !false) {
+        if (var8 != null && var22 < var8.frames && false) {
+        } else {
             if (var22 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -281,7 +293,9 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.boss.spr.get_anim().play("spartanKick", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_kick.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp6 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp6 = hxd.Res.get_loader();
+        audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/cine/rtc_assassin_kick.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -309,7 +323,8 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var cd2: Cooldown = this.cd;
         var var30: Float = Math.ffloor(timeToFly[0] * this.cd.baseFps * 1000.0) / 1000.0;
         var var13: CdInst = cd2._getCdObject(520093696);
-        if (var13 == null || !(var30 < var13.frames) || !false) {
+        if (var13 != null && var30 < var13.frames && false) {
+        } else {
             if (var30 <= 0.0) {
                 if (var13 != null) {
                     cd2.cdList.remove(var13);
@@ -340,7 +355,9 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_assassin_teleport.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp7 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp7 = hxd.Res.get_loader();
+        audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/cine/rtc_assassin_teleport.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -354,7 +371,8 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(503316480);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

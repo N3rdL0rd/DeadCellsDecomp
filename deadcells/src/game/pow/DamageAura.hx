@@ -112,7 +112,9 @@ class DamageAura extends Power {
             var18 = item4._itemData;
         }
         this.range = cast(var18.props.distance, Float) * 24.0;
-        this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_laceration.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.5, null, null);
+        var audioTmp1 = this.owner._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_laceration.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.5, null, null);
         if (this.get_hudSkill() != null) {
             this.get_hudSkill().hideIcon();
         }
@@ -210,7 +212,8 @@ class DamageAura extends Power {
         } else {
             var var61: Float = Math.ffloor(var57 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 == null || !(var61 < get2.frames) || !false) {
+            if (get2 != null && var61 < get2.frames && false) {
+            } else {
                 if (var61 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

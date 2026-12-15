@@ -573,16 +573,11 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public function disablingFieldAchievements(): Array<String> {
-        var var11: ((Dynamic, Dynamic) -> Int);
         var cgDataVanilla: CustomGameData = new CustomGameData();
         var out: Array<String> = ([] : Array<String>);
         var all: Array<String> = Reflect.fields(haxe.rtti.Meta.getFields(CustomGameData));
-        if (((a, b) -> Reflect.compare(a.toLowerCase(), b.toLowerCase())) == null) {
-            var11 = null;
-        } else {
-            var11 = (__anon_6724).bind((a, b) -> Reflect.compare(a.toLowerCase(), b.toLowerCase()), _, _);
-        }
-        all.sort(var11);
+        var cmp: (String, String) -> Int = (a, b) -> Reflect.compare(a.toLowerCase(), b.toLowerCase());
+        all.sort((cast cmp : ((Dynamic, Dynamic) -> Int)));
         for (s in all) {
             if (Reflect.hasField(Reflect.field(haxe.rtti.Meta.getFields(CustomGameData), s), "noAchiev") && Reflect.field(this, s) != Reflect.field(cgDataVanilla, s)) {
                 out.push(s);

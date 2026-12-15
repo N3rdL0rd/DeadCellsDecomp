@@ -17,7 +17,8 @@ class EntranceTeleportation extends GameCinematic {
         var cd2: tool.Cooldown = hero.cd;
         var var24: Float = Math.ffloor(0.5 * hero.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1128267776);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
+        if (get2 != null && var24 < get2.frames && false) {
+        } else {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -125,7 +126,9 @@ class EntranceTeleportation extends GameCinematic {
     
         }, 0, "");
             this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -149,7 +152,8 @@ class EntranceTeleportation extends GameCinematic {
         var teleporterCd: tool.Cooldown = teleporter.cd;
         var var16: Float = Math.ffloor(teleporter.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = teleporterCd.fastCheck.get(641728512);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
+        if (get2 != null && var16 < get2.frames && false) {
+        } else {
             if (var16 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     teleporterCd.cdList.remove(get2);
@@ -202,7 +206,9 @@ class EntranceTeleportation extends GameCinematic {
     
         }, 0, "");
             this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -226,7 +232,8 @@ class EntranceTeleportation extends GameCinematic {
         var teleporterCd: tool.Cooldown = teleporter.cd;
         var var16: Float = Math.ffloor(teleporter.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = teleporterCd.fastCheck.get(641728512);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
+        if (get2 != null && var16 < get2.frames && false) {
+        } else {
             if (var16 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     teleporterCd.cdList.remove(get2);

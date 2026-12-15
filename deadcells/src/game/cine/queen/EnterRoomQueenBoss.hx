@@ -192,7 +192,9 @@ class EnterRoomQueenBoss extends GameCinematic {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpLeft, 0.5);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_queen_cutscene1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -213,7 +215,9 @@ class EnterRoomQueenBoss extends GameCinematic {
         this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_queen_cutscene2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -277,7 +281,9 @@ class EnterRoomQueenBoss extends GameCinematic {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_cutscene3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_queen_cutscene3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();

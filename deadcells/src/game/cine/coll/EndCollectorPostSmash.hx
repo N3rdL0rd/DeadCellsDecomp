@@ -127,7 +127,9 @@ class EndCollectorPostSmash extends GameCinematic {
         this.rayOfLight.alpha = 0.0;
         pr.Game.ME.curLevel.scroller.addChildAt(this.rayOfLight, Const.DP_ROOM_MAIN_BACK);
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_dissolve_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> !this.destroyed, true, (chan) -> chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05));
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_collector_dissolve_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> !this.destroyed, true, (chan) -> chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05));
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
@@ -246,7 +248,8 @@ class EndCollectorPostSmash extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -505,7 +508,8 @@ class EndCollectorPostSmash extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -641,7 +645,8 @@ class EndCollectorPostSmash extends GameCinematic {
             } else {
                 var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
                 var20 = cd2._getCdObject(834666496);
-                if (var20 == null || !(var70 < var20.frames) || !false) {
+                if (var20 != null && var70 < var20.frames && false) {
+                } else {
                     if (var70 <= 0.0) {
                         if (var20 != null) {
                             cd2.cdList.remove(var20);

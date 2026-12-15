@@ -368,7 +368,8 @@ class CollectorSpin extends Power {
             }
             var var200: Float = Math.ffloor((cast(propsCastTime, Float) + cast(var35.props.duration, Float)) * ownerCd2.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(-2002780159);
-            if (get3 == null || !(var200 < get3.frames) || !false) {
+            if (get3 != null && var200 < get3.frames && false) {
+            } else {
                 if (var200 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd.cdList.remove(get3);
@@ -630,7 +631,8 @@ class CollectorSpin extends Power {
             }
             var var399: Float = Math.ffloor((cast(propsCastTime4, Float) + cast(var50.props.duration, Float) + 1.0) * cd3.baseFps * 1000.0) / 1000.0;
             var get4: tool.Cooldown.CdInst = cd2.fastCheck.get(1264582656);
-            if (get4 == null || !(var399 < get4.frames) || !false) {
+            if (get4 != null && var399 < get4.frames && false) {
+            } else {
                 if (var399 <= 0.0 && get4 != null) {
                     if (get4 != null) {
                         cd2.cdList.remove(get4);
@@ -688,7 +690,9 @@ class CollectorSpin extends Power {
                 var422 = item13._itemData;
             }
             owner4.lockControlsS(cast(var422.props.castTime, Float));
-            this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_spin_charge2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            var audioTmp1 = this.owner._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_collector_spin_charge2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             if (this.item == null) {
@@ -732,7 +736,8 @@ class CollectorSpin extends Power {
             }
             var var490: Float = Math.ffloor(cast(var458.props.castTime, Float) * cd5.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(-1967128576);
-            if (get5 == null || !(var490 < get5.frames) || !false) {
+            if (get5 != null && var490 < get5.frames && false) {
+            } else {
                 if (var490 <= 0.0 && get5 != null) {
                     if (get5 != null) {
                         cd4.cdList.remove(get5);
@@ -859,7 +864,8 @@ class CollectorSpin extends Power {
             }
             var var603: Float = Math.ffloor((timeLeft + cast(var570.props.duration, Float)) * ownerCd5.baseFps * 1000.0) / 1000.0;
             var get7: tool.Cooldown.CdInst = ownerCd4.fastCheck.get(var566);
-            if (get7 == null || !(var603 < get7.frames) || !false) {
+            if (get7 != null && var603 < get7.frames && false) {
+            } else {
                 if (var603 <= 0.0 && get7 != null) {
                     if (get7 != null) {
                         ownerCd4.cdList.remove(get7);
@@ -1001,7 +1007,8 @@ class CollectorSpin extends Power {
             }
             var var732: Float = Math.ffloor((timeLeft + cast(var697.props.duration, Float) + 1.0) * cd7.baseFps * 1000.0) / 1000.0;
             var get8: tool.Cooldown.CdInst = cd6.fastCheck.get(1264582656);
-            if (get8 == null || !(var732 < get8.frames) || !false) {
+            if (get8 != null && var732 < get8.frames && false) {
+            } else {
                 if (var732 <= 0.0 && get8 != null) {
                     if (get8 != null) {
                         cd6.cdList.remove(get8);
@@ -1018,7 +1025,9 @@ class CollectorSpin extends Power {
                     }
                 }
             }
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/active/absorb2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audioTmp2 = Audio.ME;
+            var loaderTmp2 = hxd.Res.get_loader();
+            audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/active/absorb2.wav", hxd.res.Sound) : hxd.res.Sound), null);
             var var760: pr.Level = (cast this.owner : en.Hero)._level;
             var owner7: en.Hero = (cast this.owner : en.Hero);
             var var766: Float = owner7.cx + owner7.xr;
@@ -1340,7 +1349,9 @@ class CollectorSpin extends Power {
         var var23: ((hxd.snd.Channel) -> Void);
         super.onCooldownEnd(k, idx);
         if (k == "chargingCollectorSpin") {
-            var playEvent2: Event = this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            var audioTmp3 = this.owner._level.lAudio;
+            var loaderTmp3 = hxd.Res.get_loader();
+            var playEvent2: Event = audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
             var var18: (Void -> Bool) = function(): Bool {
         var var12: Array<Dynamic>;
         var arg0Owner: en.Hero = (cast this.owner : en.Hero);
@@ -2791,7 +2802,8 @@ class CollectorSpin extends Power {
                         fastCheck3 = e1Cd2.fastCheck;
                         get2 = e1Cd2.fastCheck.get(-1790967808);
                         var49 = get2;
-                        if (var49 == null || !(var833 < var49.frames) || !false) {
+                        if (var49 != null && var833 < var49.frames && false) {
+                        } else {
                             if (var833 <= 0.0 && var49 != null) {
                                 if (var49 != null) {
                                     cdList2 = cast e1Cd2.cdList;
@@ -4260,7 +4272,8 @@ class CollectorSpin extends Power {
             } else {
                 var83 = Math.ffloor(var78 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1788870656);
-                if (get2 == null || !(var83 < get2.frames) || !false) {
+                if (get2 != null && var83 < get2.frames && false) {
+                } else {
                     if (var83 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -4294,7 +4307,8 @@ class CollectorSpin extends Power {
         } else {
             var var142: Float = Math.ffloor(var135 * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1375731712);
-            if (get3 == null || !(var142 < get3.frames) || !false) {
+            if (get3 != null && var142 < get3.frames && false) {
+            } else {
                 if (var142 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         ownerCd.cdList.remove(get3);

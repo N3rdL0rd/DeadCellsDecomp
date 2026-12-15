@@ -72,7 +72,7 @@ class EndCollectorPreSmash extends GameCinematic {
 
     
         }, 1500, null);
-        this.cm.__add(reduceCollectorHei, 0, null);
+        this.cm.__add((cast reduceCollectorHei : (Void -> Void)), 0, null);
         this.cm.__add(function() {
         var get2: String = Lang.t.get("Qu'avez vous fait, misérable...", null);
         collector.say(get2, null, null, null);

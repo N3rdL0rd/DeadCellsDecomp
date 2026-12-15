@@ -699,10 +699,14 @@ class TitleScreen extends Pkg_ui_Process {
         inter.onClick = function(e: hxd.Event) {
         if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) && this.menuItems.length != 0) {
             if (this.menuItems[this.curMenu].isEnable && !this.newsSelected) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                var audioTmp1 = Audio.ME;
+                var loaderTmp1 = hxd.Res.get_loader();
+                audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
                 this.menuItems[this.curMenu].cb();
             } else {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                var audioTmp2 = Audio.ME;
+                var loaderTmp2 = hxd.Res.get_loader();
+                audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
             }
         }
     };
@@ -721,7 +725,9 @@ class TitleScreen extends Pkg_ui_Process {
         var old: Bool = this.newsSelected;
         this.newsSelected = result;
         if (old != this.newsSelected) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            var audioTmp3 = Audio.ME;
+            var loaderTmp3 = hxd.Res.get_loader();
+            audioTmp3.playUIEvent((cast loaderTmp3.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         }
         if (this.newsSelected) {
             this.news.focusIn();
@@ -756,7 +762,9 @@ class TitleScreen extends Pkg_ui_Process {
             return;
         }
         if (prevId != this.curMenu) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            var audioTmp4 = Audio.ME;
+            var loaderTmp4 = hxd.Res.get_loader();
+            audioTmp4.playUIEvent((cast loaderTmp4.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         }
         this.help.set_visible(this.menuItems[this.curMenu].help != null);
         if (this.help.visible) {
@@ -1135,7 +1143,9 @@ class TitleScreen extends Pkg_ui_Process {
         this.delayer.addS("end", cb, 0.3);
         this.controller.manualLock = true;
         Audio.ME.stopMusic(2.0);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_start.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audioTmp5 = Audio.ME;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.playUIEvent((cast loaderTmp5.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound) : hxd.res.Sound), null);
     }
 
     public override function onResize(): Void {
@@ -1765,7 +1775,8 @@ class TitleScreen extends Pkg_ui_Process {
             var cd2: Cooldown = this.cd;
             var var274: Float = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var var30: CdInst = cd2._getCdObject(54525952);
-            if (var30 == null || !(var274 < var30.frames) || !false) {
+            if (var30 != null && var274 < var30.frames && false) {
+            } else {
                 if (var274 <= 0.0) {
                     if (var30 != null) {
                         cd2.cdList.remove(var30);
@@ -1796,7 +1807,8 @@ class TitleScreen extends Pkg_ui_Process {
             var cd3: Cooldown = this.cd;
             var var319: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var322: CdInst = cd3._getCdObject(218103808);
-            if (var322 == null || !(var319 < var322.frames) || !false) {
+            if (var322 != null && var319 < var322.frames && false) {
+            } else {
                 if (var319 <= 0.0) {
                     if (var322 != null) {
                         cd3.cdList.remove(var322);
@@ -1914,7 +1926,8 @@ class TitleScreen extends Pkg_ui_Process {
             var cd4: Cooldown = this.cd;
             var var589: Float = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
             var var592: CdInst = cd4._getCdObject(54525952);
-            if (var592 == null || !(var589 < var592.frames) || !false) {
+            if (var592 != null && var589 < var592.frames && false) {
+            } else {
                 if (var589 <= 0.0) {
                     if (var592 != null) {
                         cd4.cdList.remove(var592);
@@ -1945,7 +1958,8 @@ class TitleScreen extends Pkg_ui_Process {
             var cd5: Cooldown = this.cd;
             var var639: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
             var var642: CdInst = cd5._getCdObject(218103808);
-            if (var642 == null || !(var639 < var642.frames) || !false) {
+            if (var642 != null && var639 < var642.frames && false) {
+            } else {
                 if (var639 <= 0.0) {
                     if (var642 != null) {
                         cd5.cdList.remove(var642);
@@ -2190,7 +2204,9 @@ class TitleScreen extends Pkg_ui_Process {
             var1179 = false;
         }
         if (var1179 && this.fControlLabel.visible) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audioTmp6 = Audio.ME;
+            var loaderTmp6 = hxd.Res.get_loader();
+            audioTmp6.playUIEvent((cast loaderTmp6.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
             if (this.leaderboard != null) {
                 this.leaderboard.set_visible(false);
                 if (this.news != null) {
@@ -2243,10 +2259,14 @@ class TitleScreen extends Pkg_ui_Process {
             }
             if (var1273 && this.menuItems.length != 0) {
                 if (this.menuItems[this.curMenu].isEnable && !this.newsSelected) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    var audioTmp7 = Audio.ME;
+                    var loaderTmp7 = hxd.Res.get_loader();
+                    audioTmp7.playUIEvent((cast loaderTmp7.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
                     this.menuItems[this.curMenu].cb();
                 } else {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    var audioTmp8 = Audio.ME;
+                    var loaderTmp8 = hxd.Res.get_loader();
+                    audioTmp8.playUIEvent((cast loaderTmp8.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
                 }
             }
         }

@@ -20,7 +20,9 @@ class BossCellFound extends GameCinematic {
     
         }, 0, "walk");
         this.cm.__add(function(): Void {
-        Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_bosscells.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0);
+        var audioTmp1 = Audio.ME;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playJingle((cast loaderTmp1.loadCache("sfx/inter/pick_bosscells.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0);
     }, 0, null);
         this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("what", null, null);
@@ -111,7 +113,8 @@ class BossCellFound extends GameCinematic {
         var cCd: tool.Cooldown = c.cd;
         var var18: Float = Math.ffloor(99999.0 * c.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cCd.fastCheck.get(413138944);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
+        if (get2 != null && var18 < get2.frames && false) {
+        } else {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cCd.cdList.remove(get2);
@@ -249,7 +252,8 @@ class BossCellFound extends GameCinematic {
         var cCd: tool.Cooldown = c.cd;
         var var18: Float = Math.ffloor(99999.0 * c.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cCd.fastCheck.get(413138944);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
+        if (get2 != null && var18 < get2.frames && false) {
+        } else {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cCd.cdList.remove(get2);

@@ -90,7 +90,8 @@ class Revealed extends GameCinematic {
         var arg0Cd: Cooldown = (this).cd;
         var var24: Float = Math.ffloor(99999.0 * (this).cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(591396864);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -130,7 +131,8 @@ class Revealed extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(171966464);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

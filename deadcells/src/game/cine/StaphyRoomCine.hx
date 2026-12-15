@@ -81,7 +81,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -94,7 +96,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.bloodHitFree(x, y, -1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/hit_blood.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/env/hit_blood.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -107,7 +111,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -120,7 +126,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.gibExplosion(x, y);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/hit_blood_stack.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/env/hit_blood_stack.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.dropKey(manager.cx, manager.cy);
@@ -139,7 +147,8 @@ class StaphyRoomCine extends GameCinematic {
         var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
         var var20: Float = Math.ffloor(99999.0 * this.lilStaphy.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = lilStaphyCd.fastCheck.get(517996544);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
+        if (get2 != null && var20 < get2.frames && false) {
+        } else {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     lilStaphyCd.cdList.remove(get2);
@@ -162,7 +171,8 @@ class StaphyRoomCine extends GameCinematic {
         var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
         var var20: Float = Math.ffloor(99999.0 * this.lilStaphy.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = lilStaphyCd.fastCheck.get(490733568);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
+        if (get2 != null && var20 < get2.frames && false) {
+        } else {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     lilStaphyCd.cdList.remove(get2);
@@ -486,7 +496,9 @@ class StaphyRoomCine extends GameCinematic {
         ig.finalizeLegendary(staphyItem);
         pr.Game.ME.hero.inventory.add(staphyItem);
         pr.Game.ME.hero.onEquipedItemsChange(true);
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
 

@@ -193,7 +193,8 @@ class BankEntrance extends GameCinematic {
                 }
                 var38 = Math.ffloor(var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
+                if (get3 != null && var38 < get3.frames && false) {
+                } else {
                     if (var38 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -242,7 +243,8 @@ class BankEntrance extends GameCinematic {
                 }
                 var38 = Math.ffloor(var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
+                if (get3 != null && var38 < get3.frames && false) {
+                } else {
                     if (var38 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -301,7 +303,8 @@ class BankEntrance extends GameCinematic {
         key.dx = 0.56;
         key.dy = -0.6;
         var curLevelLAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
-        curLevelLAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+        var loader = hxd.Res.get_loader();
+        curLevelLAudio.playEventAt((cast loader.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
         if (hasBanker) {
             (cast this.walkTo : en.inter.npc.Banker).dropKeyOnCine = true;
         } else {

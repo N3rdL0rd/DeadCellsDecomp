@@ -20,7 +20,9 @@ class AlucardDeath extends GameCinematic {
         var basePosY: Float = npc.spr.y;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_death_arena_alucard.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_death_arena_alucard.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;

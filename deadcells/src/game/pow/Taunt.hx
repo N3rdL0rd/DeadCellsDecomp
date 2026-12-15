@@ -372,7 +372,8 @@ class Taunt extends Power {
                 }
                 var314 = Math.ffloor(var304 / owner3.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var314 < get3.frames) || !false) {
+                if (get3 != null && var314 < get3.frames && false) {
+                } else {
                     if (var314 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -623,7 +624,8 @@ class Taunt extends Power {
             var69 = Math.ffloor(duration * m.cd.baseFps * 1000.0) / 1000.0;
             fastCheck2 = mCd.fastCheck;
             get2 = mCd.fastCheck.get(58720256);
-            if (get2 == null || !(var69 < get2.frames) || !false) {
+            if (get2 != null && var69 < get2.frames && false) {
+            } else {
                 if (var69 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         mCd.cdList.remove(get2);

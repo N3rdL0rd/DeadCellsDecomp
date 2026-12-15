@@ -54,7 +54,8 @@ class TimeDistorsion extends Power {
         super.setDurationS(cast(item2._itemData.props.duration, Float));
         Audio.ME.fadeTimeDistortEffect(1.0);
         var lAudio = this.owner._level.lAudio;
-        lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_timedist_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var loader = hxd.Res.get_loader();
+        lAudio.playEvent((cast loader.loadCache("sfx/active/active_timedist_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function shouldChangeLevelWithHero(): Bool {
@@ -113,7 +114,8 @@ class TimeDistorsion extends Power {
         }
         var var55: Float = Math.ffloor(cast(var5.props.tick, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1463812096);
-        if (get2 == null || !(var55 < get2.frames) || !false) {
+        if (get2 != null && var55 < get2.frames && false) {
+        } else {
             if (var55 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -225,7 +227,8 @@ class TimeDistorsion extends Power {
         } else {
             var var38: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 == null || !(var38 < get2.frames) || !false) {
+            if (get2 != null && var38 < get2.frames && false) {
+            } else {
                 if (var38 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -257,7 +260,9 @@ class TimeDistorsion extends Power {
             var remaining: Float = var62 / this.cd.baseFps;
             var duration: Float = (cast hxd.Res.get_loader().loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound) : hxd.res.Sound).getData().get_duration();
             if (duration >= remaining) {
-                this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var audioTmp1 = this.owner._level.lAudio;
+                var loaderTmp1 = hxd.Res.get_loader();
+                audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                 this.endSfxLaunched = true;
             }
         }

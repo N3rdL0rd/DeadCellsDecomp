@@ -117,7 +117,9 @@ class GiantDeath4 extends GameCinematic {
         HUD.ME.hideBossBar();
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_giant_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
@@ -438,7 +440,9 @@ class GiantDeath4 extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -448,7 +452,9 @@ class GiantDeath4 extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -687,7 +693,9 @@ class GiantDeath4 extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -1063,7 +1071,8 @@ class GiantDeath4 extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var pivot3: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(813694976);
-        if (var8 == null || !(pivot3 < var8.frames) || !false) {
+        if (var8 != null && pivot3 < var8.frames && false) {
+        } else {
             if (pivot3 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);

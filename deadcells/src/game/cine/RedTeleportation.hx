@@ -45,7 +45,9 @@ class RedTeleportation extends GameCinematic {
         pr.Game.ME.curLevel.viewport.stopTracking();
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("secretPortal", null, null);
@@ -59,7 +61,8 @@ class RedTeleportation extends GameCinematic {
         var teleportCd: tool.Cooldown = teleport.cd;
         var var16: Float = Math.ffloor(teleport.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = teleportCd.fastCheck.get(641728512);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
+        if (get2 != null && var16 < get2.frames && false) {
+        } else {
             if (var16 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     teleportCd.cdList.remove(get2);
@@ -128,7 +131,8 @@ class RedTeleportation extends GameCinematic {
         var arrivalCd: tool.Cooldown = arrival.cd;
         var var16: Float = Math.ffloor(arrival.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arrivalCd.fastCheck.get(641728512);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
+        if (get2 != null && var16 < get2.frames && false) {
+        } else {
             if (var16 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arrivalCd.cdList.remove(get2);

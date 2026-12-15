@@ -71,8 +71,12 @@ class Wings extends Power {
         Boot.ME.slowMo(0.4, 0.3, null, null);
         this.owner._level.fx.customMask(5417449, 0.35, 0.04, 0.1, 0.15000000000000002, null);
         FlashLight.create(owner._level, owner.get_shootX(), owner.get_shootY(), 826611, 48.0, 0.8, null, null);
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_feather_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_feather_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> !this.destroyed, true, 0.0, null);
+        var audioTmp1 = this.owner._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_feather_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = this.owner._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_feather_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> !this.destroyed, true, 0.0, null);
         var heroSignals: tool.signals.HeroSignals = (cast this.owner : en.Hero).heroSignals;
         heroSignals.cleanSignal.add(this.destroy, true, null, null);
         heroSignals.startHoldPullSignal.add(this.destroy, true, null, null);
@@ -2176,7 +2180,9 @@ class Wings extends Power {
         var owner4: Entity = this.owner;
         var owner2: Entity = this.owner;
         this.owner._level.fx.dotsExplosion((owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 96.0, 16711680);
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_feather_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var lAudio = this.owner._level.lAudio;
+        var loader = hxd.Res.get_loader();
+        lAudio.playEvent((cast loader.loadCache("sfx/active/active_feather_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public function onOwnerJump(isDoubleJump: Bool): Void {
@@ -2186,7 +2192,8 @@ class Wings extends Power {
             var cd2: tool.Cooldown = this.cd;
             var var22: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1094713344);
-            if (get2 == null || !(var22 < get2.frames) || !false) {
+            if (get2 != null && var22 < get2.frames && false) {
+            } else {
                 if (var22 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -2231,7 +2238,8 @@ class Wings extends Power {
     public function onOwnerLand(height: Float): Void {
         this.owner.removeAllAffects(61);
         var lAudio = pr.Game.ME.curLevel.lAudio;
-        lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 0.75, null, null);
+        var loaderTmp3 = hxd.Res.get_loader();
+        lAudio.playEventOn((cast loaderTmp3.loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 0.75, null, null);
     }
 
     public function shootGround(): Void {
@@ -3929,7 +3937,9 @@ class Wings extends Power {
         if (var574 && !this.isHovering && !this.cd.fastCheck.exists(1094713344)) {
             (cast this.owner : en.Hero).removeAllAffects(61);
             (cast this.owner : en.Hero).dy = 1.0;
-            this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_feather_end.wav", hxd.res.Sound) : hxd.res.Sound), 0.66, null, null);
+            var audioTmp4 = this.owner._level.lAudio;
+            var loaderTmp4 = hxd.Res.get_loader();
+            audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/active/active_feather_end.wav", hxd.res.Sound) : hxd.res.Sound), 0.66, null, null);
             return;
         }
         var isJumping: Bool = this.cd.fastCheck.exists(1094713344);
@@ -4400,7 +4410,8 @@ class Wings extends Power {
             var cd3: tool.Cooldown = this.cd;
             var var1115: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1098907648);
-            if (get3 == null || !(var1115 < get3.frames) || !false) {
+            if (get3 != null && var1115 < get3.frames && false) {
+            } else {
                 if (var1115 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -5370,7 +5381,8 @@ class Wings extends Power {
         } else {
             var var2166: Float = Math.ffloor(var2157 * 1000.0) / 1000.0;
             var get6: tool.Cooldown.CdInst = cd5.fastCheck.get(966787072);
-            if (get6 == null || !(var2166 < get6.frames) || !false) {
+            if (get6 != null && var2166 < get6.frames && false) {
+            } else {
                 if (var2166 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         cd5.cdList.remove(get6);
@@ -5423,7 +5435,8 @@ class Wings extends Power {
             } else {
                 var39 = Math.ffloor(var35 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var39 < get2.frames) || !false) {
+                if (get2 != null && var39 < get2.frames && false) {
+                } else {
                     if (var39 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -5453,7 +5466,8 @@ class Wings extends Power {
                 } else {
                     var79 = Math.ffloor(var72 * 1000.0) / 1000.0;
                     get3 = cd3.fastCheck.get(1101004800);
-                    if (get3 == null || !(var79 < get3.frames) || !false) {
+                    if (get3 != null && var79 < get3.frames && false) {
+                    } else {
                         if (var79 <= 0.0 && get3 != null) {
                             if (get3 != null) {
                                 cd3.cdList.remove(get3);
@@ -5487,7 +5501,8 @@ class Wings extends Power {
             } else {
                 var119 = Math.ffloor(var110 * 1000.0) / 1000.0;
                 get4 = cd4.fastCheck.get(423624704);
-                if (get4 == null || !(var119 < get4.frames) || !false) {
+                if (get4 != null && var119 < get4.frames && false) {
+                } else {
                     if (var119 <= 0.0 && get4 != null) {
                         if (get4 != null) {
                             cd4.cdList.remove(get4);

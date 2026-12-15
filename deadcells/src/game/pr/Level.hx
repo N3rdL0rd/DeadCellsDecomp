@@ -2319,7 +2319,7 @@ import ui.hud.MiniMap;
         this.powers.remove(p);
     }
 
-    public function getRunningPowers(pc: Class<Dynamic>, owner: Entity, inventItem: tool.InventItem, ret: Array<Power>): Array<Dynamic> {
+    public function getRunningPowers(pc: Class<Dynamic>, owner: Entity, inventItem: tool.InventItem, ret: Array<Power>): Array<Power> {
         var i: Int = 0;
         for (p in this.powers) {
             if (Std.is(p, pc) && p.owner == owner && (inventItem == null || p.item == inventItem)) {
@@ -2355,7 +2355,8 @@ import ui.hud.MiniMap;
                 }
                 var48 = Math.ffloor(var36 / gameHero.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var48 < get3.frames) || !false) {
+                if (get3 != null && var48 < get3.frames && false) {
+                } else {
                     if (var48 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             cd2.cdList.remove(get3);
@@ -2587,7 +2588,8 @@ import ui.hud.MiniMap;
         var eCd: tool.Cooldown = e.cd;
         var var114: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(190840832);
-        if (get2 == null || !(var114 < get2.frames) || !false) {
+        if (get2 != null && var114 < get2.frames && false) {
+        } else {
             if (var114 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     eCd.cdList.remove(get2);
@@ -4369,7 +4371,8 @@ import ui.hud.MiniMap;
         };
             var var71: Float = Math.ffloor(var67 * 1000.0) / 1000.0;
             var var31: CdInst = cd2._getCdObject(var65);
-            if (var31 == null || !(var71 < var31.frames) || !false) {
+            if (var31 != null && var71 < var31.frames && false) {
+            } else {
                 if (var71 <= 0.0) {
                     if (var31 != null) {
                         cd2.cdList.remove(var31);
@@ -5286,7 +5289,8 @@ import ui.hud.MiniMap;
                             var303 = Math.ffloor(var300 * 1000.0);
                             var305 = var303 / 1000.0;
                             var50 = levelCd._getCdObject(var296);
-                            if (var50 == null || !(var305 < var50.frames) || !false) {
+                            if (var50 != null && var305 < var50.frames && false) {
+                            } else {
                                 if (var305 <= 0.0) {
                                     if (var50 != null) {
                                         cdList2 = cast levelCd.cdList;
@@ -5411,7 +5415,8 @@ import ui.hud.MiniMap;
                                 var366 = Math.ffloor(var360 * levelCd3.baseFps * 1000.0);
                                 var368 = var366 / 1000.0;
                                 var370 = levelCd4._getCdObject(var43);
-                                if (var370 == null || !(var368 < var370.frames) || !false) {
+                                if (var370 != null && var368 < var370.frames && false) {
+                                } else {
                                     if (var368 <= 0.0) {
                                         if (var370 != null) {
                                             cdList3 = cast levelCd4.cdList;
@@ -5494,7 +5499,8 @@ import ui.hud.MiniMap;
                             var446 = Math.ffloor(var439 * 1000.0);
                             var448 = var446 / 1000.0;
                             var450 = levelCd5._getCdObject(var434);
-                            if (var450 == null || !(var448 < var450.frames) || !false) {
+                            if (var450 != null && var448 < var450.frames && false) {
+                            } else {
                                 if (var448 <= 0.0) {
                                     if (var450 != null) {
                                         cdList5 = cast levelCd5.cdList;
@@ -5620,7 +5626,8 @@ import ui.hud.MiniMap;
                             var574 = Math.ffloor(var567 * 1000.0);
                             var576 = var574 / 1000.0;
                             var578 = levelCd7._getCdObject(var562);
-                            if (var578 == null || !(var576 < var578.frames) || !false) {
+                            if (var578 != null && var576 < var578.frames && false) {
+                            } else {
                                 if (var576 <= 0.0) {
                                     if (var578 != null) {
                                         cdList6 = cast levelCd7.cdList;
@@ -5693,7 +5700,8 @@ import ui.hud.MiniMap;
                             var637 = Math.ffloor(var630 * 1000.0);
                             var639 = var637 / 1000.0;
                             var641 = levelCd9._getCdObject(var625);
-                            if (var641 == null || !(var639 < var641.frames) || !false) {
+                            if (var641 != null && var639 < var641.frames && false) {
+                            } else {
                                 if (var639 <= 0.0) {
                                     if (var641 != null) {
                                         cdList7 = cast levelCd9.cdList;
@@ -5782,7 +5790,8 @@ import ui.hud.MiniMap;
                             var711 = Math.ffloor(var704 * 1000.0);
                             var713 = var711 / 1000.0;
                             var715 = levelCd11._getCdObject(var699);
-                            if (var715 == null || !(var713 < var715.frames) || !false) {
+                            if (var715 != null && var713 < var715.frames && false) {
+                            } else {
                                 if (var713 <= 0.0) {
                                     if (var715 != null) {
                                         cdList8 = cast levelCd11.cdList;
@@ -5884,7 +5893,8 @@ import ui.hud.MiniMap;
                             var791 = Math.ffloor(var784 * 1000.0);
                             var793 = var791 / 1000.0;
                             var795 = levelCd13._getCdObject(var779);
-                            if (var795 == null || !(var793 < var795.frames) || !false) {
+                            if (var795 != null && var793 < var795.frames && false) {
+                            } else {
                                 if (var793 <= 0.0) {
                                     if (var795 != null) {
                                         cdList9 = cast levelCd13.cdList;
@@ -6005,7 +6015,8 @@ import ui.hud.MiniMap;
                             var944 = Math.ffloor(var937 * 1000.0);
                             var946 = var944 / 1000.0;
                             var948 = levelCd15._getCdObject(var932);
-                            if (var948 == null || !(var946 < var948.frames) || !false) {
+                            if (var948 != null && var946 < var948.frames && false) {
+                            } else {
                                 if (var946 <= 0.0) {
                                     if (var948 != null) {
                                         cdList10 = cast levelCd15.cdList;
@@ -6086,7 +6097,8 @@ import ui.hud.MiniMap;
                         var1010 = Math.ffloor(var1003 * 1000.0);
                         var1012 = var1010 / 1000.0;
                         var1014 = levelCd17._getCdObject(var998);
-                        if (var1014 == null || !(var1012 < var1014.frames) || !false) {
+                        if (var1014 != null && var1012 < var1014.frames && false) {
+                        } else {
                             if (var1012 <= 0.0) {
                                 if (var1014 != null) {
                                     cdList11 = cast levelCd17.cdList;

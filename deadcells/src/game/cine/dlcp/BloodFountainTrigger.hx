@@ -58,7 +58,9 @@ class BloodFountainTrigger extends GameCinematic {
         fountain.beginFlow();
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/blood_fountain_loop.wav", hxd.res.Sound) : hxd.res.Sound), (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.addAmbientPoint((cast loaderTmp1.loadCache("sfx/env/blood_fountain_loop.wav", hxd.res.Sound) : hxd.res.Sound), (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.bump(0.1, -0.1, null);

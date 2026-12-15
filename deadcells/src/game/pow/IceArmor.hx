@@ -37,7 +37,7 @@ class IceArmor extends Power {
         var var7: Array<pow.IceArmor> = ([] : Array<pow.IceArmor>);
         for (var17 in o._level.getRunningPowers(pow.IceArmor, o, i, ([] : Array<Power>))) {
             if (var17 != this) {
-                var7.push(var17);
+                var7.push(cast(var17, pow.IceArmor));
             }
         }
         var runningPowers: Array<pow.IceArmor> = var7;
@@ -103,7 +103,8 @@ class IceArmor extends Power {
                 cd2 = this.cd;
                 var125 = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-1969225728);
-                if (get2 == null || !(var125 < get2.frames) || !false) {
+                if (get2 != null && var125 < get2.frames && false) {
+                } else {
                     if (var125 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -293,7 +294,8 @@ class IceArmor extends Power {
                 cd2 = ice.cd;
                 var77 = Math.ffloor(99999.0 * ice.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(973078528);
-                if (get2 == null || !(var77 < get2.frames) || !false) {
+                if (get2 != null && var77 < get2.frames && false) {
+                } else {
                     if (var77 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

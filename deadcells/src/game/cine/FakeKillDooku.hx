@@ -126,7 +126,8 @@ class SpawnTheBeast extends Entity {
         var cd2: Cooldown = viewport2.cd;
         var var26: Float = Math.ffloor(4.0 * viewport2.cd.baseFps * 1000.0) / 1000.0;
         var var10: CdInst = cd2._getCdObject(226492416);
-        if (var10 == null || !(var26 < var10.frames) || !false) {
+        if (var10 != null && var26 < var10.frames && false) {
+        } else {
             if (var26 <= 0.0) {
                 if (var10 != null) {
                     cd2.cdList.remove(var10);
@@ -518,7 +519,9 @@ class SpawnTheBeast extends Entity {
         this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
     }, 0, null);
         gc.cm.__add(function(): Void {
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_stomp.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_stomp.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
         gc.cm.__add(function() {
         var var2: Null<Float> = 0.35;
@@ -759,7 +762,8 @@ class SpawnTheBeast extends Entity {
         var bossCd: tool.Cooldown = this.boss.cd;
         var var20: Float = Math.ffloor(2.0 * this.boss.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bossCd.fastCheck.get(180355072);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
+        if (get2 != null && var20 < get2.frames && false) {
+        } else {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bossCd.cdList.remove(get2);
@@ -892,10 +896,14 @@ class FakeKillDooku extends GameCinematic {
             } else {
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
-        Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/cine/Dracula_phase_transition.ogg", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, 1.0);
+        var audioTmp2 = Audio.ME;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playJingle((cast loaderTmp2.loadCache("sfx/cine/Dracula_phase_transition.ogg", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, 1.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_quake.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_dracula_quake.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
                 if (manager != null && manager.roomMiddle != null) {
                     cd2 = this.cd;
@@ -905,7 +913,8 @@ class FakeKillDooku extends GameCinematic {
                     } else {
                         var79 = Math.ffloor(var73 * 1000.0) / 1000.0;
                         var47 = cd2._getCdObject(662700032);
-                        if (var47 == null || !(var79 < var47.frames) || !false) {
+                        if (var47 != null && var79 < var47.frames && false) {
+                        } else {
                             if (var79 <= 0.0) {
                                 if (var47 != null) {
                                     cd2.cdList.remove(var47);
@@ -1000,7 +1009,8 @@ class FakeKillDooku extends GameCinematic {
             } else {
                 var34 = Math.ffloor(var31 * 1000.0) / 1000.0;
                 var15 = cd2._getCdObject(662700032);
-                if (var15 == null || !(var34 < var15.frames) || !false) {
+                if (var15 != null && var34 < var15.frames && false) {
+                } else {
                     if (var34 <= 0.0) {
                         if (var15 != null) {
                             cd2.cdList.remove(var15);

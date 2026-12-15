@@ -144,7 +144,8 @@ class Bat extends Critter {
         var cd2: Cooldown = this.cd;
         var var104: Float = Math.ffloor((0.3 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
         var var19: CdInst = cd2._getCdObject(905969664);
-        if (var19 == null || !(var104 < var19.frames) || !false) {
+        if (var19 != null && var104 < var19.frames && false) {
+        } else {
             if (var104 <= 0.0) {
                 if (var19 != null) {
                     cd2.cdList.remove(var19);
@@ -181,7 +182,8 @@ class Bat extends Critter {
             var levelCd: Cooldown = this.level.cd;
             var var164: Float = Math.ffloor(0.5 * this.level.cd.baseFps * 1000.0) / 1000.0;
             var var167: CdInst = levelCd._getCdObject(910163968);
-            if (var167 == null || !(var164 < var167.frames) || !false) {
+            if (var167 != null && var164 < var167.frames && false) {
+            } else {
                 if (var164 <= 0.0) {
                     if (var167 != null) {
                         levelCd.cdList.remove(var167);
@@ -244,7 +246,8 @@ class Bat extends Critter {
                 cd2 = this.cd;
                 var52 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var11 = cd2._getCdObject(914358272);
-                if (var11 == null || !(var52 < var11.frames) || !false) {
+                if (var11 != null && var52 < var11.frames && false) {
+                } else {
                     if (var52 <= 0.0) {
                         if (var11 != null) {
                             cd2.cdList.remove(var11);
@@ -330,7 +333,8 @@ class Bat extends Critter {
                 cd3 = this.cd;
                 var195 = Math.ffloor((0.15 + Math.random() * 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
                 var198 = cd3._getCdObject(339738624);
-                if (var198 == null || !(var195 < var198.frames) || !false) {
+                if (var198 != null && var195 < var198.frames && false) {
+                } else {
                     if (var195 <= 0.0) {
                         if (var198 != null) {
                             cd3.cdList.remove(var198);

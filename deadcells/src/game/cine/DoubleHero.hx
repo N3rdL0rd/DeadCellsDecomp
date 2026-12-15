@@ -149,7 +149,8 @@ class DoubleHero extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -248,7 +249,8 @@ class DoubleHero extends GameCinematic {
         var cd2: Cooldown = curLevelViewport.cd;
         var var32: Float = Math.ffloor(2.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
         var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 == null || !(var32 < var14.frames) || !false) {
+        if (var14 != null && var32 < var14.frames && false) {
+        } else {
             if (var32 <= 0.0) {
                 if (var14 != null) {
                     cd2.cdList.remove(var14);
@@ -425,7 +427,9 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("crouch", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -462,7 +466,9 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("crouch", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -475,7 +481,9 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("crouch", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -569,7 +577,8 @@ class DoubleHero extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var king3: Float = Math.ffloor(3.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(826277888);
-        if (var8 == null || !(king3 < var8.frames) || !false) {
+        if (var8 != null && king3 < var8.frames && false) {
+        } else {
             if (king3 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -664,7 +673,8 @@ class DoubleHero extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var king3: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(830472192);
-        if (var8 == null || !(king3 < var8.frames) || !false) {
+        if (var8 != null && king3 < var8.frames && false) {
+        } else {
             if (king3 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -1065,7 +1075,8 @@ class DoubleHero extends GameCinematic {
                 var20 = Math.ffloor(var156 * 1000.0);
                 var20 /= 1000.0;
                 var35 = cd2._getCdObject(838860800);
-                if (var35 == null || !(var20 < var35.frames) || !false) {
+                if (var35 != null && var20 < var35.frames && false) {
+                } else {
                     if (var20 <= 0.0) {
                         if (var35 != null) {
                             cd2.cdList.remove(var35);
@@ -1126,7 +1137,8 @@ class DoubleHero extends GameCinematic {
                 var20 = Math.ffloor(var308 * 1000.0);
                 var20 /= 1000.0;
                 var317 = cd3._getCdObject(843055104);
-                if (var317 == null || !(var20 < var317.frames) || !false) {
+                if (var317 != null && var20 < var317.frames && false) {
+                } else {
                     if (var20 <= 0.0) {
                         if (var317 != null) {
                             cd3.cdList.remove(var317);

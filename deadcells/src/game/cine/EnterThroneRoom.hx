@@ -156,10 +156,14 @@ class EnterThroneRoom extends GameCinematic {
     
         }, 200, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/explo_stereo.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/explo_stereo.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
+        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/weapon/weapon_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -201,10 +205,14 @@ class EnterThroneRoom extends GameCinematic {
     
         }, 500, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/weapon/weapon_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_hand_shieldTheKing.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/enm/enm_hand_shieldTheKing.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -300,7 +308,9 @@ class EnterThroneRoom extends GameCinematic {
         play2.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_hand_jump.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/enm/enm_hand_jump.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -324,7 +334,8 @@ class EnterThroneRoom extends GameCinematic {
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.72 * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = arg0Cd._getCdObject(532676608);
-        if (var8 == null || !(var24 < var8.frames) || !false) {
+        if (var8 != null && var24 < var8.frames && false) {
+        } else {
             if (var24 <= 0.0) {
                 if (var8 != null) {
                     arg0Cd.cdList.remove(var8);
@@ -375,10 +386,14 @@ class EnterThroneRoom extends GameCinematic {
     
         }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/explo_stereo.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp6 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp6 = hxd.Res.get_loader();
+        audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/env/explo_stereo.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+        var audioTmp7 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp7 = hxd.Res.get_loader();
+        audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -488,7 +503,9 @@ class EnterThroneRoom extends GameCinematic {
     
         }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_hand_introTaunt.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp8 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp8 = hxd.Res.get_loader();
+        audioTmp8.playEvent((cast loaderTmp8.loadCache("sfx/enm/enm_hand_introTaunt.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 

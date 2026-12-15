@@ -639,7 +639,8 @@ class UserStats implements hxbit.Serializable {
                     heroCd = pr.Game.ME.hero.cd;
                     var315 = Math.ffloor(99999.0 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
                     get2 = heroCd.fastCheck.get(775946240);
-                    if (get2 == null || !(var315 < get2.frames) || !false) {
+                    if (get2 != null && var315 < get2.frames && false) {
+                    } else {
                         if (var315 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 heroCd.cdList.remove(get2);

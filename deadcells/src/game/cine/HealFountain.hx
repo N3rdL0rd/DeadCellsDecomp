@@ -20,7 +20,9 @@ class HealFountain extends GameCinematic {
     
         }, 0, "walk");
         this.cm.__add(function(): Void {
-        fountain._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/use_fountain.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        var audioTmp1 = fountain._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/use_fountain.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }, 0, null);
         this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("refillStart", null, null);

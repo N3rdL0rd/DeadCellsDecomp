@@ -174,7 +174,8 @@ class TitleScreenBgBase extends Process {
             } else {
                 var27 = Math.ffloor(var24 * 1000.0) / 1000.0;
                 var14 = cd2._getCdObject(209715200);
-                if (var14 == null || !(var27 < var14.frames) || !false) {
+                if (var14 != null && var27 < var14.frames && false) {
+                } else {
                     if (var27 <= 0.0) {
                         if (var14 != null) {
                             cd2.cdList.remove(var14);

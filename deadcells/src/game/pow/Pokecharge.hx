@@ -1063,7 +1063,8 @@ class Pokecharge extends Power {
             var cd2: tool.Cooldown = this.cd;
             var var931: Float = Math.ffloor(cast(ct, Float) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-            if (get2 == null || !(var931 < get2.frames) || !false) {
+            if (get2 != null && var931 < get2.frames && false) {
+            } else {
                 if (var931 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1180,7 +1181,9 @@ class Pokecharge extends Power {
                 var1039 = get3.frames;
             }
             owner2.lockControlsS(var1039 / this.cd.baseFps + 0.06);
-            this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_extractor.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
+            var audioTmp1 = this.owner._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_extractor.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
         }
     }
 
@@ -1364,7 +1367,8 @@ class Pokecharge extends Power {
             } else {
                 var124 = Math.ffloor(var118 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var124 < get2.frames) || !false) {
+                if (get2 != null && var124 < get2.frames && false) {
+                } else {
                     if (var124 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

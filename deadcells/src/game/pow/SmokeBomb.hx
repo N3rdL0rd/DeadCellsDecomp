@@ -73,7 +73,8 @@ class SmokeBomb extends Power {
         var cd2: tool.Cooldown = this.cd;
         var var94: Float = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2000683008);
-        if (get2 == null || !(var94 < get2.frames) || !false) {
+        if (get2 != null && var94 < get2.frames && false) {
+        } else {
             if (var94 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -2079,7 +2080,8 @@ class SmokeBomb extends Power {
                 cd2 = this.cd;
                 var40 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(-2000683008);
-                if (get2 == null || !(var40 < get2.frames) || !false) {
+                if (get2 != null && var40 < get2.frames && false) {
+                } else {
                     if (var40 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

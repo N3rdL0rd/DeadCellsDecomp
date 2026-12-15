@@ -356,7 +356,8 @@ class Rat extends Critter {
             } else {
                 var112 = Math.ffloor(var105 * 1000.0) / 1000.0;
                 var24 = cd2._getCdObject(385875968);
-                if (var24 == null || !(var112 < var24.frames) || !false) {
+                if (var24 != null && var112 < var24.frames && false) {
+                } else {
                     if (var112 <= 0.0) {
                         if (var24 != null) {
                             cd2.cdList.remove(var24);
@@ -419,7 +420,8 @@ class Rat extends Critter {
                     cd4 = this.cd;
                     var196 = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
                     var199 = cd3._getCdObject(373293056);
-                    if (var199 == null || !(var196 < var199.frames) || !false) {
+                    if (var199 != null && var196 < var199.frames && false) {
+                    } else {
                         if (var196 <= 0.0) {
                             if (var199 != null) {
                                 cdList2 = cast cd3.cdList;
@@ -530,7 +532,8 @@ class Rat extends Critter {
                         cd8 = this.cd;
                         var333 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
                         var336 = cd7._getCdObject(381681664);
-                        if (var336 == null || !(var333 < var336.frames) || !false) {
+                        if (var336 != null && var333 < var336.frames && false) {
+                        } else {
                             if (var333 <= 0.0) {
                                 if (var336 != null) {
                                     cdList4 = cast cd7.cdList;
@@ -643,7 +646,8 @@ class Rat extends Critter {
                         cd10 = this.cd;
                         var475 = Math.ffloor((2.0 + Math.random() * 4.0) * this.cd.baseFps * 1000.0) / 1000.0;
                         var478 = cd10._getCdObject(335544320);
-                        if (var478 == null || !(var475 < var478.frames) || !false) {
+                        if (var478 != null && var475 < var478.frames && false) {
+                        } else {
                             if (var475 <= 0.0) {
                                 if (var478 != null) {
                                     cd10.cdList.remove(var478);
@@ -679,7 +683,8 @@ class Rat extends Critter {
                 cd11 = this.cd;
                 var533 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
                 var536 = cd11._getCdObject(348127232);
-                if (var536 == null || !(var533 < var536.frames) || !false) {
+                if (var536 != null && var533 < var536.frames && false) {
+                } else {
                     if (var533 <= 0.0) {
                         if (var536 != null) {
                             cd11.cdList.remove(var536);
@@ -717,7 +722,8 @@ class Rat extends Critter {
                 }
                 var594 = Math.ffloor((var577 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps * 1000.0) / 1000.0;
                 var597 = cd12._getCdObject(360710144);
-                if (var597 == null || !(var594 < var597.frames) || !false) {
+                if (var597 != null && var594 < var597.frames && false) {
+                } else {
                     if (var594 <= 0.0) {
                         if (var597 != null) {
                             cd12.cdList.remove(var597);
@@ -750,7 +756,8 @@ class Rat extends Critter {
                 cd14 = this.cd;
                 var651 = Math.ffloor((0.5 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
                 var654 = cd14._getCdObject(377487360);
-                if (var654 == null || !(var651 < var654.frames) || !false) {
+                if (var654 != null && var651 < var654.frames && false) {
+                } else {
                     if (var651 <= 0.0) {
                         if (var654 != null) {
                             cd14.cdList.remove(var654);
@@ -788,7 +795,8 @@ class Rat extends Critter {
                 }
                 var711 = Math.ffloor((var696 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps * 1000.0) / 1000.0;
                 var714 = cd15._getCdObject(390070272);
-                if (var714 == null || !(var711 < var714.frames) || !false) {
+                if (var714 != null && var711 < var714.frames && false) {
+                } else {
                     if (var711 <= 0.0) {
                         if (var714 != null) {
                             cd15.cdList.remove(var714);
@@ -822,7 +830,8 @@ class Rat extends Critter {
                 cd17 = this.cd;
                 var774 = Math.ffloor((0.1 + Math.random() * 1.0999999999999999) * this.cd.baseFps * 1000.0) / 1000.0;
                 var777 = cd17._getCdObject(373293056);
-                if (var777 == null || !(var774 < var777.frames) || !false) {
+                if (var777 != null && var774 < var777.frames && false) {
+                } else {
                     if (var774 <= 0.0) {
                         if (var777 != null) {
                             cd17.cdList.remove(var777);
@@ -860,7 +869,8 @@ class Rat extends Critter {
                 }
                 var836 = Math.ffloor((var819 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps * 1000.0) / 1000.0;
                 var839 = cd18._getCdObject(54525952);
-                if (var839 == null || !(var836 < var839.frames) || !false) {
+                if (var839 != null && var836 < var839.frames && false) {
+                } else {
                     if (var836 <= 0.0) {
                         if (var839 != null) {
                             cd18.cdList.remove(var839);
@@ -898,7 +908,8 @@ class Rat extends Critter {
                 }
                 var896 = Math.ffloor((var881 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps * 1000.0) / 1000.0;
                 var899 = cd20._getCdObject(390070272);
-                if (var899 == null || !(var896 < var899.frames) || !false) {
+                if (var899 != null && var896 < var899.frames && false) {
+                } else {
                     if (var896 <= 0.0) {
                         if (var899 != null) {
                             cd20.cdList.remove(var899);

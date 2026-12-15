@@ -40,8 +40,12 @@ class PolloPower extends Entity {
         }
         this.dir = var55;
         this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_pollo.wav", hxd.res.Sound) : hxd.res.Sound), 3.0, null, null);
-        var loopAudio: Event = this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_pollo_loop.wav", hxd.res.Sound) : hxd.res.Sound), 2.5, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_pollo.wav", hxd.res.Sound) : hxd.res.Sound), 3.0, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        var loopAudio: Event = audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_pollo_loop.wav", hxd.res.Sound) : hxd.res.Sound), 2.5, null, null);
         loopAudio.holdWhile(() -> !this.destroyed == true, true, 0.0, null);
         this.colLayer = 1;
     }
@@ -83,7 +87,8 @@ class PolloPower extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var61: Float = Math.ffloor(cast(this.baseInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(354418688);
-        if (get2 == null || !(var61 < get2.frames) || !false) {
+        if (get2 != null && var61 < get2.frames && false) {
+        } else {
             if (var61 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -103,7 +108,8 @@ class PolloPower extends Entity {
         var pHeroCd: tool.Cooldown = this.pHero.cd;
         var var90: Float = Math.ffloor(cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = pHeroCd.fastCheck.get(354418688);
-        if (get3 == null || !(var90 < get3.frames) || !false) {
+        if (get3 != null && var90 < get3.frames && false) {
+        } else {
             if (var90 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     pHeroCd.cdList.remove(get3);
@@ -123,7 +129,8 @@ class PolloPower extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var119: Float = Math.ffloor(this.delayBetweenBombs * this.cd.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(970981376);
-        if (get4 == null || !(var119 < get4.frames) || !false) {
+        if (get4 != null && var119 < get4.frames && false) {
+        } else {
             if (var119 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     cd3.cdList.remove(get4);
@@ -157,7 +164,8 @@ class PolloPower extends Entity {
                 cd2 = this.cd;
                 var24 = Math.ffloor(this.delayBetweenBombs * this.cd.baseFps * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(970981376);
-                if (get2 == null || !(var24 < get2.frames) || !false) {
+                if (get2 != null && var24 < get2.frames && false) {
+                } else {
                     if (var24 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
@@ -187,7 +195,9 @@ class PolloPower extends Entity {
         this.pHero.heroHead.heroHasHead = skinInf.head;
         this.pHero.cx = this.cx;
         this.pHero.cy = this.cy;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_pollo_end.wav", hxd.res.Sound) : hxd.res.Sound), 1.2, null, null);
+        var lAudio = this._level.lAudio;
+        var loader = hxd.Res.get_loader();
+        lAudio.playEvent((cast loader.loadCache("sfx/active/active_pollo_end.wav", hxd.res.Sound) : hxd.res.Sound), 1.2, null, null);
         this.pHero.triggerOnStopAffixes(this.item);
         this.destroy();
     }
@@ -426,7 +436,8 @@ class PolloPower extends Entity {
         var gCd: tool.Cooldown = g.cd;
         var var177: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || !(var177 < get2.frames) || !false) {
+        if (get2 != null && var177 < get2.frames && false) {
+        } else {
             if (var177 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     gCd.cdList.remove(get2);

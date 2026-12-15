@@ -107,7 +107,8 @@ class GameCinematic extends Process {
         var cd2: Cooldown = this.cd;
         var var164: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var var57: CdInst = cd2._getCdObject(37748736);
-        if (var57 == null || !(var164 < var57.frames) || !false) {
+        if (var57 != null && var164 < var57.frames && false) {
+        } else {
             if (var164 <= 0.0) {
                 if (var57 != null) {
                     cd2.cdList.remove(var57);
@@ -920,7 +921,8 @@ class GameCinematic extends Process {
                             heroCd = pr.Game.ME.hero.cd;
                             var701 = Math.ffloor(0.1 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
                             get2 = heroCd.fastCheck.get(538968064);
-                            if (get2 == null || !(var701 < get2.frames) || !false) {
+                            if (get2 != null && var701 < get2.frames && false) {
+                            } else {
                                 if (var701 <= 0.0 && get2 != null) {
                                     if (get2 != null) {
                                         heroCd.cdList.remove(get2);
@@ -997,7 +999,8 @@ class GameCinematic extends Process {
             var cd2: tool.Cooldown = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).cd;
             var var67: Float = Math.ffloor(3.0 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(222298112);
-            if (get2 == null || !(var67 < get2.frames) || !false) {
+            if (get2 != null && var67 < get2.frames && false) {
+            } else {
                 if (var67 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);

@@ -16,7 +16,9 @@ class BouncingStone extends Power {
         var var21: String;
         super(o, i);
         this.throwStone();
-        this.owner._level.lAudio.playEvent(hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_boucingStone.wav", hxd.res.Sound), null, null, null);
+        var audioTmp1 = this.owner._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent(loaderTmp1.loadCache("sfx/weapon/purpleDLC_boucingStone.wav", hxd.res.Sound), null, null, null);
         if (this.item == null) {
             var16 = null;
         } else {
@@ -197,7 +199,8 @@ class BouncingStone extends Power {
         var bCd: tool.Cooldown = b.cd;
         var var96: Float = Math.ffloor(0.4 * b.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1998585856);
-        if (get2 == null || !(var96 < get2.frames) || !false) {
+        if (get2 != null && var96 < get2.frames && false) {
+        } else {
             if (var96 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     bCd.cdList.remove(get2);
@@ -257,7 +260,8 @@ class BouncingStone extends Power {
         }
         var var147: Float = Math.ffloor(super.getModifiedDuration(cast(var36.props.duration, Float)) * bCd3.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = bCd2.fastCheck.get(1035993088);
-        if (get3 == null || !(var147 < get3.frames) || !false) {
+        if (get3 != null && var147 < get3.frames && false) {
+        } else {
             if (var147 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     bCd2.cdList.remove(get3);

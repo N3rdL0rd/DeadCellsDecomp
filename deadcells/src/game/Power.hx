@@ -67,7 +67,8 @@ class Power implements hxbit.Serializable {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(v * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(241172480);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
+        if (get2 != null && var18 < get2.frames && false) {
+        } else {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

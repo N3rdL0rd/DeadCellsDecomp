@@ -148,7 +148,9 @@ class EnterRoomDeathBoss extends GameCinematic {
             var moveDestY: Int = var183.y + m.cy;
             this.cm.__beginNewQueue();
             this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_death_intro.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_death_intro.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         boss.lookAt(hero);

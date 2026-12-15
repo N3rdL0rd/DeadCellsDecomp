@@ -1316,7 +1316,8 @@ class BackBlink extends Power {
             } else {
                 var1197 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
                 get2 = oCd.fastCheck.get(-1981808640);
-                if (get2 == null || !(var1197 < get2.frames) || !false) {
+                if (get2 != null && var1197 < get2.frames && false) {
+                } else {
                     if (var1197 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             oCd.cdList.remove(get2);
@@ -1343,7 +1344,8 @@ class BackBlink extends Power {
             var oCd2: tool.Cooldown = o.cd;
             var var1248: Float = Math.ffloor(0.2 * o.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = oCd2.fastCheck.get(482344960);
-            if (get3 == null || !(var1248 < get3.frames) || !false) {
+            if (get3 != null && var1248 < get3.frames && false) {
+            } else {
                 if (var1248 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         oCd2.cdList.remove(get3);
@@ -1361,7 +1363,9 @@ class BackBlink extends Power {
                 }
             }
         }
-        this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_phaser.wav", hxd.res.Sound) : hxd.res.Sound), (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
+        var audioTmp1 = this.owner._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_phaser.wav", hxd.res.Sound) : hxd.res.Sound), (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
     }
 
     public override function getCLID(): Int {

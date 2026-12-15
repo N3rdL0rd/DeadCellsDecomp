@@ -124,7 +124,8 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
                 }
                 var37 = Math.ffloor(var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps * 1000.0) / 1000.0;
                 get3 = heroCd.fastCheck.get(226492416);
-                if (get3 == null || !(var37 < get3.frames) || !false) {
+                if (get3 != null && var37 < get3.frames && false) {
+                } else {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             heroCd.cdList.remove(get3);
@@ -172,7 +173,8 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
                 }
                 var37 = Math.ffloor(var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps * 1000.0) / 1000.0;
                 get3 = heroCd.fastCheck.get(226492416);
-                if (get3 == null || !(var37 < get3.frames) || !false) {
+                if (get3 != null && var37 < get3.frames && false) {
+                } else {
                     if (var37 <= 0.0 && get3 != null) {
                         if (get3 != null) {
                             heroCd.cdList.remove(get3);

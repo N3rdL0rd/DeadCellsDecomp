@@ -180,7 +180,8 @@ class LevelTransition extends GameCinematic {
                 hero1Cd = hero1.cd;
                 var80 = Math.ffloor(99999.0 * hero1.cd.baseFps * 1000.0) / 1000.0;
                 get2 = hero1Cd.fastCheck.get(815792128);
-                if (get2 == null || !(var80 < get2.frames) || !false) {
+                if (get2 != null && var80 < get2.frames && false) {
+                } else {
                     if (var80 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             hero1Cd.cdList.remove(get2);

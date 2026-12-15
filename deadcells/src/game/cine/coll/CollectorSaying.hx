@@ -242,7 +242,8 @@ class CollectorSaying extends Pkg_ui_Process {
                             cd2 = this.cd;
                             var150 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
                             var39 = cd2._getCdObject(859832320);
-                            if (var39 == null || !(var150 < var39.frames) || !false) {
+                            if (var39 != null && var150 < var39.frames && false) {
+                            } else {
                                 if (var150 <= 0.0) {
                                     if (var39 != null) {
                                         cd2.cdList.remove(var39);
@@ -275,7 +276,8 @@ class CollectorSaying extends Pkg_ui_Process {
                             cd3 = this.cd;
                             var224 = Math.ffloor((this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
                             var227 = cd3._getCdObject(859832320);
-                            if (var227 == null || !(var224 < var227.frames) || !false) {
+                            if (var227 != null && var224 < var227.frames && false) {
+                            } else {
                                 if (var224 <= 0.0) {
                                     if (var227 != null) {
                                         cd3.cdList.remove(var227);
@@ -308,7 +310,8 @@ class CollectorSaying extends Pkg_ui_Process {
                             cd4 = this.cd;
                             var276 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
                             var279 = cd4._getCdObject(859832320);
-                            if (var279 == null || !(var276 < var279.frames) || !false) {
+                            if (var279 != null && var276 < var279.frames && false) {
+                            } else {
                                 if (var276 <= 0.0) {
                                     if (var279 != null) {
                                         cd4.cdList.remove(var279);
@@ -341,7 +344,8 @@ class CollectorSaying extends Pkg_ui_Process {
                             cd5 = this.cd;
                             var330 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
                             var333 = cd5._getCdObject(859832320);
-                            if (var333 == null || !(var330 < var333.frames) || !false) {
+                            if (var333 != null && var330 < var333.frames && false) {
+                            } else {
                                 if (var330 <= 0.0) {
                                     if (var333 != null) {
                                         cd5.cdList.remove(var333);
@@ -400,7 +404,8 @@ class CollectorSaying extends Pkg_ui_Process {
         } else {
             var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
             var var13: CdInst = cd2._getCdObject(817889280);
-            if (var13 == null || !(var31 < var13.frames) || !false) {
+            if (var13 != null && var31 < var13.frames && false) {
+            } else {
                 if (var31 <= 0.0) {
                     if (var13 != null) {
                         cd2.cdList.remove(var13);

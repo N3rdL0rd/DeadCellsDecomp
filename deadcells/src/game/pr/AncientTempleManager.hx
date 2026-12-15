@@ -111,7 +111,9 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         disp.switchColors(this.isOpened);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
-        this.lvl.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this.lvl.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
 
@@ -129,7 +131,8 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                     atstCd = atst.cd;
                     var124 = Math.ffloor(0.2 * atst.cd.baseFps * 1000.0) / 1000.0;
                     get2 = atstCd.fastCheck.get(52428800);
-                    if (get2 == null || !(var124 < get2.frames) || !false) {
+                    if (get2 != null && var124 < get2.frames && false) {
+                    } else {
                         if (var124 <= 0.0 && get2 != null) {
                             if (get2 != null) {
                                 atstCd.cdList.remove(get2);

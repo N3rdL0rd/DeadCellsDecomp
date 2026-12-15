@@ -252,7 +252,8 @@ class Viewport extends Process implements hxbit.Serializable {
         var cd2: Cooldown = this.cd;
         var var39: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
         var var20: CdInst = cd2._getCdObject(46137344);
-        if (var20 == null || !(var39 < var20.frames) || !false) {
+        if (var20 != null && var39 < var20.frames && false) {
+        } else {
             if (var39 <= 0.0) {
                 if (var20 != null) {
                     cd2.cdList.remove(var20);
@@ -334,7 +335,8 @@ class Viewport extends Process implements hxbit.Serializable {
         var cd2: Cooldown = this.cd;
         var var44: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var var17: CdInst = cd2._getCdObject(20971520);
-        if (var17 == null || !(var44 < var17.frames) || !false) {
+        if (var17 != null && var44 < var17.frames && false) {
+        } else {
             if (var44 <= 0.0) {
                 if (var17 != null) {
                     cd2.cdList.remove(var17);
@@ -374,7 +376,8 @@ class Viewport extends Process implements hxbit.Serializable {
         var cd2: Cooldown = this.cd;
         var var46: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
         var var17: CdInst = cd2._getCdObject(20971520);
-        if (var17 == null || !(var46 < var17.frames) || !false) {
+        if (var17 != null && var46 < var17.frames && false) {
+        } else {
             if (var46 <= 0.0) {
                 if (var17 != null) {
                     cd2.cdList.remove(var17);
@@ -693,7 +696,8 @@ class Viewport extends Process implements hxbit.Serializable {
         var cd2: Cooldown = this.cd;
         var var250: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var var43: CdInst = cd2._getCdObject(457179136);
-        if (var43 == null || !(var250 < var43.frames) || !false) {
+        if (var43 != null && var250 < var43.frames && false) {
+        } else {
             if (var250 <= 0.0) {
                 if (var43 != null) {
                     cd2.cdList.remove(var43);

@@ -253,7 +253,8 @@ class EnterDookuBossRoom {
         var bossCd: tool.Cooldown = this.boss.cd;
         var var173: Float = Math.ffloor(5.0 * this.boss.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = bossCd.fastCheck.get(1031798784);
-        if (get3 == null || !(var173 < get3.frames) || !false) {
+        if (get3 != null && var173 < get3.frames && false) {
+        } else {
             if (var173 <= 0.0 && get3 != null) {
                 if (get3 != null) {
                     bossCd.cdList.remove(get3);
