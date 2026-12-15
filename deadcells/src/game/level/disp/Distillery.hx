@@ -988,13 +988,8 @@ class Distillery extends BiomeDisp {
         var lightTile: h2d.Tile = null;
         try {
             lightTile = this.level.slib.getTile(group, frame, pivotX, pivotY, null);
-        } catch (var11:Dynamic) {
-            var check: Bool = Std.is(var11, String);
-            if (check) {
-                var11;
-                return;
-            }
-            throw var11;
+        } catch (e:String) {
+            return;
         }
         if (front) {
             var25 = this.groupFrontAdd;

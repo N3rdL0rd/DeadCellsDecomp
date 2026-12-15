@@ -485,14 +485,13 @@ class DynamicBiomeDisp extends BiomeDisp {
 
     public function readOrCacheLightConf(lightKind: String, biomeKind: String): { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } {
         if (this.cachedLightConfs.get(biomeKind) == null) {
-            var cachedLightConfs2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.cachedLightConfs;
             var stringMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-            cachedLightConfs2.set(biomeKind, stringMap);
+            this.cachedLightConfs.set(biomeKind, stringMap);
         }
-        if ((cast this.cachedLightConfs.get(biomeKind) : { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }).get(lightKind) == null) {
-            (cast this.cachedLightConfs.get(biomeKind) : { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }).set(lightKind, DynamicBiomeDisp.readLightConf(lightKind, biomeKind));
+        if ((cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind) == null) {
+            (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).set(lightKind, DynamicBiomeDisp.readLightConf(lightKind, biomeKind));
         }
-        return (cast this.cachedLightConfs.get(biomeKind) : { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }).get(lightKind);
+        return (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind);
     }
 
     public override function applyLightConf(light_: PointLight, lightKind: String, radius: Float = -1.0): Void {

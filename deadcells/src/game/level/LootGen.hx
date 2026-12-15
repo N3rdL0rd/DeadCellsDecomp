@@ -237,8 +237,10 @@ class LootGen {
         if (this.lInfos.group != 4) {
             return false;
         }
-        var tags: Array<{ var tag: String; }> = untyped e.tags;
-        for (t in tags) {
+        var tags: Array<Dynamic> = e.tags;
+        var i: Int = 0;
+        while (i < tags.length) {
+            var t: { var tag: String; } = tags[i++];
             if (t.tag == "DontDropInDailies") {
                 return false;
             }

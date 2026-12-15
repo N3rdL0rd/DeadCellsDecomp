@@ -3282,12 +3282,12 @@ class Sewer extends BiomeDisp {
         }
     }
 
-    public function drawPipe(cx: Int, cy: Int, childs: Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>): { var childs: Array<Dynamic>; var cx: Int; var cy: Int; } {
+    public function drawPipe(cx: Int, cy: Int, childs: Array<Dynamic>): { var childs: Array<Dynamic>; var cx: Int; var cy: Int; } {
         var pipe: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; } = { cx: cx, cy: cy, childs: childs };
         var lmap2: LevelMap = this.lmap;
         var var5: Int = cx + cy * lmap2.wid;
         var decoGrid2: Array<Int> = lmap2.decoGrid;
-        decoGrid2[var5] = decoGrid2[var5] | 262144;
+        decoGrid2[var5] |= 262144;
         return pipe;
     }
 

@@ -94,7 +94,10 @@ class Shipwreck extends level.LevelStruct {
     }
 
     public override function buildEssentialLoreRooms(): Void {
-        for (r in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>)) {
+        var rooms: Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }> = cast (cast (Data.loreRoom.all));
+        var i: Int = 0;
+        while (i < rooms.length) {
+            var r = rooms[i++];
             if (r.room == "ShipwreckTridentRoom" && this.canGenerateThisLoreRoom(r)) {
                 super.addLoreRoom(r, null);
             }

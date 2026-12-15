@@ -21,7 +21,8 @@ class CliffMapBuilder extends MapBuilder {
         var ret: Int = room.x;
         var var14: Int = room.x + room.wid;
         for (cx in room.x...var14) {
-            if (cx < 0 || cx >= dat.wid || cy < 0 || cy >= dat.hei || dat.collisions[cx + cy * dat.wid] & 1 != 0) {
+            var out: Bool = cx < 0 || cx >= dat.wid || cy < 0 || cy >= dat.hei || dat.collisions[cx + cy * dat.wid] & 1 != 0;
+            if (out) {
                 ret = cx;
             }
         }

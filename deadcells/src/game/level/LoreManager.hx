@@ -1094,18 +1094,18 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function removeEventLine(eid: String, from: LoreEvent): Void {
-        var events: Array<LoreEvent> = cast this.allEvents.get(eid);
+        var events = (cast this.allEvents.get(eid) : Array<LoreEvent>);
         var start: Int = 0;
         var i: Int = 0;
-        while (i < events.length) {
-            var e: LoreEvent = events[i];
+        for (e in events) {
             if (e == LoreEvent.LE_CdbLineStart) {
                 start = i;
             }
             if (e == from) {
                 break;
+            } else {
+                i++;
             }
-            i++;
         }
         events.splice(start, i - start + 1);
     }

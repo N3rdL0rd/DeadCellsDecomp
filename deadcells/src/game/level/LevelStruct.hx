@@ -866,10 +866,11 @@ class LevelStruct {
     }
 
     public function getOutsideLoreRoomSpot(): RoomNode {
+        var self = this;
         var rng2: Rand = this.rng;
         var var3: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
-            if (this.allowLoreRoomBefore(var10) && !var10.isInZBranch() && var10.flags & 8 != 0 && var10.parent != null && var10.spawnDistance >= 3) {
+            if (self.allowLoreRoomBefore(var10) && !var10.isInZBranch() && var10.flags & 8 != 0 && var10.parent != null && var10.spawnDistance >= 3) {
                 var3.push(var10);
             }
         }
@@ -877,10 +878,11 @@ class LevelStruct {
     }
 
     public function getInsideLoreRoomSpot(): RoomNode {
+        var self = this;
         var rng2: Rand = this.rng;
         var var3: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
-            if (this.allowLoreRoomBefore(var10) && !var10.isInZBranch() && var10.flags & 8 == 0 && var10.parent != null && var10.spawnDistance >= 3) {
+            if (self.allowLoreRoomBefore(var10) && !var10.isInZBranch() && var10.flags & 8 == 0 && var10.parent != null && var10.spawnDistance >= 3) {
                 var3.push(var10);
             }
         }

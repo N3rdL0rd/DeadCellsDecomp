@@ -68,14 +68,11 @@ class DecoZone {
     }
 
     public function updateFlags(lmap: LevelMap): Void {
-        var ymax2: Int;
         var f: Int;
         this.flags = 0;
         this.gFlags = -1;
-        var xmax2: Int = this.xmax;
-        for (cx in this.xmin...xmax2) {
-            ymax2 = this.ymax;
-            for (cy in this.ymin...ymax2) {
+        for (cx in this.xmin...this.xmax) {
+            for (cy in this.ymin...this.ymax) {
                 if (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) {
                     f = lmap.decoGrid[cx + cy * lmap.wid];
                 } else {

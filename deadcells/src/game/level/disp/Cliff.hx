@@ -1019,17 +1019,9 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function addDesk(z: DecoZone): Void {
-        var var18: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void);
         var px: Float = (z.xmin + z.xmax) / 2.0 * 24.0;
         var py: Int = z.ymax * 24;
-        var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
-        var var10: Float = py;
-        var var12: Null<Float> = 0.5;
-        var var13: Null<Float> = 1.0;
-        var var14: Null<Int> = 786432;
-        var var16: ((Int, Int, Int, Int, Float, Float, Float, Float) -> PointLight) = (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): PointLight { return __anon_32806(px, py, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); });
-        var18 = var16;
-        super.addRandomPixelTile(groupBackWallProps2, "autopsyDesk", px, var10, var12, var13, var14, null, var18, null, null, null, null);
+        super.addRandomPixelTile(this.groupBackWallProps, "autopsyDesk", px, py, 0.5, 1.0, 786432, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): PointLight { return __anon_32806(px, py, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }), null, null, null, null);
     }
 
     public function needToPlaceEnigma(): Bool {

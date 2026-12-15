@@ -3181,11 +3181,9 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function updateGroundYrs(): Void {
-        var var22: Int;
         for (pf in this.platforms) {
-            var22 = pf.left + pf.wid - 1 + 1;
-            for (x in pf.left...var22) {
-                this.groundYr[Std.int(x + (pf.walkY : Int) * this.wid)] = 1.0;
+            for (x in pf.left...pf.left + pf.wid - 1 + 1) {
+                this.groundYr[x + pf.walkY * this.wid] = 1.0;
             }
         }
     }
@@ -3426,7 +3424,10 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function hasMobStatue(): Bool {
-        for (m in this.infos.mobs) {
+        var mobs: Array<{ var props: { var inStone: Bool; }; }> = cast this.infos.mobs;
+        var i: Int = 0;
+        while (i < mobs.length) {
+            var m = mobs[i++];
             if (cast(m.props.inStone, Bool)) {
                 return true;
             }
@@ -3641,7 +3642,9 @@ class LevelMap implements hxbit.Serializable {
 
     public function getGroundY(cx: Int, cy: Int): Int {
         while (true) {
-            if (cx < 0 || cx >= this.wid || cy + 1 < 0 || cy + 1 >= this.hei || this.collisions[cx + (cy + 1) * this.wid] & 1 != 0) {
+            var y1: Int = cy + 1;
+            var bad: Bool = cx < 0 || cx >= this.wid || y1 < 0 || y1 >= this.hei || this.collisions[cx + y1 * this.wid] & 1 != 0;
+            if (bad) {
                 break;
             }
             cy++;
