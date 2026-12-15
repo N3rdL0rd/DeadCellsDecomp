@@ -38,7 +38,9 @@ Options:
 - `--game-only` excludes vendored libraries and the Haxe/HashLink/SDL standard libraries.
 - `--no-equivalence` skips behavioural signature checks.
 - `--relaxed` uses relaxed signatures.
-- `--jobs N` controls worker processes for signature checks.
+- `--jobs N` controls worker processes for signature checks. The default is 4
+  (override with `DIFF_OPCODES_JOBS`); full-project comparisons are serialised
+  across processes with a lock so concurrent reports cannot exhaust memory.
 
 The summary classifies functions as byte-identical, proven equivalent, partial, or missing, and reports the average equivalence-adjusted score. A function is matched when it is byte-identical or proven equivalent. Partial functions include those with differing signatures and those for which crashlink cannot produce a signature.
 

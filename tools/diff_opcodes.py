@@ -28,11 +28,13 @@ Usage:
 
 import argparse
 import collections
+import contextlib
 import difflib
 import json
 import multiprocessing
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 from crashlink.core import (
@@ -60,6 +62,29 @@ SRC = ROOT / "deadcells" / "src" / "game"
 # but isn't game code - never part of decompilation stats. See
 # tools/gen_match_include.py.
 TOOLING_CLASSES = {"_MatchInclude", "import"}
+
+# Full-project comparisons fork workers that each allocate signature state.
+# Several concurrent comparisons can exhaust RAM, so full runs are serialised
+# across processes and the default worker count is deliberately small.
+_PROJECT_LOCK = Path(tempfile.gettempdir()) / "deadcells_diff_opcodes.lock"
+_DEFAULT_JOBS = 4
+
+
+@contextlib.contextmanager
+def _project_lock():
+    """Serialise full-project comparisons between processes when flock exists."""
+    try:
+        import fcntl
+    except ImportError:  # pragma: no cover - non-POSIX
+        yield
+        return
+    _PROJECT_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with open(_PROJECT_LOCK, "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def game_top_level_names() -> set[str]:
@@ -257,11 +282,33 @@ def compare_project(
 ) -> dict:
     """Compare every original function name against the recompiled image.
 
-    `jobs=None` uses up to 8 forked workers for signature checking; pass
-    `jobs=1` to stay in-process. `name_filter` receives each original name and
-    lets callers (e.g. build_site --game-only) skip vendor/stdlib functions
-    before any opcode/signature work is done.
+    `jobs=None` uses `DIFF_OPCODES_JOBS` or 4 forked workers; pass `jobs=1` to
+    stay in-process. Full runs are serialised across processes with a file lock
+    because each worker allocates signature state and several concurrent runs
+    can exhaust RAM. `name_filter` receives each original name and lets callers
+    (e.g. build_site --game-only) skip vendor/stdlib functions before any
+    opcode/signature work is done.
     """
+    with _project_lock():
+        return _compare_project_locked(
+            original,
+            recompiled,
+            strict=strict,
+            use_equivalence=use_equivalence,
+            jobs=jobs,
+            name_filter=name_filter,
+        )
+
+
+def _compare_project_locked(
+    original: Bytecode,
+    recompiled: Bytecode,
+    *,
+    strict: bool,
+    use_equivalence: bool,
+    jobs: int | None,
+    name_filter,
+) -> dict:
     orig_idx = SearchIndex.build(original)
     recomp_idx = SearchIndex.build(recompiled)
 
@@ -272,7 +319,8 @@ def compare_project(
     ]
 
     if jobs is None:
-        jobs = min(8, os.cpu_count() or 1)
+        jobs = int(os.environ.get("DIFF_OPCODES_JOBS", _DEFAULT_JOBS))
+        jobs = max(1, min(8, jobs))
 
     if jobs <= 1 or len(names) < 64 or "fork" not in multiprocessing.get_all_start_methods():
         return {
@@ -415,7 +463,7 @@ def main() -> None:
         "--jobs",
         type=int,
         default=None,
-        help="parallel workers for signature checks (default: up to 8; 1 = in-process)",
+        help=f"parallel workers for signature checks (default: {_DEFAULT_JOBS}, env DIFF_OPCODES_JOBS; 1 = in-process). Full runs are serialised across processes to bound memory.",
     )
     parser.add_argument(
         "--reasons",
