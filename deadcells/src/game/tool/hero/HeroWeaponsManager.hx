@@ -14,7 +14,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     public var backpackWeapons: Array<tool.Cooldown.Weapon>;
     public var weaponInputs: Array<Int>;
     public var lastWeaponUsed: tool.Cooldown.Weapon;
-    public var weaponControlLocks: haxe.ds.IntMap<Array<Dynamic>>;
+    public var weaponControlLocks: haxe.ds.IntMap<Array<String>>;
 
     public function new(h: en.Hero) {
         var intMap: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
@@ -281,7 +281,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         var var22: Int;
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<Dynamic>; } = this.weaponControlLocks.iterator();
+            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
                 lock1 = cast lock.next();
                 var21 = -1;
@@ -310,17 +310,17 @@ class HeroWeaponsManager extends tool.HeroManager {
                 }
             }
             if (var28 < 0) {
-                (this.weaponControlLocks.get(id) : Array<Dynamic>).push(str);
+                (this.weaponControlLocks.get(id)).push(str);
                 HUD.ME.setWeaponFade(id, true);
             }
         }
     }
 
     public function removeWeaponLock(str: String, id: Int = -1): Void {
-        var lock1: Array<Dynamic>;
+        var lock1: Array<String>;
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<Dynamic>; } = this.weaponControlLocks.iterator();
+            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
                 lock1 = lock.next();
                 lock1.remove(str);
@@ -328,17 +328,17 @@ class HeroWeaponsManager extends tool.HeroManager {
                 id++;
             }
         } else {
-            (this.weaponControlLocks.get(id) : Array<Dynamic>).remove(str);
+            (this.weaponControlLocks.get(id)).remove(str);
             HUD.ME.setWeaponFade(id, false);
         }
     }
 
     public function applyHudLockFade(): Void {
-        var length2: Int = (this.weaponControlLocks.get(0) : Array<Dynamic>).length;
+        var length2: Int = (this.weaponControlLocks.get(0)).length;
         if (length2 > 0) {
             HUD.ME.setWeaponFade(0, true);
         }
-        var length3: Int = (this.weaponControlLocks.get(1) : Array<Dynamic>).length;
+        var length3: Int = (this.weaponControlLocks.get(1)).length;
         if (length3 > 0) {
             HUD.ME.setWeaponFade(1, true);
         }
@@ -1355,7 +1355,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         } else {
             rapidFireOk = false;
         }
-        return w.isReady() && (!Std.is(w, tool.weap.BaseShield) || !this.hero.cd.fastCheck.exists(1348468736)) && (ctrlOk || rapidFireOk || w.anticipateNext) && ((w.canStartChargeEarly() || !hero.controlsLocked()) && !hero.isChargingSkill() || w.canCancel() && this.tryToCancelCharge(true)) && (this.weaponControlLocks.get(posId) : Array<Dynamic>).length == 0;
+        return w.isReady() && (!Std.is(w, tool.weap.BaseShield) || !this.hero.cd.fastCheck.exists(1348468736)) && (ctrlOk || rapidFireOk || w.anticipateNext) && ((w.canStartChargeEarly() || !hero.controlsLocked()) && !hero.isChargingSkill() || w.canCancel() && this.tryToCancelCharge(true)) && (this.weaponControlLocks.get(posId)).length == 0;
     }
 
     public function onWeaponExecute(weapon: tool.Cooldown.Weapon): Void {
@@ -1692,7 +1692,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         var pos12: Int;
         var out16: haxe.io.BytesBuffer;
         super.serialize(__ctx);
-        var weaponControlLocks2: haxe.ds.IntMap<Array<Dynamic>> = this.weaponControlLocks;
+        var weaponControlLocks2: haxe.ds.IntMap<Array<String>> = this.weaponControlLocks;
         if (weaponControlLocks2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {

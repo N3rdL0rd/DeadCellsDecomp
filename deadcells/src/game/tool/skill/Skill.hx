@@ -499,11 +499,11 @@ class Skill extends Process {
         }
     }
 
-    public function onTouchOpponents(skillArea: tool.skill.SkillArea, opponents: Array<Dynamic>): Void {
+    public function onTouchOpponents(skillArea: tool.skill.SkillArea, opponents: Array<Entity>): Void {
         this.tryHitEntities(skillArea, opponents);
     }
 
-    public function onTouchAllies(skillArea: tool.skill.SkillArea, allies: Array<Dynamic>): Void {
+    public function onTouchAllies(skillArea: tool.skill.SkillArea, allies: Array<Entity>): Void {
     }
 
     public function onTouchQuadElements(skillArea: tool.skill.SkillArea, quadElements: Array<Entity>): Void {
@@ -532,7 +532,7 @@ class Skill extends Process {
         }
     }
 
-    public function tryHitEntities(skillArea: tool.skill.SkillArea, targets: Array<Dynamic>, triggerOnHitEvent: Bool = true): Void {
+    public function tryHitEntities(skillArea: tool.skill.SkillArea, targets: Array<Entity>, triggerOnHitEvent: Bool = true): Void {
         var var10: Int;
         var var24: Int;
         var var30: Bool;
@@ -541,7 +541,7 @@ class Skill extends Process {
         }
         var skillData: tool.atk.AttackData = this.createAttackData();
         var isSuccess: Bool = false;
-        for (target in (cast targets : Array<Entity>)) {
+        for (target in targets) {
             var10 = -1;
             var24 = -1;
             for (var19 in this.hitEntities) {

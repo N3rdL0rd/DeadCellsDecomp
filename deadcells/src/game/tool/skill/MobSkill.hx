@@ -841,8 +841,8 @@ class MobSkill extends tool.skill.Skill {
         }
     }
 
-    public override function onTouchAllies(skillArea: tool.skill.SkillArea, allies: Array<Dynamic>): Void {
-        for (ally in (cast allies : Array<Entity>)) {
+    public override function onTouchAllies(skillArea: tool.skill.SkillArea, allies: Array<Entity>): Void {
+        for (ally in allies) {
             this.onTouchOtherMob(ally);
         }
     }

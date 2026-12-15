@@ -93,16 +93,8 @@ class Chain {
     }
 
     public function changeLevel(level_: pr.Level, layer: Null<Int>): Void {
-        var var7: Int;
         this.lMap = level_.map;
-        var level_Scroller: LightedLayers = level_.scroller;
-        var chainSpriteBatch2: HSpriteBatch = this.chainSpriteBatch;
-        if (layer != null) {
-            var7 = cast(layer, Int);
-        } else {
-            var7 = Const.DP_ROOM_MAIN_BACK;
-        }
-        level_Scroller.addChildAt(chainSpriteBatch2, var7);
+        level_.scroller.addChildAt(this.chainSpriteBatch, layer != null ? cast(layer, Int) : Const.DP_ROOM_MAIN_BACK);
     }
 
     public function createSegment(_lastSegmentLength: Null<Int>): tool.Chain.ChainSegment {

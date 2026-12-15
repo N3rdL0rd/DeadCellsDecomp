@@ -370,10 +370,10 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public override function incrementCycle(): Void {
-        if (!super.isLastCycle() && super.get_cycle() != 1) {
-            super.set_cycle(super.get_cycle() + 1);
-        } else {
+        if (super.isLastCycle() || super.get_cycle() == 1) {
             super.set_cycle(0);
+        } else {
+            super.set_cycle(this.get_cycle() + 1);
         }
     }
 

@@ -18,8 +18,8 @@ class Meta {
         return result;
     }
 
-    public static function getAllUnlockedItemNames(): Array<Dynamic> {
-        var res: Array<Dynamic> = new Array();
+    public static function getAllUnlockedItemNames(): Array<String> {
+        var res: Array<String> = new Array();
         res.concat(tool.mod.script.Meta.getAllUnlockedWeaponNames());
         res.concat(tool.mod.script.Meta.getAllUnlockedSkillNames());
         res.concat(tool.mod.script.Meta.getAllUnlockedMetaNames());

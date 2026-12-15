@@ -23,12 +23,12 @@ class Save {
     public static function isDataChunk(flag: tool.SaveContent): Bool {
         switch (flag) {
             case S_User, S_Game, S_UserAndGameData, S_Date, S_VersionNumber, S_DLCMask:
+                return true;
             case S_Experimental, S_UsesMods, S_HaveLore:
                 return false;
             default:
                 return false;
         }
-        return true;
     }
 
     public static function fileName(slot: Null<Int>): String {

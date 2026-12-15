@@ -8,7 +8,7 @@ class CursingSkill extends tool.skill.MobSkill {
         super(id, ownerMob, autoGetInf);
     }
 
-    public override function tryHitEntities(skillArea: tool.skill.SkillArea, targets: Array<Dynamic>, triggerOnHitEvent: Bool = true): Void {
+    public override function tryHitEntities(skillArea: tool.skill.SkillArea, targets: Array<Entity>, triggerOnHitEvent: Bool = true): Void {
         var cd2: Cooldown;
         var var21: Bool;
         var var50: Float;
@@ -18,9 +18,9 @@ class CursingSkill extends tool.skill.MobSkill {
         var hero: en.Hero;
         var var96: Int;
         var var97: Int;
-        super.tryHitEntities(skillArea, cast targets, triggerOnHitEvent);
+        super.tryHitEntities(skillArea, targets, triggerOnHitEvent);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.owner, 0, null);
-        for (target in (cast targets : Array<Entity>)) {
+        for (target in targets) {
             if (Std.is(target, en.Hero)) {
                 cd2 = this.cd;
                 if (cd2.fastCheck.exists(222298112)) {

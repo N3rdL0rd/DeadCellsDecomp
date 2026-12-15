@@ -407,7 +407,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public var passivePowers: Array<PassivePower>;
     public var __atkRunningPowers: Array<Power>;
     public var __internalRunningPowers: Array<Power>;
-    public var skillControlLocks: haxe.ds.IntMap<Array<Dynamic>>;
+    public var skillControlLocks: haxe.ds.IntMap<Array<String>>;
 
     public function new(h: en.Hero) {
         var intMap: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
@@ -475,7 +475,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var var22: Int;
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<Dynamic>; } = this.skillControlLocks.iterator();
+            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
                 lock1 = cast lock.next();
                 var21 = -1;
@@ -504,17 +504,17 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 }
             }
             if (var28 < 0) {
-                (this.skillControlLocks.get(id) : Array<Dynamic>).push(str);
+                (this.skillControlLocks.get(id)).push(str);
                 HUD.ME.setPowerFade(id, true);
             }
         }
     }
 
     public function removeSkillLock(str: String, id: Int = -1): Void {
-        var lock1: Array<Dynamic>;
+        var lock1: Array<String>;
         if (id == -1) {
             id = 0;
-            var lock: { function hasNext(): Bool; function next(): Array<Dynamic>; } = this.skillControlLocks.iterator();
+            var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
                 lock1 = lock.next();
                 lock1.remove(str);
@@ -522,17 +522,17 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 id++;
             }
         } else {
-            (this.skillControlLocks.get(id) : Array<Dynamic>).remove(str);
+            (this.skillControlLocks.get(id)).remove(str);
             HUD.ME.setPowerFade(id, false);
         }
     }
 
     public function applyHudLockFade(): Void {
-        var length2: Int = (this.skillControlLocks.get(0) : Array<Dynamic>).length;
+        var length2: Int = (this.skillControlLocks.get(0)).length;
         if (length2 > 0) {
             HUD.ME.setPowerFade(0, true);
         }
-        var length3: Int = (this.skillControlLocks.get(1) : Array<Dynamic>).length;
+        var length3: Int = (this.skillControlLocks.get(1)).length;
         if (length3 > 0) {
             HUD.ME.setPowerFade(1, true);
         }
@@ -1701,7 +1701,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         if (i == null) {
             return false;
         }
-        var length2: Int = (this.skillControlLocks.get(id) : Array<Dynamic>).length;
+        var length2: Int = (this.skillControlLocks.get(id)).length;
         if (length2 > 0) {
             return false;
         }
@@ -1969,7 +1969,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 __ctx.addKnownRef(var25);
             }
         }
-        var skillControlLocks2: haxe.ds.IntMap<Dynamic> = this.skillControlLocks;
+        var skillControlLocks2: haxe.ds.IntMap<Array<String>> = this.skillControlLocks;
         if (skillControlLocks2 == null) {
             var out18: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {

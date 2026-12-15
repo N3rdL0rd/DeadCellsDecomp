@@ -10,7 +10,7 @@ class StoryManager implements hxbit.Serializable {
     public var counters: haxe.ds.StringMap<Int>;
     public var npcProgresses: haxe.ds.EnumValueMap<Dynamic,Int>;
     public var loreRoomRunIds: haxe.Constraints.IMap<Dynamic, Dynamic>;
-    public var visitedLoreRooms: haxe.Constraints.IMap<Dynamic, Dynamic>;
+    public var visitedLoreRooms: haxe.Constraints.IMap<String, Bool>;
     public var plannedLores: Array<Int>;
     public var storyDataVersion: Int;
     public var __uid: Int;
@@ -23,7 +23,7 @@ class StoryManager implements hxbit.Serializable {
         this.counters = new haxe.ds.StringMap<Int>();
         this.npcProgresses = new haxe.ds.EnumValueMap<Dynamic,Int>();
         this.loreRoomRunIds = new haxe.ds.StringMap<Dynamic>();
-        this.visitedLoreRooms = new haxe.ds.StringMap<Dynamic>();
+        this.visitedLoreRooms = new haxe.ds.StringMap<Bool>();
         this.plannedLores = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
         this.storyDataVersion = 0;
     }
@@ -33,7 +33,7 @@ class StoryManager implements hxbit.Serializable {
             this.loreRoomRunIds = new haxe.ds.StringMap<Dynamic>();
         }
         if (this.visitedLoreRooms == null) {
-            this.visitedLoreRooms = new haxe.ds.StringMap<Dynamic>();
+            this.visitedLoreRooms = new haxe.ds.StringMap<Bool>();
         }
         if (this.plannedLores == null) {
             this.plannedLores = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
@@ -737,7 +737,7 @@ class StoryManager implements hxbit.Serializable {
                 }
             }
         }
-        var visitedLoreRooms2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.visitedLoreRooms;
+        var visitedLoreRooms2: haxe.Constraints.IMap<String, Bool> = this.visitedLoreRooms;
         if (visitedLoreRooms2 == null) {
             var out31: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
@@ -968,7 +968,7 @@ class StoryManager implements hxbit.Serializable {
         var input9: haxe.io.Bytes;
         var inPos9: Int;
         var var126: Int;
-        var var150: haxe.Constraints.IMap<Dynamic, Dynamic>;
+        var var150: haxe.Constraints.IMap<String, Bool>;
         var input11: haxe.io.Bytes;
         var inPos11: Int;
         var var155: Int;
@@ -1123,7 +1123,7 @@ class StoryManager implements hxbit.Serializable {
         if (var140 == 0) {
             var150 = null;
         } else {
-            var150 = new haxe.ds.StringMap<Dynamic>();
+            var150 = new haxe.ds.StringMap<Bool>();
             while (true) {
                 var148--;
                 if (var148 <= 0) {

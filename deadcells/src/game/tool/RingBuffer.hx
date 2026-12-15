@@ -11,7 +11,7 @@ class RingBuffer {
     public function new(size: Int) {
         this.size = size;
         var var4: Array<Dynamic> = [];
-        if ((0 : UInt) < (size : UInt)) {
+        if (size > 0) {
             var4[size - 1] = null;
         }
         this.vector = var4;
@@ -46,7 +46,8 @@ class RingBuffer {
     }
 
     public function precedes(a: Int, b: Int): Bool {
-        if (b == 0) {
+        var var4: Bool = b == 0;
+        if (var4) {
             return a == this.size - 1;
         }
         return a == b - 1;
@@ -73,7 +74,8 @@ class RingBuffer {
     public function push(newElement: Dynamic): Void {
         this.vector[this.indexEnd] = newElement;
         this.incrementEnd();
-        if (this.indexEnd == this.indexStart) {
+        var var4: Bool = this.indexEnd == this.indexStart;
+        if (var4) {
             this.incrementStart();
             if (this.onBufferFull != null) {
                 this.onBufferFull();

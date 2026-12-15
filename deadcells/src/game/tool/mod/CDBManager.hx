@@ -527,7 +527,7 @@ class CDBManager {
     public function digitCount(_value: Int): Int {
         var res: Int = 0;
         while (true) {
-            var var5: Int = Std.int(_value / 10.0);
+            var var5: Int = cast(_value / 10.0, Int);
             _value = var5;
             if (_value <= 0) {
                 break;

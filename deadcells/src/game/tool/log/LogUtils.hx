@@ -89,8 +89,9 @@ class LogUtils {
         return buff.toString();
     }
 
-    public static function getOutput(outputType: Class<Dynamic>): Dynamic {
-        return cast tool.log.LogUtils.outputs.get(tool.log.LogUtils.getShortClassName(Type.getClassName(outputType)));
+    public static function getOutput(outputType: Class<Dynamic>): { function receiveLog(a0: Dynamic): Void; } {
+        var output: { function receiveLog(a0: Dynamic): Void; } = cast tool.log.LogUtils.outputs.get(tool.log.LogUtils.getShortClassName(Type.getClassName(outputType)));
+        return output;
     }
 
     public static function registerOutputType(outputType: Class<Dynamic>): Void {

@@ -272,10 +272,11 @@ class OnionSkin extends h2d.Bitmap {
     }
 
     public function offset(ox: Float, oy: Float): Void {
-        this.posChanged = true;
-        this.x += ox;
-        this.posChanged = true;
-        this.y += oy;
+        var skin = this;
+        skin.posChanged = true;
+        skin.x += ox;
+        skin.posChanged = true;
+        skin.y += oy;
     }
 
     public function setCenterRatio(px: Float, py: Float): Void {

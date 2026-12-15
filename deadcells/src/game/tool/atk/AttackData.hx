@@ -26,7 +26,7 @@ class AttackData {
     public var useHeroScaling: Bool;
     public var volleyDmg: Int;
     public var inflictedDmg: Int;
-    public var tags: Array<Dynamic>;
+    public var tags: Array<Bool>;
     public var disableOneWayProtection: Bool;
     public var onHit: ((Entity, Entity) -> Void);
     public var sourceTier: Int;
@@ -35,17 +35,13 @@ class AttackData {
     }
 
     public static function initPool(n: Int): Void {
-        var var7: Array<tool.atk.AttackData>;
-        var attackData: tool.atk.AttackData;
-        var var1: Array<tool.atk.AttackData> = ([] : Array<tool.atk.AttackData>);
+        var pool: Array<tool.atk.AttackData> = [];
         if (n > 0) {
-            var1[n - 1] = cast null;
+            pool[n - 1] = cast null;
         }
-        tool.atk.AttackData.POOL = var1;
+        tool.atk.AttackData.POOL = pool;
         for (i in 0...n) {
-            var7 = cast tool.atk.AttackData.POOL;
-            attackData = new tool.atk.AttackData();
-            var7[i] = attackData;
+            tool.atk.AttackData.POOL[i] = new tool.atk.AttackData();
         }
     }
 
