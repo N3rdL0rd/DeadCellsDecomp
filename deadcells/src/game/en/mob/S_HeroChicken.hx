@@ -126,8 +126,7 @@ class S_HeroChicken extends en.Mob {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, 0.5, 0.9, null, null, null, null);
         this.spr.get_anim().registerStateAnim("chickenBlue_fly", 0, null, null);
-        var var24: Float = Math.random() * 0.09999999999999998;
-        this.sprScaleX = this.sprScaleY = 0.48 + var24;
+        this.sprScaleX = this.sprScaleY = 0.48 + Math.random() * 0.09999999999999998;
         super.disableBar();
     }
 

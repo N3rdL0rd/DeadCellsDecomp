@@ -199,8 +199,7 @@ class EliteSideKick extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var var89: Float = Math.random() * 0.10000000000000009;
-        this.sprScaleX = this.sprScaleY = 0.7 + var89;
+        this.sprScaleX = this.sprScaleY = 0.7 + Math.random() * 0.10000000000000009;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {

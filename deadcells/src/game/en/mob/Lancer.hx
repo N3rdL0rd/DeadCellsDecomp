@@ -300,7 +300,7 @@ class Lancer extends en.Mob {
         atk1.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        atk1.dynOnCharging = __anon_28179;
+        atk1.dynOnCharging = (r) -> {};
         atk1.dynOnAttackAnim = function() {
         var play2: AnimManager = this.spr.get_anim().play("atk", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -599,7 +599,7 @@ class Lancer extends en.Mob {
         }
         return;
     };
-        atk2.dynOnCharging = __anon_28184;
+        atk2.dynOnCharging = (r) -> {};
         atk2.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atk", null, null);
         var fx2: Fx = this._level.fx;
@@ -4168,9 +4168,4 @@ class Lancer extends en.Mob {
         (switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; }).getOldSkill("cc2").prepare(null);
     }
 
-    public static function __anon_28179(r: Float): Void {
-    }
-
-    public static function __anon_28184(r: Float): Void {
-    }
 }

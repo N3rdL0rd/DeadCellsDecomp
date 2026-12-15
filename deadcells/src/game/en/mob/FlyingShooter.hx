@@ -104,7 +104,7 @@ class FlyingShooter extends en.Mob {
     };
         atk.dynOnAttackAnim = () -> this.lookAt(this.aTarget);
         atk.dynOnCharging = (r) -> this._level.fx.chargeCaster(this, r, 16711680);
-        atk.dynOnAnnounce = __anon_27945;
+        atk.dynOnAnnounce = () -> {};
         atk.dynOnExecute = (__lam0: Float) -> __anon_27946(__ClosureCtx_13024.Ctx(inf, this), __lam0);
     }
 
@@ -533,9 +533,6 @@ class FlyingShooter extends en.Mob {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.wSpeed = float2;
-    }
-
-    public static function __anon_27945(): Void {
     }
 
     public static function __anon_27946(inf: __ClosureCtx_13024, this_: Float): Void {

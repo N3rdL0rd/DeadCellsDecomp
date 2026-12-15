@@ -741,7 +741,7 @@ class ClusterGrenader extends en.Mob {
         var s: OldSkill = super.createOldSkill(inf1.id, null);
         s.setTimers(inf1.charge, inf1.coolDown, null);
         s.useSoundsFromMob(inf1);
-        s.dynOnChargeStart = __anon_27691;
+        s.dynOnChargeStart = () -> {};
         s.dynOnExecute = (inf) -> {
         var var16: Int;
         var cdInst: tool.Cooldown.CdInst;
@@ -1417,6 +1417,4 @@ class ClusterGrenader extends en.Mob {
         (switch (atk) { case __ClosureCtx_12692.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
     }
 
-    public static function __anon_27691(): Void {
-    }
 }

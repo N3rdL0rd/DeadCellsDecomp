@@ -3323,13 +3323,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("isChokingHero");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var7[0] = cast { name: "cdMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[1] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[2] = cast { name: "lockMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[3] = cast { name: "soulsToSteal", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "cdMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "lockMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "soulsToSteal", opt: false, type: hxbit.PropTypeDesc.PInt }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.death.Death.__clid);
         return schema;
     }

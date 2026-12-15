@@ -280,8 +280,8 @@ class BackShield extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var30: Array<String> = ["idle", "walk"];
         var var101_src = ["land"];
+        var var30: Array<String> = ["idle", "walk"];
         for (var101 in var101_src) {
             for (var104 in var30) {
                 anim.registerTransition(var101, var104, "rise", 1.0, false, null);

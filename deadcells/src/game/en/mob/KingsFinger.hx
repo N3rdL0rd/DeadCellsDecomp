@@ -126,32 +126,32 @@ class KingsFinger extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var28: Array<String> = ["idle", "walk"];
         var var92_src = ["stomp"];
+        var var28: Array<String> = ["idle", "walk"];
         for (var92 in var92_src) {
             for (var95 in var28) {
                 anim.registerTransition(var92, var95, "stompIdle", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var118: Array<String> = ["idle", "walk"];
         var var122_src = ["runShield"];
+        var var118: Array<String> = ["idle", "walk"];
         for (var122 in var122_src) {
             for (var128 in var118) {
                 anim2.registerTransition(var122, var128, "runShieldIdle", 1.0, false, null);
             }
         }
         var anim3: AnimManager = this.spr.get_anim();
-        var var152: Array<String> = ["idle", "walk"];
         var var156_src = ["jump"];
+        var var152: Array<String> = ["idle", "walk"];
         for (var156 in var156_src) {
             for (var162 in var152) {
                 anim3.registerTransition(var156, var162, "jumpIdle", 1.0, false, null);
             }
         }
         var anim4: AnimManager = this.spr.get_anim();
-        var var186: Array<String> = ["idle", "walk"];
         var var190_src = ["stun"];
+        var var186: Array<String> = ["idle", "walk"];
         for (var190 in var190_src) {
             for (var196 in var186) {
                 anim4.registerTransition(var190, var196, "stunIdle", 1.0, false, null);

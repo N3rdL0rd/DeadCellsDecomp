@@ -457,16 +457,16 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var42: Array<String> = ["idle"];
         var var140_src = ["land"];
+        var var42: Array<String> = ["idle"];
         for (var140 in var140_src) {
             for (var145 in var42) {
                 anim.registerTransition(var140, var145, "rise", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var168: Array<String> = ["idle", "walk"];
         var var172_src = ["stomp"];
+        var var168: Array<String> = ["idle", "walk"];
         for (var172 in var172_src) {
             for (var178 in var168) {
                 anim2.registerTransition(var172, var178, "stompIdle", 1.0, false, null);
@@ -5176,15 +5176,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("shieldChargeCpt");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(6);
-        var7[0] = cast { name: "chargeChainAttack", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[1] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[2] = cast { name: "hasShockers", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[3] = cast { name: "stompChain", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[4] = cast { name: "stompChainNumber", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[5] = cast { name: "tougherElitePhase", opt: false, type: hxbit.PropTypeDesc.PBool };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "chargeChainAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "hasShockers", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "stompChain", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "stompChainNumber", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "tougherElitePhase", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.KingsHand.__clid);
         return schema;
     }

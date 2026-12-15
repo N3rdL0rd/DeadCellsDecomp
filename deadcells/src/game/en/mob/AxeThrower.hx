@@ -201,16 +201,16 @@ class AxeThrower extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var30: Array<String> = ["walk"];
         var var91_src = ["land"];
+        var var30: Array<String> = ["walk"];
         for (var91 in var91_src) {
             for (var94 in var30) {
                 anim.registerTransition(var91, var94, "rise", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var117: Array<String> = ["idle", "walk"];
         var var121_src = ["stun"];
+        var var117: Array<String> = ["idle", "walk"];
         for (var121 in var121_src) {
             for (var127 in var117) {
                 anim2.registerTransition(var121, var127, "stunIdle", 1.0, false, null);

@@ -211,8 +211,7 @@ class Morpher extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
         this.spr.get_anim().registerTransition("idle", "explodeLoad", "idleExplodeLoad", null, null, null);
-        var var115: Float = Math.random() * 0.09999999999999998;
-        this.sprScaleX = this.sprScaleY = 0.9 + var115;
+        this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {

@@ -141,16 +141,15 @@ class AnchorGuy extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.isAnchorMode());
         this.spr.get_anim().registerStateAnim("idleNoAnchor", 0, null, () -> !this.isAnchorMode());
         var anim: AnimManager = this.spr.get_anim();
-        var var28: Array<String> = ["idle"];
         var var109_src = ["land"];
+        var var28: Array<String> = ["idle"];
         for (var109 in var109_src) {
             for (var112 in var28) {
                 anim.registerTransition(var109, var112, "rise", 1.0, false, null);
             }
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var var128: Float = Math.random() * 0.09999999999999998;
-        this.sprScaleX = this.sprScaleY = 0.9 + var128;
+        this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }
 
     public function isStun(): Bool {
@@ -355,7 +354,7 @@ class AnchorGuy extends en.Mob {
         a.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
-        a.dynOnTouchEntity = __anon_27315;
+        a.dynOnTouchEntity = (e) -> {};
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
         this.teleJump.setTeleJumpData(this.jumpData);
@@ -2220,6 +2219,4 @@ class AnchorGuy extends en.Mob {
         (switch (inf) { case __ClosureCtx_12165.Ctx(_, __param): __param; }).lockAiS(cast((switch (inf) { case __ClosureCtx_12165.Ctx(__param, _): __param; }).props.duration2, Float));
     }
 
-    public static function __anon_27315(e: Entity): Void {
-    }
 }

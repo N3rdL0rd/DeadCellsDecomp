@@ -218,8 +218,7 @@ class Demon extends en.Mob {
         this.spr.get_anim().registerTransition("atkC", "*", "atkCIdle", cast 2, null, null);
         this.spr.get_anim().registerTransition("land", "*", "rise", cast 2, null, null);
         this.spr.get_anim().registerTransition("stun", "*", "stunIdle", 1.5, null, null);
-        var var154: Float = Math.random() * 0.04999999999999993;
-        this.sprScaleX = this.sprScaleY = 0.55 + var154;
+        this.sprScaleX = this.sprScaleY = 0.55 + Math.random() * 0.04999999999999993;
         this.onFront = false;
     }
 

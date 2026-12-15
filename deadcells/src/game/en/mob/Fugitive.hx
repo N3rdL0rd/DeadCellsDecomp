@@ -610,8 +610,7 @@ class Fugitive extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("hide", "fall", "hideFall", null, null, null);
         this.spr.get_anim().registerTransition("idle", "loadAtk", "idleLoadAtk", null, null, null);
-        var var120: Float = Math.random() * 0.10000000000000009;
-        this.sprScaleX = this.sprScaleY = 1.0 + var120;
+        this.sprScaleX = this.sprScaleY = 1.0 + Math.random() * 0.10000000000000009;
         var var122: Null<Int> = 0;
         var var124: Null<Float> = 0.5;
         var var126: Null<Float> = 0.5;

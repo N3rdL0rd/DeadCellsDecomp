@@ -191,8 +191,7 @@ class Zombie extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var var80: Float = Math.random() * 0.09999999999999998;
-        this.sprScaleX = this.sprScaleY = 0.9 + var80;
+        this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {

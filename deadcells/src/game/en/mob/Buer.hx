@@ -165,7 +165,7 @@ class Buer extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = () -> ([] : Array<Entity>);
         this.teleJump.chooseDestination = this.findJumpDestination;
-        this.teleJump.chargeAnimSequence = __anon_27641;
+        this.teleJump.chargeAnimSequence = () -> {};
         this.teleJump.onJumpEndCallback = function() {
         this.removeAllAffects(64);
         this.dx = this.dir * this.teleJump.jumpData.jumpSpeed * 2.0;
@@ -824,6 +824,4 @@ class Buer extends en.Mob {
         this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
     }
 
-    public static function __anon_27641(): Void {
-    }
 }

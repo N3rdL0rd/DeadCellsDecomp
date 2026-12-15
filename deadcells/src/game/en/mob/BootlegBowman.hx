@@ -1563,7 +1563,6 @@ class BootlegBowman extends en.mob.BootlegBase {
     public override function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("fleeDestination");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
         var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
         var var9: { var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; } = cast {};
         var9.name = "jumpDest";
@@ -1574,7 +1573,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         var9.type = hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var11));
         var7[0] = var9;
         var7[1] = cast { name: "jumpOrigin", opt: false, type: hxbit.PropTypeDesc.PSerializable("tool.CPoint") };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
         schema.fieldsNames.push("jumpData");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.BootlegBowman.__clid);

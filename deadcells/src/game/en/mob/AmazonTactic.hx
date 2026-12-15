@@ -5213,12 +5213,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         schema.fieldsNames.push("jumpData");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
         schema.fieldsNames.push("tacticBossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
-        var7[0] = cast { name: "airShootArrowCount", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[1] = cast { name: "shootChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[2] = cast { name: "shootChargeTriggerDelay", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "airShootArrowCount", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "shootChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "shootChargeTriggerDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonTactic.__clid);
         return schema;
     }

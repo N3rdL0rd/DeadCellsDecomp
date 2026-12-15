@@ -289,8 +289,8 @@ class DeathMage extends en.Mob {
         this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var30: Array<String> = ["idle", "walk"];
         var var142_src = ["land"];
+        var var30: Array<String> = ["idle", "walk"];
         for (var142 in var142_src) {
             for (var145 in var30) {
                 anim.registerTransition(var142, var145, "rise", 1.0, false, null);

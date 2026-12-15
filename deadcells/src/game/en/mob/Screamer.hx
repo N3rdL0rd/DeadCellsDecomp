@@ -449,8 +449,8 @@ class Screamer extends en.Mob {
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("scream");
         var atk1: OldSkill = super.createOldSkill("scream", null);
         atk1.setTimers(this.chargescreamS, inf2.coolDown, inf2.lockAiAfter);
-        atk1.dynOnChargeStart = __anon_28644;
-        atk1.dynOnAttackAnim = __anon_28645;
+        atk1.dynOnChargeStart = () -> {};
+        atk1.dynOnAttackAnim = () -> {};
         atk1.dynOnCharging = function(r: Float) {
         this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0 * (1.0 - r), r, null);
         this._level.fx.chargeCaster(this, r, 16762368);
@@ -1402,12 +1402,7 @@ class Screamer extends en.Mob {
         schema.fieldsNames.push("isAwake");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("visitedPoint");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
-        var7[0] = cast { name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[1] = cast { name: "cy", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[2] = cast { name: "radius", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "cy", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "radius", opt: false, type: hxbit.PropTypeDesc.PFloat }])) : Dynamic)));
         schema.fieldsNames.push("us");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.UpgradeShrine"));
         schema.fieldsNames.push("swords");
@@ -1601,9 +1596,4 @@ class Screamer extends en.Mob {
         (switch (atk) { case __ClosureCtx_13959.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
     }
 
-    public static function __anon_28644(): Void {
-    }
-
-    public static function __anon_28645(): Void {
-    }
 }

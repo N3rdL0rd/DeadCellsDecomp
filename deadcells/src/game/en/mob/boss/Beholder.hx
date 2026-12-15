@@ -4841,14 +4841,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("nextIsMegaShoot");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(5);
-        var7[0] = cast { name: "cdMod", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[1] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[2] = cast { name: "moreTentacles", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[3] = cast { name: "shockAtkMult", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[4] = cast { name: "ttclCooldown", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "cdMod", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "moreTentacles", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "shockAtkMult", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "ttclCooldown", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Beholder.__clid);
         return schema;
     }

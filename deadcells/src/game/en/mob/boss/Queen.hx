@@ -2814,7 +2814,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         play2.play("idleIdleDefense", 1, true);
         return;
     };
-        this.tauntAtk.dynOnChargeComplete = __anon_29855;
+        this.tauntAtk.dynOnChargeComplete = () -> {};
         this.tauntAtk.dynOnInterrupt = (ratio) -> this.switchToDefensive();
         this.comboEnderAttacks.push(this.tauntAtk);
         this.comboStarterAttacksDeck = new RandDeck(null);
@@ -3092,7 +3092,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.parryCounterAtk.playReleaseSfx(null, null, false, 0.0, null);
         this.switchToDefensive();
     };
-            this.parryCounterAtk.dynOnInterrupt = __anon_29863;
+            this.parryCounterAtk.dynOnInterrupt = (r) -> {};
         }
         if (!this.get_isInTutorialPhase()) {
             skillName = "repelBullets";
@@ -11717,27 +11717,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("attackDealtMemory");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(6);
-        var7[0] = cast { name: "dodged", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[1] = cast { name: "gotAway", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[2] = cast { name: "hit", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[3] = cast { name: "miss", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[4] = cast { name: "parried", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[5] = cast { name: "rolledAcross", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "dodged", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "gotAway", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "hit", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "miss", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "parried", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "rolledAcross", opt: false, type: hxbit.PropTypeDesc.PInt }])));
         schema.fieldsNames.push("attackReceivedMemory");
-        var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var49: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(8);
-        var49[0] = cast { name: "fall", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var49[1] = cast { name: "grenade", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var49[2] = cast { name: "melee", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var49[3] = cast { name: "other", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var49[4] = cast { name: "pet", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var49[5] = cast { name: "ranged", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var49[6] = cast { name: "turret", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var49[7] = cast { name: "zone", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var49)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "fall", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "grenade", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "melee", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "other", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "pet", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "ranged", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "turret", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "zone", opt: false, type: hxbit.PropTypeDesc.PInt }])));
         schema.fieldsNames.push("initialAttackDone");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("nbQuickStrike");
@@ -11755,14 +11737,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("eyeDir");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes3: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var147: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(5);
-        var147[0] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var147[1] = cast { name: "invincibilityOnSlicePhase", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var147[2] = cast { name: "sliceDamageMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var147[3] = cast { name: "sliceOnEverySwordHit", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var147[4] = cast { name: "slicePhaseCdMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes3.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var147)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "invincibilityOnSlicePhase", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "sliceDamageMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "sliceOnEverySwordHit", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "slicePhaseCdMul", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
         schema.fieldsNames.push("isAntiShieldCombo");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("isInPlaceForCutScreen");
@@ -12340,12 +12315,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).shockWaveAtk.playChargeSfx(null, null, false, 0.0, null);
         }
-    }
-
-    public static function __anon_29855(): Void {
-    }
-
-    public static function __anon_29863(r: Float): Void {
     }
 
     public static function __anon_29873(arg0: __ClosureCtx_15102, capturedBullets: Float): Void {

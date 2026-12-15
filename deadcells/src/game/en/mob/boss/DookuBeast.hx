@@ -4426,7 +4426,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         s2.ignoreInterrupt = true;
         s2.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
         s2.dynOnChargeStart = () -> __anon_29314(__ClosureCtx_14708.Ctx(this, s2));
-        s2.dynOnCharging = __anon_29317;
+        s2.dynOnCharging = (r) -> {};
         s2.dynOnExecute = (__lam0: Float) -> __anon_29318(__ClosureCtx_14701.Ctx(this, inf), __lam0);
         this.phaseAttackInf = super.getOldSkillInfos("phaseAttack");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(this.phaseAttackInf);
@@ -4630,7 +4630,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk7 = super.createOldMobSkill(this.phaseAttackEndInf);
         atk7.ignoreInterrupt = true;
         atk7.addSurroundingCircle(this.phaseAttackEndInf.radius);
-        atk7.dynOnChargeStart = __anon_29327;
+        atk7.dynOnChargeStart = () -> {};
         atk7.dynOnExecute = function(_arg: Float) {
         this.sprite.anim.blendMode = h2d.BlendMode.None;
         this.setDepth(Const.DP_ROOM_MAIN);
@@ -12923,11 +12923,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("laserS");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
         schema.fieldsNames.push("actualTl");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
         var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
         var7[0] = cast { name: "pf", opt: false, type: hxbit.PropTypeDesc.PInt };
         var7[1] = cast { name: "pos", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)) : Dynamic)));
         schema.fieldsNames.push("targetIndex");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.fieldsNames.push("queueCount");
@@ -12967,7 +12966,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("forcedNextAttack");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.DookuBeastAction"));
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
         var var184: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(18);
         var184[0] = cast { name: "batVolleyCountMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
         var184[1] = cast { name: "batVolleyDelayMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
@@ -13014,7 +13012,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var313.type = hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var318)) : Dynamic));
         var184[16] = var313;
         var184[17] = cast { name: "wallRocksCountMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var184)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var184)));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.DookuBeast.__clid);
         return schema;
     }
@@ -19757,9 +19755,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
     }
 
-    public static function __anon_29317(r: Float): Void {
-    }
-
     public static function __anon_29318(_arg: __ClosureCtx_14701, this_: Float): Void {
         (switch (_arg) { case __ClosureCtx_14701.Ctx(__param, _): __param; }).resetAndWait((switch (_arg) { case __ClosureCtx_14701.Ctx(_, __param): __param; }).lockAiAfter);
         (switch (_arg) { case __ClosureCtx_14701.Ctx(__param, _): __param; }).setAffectS(5, 15.0);
@@ -19839,9 +19834,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, (switch (arg0) { case __ClosureCtx_14712.Ctx(__param, _, _): __param; }).lvlDisp.emitterSpot.y, (switch (arg0) { case __ClosureCtx_14712.Ctx(__param, _, _): __param; }).lvlDisp.emitterSpot.y - (10 + (switch (arg0) { case __ClosureCtx_14712.Ctx(_, __param, _): __param; })) * 24, cast 5000);
         return _tween;
-    }
-
-    public static function __anon_29327(): Void {
     }
 
     public static function __anon_29335(_arg: __ClosureCtx_14697, this_: Float): Void {

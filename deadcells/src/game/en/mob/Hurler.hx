@@ -202,16 +202,16 @@ class Hurler extends en.Mob {
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var31: Array<String> = ["loadAtkA"];
         var var112_src = ["walk", "idle"];
+        var var31: Array<String> = ["loadAtkA"];
         for (var112 in var112_src) {
             for (var115 in var31) {
                 anim.registerTransition(var112, var115, "idleLoadAtkA", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var133: Array<String> = ["loadAtkB"];
         var var136_src = ["walk", "idle"];
+        var var133: Array<String> = ["loadAtkB"];
         for (var136 in var136_src) {
             for (var142 in var133) {
                 anim2.registerTransition(var136, var142, "idleLoadAtkB", 1.0, false, null);

@@ -3235,10 +3235,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         schema.fieldsNames.push("jumpData");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
         schema.fieldsNames.push("survivalBossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(1);
-        var7[0] = cast { name: "ccChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "ccChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
         schema.fieldsNames.push("animTracks");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PString : Dynamic), (hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PString : Dynamic), (hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PInt : Dynamic)) : Dynamic)) : Dynamic)));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonSurvival.__clid);

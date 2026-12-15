@@ -259,8 +259,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.dashPhase);
         var anim: AnimManager = this.spr.get_anim();
-        var var39: Array<String> = ["idle"];
         var var118_src = ["land"];
+        var var39: Array<String> = ["idle"];
         for (var118 in var118_src) {
             for (var122 in var39) {
                 anim.registerTransition(var118, var122, "rise", 1.0, false, null);
@@ -2618,11 +2618,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         schema.fieldsNames.push("earlyDashPhase");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("targetWallPos");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var7[0] = cast { name: "x", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[1] = cast { name: "y", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "x", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PInt }])));
         schema.fieldsNames.push("walking");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("wallSide");
@@ -2630,11 +2626,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         schema.fieldsNames.push("spotInBossRoom");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
         schema.fieldsNames.push("brutalBossRushModifiers");
-        var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var60: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var60[0] = cast { name: "dashChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var60[1] = cast { name: "dashSpeedMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var60)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "dashChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "dashSpeedMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonBrutal.__clid);
         return schema;
     }

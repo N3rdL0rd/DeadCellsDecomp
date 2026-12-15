@@ -540,7 +540,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.updateShurikenLaunch(true);
         this.lookAt(this.nemesisTarget);
     };
-        this.shurikenShootAttk.dynOnCharging = __anon_29983;
+        this.shurikenShootAttk.dynOnCharging = (r) -> {};
         this.shurikenShootAttk.dynOnAttackAnim = function() {
         this.spr.get_anim().play("throwShuriken", null, null).stopOnLastFrame();
         this.updateShurikenLaunch();
@@ -4824,13 +4824,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("isBeaten");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var7[0] = cast { name: "cdMod", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[1] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[2] = cast { name: "heal", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[3] = cast { name: "lockMod", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "cdMod", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "heal", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "lockMod", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.TimeKeeper.__clid);
         return schema;
     }
@@ -4924,9 +4918,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.TimeKeeper.__eclids;
-    }
-
-    public static function __anon_29983(r: Float): Void {
     }
 
     public static function __anon_29985(inf: __ClosureCtx_15191, ang: Float): Void {

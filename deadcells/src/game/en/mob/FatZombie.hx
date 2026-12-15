@@ -201,24 +201,24 @@ class FatZombie extends en.Mob {
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var29: Array<String> = ["atkA"];
         var var100_src = ["idle", "walk"];
+        var var29: Array<String> = ["atkA"];
         for (var100 in var100_src) {
             for (var103 in var29) {
                 anim.registerTransition(var100, var103, "idleLoadAtkA", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var130: Array<String> = ["idle", "walk"];
         var var134_src = ["atkB", "loadAtkB", "atkAStomp"];
+        var var130: Array<String> = ["idle", "walk"];
         for (var134 in var134_src) {
             for (var140 in var130) {
                 anim2.registerTransition(var134, var140, "atkBIdle", 1.0, false, null);
             }
         }
         var anim3: AnimManager = this.spr.get_anim();
-        var var164: Array<String> = ["loadAtkB"];
         var var168_src = ["stun", "atkAStomp"];
+        var var164: Array<String> = ["loadAtkB"];
         for (var168 in var168_src) {
             for (var174 in var164) {
                 anim3.registerTransition(var168, var174, "stunLoadAtkB", 1.0, false, null);

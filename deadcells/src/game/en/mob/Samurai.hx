@@ -195,8 +195,8 @@ class Samurai extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var29: Array<String> = ["loadAtkA"];
         var var118_src = ["idle", "walk", "atkA"];
+        var var29: Array<String> = ["loadAtkA"];
         for (var118 in var118_src) {
             for (var121 in var29) {
                 anim.registerTransition(var118, var121, "idleLoadAtkA", 1.0, false, null);

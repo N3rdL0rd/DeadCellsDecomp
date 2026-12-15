@@ -376,8 +376,8 @@ class Runner extends en.Mob {
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var123: Array<String> = ["idle", "run"];
         var var127_src = ["stun"];
+        var var123: Array<String> = ["idle", "run"];
         for (var127 in var127_src) {
             for (var133 in var123) {
                 anim2.registerTransition(var127, var133, "stunIdle", 1.0, false, null);

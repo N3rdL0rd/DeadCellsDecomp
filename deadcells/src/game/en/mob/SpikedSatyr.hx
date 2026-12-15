@@ -196,8 +196,8 @@ class SpikedSatyr extends en.Mob {
         this.spr.get_anim().registerStateAnim("defend", 2, null, () -> this.cd.fastCheck.exists(2113929216) && this.delayedVolte == null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var29: Array<String> = ["idle"];
         var var114_src = ["land"];
+        var var29: Array<String> = ["idle"];
         for (var114 in var114_src) {
             for (var117 in var29) {
                 anim.registerTransition(var114, var117, "rise", 1.0, false, null);

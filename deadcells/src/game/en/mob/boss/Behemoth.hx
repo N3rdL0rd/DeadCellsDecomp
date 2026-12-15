@@ -241,16 +241,16 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var115: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
         var var119_src = ["behemothEndClimb"];
+        var var115: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
         for (var119 in var119_src) {
             for (var125 in var115) {
                 anim2.registerTransition(var119, var125, "behemothRise", 1.0, false, null);
             }
         }
         var anim3: AnimManager = this.spr.get_anim();
-        var var153: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
         var var157_src = ["behemothShout"];
+        var var153: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
         for (var157 in var157_src) {
             for (var163 in var153) {
                 anim3.registerTransition(var157, var163, "behemothWalkIdleB", 1.0, false, null);
@@ -1723,11 +1723,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("shouldScream");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var7[0] = cast { name: "bossRushClone", opt: false, type: hxbit.PropTypeDesc.PSerializable("en.mob.boss.Behemoth") };
-        var7[1] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "bossRushClone", opt: false, type: hxbit.PropTypeDesc.PSerializable("en.mob.boss.Behemoth") }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Behemoth.__clid);
         return schema;
     }

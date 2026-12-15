@@ -278,8 +278,8 @@ class Shield extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var31: Array<String> = ["idle", "walk"];
         var var97_src = ["land"];
+        var var31: Array<String> = ["idle", "walk"];
         for (var97 in var97_src) {
             for (var101 in var31) {
                 anim.registerTransition(var97, var101, "rise", 1.0, false, null);

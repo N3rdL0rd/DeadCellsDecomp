@@ -226,7 +226,7 @@ class OrbLauncher extends en.Mob {
         this.smokeBombAttk.playChargeSfx(null, null, false, 0.0, null);
     };
         this.smokeBombAttk.dynOnCharging = (r) -> this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595);
-        this.smokeBombAttk.dynOnAttackAnim = __anon_28381;
+        this.smokeBombAttk.dynOnAttackAnim = () -> {};
         this.smokeBombAttk.dynOnExecute = function(r: Float) {
         var item2: Int;
         var viewport2: Viewport;
@@ -522,6 +522,4 @@ class OrbLauncher extends en.Mob {
         this.flail = (cast __ctx.getRef(en.bu.Flail, en.bu.Flail.__clid) : en.bu.Flail);
     }
 
-    public static function __anon_28381(): Void {
-    }
 }

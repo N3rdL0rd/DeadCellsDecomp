@@ -60,8 +60,7 @@ class S_ZombieFly extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, "fly", 0.5, 0.5, var6, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/zombieFly_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null);
-        var var35: Float = Math.random() * 0.10000000000000009;
-        this.sprScaleX = this.sprScaleY = 0.7 + var35;
+        this.sprScaleX = this.sprScaleY = 0.7 + Math.random() * 0.10000000000000009;
         super.colorize(11577190, 0.7);
     }
 
@@ -3420,7 +3419,6 @@ class S_ZombieFly extends en.Mob {
         schema.fieldsNames.push("linked");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.S_ZombieFly"));
         schema.fieldsNames.push("arcSkill");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
         var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(22);
         var7[0] = cast { name: "allowInAir", opt: false, type: hxbit.PropTypeDesc.PBool };
         var7[1] = cast { name: "allowSameSkillNearby", opt: false, type: hxbit.PropTypeDesc.PBool };
@@ -3480,7 +3478,7 @@ class S_ZombieFly extends en.Mob {
         var7[19] = cast { name: "sfxCharge", opt: false, type: hxbit.PropTypeDesc.PString };
         var7[20] = cast { name: "sfxHit", opt: false, type: hxbit.PropTypeDesc.PString };
         var7[21] = cast { name: "sfxRelease", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
         schema.fieldsNames.push("attach");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.FPoint"));
         schema.fieldsNames.push("wander");

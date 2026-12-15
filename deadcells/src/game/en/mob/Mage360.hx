@@ -280,8 +280,8 @@ class Mage360 extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var30: Array<String> = ["idle", "walk"];
         var var116_src = ["land"];
+        var var30: Array<String> = ["idle", "walk"];
         for (var116 in var116_src) {
             for (var119 in var30) {
                 anim.registerTransition(var116, var119, "rise", 1.0, false, null);

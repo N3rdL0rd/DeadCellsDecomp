@@ -490,7 +490,7 @@ class Stomper extends en.Mob {
         s.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        s.dynOnAttackAnim = __anon_28813;
+        s.dynOnAttackAnim = () -> {};
         s.dynOnExecute = (inf) -> {
         var var9: Float;
         var d: Float;
@@ -1944,6 +1944,4 @@ class Stomper extends en.Mob {
         }
     }
 
-    public static function __anon_28813(): Void {
-    }
 }

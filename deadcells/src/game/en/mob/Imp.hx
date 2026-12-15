@@ -61,8 +61,7 @@ class Imp extends en.Mob {
         this.spr.get_anim().registerStateAnim("Jump", 11, null, () -> this.isFalling());
         this.spr.get_anim().registerStateAnim("Run", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("Idle", 0, null, () -> true);
-        var var53: Float = Math.random() * 0.09999999999999998;
-        this.sprScaleX = this.sprScaleY = 0.9 + var53;
+        this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
         this._level.fx.dust((this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 16777215);
         this._level.fx.playAnimOld("coupDeFoutre", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 96.0, 1, 1.5, null, null);
     }

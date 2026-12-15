@@ -480,16 +480,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     });
         var anim: AnimManager = this.spr.get_anim();
-        var var28: Array<String> = ["idle"];
         var var78_src = ["standUp"];
+        var var28: Array<String> = ["idle"];
         for (var78 in var78_src) {
             for (var81 in var28) {
                 anim.registerTransition(var78, var81, "standUpIdle", 1.0, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
-        var var102: Array<String> = ["walk"];
         var var106_src = ["standUp"];
+        var var102: Array<String> = ["walk"];
         for (var106 in var106_src) {
             for (var112 in var102) {
                 anim2.registerTransition(var106, var112, "standUpWalk", 1.0, false, null);
@@ -1702,10 +1702,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atkVine.dynOnTouchEntity = __anon_29482;
+        atkVine.dynOnTouchEntity = (e) -> {};
         var inf7: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("wateringCan");
         var atkRoots: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
-        atkRoots.dynOnChargeStart = __anon_29483;
+        atkRoots.dynOnChargeStart = () -> {};
         atkRoots.dynOnAttackAnim = function() {
         var cdInst: tool.Cooldown.CdInst;
         this.gravity = 0.0;
@@ -1986,13 +1986,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atkSpore.dynOnTouchEntity = __anon_29490;
+        atkSpore.dynOnTouchEntity = (e) -> {};
         var inf9: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stomp");
         var atkStomp: tool.skill.OldMobSkill = super.createOldMobSkill(inf9);
         atkStomp.addBelowRect(5.0, 3.0, cast 0, null, false);
-        atkStomp.dynOnChargeStart = __anon_29491;
-        atkStomp.dynOnAttackAnim = __anon_29492;
-        atkStomp.dynOnChargeComplete = __anon_29493;
+        atkStomp.dynOnChargeStart = () -> {};
+        atkStomp.dynOnAttackAnim = () -> {};
+        atkStomp.dynOnChargeComplete = () -> {};
         atkStomp.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -8350,14 +8350,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("initialTimer");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(5);
-        var7[0] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[1] = cast { name: "moreSeeds", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[2] = cast { name: "sicklesOnEveryAttack", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[3] = cast { name: "spawnPitcher", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[4] = cast { name: "spawnSpiker", opt: false, type: hxbit.PropTypeDesc.PBool };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "moreSeeds", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "sicklesOnEveryAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnPitcher", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnSpiker", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.GardenerBoss.__clid);
         return schema;
     }
@@ -8578,24 +8571,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.GardenerBoss.__eclids;
-    }
-
-    public static function __anon_29482(e: Entity): Void {
-    }
-
-    public static function __anon_29483(): Void {
-    }
-
-    public static function __anon_29490(e: Entity): Void {
-    }
-
-    public static function __anon_29491(): Void {
-    }
-
-    public static function __anon_29492(): Void {
-    }
-
-    public static function __anon_29493(): Void {
     }
 
     public static function __anon_29505(): Void {

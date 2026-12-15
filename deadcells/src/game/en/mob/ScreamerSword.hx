@@ -2657,7 +2657,6 @@ class ScreamerSword extends Entity {
     public override function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("inf");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
         var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(22);
         var7[0] = cast { name: "allowInAir", opt: false, type: hxbit.PropTypeDesc.PBool };
         var7[1] = cast { name: "allowSameSkillNearby", opt: false, type: hxbit.PropTypeDesc.PBool };
@@ -2717,7 +2716,7 @@ class ScreamerSword extends Entity {
         var7[19] = cast { name: "sfxCharge", opt: false, type: hxbit.PropTypeDesc.PString };
         var7[20] = cast { name: "sfxHit", opt: false, type: hxbit.PropTypeDesc.PString };
         var7[21] = cast { name: "sfxRelease", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
         schema.fieldsNames.push("scr");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.Screamer"));
         schema.fieldsNames.push("isActivated");

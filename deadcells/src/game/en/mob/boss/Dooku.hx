@@ -1347,8 +1347,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(this.shootAngInf);
         atk5.addFrontCircle(this.shootAngInf.radius, false, null);
         atk5.dynOnChargeStart = () -> this.sayCombatTaunt();
-        atk5.dynOnCharging = __anon_29225;
-        atk5.dynOnAttackAnim = __anon_29226;
+        atk5.dynOnCharging = (r) -> {};
+        atk5.dynOnAttackAnim = () -> {};
         atk5.dynOnExecute = (__lam0: Float) -> __anon_29227(__ClosureCtx_14614.Ctx(this, atk5), __lam0);
         atk5.dynOnInterrupt = function(r: Float) {
         var propsCount: Null<Int> = this.shootAngInf.props.count;
@@ -1360,10 +1360,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk6.addFrontCircle(inf.radius, false, null);
         atk6.dynOnChargeStart = () -> this.sayCombatTaunt();
-        atk6.dynOnCharging = __anon_29232;
-        atk6.dynOnAttackAnim = __anon_29233;
+        atk6.dynOnCharging = (r) -> {};
+        atk6.dynOnAttackAnim = () -> {};
         atk6.dynOnExecute = (__lam0: Float) -> __anon_29234(__ClosureCtx_14621.Ctx(this, inf, atk6), __lam0);
-        atk6.dynOnInterrupt = __anon_29236;
+        atk6.dynOnInterrupt = (r) -> {};
         var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grab");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atk7.addFrontCircle(inf5.radius, false, cast(inf5.props.distance, Float) * this.dir);
@@ -1605,7 +1605,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        atk8.dynOnAttackAnim = __anon_29245;
+        atk8.dynOnAttackAnim = () -> {};
         atk8.dynOnChargeComplete = () -> __anon_29246(__ClosureCtx_14621.Ctx(this, inf6, atk8));
         var var46: ((Float) -> Int) = (this_) -> {
         var var6: Float;
@@ -3318,17 +3318,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("forcedNextAttack");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.DookuAction"));
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(8);
-        var7[0] = cast { name: "batSpeedMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[1] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[2] = cast { name: "fireBallAdditionalDelay", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[3] = cast { name: "lockMul", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[4] = cast { name: "magmaBallCd", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[5] = cast { name: "magmaBallDelay", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[6] = cast { name: "magmaBallSpeed", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[7] = cast { name: "projectileTags", opt: false, type: hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "batSpeedMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "fireBallAdditionalDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "lockMul", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallCd", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallDelay", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "magmaBallSpeed", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "projectileTags", opt: false, type: hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PInt : Dynamic)) }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Dooku.__clid);
         return schema;
     }
@@ -3916,12 +3906,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; })._level.fx.playDookuAnim((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).sbDookuFx, "fxDookuTp", ((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).yr) * 24.0, (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).dir, false, 90, 1.0, (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).getCastSpeed());
     }
 
-    public static function __anon_29225(r: Float): Void {
-    }
-
-    public static function __anon_29226(): Void {
-    }
-
     public static function __anon_29227(arg0: __ClosureCtx_14614, atk: Float): Void {
         var delayer2: Delayer;
         var var50: String;
@@ -3997,12 +3981,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }, cast((switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).shootAngInf.props.delay, Float) * (cast((switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).shootAngInf.props.count, Int) + 3));
     }
 
-    public static function __anon_29232(r: Float): Void {
-    }
-
-    public static function __anon_29233(): Void {
-    }
-
     public static function __anon_29234(arg0: __ClosureCtx_14621, inf: Float): Void {
         var var20: Float;
         var var44: Int;
@@ -4042,9 +4020,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).resetAndWait((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).lockAiAfter);
     }
 
-    public static function __anon_29236(r: Float): Void {
-    }
-
     public static function __anon_29241(arg0: __ClosureCtx_14637): Int {
         var var28: (Void -> Float);
         var var30: ((Float) -> Void);
@@ -4071,9 +4046,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var32: Array<Int> = (switch (arg0) { case __ClosureCtx_14637.Ctx(_, _, __param): __param; });
         var32[0] = 0;
         return 0;
-    }
-
-    public static function __anon_29245(): Void {
     }
 
     public static function __anon_29246(arg0: __ClosureCtx_14621): Void {

@@ -219,9 +219,9 @@ class U28_Steal extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("frisk", 3, 0.8 + Math.random() * 0.3999999999999999, () -> this.onGoldPile);
-        this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.cd.fastCheck.exists(1744830464) && this.dx != 0.0);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.cd.fastCheck.exists(1744830464) && this.dx != 0.0, true);
+        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null, true);
+        this.spr.get_anim().registerStateAnim("idle", 0, null, null, true);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("frisk", "idle", "friskIdle", null, null, null);

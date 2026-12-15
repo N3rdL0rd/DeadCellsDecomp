@@ -200,8 +200,8 @@ class Arbiter extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var29: Array<String> = ["idle", "walk"];
         var var93_src = ["land"];
+        var var29: Array<String> = ["idle", "walk"];
         for (var93 in var93_src) {
             for (var96 in var29) {
                 anim.registerTransition(var93, var96, "rise", 1.0, false, null);
@@ -248,7 +248,7 @@ class Arbiter extends en.Mob {
         var shootId: Array<Int> = [0];
         var angDelta: Array<Float> = [0.0];
         var baseAng: Array<Null<Float>> = [null];
-        var baseDir: Array<Int> = [this.dir];
+        var baseDir: hl.NativeArray<Int> = cast [this.dir];
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot0");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
@@ -334,7 +334,7 @@ class Arbiter extends en.Mob {
         var var162: Array<Null<Float>> = baseAng;
         var162[0] = var21;
         var aTarget3: Entity = this.aTarget;
-        var var32: Array<Int> = baseDir;
+        var var32: hl.NativeArray<Int> = baseDir;
         if (aTarget3 == null) {
             var169 = this.dir;
         } else {
@@ -390,7 +390,7 @@ class Arbiter extends en.Mob {
         this.setAffectS(16, 1.0);
         return;
     };
-        atk.dynOnCharging = __anon_27328;
+        atk.dynOnCharging = (r) -> {};
         atk.dynOnAttackAnim = () -> {
         var var23: String;
         var var10: Float = cast(baseAng[0], Float);
@@ -1410,9 +1410,6 @@ class Arbiter extends en.Mob {
             __ctx.inPos += 4;
         }
         this.vShootDir = var14;
-    }
-
-    public static function __anon_27328(r: Float): Void {
     }
 
     public static function __anon_27331(shootId: __ClosureCtx_12192, baseAng: Float): Void {

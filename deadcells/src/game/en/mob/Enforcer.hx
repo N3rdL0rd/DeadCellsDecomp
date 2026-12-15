@@ -363,8 +363,8 @@ class Enforcer extends en.Mob {
         this.spr.get_anim().registerStateAnim("run", 2, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
-        var var28: Array<String> = ["idleSHIELD", "walkSHIELD"];
         var var125_src = ["landSHIELD"];
+        var var28: Array<String> = ["idleSHIELD", "walkSHIELD"];
         for (var125 in var125_src) {
             for (var128 in var28) {
                 anim.registerTransition(var125, var128, "riseSHIELD", 1.0, false, null);
@@ -372,8 +372,8 @@ class Enforcer extends en.Mob {
         }
         this.spr.get_anim().registerTransition("stunSHIELD", "idleSHIELD", "stunIdleSHIELD", null, null, null);
         var anim2: AnimManager = this.spr.get_anim();
-        var var158: Array<String> = ["idle", "walk"];
         var var162_src = ["land"];
+        var var158: Array<String> = ["idle", "walk"];
         for (var162 in var162_src) {
             for (var168 in var158) {
                 anim2.registerTransition(var162, var168, "rise", 1.0, false, null);
@@ -381,16 +381,16 @@ class Enforcer extends en.Mob {
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var anim3: AnimManager = this.spr.get_anim();
-        var var200: Array<String> = ["loadAtkASHIELD"];
         var var204_src = ["idleSHIELD", "walkSHIELD"];
+        var var200: Array<String> = ["loadAtkASHIELD"];
         for (var204 in var204_src) {
             for (var210 in var200) {
                 anim3.registerTransition(var204, var210, "idleLoadAtkASHIELD", 1.0, false, null);
             }
         }
         var anim4: AnimManager = this.spr.get_anim();
-        var var234: Array<String> = ["loadAtkB"];
         var var238_src = ["idleSHIELD", "walkSHIELD"];
+        var var234: Array<String> = ["loadAtkB"];
         for (var238 in var238_src) {
             for (var244 in var234) {
                 anim4.registerTransition(var238, var244, "idleLoadAtkB", 1.0, false, null);

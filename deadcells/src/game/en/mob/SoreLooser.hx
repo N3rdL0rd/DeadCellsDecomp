@@ -205,8 +205,7 @@ class SoreLooser extends en.Mob {
         this.spr.get_anim().registerTransition("land", "walk", "rise", null, null, null);
         this.spr.get_anim().registerTransition("land", "run", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var var108: Float = Math.random() * 0.09999999999999998;
-        this.sprScaleX = this.sprScaleY = 0.9 + var108;
+        this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
         this.runFx = new HSprite(Assets.fxEnemy, "fxSoreLooserRun", this.spr);
         var runFxPivot: SpritePivot = this.runFx.pivot;
         runFxPivot.centerFactorX = 0.5;

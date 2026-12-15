@@ -199,15 +199,15 @@ class Ninja extends en.Mob {
         this.spr.get_anim().registerStateAnim("run", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim5: AnimManager = this.spr.get_anim();
-        var var30: Array<String> = ["idle"];
         var var104_src = ["land"];
+        var var30: Array<String> = ["idle"];
         for (var104 in var104_src) {
             for (var108 in var30) {
                 anim5.registerTransition(var104, var108, "rise", 1.0, false, null);
             }
         }
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().onEnterFrame = function(f: Int) {
+        anim5.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        anim5.onEnterFrame = function(f: Int) {
         var fx2: Fx;
         var anim2: AnimManager;
         var var20: Null<Float>;
@@ -249,8 +249,7 @@ class Ninja extends en.Mob {
             }
         }
     };
-        var var126: Float = Math.random() * 0.09999999999999998;
-        this.sprScaleX = this.sprScaleY = 0.9 + var126;
+        this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }
 
     public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {

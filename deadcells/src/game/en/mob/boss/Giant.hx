@@ -4563,12 +4563,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         schema.fieldsNames.push("forcedNextAttack");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.giant.GHAction"));
         schema.fieldsNames.push("bossRushModifiers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
-        var7[0] = cast { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[1] = cast { name: "idleTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[2] = cast { name: "onLevelUpLockTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "idleTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "onLevelUpLockTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Giant.__clid);
         return schema;
     }
