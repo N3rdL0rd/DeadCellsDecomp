@@ -44,10 +44,7 @@ class Cinematic {
     }
 
     public function __addParallel(cb: (Void -> Void), t: Int, signal: String): Void {
-        var queues2: Array<Dynamic> = this.queues;
-        var var7: hl.NativeArray<{ var f: (Void -> Void); var s: String; var t: Float; }> = new hl.NativeArray<{ var f: (Void -> Void); var s: String; var t: Float; }>(1);
-        var7[0] = cast { f: cb, t: this.fps * t / 1000.0, s: null };
-        queues2.push(cast hl.types.ArrayObj.alloc(var7));
+        this.queues.push([{ f: cb, t: this.fps * t / 1000.0, s: null }]);
     }
 
     public function __add(cb: (Void -> Void), t: Int, signal: String): Void {

@@ -10,181 +10,6 @@ import level.ZDoorContentClue as Pkg_level_ZDoorContentClue;
 import level.ZDoorType as Pkg_level_ZDoorType;
 
 class Hxbit_PropTypeDesc {
-    public static function doUnserialize(ctx: hxbit.Serializer): hxbit.PropTypeDesc {
-        var _name: String;
-        var __e: hxbit.PropTypeDesc;
-        var _fields: Array<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>;
-        var var95: Int;
-        var ctxInput5: haxe.io.Bytes;
-        var ctxInPos2: Int;
-        var var22: Int;
-        var var98: Int;
-        var e0: { var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; };
-        var var106: Int;
-        var var107: hxbit.PropTypeDesc;
-        var var108: String;
-        var ctxInput6: haxe.io.Bytes;
-        var ctxInPos6: Int;
-        var var114: Int;
-        var var116: Int;
-        var var14: String;
-        var ctxInput7: haxe.io.Bytes;
-        var ctxInPos7: Int;
-        var var132: Int;
-        var get2: Int;
-        var _t: hxbit.PropTypeDesc;
-        var ctxInput: haxe.io.Bytes = ctx.input;
-        var ctxInPos: Int = ctx.inPos;
-        var var3: Int = ctxInPos;
-        ctx.inPos = ctxInPos + 1;
-        var b: Int = ctxInput.get(ctxInPos);
-        if (b == 0) {
-            return null;
-        }
-        switch (b) {
-            case 1:
-                return hxbit.PropTypeDesc.PInt;
-            case 2:
-                return hxbit.PropTypeDesc.PFloat;
-            case 3:
-                return hxbit.PropTypeDesc.PBool;
-            case 4:
-                return hxbit.PropTypeDesc.PString;
-            case 5:
-                return hxbit.PropTypeDesc.PBytes;
-            case 6:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var39: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                var var41: Int = ctxInput2.get(ctxInPos3);
-                if (var41 == 128) {
-                    var41 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var41 == 0) {
-                    _name = null;
-                } else {
-                    _name = ctx.input.getString(ctx.inPos, var41 - 1, null);
-                    ctx.inPos += var41 - 1;
-                }
-                return hxbit.PropTypeDesc.PSerializable(_name);
-            case 7:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var57: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                var var59: Int = ctxInput3.get(ctxInPos4);
-                if (var59 == 128) {
-                    var59 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var59 == 0) {
-                    _name = null;
-                } else {
-                    _name = ctx.input.getString(ctx.inPos, var59 - 1, null);
-                    ctx.inPos += var59 - 1;
-                }
-                return hxbit.PropTypeDesc.PEnum(_name);
-            case 8:
-                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                var _k: hxbit.PropTypeDesc = __e;
-                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                var _v: hxbit.PropTypeDesc = __e;
-                return hxbit.PropTypeDesc.PMap((_k : Dynamic), (__e : Dynamic));
-            case 9:
-                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                return hxbit.PropTypeDesc.PArray((__e : Dynamic));
-            case 10:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var80: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                var var82: Int = ctxInput4.get(ctxInPos5);
-                if (var82 == 128) {
-                    var82 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var82 == 0) {
-                    _fields = null;
-                } else {
-                    _fields = ([] : Array<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>);
-                    var95 = var82 - 1;
-                    for (var20 in 0...var95) {
-                        ctxInput5 = ctx.input;
-                        ctxInPos2 = ctx.inPos;
-                        var22 = ctxInPos2;
-                        ctx.inPos = ctxInPos2 + 1;
-                        var98 = ctxInput5.get(ctxInPos2);
-                        if (var98 == 128) {
-                            var98 = ctx.input.getInt32(ctx.inPos);
-                            ctx.inPos += 4;
-                        }
-                        if (var98 == 0) {
-                            e0 = null;
-                        } else {
-                            var106 = var98 - 1;
-                            var107 = null;
-                            var108 = null;
-                            if (var106 & 1 != 0) {
-                                ctxInput6 = ctx.input;
-                                ctxInPos6 = ctx.inPos;
-                                var114 = ctxInPos6;
-                                ctx.inPos = ctxInPos6 + 1;
-                                var116 = ctxInput6.get(ctxInPos6);
-                                if (var116 == 128) {
-                                    var116 = ctx.input.getInt32(ctx.inPos);
-                                    ctx.inPos += 4;
-                                }
-                                if (var116 == 0) {
-                                    var14 = null;
-                                } else {
-                                    var14 = ctx.input.getString(ctx.inPos, var116 - 1, null);
-                                    ctx.inPos += var116 - 1;
-                                }
-                                var108 = var14;
-                            }
-                            ctxInput7 = ctx.input;
-                            ctxInPos7 = ctx.inPos;
-                            var132 = ctxInPos7;
-                            ctx.inPos = ctxInPos7 + 1;
-                            get2 = ctxInput7.get(ctxInPos7);
-                            if (var106 & 2 != 0) {
-                                var107 = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                            }
-                            e0 = { name: var108, opt: get2 != 0, type: var107 };
-                        }
-                        _fields[var20] = e0;
-                    }
-                }
-                return hxbit.PropTypeDesc.PObj(_fields);
-            case 11:
-                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                return hxbit.PropTypeDesc.PAlias((__e : Dynamic));
-            case 12:
-                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                return hxbit.PropTypeDesc.PVector((__e : Dynamic));
-            case 13:
-                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                _t = __e;
-                return hxbit.PropTypeDesc.PNull((__e : Dynamic));
-            case 14:
-                return hxbit.PropTypeDesc.PUnknown;
-            case 15:
-                return hxbit.PropTypeDesc.PDynamic;
-            case 16:
-                return hxbit.PropTypeDesc.PInt64;
-            case 17:
-                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
-                _t = __e;
-                return hxbit.PropTypeDesc.PFlags((__e : Dynamic));
-            case 18:
-                return hxbit.PropTypeDesc.PStruct;
-            default:
-                throw "Invalid enum index " + b;
-        }
-    }
-
     public static function doSerialize(ctx: hxbit.Serializer, v: hxbit.PropTypeDesc): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -722,10 +547,30 @@ class Hxbit_PropTypeDesc {
             }
         }
     }
-}
 
-class Achievement_ID {
-    public static function doUnserialize(ctx: hxbit.Serializer): std.Achievement_ID {
+    public static function doUnserialize(ctx: hxbit.Serializer): hxbit.PropTypeDesc {
+        var _name: String;
+        var __e: hxbit.PropTypeDesc;
+        var _fields: Array<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>;
+        var var95: Int;
+        var ctxInput5: haxe.io.Bytes;
+        var ctxInPos2: Int;
+        var var22: Int;
+        var var98: Int;
+        var e0: { var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; };
+        var var106: Int;
+        var var107: hxbit.PropTypeDesc;
+        var var108: String;
+        var ctxInput6: haxe.io.Bytes;
+        var ctxInPos6: Int;
+        var var114: Int;
+        var var116: Int;
+        var var14: String;
+        var ctxInput7: haxe.io.Bytes;
+        var ctxInPos7: Int;
+        var var132: Int;
+        var get2: Int;
+        var _t: hxbit.PropTypeDesc;
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -736,222 +581,150 @@ class Achievement_ID {
         }
         switch (b) {
             case 1:
-                return std.Achievement_ID.BIOME_REACHED_COURTYARD;
+                return hxbit.PropTypeDesc.PInt;
             case 2:
-                return std.Achievement_ID.BIOME_REACHED_PRISONROOF;
+                return hxbit.PropTypeDesc.PFloat;
             case 3:
-                return std.Achievement_ID.BIOME_REACHED_BRIDGE;
+                return hxbit.PropTypeDesc.PBool;
             case 4:
-                return std.Achievement_ID.BIOME_REACHED_OSSUARY;
+                return hxbit.PropTypeDesc.PString;
             case 5:
-                return std.Achievement_ID.BIOME_REACHED_PRISONDEPTH;
+                return hxbit.PropTypeDesc.PBytes;
             case 6:
-                return std.Achievement_ID.BIOME_REACHED_SEWERS;
+                var ctxInput2: haxe.io.Bytes = ctx.input;
+                var ctxInPos3: Int = ctx.inPos;
+                var var39: Int = ctxInPos3;
+                ctx.inPos = ctxInPos3 + 1;
+                var var41: Int = ctxInput2.get(ctxInPos3);
+                if (var41 == 128) {
+                    var41 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var41 == 0) {
+                    _name = null;
+                } else {
+                    _name = ctx.input.getString(ctx.inPos, var41 - 1, null);
+                    ctx.inPos += var41 - 1;
+                }
+                return hxbit.PropTypeDesc.PSerializable(_name);
             case 7:
-                return std.Achievement_ID.BIOME_REACHED_SEWERSDEPTH;
+                var ctxInput3: haxe.io.Bytes = ctx.input;
+                var ctxInPos4: Int = ctx.inPos;
+                var var57: Int = ctxInPos4;
+                ctx.inPos = ctxInPos4 + 1;
+                var var59: Int = ctxInput3.get(ctxInPos4);
+                if (var59 == 128) {
+                    var59 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var59 == 0) {
+                    _name = null;
+                } else {
+                    _name = ctx.input.getString(ctx.inPos, var59 - 1, null);
+                    ctx.inPos += var59 - 1;
+                }
+                return hxbit.PropTypeDesc.PEnum(_name);
             case 8:
-                return std.Achievement_ID.BIOME_REACHED_STILTVILLAGE;
+                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                var _k: hxbit.PropTypeDesc = __e;
+                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                var _v: hxbit.PropTypeDesc = __e;
+                return hxbit.PropTypeDesc.PMap((_k : Dynamic), (__e : Dynamic));
             case 9:
-                return std.Achievement_ID.BIOME_REACHED_CEMETERY;
+                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                return hxbit.PropTypeDesc.PArray((__e : Dynamic));
             case 10:
-                return std.Achievement_ID.BIOME_REACHED_CRYPT;
+                var ctxInput4: haxe.io.Bytes = ctx.input;
+                var ctxInPos5: Int = ctx.inPos;
+                var var80: Int = ctxInPos5;
+                ctx.inPos = ctxInPos5 + 1;
+                var var82: Int = ctxInput4.get(ctxInPos5);
+                if (var82 == 128) {
+                    var82 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var82 == 0) {
+                    _fields = null;
+                } else {
+                    _fields = ([] : Array<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>);
+                    var95 = var82 - 1;
+                    for (var20 in 0...var95) {
+                        ctxInput5 = ctx.input;
+                        ctxInPos2 = ctx.inPos;
+                        var22 = ctxInPos2;
+                        ctx.inPos = ctxInPos2 + 1;
+                        var98 = ctxInput5.get(ctxInPos2);
+                        if (var98 == 128) {
+                            var98 = ctx.input.getInt32(ctx.inPos);
+                            ctx.inPos += 4;
+                        }
+                        if (var98 == 0) {
+                            e0 = null;
+                        } else {
+                            var106 = var98 - 1;
+                            var107 = null;
+                            var108 = null;
+                            if (var106 & 1 != 0) {
+                                ctxInput6 = ctx.input;
+                                ctxInPos6 = ctx.inPos;
+                                var114 = ctxInPos6;
+                                ctx.inPos = ctxInPos6 + 1;
+                                var116 = ctxInput6.get(ctxInPos6);
+                                if (var116 == 128) {
+                                    var116 = ctx.input.getInt32(ctx.inPos);
+                                    ctx.inPos += 4;
+                                }
+                                if (var116 == 0) {
+                                    var14 = null;
+                                } else {
+                                    var14 = ctx.input.getString(ctx.inPos, var116 - 1, null);
+                                    ctx.inPos += var116 - 1;
+                                }
+                                var108 = var14;
+                            }
+                            ctxInput7 = ctx.input;
+                            ctxInPos7 = ctx.inPos;
+                            var132 = ctxInPos7;
+                            ctx.inPos = ctxInPos7 + 1;
+                            get2 = ctxInput7.get(ctxInPos7);
+                            if (var106 & 2 != 0) {
+                                var107 = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                            }
+                            e0 = { name: var108, opt: get2 != 0, type: var107 };
+                        }
+                        _fields[var20] = e0;
+                    }
+                }
+                return hxbit.PropTypeDesc.PObj(_fields);
             case 11:
-                return std.Achievement_ID.BIOME_REACHED_CLOCKTOWER;
+                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                return hxbit.PropTypeDesc.PAlias((__e : Dynamic));
             case 12:
-                return std.Achievement_ID.BIOME_REACHED_TOPCLOCKTOWER;
+                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                return hxbit.PropTypeDesc.PVector((__e : Dynamic));
             case 13:
-                return std.Achievement_ID.BIOME_REACHED_ANCIENTTEMPLE;
+                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                _t = __e;
+                return hxbit.PropTypeDesc.PNull((__e : Dynamic));
             case 14:
-                return std.Achievement_ID.BIOME_REACHED_CASTLE;
+                return hxbit.PropTypeDesc.PUnknown;
             case 15:
-                return std.Achievement_ID.BIOME_REACHED_THRONE;
+                return hxbit.PropTypeDesc.PDynamic;
             case 16:
-                return std.Achievement_ID.EXPLO_GETRUNE_VINE;
+                return hxbit.PropTypeDesc.PInt64;
             case 17:
-                return std.Achievement_ID.EXPLO_GETRUNE_SCORING;
+                __e = hxbit.enumSer.Macros.Hxbit_PropTypeDesc.doUnserialize(ctx);
+                _t = __e;
+                return hxbit.PropTypeDesc.PFlags((__e : Dynamic));
             case 18:
-                return std.Achievement_ID.EXPLO_GETRUNE_TELEPORT;
-            case 19:
-                return std.Achievement_ID.EXPLO_GETRUNE_BREAKGROUND;
-            case 20:
-                return std.Achievement_ID.EXPLO_GETRUNE_WALLGRAB;
-            case 21:
-                return std.Achievement_ID.EXPLO_FIRST_TIMEDDOOR;
-            case 22:
-                return std.Achievement_ID.EXPLO_FIRST_RIFTCHALLENGE;
-            case 23:
-                return std.Achievement_ID.EXPLO_FIRST_SECRETZONE;
-            case 24:
-                return std.Achievement_ID.FEAT_KILLWITH_ELEVATOR;
-            case 25:
-                return std.Achievement_ID.FEAT_KILLYOURSELF_ELEVATOR;
-            case 26:
-                return std.Achievement_ID.FEAT_KILLYOURSELF_NOPE;
-            case 27:
-                return std.Achievement_ID.FEAT_DEATH_LOST_100_CELLS;
-            case 28:
-                return std.Achievement_ID.FEAT_DIVE_SPIKES;
-            case 29:
-                return std.Achievement_ID.FEAT_ENDGAME_STARTWEAPON;
-            case 30:
-                return std.Achievement_ID.FEAT_SURVIVE_CURSE;
-            case 31:
-                return std.Achievement_ID.FEAT_COMPLETE_1_DAILYRUN;
-            case 32:
-                return std.Achievement_ID.FIGHT_BEAT_100_ELITES;
-            case 33:
-                return std.Achievement_ID.FIGHT_BEAT_BEHEMOTH;
-            case 34:
-                return std.Achievement_ID.FIGHT_BEAT_BEHOLDER;
-            case 35:
-                return std.Achievement_ID.FIGHT_BEAT_BERSERK;
-            case 36:
-                return std.Achievement_ID.FIGHT_BEAT_KINGSHAND;
-            case 37:
-                return std.Achievement_ID.FIGHT_BEAT_BEHEMOTH_NODAMAGE;
-            case 38:
-                return std.Achievement_ID.FIGHT_BEAT_BEHOLDER_NODAMAGE;
-            case 39:
-                return std.Achievement_ID.FIGHT_BEAT_BERSERK_NODAMAGE;
-            case 40:
-                return std.Achievement_ID.FIGHT_BEAT_KINGSHAND_NODAMAGE;
-            case 41:
-                return std.Achievement_ID.EQUIP_UNLOCK_10_WEAPONS;
-            case 42:
-                return std.Achievement_ID.EQUIP_UNLOCK_10_ACTIVES;
-            case 43:
-                return std.Achievement_ID.EQUIP_ENDGAME_YOLO;
-            case 44:
-                return std.Achievement_ID.EQUIP_ENDGAME_CURSEDSWORD;
-            case 45:
-                return std.Achievement_ID.EXPLO_GETBOSSRUNE_FIRST;
-            case 46:
-                return std.Achievement_ID.EXPLO_GETBOSSRUNE_SECOND;
-            case 47:
-                return std.Achievement_ID.EXPLO_GETBOSSRUNE_THIRD;
-            case 48:
-                return std.Achievement_ID.EXPLO_GETBOSSRUNE_FOURTH;
-            case 49:
-                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_1;
-            case 50:
-                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_2;
-            case 51:
-                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_3;
-            case 52:
-                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_4;
-            case 53:
-                return std.Achievement_ID.BIOME_REACHED_BEHOLDERPIT;
-            case 54:
-                return std.Achievement_ID.EXPLO_GETBOSSRUNE_FIFTH;
-            case 55:
-                return std.Achievement_ID.FIGHT_BEAT_GIANT;
-            case 56:
-                return std.Achievement_ID.FIGHT_BEAT_COLLECTOR;
-            case 57:
-                return std.Achievement_ID.BIOME_REACHED_CAVERN;
-            case 58:
-                return std.Achievement_ID.BIOME_REACHED_ASTROLAB;
-            case 59:
-                return std.Achievement_ID.BIOME_REACHED_GIANT;
-            case 60:
-                return std.Achievement_ID.BIOME_REACHED_OBSERVATORY;
-            case 61:
-                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_5;
-            case 62:
-                return std.Achievement_ID.FIGHT_BEAT_GIANT_NODAMAGE;
-            case 63:
-                return std.Achievement_ID.FIGHT_BEAT_COLLECTOR_NODAMAGE;
-            case 64:
-                return std.Achievement_ID.FIGHT_BEAT_MAMATICK;
-            case 65:
-                return std.Achievement_ID.FIGHT_BEAT_MAMATICK_NODAMAGE;
-            case 66:
-                return std.Achievement_ID.FEAT_ENDGAME_NOKILL_MUSHROOM_BOI;
-            case 67:
-                return std.Achievement_ID.FEAT_EXPLODE_MUSHROOM_BOI;
-            case 68:
-                return std.Achievement_ID.FEAT_SACRIFICE_MUSHROOM_BOI;
-            case 69:
-                return std.Achievement_ID.FEAT_PRISON_NOBREAK_DOOR;
-            case 70:
-                return std.Achievement_ID.BIOME_REACHED_GREENHOUSE;
-            case 71:
-                return std.Achievement_ID.BIOME_REACHED_SWAMP;
-            case 72:
-                return std.Achievement_ID.BIOME_REACHED_SWAMPHEART;
-            case 73:
-                return std.Achievement_ID.BIOME_REACHED_PRISONCORRUPT;
-            case 74:
-                return std.Achievement_ID.BIOME_REACHED_DISTILLERY;
-            case 75:
-                return std.Achievement_ID.FEAT_FINISHLEVEL_NOLAUNCHER;
-            case 76:
-                return std.Achievement_ID.FEAT_KILLWITH_BARREL;
-            case 77:
-                return std.Achievement_ID.BIOME_REACHED_GARDENER;
-            case 78:
-                return std.Achievement_ID.BIOME_REACHED_CLIFF;
-            case 79:
-                return std.Achievement_ID.BIOME_REACHED_TUMULUS;
-            case 80:
-                return std.Achievement_ID.FIGHT_BEAT_GARDENER_NOBOUNCE;
-            case 81:
-                return std.Achievement_ID.FIGHT_BEAT_GARDENER;
-            case 82:
-                return std.Achievement_ID.FIGHT_BEAT_GARDENER_NODAMAGE;
-            case 83:
-                return std.Achievement_ID.FEAT_NECROMANT_REVIVE_3_MOBS;
-            case 84:
-                return std.Achievement_ID.FEAT_FLYINGSWORD_JEALOUSY;
-            case 85:
-                return std.Achievement_ID.FEAT_LIGHTNING_WATER_KILL;
-            case 86:
-                return std.Achievement_ID.FEAT_COMBO_SICKLES;
-            case 87:
-                return std.Achievement_ID.FEAT_PENDULO_TRAP_KILL;
-            case 88:
-                return std.Achievement_ID.FEAT_COSTUME_REQUIRED;
-            case 89:
-                return std.Achievement_ID.BIOME_REACHED_SHIPWRECK;
-            case 90:
-                return std.Achievement_ID.BIOME_REACHED_LIGHTHOUSE;
-            case 91:
-                return std.Achievement_ID.BIOME_REACHED_QUEENARENA;
-            case 92:
-                return std.Achievement_ID.FIGHT_BEAT_QUEEN;
-            case 93:
-                return std.Achievement_ID.FIGHT_BEAT_QUEEN_NODAMAGE;
-            case 94:
-                return std.Achievement_ID.FIGHT_BEAT_QUEEN_FALL;
-            case 95:
-                return std.Achievement_ID.FIGHT_BEAT_QUEEN_CARDS;
-            case 96:
-                return std.Achievement_ID.FIGHT_BEAT_QUEEN_COSTUME;
-            case 97:
-                return std.Achievement_ID.FEAT_STAPHY_EVOLVE;
-            case 98:
-                return std.Achievement_ID.FEAT_KILL_PIRATE_CANNON;
-            case 99:
-                return std.Achievement_ID.FEAT_WRECKINGBALL_STRIKE;
-            case 100:
-                return std.Achievement_ID.FEAT_HANDHOOK_SPIKES;
-            case 101:
-                return std.Achievement_ID.FEAT_SHARK_WATER;
-            case 102:
-                return std.Achievement_ID.FEAT_SERVANT_COSTUME;
-            case 103:
-                return std.Achievement_ID.FEAT_TWO_PETS;
-            case 104:
-                return std.Achievement_ID.FEAT_STAPHY_KILL_STAPHY;
-            case 105:
-                return std.Achievement_ID.FIGHT_BEAT_AMAZONS;
-            case 106:
-                return std.Achievement_ID.FIGHT_BEAT_AMAZONS_NODAMAGE;
+                return hxbit.PropTypeDesc.PStruct;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Achievement_ID {
     public static function doSerialize(ctx: hxbit.Serializer, v: std.Achievement_ID): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -2239,10 +2012,8 @@ class Achievement_ID {
             }
         }
     }
-}
 
-class Achievements_EAchievement {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_achievements_EAchievement {
+    public static function doUnserialize(ctx: hxbit.Serializer): std.Achievement_ID {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -2253,254 +2024,224 @@ class Achievements_EAchievement {
         }
         switch (b) {
             case 1:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_COURTYARD;
+                return std.Achievement_ID.BIOME_REACHED_COURTYARD;
             case 2:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_PRISONROOF;
+                return std.Achievement_ID.BIOME_REACHED_PRISONROOF;
             case 3:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_BRIDGE;
+                return std.Achievement_ID.BIOME_REACHED_BRIDGE;
             case 4:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_OSSUARY;
+                return std.Achievement_ID.BIOME_REACHED_OSSUARY;
             case 5:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_PRISONDEPTH;
+                return std.Achievement_ID.BIOME_REACHED_PRISONDEPTH;
             case 6:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_SEWERS;
+                return std.Achievement_ID.BIOME_REACHED_SEWERS;
             case 7:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_SEWERSDEPTH;
+                return std.Achievement_ID.BIOME_REACHED_SEWERSDEPTH;
             case 8:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_STILTVILLAGE;
+                return std.Achievement_ID.BIOME_REACHED_STILTVILLAGE;
             case 9:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_CEMETERY;
+                return std.Achievement_ID.BIOME_REACHED_CEMETERY;
             case 10:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_CRYPT;
+                return std.Achievement_ID.BIOME_REACHED_CRYPT;
             case 11:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_CLOCKTOWER;
+                return std.Achievement_ID.BIOME_REACHED_CLOCKTOWER;
             case 12:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_TOPCLOCKTOWER;
+                return std.Achievement_ID.BIOME_REACHED_TOPCLOCKTOWER;
             case 13:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_ANCIENTTEMPLE;
+                return std.Achievement_ID.BIOME_REACHED_ANCIENTTEMPLE;
             case 14:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_CASTLE;
+                return std.Achievement_ID.BIOME_REACHED_CASTLE;
             case 15:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_THRONE;
+                return std.Achievement_ID.BIOME_REACHED_THRONE;
             case 16:
-                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_VINE;
+                return std.Achievement_ID.EXPLO_GETRUNE_VINE;
             case 17:
-                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_SCORING;
+                return std.Achievement_ID.EXPLO_GETRUNE_SCORING;
             case 18:
-                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_TELEPORT;
+                return std.Achievement_ID.EXPLO_GETRUNE_TELEPORT;
             case 19:
-                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_BREAKGROUND;
+                return std.Achievement_ID.EXPLO_GETRUNE_BREAKGROUND;
             case 20:
-                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_WALLGRAB;
+                return std.Achievement_ID.EXPLO_GETRUNE_WALLGRAB;
             case 21:
-                return Pkg_achievements_EAchievement.EXPLO_FIRST_TIMEDDOOR;
+                return std.Achievement_ID.EXPLO_FIRST_TIMEDDOOR;
             case 22:
-                return Pkg_achievements_EAchievement.EXPLO_FIRST_RIFTCHALLENGE;
+                return std.Achievement_ID.EXPLO_FIRST_RIFTCHALLENGE;
             case 23:
-                return Pkg_achievements_EAchievement.EXPLO_FIRST_SECRETZONE;
+                return std.Achievement_ID.EXPLO_FIRST_SECRETZONE;
             case 24:
-                return Pkg_achievements_EAchievement.FEAT_KILLWITH_ELEVATOR;
+                return std.Achievement_ID.FEAT_KILLWITH_ELEVATOR;
             case 25:
-                return Pkg_achievements_EAchievement.FEAT_KILLYOURSELF_ELEVATOR;
+                return std.Achievement_ID.FEAT_KILLYOURSELF_ELEVATOR;
             case 26:
-                return Pkg_achievements_EAchievement.FEAT_KILLYOURSELF_NOPE;
+                return std.Achievement_ID.FEAT_KILLYOURSELF_NOPE;
             case 27:
-                return Pkg_achievements_EAchievement.FEAT_DEATH_LOST_100_CELLS;
+                return std.Achievement_ID.FEAT_DEATH_LOST_100_CELLS;
             case 28:
-                return Pkg_achievements_EAchievement.FEAT_DIVE_SPIKES;
+                return std.Achievement_ID.FEAT_DIVE_SPIKES;
             case 29:
-                return Pkg_achievements_EAchievement.FEAT_ENDGAME_STARTWEAPON;
+                return std.Achievement_ID.FEAT_ENDGAME_STARTWEAPON;
             case 30:
-                return Pkg_achievements_EAchievement.FEAT_SURVIVE_CURSE;
+                return std.Achievement_ID.FEAT_SURVIVE_CURSE;
             case 31:
-                return Pkg_achievements_EAchievement.FEAT_COMPLETE_1_DAILYRUN;
+                return std.Achievement_ID.FEAT_COMPLETE_1_DAILYRUN;
             case 32:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_100_ELITES;
+                return std.Achievement_ID.FIGHT_BEAT_100_ELITES;
             case 33:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHEMOTH;
+                return std.Achievement_ID.FIGHT_BEAT_BEHEMOTH;
             case 34:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHOLDER;
+                return std.Achievement_ID.FIGHT_BEAT_BEHOLDER;
             case 35:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_BERSERK;
+                return std.Achievement_ID.FIGHT_BEAT_BERSERK;
             case 36:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_KINGSHAND;
+                return std.Achievement_ID.FIGHT_BEAT_KINGSHAND;
             case 37:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHEMOTH_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_BEHEMOTH_NODAMAGE;
             case 38:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHOLDER_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_BEHOLDER_NODAMAGE;
             case 39:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_BERSERK_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_BERSERK_NODAMAGE;
             case 40:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_KINGSHAND_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_KINGSHAND_NODAMAGE;
             case 41:
-                return Pkg_achievements_EAchievement.EQUIP_UNLOCK_10_WEAPONS;
+                return std.Achievement_ID.EQUIP_UNLOCK_10_WEAPONS;
             case 42:
-                return Pkg_achievements_EAchievement.EQUIP_UNLOCK_10_ACTIVES;
+                return std.Achievement_ID.EQUIP_UNLOCK_10_ACTIVES;
             case 43:
-                return Pkg_achievements_EAchievement.EQUIP_ENDGAME_YOLO;
+                return std.Achievement_ID.EQUIP_ENDGAME_YOLO;
             case 44:
-                return Pkg_achievements_EAchievement.EQUIP_ENDGAME_CURSEDSWORD;
+                return std.Achievement_ID.EQUIP_ENDGAME_CURSEDSWORD;
             case 45:
-                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_FIRST;
+                return std.Achievement_ID.EXPLO_GETBOSSRUNE_FIRST;
             case 46:
-                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_SECOND;
+                return std.Achievement_ID.EXPLO_GETBOSSRUNE_SECOND;
             case 47:
-                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_THIRD;
+                return std.Achievement_ID.EXPLO_GETBOSSRUNE_THIRD;
             case 48:
-                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_FOURTH;
+                return std.Achievement_ID.EXPLO_GETBOSSRUNE_FOURTH;
             case 49:
-                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_1;
+                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_1;
             case 50:
-                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_2;
+                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_2;
             case 51:
-                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_3;
+                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_3;
             case 52:
-                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_4;
+                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_4;
             case 53:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_BEHOLDERPIT;
+                return std.Achievement_ID.BIOME_REACHED_BEHOLDERPIT;
             case 54:
-                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_FIFTH;
+                return std.Achievement_ID.EXPLO_GETBOSSRUNE_FIFTH;
             case 55:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_GIANT;
+                return std.Achievement_ID.FIGHT_BEAT_GIANT;
             case 56:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_COLLECTOR;
+                return std.Achievement_ID.FIGHT_BEAT_COLLECTOR;
             case 57:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_CAVERN;
+                return std.Achievement_ID.BIOME_REACHED_CAVERN;
             case 58:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_ASTROLAB;
+                return std.Achievement_ID.BIOME_REACHED_ASTROLAB;
             case 59:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_GIANT;
+                return std.Achievement_ID.BIOME_REACHED_GIANT;
             case 60:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_OBSERVATORY;
+                return std.Achievement_ID.BIOME_REACHED_OBSERVATORY;
             case 61:
-                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_5;
+                return std.Achievement_ID.FEAT_ENDGAME_BOSSRUNE_5;
             case 62:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_GIANT_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_GIANT_NODAMAGE;
             case 63:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_COLLECTOR_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_COLLECTOR_NODAMAGE;
             case 64:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_MAMATICK;
+                return std.Achievement_ID.FIGHT_BEAT_MAMATICK;
             case 65:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_MAMATICK_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_MAMATICK_NODAMAGE;
             case 66:
-                return Pkg_achievements_EAchievement.FEAT_ENDGAME_NOKILL_MUSHROOM_BOI;
+                return std.Achievement_ID.FEAT_ENDGAME_NOKILL_MUSHROOM_BOI;
             case 67:
-                return Pkg_achievements_EAchievement.FEAT_EXPLODE_MUSHROOM_BOI;
+                return std.Achievement_ID.FEAT_EXPLODE_MUSHROOM_BOI;
             case 68:
-                return Pkg_achievements_EAchievement.FEAT_SACRIFICE_MUSHROOM_BOI;
+                return std.Achievement_ID.FEAT_SACRIFICE_MUSHROOM_BOI;
             case 69:
-                return Pkg_achievements_EAchievement.FEAT_PRISON_NOBREAK_DOOR;
+                return std.Achievement_ID.FEAT_PRISON_NOBREAK_DOOR;
             case 70:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_GREENHOUSE;
+                return std.Achievement_ID.BIOME_REACHED_GREENHOUSE;
             case 71:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_SWAMP;
+                return std.Achievement_ID.BIOME_REACHED_SWAMP;
             case 72:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_SWAMPHEART;
+                return std.Achievement_ID.BIOME_REACHED_SWAMPHEART;
             case 73:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_PRISONCORRUPT;
+                return std.Achievement_ID.BIOME_REACHED_PRISONCORRUPT;
             case 74:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_DISTILLERY;
+                return std.Achievement_ID.BIOME_REACHED_DISTILLERY;
             case 75:
-                return Pkg_achievements_EAchievement.FEAT_FINISHLEVEL_NOLAUNCHER;
+                return std.Achievement_ID.FEAT_FINISHLEVEL_NOLAUNCHER;
             case 76:
-                return Pkg_achievements_EAchievement.FEAT_KILLWITH_BARREL;
+                return std.Achievement_ID.FEAT_KILLWITH_BARREL;
             case 77:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_GARDENER;
+                return std.Achievement_ID.BIOME_REACHED_GARDENER;
             case 78:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_CLIFF;
+                return std.Achievement_ID.BIOME_REACHED_CLIFF;
             case 79:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_TUMULUS;
+                return std.Achievement_ID.BIOME_REACHED_TUMULUS;
             case 80:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_GARDENER_NOBOUNCE;
+                return std.Achievement_ID.FIGHT_BEAT_GARDENER_NOBOUNCE;
             case 81:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_GARDENER;
+                return std.Achievement_ID.FIGHT_BEAT_GARDENER;
             case 82:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_GARDENER_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_GARDENER_NODAMAGE;
             case 83:
-                return Pkg_achievements_EAchievement.FEAT_NECROMANT_REVIVE_3_MOBS;
+                return std.Achievement_ID.FEAT_NECROMANT_REVIVE_3_MOBS;
             case 84:
-                return Pkg_achievements_EAchievement.FEAT_FLYINGSWORD_JEALOUSY;
+                return std.Achievement_ID.FEAT_FLYINGSWORD_JEALOUSY;
             case 85:
-                return Pkg_achievements_EAchievement.FEAT_LIGHTNING_WATER_KILL;
+                return std.Achievement_ID.FEAT_LIGHTNING_WATER_KILL;
             case 86:
-                return Pkg_achievements_EAchievement.FEAT_COMBO_SICKLES;
+                return std.Achievement_ID.FEAT_COMBO_SICKLES;
             case 87:
-                return Pkg_achievements_EAchievement.FEAT_PENDULO_TRAP_KILL;
+                return std.Achievement_ID.FEAT_PENDULO_TRAP_KILL;
             case 88:
-                return Pkg_achievements_EAchievement.FEAT_COSTUME_REQUIRED;
+                return std.Achievement_ID.FEAT_COSTUME_REQUIRED;
             case 89:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_SHIPWRECK;
+                return std.Achievement_ID.BIOME_REACHED_SHIPWRECK;
             case 90:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_LIGHTHOUSE;
+                return std.Achievement_ID.BIOME_REACHED_LIGHTHOUSE;
             case 91:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_QUEENARENA;
+                return std.Achievement_ID.BIOME_REACHED_QUEENARENA;
             case 92:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN;
+                return std.Achievement_ID.FIGHT_BEAT_QUEEN;
             case 93:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_NODAMAGE;
+                return std.Achievement_ID.FIGHT_BEAT_QUEEN_NODAMAGE;
             case 94:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_FALL;
+                return std.Achievement_ID.FIGHT_BEAT_QUEEN_FALL;
             case 95:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_CARDS;
+                return std.Achievement_ID.FIGHT_BEAT_QUEEN_CARDS;
             case 96:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_COSTUME;
+                return std.Achievement_ID.FIGHT_BEAT_QUEEN_COSTUME;
             case 97:
-                return Pkg_achievements_EAchievement.FEAT_STAPHY_EVOLVE;
+                return std.Achievement_ID.FEAT_STAPHY_EVOLVE;
             case 98:
-                return Pkg_achievements_EAchievement.FEAT_KILL_PIRATE_CANNON;
+                return std.Achievement_ID.FEAT_KILL_PIRATE_CANNON;
             case 99:
-                return Pkg_achievements_EAchievement.FEAT_WRECKINGBALL_STRIKE;
+                return std.Achievement_ID.FEAT_WRECKINGBALL_STRIKE;
             case 100:
-                return Pkg_achievements_EAchievement.FEAT_HANDHOOK_SPIKES;
+                return std.Achievement_ID.FEAT_HANDHOOK_SPIKES;
             case 101:
-                return Pkg_achievements_EAchievement.FEAT_SHARK_WATER;
+                return std.Achievement_ID.FEAT_SHARK_WATER;
             case 102:
-                return Pkg_achievements_EAchievement.FEAT_SERVANT_COSTUME;
+                return std.Achievement_ID.FEAT_SERVANT_COSTUME;
             case 103:
-                return Pkg_achievements_EAchievement.FEAT_TWO_PETS;
+                return std.Achievement_ID.FEAT_TWO_PETS;
             case 104:
-                return Pkg_achievements_EAchievement.FEAT_STAPHY_KILL_STAPHY;
+                return std.Achievement_ID.FEAT_STAPHY_KILL_STAPHY;
             case 105:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_AMAZONS;
+                return std.Achievement_ID.FIGHT_BEAT_AMAZONS;
             case 106:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_AMAZONS_NODAMAGE;
-            case 107:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_BANK;
-            case 108:
-                return Pkg_achievements_EAchievement.FEAT_DEBT;
-            case 109:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_MIMIC;
-            case 110:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_PGARDEN;
-            case 111:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_PCASTLE;
-            case 112:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_DEATH;
-            case 113:
-                return Pkg_achievements_EAchievement.BIOME_REACHED_DOOKU;
-            case 114:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_DEATH;
-            case 115:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_DEATH_NODAMAGE;
-            case 116:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_DOOKU;
-            case 117:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_DOOKU_BEAST;
-            case 118:
-                return Pkg_achievements_EAchievement.FIGHT_BEAT_DOOKU_NODAMAGE;
-            case 119:
-                return Pkg_achievements_EAchievement.FEAT_CAT_KILL_DEATH;
-            case 120:
-                return Pkg_achievements_EAchievement.FEAT_AXE_KILL_WWOLF;
-            case 121:
-                return Pkg_achievements_EAchievement.FEAT_VKILLER_KILL_DOOKU;
-            case 122:
-                return Pkg_achievements_EAchievement.FEAT_BIBLE_MULTI_HIT;
+                return std.Achievement_ID.FIGHT_BEAT_AMAZONS_NODAMAGE;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Achievements_EAchievement {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_achievements_EAchievement): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -3980,10 +3721,8 @@ class Achievements_EAchievement {
             }
         }
     }
-}
 
-class Direction {
-    public static function doUnserialize(ctx: hxbit.Serializer): std.Direction {
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_achievements_EAchievement {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -3994,18 +3733,256 @@ class Direction {
         }
         switch (b) {
             case 1:
-                return std.Direction.Up;
+                return Pkg_achievements_EAchievement.BIOME_REACHED_COURTYARD;
             case 2:
-                return std.Direction.Down;
+                return Pkg_achievements_EAchievement.BIOME_REACHED_PRISONROOF;
             case 3:
-                return std.Direction.Left;
+                return Pkg_achievements_EAchievement.BIOME_REACHED_BRIDGE;
             case 4:
-                return std.Direction.Right;
+                return Pkg_achievements_EAchievement.BIOME_REACHED_OSSUARY;
+            case 5:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_PRISONDEPTH;
+            case 6:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_SEWERS;
+            case 7:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_SEWERSDEPTH;
+            case 8:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_STILTVILLAGE;
+            case 9:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_CEMETERY;
+            case 10:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_CRYPT;
+            case 11:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_CLOCKTOWER;
+            case 12:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_TOPCLOCKTOWER;
+            case 13:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_ANCIENTTEMPLE;
+            case 14:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_CASTLE;
+            case 15:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_THRONE;
+            case 16:
+                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_VINE;
+            case 17:
+                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_SCORING;
+            case 18:
+                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_TELEPORT;
+            case 19:
+                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_BREAKGROUND;
+            case 20:
+                return Pkg_achievements_EAchievement.EXPLO_GETRUNE_WALLGRAB;
+            case 21:
+                return Pkg_achievements_EAchievement.EXPLO_FIRST_TIMEDDOOR;
+            case 22:
+                return Pkg_achievements_EAchievement.EXPLO_FIRST_RIFTCHALLENGE;
+            case 23:
+                return Pkg_achievements_EAchievement.EXPLO_FIRST_SECRETZONE;
+            case 24:
+                return Pkg_achievements_EAchievement.FEAT_KILLWITH_ELEVATOR;
+            case 25:
+                return Pkg_achievements_EAchievement.FEAT_KILLYOURSELF_ELEVATOR;
+            case 26:
+                return Pkg_achievements_EAchievement.FEAT_KILLYOURSELF_NOPE;
+            case 27:
+                return Pkg_achievements_EAchievement.FEAT_DEATH_LOST_100_CELLS;
+            case 28:
+                return Pkg_achievements_EAchievement.FEAT_DIVE_SPIKES;
+            case 29:
+                return Pkg_achievements_EAchievement.FEAT_ENDGAME_STARTWEAPON;
+            case 30:
+                return Pkg_achievements_EAchievement.FEAT_SURVIVE_CURSE;
+            case 31:
+                return Pkg_achievements_EAchievement.FEAT_COMPLETE_1_DAILYRUN;
+            case 32:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_100_ELITES;
+            case 33:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHEMOTH;
+            case 34:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHOLDER;
+            case 35:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_BERSERK;
+            case 36:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_KINGSHAND;
+            case 37:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHEMOTH_NODAMAGE;
+            case 38:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_BEHOLDER_NODAMAGE;
+            case 39:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_BERSERK_NODAMAGE;
+            case 40:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_KINGSHAND_NODAMAGE;
+            case 41:
+                return Pkg_achievements_EAchievement.EQUIP_UNLOCK_10_WEAPONS;
+            case 42:
+                return Pkg_achievements_EAchievement.EQUIP_UNLOCK_10_ACTIVES;
+            case 43:
+                return Pkg_achievements_EAchievement.EQUIP_ENDGAME_YOLO;
+            case 44:
+                return Pkg_achievements_EAchievement.EQUIP_ENDGAME_CURSEDSWORD;
+            case 45:
+                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_FIRST;
+            case 46:
+                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_SECOND;
+            case 47:
+                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_THIRD;
+            case 48:
+                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_FOURTH;
+            case 49:
+                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_1;
+            case 50:
+                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_2;
+            case 51:
+                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_3;
+            case 52:
+                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_4;
+            case 53:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_BEHOLDERPIT;
+            case 54:
+                return Pkg_achievements_EAchievement.EXPLO_GETBOSSRUNE_FIFTH;
+            case 55:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_GIANT;
+            case 56:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_COLLECTOR;
+            case 57:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_CAVERN;
+            case 58:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_ASTROLAB;
+            case 59:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_GIANT;
+            case 60:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_OBSERVATORY;
+            case 61:
+                return Pkg_achievements_EAchievement.FEAT_ENDGAME_BOSSRUNE_5;
+            case 62:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_GIANT_NODAMAGE;
+            case 63:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_COLLECTOR_NODAMAGE;
+            case 64:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_MAMATICK;
+            case 65:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_MAMATICK_NODAMAGE;
+            case 66:
+                return Pkg_achievements_EAchievement.FEAT_ENDGAME_NOKILL_MUSHROOM_BOI;
+            case 67:
+                return Pkg_achievements_EAchievement.FEAT_EXPLODE_MUSHROOM_BOI;
+            case 68:
+                return Pkg_achievements_EAchievement.FEAT_SACRIFICE_MUSHROOM_BOI;
+            case 69:
+                return Pkg_achievements_EAchievement.FEAT_PRISON_NOBREAK_DOOR;
+            case 70:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_GREENHOUSE;
+            case 71:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_SWAMP;
+            case 72:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_SWAMPHEART;
+            case 73:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_PRISONCORRUPT;
+            case 74:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_DISTILLERY;
+            case 75:
+                return Pkg_achievements_EAchievement.FEAT_FINISHLEVEL_NOLAUNCHER;
+            case 76:
+                return Pkg_achievements_EAchievement.FEAT_KILLWITH_BARREL;
+            case 77:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_GARDENER;
+            case 78:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_CLIFF;
+            case 79:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_TUMULUS;
+            case 80:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_GARDENER_NOBOUNCE;
+            case 81:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_GARDENER;
+            case 82:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_GARDENER_NODAMAGE;
+            case 83:
+                return Pkg_achievements_EAchievement.FEAT_NECROMANT_REVIVE_3_MOBS;
+            case 84:
+                return Pkg_achievements_EAchievement.FEAT_FLYINGSWORD_JEALOUSY;
+            case 85:
+                return Pkg_achievements_EAchievement.FEAT_LIGHTNING_WATER_KILL;
+            case 86:
+                return Pkg_achievements_EAchievement.FEAT_COMBO_SICKLES;
+            case 87:
+                return Pkg_achievements_EAchievement.FEAT_PENDULO_TRAP_KILL;
+            case 88:
+                return Pkg_achievements_EAchievement.FEAT_COSTUME_REQUIRED;
+            case 89:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_SHIPWRECK;
+            case 90:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_LIGHTHOUSE;
+            case 91:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_QUEENARENA;
+            case 92:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN;
+            case 93:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_NODAMAGE;
+            case 94:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_FALL;
+            case 95:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_CARDS;
+            case 96:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_QUEEN_COSTUME;
+            case 97:
+                return Pkg_achievements_EAchievement.FEAT_STAPHY_EVOLVE;
+            case 98:
+                return Pkg_achievements_EAchievement.FEAT_KILL_PIRATE_CANNON;
+            case 99:
+                return Pkg_achievements_EAchievement.FEAT_WRECKINGBALL_STRIKE;
+            case 100:
+                return Pkg_achievements_EAchievement.FEAT_HANDHOOK_SPIKES;
+            case 101:
+                return Pkg_achievements_EAchievement.FEAT_SHARK_WATER;
+            case 102:
+                return Pkg_achievements_EAchievement.FEAT_SERVANT_COSTUME;
+            case 103:
+                return Pkg_achievements_EAchievement.FEAT_TWO_PETS;
+            case 104:
+                return Pkg_achievements_EAchievement.FEAT_STAPHY_KILL_STAPHY;
+            case 105:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_AMAZONS;
+            case 106:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_AMAZONS_NODAMAGE;
+            case 107:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_BANK;
+            case 108:
+                return Pkg_achievements_EAchievement.FEAT_DEBT;
+            case 109:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_MIMIC;
+            case 110:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_PGARDEN;
+            case 111:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_PCASTLE;
+            case 112:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_DEATH;
+            case 113:
+                return Pkg_achievements_EAchievement.BIOME_REACHED_DOOKU;
+            case 114:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_DEATH;
+            case 115:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_DEATH_NODAMAGE;
+            case 116:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_DOOKU;
+            case 117:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_DOOKU_BEAST;
+            case 118:
+                return Pkg_achievements_EAchievement.FIGHT_BEAT_DOOKU_NODAMAGE;
+            case 119:
+                return Pkg_achievements_EAchievement.FEAT_CAT_KILL_DEATH;
+            case 120:
+                return Pkg_achievements_EAchievement.FEAT_AXE_KILL_WWOLF;
+            case 121:
+                return Pkg_achievements_EAchievement.FEAT_VKILLER_KILL_DOOKU;
+            case 122:
+                return Pkg_achievements_EAchievement.FEAT_BIBLE_MULTI_HIT;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Direction {
     public static function doSerialize(ctx: hxbit.Serializer, v: std.Direction): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -4069,17 +4046,8 @@ class Direction {
             }
         }
     }
-}
 
-class En_BulletTail {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.BulletTail {
-        var _c: Int;
-        var _alpha: Float;
-        var _thickness: Null<Float>;
-        var float: Float;
-        var _sprId: String;
-        var _durationFactor: Null<Float>;
-        var float2: Float;
+    public static function doUnserialize(ctx: hxbit.Serializer): std.Direction {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -4090,97 +4058,20 @@ class En_BulletTail {
         }
         switch (b) {
             case 1:
-                return en.BulletTail.None;
+                return std.Direction.Up;
             case 2:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var24: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                _c = ctxInput2.get(ctxInPos2);
-                if (_c == 128) {
-                    _c = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                _alpha = ctx.input.getFloat(ctx.inPos);
-                ctx.inPos += 4;
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var38: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                if (ctxInput3.get(ctxInPos3) == 0) {
-                    _thickness = null;
-                } else {
-                    float = ctx.input.getFloat(ctx.inPos);
-                    ctx.inPos += 4;
-                    _thickness = float;
-                }
-                return en.BulletTail.Line(_c, _alpha, _thickness);
+                return std.Direction.Down;
             case 3:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var50: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                _c = ctxInput4.get(ctxInPos4);
-                if (_c == 128) {
-                    _c = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return en.BulletTail.Dots(_c);
+                return std.Direction.Left;
             case 4:
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var62: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                _c = ctxInput5.get(ctxInPos5);
-                if (_c == 128) {
-                    _c = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return en.BulletTail.LineDots(_c);
-            case 5:
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var74: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                var var76: Int = ctxInput6.get(ctxInPos6);
-                if (var76 == 128) {
-                    var76 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var76 == 0) {
-                    _sprId = null;
-                } else {
-                    _sprId = ctx.input.getString(ctx.inPos, var76 - 1, null);
-                    ctx.inPos += var76 - 1;
-                }
-                var ctxInput7: haxe.io.Bytes = ctx.input;
-                var ctxInPos7: Int = ctx.inPos;
-                var var93: Int = ctxInPos7;
-                ctx.inPos = ctxInPos7 + 1;
-                _c = ctxInput7.get(ctxInPos7);
-                if (_c == 128) {
-                    _c = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                _alpha = ctx.input.getFloat(ctx.inPos);
-                ctx.inPos += 4;
-                var ctxInput8: haxe.io.Bytes = ctx.input;
-                var ctxInPos8: Int = ctx.inPos;
-                var var107: Int = ctxInPos8;
-                ctx.inPos = ctxInPos8 + 1;
-                if (ctxInput8.get(ctxInPos8) == 0) {
-                    _durationFactor = null;
-                } else {
-                    float2 = ctx.input.getFloat(ctx.inPos);
-                    ctx.inPos += 4;
-                    _durationFactor = float2;
-                }
-                return en.BulletTail.Custom(_sprId, _c, _alpha, _durationFactor);
+                return std.Direction.Right;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_BulletTail {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.BulletTail): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -4553,10 +4444,15 @@ class En_BulletTail {
             }
         }
     }
-}
 
-class En_deco_Dust {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.deco.Dust {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.BulletTail {
+        var _c: Int;
+        var _alpha: Float;
+        var _thickness: Null<Float>;
+        var float: Float;
+        var _sprId: String;
+        var _durationFactor: Null<Float>;
+        var float2: Float;
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -4567,14 +4463,99 @@ class En_deco_Dust {
         }
         switch (b) {
             case 1:
-                return en.deco.Dust.BigChest;
+                return en.BulletTail.None;
             case 2:
-                return en.deco.Dust.Collector;
+                var ctxInput2: haxe.io.Bytes = ctx.input;
+                var ctxInPos2: Int = ctx.inPos;
+                var var24: Int = ctxInPos2;
+                ctx.inPos = ctxInPos2 + 1;
+                _c = ctxInput2.get(ctxInPos2);
+                if (_c == 128) {
+                    _c = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                _alpha = ctx.input.getFloat(ctx.inPos);
+                ctx.inPos += 4;
+                var ctxInput3: haxe.io.Bytes = ctx.input;
+                var ctxInPos3: Int = ctx.inPos;
+                var var38: Int = ctxInPos3;
+                ctx.inPos = ctxInPos3 + 1;
+                if (ctxInput3.get(ctxInPos3) == 0) {
+                    _thickness = null;
+                } else {
+                    float = ctx.input.getFloat(ctx.inPos);
+                    ctx.inPos += 4;
+                    _thickness = float;
+                }
+                return en.BulletTail.Line(_c, _alpha, _thickness);
+            case 3:
+                var ctxInput4: haxe.io.Bytes = ctx.input;
+                var ctxInPos4: Int = ctx.inPos;
+                var var50: Int = ctxInPos4;
+                ctx.inPos = ctxInPos4 + 1;
+                _c = ctxInput4.get(ctxInPos4);
+                if (_c == 128) {
+                    _c = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return en.BulletTail.Dots(_c);
+            case 4:
+                var ctxInput5: haxe.io.Bytes = ctx.input;
+                var ctxInPos5: Int = ctx.inPos;
+                var var62: Int = ctxInPos5;
+                ctx.inPos = ctxInPos5 + 1;
+                _c = ctxInput5.get(ctxInPos5);
+                if (_c == 128) {
+                    _c = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return en.BulletTail.LineDots(_c);
+            case 5:
+                var ctxInput6: haxe.io.Bytes = ctx.input;
+                var ctxInPos6: Int = ctx.inPos;
+                var var74: Int = ctxInPos6;
+                ctx.inPos = ctxInPos6 + 1;
+                var var76: Int = ctxInput6.get(ctxInPos6);
+                if (var76 == 128) {
+                    var76 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var76 == 0) {
+                    _sprId = null;
+                } else {
+                    _sprId = ctx.input.getString(ctx.inPos, var76 - 1, null);
+                    ctx.inPos += var76 - 1;
+                }
+                var ctxInput7: haxe.io.Bytes = ctx.input;
+                var ctxInPos7: Int = ctx.inPos;
+                var var93: Int = ctxInPos7;
+                ctx.inPos = ctxInPos7 + 1;
+                _c = ctxInput7.get(ctxInPos7);
+                if (_c == 128) {
+                    _c = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                _alpha = ctx.input.getFloat(ctx.inPos);
+                ctx.inPos += 4;
+                var ctxInput8: haxe.io.Bytes = ctx.input;
+                var ctxInPos8: Int = ctx.inPos;
+                var var107: Int = ctxInPos8;
+                ctx.inPos = ctxInPos8 + 1;
+                if (ctxInput8.get(ctxInPos8) == 0) {
+                    _durationFactor = null;
+                } else {
+                    float2 = ctx.input.getFloat(ctx.inPos);
+                    ctx.inPos += 4;
+                    _durationFactor = float2;
+                }
+                return en.BulletTail.Custom(_sprId, _c, _alpha, _durationFactor);
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_deco_Dust {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.deco.Dust): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -4614,10 +4595,8 @@ class En_deco_Dust {
             }
         }
     }
-}
 
-class En_inter_zdoor_CliffRuneCombo {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.inter.zdoor.CliffRuneCombo {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.deco.Dust {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -4628,16 +4607,16 @@ class En_inter_zdoor_CliffRuneCombo {
         }
         switch (b) {
             case 1:
-                return en.inter.zdoor.CliffRuneCombo.AB;
+                return en.deco.Dust.BigChest;
             case 2:
-                return en.inter.zdoor.CliffRuneCombo.BC;
-            case 3:
-                return en.inter.zdoor.CliffRuneCombo.AC;
+                return en.deco.Dust.Collector;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_inter_zdoor_CliffRuneCombo {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.inter.zdoor.CliffRuneCombo): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -4689,10 +4668,8 @@ class En_inter_zdoor_CliffRuneCombo {
             }
         }
     }
-}
 
-class En_mob_BonusAttackType {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.BonusAttackType {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.inter.zdoor.CliffRuneCombo {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -4703,22 +4680,18 @@ class En_mob_BonusAttackType {
         }
         switch (b) {
             case 1:
-                return en.mob.BonusAttackType.Melee;
+                return en.inter.zdoor.CliffRuneCombo.AB;
             case 2:
-                return en.mob.BonusAttackType.Ranged;
+                return en.inter.zdoor.CliffRuneCombo.BC;
             case 3:
-                return en.mob.BonusAttackType.Shield;
-            case 4:
-                return en.mob.BonusAttackType.Power;
-            case 5:
-                return en.mob.BonusAttackType.Food;
-            case 6:
-                return en.mob.BonusAttackType.All;
+                return en.inter.zdoor.CliffRuneCombo.AC;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_BonusAttackType {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.BonusAttackType): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -4806,10 +4779,8 @@ class En_mob_BonusAttackType {
             }
         }
     }
-}
 
-class En_mob_VacuumState {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.VacuumState {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.BonusAttackType {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -4820,16 +4791,24 @@ class En_mob_VacuumState {
         }
         switch (b) {
             case 1:
-                return en.mob.VacuumState.Small;
+                return en.mob.BonusAttackType.Melee;
             case 2:
-                return en.mob.VacuumState.Medium;
+                return en.mob.BonusAttackType.Ranged;
             case 3:
-                return en.mob.VacuumState.OofSize;
+                return en.mob.BonusAttackType.Shield;
+            case 4:
+                return en.mob.BonusAttackType.Power;
+            case 5:
+                return en.mob.BonusAttackType.Food;
+            case 6:
+                return en.mob.BonusAttackType.All;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_VacuumState {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.VacuumState): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -4881,10 +4860,8 @@ class En_mob_VacuumState {
             }
         }
     }
-}
 
-class En_mob_boss_BCMode {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.BCMode {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.VacuumState {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -4895,28 +4872,18 @@ class En_mob_boss_BCMode {
         }
         switch (b) {
             case 1:
-                return en.mob.boss.BCMode.Idle;
+                return en.mob.VacuumState.Small;
             case 2:
-                return en.mob.boss.BCMode.Stomp;
+                return en.mob.VacuumState.Medium;
             case 3:
-                return en.mob.boss.BCMode.Spin;
-            case 4:
-                return en.mob.boss.BCMode.Dash;
-            case 5:
-                return en.mob.boss.BCMode.FireWalls;
-            case 6:
-                return en.mob.boss.BCMode.ThrowBomb;
-            case 7:
-                return en.mob.boss.BCMode.LaserBeam;
-            case 8:
-                return en.mob.boss.BCMode.EnergyBall;
-            case 9:
-                return en.mob.boss.BCMode.WaitForDeath;
+                return en.mob.VacuumState.OofSize;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_boss_BCMode {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.boss.BCMode): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -5040,10 +5007,8 @@ class En_mob_boss_BCMode {
             }
         }
     }
-}
 
-class En_mob_boss_BossAction {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.BossAction {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.BCMode {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -5054,56 +5019,30 @@ class En_mob_boss_BossAction {
         }
         switch (b) {
             case 1:
-                return en.mob.boss.BossAction.Idle;
+                return en.mob.boss.BCMode.Idle;
             case 2:
-                return en.mob.boss.BossAction.Run;
+                return en.mob.boss.BCMode.Stomp;
             case 3:
-                return en.mob.boss.BossAction.Walk;
+                return en.mob.boss.BCMode.Spin;
             case 4:
-                return en.mob.boss.BossAction.Fall;
+                return en.mob.boss.BCMode.Dash;
             case 5:
-                return en.mob.boss.BossAction.Attack;
+                return en.mob.boss.BCMode.FireWalls;
             case 6:
-                return en.mob.boss.BossAction.Hoe;
+                return en.mob.boss.BCMode.ThrowBomb;
             case 7:
-                return en.mob.boss.BossAction.PitchFork;
+                return en.mob.boss.BCMode.LaserBeam;
             case 8:
-                return en.mob.boss.BossAction.Sickles;
+                return en.mob.boss.BCMode.EnergyBall;
             case 9:
-                return en.mob.boss.BossAction.SicklesStun;
-            case 10:
-                return en.mob.boss.BossAction.Shovel;
-            case 11:
-                return en.mob.boss.BossAction.ShovelAtk;
-            case 12:
-                return en.mob.boss.BossAction.ShovelUp;
-            case 13:
-                return en.mob.boss.BossAction.ShovelAppear;
-            case 14:
-                return en.mob.boss.BossAction.ShovelDisappear;
-            case 15:
-                return en.mob.boss.BossAction.Vine;
-            case 16:
-                return en.mob.boss.BossAction.Spore;
-            case 17:
-                return en.mob.boss.BossAction.JumpLoad;
-            case 18:
-                return en.mob.boss.BossAction.Jump;
-            case 19:
-                return en.mob.boss.BossAction.Land;
-            case 20:
-                return en.mob.boss.BossAction.Dashing;
-            case 21:
-                return en.mob.boss.BossAction.DigUp;
-            case 22:
-                return en.mob.boss.BossAction.DigDown;
-            case 23:
-                return en.mob.boss.BossAction.Stun;
+                return en.mob.boss.BCMode.WaitForDeath;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_boss_BossAction {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.boss.BossAction): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -5395,10 +5334,8 @@ class En_mob_boss_BossAction {
             }
         }
     }
-}
 
-class En_mob_boss_DookuAction {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.DookuAction {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.BossAction {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -5409,32 +5346,58 @@ class En_mob_boss_DookuAction {
         }
         switch (b) {
             case 1:
-                return en.mob.boss.DookuAction.Idle;
+                return en.mob.boss.BossAction.Idle;
             case 2:
-                return en.mob.boss.DookuAction.Cc;
+                return en.mob.boss.BossAction.Run;
             case 3:
-                return en.mob.boss.DookuAction.ShootGrid;
+                return en.mob.boss.BossAction.Walk;
             case 4:
-                return en.mob.boss.DookuAction.ShootAng;
+                return en.mob.boss.BossAction.Fall;
             case 5:
-                return en.mob.boss.DookuAction.GroundPillar;
+                return en.mob.boss.BossAction.Attack;
             case 6:
-                return en.mob.boss.DookuAction.MagmaBall;
+                return en.mob.boss.BossAction.Hoe;
             case 7:
-                return en.mob.boss.DookuAction.BatVolley;
+                return en.mob.boss.BossAction.PitchFork;
             case 8:
-                return en.mob.boss.DookuAction.ShadowStep;
+                return en.mob.boss.BossAction.Sickles;
             case 9:
-                return en.mob.boss.DookuAction.Teleport;
+                return en.mob.boss.BossAction.SicklesStun;
             case 10:
-                return en.mob.boss.DookuAction.Grab;
+                return en.mob.boss.BossAction.Shovel;
             case 11:
-                return en.mob.boss.DookuAction.SoulEater;
+                return en.mob.boss.BossAction.ShovelAtk;
+            case 12:
+                return en.mob.boss.BossAction.ShovelUp;
+            case 13:
+                return en.mob.boss.BossAction.ShovelAppear;
+            case 14:
+                return en.mob.boss.BossAction.ShovelDisappear;
+            case 15:
+                return en.mob.boss.BossAction.Vine;
+            case 16:
+                return en.mob.boss.BossAction.Spore;
+            case 17:
+                return en.mob.boss.BossAction.JumpLoad;
+            case 18:
+                return en.mob.boss.BossAction.Jump;
+            case 19:
+                return en.mob.boss.BossAction.Land;
+            case 20:
+                return en.mob.boss.BossAction.Dashing;
+            case 21:
+                return en.mob.boss.BossAction.DigUp;
+            case 22:
+                return en.mob.boss.BossAction.DigDown;
+            case 23:
+                return en.mob.boss.BossAction.Stun;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_boss_DookuAction {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.boss.DookuAction): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -5582,10 +5545,8 @@ class En_mob_boss_DookuAction {
             }
         }
     }
-}
 
-class En_mob_boss_DookuBeastAction {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.DookuBeastAction {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.DookuAction {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -5596,44 +5557,34 @@ class En_mob_boss_DookuBeastAction {
         }
         switch (b) {
             case 1:
-                return en.mob.boss.DookuBeastAction.Idle;
+                return en.mob.boss.DookuAction.Idle;
             case 2:
-                return en.mob.boss.DookuBeastAction.HeadLaser;
+                return en.mob.boss.DookuAction.Cc;
             case 3:
-                return en.mob.boss.DookuBeastAction.OnHeroHeadLaser;
+                return en.mob.boss.DookuAction.ShootGrid;
             case 4:
-                return en.mob.boss.DookuBeastAction.TargetedHeadLaser;
+                return en.mob.boss.DookuAction.ShootAng;
             case 5:
-                return en.mob.boss.DookuBeastAction.ScreenFlight;
+                return en.mob.boss.DookuAction.GroundPillar;
             case 6:
-                return en.mob.boss.DookuBeastAction.SpawnMobs;
+                return en.mob.boss.DookuAction.MagmaBall;
             case 7:
-                return en.mob.boss.DookuBeastAction.WallRocks;
+                return en.mob.boss.DookuAction.BatVolley;
             case 8:
-                return en.mob.boss.DookuBeastAction.GrabWall;
+                return en.mob.boss.DookuAction.ShadowStep;
             case 9:
-                return en.mob.boss.DookuBeastAction.PfStompFromBg;
+                return en.mob.boss.DookuAction.Teleport;
             case 10:
-                return en.mob.boss.DookuBeastAction.PfStomp;
+                return en.mob.boss.DookuAction.Grab;
             case 11:
-                return en.mob.boss.DookuBeastAction.PhaseAttack;
-            case 12:
-                return en.mob.boss.DookuBeastAction.PhaseAttackEnd;
-            case 13:
-                return en.mob.boss.DookuBeastAction.GoBackground;
-            case 14:
-                return en.mob.boss.DookuBeastAction.FireBall;
-            case 15:
-                return en.mob.boss.DookuBeastAction.KindleFire;
-            case 16:
-                return en.mob.boss.DookuBeastAction.BatVolley;
-            case 17:
-                return en.mob.boss.DookuBeastAction.Grab;
+                return en.mob.boss.DookuAction.SoulEater;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_boss_DookuBeastAction {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.boss.DookuBeastAction): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -5853,10 +5804,8 @@ class En_mob_boss_DookuBeastAction {
             }
         }
     }
-}
 
-class En_mob_boss_KHAction {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.KHAction {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.DookuBeastAction {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -5867,32 +5816,46 @@ class En_mob_boss_KHAction {
         }
         switch (b) {
             case 1:
-                return en.mob.boss.KHAction.KH_Wait;
+                return en.mob.boss.DookuBeastAction.Idle;
             case 2:
-                return en.mob.boss.KHAction.KH_HeavyCC;
+                return en.mob.boss.DookuBeastAction.HeadLaser;
             case 3:
-                return en.mob.boss.KHAction.KH_CircularCC;
+                return en.mob.boss.DookuBeastAction.OnHeroHeadLaser;
             case 4:
-                return en.mob.boss.KHAction.KH_StompCC;
+                return en.mob.boss.DookuBeastAction.TargetedHeadLaser;
             case 5:
-                return en.mob.boss.KHAction.KH_ChargeCC;
+                return en.mob.boss.DookuBeastAction.ScreenFlight;
             case 6:
-                return en.mob.boss.KHAction.KH_ChargePush;
+                return en.mob.boss.DookuBeastAction.SpawnMobs;
             case 7:
-                return en.mob.boss.KHAction.KH_Grenade;
+                return en.mob.boss.DookuBeastAction.WallRocks;
             case 8:
-                return en.mob.boss.KHAction.KH_MegaBomb;
+                return en.mob.boss.DookuBeastAction.GrabWall;
             case 9:
-                return en.mob.boss.KHAction.KH_GlobalStomp;
+                return en.mob.boss.DookuBeastAction.PfStompFromBg;
             case 10:
-                return en.mob.boss.KHAction.KH_NextPhase;
+                return en.mob.boss.DookuBeastAction.PfStomp;
             case 11:
-                return en.mob.boss.KHAction.KH_OutOfCombat;
+                return en.mob.boss.DookuBeastAction.PhaseAttack;
+            case 12:
+                return en.mob.boss.DookuBeastAction.PhaseAttackEnd;
+            case 13:
+                return en.mob.boss.DookuBeastAction.GoBackground;
+            case 14:
+                return en.mob.boss.DookuBeastAction.FireBall;
+            case 15:
+                return en.mob.boss.DookuBeastAction.KindleFire;
+            case 16:
+                return en.mob.boss.DookuBeastAction.BatVolley;
+            case 17:
+                return en.mob.boss.DookuBeastAction.Grab;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_boss_KHAction {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.boss.KHAction): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -6040,10 +6003,8 @@ class En_mob_boss_KHAction {
             }
         }
     }
-}
 
-class En_mob_boss_Phase {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.Phase {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.KHAction {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -6054,20 +6015,34 @@ class En_mob_boss_Phase {
         }
         switch (b) {
             case 1:
-                return en.mob.boss.Phase.Wait;
+                return en.mob.boss.KHAction.KH_Wait;
             case 2:
-                return en.mob.boss.Phase.HoeFork;
+                return en.mob.boss.KHAction.KH_HeavyCC;
             case 3:
-                return en.mob.boss.Phase.HoeForkSickles;
+                return en.mob.boss.KHAction.KH_CircularCC;
             case 4:
-                return en.mob.boss.Phase.HoeForkSicklesShovel;
+                return en.mob.boss.KHAction.KH_StompCC;
             case 5:
-                return en.mob.boss.Phase.HoeForkSicklesShovelPlant;
+                return en.mob.boss.KHAction.KH_ChargeCC;
+            case 6:
+                return en.mob.boss.KHAction.KH_ChargePush;
+            case 7:
+                return en.mob.boss.KHAction.KH_Grenade;
+            case 8:
+                return en.mob.boss.KHAction.KH_MegaBomb;
+            case 9:
+                return en.mob.boss.KHAction.KH_GlobalStomp;
+            case 10:
+                return en.mob.boss.KHAction.KH_NextPhase;
+            case 11:
+                return en.mob.boss.KHAction.KH_OutOfCombat;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_boss_Phase {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.boss.Phase): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -6143,10 +6118,8 @@ class En_mob_boss_Phase {
             }
         }
     }
-}
 
-class En_mob_boss_giant_GHAction {
-    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.giant.GHAction {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.Phase {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -6157,28 +6130,22 @@ class En_mob_boss_giant_GHAction {
         }
         switch (b) {
             case 1:
-                return en.mob.boss.giant.GHAction.GH_Idle;
+                return en.mob.boss.Phase.Wait;
             case 2:
-                return en.mob.boss.giant.GHAction.GH_Grounded;
+                return en.mob.boss.Phase.HoeFork;
             case 3:
-                return en.mob.boss.giant.GHAction.GH_Stomp;
+                return en.mob.boss.Phase.HoeForkSickles;
             case 4:
-                return en.mob.boss.giant.GHAction.GH_DoubleStomp;
+                return en.mob.boss.Phase.HoeForkSicklesShovel;
             case 5:
-                return en.mob.boss.giant.GHAction.GH_Swipe;
-            case 6:
-                return en.mob.boss.giant.GHAction.GH_ShootGrid;
-            case 7:
-                return en.mob.boss.giant.GHAction.GH_ChargeSuper;
-            case 8:
-                return en.mob.boss.giant.GHAction.GH_BulletHell;
-            case 9:
-                return en.mob.boss.giant.GHAction.GH_StompHell;
+                return en.mob.boss.Phase.HoeForkSicklesShovelPlant;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class En_mob_boss_giant_GHAction {
     public static function doSerialize(ctx: hxbit.Serializer, v: en.mob.boss.giant.GHAction): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -6302,10 +6269,8 @@ class En_mob_boss_giant_GHAction {
             }
         }
     }
-}
 
-class Level_GameplayMod {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_GameplayMod {
+    public static function doUnserialize(ctx: hxbit.Serializer): en.mob.boss.giant.GHAction {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -6316,34 +6281,30 @@ class Level_GameplayMod {
         }
         switch (b) {
             case 1:
-                return Pkg_level_GameplayMod.ForcedDarkness;
+                return en.mob.boss.giant.GHAction.GH_Idle;
             case 2:
-                return Pkg_level_GameplayMod.DeathBombs;
+                return en.mob.boss.giant.GHAction.GH_Grounded;
             case 3:
-                return Pkg_level_GameplayMod.ExplodingDoors;
+                return en.mob.boss.giant.GHAction.GH_Stomp;
             case 4:
-                return Pkg_level_GameplayMod.BloodThirst;
+                return en.mob.boss.giant.GHAction.GH_DoubleStomp;
             case 5:
-                return Pkg_level_GameplayMod.FullPoison;
+                return en.mob.boss.giant.GHAction.GH_Swipe;
             case 6:
-                return Pkg_level_GameplayMod.ChickenLightning;
+                return en.mob.boss.giant.GHAction.GH_ShootGrid;
             case 7:
-                return Pkg_level_GameplayMod.ExtraFlyingBois;
+                return en.mob.boss.giant.GHAction.GH_ChargeSuper;
             case 8:
-                return Pkg_level_GameplayMod.InvisibleMobs;
+                return en.mob.boss.giant.GHAction.GH_BulletHell;
             case 9:
-                return Pkg_level_GameplayMod.BulletHell;
-            case 10:
-                return Pkg_level_GameplayMod.SpikedMushrooms;
-            case 11:
-                return Pkg_level_GameplayMod.SuperJumps;
-            case 12:
-                return Pkg_level_GameplayMod.RandomEquipment;
+                return en.mob.boss.giant.GHAction.GH_StompHell;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Level_GameplayMod {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_level_GameplayMod): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -6503,20 +6464,8 @@ class Level_GameplayMod {
             }
         }
     }
-}
 
-class Level_LoreEvent {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_LoreEvent {
-        var _l: String;
-        var _at: String;
-        var _str: String;
-        var _c: Null<Int>;
-        var ctxInput7: haxe.io.Bytes;
-        var ctxInPos7: Int;
-        var var99: Int;
-        var var101: Int;
-        var _eid: String;
-        var _id: String;
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_GameplayMod {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -6527,175 +6476,36 @@ class Level_LoreEvent {
         }
         switch (b) {
             case 1:
-                return Pkg_level_LoreEvent.LE_CdbLineStart;
+                return Pkg_level_GameplayMod.ForcedDarkness;
             case 2:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var28: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                var var30: Int = ctxInput2.get(ctxInPos2);
-                if (var30 == 128) {
-                    var30 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var30 == 0) {
-                    _l = null;
-                } else {
-                    _l = ctx.input.getString(ctx.inPos, var30 - 1, null);
-                    ctx.inPos += var30 - 1;
-                }
-                return Pkg_level_LoreEvent.LE_ChangeLabel(_l);
+                return Pkg_level_GameplayMod.DeathBombs;
             case 3:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var46: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                var var48: Int = ctxInput3.get(ctxInPos3);
-                if (var48 == 128) {
-                    var48 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var48 == 0) {
-                    _at = null;
-                } else {
-                    _at = ctx.input.getString(ctx.inPos, var48 - 1, null);
-                    ctx.inPos += var48 - 1;
-                }
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                ctx.inPos = ctxInPos4 + 1;
-                var _opposite: Bool = ctxInput4.get(ctxInPos4) != 0;
-                return Pkg_level_LoreEvent.LE_Look(_at, _opposite);
+                return Pkg_level_GameplayMod.ExplodingDoors;
             case 4:
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var73: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                var var75: Int = ctxInput5.get(ctxInPos5);
-                if (var75 == 128) {
-                    var75 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var75 == 0) {
-                    _str = null;
-                } else {
-                    _str = ctx.input.getString(ctx.inPos, var75 - 1, null);
-                    ctx.inPos += var75 - 1;
-                }
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var93: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                var get2: Int = ctxInput6.get(ctxInPos6);
-                if (get2 == 0) {
-                    _c = null;
-                } else {
-                    ctxInput7 = ctx.input;
-                    ctxInPos7 = ctx.inPos;
-                    var99 = ctxInPos7;
-                    ctx.inPos = ctxInPos7 + 1;
-                    var101 = ctxInput7.get(ctxInPos7);
-                    if (var101 == 128) {
-                        var101 = ctx.input.getInt32(ctx.inPos);
-                        ctx.inPos += 4;
-                    }
-                    _c = var101;
-                }
-                var ctxInput8: haxe.io.Bytes = ctx.input;
-                var ctxInPos8: Int = ctx.inPos;
-                ctx.inPos = ctxInPos8 + 1;
-                var _isSpeech: Bool = ctxInput8.get(ctxInPos8) != 0;
-                return Pkg_level_LoreEvent.LE_Text(_str, _c, _isSpeech);
+                return Pkg_level_GameplayMod.BloodThirst;
             case 5:
-                var _i: tool.InventItem = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                return Pkg_level_LoreEvent.LE_InvItem(_i);
+                return Pkg_level_GameplayMod.FullPoison;
             case 6:
-                var ctxInput9: haxe.io.Bytes = ctx.input;
-                var ctxInPos9: Int = ctx.inPos;
-                var var119: Int = ctxInPos9;
-                ctx.inPos = ctxInPos9 + 1;
-                var _v: Int = ctxInput9.get(ctxInPos9);
-                if (_v == 128) {
-                    _v = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return Pkg_level_LoreEvent.LE_Gold(_v);
+                return Pkg_level_GameplayMod.ChickenLightning;
             case 7:
-                return Pkg_level_LoreEvent.LE_GlobalRoomLoot;
+                return Pkg_level_GameplayMod.ExtraFlyingBois;
             case 8:
-                var ctxInput10: haxe.io.Bytes = ctx.input;
-                var ctxInPos10: Int = ctx.inPos;
-                var var132: Int = ctxInPos10;
-                ctx.inPos = ctxInPos10 + 1;
-                var var134: Int = ctxInput10.get(ctxInPos10);
-                if (var134 == 128) {
-                    var134 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var134 == 0) {
-                    _eid = null;
-                } else {
-                    _eid = ctx.input.getString(ctx.inPos, var134 - 1, null);
-                    ctx.inPos += var134 - 1;
-                }
-                return Pkg_level_LoreEvent.LE_ExaminableLoot(_eid);
+                return Pkg_level_GameplayMod.InvisibleMobs;
             case 9:
-                var ctxInput11: haxe.io.Bytes = ctx.input;
-                var ctxInPos11: Int = ctx.inPos;
-                var var153: Int = ctxInPos11;
-                ctx.inPos = ctxInPos11 + 1;
-                var var155: Int = ctxInput11.get(ctxInPos11);
-                if (var155 == 128) {
-                    var155 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var155 == 0) {
-                    _id = null;
-                } else {
-                    _id = ctx.input.getString(ctx.inPos, var155 - 1, null);
-                    ctx.inPos += var155 - 1;
-                }
-                var _spd: Float = ctx.input.getFloat(ctx.inPos);
-                ctx.inPos += 4;
-                var ctxInput12: haxe.io.Bytes = ctx.input;
-                var ctxInPos12: Int = ctx.inPos;
-                ctx.inPos = ctxInPos12 + 1;
-                var _loop: Bool = ctxInput12.get(ctxInPos12) != 0;
-                var ctxInput13: haxe.io.Bytes = ctx.input;
-                var ctxInPos13: Int = ctx.inPos;
-                ctx.inPos = ctxInPos13 + 1;
-                var _stopLastFrame: Bool = ctxInput13.get(ctxInPos13) != 0;
-                return Pkg_level_LoreEvent.LE_Anim(_id, _spd, _loop, _stopLastFrame);
+                return Pkg_level_GameplayMod.BulletHell;
             case 10:
-                return Pkg_level_LoreEvent.LE_DisableCdbLine;
+                return Pkg_level_GameplayMod.SpikedMushrooms;
             case 11:
-                return Pkg_level_LoreEvent.LE_DestroyExaminable;
+                return Pkg_level_GameplayMod.SuperJumps;
             case 12:
-                var _sec: Float = ctx.input.getFloat(ctx.inPos);
-                ctx.inPos += 4;
-                return Pkg_level_LoreEvent.LE_Pause(_sec);
-            case 13:
-                var ctxInput14: haxe.io.Bytes = ctx.input;
-                var ctxInPos14: Int = ctx.inPos;
-                var var199: Int = ctxInPos14;
-                ctx.inPos = ctxInPos14 + 1;
-                var var201: Int = ctxInput14.get(ctxInPos14);
-                if (var201 == 128) {
-                    var201 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var201 == 0) {
-                    _id = null;
-                } else {
-                    _id = ctx.input.getString(ctx.inPos, var201 - 1, null);
-                    ctx.inPos += var201 - 1;
-                }
-                return Pkg_level_LoreEvent.LE_CustomLoreEvent(_id);
+                return Pkg_level_GameplayMod.RandomEquipment;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Level_LoreEvent {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_level_LoreEvent): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -7348,10 +7158,18 @@ class Level_LoreEvent {
             }
         }
     }
-}
 
-class Level_MerchantType {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_MerchantType {
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_LoreEvent {
+        var _l: String;
+        var _at: String;
+        var _str: String;
+        var _c: Null<Int>;
+        var ctxInput7: haxe.io.Bytes;
+        var ctxInPos7: Int;
+        var var99: Int;
+        var var101: Int;
+        var _eid: String;
+        var _id: String;
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -7362,20 +7180,177 @@ class Level_MerchantType {
         }
         switch (b) {
             case 1:
-                return Pkg_level_MerchantType.Mini;
+                return Pkg_level_LoreEvent.LE_CdbLineStart;
             case 2:
-                return Pkg_level_MerchantType.Actives;
+                var ctxInput2: haxe.io.Bytes = ctx.input;
+                var ctxInPos2: Int = ctx.inPos;
+                var var28: Int = ctxInPos2;
+                ctx.inPos = ctxInPos2 + 1;
+                var var30: Int = ctxInput2.get(ctxInPos2);
+                if (var30 == 128) {
+                    var30 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var30 == 0) {
+                    _l = null;
+                } else {
+                    _l = ctx.input.getString(ctx.inPos, var30 - 1, null);
+                    ctx.inPos += var30 - 1;
+                }
+                return Pkg_level_LoreEvent.LE_ChangeLabel(_l);
             case 3:
-                return Pkg_level_MerchantType.Heals;
+                var ctxInput3: haxe.io.Bytes = ctx.input;
+                var ctxInPos3: Int = ctx.inPos;
+                var var46: Int = ctxInPos3;
+                ctx.inPos = ctxInPos3 + 1;
+                var var48: Int = ctxInput3.get(ctxInPos3);
+                if (var48 == 128) {
+                    var48 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var48 == 0) {
+                    _at = null;
+                } else {
+                    _at = ctx.input.getString(ctx.inPos, var48 - 1, null);
+                    ctx.inPos += var48 - 1;
+                }
+                var ctxInput4: haxe.io.Bytes = ctx.input;
+                var ctxInPos4: Int = ctx.inPos;
+                ctx.inPos = ctxInPos4 + 1;
+                var _opposite: Bool = ctxInput4.get(ctxInPos4) != 0;
+                return Pkg_level_LoreEvent.LE_Look(_at, _opposite);
             case 4:
-                return Pkg_level_MerchantType.Weapons;
+                var ctxInput5: haxe.io.Bytes = ctx.input;
+                var ctxInPos5: Int = ctx.inPos;
+                var var73: Int = ctxInPos5;
+                ctx.inPos = ctxInPos5 + 1;
+                var var75: Int = ctxInput5.get(ctxInPos5);
+                if (var75 == 128) {
+                    var75 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var75 == 0) {
+                    _str = null;
+                } else {
+                    _str = ctx.input.getString(ctx.inPos, var75 - 1, null);
+                    ctx.inPos += var75 - 1;
+                }
+                var ctxInput6: haxe.io.Bytes = ctx.input;
+                var ctxInPos6: Int = ctx.inPos;
+                var var93: Int = ctxInPos6;
+                ctx.inPos = ctxInPos6 + 1;
+                var get2: Int = ctxInput6.get(ctxInPos6);
+                if (get2 == 0) {
+                    _c = null;
+                } else {
+                    ctxInput7 = ctx.input;
+                    ctxInPos7 = ctx.inPos;
+                    var99 = ctxInPos7;
+                    ctx.inPos = ctxInPos7 + 1;
+                    var101 = ctxInput7.get(ctxInPos7);
+                    if (var101 == 128) {
+                        var101 = ctx.input.getInt32(ctx.inPos);
+                        ctx.inPos += 4;
+                    }
+                    _c = var101;
+                }
+                var ctxInput8: haxe.io.Bytes = ctx.input;
+                var ctxInPos8: Int = ctx.inPos;
+                ctx.inPos = ctxInPos8 + 1;
+                var _isSpeech: Bool = ctxInput8.get(ctxInPos8) != 0;
+                return Pkg_level_LoreEvent.LE_Text(_str, _c, _isSpeech);
             case 5:
-                return Pkg_level_MerchantType.Talismans;
+                var _i: tool.InventItem = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                return Pkg_level_LoreEvent.LE_InvItem(_i);
+            case 6:
+                var ctxInput9: haxe.io.Bytes = ctx.input;
+                var ctxInPos9: Int = ctx.inPos;
+                var var119: Int = ctxInPos9;
+                ctx.inPos = ctxInPos9 + 1;
+                var _v: Int = ctxInput9.get(ctxInPos9);
+                if (_v == 128) {
+                    _v = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return Pkg_level_LoreEvent.LE_Gold(_v);
+            case 7:
+                return Pkg_level_LoreEvent.LE_GlobalRoomLoot;
+            case 8:
+                var ctxInput10: haxe.io.Bytes = ctx.input;
+                var ctxInPos10: Int = ctx.inPos;
+                var var132: Int = ctxInPos10;
+                ctx.inPos = ctxInPos10 + 1;
+                var var134: Int = ctxInput10.get(ctxInPos10);
+                if (var134 == 128) {
+                    var134 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var134 == 0) {
+                    _eid = null;
+                } else {
+                    _eid = ctx.input.getString(ctx.inPos, var134 - 1, null);
+                    ctx.inPos += var134 - 1;
+                }
+                return Pkg_level_LoreEvent.LE_ExaminableLoot(_eid);
+            case 9:
+                var ctxInput11: haxe.io.Bytes = ctx.input;
+                var ctxInPos11: Int = ctx.inPos;
+                var var153: Int = ctxInPos11;
+                ctx.inPos = ctxInPos11 + 1;
+                var var155: Int = ctxInput11.get(ctxInPos11);
+                if (var155 == 128) {
+                    var155 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var155 == 0) {
+                    _id = null;
+                } else {
+                    _id = ctx.input.getString(ctx.inPos, var155 - 1, null);
+                    ctx.inPos += var155 - 1;
+                }
+                var _spd: Float = ctx.input.getFloat(ctx.inPos);
+                ctx.inPos += 4;
+                var ctxInput12: haxe.io.Bytes = ctx.input;
+                var ctxInPos12: Int = ctx.inPos;
+                ctx.inPos = ctxInPos12 + 1;
+                var _loop: Bool = ctxInput12.get(ctxInPos12) != 0;
+                var ctxInput13: haxe.io.Bytes = ctx.input;
+                var ctxInPos13: Int = ctx.inPos;
+                ctx.inPos = ctxInPos13 + 1;
+                var _stopLastFrame: Bool = ctxInput13.get(ctxInPos13) != 0;
+                return Pkg_level_LoreEvent.LE_Anim(_id, _spd, _loop, _stopLastFrame);
+            case 10:
+                return Pkg_level_LoreEvent.LE_DisableCdbLine;
+            case 11:
+                return Pkg_level_LoreEvent.LE_DestroyExaminable;
+            case 12:
+                var _sec: Float = ctx.input.getFloat(ctx.inPos);
+                ctx.inPos += 4;
+                return Pkg_level_LoreEvent.LE_Pause(_sec);
+            case 13:
+                var ctxInput14: haxe.io.Bytes = ctx.input;
+                var ctxInPos14: Int = ctx.inPos;
+                var var199: Int = ctxInPos14;
+                ctx.inPos = ctxInPos14 + 1;
+                var var201: Int = ctxInput14.get(ctxInPos14);
+                if (var201 == 128) {
+                    var201 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var201 == 0) {
+                    _id = null;
+                } else {
+                    _id = ctx.input.getString(ctx.inPos, var201 - 1, null);
+                    ctx.inPos += var201 - 1;
+                }
+                return Pkg_level_LoreEvent.LE_CustomLoreEvent(_id);
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Level_MerchantType {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_level_MerchantType): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -7451,10 +7426,8 @@ class Level_MerchantType {
             }
         }
     }
-}
 
-class Level_RoomLinkType {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_RoomLinkType {
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_MerchantType {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -7465,16 +7438,22 @@ class Level_RoomLinkType {
         }
         switch (b) {
             case 1:
-                return Pkg_level_RoomLinkType.Enter;
+                return Pkg_level_MerchantType.Mini;
             case 2:
-                return Pkg_level_RoomLinkType.Exit;
+                return Pkg_level_MerchantType.Actives;
             case 3:
-                return Pkg_level_RoomLinkType.EnterOrExit;
+                return Pkg_level_MerchantType.Heals;
+            case 4:
+                return Pkg_level_MerchantType.Weapons;
+            case 5:
+                return Pkg_level_MerchantType.Talismans;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Level_RoomLinkType {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_level_RoomLinkType): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -7526,19 +7505,8 @@ class Level_RoomLinkType {
             }
         }
     }
-}
 
-class Level_RoomLoot {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_RoomLoot {
-        var _cx: Int;
-        var _cy: Int;
-        var _i: tool.InventItem;
-        var v0: String;
-        var _k: String;
-        var _items: Array<tool.InventItem>;
-        var var151: Int;
-        var e0: tool.InventItem;
-        var _examinableId: String;
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_RoomLinkType {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -7549,210 +7517,18 @@ class Level_RoomLoot {
         }
         switch (b) {
             case 1:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var32: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                _cx = ctxInput2.get(ctxInPos2);
-                if (_cx == 128) {
-                    _cx = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var13: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                _cy = ctxInput3.get(ctxInPos3);
-                if (_cy == 128) {
-                    _cy = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var15: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                var _value: Int = ctxInput4.get(ctxInPos4);
-                if (_value == 128) {
-                    _value = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return Pkg_level_RoomLoot.GoldNugget(_cx, _cy, _value);
+                return Pkg_level_RoomLinkType.Enter;
             case 2:
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var61: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                _cx = ctxInput5.get(ctxInPos5);
-                if (_cx == 128) {
-                    _cx = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var72: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                _cy = ctxInput6.get(ctxInPos6);
-                if (_cy == 128) {
-                    _cy = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var ctxInput7: haxe.io.Bytes = ctx.input;
-                var ctxInPos7: Int = ctx.inPos;
-                ctx.inPos = ctxInPos7 + 1;
-                var _onAltar: Bool = ctxInput7.get(ctxInPos7) != 0;
-                return Pkg_level_RoomLoot.FreeItem(_cx, _cy, _i, _onAltar);
+                return Pkg_level_RoomLinkType.Exit;
             case 3:
-                var ctxInput8: haxe.io.Bytes = ctx.input;
-                var ctxInPos8: Int = ctx.inPos;
-                var var91: Int = ctxInPos8;
-                ctx.inPos = ctxInPos8 + 1;
-                _cx = ctxInput8.get(ctxInPos8);
-                if (_cx == 128) {
-                    _cx = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput9: haxe.io.Bytes = ctx.input;
-                var ctxInPos9: Int = ctx.inPos;
-                var var102: Int = ctxInPos9;
-                ctx.inPos = ctxInPos9 + 1;
-                _cy = ctxInput9.get(ctxInPos9);
-                if (_cy == 128) {
-                    _cy = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput10: haxe.io.Bytes = ctx.input;
-                var ctxInPos10: Int = ctx.inPos;
-                var var113: Int = ctxInPos10;
-                ctx.inPos = ctxInPos10 + 1;
-                var var115: Int = ctxInput10.get(ctxInPos10);
-                if (var115 == 128) {
-                    var115 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var115 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var115 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var115 - 1;
-                }
-                var _altReward: tool.InventItem = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                return Pkg_level_RoomLoot.FreeBlueprint(_cx, _cy, v0, _altReward);
-            case 4:
-                var ctxInput11: haxe.io.Bytes = ctx.input;
-                var ctxInPos11: Int = ctx.inPos;
-                var var136: Int = ctxInPos11;
-                ctx.inPos = ctxInPos11 + 1;
-                var var138: Int = ctxInput11.get(ctxInPos11);
-                if (var138 == 128) {
-                    var138 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var138 == 0) {
-                    _items = null;
-                } else {
-                    _items = ([] : Array<tool.InventItem>);
-                    var151 = var138 - 1;
-                    for (var152 in 0...var151) {
-                        e0 = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                        _items[var152] = e0;
-                    }
-                }
-                var ctxInput12: haxe.io.Bytes = ctx.input;
-                var ctxInPos12: Int = ctx.inPos;
-                ctx.inPos = ctxInPos12 + 1;
-                var _trapped: Bool = ctxInput12.get(ctxInPos12) != 0;
-                return Pkg_level_RoomLoot.Chest(_items, _trapped);
-            case 5:
-                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                return Pkg_level_RoomLoot.LoreEventGlobalDrop(_i);
-            case 6:
-                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var ctxInput13: haxe.io.Bytes = ctx.input;
-                var ctxInPos13: Int = ctx.inPos;
-                var var177: Int = ctxInPos13;
-                ctx.inPos = ctxInPos13 + 1;
-                var var179: Int = ctxInput13.get(ctxInPos13);
-                if (var179 == 128) {
-                    var179 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var179 == 0) {
-                    _examinableId = null;
-                } else {
-                    _examinableId = ctx.input.getString(ctx.inPos, var179 - 1, null);
-                    ctx.inPos += var179 - 1;
-                }
-                return Pkg_level_RoomLoot.LoreEventExaminableDrop(_i, _examinableId);
-            case 7:
-                var ctxInput14: haxe.io.Bytes = ctx.input;
-                var ctxInPos14: Int = ctx.inPos;
-                var var198: Int = ctxInPos14;
-                ctx.inPos = ctxInPos14 + 1;
-                _cx = ctxInput14.get(ctxInPos14);
-                if (_cx == 128) {
-                    _cx = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput15: haxe.io.Bytes = ctx.input;
-                var ctxInPos15: Int = ctx.inPos;
-                var var209: Int = ctxInPos15;
-                ctx.inPos = ctxInPos15 + 1;
-                _cy = ctxInput15.get(ctxInPos15);
-                if (_cy == 128) {
-                    _cy = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput16: haxe.io.Bytes = ctx.input;
-                var ctxInPos16: Int = ctx.inPos;
-                var var220: Int = ctxInPos16;
-                ctx.inPos = ctxInPos16 + 1;
-                var _dir: Int = ctxInput16.get(ctxInPos16);
-                if (_dir == 128) {
-                    _dir = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                return Pkg_level_RoomLoot.HiddenBlock(_cx, _cy, _dir, _i);
-            case 8:
-                var ctxInput17: haxe.io.Bytes = ctx.input;
-                var ctxInPos17: Int = ctx.inPos;
-                var var236: Int = ctxInPos17;
-                ctx.inPos = ctxInPos17 + 1;
-                var _n: Int = ctxInput17.get(ctxInPos17);
-                if (_n == 128) {
-                    _n = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return Pkg_level_RoomLoot.Cells(_n);
-            case 9:
-                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var ctxInput18: haxe.io.Bytes = ctx.input;
-                var ctxInPos18: Int = ctx.inPos;
-                var var252: Int = ctxInPos18;
-                ctx.inPos = ctxInPos18 + 1;
-                _cx = ctxInput18.get(ctxInPos18);
-                if (_cx == 128) {
-                    _cx = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                var ctxInput19: haxe.io.Bytes = ctx.input;
-                var ctxInPos19: Int = ctx.inPos;
-                var var263: Int = ctxInPos19;
-                ctx.inPos = ctxInPos19 + 1;
-                _cy = ctxInput19.get(ctxInPos19);
-                if (_cy == 128) {
-                    _cy = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return Pkg_level_RoomLoot.LegendaryAltar(_i, _cx, _cy);
+                return Pkg_level_RoomLinkType.EnterOrExit;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Level_RoomLoot {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_level_RoomLoot): Void {
         var cy: Int;
         var cx: Int;
@@ -8503,10 +8279,17 @@ class Level_RoomLoot {
             }
         }
     }
-}
 
-class Level_ZDoorContentClue {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_ZDoorContentClue {
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_RoomLoot {
+        var _cx: Int;
+        var _cy: Int;
+        var _i: tool.InventItem;
+        var v0: String;
+        var _k: String;
+        var _items: Array<tool.InventItem>;
+        var var151: Int;
+        var e0: tool.InventItem;
+        var _examinableId: String;
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -8517,22 +8300,212 @@ class Level_ZDoorContentClue {
         }
         switch (b) {
             case 1:
-                return Pkg_level_ZDoorContentClue.CTreasure;
+                var ctxInput2: haxe.io.Bytes = ctx.input;
+                var ctxInPos2: Int = ctx.inPos;
+                var var32: Int = ctxInPos2;
+                ctx.inPos = ctxInPos2 + 1;
+                _cx = ctxInput2.get(ctxInPos2);
+                if (_cx == 128) {
+                    _cx = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput3: haxe.io.Bytes = ctx.input;
+                var ctxInPos3: Int = ctx.inPos;
+                var var13: Int = ctxInPos3;
+                ctx.inPos = ctxInPos3 + 1;
+                _cy = ctxInput3.get(ctxInPos3);
+                if (_cy == 128) {
+                    _cy = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput4: haxe.io.Bytes = ctx.input;
+                var ctxInPos4: Int = ctx.inPos;
+                var var15: Int = ctxInPos4;
+                ctx.inPos = ctxInPos4 + 1;
+                var _value: Int = ctxInput4.get(ctxInPos4);
+                if (_value == 128) {
+                    _value = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return Pkg_level_RoomLoot.GoldNugget(_cx, _cy, _value);
             case 2:
-                return Pkg_level_ZDoorContentClue.CCursed;
+                var ctxInput5: haxe.io.Bytes = ctx.input;
+                var ctxInPos5: Int = ctx.inPos;
+                var var61: Int = ctxInPos5;
+                ctx.inPos = ctxInPos5 + 1;
+                _cx = ctxInput5.get(ctxInPos5);
+                if (_cx == 128) {
+                    _cx = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput6: haxe.io.Bytes = ctx.input;
+                var ctxInPos6: Int = ctx.inPos;
+                var var72: Int = ctxInPos6;
+                ctx.inPos = ctxInPos6 + 1;
+                _cy = ctxInput6.get(ctxInPos6);
+                if (_cy == 128) {
+                    _cy = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                var ctxInput7: haxe.io.Bytes = ctx.input;
+                var ctxInPos7: Int = ctx.inPos;
+                ctx.inPos = ctxInPos7 + 1;
+                var _onAltar: Bool = ctxInput7.get(ctxInPos7) != 0;
+                return Pkg_level_RoomLoot.FreeItem(_cx, _cy, _i, _onAltar);
             case 3:
-                return Pkg_level_ZDoorContentClue.CShop;
+                var ctxInput8: haxe.io.Bytes = ctx.input;
+                var ctxInPos8: Int = ctx.inPos;
+                var var91: Int = ctxInPos8;
+                ctx.inPos = ctxInPos8 + 1;
+                _cx = ctxInput8.get(ctxInPos8);
+                if (_cx == 128) {
+                    _cx = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput9: haxe.io.Bytes = ctx.input;
+                var ctxInPos9: Int = ctx.inPos;
+                var var102: Int = ctxInPos9;
+                ctx.inPos = ctxInPos9 + 1;
+                _cy = ctxInput9.get(ctxInPos9);
+                if (_cy == 128) {
+                    _cy = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput10: haxe.io.Bytes = ctx.input;
+                var ctxInPos10: Int = ctx.inPos;
+                var var113: Int = ctxInPos10;
+                ctx.inPos = ctxInPos10 + 1;
+                var var115: Int = ctxInput10.get(ctxInPos10);
+                if (var115 == 128) {
+                    var115 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var115 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var115 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var115 - 1;
+                }
+                var _altReward: tool.InventItem = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                return Pkg_level_RoomLoot.FreeBlueprint(_cx, _cy, v0, _altReward);
             case 4:
-                return Pkg_level_ZDoorContentClue.CKey;
+                var ctxInput11: haxe.io.Bytes = ctx.input;
+                var ctxInPos11: Int = ctx.inPos;
+                var var136: Int = ctxInPos11;
+                ctx.inPos = ctxInPos11 + 1;
+                var var138: Int = ctxInput11.get(ctxInPos11);
+                if (var138 == 128) {
+                    var138 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var138 == 0) {
+                    _items = null;
+                } else {
+                    _items = ([] : Array<tool.InventItem>);
+                    var151 = var138 - 1;
+                    for (var152 in 0...var151) {
+                        e0 = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                        _items[var152] = e0;
+                    }
+                }
+                var ctxInput12: haxe.io.Bytes = ctx.input;
+                var ctxInPos12: Int = ctx.inPos;
+                ctx.inPos = ctxInPos12 + 1;
+                var _trapped: Bool = ctxInput12.get(ctxInPos12) != 0;
+                return Pkg_level_RoomLoot.Chest(_items, _trapped);
             case 5:
-                return Pkg_level_ZDoorContentClue.CExit;
+                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                return Pkg_level_RoomLoot.LoreEventGlobalDrop(_i);
             case 6:
-                return Pkg_level_ZDoorContentClue.CTimedDoor;
+                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                var ctxInput13: haxe.io.Bytes = ctx.input;
+                var ctxInPos13: Int = ctx.inPos;
+                var var177: Int = ctxInPos13;
+                ctx.inPos = ctxInPos13 + 1;
+                var var179: Int = ctxInput13.get(ctxInPos13);
+                if (var179 == 128) {
+                    var179 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var179 == 0) {
+                    _examinableId = null;
+                } else {
+                    _examinableId = ctx.input.getString(ctx.inPos, var179 - 1, null);
+                    ctx.inPos += var179 - 1;
+                }
+                return Pkg_level_RoomLoot.LoreEventExaminableDrop(_i, _examinableId);
+            case 7:
+                var ctxInput14: haxe.io.Bytes = ctx.input;
+                var ctxInPos14: Int = ctx.inPos;
+                var var198: Int = ctxInPos14;
+                ctx.inPos = ctxInPos14 + 1;
+                _cx = ctxInput14.get(ctxInPos14);
+                if (_cx == 128) {
+                    _cx = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput15: haxe.io.Bytes = ctx.input;
+                var ctxInPos15: Int = ctx.inPos;
+                var var209: Int = ctxInPos15;
+                ctx.inPos = ctxInPos15 + 1;
+                _cy = ctxInput15.get(ctxInPos15);
+                if (_cy == 128) {
+                    _cy = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput16: haxe.io.Bytes = ctx.input;
+                var ctxInPos16: Int = ctx.inPos;
+                var var220: Int = ctxInPos16;
+                ctx.inPos = ctxInPos16 + 1;
+                var _dir: Int = ctxInput16.get(ctxInPos16);
+                if (_dir == 128) {
+                    _dir = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                return Pkg_level_RoomLoot.HiddenBlock(_cx, _cy, _dir, _i);
+            case 8:
+                var ctxInput17: haxe.io.Bytes = ctx.input;
+                var ctxInPos17: Int = ctx.inPos;
+                var var236: Int = ctxInPos17;
+                ctx.inPos = ctxInPos17 + 1;
+                var _n: Int = ctxInput17.get(ctxInPos17);
+                if (_n == 128) {
+                    _n = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return Pkg_level_RoomLoot.Cells(_n);
+            case 9:
+                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                var ctxInput18: haxe.io.Bytes = ctx.input;
+                var ctxInPos18: Int = ctx.inPos;
+                var var252: Int = ctxInPos18;
+                ctx.inPos = ctxInPos18 + 1;
+                _cx = ctxInput18.get(ctxInPos18);
+                if (_cx == 128) {
+                    _cx = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                var ctxInput19: haxe.io.Bytes = ctx.input;
+                var ctxInPos19: Int = ctx.inPos;
+                var var263: Int = ctxInPos19;
+                ctx.inPos = ctxInPos19 + 1;
+                _cy = ctxInput19.get(ctxInPos19);
+                if (_cy == 128) {
+                    _cy = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return Pkg_level_RoomLoot.LegendaryAltar(_i, _cx, _cy);
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Level_ZDoorContentClue {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_level_ZDoorContentClue): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -8620,10 +8593,8 @@ class Level_ZDoorContentClue {
             }
         }
     }
-}
 
-class Level_ZDoorType {
-    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_ZDoorType {
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_ZDoorContentClue {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -8634,48 +8605,24 @@ class Level_ZDoorType {
         }
         switch (b) {
             case 1:
-                var ctxInput2: haxe.io.Bytes = ctx.input;
-                var ctxInPos2: Int = ctx.inPos;
-                var var17: Int = ctxInPos2;
-                ctx.inPos = ctxInPos2 + 1;
-                var _req: Int = ctxInput2.get(ctxInPos2);
-                if (_req == 128) {
-                    _req = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return Pkg_level_ZDoorType.BossRune(_req);
+                return Pkg_level_ZDoorContentClue.CTreasure;
             case 2:
-                var ctxInput3: haxe.io.Bytes = ctx.input;
-                var ctxInPos3: Int = ctx.inPos;
-                var var28: Int = ctxInPos3;
-                ctx.inPos = ctxInPos3 + 1;
-                var _n: Int = ctxInput3.get(ctxInPos3);
-                if (_n == 128) {
-                    _n = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return Pkg_level_ZDoorType.PerfectKills(_n);
+                return Pkg_level_ZDoorContentClue.CCursed;
             case 3:
-                var _minutes: Float = ctx.input.getFloat(ctx.inPos);
-                ctx.inPos += 4;
-                return Pkg_level_ZDoorType.Timed(_minutes);
+                return Pkg_level_ZDoorContentClue.CShop;
             case 4:
-                return Pkg_level_ZDoorType.Conditional;
+                return Pkg_level_ZDoorContentClue.CKey;
             case 5:
-                return Pkg_level_ZDoorType.TumulusAntichamber;
+                return Pkg_level_ZDoorContentClue.CExit;
             case 6:
-                return Pkg_level_ZDoorType.CliffEnigma;
-            case 7:
-                return Pkg_level_ZDoorType.TrainingArena;
-            case 8:
-                return Pkg_level_ZDoorType.PurpleTeleport;
-            case 9:
-                return Pkg_level_ZDoorType.BossRushTeleport;
+                return Pkg_level_ZDoorContentClue.CTimedDoor;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Level_ZDoorType {
     public static function doSerialize(ctx: hxbit.Serializer, v: Pkg_level_ZDoorType): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -8877,14 +8824,8 @@ class Level_ZDoorType {
             }
         }
     }
-}
 
-class LootType {
-    public static function doUnserialize(ctx: hxbit.Serializer): std.LootType {
-        var _v: Int;
-        var v0: String;
-        var _i: tool.InventItem;
-        var _sprId: String;
+    public static function doUnserialize(ctx: hxbit.Serializer): Pkg_level_ZDoorType {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -8897,106 +8838,48 @@ class LootType {
             case 1:
                 var ctxInput2: haxe.io.Bytes = ctx.input;
                 var ctxInPos2: Int = ctx.inPos;
-                var var24: Int = ctxInPos2;
+                var var17: Int = ctxInPos2;
                 ctx.inPos = ctxInPos2 + 1;
-                _v = ctxInput2.get(ctxInPos2);
-                if (_v == 128) {
-                    _v = ctx.input.getInt32(ctx.inPos);
+                var _req: Int = ctxInput2.get(ctxInPos2);
+                if (_req == 128) {
+                    _req = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                return std.LootType.MoneyGold(_v);
+                return Pkg_level_ZDoorType.BossRune(_req);
             case 2:
                 var ctxInput3: haxe.io.Bytes = ctx.input;
                 var ctxInPos3: Int = ctx.inPos;
-                var var35: Int = ctxInPos3;
+                var var28: Int = ctxInPos3;
                 ctx.inPos = ctxInPos3 + 1;
-                _v = ctxInput3.get(ctxInPos3);
-                if (_v == 128) {
-                    _v = ctx.input.getInt32(ctx.inPos);
+                var _n: Int = ctxInput3.get(ctxInPos3);
+                if (_n == 128) {
+                    _n = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                return std.LootType.MoneyGem(_v);
+                return Pkg_level_ZDoorType.PerfectKills(_n);
             case 3:
-                return std.LootType.GenericCell;
-            case 4:
-                return std.LootType.GenericCellBonus;
-            case 5:
-                var ctxInput4: haxe.io.Bytes = ctx.input;
-                var ctxInPos4: Int = ctx.inPos;
-                var var49: Int = ctxInPos4;
-                ctx.inPos = ctxInPos4 + 1;
-                var var51: Int = ctxInput4.get(ctxInPos4);
-                if (var51 == 128) {
-                    var51 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var51 == 0) {
-                    v0 = null;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var51 - 1, null);
-                    ctx.inPos += var51 - 1;
-                }
-                return std.LootType.Blueprint(v0);
-            case 6:
-                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                return std.LootType.InvItem(_i);
-            case 7:
-                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var ctxInput5: haxe.io.Bytes = ctx.input;
-                var ctxInPos5: Int = ctx.inPos;
-                var var74: Int = ctxInPos5;
-                ctx.inPos = ctxInPos5 + 1;
-                var var76: Int = ctxInput5.get(ctxInPos5);
-                if (var76 == 128) {
-                    var76 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var76 == 0) {
-                    _sprId = null;
-                } else {
-                    _sprId = ctx.input.getString(ctx.inPos, var76 - 1, null);
-                    ctx.inPos += var76 - 1;
-                }
-                return std.LootType.Ammo(_i, _sprId);
-            case 8:
-                return std.LootType.LeechDrop;
-            case 9:
-                var _prct: Float = ctx.input.getFloat(ctx.inPos);
+                var _minutes: Float = ctx.input.getFloat(ctx.inPos);
                 ctx.inPos += 4;
-                return std.LootType.HealDrop(_prct);
-            case 10:
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var102: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                _v = ctxInput6.get(ctxInPos6);
-                if (_v == 128) {
-                    _v = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return std.LootType.MoneyGoldCombo(_v);
-            case 11:
-                var ctxInput7: haxe.io.Bytes = ctx.input;
-                var ctxInPos7: Int = ctx.inPos;
-                var var114: Int = ctxInPos7;
-                ctx.inPos = ctxInPos7 + 1;
-                _v = ctxInput7.get(ctxInPos7);
-                if (_v == 128) {
-                    _v = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                return std.LootType.MoneyGemCombo(_v);
-            case 12:
-                var ctxInput8: haxe.io.Bytes = ctx.input;
-                var ctxInPos8: Int = ctx.inPos;
-                ctx.inPos = ctxInPos8 + 1;
-                var _big: Bool = ctxInput8.get(ctxInPos8) != 0;
-                return std.LootType.Heart(_big);
+                return Pkg_level_ZDoorType.Timed(_minutes);
+            case 4:
+                return Pkg_level_ZDoorType.Conditional;
+            case 5:
+                return Pkg_level_ZDoorType.TumulusAntichamber;
+            case 6:
+                return Pkg_level_ZDoorType.CliffEnigma;
+            case 7:
+                return Pkg_level_ZDoorType.TrainingArena;
+            case 8:
+                return Pkg_level_ZDoorType.PurpleTeleport;
+            case 9:
+                return Pkg_level_ZDoorType.BossRushTeleport;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class LootType {
     public static function doSerialize(ctx: hxbit.Serializer, v: std.LootType): Void {
         var v1: Int;
         var ctxOut2: haxe.io.BytesBuffer;
@@ -9424,12 +9307,12 @@ class LootType {
             }
         }
     }
-}
 
-class Tool_HeadMode {
-    public static function doUnserialize(ctx: hxbit.Serializer): tool.HeadMode {
-        var _coreCol: Int;
-        var _smokeCol: Int;
+    public static function doUnserialize(ctx: hxbit.Serializer): std.LootType {
+        var _v: Int;
+        var v0: String;
+        var _i: tool.InventItem;
+        var _sprId: String;
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -9440,58 +9323,110 @@ class Tool_HeadMode {
         }
         switch (b) {
             case 1:
-                return tool.HeadMode.None;
-            case 2:
-                return tool.HeadMode.Normal;
-            case 3:
-                return tool.HeadMode.NormalNoEye;
-            case 4:
-                return tool.HeadMode.EyeOnly;
-            case 5:
                 var ctxInput2: haxe.io.Bytes = ctx.input;
                 var ctxInPos2: Int = ctx.inPos;
-                var var22: Int = ctxInPos2;
+                var var24: Int = ctxInPos2;
                 ctx.inPos = ctxInPos2 + 1;
-                _coreCol = ctxInput2.get(ctxInPos2);
-                if (_coreCol == 128) {
-                    _coreCol = ctx.input.getInt32(ctx.inPos);
+                _v = ctxInput2.get(ctxInPos2);
+                if (_v == 128) {
+                    _v = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
+                return std.LootType.MoneyGold(_v);
+            case 2:
                 var ctxInput3: haxe.io.Bytes = ctx.input;
                 var ctxInPos3: Int = ctx.inPos;
-                var var11: Int = ctxInPos3;
+                var var35: Int = ctxInPos3;
                 ctx.inPos = ctxInPos3 + 1;
-                _smokeCol = ctxInput3.get(ctxInPos3);
-                if (_smokeCol == 128) {
-                    _smokeCol = ctx.input.getInt32(ctx.inPos);
+                _v = ctxInput3.get(ctxInPos3);
+                if (_v == 128) {
+                    _v = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                return tool.HeadMode.Fire(_coreCol, _smokeCol);
-            case 6:
+                return std.LootType.MoneyGem(_v);
+            case 3:
+                return std.LootType.GenericCell;
+            case 4:
+                return std.LootType.GenericCellBonus;
+            case 5:
                 var ctxInput4: haxe.io.Bytes = ctx.input;
                 var ctxInPos4: Int = ctx.inPos;
-                var var42: Int = ctxInPos4;
+                var var49: Int = ctxInPos4;
                 ctx.inPos = ctxInPos4 + 1;
-                _coreCol = ctxInput4.get(ctxInPos4);
-                if (_coreCol == 128) {
-                    _coreCol = ctx.input.getInt32(ctx.inPos);
+                var var51: Int = ctxInput4.get(ctxInPos4);
+                if (var51 == 128) {
+                    var51 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
+                if (var51 == 0) {
+                    v0 = null;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var51 - 1, null);
+                    ctx.inPos += var51 - 1;
+                }
+                return std.LootType.Blueprint(v0);
+            case 6:
+                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
+                return std.LootType.InvItem(_i);
+            case 7:
+                _i = (cast ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 var ctxInput5: haxe.io.Bytes = ctx.input;
                 var ctxInPos5: Int = ctx.inPos;
-                var var53: Int = ctxInPos5;
+                var var74: Int = ctxInPos5;
                 ctx.inPos = ctxInPos5 + 1;
-                _smokeCol = ctxInput5.get(ctxInPos5);
-                if (_smokeCol == 128) {
-                    _smokeCol = ctx.input.getInt32(ctx.inPos);
+                var var76: Int = ctxInput5.get(ctxInPos5);
+                if (var76 == 128) {
+                    var76 = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                return tool.HeadMode.Electric(_coreCol, _smokeCol);
+                if (var76 == 0) {
+                    _sprId = null;
+                } else {
+                    _sprId = ctx.input.getString(ctx.inPos, var76 - 1, null);
+                    ctx.inPos += var76 - 1;
+                }
+                return std.LootType.Ammo(_i, _sprId);
+            case 8:
+                return std.LootType.LeechDrop;
+            case 9:
+                var _prct: Float = ctx.input.getFloat(ctx.inPos);
+                ctx.inPos += 4;
+                return std.LootType.HealDrop(_prct);
+            case 10:
+                var ctxInput6: haxe.io.Bytes = ctx.input;
+                var ctxInPos6: Int = ctx.inPos;
+                var var102: Int = ctxInPos6;
+                ctx.inPos = ctxInPos6 + 1;
+                _v = ctxInput6.get(ctxInPos6);
+                if (_v == 128) {
+                    _v = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return std.LootType.MoneyGoldCombo(_v);
+            case 11:
+                var ctxInput7: haxe.io.Bytes = ctx.input;
+                var ctxInPos7: Int = ctx.inPos;
+                var var114: Int = ctxInPos7;
+                ctx.inPos = ctxInPos7 + 1;
+                _v = ctxInput7.get(ctxInPos7);
+                if (_v == 128) {
+                    _v = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                return std.LootType.MoneyGemCombo(_v);
+            case 12:
+                var ctxInput8: haxe.io.Bytes = ctx.input;
+                var ctxInPos8: Int = ctx.inPos;
+                ctx.inPos = ctxInPos8 + 1;
+                var _big: Bool = ctxInput8.get(ctxInPos8) != 0;
+                return std.LootType.Heart(_big);
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Tool_HeadMode {
     public static function doSerialize(ctx: hxbit.Serializer, v: tool.HeadMode): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -9713,12 +9648,10 @@ class Tool_HeadMode {
             }
         }
     }
-}
 
-class Tool_InventItemKind {
-    public static function doUnserialize(ctx: hxbit.Serializer): tool.InventItemKind {
-        var v0: String;
-        var _k: String;
+    public static function doUnserialize(ctx: hxbit.Serializer): tool.HeadMode {
+        var _coreCol: Int;
+        var _smokeCol: Int;
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -9729,240 +9662,60 @@ class Tool_InventItemKind {
         }
         switch (b) {
             case 1:
+                return tool.HeadMode.None;
+            case 2:
+                return tool.HeadMode.Normal;
+            case 3:
+                return tool.HeadMode.NormalNoEye;
+            case 4:
+                return tool.HeadMode.EyeOnly;
+            case 5:
                 var ctxInput2: haxe.io.Bytes = ctx.input;
                 var ctxInPos2: Int = ctx.inPos;
-                var var18: Int = ctxInPos2;
+                var var22: Int = ctxInPos2;
                 ctx.inPos = ctxInPos2 + 1;
-                var var20: Int = ctxInput2.get(ctxInPos2);
-                if (var20 == 128) {
-                    var20 = ctx.input.getInt32(ctx.inPos);
+                _coreCol = ctxInput2.get(ctxInPos2);
+                if (_coreCol == 128) {
+                    _coreCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                if (var20 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var20 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var20 - 1;
-                }
-                return tool.InventItemKind.Weapon(v0);
-            case 2:
                 var ctxInput3: haxe.io.Bytes = ctx.input;
                 var ctxInPos3: Int = ctx.inPos;
-                var var36: Int = ctxInPos3;
+                var var11: Int = ctxInPos3;
                 ctx.inPos = ctxInPos3 + 1;
-                var var38: Int = ctxInput3.get(ctxInPos3);
-                if (var38 == 128) {
-                    var38 = ctx.input.getInt32(ctx.inPos);
+                _smokeCol = ctxInput3.get(ctxInPos3);
+                if (_smokeCol == 128) {
+                    _smokeCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                if (var38 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var38 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var38 - 1;
-                }
-                return tool.InventItemKind.Active(v0);
-            case 3:
+                return tool.HeadMode.Fire(_coreCol, _smokeCol);
+            case 6:
                 var ctxInput4: haxe.io.Bytes = ctx.input;
                 var ctxInPos4: Int = ctx.inPos;
-                var var57: Int = ctxInPos4;
+                var var42: Int = ctxInPos4;
                 ctx.inPos = ctxInPos4 + 1;
-                var var59: Int = ctxInput4.get(ctxInPos4);
-                if (var59 == 128) {
-                    var59 = ctx.input.getInt32(ctx.inPos);
+                _coreCol = ctxInput4.get(ctxInPos4);
+                if (_coreCol == 128) {
+                    _coreCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                if (var59 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var59 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var59 - 1;
-                }
-                return tool.InventItemKind.Talisman(v0);
-            case 4:
                 var ctxInput5: haxe.io.Bytes = ctx.input;
                 var ctxInPos5: Int = ctx.inPos;
-                var var78: Int = ctxInPos5;
+                var var53: Int = ctxInPos5;
                 ctx.inPos = ctxInPos5 + 1;
-                var var80: Int = ctxInput5.get(ctxInPos5);
-                if (var80 == 128) {
-                    var80 = ctx.input.getInt32(ctx.inPos);
+                _smokeCol = ctxInput5.get(ctxInPos5);
+                if (_smokeCol == 128) {
+                    _smokeCol = ctx.input.getInt32(ctx.inPos);
                     ctx.inPos += 4;
                 }
-                if (var80 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var80 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var80 - 1;
-                }
-                return tool.InventItemKind.BagItem(v0);
-            case 5:
-                return tool.InventItemKind.__D_Passive;
-            case 6:
-                var ctxInput6: haxe.io.Bytes = ctx.input;
-                var ctxInPos6: Int = ctx.inPos;
-                var var100: Int = ctxInPos6;
-                ctx.inPos = ctxInPos6 + 1;
-                var var102: Int = ctxInput6.get(ctxInPos6);
-                if (var102 == 128) {
-                    var102 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var102 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var102 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var102 - 1;
-                }
-                return tool.InventItemKind.Consumable(v0);
-            case 7:
-                var ctxInput7: haxe.io.Bytes = ctx.input;
-                var ctxInPos7: Int = ctx.inPos;
-                var var121: Int = ctxInPos7;
-                ctx.inPos = ctxInPos7 + 1;
-                var var123: Int = ctxInput7.get(ctxInPos7);
-                if (var123 == 128) {
-                    var123 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var123 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var123 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var123 - 1;
-                }
-                return tool.InventItemKind.PreciousLoot(v0);
-            case 8:
-                var ctxInput8: haxe.io.Bytes = ctx.input;
-                var ctxInPos8: Int = ctx.inPos;
-                var var142: Int = ctxInPos8;
-                ctx.inPos = ctxInPos8 + 1;
-                var var144: Int = ctxInput8.get(ctxInPos8);
-                if (var144 == 128) {
-                    var144 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var144 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var144 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var144 - 1;
-                }
-                return tool.InventItemKind.Meta(v0);
-            case 9:
-                var ctxInput9: haxe.io.Bytes = ctx.input;
-                var ctxInPos9: Int = ctx.inPos;
-                var var163: Int = ctxInPos9;
-                ctx.inPos = ctxInPos9 + 1;
-                var var165: Int = ctxInput9.get(ctxInPos9);
-                if (var165 == 128) {
-                    var165 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var165 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var165 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var165 - 1;
-                }
-                return tool.InventItemKind.Perk(v0);
-            case 10:
-                var ctxInput10: haxe.io.Bytes = ctx.input;
-                var ctxInPos10: Int = ctx.inPos;
-                var var184: Int = ctxInPos10;
-                ctx.inPos = ctxInPos10 + 1;
-                var var186: Int = ctxInput10.get(ctxInPos10);
-                if (var186 == 128) {
-                    var186 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var186 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var186 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var186 - 1;
-                }
-                return tool.InventItemKind.Skin(v0);
-            case 11:
-                var ctxInput11: haxe.io.Bytes = ctx.input;
-                var ctxInPos11: Int = ctx.inPos;
-                var var205: Int = ctxInPos11;
-                ctx.inPos = ctxInPos11 + 1;
-                var var207: Int = ctxInput11.get(ctxInPos11);
-                if (var207 == 128) {
-                    var207 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var207 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var207 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var207 - 1;
-                }
-                return tool.InventItemKind.Head(v0);
-            case 12:
-                var ctxInput12: haxe.io.Bytes = ctx.input;
-                var ctxInPos12: Int = ctx.inPos;
-                var var226: Int = ctxInPos12;
-                ctx.inPos = ctxInPos12 + 1;
-                var var228: Int = ctxInput12.get(ctxInPos12);
-                if (var228 == 128) {
-                    var228 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var228 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var228 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var228 - 1;
-                }
-                return tool.InventItemKind.Aspect(v0);
-            case 13:
-                var ctxInput13: haxe.io.Bytes = ctx.input;
-                var ctxInPos13: Int = ctx.inPos;
-                var var247: Int = ctxInPos13;
-                ctx.inPos = ctxInPos13 + 1;
-                var var249: Int = ctxInput13.get(ctxInPos13);
-                if (var249 == 128) {
-                    var249 = ctx.input.getInt32(ctx.inPos);
-                    ctx.inPos += 4;
-                }
-                if (var249 == 0) {
-                    v0 = null;
-                    _k = v0;
-                } else {
-                    v0 = ctx.input.getString(ctx.inPos, var249 - 1, null);
-                    _k = v0;
-                    ctx.inPos += var249 - 1;
-                }
-                return tool.InventItemKind.BossRushStatueUnlock(v0);
+                return tool.HeadMode.Electric(_coreCol, _smokeCol);
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Tool_InventItemKind {
     public static function doSerialize(ctx: hxbit.Serializer, v: tool.InventItemKind): Void {
         var k: String;
         var ctxOut2: haxe.io.BytesBuffer;
@@ -10759,10 +10512,10 @@ class Tool_InventItemKind {
             }
         }
     }
-}
 
-class Tool_vote_VoteAffixType {
-    public static function doUnserialize(ctx: hxbit.Serializer): tool.vote.VoteAffixType {
+    public static function doUnserialize(ctx: hxbit.Serializer): tool.InventItemKind {
+        var v0: String;
+        var _k: String;
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -10773,14 +10526,242 @@ class Tool_vote_VoteAffixType {
         }
         switch (b) {
             case 1:
-                return tool.vote.VoteAffixType.Affix;
+                var ctxInput2: haxe.io.Bytes = ctx.input;
+                var ctxInPos2: Int = ctx.inPos;
+                var var18: Int = ctxInPos2;
+                ctx.inPos = ctxInPos2 + 1;
+                var var20: Int = ctxInput2.get(ctxInPos2);
+                if (var20 == 128) {
+                    var20 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var20 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var20 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var20 - 1;
+                }
+                return tool.InventItemKind.Weapon(v0);
             case 2:
-                return tool.vote.VoteAffixType.Tier;
+                var ctxInput3: haxe.io.Bytes = ctx.input;
+                var ctxInPos3: Int = ctx.inPos;
+                var var36: Int = ctxInPos3;
+                ctx.inPos = ctxInPos3 + 1;
+                var var38: Int = ctxInput3.get(ctxInPos3);
+                if (var38 == 128) {
+                    var38 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var38 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var38 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var38 - 1;
+                }
+                return tool.InventItemKind.Active(v0);
+            case 3:
+                var ctxInput4: haxe.io.Bytes = ctx.input;
+                var ctxInPos4: Int = ctx.inPos;
+                var var57: Int = ctxInPos4;
+                ctx.inPos = ctxInPos4 + 1;
+                var var59: Int = ctxInput4.get(ctxInPos4);
+                if (var59 == 128) {
+                    var59 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var59 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var59 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var59 - 1;
+                }
+                return tool.InventItemKind.Talisman(v0);
+            case 4:
+                var ctxInput5: haxe.io.Bytes = ctx.input;
+                var ctxInPos5: Int = ctx.inPos;
+                var var78: Int = ctxInPos5;
+                ctx.inPos = ctxInPos5 + 1;
+                var var80: Int = ctxInput5.get(ctxInPos5);
+                if (var80 == 128) {
+                    var80 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var80 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var80 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var80 - 1;
+                }
+                return tool.InventItemKind.BagItem(v0);
+            case 5:
+                return tool.InventItemKind.__D_Passive;
+            case 6:
+                var ctxInput6: haxe.io.Bytes = ctx.input;
+                var ctxInPos6: Int = ctx.inPos;
+                var var100: Int = ctxInPos6;
+                ctx.inPos = ctxInPos6 + 1;
+                var var102: Int = ctxInput6.get(ctxInPos6);
+                if (var102 == 128) {
+                    var102 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var102 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var102 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var102 - 1;
+                }
+                return tool.InventItemKind.Consumable(v0);
+            case 7:
+                var ctxInput7: haxe.io.Bytes = ctx.input;
+                var ctxInPos7: Int = ctx.inPos;
+                var var121: Int = ctxInPos7;
+                ctx.inPos = ctxInPos7 + 1;
+                var var123: Int = ctxInput7.get(ctxInPos7);
+                if (var123 == 128) {
+                    var123 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var123 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var123 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var123 - 1;
+                }
+                return tool.InventItemKind.PreciousLoot(v0);
+            case 8:
+                var ctxInput8: haxe.io.Bytes = ctx.input;
+                var ctxInPos8: Int = ctx.inPos;
+                var var142: Int = ctxInPos8;
+                ctx.inPos = ctxInPos8 + 1;
+                var var144: Int = ctxInput8.get(ctxInPos8);
+                if (var144 == 128) {
+                    var144 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var144 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var144 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var144 - 1;
+                }
+                return tool.InventItemKind.Meta(v0);
+            case 9:
+                var ctxInput9: haxe.io.Bytes = ctx.input;
+                var ctxInPos9: Int = ctx.inPos;
+                var var163: Int = ctxInPos9;
+                ctx.inPos = ctxInPos9 + 1;
+                var var165: Int = ctxInput9.get(ctxInPos9);
+                if (var165 == 128) {
+                    var165 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var165 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var165 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var165 - 1;
+                }
+                return tool.InventItemKind.Perk(v0);
+            case 10:
+                var ctxInput10: haxe.io.Bytes = ctx.input;
+                var ctxInPos10: Int = ctx.inPos;
+                var var184: Int = ctxInPos10;
+                ctx.inPos = ctxInPos10 + 1;
+                var var186: Int = ctxInput10.get(ctxInPos10);
+                if (var186 == 128) {
+                    var186 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var186 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var186 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var186 - 1;
+                }
+                return tool.InventItemKind.Skin(v0);
+            case 11:
+                var ctxInput11: haxe.io.Bytes = ctx.input;
+                var ctxInPos11: Int = ctx.inPos;
+                var var205: Int = ctxInPos11;
+                ctx.inPos = ctxInPos11 + 1;
+                var var207: Int = ctxInput11.get(ctxInPos11);
+                if (var207 == 128) {
+                    var207 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var207 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var207 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var207 - 1;
+                }
+                return tool.InventItemKind.Head(v0);
+            case 12:
+                var ctxInput12: haxe.io.Bytes = ctx.input;
+                var ctxInPos12: Int = ctx.inPos;
+                var var226: Int = ctxInPos12;
+                ctx.inPos = ctxInPos12 + 1;
+                var var228: Int = ctxInput12.get(ctxInPos12);
+                if (var228 == 128) {
+                    var228 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var228 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var228 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var228 - 1;
+                }
+                return tool.InventItemKind.Aspect(v0);
+            case 13:
+                var ctxInput13: haxe.io.Bytes = ctx.input;
+                var ctxInPos13: Int = ctx.inPos;
+                var var247: Int = ctxInPos13;
+                ctx.inPos = ctxInPos13 + 1;
+                var var249: Int = ctxInput13.get(ctxInPos13);
+                if (var249 == 128) {
+                    var249 = ctx.input.getInt32(ctx.inPos);
+                    ctx.inPos += 4;
+                }
+                if (var249 == 0) {
+                    v0 = null;
+                    _k = v0;
+                } else {
+                    v0 = ctx.input.getString(ctx.inPos, var249 - 1, null);
+                    _k = v0;
+                    ctx.inPos += var249 - 1;
+                }
+                return tool.InventItemKind.BossRushStatueUnlock(v0);
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Tool_vote_VoteAffixType {
     public static function doSerialize(ctx: hxbit.Serializer, v: tool.vote.VoteAffixType): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -10820,10 +10801,8 @@ class Tool_vote_VoteAffixType {
             }
         }
     }
-}
 
-class CollisionMode {
-    public static function doUnserialize(ctx: hxbit.Serializer): std.CollisionMode {
+    public static function doUnserialize(ctx: hxbit.Serializer): tool.vote.VoteAffixType {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -10834,26 +10813,16 @@ class CollisionMode {
         }
         switch (b) {
             case 1:
-                return std.CollisionMode.Normal;
+                return tool.vote.VoteAffixType.Affix;
             case 2:
-                return std.CollisionMode.All;
-            case 3:
-                return std.CollisionMode.None;
-            case 4:
-                return std.CollisionMode.Ladder;
-            case 5:
-                return std.CollisionMode.Pully;
-            case 6:
-                return std.CollisionMode.WallGrab;
-            case 7:
-                return std.CollisionMode.IgnoreOneWay;
-            case 8:
-                return std.CollisionMode.IgnoreWalls;
+                return tool.vote.VoteAffixType.Tier;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class CollisionMode {
     public static function doSerialize(ctx: hxbit.Serializer, v: std.CollisionMode): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -10965,10 +10934,8 @@ class CollisionMode {
             }
         }
     }
-}
 
-class LinkType {
-    public static function doUnserialize(ctx: hxbit.Serializer): std.LinkType {
+    public static function doUnserialize(ctx: hxbit.Serializer): std.CollisionMode {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -10979,26 +10946,28 @@ class LinkType {
         }
         switch (b) {
             case 1:
-                return std.LinkType.Walk;
+                return std.CollisionMode.Normal;
             case 2:
-                return std.LinkType.CrossDoor;
+                return std.CollisionMode.All;
             case 3:
-                return std.LinkType.NarrowWalk;
+                return std.CollisionMode.None;
             case 4:
-                return std.LinkType.Fall;
+                return std.CollisionMode.Ladder;
             case 5:
-                return std.LinkType.HighFall;
+                return std.CollisionMode.Pully;
             case 6:
-                return std.LinkType.Jump;
+                return std.CollisionMode.WallGrab;
             case 7:
-                return std.LinkType.HorizontalJump;
+                return std.CollisionMode.IgnoreOneWay;
             case 8:
-                return std.LinkType.HighJump;
+                return std.CollisionMode.IgnoreWalls;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class LinkType {
     public static function doSerialize(ctx: hxbit.Serializer, v: std.LinkType): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -11110,10 +11079,8 @@ class LinkType {
             }
         }
     }
-}
 
-class NpcId {
-    public static function doUnserialize(ctx: hxbit.Serializer): std.NpcId {
+    public static function doUnserialize(ctx: hxbit.Serializer): std.LinkType {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -11124,84 +11091,28 @@ class NpcId {
         }
         switch (b) {
             case 1:
-                return std.NpcId.Knight;
+                return std.LinkType.Walk;
             case 2:
-                return std.NpcId.Scribe;
+                return std.LinkType.CrossDoor;
             case 3:
-                return std.NpcId.Collector;
+                return std.LinkType.NarrowWalk;
             case 4:
-                return std.NpcId.Docker;
+                return std.LinkType.Fall;
             case 5:
-                return std.NpcId.PlagueDoctor;
+                return std.LinkType.HighFall;
             case 6:
-                return std.NpcId.SewerCreature;
+                return std.LinkType.Jump;
             case 7:
-                return std.NpcId.CryptDemon;
+                return std.LinkType.HorizontalJump;
             case 8:
-                return std.NpcId.Sign;
-            case 9:
-                return std.NpcId.Berserk;
-            case 10:
-                return std.NpcId.ScoringGuy;
-            case 11:
-                return std.NpcId.InternMerchant;
-            case 12:
-                return std.NpcId.Blacksmith;
-            case 13:
-                return std.NpcId.PerkMaster;
-            case 14:
-                return std.NpcId.SmallBlacksmith;
-            case 15:
-                return std.NpcId.ChallengeGuy;
-            case 16:
-                return std.NpcId.Tailor;
-            case 17:
-                return std.NpcId.GlitchedKnight;
-            case 18:
-                return std.NpcId.TickPriest;
-            case 19:
-                return std.NpcId.CollectorIntern;
-            case 20:
-                return std.NpcId.TrainingKnight;
-            case 21:
-                return std.NpcId.TrainingKnightBoss;
-            case 22:
-                return std.NpcId.AspectMaster;
-            case 23:
-                return std.NpcId.Fisherfish;
-            case 24:
-                return std.NpcId.Banker;
-            case 25:
-                return std.NpcId.PiggyBankKid;
-            case 26:
-                return std.NpcId.GuillainLibrarian;
-            case 27:
-                return std.NpcId.GuillainMimic;
-            case 28:
-                return std.NpcId.GuillainHidden;
-            case 29:
-                return std.NpcId.SoulKnightBug;
-            case 30:
-                return std.NpcId.BossRushNPC;
-            case 31:
-                return std.NpcId.Architect;
-            case 32:
-                return std.NpcId.SlayTheSpireNeow;
-            case 33:
-                return std.NpcId.AlucardNpc;
-            case 34:
-                return std.NpcId.RichterNpc;
-            case 35:
-                return std.NpcId.CollectorShanoa;
-            case 36:
-                return std.NpcId.Maria;
-            case 37:
-                return std.NpcId.TailorDaughter;
+                return std.LinkType.HighJump;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class NpcId {
     public static function doSerialize(ctx: hxbit.Serializer, v: std.NpcId): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -11661,10 +11572,8 @@ class NpcId {
             }
         }
     }
-}
 
-class Triggerability {
-    public static function doUnserialize(ctx: hxbit.Serializer): std.Triggerability {
+    public static function doUnserialize(ctx: hxbit.Serializer): std.NpcId {
         var ctxInput: haxe.io.Bytes = ctx.input;
         var ctxInPos: Int = ctx.inPos;
         var var3: Int = ctxInPos;
@@ -11675,16 +11584,86 @@ class Triggerability {
         }
         switch (b) {
             case 1:
-                return std.Triggerability.Never;
+                return std.NpcId.Knight;
             case 2:
-                return std.Triggerability.Once;
+                return std.NpcId.Scribe;
             case 3:
-                return std.Triggerability.Always;
+                return std.NpcId.Collector;
+            case 4:
+                return std.NpcId.Docker;
+            case 5:
+                return std.NpcId.PlagueDoctor;
+            case 6:
+                return std.NpcId.SewerCreature;
+            case 7:
+                return std.NpcId.CryptDemon;
+            case 8:
+                return std.NpcId.Sign;
+            case 9:
+                return std.NpcId.Berserk;
+            case 10:
+                return std.NpcId.ScoringGuy;
+            case 11:
+                return std.NpcId.InternMerchant;
+            case 12:
+                return std.NpcId.Blacksmith;
+            case 13:
+                return std.NpcId.PerkMaster;
+            case 14:
+                return std.NpcId.SmallBlacksmith;
+            case 15:
+                return std.NpcId.ChallengeGuy;
+            case 16:
+                return std.NpcId.Tailor;
+            case 17:
+                return std.NpcId.GlitchedKnight;
+            case 18:
+                return std.NpcId.TickPriest;
+            case 19:
+                return std.NpcId.CollectorIntern;
+            case 20:
+                return std.NpcId.TrainingKnight;
+            case 21:
+                return std.NpcId.TrainingKnightBoss;
+            case 22:
+                return std.NpcId.AspectMaster;
+            case 23:
+                return std.NpcId.Fisherfish;
+            case 24:
+                return std.NpcId.Banker;
+            case 25:
+                return std.NpcId.PiggyBankKid;
+            case 26:
+                return std.NpcId.GuillainLibrarian;
+            case 27:
+                return std.NpcId.GuillainMimic;
+            case 28:
+                return std.NpcId.GuillainHidden;
+            case 29:
+                return std.NpcId.SoulKnightBug;
+            case 30:
+                return std.NpcId.BossRushNPC;
+            case 31:
+                return std.NpcId.Architect;
+            case 32:
+                return std.NpcId.SlayTheSpireNeow;
+            case 33:
+                return std.NpcId.AlucardNpc;
+            case 34:
+                return std.NpcId.RichterNpc;
+            case 35:
+                return std.NpcId.CollectorShanoa;
+            case 36:
+                return std.NpcId.Maria;
+            case 37:
+                return std.NpcId.TailorDaughter;
             default:
                 throw "Invalid enum index " + b;
         }
     }
+}
 
+class Triggerability {
     public static function doSerialize(ctx: hxbit.Serializer, v: std.Triggerability): Void {
         var ctxOut2: haxe.io.BytesBuffer;
         var b3: hl.Bytes;
@@ -11734,6 +11713,27 @@ class Triggerability {
                     @:privateAccess ctxOut4.pos = pos5 + 1;
                     b5[pos5] = 3;
             }
+        }
+    }
+
+    public static function doUnserialize(ctx: hxbit.Serializer): std.Triggerability {
+        var ctxInput: haxe.io.Bytes = ctx.input;
+        var ctxInPos: Int = ctx.inPos;
+        var var3: Int = ctxInPos;
+        ctx.inPos = ctxInPos + 1;
+        var b: Int = ctxInput.get(ctxInPos);
+        if (b == 0) {
+            return null;
+        }
+        switch (b) {
+            case 1:
+                return std.Triggerability.Never;
+            case 2:
+                return std.Triggerability.Once;
+            case 3:
+                return std.Triggerability.Always;
+            default:
+                throw "Invalid enum index " + b;
         }
     }
 }

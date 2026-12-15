@@ -17,7 +17,7 @@ class Atlas {
     }
     public static var reloading: haxe.ds.StringMap<Dynamic> = new haxe.ds.StringMap();
 
-    public static function load(atlasPath: String, onReload: (Void -> Void), notZeroBaseds: Array<String>, properties: Array<Dynamic>): SpriteLib {
+    public static function load(atlasPath: String, onReload: (Void -> Void), notZeroBaseds: Array<String>, properties: Array<String>): SpriteLib {
         var notZeroMap: haxe.ds.StringMap<Bool> = new haxe.ds.StringMap<Bool>();
         if (notZeroBaseds != null) {
             for (id in notZeroBaseds) {
@@ -27,11 +27,13 @@ class Atlas {
         var propertiesMap: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
         if (properties != null) {
             var propertiesLength: Int = properties.length;
-            for (i in 0...propertiesLength) {
+            var i: Int = 0;
+            while (i < propertiesLength) {
                 propertiesMap.set(properties[i], properties.length - 1 - i);
+                i++;
             }
         }
-        var atlas: hxd.res.Atlas = (cast hxd.Res.load(atlasPath).to(hxd.res.Atlas) : hxd.res.Atlas);
+        var atlas: hxd.res.Atlas = cast hxd.Res.load(atlasPath).to(hxd.res.Atlas);
         var lib: SpriteLib = Atlas.convertToSlib(atlas, notZeroMap, propertiesMap, atlasPath);
         return lib;
     }

@@ -100,7 +100,7 @@ class CurveTimeline implements spine.Timeline {
         return 0;
     }
 
-    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
     }
 
     public function setCurve(frameIndex: Int, cx1: Float, cy1: Float, cx2: Float, cy2: Float): Void {
@@ -195,7 +195,7 @@ class RotateTimeline extends spine.Animation.CurveTimeline {
         return (0 << 24) + this.boneIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var r: Float;
         var var43: Int;
         var var90: Int;
@@ -280,7 +280,7 @@ class TranslateTimeline extends spine.Animation.CurveTimeline {
         return (1 << 24) + this.boneIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var boneX: Float;
         var var39: Float;
         var boneY: Float;
@@ -346,7 +346,7 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
         return (2 << 24) + this.boneIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var boneScaleX: Float;
         var var40: Float;
         var boneScaleY: Float;
@@ -432,7 +432,7 @@ class ShearTimeline extends spine.Animation.TranslateTimeline {
         return (3 << 24) + this.boneIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var boneShearX: Float;
         var var39: Float;
         var boneShearY: Float;
@@ -519,7 +519,7 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
         return (5 << 24) + this.slotIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var slotColor: spine.support.graphics.Color;
         var dataColor: spine.support.graphics.Color;
         var color: spine.support.graphics.Color;
@@ -657,7 +657,7 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
         return (14 << 24) + this.slotIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var slotColor: spine.support.graphics.Color;
         var dataColor: spine.support.graphics.Color;
         var slotDarkColor: spine.support.graphics.Color;
@@ -872,7 +872,7 @@ class AttachmentTimeline implements spine.Timeline {
         return (4 << 24) + this.slotIndex;
     }
 
-    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var attachmentName: String;
         var var18: spine.attachments.Attachment;
         var slotAttachmentVertices: Array<Float>;
@@ -983,7 +983,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
         return (6 << 27) + this.attachment.id + this.slotIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var vertexAttachment: spine.attachments.VertexAttachment;
         var var62: Int;
         var vertices: Array<Float>;
@@ -1140,7 +1140,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
 
 class EventTimeline implements spine.Timeline {
     public var frames: Array<Float>;
-    public var events: Array<Dynamic>;
+    public var events: Array<spine.Event>;
 
     public function new(frameCount: Int) {
         var var2: Int = frameCount;
@@ -1160,7 +1160,7 @@ class EventTimeline implements spine.Timeline {
         }
         this.frames = var4;
         var var26: Int = frameCount;
-        var var14: Array<Dynamic> = [];
+        var var14: Array<spine.Event> = [];
         if (frameCount != 0) {
             var length2: Int = var14.length;
             if (var26 < length2) {
@@ -1178,7 +1178,7 @@ class EventTimeline implements spine.Timeline {
         return 7 << 24;
     }
 
-    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, firedEvents: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, firedEvents: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var frameTime: Float;
         var var44: Int;
         if (firedEvents == null) {
@@ -1271,7 +1271,7 @@ class DrawOrderTimeline implements spine.Timeline {
         return 8 << 24;
     }
 
-    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var drawOrder: Array<spine.Slot> = cast skeleton.drawOrder;
         var slots: Array<spine.Slot> = cast skeleton.slots;
         if (direction == 1 && pose == 0) {
@@ -1335,7 +1335,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         return (9 << 24) + this.ikConstraintIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var constraintMix: Float;
         var var39: Float;
         var dataMix: Float;
@@ -1440,7 +1440,7 @@ class TransformConstraintTimeline extends spine.Animation.CurveTimeline {
         return (10 << 24) + this.transformConstraintIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var data: spine.TransformConstraintData;
         var constraintRotateMix: Float;
         var var41: Float;
@@ -1569,7 +1569,7 @@ class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
         return (11 << 24) + this.pathConstraintIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var constraintPosition: Float;
         var var36: Float;
         var constraint: spine.PathConstraint = skeleton.pathConstraints[this.pathConstraintIndex];
@@ -1622,7 +1622,7 @@ class PathConstraintSpacingTimeline extends spine.Animation.PathConstraintPositi
         return (12 << 24) + this.pathConstraintIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var constraintSpacing: Float;
         var var36: Float;
         var constraint: spine.PathConstraint = skeleton.pathConstraints[this.pathConstraintIndex];
@@ -1696,7 +1696,7 @@ class PathConstraintMixTimeline extends spine.Animation.CurveTimeline {
         return (13 << 24) + this.pathConstraintIndex;
     }
 
-    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<Dynamic>, alpha: Float, pose: Int, direction: Int): Void {
+    public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
         var constraintRotateMix: Float;
         var var39: Float;
         var constraintTranslateMix: Float;

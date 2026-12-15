@@ -12,10 +12,10 @@ import libs.tilemap.SplitMode;
 import libs.tilemap.Vertex;
 
 class PiercedPolygon {
-    public static var HDIAG_START_MATRIX: Array<Dynamic>;
-    public static var HDIAG_END_MATRIX: Array<Dynamic>;
-    public static var VDIAG_START_MATRIX: Array<Dynamic>;
-    public static var VDIAG_END_MATRIX: Array<Dynamic>;
+    public static var HDIAG_START_MATRIX: Array<Bool>;
+    public static var HDIAG_END_MATRIX: Array<Bool>;
+    public static var VDIAG_START_MATRIX: Array<Bool>;
+    public static var VDIAG_END_MATRIX: Array<Bool>;
 
     public var shape: Polygon;
     public var holes: Array<Polygon>;
@@ -69,9 +69,9 @@ class PiercedPolygon {
     }
 
     public function getDiagonals(): Array<Segment> {
-        var var18: Array<Dynamic>;
+        var var18: Array<Bool>;
         var sample2: Int;
-        var var22: Array<Dynamic>;
+        var var22: Array<Bool>;
         var sample3: Int;
         var var24: ((Dynamic, Dynamic) -> Int);
         var var74: ((Dynamic, Dynamic) -> Int);
@@ -81,9 +81,9 @@ class PiercedPolygon {
         var valid: Bool;
         var edges1Length: Int;
         var edge: Segment;
-        var var140: Array<Dynamic>;
+        var var140: Array<Bool>;
         var sample4: Int;
-        var var159: Array<Dynamic>;
+        var var159: Array<Bool>;
         var sample5: Int;
         var var167: ((Dynamic, Dynamic) -> Int);
         var var169: ((Dynamic, Dynamic) -> Int);

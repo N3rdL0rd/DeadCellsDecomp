@@ -108,7 +108,7 @@ class Delayer {
     }
 
     public function update(dt: Float): Void {
-        while (this.delays.length > 0 && this.now >= this.delays[0].t) {
+        while (this.delays.length > 0 && this.delays[0].t <= this.now) {
             var d: Task = this.delays.shift();
             d.cb();
             d.cb = null;

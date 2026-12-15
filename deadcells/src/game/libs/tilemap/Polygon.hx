@@ -21,16 +21,10 @@ class Polygon {
     }
 
     public function isClockwise(): Bool {
-        var p1X: Int;
-        var var24: Int;
-        var p1Y: Int;
         var sum: Float = 0.0;
         var p1: Vertex = this.vertices[this.vertices.length - 1];
         for (p2 in this.vertices) {
-            p1X = p1.x;
-            var24 = (p2.x : Int) - p1.x;
-            p1Y = p1.y;
-            sum += var24 * (p2.y + p1.y);
+            sum += (p2.x - p1.x) * (p2.y + p1.y);
             p1 = p2;
         }
         return sum < 0.0;

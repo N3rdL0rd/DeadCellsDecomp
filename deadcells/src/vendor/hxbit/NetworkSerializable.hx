@@ -1,6 +1,6 @@
 package hxbit;
 
-class BaseProxy implements hxbit.ProxyHost {
+class BaseProxy implements hxbit.ProxyHost implements hxbit.ProxyChild {
     public var obj: { function networkSetBit(a0: Int): Void; };
     public var bit: Int;
 

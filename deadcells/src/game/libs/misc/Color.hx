@@ -340,12 +340,12 @@ class Color {
     }
 
     public static function interpolateInt(from: Int, to: Int, ratio: Float): Int {
-        var var5: Float = from >>> 16;
-        var var6: Float = var5 + ((to >>> 16) - var5) * ratio;
-        var var22: Float = from >>> 8 & 255;
-        var var8: Float = var22 + ((to >>> 8 & 255) - var22) * ratio;
-        var var31: Float = from & 255;
-        var var10: Float = var31 + ((to & 255) - var31) * ratio;
+        var var5: Float = (from >>> 16 : UInt);
+        var var6: Float = var5 + (((to >>> 16 : UInt) : Float) - var5) * ratio;
+        var var22: Float = ((from >>> 8 & 255) : UInt);
+        var var8: Float = var22 + ((((to >>> 8 & 255) : UInt) : Float) - var22) * ratio;
+        var var31: Float = ((from & 255) : UInt);
+        var var10: Float = var31 + ((((to & 255) : UInt) : Float) - var31) * ratio;
         return Std.int((var6 > 0.0 ? var6 + 0.5 : (var6 < 0.0 ? var6 - 0.5 : 0.0))) << 16 | Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) << 8 | Std.int((var10 > 0.0 ? var10 + 0.5 : (var10 < 0.0 ? var10 - 0.5 : 0.0)));
     }
 

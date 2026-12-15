@@ -1,7 +1,6 @@
 package hxbit;
 
 class Convert {
-    public static var convFuns: haxe.ds.StringMap<((Dynamic) -> Dynamic)> = new haxe.ds.StringMap();
 
     public var read: Array<hxbit.Convert.ConvertField>;
     public var write: Array<hxbit.Convert.ConvertField>;
@@ -50,54 +49,6 @@ class Convert {
                 c.defaultValue = hxbit.Convert.getDefault(newT1);
             }
             this.write.push(c);
-        }
-    }
-
-    public static function getDefault(t: hxbit.PropTypeDesc): Dynamic {
-        switch (t) {
-            case PInt:
-                return 0;
-            case PFloat:
-                return 0.0;
-            case PBool:
-                return false;
-            case PString, PBytes, PUnknown, PDynamic, PStruct:
-                return null;
-            case PSerializable(_):
-                return null;
-            case PEnum(_):
-                return null;
-            case PMap(enumParam58, enumParam57):
-                enumParam57;
-                var k: hxbit.PropTypeDesc = enumParam58;
-                switch (k) {
-                    case PInt:
-                        return new haxe.ds.IntMap<Dynamic>();
-                    case PString:
-                        return new haxe.ds.StringMap<Dynamic>();
-                    default:
-                        return new haxe.ds.ObjectMap<Dynamic,Dynamic>();
-                }
-            case PArray(enumParam59):
-                enumParam59;
-                return [];
-            case PObj(_):
-                return null;
-            case PAlias(enumParam60):
-                return hxbit.Convert.getDefault(enumParam60);
-            case PVector(enumParam61):
-                enumParam61;
-                return [];
-            case PNull(enumParam62):
-                enumParam62;
-                return null;
-            case PInt64:
-                return haxe.Int64.make(0, 0);
-            case PFlags(enumParam63):
-                enumParam63;
-                return 0;
-            default:
-                return null;
         }
     }
 
@@ -228,6 +179,58 @@ class Convert {
                 return Type.enumEq(a, b);
         }
     }
+
+
+    public static function getDefault(t: hxbit.PropTypeDesc): Dynamic {
+        switch (t) {
+            case PInt:
+                return 0;
+            case PFloat:
+                return 0.0;
+            case PBool:
+                return false;
+            case PString, PBytes, PUnknown, PDynamic, PStruct:
+                return null;
+            case PSerializable(_):
+                return null;
+            case PEnum(_):
+                return null;
+            case PMap(enumParam58, enumParam57):
+                enumParam57;
+                var k: hxbit.PropTypeDesc = enumParam58;
+                switch (k) {
+                    case PInt:
+                        return new haxe.ds.IntMap<Dynamic>();
+                    case PString:
+                        return new haxe.ds.StringMap<Dynamic>();
+                    default:
+                        return new haxe.ds.ObjectMap<Dynamic,Dynamic>();
+                }
+            case PArray(enumParam59):
+                enumParam59;
+                return [];
+            case PObj(_):
+                return null;
+            case PAlias(enumParam60):
+                return hxbit.Convert.getDefault(enumParam60);
+            case PVector(enumParam61):
+                enumParam61;
+                return [];
+            case PNull(enumParam62):
+                enumParam62;
+                return null;
+            case PInt64:
+                return haxe.Int64.make(0, 0);
+            case PFlags(enumParam63):
+                enumParam63;
+                return 0;
+            default:
+                return null;
+        }
+    }
+
+    public static var convFuns: haxe.ds.StringMap<((Dynamic) -> Dynamic)> = new haxe.ds.StringMap();
+
 }
 
 class ConvertField {

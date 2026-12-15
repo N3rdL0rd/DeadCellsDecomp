@@ -86,7 +86,7 @@ class Bresenham {
     }
     public static function getDisc(x0: Int, y0: Int, radius: Int): Array<h2d.col.IPoint> {
         var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
-        libs.misc.Bresenham.iterateDisc(x0, y0, radius, (x, y) -> pts.push(new h2d.col.IPoint(x, y)));
+        libs.misc.Bresenham.iterateDisc(x0, y0, radius, function(x: Int, y: Int): Void { pts.push(new h2d.col.IPoint(x, y)); });
         return pts;
     }
 

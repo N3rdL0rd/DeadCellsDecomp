@@ -3,10 +3,15 @@ package hxbit;
 class Serializer {
     public static var UID: Int = 0;
     public static var SEQ: Int = 0;
+
+    public static function resetCounters(): Void {
+        hxbit.Serializer.UID = 0;
+        hxbit.Serializer.SEQ = 0;
+    }
+
     public static var CLASSES: Array<Class<Dynamic>> = [];
     public static var CL_BYID: Array<Class<Dynamic>> = null;
     public static var CLIDS: Array<Int> = null;
-    public static var ENUM_CLASSES: haxe.ds.StringMap<Class<Dynamic>> = new haxe.ds.StringMap();
 
     public var refs: haxe.ds.IntMap<Dynamic>;
     public var remapObjs: haxe.ds.ObjectMap<Dynamic,Int>;
@@ -14,7 +19,7 @@ class Serializer {
     public var out: haxe.io.BytesBuffer;
     public var input: haxe.io.Bytes;
     public var inPos: Int;
-    public var usedClasses: Array<Dynamic>;
+    public var usedClasses: Array<Bool>;
     public var convert: Array<hxbit.Convert>;
     public var mapIndexes: Array<Int>;
     public var knownStructs: Array<{ function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; }>;
@@ -26,8 +31,13 @@ class Serializer {
         }
     }
 
-    public static function isClassFinal(index: Int): Bool {
-        return hxbit.Serializer.CLIDS[index] == 0;
+    public static function registerClass(c: Class<Dynamic>): Int {
+        if (hxbit.Serializer.CLIDS != null) {
+            throw "Too late to register class";
+        }
+        var idx: Int = hxbit.Serializer.CLASSES.length;
+        hxbit.Serializer.CLASSES.push(c);
+        return idx;
     }
 
     public static function initClassIDS(): Void {
@@ -108,19 +118,11 @@ class Serializer {
         }
     }
 
-    public static function registerClass(c: Class<Dynamic>): Int {
-        if (hxbit.Serializer.CLIDS != null) {
-            throw "Too late to register class";
-        }
-        var idx: Int = hxbit.Serializer.CLASSES.length;
-        hxbit.Serializer.CLASSES.push(c);
-        return idx;
+    public static function isClassFinal(index: Int): Bool {
+        return hxbit.Serializer.CLIDS[index] == 0;
     }
 
-    public static function resetCounters(): Void {
-        hxbit.Serializer.UID = 0;
-        hxbit.Serializer.SEQ = 0;
-    }
+    public static var ENUM_CLASSES: haxe.ds.StringMap<Class<Dynamic>> = new haxe.ds.StringMap();
 
     public function set_remapIds(b: Bool): Bool {
         var var2: haxe.ds.ObjectMap<Dynamic,Int>;

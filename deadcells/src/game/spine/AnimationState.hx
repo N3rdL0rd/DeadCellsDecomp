@@ -63,7 +63,7 @@ class AnimationState {
         var pop2: (Void -> Dynamic);
         var var25: (Void -> spine.AnimationState.TrackEntry);
         var var95: Int;
-        var animationTimelines: Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }>;
+        var animationTimelines: Array<spine.Timeline>;
         var timelinesLength: Int;
         var timelineData2: Array<Int>;
         var var29: Int;
@@ -80,7 +80,7 @@ class AnimationState {
         var pop3: (Void -> Dynamic);
         var var158: (Void -> spine.AnimationState.TrackEntry);
         var var163: Int;
-        var animationTimelines2: Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }>;
+        var animationTimelines2: Array<spine.Timeline>;
         var timelinesLength2: Int;
         var timelineData3: Array<Int>;
         var var170: Int;
@@ -105,7 +105,7 @@ class AnimationState {
         var var285: Int;
         var var286: Int;
         var timelinesRotation: Array<Float>;
-        var timeline: { function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; };
+        var timeline: spine.Timeline;
         var pose: Int;
         var var301: Int;
         var var52: spine.Animation.RotateTimeline;
@@ -378,7 +378,7 @@ class AnimationState {
                     animationTime = Math.min(current.trackTime + current.animationStart, current.animationEnd);
                 }
                 var timelineCount: Int = current.animation.timelines.length;
-                var timelines: Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = cast current.animation.timelines;
+                var timelines: Array<spine.Timeline> = cast current.animation.timelines;
                 if (mix == 1.0) {
                     ii = 0;
                     while (ii < timelineCount) {
@@ -707,7 +707,7 @@ class AnimationState {
             animationTime = Math.min(from.trackTime + from.animationStart, from.animationEnd);
         }
         var timelineCount: Int = from.animation.timelines.length;
-        var timelines: Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = cast from.animation.timelines;
+        var timelines: Array<spine.Timeline> = cast from.animation.timelines;
         var timelineData: Array<Int> = from.timelineData;
         var timelineDipMix: Array<spine.AnimationState.TrackEntry> = cast from.timelineDipMix;
         var firstFrame: Bool = from.timelinesRotation.length == 0;
@@ -734,7 +734,7 @@ class AnimationState {
         from.totalAlpha = 0.0;
         var i: Int = 0;
         while (i < timelineCount) {
-            var timeline: { function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; } = timelines[i];
+            var timeline: spine.Timeline = timelines[i];
             _continueAfterSwitch0 = false;
             if (true) {
                 var _switchCond0: Int = timelineData[i];
@@ -986,7 +986,7 @@ class TrackEntry implements spine.support.utils.Poolable {
         }
         var mixingTo: Array<spine.AnimationState.TrackEntry> = mixingToArray;
         var mixingToLast: Int = mixingToArray.length - 1;
-        var timelines: Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = cast this.animation.timelines;
+        var timelines: Array<spine.Timeline> = cast this.animation.timelines;
         var timelinesCount: Int = this.animation.timelines.length;
         var timelineData2: Array<Int> = this.timelineData;
         var var15: Int = timelineData2.length;
@@ -1066,9 +1066,9 @@ class TrackEntry implements spine.support.utils.Poolable {
     }
 
     public function hasTimeline(id: Int): Bool {
-        var timelines: Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = cast this.animation.timelines;
+        var timelines: Array<spine.Timeline> = cast this.animation.timelines;
         var i: Int = 0;
-        var n: Int = this.animation.timelines.length;
+        var n: Int = timelines.length;
         while (i < n) {
             if (timelines[i].getPropertyId() == id) {
                 return true;

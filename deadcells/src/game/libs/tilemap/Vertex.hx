@@ -2,8 +2,8 @@
 package libs.tilemap;
 
 class Vertex {
-    public static var CONCAVE_MATRIX: Array<Dynamic>;
-    public static var CONVEX_MATRIX: Array<Dynamic>;
+    public static var CONCAVE_MATRIX: Array<Bool>;
+    public static var CONVEX_MATRIX: Array<Bool>;
 
     public var x: Int;
     public var y: Int;
