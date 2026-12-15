@@ -11,9 +11,13 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 class AggressiveZombie extends en.Mob {
     public static var METAL_LEG_HIT_FRAME: Int = 24;
-    public static var __eclids: Array<Int> = [12368, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.AggressiveZombie);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.AggressiveZombie {
+        var e: en.mob.AggressiveZombie = new en.mob.AggressiveZombie(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [12368, 32068, 38538];
     public var jumpHit: tool.Area;
     public var swapSkill: OldSkill;
     public var oldDir: Int;
@@ -28,11 +32,7 @@ class AggressiveZombie extends en.Mob {
         this.pfEndMinDist = 1;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.AggressiveZombie {
-        var e: en.mob.AggressiveZombie = new en.mob.AggressiveZombie(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.AggressiveZombie);
 
     public override function initGfx(): Void {
         super.initGfx();

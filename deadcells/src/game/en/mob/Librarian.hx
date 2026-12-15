@@ -15,9 +15,13 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;
 
 class Librarian extends en.Mob {
-    public static var __eclids: Array<Int> = [13049, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Librarian);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Librarian {
+        var e: en.mob.Librarian = new en.mob.Librarian(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [13049, 32068, 38538];
     public var dest: tool.FPoint;
     public var flyOverPf: Platform;
     public var isUsingLasers: Bool;
@@ -37,11 +41,7 @@ class Librarian extends en.Mob {
         this.dest = new tool.FPoint(0.0, 0.0);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Librarian {
-        var e: en.mob.Librarian = new en.mob.Librarian(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Librarian);
 
     public override function initGfx(): Void {
         super.initGfx();

@@ -7,9 +7,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 class FlyingCrow extends en.Mob {
     public static var flyingMagnitude: Float = 0.05;
     public static var flyingSpeedFactor: Float = 0.1;
-    public static var __eclids: Array<Int> = [50959, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.FlyingCrow);
+    public static function create(level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager): en.mob.FlyingCrow {
+        var e: en.mob.FlyingCrow = new en.mob.FlyingCrow(level_, cx, cy, dmgTier, lifeTier, dx, hero, crowManager);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [50959, 32068, 38538];
     public var hero: en.Hero;
     public var crowManager: en.CrowManager;
     public var syncGroup: Float;
@@ -39,11 +43,7 @@ class FlyingCrow extends en.Mob {
         this.syncGroup = Math.random() * 30.0;
     }
 
-    public static function create(level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager): en.mob.FlyingCrow {
-        var e: en.mob.FlyingCrow = new en.mob.FlyingCrow(level_, cx, cy, dmgTier, lifeTier, dx, hero, crowManager);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.FlyingCrow);
 
     public override function init(): Void {
         super.init();

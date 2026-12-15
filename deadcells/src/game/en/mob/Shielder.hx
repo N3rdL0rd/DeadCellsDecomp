@@ -8,9 +8,13 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
 class Shielder extends en.Mob {
-    public static var __eclids: Array<Int> = [39426, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Shielder);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Shielder {
+        var e: en.mob.Shielder = new en.mob.Shielder(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [39426, 32068, 38538];
     public var da: Float;
     public var addHS: HSprite;
     public var shieldingSomeone: Bool;
@@ -23,11 +27,7 @@ class Shielder extends en.Mob {
         this.onScreenPadding = 350;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Shielder {
-        var e: en.mob.Shielder = new en.mob.Shielder(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Shielder);
 
     public override function init(): Void {
         super.init();

@@ -8,9 +8,13 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 
 class S_HeroWorm extends en.Mob {
-    public static var __eclids: Array<Int> = [43454, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_HeroWorm);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_HeroWorm {
+        var e: en.mob.S_HeroWorm = new en.mob.S_HeroWorm(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [43454, 32068, 38538];
     public var tcx: Int;
     public var tcy: Int;
     public var ratSpeed: Float;
@@ -106,11 +110,7 @@ class S_HeroWorm extends en.Mob {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_HeroWorm {
-        var e: en.mob.S_HeroWorm = new en.mob.S_HeroWorm(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_HeroWorm);
 
     public function setDurationS(t: Float): Void {
         var cdInst: tool.Cooldown.CdInst;
@@ -732,7 +732,7 @@ class S_HeroWorm extends en.Mob {
             return;
         }
         var fx2: Fx = this._level.fx;
-        var var21: Float = this.cx + this.xr;
+        var var21: Float = (this.cx + this.xr) * 24.0;
         var var31: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -741,7 +741,7 @@ class S_HeroWorm extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        fx2.dirtExplosion(var21 * 24.0, var31, 24.0, cast(flesh12, Int), cast(this._infos.flesh2, Int));
+        fx2.dirtExplosion(var21, var31, 24.0, cast(flesh12, Int), cast(this._infos.flesh2, Int));
         super.destroy();
     }
 

@@ -14,9 +14,13 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 class DeathMage extends en.Mob {
-    public static var __eclids: Array<Int> = [64883, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.DeathMage);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.DeathMage {
+        var e: en.mob.DeathMage = new en.mob.DeathMage(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [64883, 32068, 38538];
     public var atk: tool.skill.OldMobSkill;
     public var book: HSprite;
     public var dodge: OldSkill;
@@ -31,11 +35,7 @@ class DeathMage extends en.Mob {
         this.hei = 57.599999999999994;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.DeathMage {
-        var e: en.mob.DeathMage = new en.mob.DeathMage(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.DeathMage);
 
     public override function init(): Void {
         super.init();

@@ -8,9 +8,13 @@ import ui.Text;
 import tool.Cooldown.Weapon;
 import en.Active;
 class Scarecrow extends en.Mob {
-    public static var __eclids: Array<Int> = [17484, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Scarecrow);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Scarecrow {
+        var e: en.mob.Scarecrow = new en.mob.Scarecrow(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [17484, 32068, 38538];
     public var da: Float;
     public var firstHit: Float;
     public var lastHit: Float;
@@ -39,11 +43,7 @@ class Scarecrow extends en.Mob {
         this.radius = 19.200000000000003;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Scarecrow {
-        var e: en.mob.Scarecrow = new en.mob.Scarecrow(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Scarecrow);
 
     public override function init(): Void {
         super.init();

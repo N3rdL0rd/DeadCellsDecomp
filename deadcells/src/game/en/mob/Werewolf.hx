@@ -9,7 +9,11 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class Werewolf extends en.mob.Rampager {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Werewolf);
-    public static var __eclids: Array<Int> = [28900, 23316, 32068, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, mini: Bool): en.mob.Werewolf {
+        var e: en.mob.Werewolf = new en.mob.Werewolf(lvl, x, y, dmgTier, lifeTier, mini);
+        e.init();
+        return e;
+    }
 
     public var mini: Bool;
 
@@ -18,11 +22,7 @@ class Werewolf extends en.mob.Rampager {
         super(lvl, x, y, dmgTier, lifeTier);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, mini: Bool): en.mob.Werewolf {
-        var e: en.mob.Werewolf = new en.mob.Werewolf(lvl, x, y, dmgTier, lifeTier, mini);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [28900, 23316, 32068, 38538];
 
     public override function getKind(): String {
         return (this.mini ? "MiniWerewolf" : "Werewolf");

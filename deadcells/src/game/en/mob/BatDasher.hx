@@ -5,7 +5,11 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 class BatDasher extends en.mob.Bat {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BatDasher);
-    public static var __eclids: Array<Int> = [34212, 7586, 32068, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BatDasher {
+        var e: en.mob.BatDasher = new en.mob.BatDasher(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
     public var chargeAng: Float;
     public var chargeSpeed: Float;
@@ -44,11 +48,7 @@ class BatDasher extends en.mob.Bat {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BatDasher {
-        var e: en.mob.BatDasher = new en.mob.BatDasher(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [34212, 7586, 32068, 38538];
 
     public function getAnimName(): String {
         return "brigitte";

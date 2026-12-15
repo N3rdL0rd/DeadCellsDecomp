@@ -9,9 +9,13 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
 class WormZombie extends en.Mob {
-    public static var __eclids: Array<Int> = [1243, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.WormZombie);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.WormZombie {
+        var e: en.mob.WormZombie = new en.mob.WormZombie(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [1243, 32068, 38538];
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "WormZombie", dmgTier, lifeTier);
         this.hei = 48.0;
@@ -21,11 +25,7 @@ class WormZombie extends en.Mob {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.WormZombie {
-        var e: en.mob.WormZombie = new en.mob.WormZombie(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.WormZombie);
 
     public override function initGfx(): Void {
         super.initGfx();

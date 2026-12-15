@@ -9,9 +9,13 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import ui.LifeBar;
 class Eye extends en.Mob {
-    public static var __eclids: Array<Int> = [35089, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.giant.Eye);
+    public static function create(giant: en.mob.boss.Giant, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Eye {
+        var e: en.mob.boss.giant.Eye = new en.mob.boss.giant.Eye(giant, damageTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [35089, 32068, 38538];
     public var giant: en.mob.boss.Giant;
     public var poppedOut: Bool;
     public var stableTime: Float;
@@ -48,11 +52,7 @@ class Eye extends en.Mob {
         }
     }
 
-    public static function create(giant: en.mob.boss.Giant, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Eye {
-        var e: en.mob.boss.giant.Eye = new en.mob.boss.giant.Eye(giant, damageTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.giant.Eye);
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         var var11: User;

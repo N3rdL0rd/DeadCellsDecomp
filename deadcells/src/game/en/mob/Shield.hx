@@ -8,9 +8,13 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 class Shield extends en.Mob {
-    public static var __eclids: Array<Int> = [49641, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Shield);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Shield {
+        var e: en.mob.Shield = new en.mob.Shield(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [49641, 32068, 38538];
     public var shieldDir: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -22,11 +26,7 @@ class Shield extends en.Mob {
         this.shieldDir = this.dir;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Shield {
-        var e: en.mob.Shield = new en.mob.Shield(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Shield);
 
     public override function initGfx(): Void {
         super.initGfx();

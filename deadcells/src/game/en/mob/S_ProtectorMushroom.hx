@@ -15,7 +15,11 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class S_ProtectorMushroom extends en.pet.PetMob {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_ProtectorMushroom);
-    public static var __eclids: Array<Int> = [8604, 35936, 32068, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_ProtectorMushroom {
+        var e: en.mob.S_ProtectorMushroom = new en.mob.S_ProtectorMushroom(lvl, x, y, dmgTier, lifeTier, parent, item);
+        e.init();
+        return e;
+    }
 
     public var sacrifice: Bool;
     public var chargingSkill: tool.skill.OldMobSkill;
@@ -41,11 +45,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.canBePet = true;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_ProtectorMushroom {
-        var e: en.mob.S_ProtectorMushroom = new en.mob.S_ProtectorMushroom(lvl, x, y, dmgTier, lifeTier, parent, item);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [8604, 35936, 32068, 38538];
 
     public override function getDepopSound(): hxd.res.Sound {
         return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound) : hxd.res.Sound);

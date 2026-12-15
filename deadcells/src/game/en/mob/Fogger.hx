@@ -7,9 +7,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 
 class Fogger extends en.Mob {
-    public static var __eclids: Array<Int> = [44092, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Fogger);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Fogger {
+        var e: en.mob.Fogger = new en.mob.Fogger(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [44092, 32068, 38538];
     public var da: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -21,11 +25,7 @@ class Fogger extends en.Mob {
         this.onScreenPadding = 550;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Fogger {
-        var e: en.mob.Fogger = new en.mob.Fogger(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Fogger);
 
     public override function init(): Void {
         super.init();

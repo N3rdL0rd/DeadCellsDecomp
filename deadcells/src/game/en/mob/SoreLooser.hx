@@ -13,9 +13,13 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
 class SoreLooser extends en.Mob {
-    public static var __eclids: Array<Int> = [8735, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.SoreLooser);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SoreLooser {
+        var e: en.mob.SoreLooser = new en.mob.SoreLooser(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [8735, 32068, 38538];
     public var runFx: HSprite;
     public var teleJump: tool.skill.mobSkill.TeleJump;
     public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
@@ -33,11 +37,7 @@ class SoreLooser extends en.Mob {
         super.setAffectS(76, 99999.0);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SoreLooser {
-        var e: en.mob.SoreLooser = new en.mob.SoreLooser(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.SoreLooser);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -312,7 +312,7 @@ class SoreLooser extends en.Mob {
         }
         this.teleJump.onJumpEndCallback();
     };
-        (cast (ArrayStd.shuffle((cast this.skills : Array<Dynamic>), null)));
+        var var10: hl.types.ArrayObj<tool.skill.Skill> = (cast (ArrayStd.shuffle((cast this.skills : Array<Dynamic>), null)) : hl.types.ArrayObj<tool.skill.Skill>);
     }
 
     public override function getMoveSpeedMul(): Float {
@@ -751,7 +751,7 @@ class SoreLooser extends en.Mob {
             for (skill in this.skills) {
                 this.tryPrepare((cast skill : tool.skill.MobSkill));
                 if (skill.chargeF > 0.0) {
-                    (cast (ArrayStd.shuffle((cast this.skills : Array<Dynamic>), null)));
+                    var var10: hl.types.ArrayObj<tool.skill.Skill> = (cast (ArrayStd.shuffle((cast this.skills : Array<Dynamic>), null)) : hl.types.ArrayObj<tool.skill.Skill>);
                     break;
                 }
             }

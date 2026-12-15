@@ -6,17 +6,17 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class LancerPurple extends en.mob.Lancer {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.LancerPurple);
-    public static var __eclids: Array<Int> = [14819, 11727, 32068, 38538];
-
-    public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        super(lvl, x, y, dmgTier, lifeTier);
-    }
-
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.LancerPurple {
         var e: en.mob.LancerPurple = new en.mob.LancerPurple(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
     }
+
+    public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
+        super(lvl, x, y, dmgTier, lifeTier);
+    }
+
+    public static var __eclids: Array<Int> = [14819, 11727, 32068, 38538];
 
     public override function getKind(): String {
         return "LancerPurple";

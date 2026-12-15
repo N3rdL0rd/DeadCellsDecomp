@@ -2,18 +2,18 @@
 package en.mob;
 
 class BatDasherPurple extends en.mob.BatDasher {
-    public static var __eclids: Array<Int> = [35169, 34212, 7586, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BatDasherPurple);
-
-    public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        super(lvl, x, y, dmgTier, lifeTier);
-    }
-
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BatDasherPurple {
         var e: en.mob.BatDasherPurple = new en.mob.BatDasherPurple(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
     }
+
+    public static var __eclids: Array<Int> = [35169, 34212, 7586, 32068, 38538];
+    public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
+        super(lvl, x, y, dmgTier, lifeTier);
+    }
+
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BatDasherPurple);
 
     public override function getAnimName(): String {
         return "brigittePurple";

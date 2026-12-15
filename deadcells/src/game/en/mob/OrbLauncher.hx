@@ -8,9 +8,13 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
 class OrbLauncher extends en.Mob {
-    public static var __eclids: Array<Int> = [7250, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.OrbLauncher);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.OrbLauncher {
+        var e: en.mob.OrbLauncher = new en.mob.OrbLauncher(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [7250, 32068, 38538];
     public var flail: en.bu.Flail;
     public var launchAtk: tool.skill.OldMobSkill;
     public var color: Int;
@@ -23,11 +27,7 @@ class OrbLauncher extends en.Mob {
         this.onScreenPadding = 0;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.OrbLauncher {
-        var e: en.mob.OrbLauncher = new en.mob.OrbLauncher(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.OrbLauncher);
 
     public override function initGfx(): Void {
         super.initGfx();

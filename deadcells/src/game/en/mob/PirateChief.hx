@@ -10,9 +10,13 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 class PirateChief extends en.Mob {
-    public static var __eclids: Array<Int> = [59545, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.PirateChief);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.PirateChief {
+        var e: en.mob.PirateChief = new en.mob.PirateChief(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [59545, 32068, 38538];
     public var hitArea: tool.Area;
     public var maxHitCounts: Int;
     public var hitCounts: Null<Int>;
@@ -28,11 +32,7 @@ class PirateChief extends en.Mob {
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.PirateChief {
-        var e: en.mob.PirateChief = new en.mob.PirateChief(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.PirateChief);
 
     public override function get_shootY(): Float {
         return super.get_shootY() + 10.0;

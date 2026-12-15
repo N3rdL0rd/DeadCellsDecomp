@@ -7,8 +7,15 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
 class EliteSideKick extends en.Mob {
-    public static var __eclids: Array<Int> = [58395, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.EliteSideKick);
+    public static function preloadGfx(): SpriteLib {
+        return Assets.lib.get("atlas/zombie.atlas");
+    }
+
+    public static function create(lvl: pr.Level, x: Int, y: Int, e: en.Mob): en.mob.EliteSideKick {
+        var e1: en.mob.EliteSideKick = new en.mob.EliteSideKick(lvl, x, y, e);
+        e1.init();
+        return e1;
+    }
 
     public var lostParentCpt: Int;
 
@@ -22,15 +29,8 @@ class EliteSideKick extends en.Mob {
         this.dontStopBullets = true;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, e: en.Mob): en.mob.EliteSideKick {
-        var e1: en.mob.EliteSideKick = new en.mob.EliteSideKick(lvl, x, y, e);
-        e1.init();
-        return e1;
-    }
-
-    public static function preloadGfx(): SpriteLib {
-        return Assets.lib.get("atlas/zombie.atlas");
-    }
+    public static var __eclids: Array<Int> = [58395, 32068, 38538];
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.EliteSideKick);
 
     public override function initGfx(): Void {
         super.initGfx();

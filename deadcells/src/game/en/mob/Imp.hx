@@ -8,9 +8,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 
 class Imp extends en.Mob {
-    public static var __eclids: Array<Int> = [31246, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Imp);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Imp {
+        var e: en.mob.Imp = new en.mob.Imp(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [31246, 32068, 38538];
     public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
 
@@ -47,11 +51,7 @@ class Imp extends en.Mob {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Imp {
-        var e: en.mob.Imp = new en.mob.Imp(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Imp);
 
     public override function initGfx(): Void {
         super.initGfx();

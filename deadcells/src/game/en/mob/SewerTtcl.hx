@@ -14,57 +14,6 @@ import libs.misc.Tweenie.Tween;
 import ui.LifeBar;
 
 class SewerTtcl extends en.Mob {
-    public static var __eclids: Array<Int> = [42996, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.SewerTtcl);
-
-    public var isInGround: Bool;
-    public var bLevel: Int;
-    public var idLevel: String;
-    public var heiC: Int;
-    public var destX: Null<Int>;
-    public var timeLeftOffGround: Float;
-    public var fxSweep: HSprite;
-    public var fxSweepVisible: Bool;
-    public var strokeAtk: tool.skill.OldMobSkill;
-    public var isStrokeAttk: Bool;
-    public var isSweepingAttk: Bool;
-    public var sweepArea: tool.Area;
-    public var sweepAtk: tool.skill.OldMobSkill;
-    public var sweepBeginX: Int;
-    public var sweepEndX: Int;
-    public var resistRoot: Float;
-    public var resistStun: Float;
-
-    public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        var var16: Bool;
-        this.resistStun = 0.2;
-        this.resistRoot = 0.6;
-        super(lvl, x, y, "SewerTtcl", dmgTier, lifeTier);
-        this.heiC = 3;
-        this.hei = 0.0;
-        this.radius = 0.0;
-        this.bLevel = 1;
-        this.multGlobalCD = 0.0;
-        if (this.bLevel < 2) {
-            var random2: Float = Math.random();
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var16 = random2 < cast(this._infos.props.prct, Float);
-        } else {
-            var16 = false;
-        }
-        if (var16) {
-            this.levelUp();
-        }
-    }
-
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SewerTtcl {
-        var e: en.mob.SewerTtcl = new en.mob.SewerTtcl(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
-
     public static function canSpawnAt(level_: pr.Level, cx: Int, cy: Int): tool.CPoint {
         var var20: Bool;
         var level_Map3: LevelMap;
@@ -151,6 +100,57 @@ class SewerTtcl extends en.Mob {
         }
         return new tool.CPoint(cx, cy);
     }
+
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SewerTtcl {
+        var e: en.mob.SewerTtcl = new en.mob.SewerTtcl(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
+
+    public var isInGround: Bool;
+    public var bLevel: Int;
+    public var idLevel: String;
+    public var heiC: Int;
+    public var destX: Null<Int>;
+    public var timeLeftOffGround: Float;
+    public var fxSweep: HSprite;
+    public var fxSweepVisible: Bool;
+    public var strokeAtk: tool.skill.OldMobSkill;
+    public var isStrokeAttk: Bool;
+    public var isSweepingAttk: Bool;
+    public var sweepArea: tool.Area;
+    public var sweepAtk: tool.skill.OldMobSkill;
+    public var sweepBeginX: Int;
+    public var sweepEndX: Int;
+    public var resistRoot: Float;
+    public var resistStun: Float;
+
+    public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
+        var var16: Bool;
+        this.resistStun = 0.2;
+        this.resistRoot = 0.6;
+        super(lvl, x, y, "SewerTtcl", dmgTier, lifeTier);
+        this.heiC = 3;
+        this.hei = 0.0;
+        this.radius = 0.0;
+        this.bLevel = 1;
+        this.multGlobalCD = 0.0;
+        if (this.bLevel < 2) {
+            var random2: Float = Math.random();
+            if (this._infos == null) {
+                this._infos = Data.mob.byId.get(this.type);
+            }
+            var16 = random2 < cast(this._infos.props.prct, Float);
+        } else {
+            var16 = false;
+        }
+        if (var16) {
+            this.levelUp();
+        }
+    }
+
+    public static var __eclids: Array<Int> = [42996, 32068, 38538];
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.SewerTtcl);
 
     public function set_isInGround(v: Bool): Bool {
         var var7: (Void -> Float);

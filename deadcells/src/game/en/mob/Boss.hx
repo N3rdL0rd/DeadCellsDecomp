@@ -8,9 +8,13 @@ import level.Room;
 import ui.HUD;
 
 class Boss extends en.Mob {
-    public static var __eclids: Array<Int> = [44161, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Boss);
+    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int): en.mob.Boss {
+        var e: en.mob.Boss = new en.mob.Boss(lvl, x, y, k, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [44161, 32068, 38538];
     public var bossLevel: Int;
     public var levelUpSteps: Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>;
     public var offsetCamX: Int;
@@ -49,11 +53,7 @@ class Boss extends en.Mob {
         this.flawlessHeadIndex = tool.HeadCheckHelper.getBossFlawlessFlagIndex(k);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int): en.mob.Boss {
-        var e: en.mob.Boss = new en.mob.Boss(lvl, x, y, k, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Boss);
 
     public function initBossBar(): Void {
         HUD.ME.initBossBar(this, null);

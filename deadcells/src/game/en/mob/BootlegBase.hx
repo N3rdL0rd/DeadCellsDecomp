@@ -1,9 +1,13 @@
 // This file has been completely decompiled.
 package en.mob;
 class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
-    public static var __eclids: Array<Int> = [16926, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BootlegBase);
+    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool): en.mob.BootlegBase {
+        var e: en.mob.BootlegBase = new en.mob.BootlegBase(lvl, x, y, k, dmgTier, lifeTier, revealImmediatly);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [16926, 32068, 38538];
     public var soulHead: en.SmallSoul;
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool) {
@@ -18,11 +22,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool): en.mob.BootlegBase {
-        var e: en.mob.BootlegBase = new en.mob.BootlegBase(lvl, x, y, k, dmgTier, lifeTier, revealImmediatly);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BootlegBase);
 
     public override function initGfx(): Void {
         var model: String;

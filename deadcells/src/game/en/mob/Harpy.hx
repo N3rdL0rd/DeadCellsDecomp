@@ -11,9 +11,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 
 class Harpy extends en.Mob {
-    public static var __eclids: Array<Int> = [35335, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Harpy);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Harpy {
+        var e: en.mob.Harpy = new en.mob.Harpy(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [35335, 32068, 38538];
     public var attach: tool.FPoint;
     public var wander: tool.FPoint;
     public var flee: OldSkill;
@@ -34,11 +38,7 @@ class Harpy extends en.Mob {
         this.side = 0;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Harpy {
-        var e: en.mob.Harpy = new en.mob.Harpy(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Harpy);
 
     public override function canHaveRepellingWith(e: Entity): Bool {
         return Std.is(e, en.mob.Harpy);

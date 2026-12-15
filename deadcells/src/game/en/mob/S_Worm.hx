@@ -8,9 +8,13 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 
 class S_Worm extends en.Mob {
-    public static var __eclids: Array<Int> = [29468, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_Worm);
+    public static function create(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int): en.mob.S_Worm {
+        var e: en.mob.S_Worm = new en.mob.S_Worm(lvl, x, y, kind, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [29468, 32068, 38538];
     public var scaleDist: Float;
     public var oldDir: Int;
     public var volte: Float;
@@ -31,11 +35,7 @@ class S_Worm extends en.Mob {
         this.hei = 30.0;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int): en.mob.S_Worm {
-        var e: en.mob.S_Worm = new en.mob.S_Worm(lvl, x, y, kind, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_Worm);
 
     public override function initGfx(): Void {
         super.initGfx();

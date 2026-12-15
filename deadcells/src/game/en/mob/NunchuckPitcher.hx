@@ -5,7 +5,11 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 class NunchuckPitcher extends en.mob.Pitcher {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.NunchuckPitcher);
-    public static var __eclids: Array<Int> = [54329, 33887, 32068, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.NunchuckPitcher {
+        var e: en.mob.NunchuckPitcher = new en.mob.NunchuckPitcher(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, dmgTier, lifeTier);
@@ -18,11 +22,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         this.dir = 1;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.NunchuckPitcher {
-        var e: en.mob.NunchuckPitcher = new en.mob.NunchuckPitcher(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [54329, 33887, 32068, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();

@@ -6,9 +6,13 @@ import level.Platform;
 import libs.heaps.HParticle;
 
 class S_HeroChicken extends en.Mob {
-    public static var __eclids: Array<Int> = [64761, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_HeroChicken);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_HeroChicken {
+        var e: en.mob.S_HeroChicken = new en.mob.S_HeroChicken(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [64761, 32068, 38538];
     public var tcx: Int;
     public var tcy: Int;
     public var ratSpeed: Float;
@@ -92,11 +96,7 @@ class S_HeroChicken extends en.Mob {
         this.colLayer = 32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_HeroChicken {
-        var e: en.mob.S_HeroChicken = new en.mob.S_HeroChicken(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_HeroChicken);
 
     public function setDurationS(t: Float): Void {
         var cdInst: tool.Cooldown.CdInst;

@@ -8,9 +8,13 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 class BackShield extends en.Mob {
-    public static var __eclids: Array<Int> = [7178, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BackShield);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BackShield {
+        var e: en.mob.BackShield = new en.mob.BackShield(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [7178, 32068, 38538];
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "BackShield", dmgTier, lifeTier);
         this.hei = 43.2;
@@ -19,11 +23,7 @@ class BackShield extends en.Mob {
         super.setAffectS(97, 99999.0, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BackShield {
-        var e: en.mob.BackShield = new en.mob.BackShield(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BackShield);
 
     public override function initGfx(): Void {
         super.initGfx();

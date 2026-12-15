@@ -20,9 +20,13 @@ import ui.LogManager;
 class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     public static var FLASK_GLOW_KEY: Int = 255;
     public static var FFOOFF_GLOW_KEY: Int = 16711935;
-    public static var __eclids: Array<Int> = [31269, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.AmazonBase);
+    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool): en.mob.AmazonBase {
+        var e: en.mob.AmazonBase = new en.mob.AmazonBase(lvl, x, y, k, dmgTier, lifeTier, revealImmediatly);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [31269, 32068, 38538];
     public var tpAwayFromHeroBool: Bool;
     public var manager: en.AmazonManager;
     public var teleportTo: tool.CPoint;
@@ -83,11 +87,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.bossRushModifiers = { enabled: false, modifiersEnabled: true };
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool): en.mob.AmazonBase {
-        var e: en.mob.AmazonBase = new en.mob.AmazonBase(lvl, x, y, k, dmgTier, lifeTier, revealImmediatly);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.AmazonBase);
 
     public function get_inBossFight(): Bool {
         if (!this.inFirstBossFight && !this.inSecondBossFight) {

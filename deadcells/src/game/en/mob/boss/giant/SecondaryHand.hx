@@ -5,17 +5,17 @@ import tool.skill.OldSkill;
 import libs.RandDeck;
 class SecondaryHand extends en.mob.boss.giant.HandBase {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.giant.SecondaryHand);
-    public static var __eclids: Array<Int> = [43595, 44164, 32068, 38538];
-
-    public function new(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int) {
-        super(giant, right, damageTier, lifeTier);
-    }
-
     public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.SecondaryHand {
         var e: en.mob.boss.giant.SecondaryHand = new en.mob.boss.giant.SecondaryHand(giant, right, damageTier, lifeTier);
         e.init();
         return e;
     }
+
+    public function new(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int) {
+        super(giant, right, damageTier, lifeTier);
+    }
+
+    public static var __eclids: Array<Int> = [43595, 44164, 32068, 38538];
 
     public override function get_idleX(): Float {
         return (this.giant.combatZoneCXMid + 0.5 + (this.right ? 12 : -12)) * 24.0;

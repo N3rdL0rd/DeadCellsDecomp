@@ -8,7 +8,11 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class BootlegHomunculus extends en.mob.BootlegBase {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BootlegHomunculus);
-    public static var __eclids: Array<Int> = [37865, 16926, 32068, 38538];
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegHomunculus {
+        var e: en.mob.BootlegHomunculus = new en.mob.BootlegHomunculus(lvl, x, y, dmgTier, lifeTier, reveal);
+        e.init();
+        return e;
+    }
 
     public var homunculusOut: Bool;
     public var homunculus: en.mob.WeakHomunculusHead;
@@ -27,11 +31,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegHomunculus {
-        var e: en.mob.BootlegHomunculus = new en.mob.BootlegHomunculus(lvl, x, y, dmgTier, lifeTier, reveal);
-        e.init();
-        return e;
-    }
+    public static var __eclids: Array<Int> = [37865, 16926, 32068, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();

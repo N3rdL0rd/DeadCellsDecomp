@@ -8,9 +8,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 class Buer extends en.Mob {
-    public static var __eclids: Array<Int> = [12297, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Buer);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Buer {
+        var e: en.mob.Buer = new en.mob.Buer(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [12297, 32068, 38538];
     public var backFx: HSprite;
     public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
@@ -27,11 +31,7 @@ class Buer extends en.Mob {
         this.frict = 0.85;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Buer {
-        var e: en.mob.Buer = new en.mob.Buer(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Buer);
 
     public override function init(): Void {
         super.init();

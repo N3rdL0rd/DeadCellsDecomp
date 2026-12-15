@@ -7,8 +7,15 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 class Zombie extends en.Mob {
-    public static var __eclids: Array<Int> = [49444, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Zombie);
+    public static function preloadGfx(): SpriteLib {
+        return Assets.lib.get("atlas/zombie.atlas");
+    }
+
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Zombie {
+        var e: en.mob.Zombie = new en.mob.Zombie(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
     public var jumpHit: tool.Area;
 
@@ -18,15 +25,8 @@ class Zombie extends en.Mob {
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Zombie {
-        var e: en.mob.Zombie = new en.mob.Zombie(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
-
-    public static function preloadGfx(): SpriteLib {
-        return Assets.lib.get("atlas/zombie.atlas");
-    }
+    public static var __eclids: Array<Int> = [49444, 32068, 38538];
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Zombie);
 
     public override function initGfx(): Void {
         super.initGfx();

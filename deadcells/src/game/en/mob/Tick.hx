@@ -9,9 +9,13 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 class Tick extends en.Mob {
-    public static var __eclids: Array<Int> = [10536, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Tick);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Tick {
+        var e: en.mob.Tick = new en.mob.Tick(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [10536, 32068, 38538];
     public var nextShot: Float;
     public var shotRatio: Float;
     public var sprYOffset: Float;
@@ -34,11 +38,7 @@ class Tick extends en.Mob {
         super.hide(1.0);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Tick {
-        var e: en.mob.Tick = new en.mob.Tick(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Tick);
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);

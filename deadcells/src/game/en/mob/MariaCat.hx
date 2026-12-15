@@ -12,9 +12,13 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Bresenham;
 
 class MariaCat extends en.Mob {
-    public static var __eclids: Array<Int> = [64573, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.MariaCat);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.MariaCat {
+        var e: en.mob.MariaCat = new en.mob.MariaCat(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [64573, 32068, 38538];
     public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
     public var lastJumpPos: tool.CPoint;
@@ -39,11 +43,7 @@ class MariaCat extends en.Mob {
         this.needsLongPress = true;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.MariaCat {
-        var e: en.mob.MariaCat = new en.mob.MariaCat(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.MariaCat);
 
     public override function init(): Void {
         super.init();
@@ -51,7 +51,7 @@ class MariaCat extends en.Mob {
         for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19054) : Array<en.inter.npc.Maria>)) {
             this.maria = m;
         }
-        this.positionDecisionHelper = new tool.DecisionHelper((cast new Array() : Array<Dynamic>));
+        this.positionDecisionHelper = new tool.DecisionHelper((cast new hl.types.ArrayObj() : Array<Dynamic>));
     }
 
     public override function initGfx(): Void {

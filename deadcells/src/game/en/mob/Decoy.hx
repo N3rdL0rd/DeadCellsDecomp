@@ -8,9 +8,13 @@ import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
 import en.Active;
 class Decoy extends en.Mob {
-    public static var __eclids: Array<Int> = [7928, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Decoy);
+    public static function create(owner: Entity, g: en.Grenade, i: tool.InventItem): en.mob.Decoy {
+        var e: en.mob.Decoy = new en.mob.Decoy(owner, g, i);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [7928, 32068, 38538];
     public var da: Float;
     public var talkId: Int;
     public var item: tool.InventItem;
@@ -906,11 +910,7 @@ class Decoy extends en.Mob {
         }
     }
 
-    public static function create(owner: Entity, g: en.Grenade, i: tool.InventItem): en.mob.Decoy {
-        var e: en.mob.Decoy = new en.mob.Decoy(owner, g, i);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Decoy);
 
     public override function initGfx(): Void {
         super.initGfx();

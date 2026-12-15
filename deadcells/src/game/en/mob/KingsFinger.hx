@@ -10,9 +10,13 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 class KingsFinger extends en.Mob {
-    public static var __eclids: Array<Int> = [6347, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.KingsFinger);
+    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.KingsFinger {
+        var e: en.mob.KingsFinger = new en.mob.KingsFinger(lvl, x, y, dmgTier, lifeTier);
+        e.init();
+        return e;
+    }
 
+    public static var __eclids: Array<Int> = [6347, 32068, 38538];
     public var stompStart: Float;
     public var stompRight: Float;
     public var stompLeft: Float;
@@ -29,11 +33,7 @@ class KingsFinger extends en.Mob {
         this.radius = 16.200000000000003;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.KingsFinger {
-        var e: en.mob.KingsFinger = new en.mob.KingsFinger(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
-    }
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.KingsFinger);
 
     public override function initGfx(): Void {
         super.initGfx();

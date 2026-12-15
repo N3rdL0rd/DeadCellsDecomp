@@ -1,9 +1,11 @@
 // This file has been completely decompiled.
 package en.mob;
 class CastleFly extends en.mob.Fly {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.CastleFly);
-    public static var __eclids: Array<Int> = [9867, 12691, 32068, 38538];
+    public static function preloadGfx(): Void {
+        en.mob.Fly.preloadGfx();
+    }
 
+    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.CastleFly);
     public var master: en.mob.Screamer;
 
     public function new(lvl: pr.Level, x: Int, y: Int, master: en.mob.Screamer) {
@@ -17,9 +19,7 @@ class CastleFly extends en.mob.Fly {
         return e;
     }
 
-    public static function preloadGfx(): Void {
-        en.mob.Fly.preloadGfx();
-    }
+    public static var __eclids: Array<Int> = [9867, 12691, 32068, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
