@@ -34,11 +34,11 @@ class FreeWeaponSelector extends TieredItemSelector {
 
     public override function setControlLabel(): Void {
         super.createControlLabel([
-            cast { acts: [20], label: Lang.t.get("U34_CHANGE_WEAPON_QUALITY", null), cond: null },
-            cast { acts: [21], label: Lang.t.get("U34_CHANGE_WEAPON_COLORLESS", null), cond: null },
-            cast { acts: [22, 23], label: Lang.t.get("U34_CHANGE_WEAPON_LEVEL", null), cond: null },
-            cast { acts: [14], label: Lang.t.get("Valider", null), cond: null },
-            cast { acts: [16], label: Lang.t.get("Retour", null), cond: null }
+            cast { acts: [20], label: Lang.t.get("U34_CHANGE_WEAPON_QUALITY", null), cond: (null : (Void -> Bool)) },
+            cast { acts: [21], label: Lang.t.get("U34_CHANGE_WEAPON_COLORLESS", null), cond: (null : (Void -> Bool)) },
+            cast { acts: [22, 23], label: Lang.t.get("U34_CHANGE_WEAPON_LEVEL", null), cond: (null : (Void -> Bool)) },
+            cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) },
+            cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }
         ]);
     }
 

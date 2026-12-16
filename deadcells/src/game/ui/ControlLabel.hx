@@ -36,9 +36,9 @@ class ControlLabel extends h2d.Flow {
             var60 = "";
         }
         tfLabel2.set_text(var60 + label);
-        this.tfLabel.set_textColor(cast(c, Int));
+        tfLabel2.set_textColor(cast(c, Int));
         if (cast(flip, Bool)) {
-            super.addChild(this.tfLabel);
+            super.addChild(tfLabel2);
             for (icon in this.icons) {
                 super.addChild(icon);
             }
@@ -46,7 +46,7 @@ class ControlLabel extends h2d.Flow {
             for (icon in this.icons) {
                 super.addChild(icon);
             }
-            super.addChild(this.tfLabel);
+            super.addChild(tfLabel2);
         }
         super.set_verticalAlign(h2d.FlowAlign.Middle);
         this.reflow();

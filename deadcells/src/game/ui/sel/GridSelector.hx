@@ -151,7 +151,7 @@ class GridSelector extends Process {
     }
 
     public function setControlLabel(): Void {
-        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: null }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: null }]);
+        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }]);
     }
 
     public function getTitleText(): String {
@@ -278,8 +278,8 @@ class GridSelector extends Process {
         var dy1: Array<Int> = [dy];
         var newX: Array<Int> = [this.curX];
         var newY: Array<Int> = [this.curY];
-        var ctxDyn: Dynamic = __ClosureCtx_24660.Ctx(dy1, wrapAround, newX, newY, this);
-        var computeMovement = (__anon_37851).bind(cast ctxDyn, _, _, _, _);
+        var ctx: __ClosureCtx_24660 = __ClosureCtx_24660.Ctx(dy1, wrapAround, newX, newY, this);
+        var computeMovement = (__anon_37851).bind(ctx, _, _, _, _);
         if (dx != 0) {
             newX[0] = computeMovement(this.curX, dx, this.get_wid());
         }
@@ -990,14 +990,14 @@ class GridSelector extends Process {
         (switch (e) { case __ClosureCtx_24654.Ctx(_, __param): __param; }).selectEntry((switch (e) { case __ClosureCtx_24654.Ctx(__param, _): __param; }), false);
     }
 
-    public static function __anon_37851(dy: __ClosureCtx_24660, wrapAround: Int, newX: Int, newY: Int, this_: Bool = false): Int {
+    public static function __anon_37851(dy: __ClosureCtx_24660, wrapAround: Int, newX: Int, newY: Int, ?this_: Bool): Int {
         var var45: Array<Int>;
         var var71: Array<Int>;
         var tempX: Int;
         var var101: Array<Int>;
         var newVal: Array<Int> = [wrapAround];
         var getEntry: (Void -> { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }) = () -> {
-        if (this_) {
+        if (cast(this_, Bool)) {
             return (switch (dy) { case __ClosureCtx_24660.Ctx(_, _, _, _, __param): __param; }).getEntryAt((switch (dy) { case __ClosureCtx_24660.Ctx(_, _, __param, _, _): __param; })[0], newVal[0]);
         }
         return (switch (dy) { case __ClosureCtx_24660.Ctx(_, _, _, _, __param): __param; }).getEntryAt(newVal[0], (switch (dy) { case __ClosureCtx_24660.Ctx(_, _, _, __param, _): __param; })[0]);
@@ -1009,7 +1009,7 @@ class GridSelector extends Process {
                     return wrapAround;
                 }
                 newVal[0] = newY - 1;
-                if (!this_) {
+                if (!(cast(this_, Bool))) {
                     var45 = (switch (dy) { case __ClosureCtx_24660.Ctx(__param, _, _, _, _): __param; });
                     var45[0] = -1;
                 }
@@ -1022,12 +1022,12 @@ class GridSelector extends Process {
                     return wrapAround;
                 }
                 newVal[0] = 0;
-                if (!this_) {
+                if (!(cast(this_, Bool))) {
                     var71 = (switch (dy) { case __ClosureCtx_24660.Ctx(__param, _, _, _, _): __param; });
                     var71[0] = 1;
                 }
             }
-            if (getEntry() == null && this_) {
+            if (getEntry() == null && cast(this_, Bool)) {
                 var var82: Int = (switch (dy) { case __ClosureCtx_24660.Ctx(_, _, __param, _, _): __param; })[0];
                 if (var82 > 0) {
                     tempX = (switch (dy) { case __ClosureCtx_24660.Ctx(_, _, __param, _, _): __param; })[0];

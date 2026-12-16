@@ -230,7 +230,7 @@ class EndScoreMode extends Process {
     }
 
     public function setControlLabel(fail: Bool): Void {
-        super.createControlLabel([cast { acts: [14], label: fail ? GetText.inlineL113(Lang.t, "Réessayer l'envoi", null) : GetText.inlineL113(Lang.t, "Recommencer", null), cond: null }, cast { acts: [16], label: GetText.inlineL113(Lang.t, "Menu principal", null), cond: null }]);
+        super.createControlLabel([cast { acts: [14], label: fail ? GetText.inlineL113(Lang.t, "Réessayer l'envoi", null) : GetText.inlineL113(Lang.t, "Recommencer", null), cond: (null : (Void -> Bool)) }, cast { acts: [16], label: GetText.inlineL113(Lang.t, "Menu principal", null), cond: (null : (Void -> Bool)) }]);
     }
 
     public function saveScore(): Void {

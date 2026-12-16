@@ -48,7 +48,8 @@ class HeadSelector extends GridSelector {
     }
 
     public override function setControlLabel(): Void {
-        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: null }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: null }]);
+        var cond: (Void -> Bool) = null;
+        super.createControlLabel([cast { acts: [14], label: Lang.t.get("Valider", null), cond: cond }, cast { acts: [16], label: Lang.t.get("Retour", null), cond: cond }]);
     }
 
     public override function pauseGame(): Void {
