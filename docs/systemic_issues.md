@@ -221,6 +221,37 @@ Several repeated decompiler artifacts have mechanical fixes now in `tools/`:
   callback order and `hxsl.CacheFile`'s `onMissingShader`/`onNewShader` swap
   (the latter fixed `$Assets.preloadShaders` to exact).
 
+## Regeneration experiment with patched crashlink (2026-12-15)
+
+After landing crashlink fixes for closure recovery, bool materialization,
+array-length canonicalization, enum allocation, non-null flow, layout order,
+and type recovery (through crashlink `75b636b`), the original `hlboot.dat` was
+regenerated wholesale (`crashlink project --haxe-version 4.0 -j 4`, 1,513
+files) and built standalone. It needed small output fixes to compile:
+`Data` secondary abstracts were emitted `private` while referenced as
+`Data.X` from other modules, a handful of empty-array casts widened to
+`Array<Entity>` where a subclass array was expected, and one schema field was
+rendered as both `duration` and `duration_` in different generated types.
+
+Results (`--game-only`, patched crashlink for both scoring and regeneration):
+
+- Wholesale regenerated build: 13,097/20,404 matched (64.2%), 75.4% average score.
+- Curated tree scored with the patched matcher: 15,081 matched (73.9%),
+  i.e. +56 equivalent over the previous crashlink (15,025) with no source change.
+- Per-function hybrid potential (best of curated vs regenerated): 15,113.
+  Only 32 functions are matched by the regeneration but not by the curated
+  tree, mostly small cooldown/lock helpers where the new materialized-bool
+  rendering wins; 2,016 functions are matched only by the curated tree.
+
+Conclusion: do not replace the tree wholesale. The matcher improvements are
+a free +56 once this crashlink version is released/pinned here. The renderer
+improvements are worth harvesting per-function (32 candidates), but the
+curated hand-tuned forms still win overall. The remaining compile blockers
+in raw regeneration (private `Data.*` abstracts referenced cross-module,
+empty-array widening, and the `duration`/`duration_` schema split) are
+crashlink exporter bugs worth fixing upstream before any future wholesale
+regeneration.
+
 ## Haxe-version codegen gaps (4.0.5 vs shipped build)
 
 Several remaining mismatches cannot be reached from Haxe 4.0.5 source because the
