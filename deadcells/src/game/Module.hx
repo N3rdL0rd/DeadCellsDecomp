@@ -24,7 +24,7 @@ typedef DifficultyInfo = {
 };
 
 class Data {
-    public static var root: { var compress: Bool; var customTypes: Array<Dynamic>; var format: String; var sheets: Array<Dynamic>; };
+    public static var root: cdb.Data;
 
     public static function loadFrom(path: String, allowReload: Bool = false): Void {
         Data.root = cdb.Parser.parseFrom(path, false);

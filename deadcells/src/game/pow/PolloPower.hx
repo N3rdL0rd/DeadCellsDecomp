@@ -213,7 +213,7 @@ class PolloPower extends Entity {
         if (this.pHero.affects[124].length > 0) {
             this.pHero.initIceClones();
             this.pHero.setAffectS(23, this.pHero.getHighestAffectDurationS(23));
-            var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; } = null;
+            var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
             for (c_it in this.iceClones) {
                 c = c_it;
                 c.e.set_visible(false);

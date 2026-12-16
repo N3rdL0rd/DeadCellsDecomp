@@ -274,7 +274,7 @@ class User implements hxbit.Serializable {
     }
 
     public function br_getDifficultyData(): { var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; @:optional var levelSettings: Array<Dynamic>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; } {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()];
+        return (cast (Data.difficulty.all))[this.br_numActivated()];
     }
 
     public function br_getGoldRatio(): Float {

@@ -310,13 +310,15 @@ class Game extends Process implements hxbit.Serializable {
         if (this.destroyed) {
             return false;
         }
-        var subLevels2: Array<pr.Level> = cast this.subLevels;
-        for (lvl in subLevels2) {
+        for (lvl in this.subLevels) {
             if (!lvl.prepareSave()) {
                 return false;
             }
         }
-        return !(this.hero._level == null && !this.hero.prepareSave());
+        if (this.hero._level != null || this.hero.prepareSave()) {
+            return true;
+        }
+        return false;
     }
 
     public override function init(): Void {

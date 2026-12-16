@@ -1524,7 +1524,7 @@ class Options {
     public function getPadMapping(key: Int): String {
         var var12: String;
         var field: String;
-        var keyArray: Array<Dynamic>;
+        var keyArray: Array<Null<Int>>;
         if (this.get_gamepad() == null) {
             this.set_gamepad({});
         }
@@ -1689,7 +1689,7 @@ class Options {
     public function setKeyMapping(act: Int, idx: Int, key: Null<Int>): Void {
         var previousKey: Null<Int>;
         var var25: Bool;
-        var otherInput: Array<Dynamic>;
+        var otherInput: Array<Null<Int>>;
         var tempKey: Int;
         var otherInputLength: Int;
         if (this.get_keyboard() == null) {
@@ -1747,11 +1747,7 @@ class Options {
         if (!this.isEditingCustomBindings) {
             var var33: Int = -1;
             var var34: Int = -1;
-            var varArr5_1746 = Options.keyboardRestrainedMultibindActions;
-            var varI5_1746: Int = 0;
-            while (true) {
-                if (varI5_1746 >= varArr5_1746.length) break;
-                var var21 = varArr5_1746[varI5_1746++];
+            for (var21 in Options.keyboardRestrainedMultibindActions) {
                 var34++;
                 if (var21 == act) {
                     var33 = var34;
@@ -1825,7 +1821,7 @@ class Options {
     public function getKeyMapping(key: Null<Int>): String {
         var var11: String;
         var field: String;
-        var keyArray: Array<Dynamic>;
+        var keyArray: Array<Null<Int>>;
         if (this.get_keyboard() == null) {
             this.set_keyboard({});
         }

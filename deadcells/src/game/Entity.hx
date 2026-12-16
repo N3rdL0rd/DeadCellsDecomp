@@ -3909,12 +3909,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function minTimeAffect(x: Int, sec: Float): Void {
-        var aT: Float;
-        var var22: Float;
-        var var23: Float;
         for (a in (cast this.affects[x] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
-            aT = a.t;
-            var22 = 60.0 * sec * (1.0 - this.getAffectResist(x));
+            var aT: Float = a.t;
+            var var22: Float = 60.0 * sec * (1.0 - this.getAffectResist(x));
+            var var23: Float;
             if (var22 < aT) {
                 var23 = aT;
             } else {
@@ -11700,7 +11698,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(67108864);
-        if (get2 == null || var19 >= get2.frames) {
+        if (get2 == null || !(var19 < get2.frames)) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -11722,7 +11720,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var cd3: tool.Cooldown = this.cd;
             var var42: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(69206016);
-            if (get3 == null || var42 >= get3.frames) {
+            if (get3 == null || !(var42 < get3.frames)) {
                 if (var42 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
