@@ -71,62 +71,20 @@ class DebugHud extends Pkg_libs_Process {
         this.statsText = new h2d.Text(Assets.font12, this.flow);
         this.statsText.set_textColor(8453888);
         this.game = new h2d.Text(Assets.font12, this.flow);
-        var game2: h2d.Text = this.game;
-        var flowMaxWidth: Null<Int> = this.flow.maxWidth;
-        if (flowMaxWidth != null) {
-            var73 = (cast(flowMaxWidth, Int) : Float);
-        } else {
-            var73 = null;
-        }
-        game2.set_maxWidth(var73);
+        this.game.set_maxWidth(cast this.flow.maxWidth);
         this.mouse = new h2d.Text(Assets.font12, this.flow);
         this.mouse.set_textColor(12306395);
-        var mouse2: h2d.Text = this.mouse;
-        var flowMaxWidth2: Null<Int> = this.flow.maxWidth;
-        if (flowMaxWidth2 != null) {
-            var87 = (cast(flowMaxWidth2, Int) : Float);
-        } else {
-            var87 = null;
-        }
-        mouse2.set_maxWidth(var87);
+        this.mouse.set_maxWidth(cast this.flow.maxWidth);
         this.lights = new h2d.Text(Assets.font12, this.flow);
-        var lights2: h2d.Text = this.lights;
-        var flowMaxWidth3: Null<Int> = this.flow.maxWidth;
-        if (flowMaxWidth3 != null) {
-            var98 = (cast(flowMaxWidth3, Int) : Float);
-        } else {
-            var98 = null;
-        }
-        lights2.set_maxWidth(var98);
+        this.lights.set_maxWidth(cast this.flow.maxWidth);
         this.mobs = new h2d.Text(Assets.font12, this.flow);
-        var mobs2: h2d.Text = this.mobs;
-        var flowMaxWidth4: Null<Int> = this.flow.maxWidth;
-        if (flowMaxWidth4 != null) {
-            var109 = (cast(flowMaxWidth4, Int) : Float);
-        } else {
-            var109 = null;
-        }
-        mobs2.set_maxWidth(var109);
+        this.mobs.set_maxWidth(cast this.flow.maxWidth);
         this.custom = new h2d.Text(Assets.font12, this.flow);
         this.custom.set_textColor(16776960);
-        var custom2: h2d.Text = this.custom;
-        var flowMaxWidth5: Null<Int> = this.flow.maxWidth;
-        if (flowMaxWidth5 != null) {
-            var123 = (cast(flowMaxWidth5, Int) : Float);
-        } else {
-            var123 = null;
-        }
-        custom2.set_maxWidth(var123);
+        this.custom.set_maxWidth(cast this.flow.maxWidth);
         this.joystick = new h2d.Text(Assets.font12, this.flow);
         this.joystick.set_textColor(16744576);
-        var joystick2: h2d.Text = this.joystick;
-        var flowMaxWidth6: Null<Int> = this.flow.maxWidth;
-        if (flowMaxWidth6 != null) {
-            var137 = (cast(flowMaxWidth6, Int) : Float);
-        } else {
-            var137 = null;
-        }
-        joystick2.set_maxWidth(var137);
+        this.joystick.set_maxWidth(cast this.flow.maxWidth);
         this.rootGraphicObject = tool.ObjectHelper.getChildOfType(LightedLayers, new hxd.impl.ArrayIterator.ArrayIterator_h2d_Object(cast Boot.ME.s2d.children));
         this.graphicsObjects = ([] : Array<h2d.Object<Dynamic>>);
         this.refreshGraphicsObjectsTimer = new haxe.Timer(5000);

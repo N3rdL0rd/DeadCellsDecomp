@@ -96,7 +96,7 @@ class Text extends h2d.HtmlText {
     public var background: HSprite;
     public var canHaveBackground: Bool;
 
-    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Null<Float> = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
+    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, ?customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
         this.canHaveBackground = true;
         this.highResFont = false;
         super(null, p);

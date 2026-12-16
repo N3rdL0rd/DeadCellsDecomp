@@ -4040,7 +4040,7 @@ class MetaList extends h2d.Flow {
                 break;
             }
         }
-        this.select(i, false, true, null);
+        this.select(i);
         return true;
     }
 
@@ -4058,7 +4058,7 @@ class MetaList extends h2d.Flow {
                 break;
             }
         }
-        this.select(i, false, true, null);
+        this.select(i);
         return true;
     }
 
@@ -4127,7 +4127,7 @@ class MetaList extends h2d.Flow {
         return -1;
     }
 
-    public function select(index: Int, instant: Bool = false, scroll: Bool = true, callback: (Void -> Void)): Void {
+    public function select(index: Int, instant: Bool = false, scroll: Bool = true, callback: (Void -> Void) = null): Void {
         var var12: ListEntry;
         var var16: ListEntry;
         var var95: ListEntry;
