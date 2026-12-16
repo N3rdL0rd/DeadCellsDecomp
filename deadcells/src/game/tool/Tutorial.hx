@@ -70,65 +70,40 @@ class Tutorial implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var ofString2: haxe.io.Bytes;
-        var var76: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var var112: Int;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
         var dones2: haxe.ds.StringMap<Bool> = this.dones;
         if (dones2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
             var var9: Array<String> = ([] : Array<String>);
             var keys2: { function hasNext(): Bool; function next(): String; } = dones2.keys();
             while (keys2.hasNext()) {
-                var9.push(keys2.next());
+                var nextKey: String = keys2.next();
+                var9.push(nextKey);
             }
             var var30: Int = var9.length + 1;
             if (var30 >= 0 && var30 < 128) {
-                out3 = __ctx.out;
+                var out3: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                b3 = (@:privateAccess out3.b);
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var30;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var30;
+                }
             } else {
-                out4 = __ctx.out;
+                var out4: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                b4 = (@:privateAccess out4.b);
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                out5 = __ctx.out;
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
                 }
@@ -137,36 +112,33 @@ class Tutorial implements hxbit.Serializable {
             }
             for (var63 in var9) {
                 if (var63 == null) {
-                    out6 = __ctx.out;
+                    var out6: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
-                    b5 = (@:privateAccess out6.b);
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
-                    b5[pos5] = 0;
+                    @:privateAccess {
+                        out6.b[out6.pos++] = 0;
+                    }
                 } else {
-                    ofString2 = haxe.io.Bytes.ofString(var63, null);
-                    var76 = ofString2.length + 1;
+                    var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(var63, null);
+                    var var76: Int = ofString2.length + 1;
                     if (var76 >= 0 && var76 < 128) {
-                        out7 = __ctx.out;
+                        var out7: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
-                        b6 = (@:privateAccess out7.b);
-                        pos6 = (@:privateAccess out7.pos);
-                        @:privateAccess out7.pos = pos6 + 1;
-                        b6[pos6] = var76;
+                        @:privateAccess {
+                            out7.b[out7.pos++] = var76;
+                        }
                     } else {
-                        out8 = __ctx.out;
+                        var out8: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
-                        b7 = (@:privateAccess out8.b);
-                        pos7 = (@:privateAccess out8.pos);
-                        @:privateAccess out8.pos = pos7 + 1;
-                        b7[pos7] = 128;
-                        out9 = __ctx.out;
+                        @:privateAccess {
+                            out8.b[out8.pos++] = 128;
+                        }
+                        var out9: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                             (@:privateAccess out9.__expand(0));
                         }
@@ -175,15 +147,14 @@ class Tutorial implements hxbit.Serializable {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
-                var112 = (cast(dones2.get(var63), Bool) ? 1 : 0);
-                out10 = __ctx.out;
+                var var112: Int = (cast(dones2.get(var63), Bool) ? 1 : 0);
+                var out10: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                     (@:privateAccess out10.__expand(0));
                 }
-                b8 = (@:privateAccess out10.b);
-                pos8 = (@:privateAccess out10.pos);
-                @:privateAccess out10.pos = pos8 + 1;
-                b8[pos8] = var112;
+                @:privateAccess {
+                    out10.b[out10.pos++] = var112;
+                }
             }
         }
     }

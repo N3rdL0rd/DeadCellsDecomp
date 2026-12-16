@@ -1208,54 +1208,6 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var ofString2: haxe.io.Bytes;
-        var var125: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
-        var out15: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var out17: haxe.io.BytesBuffer;
-        var out18: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos14: Int;
-        var out19: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos15: Int;
-        var out20: haxe.io.BytesBuffer;
-        var get2: Int;
-        var out21: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos16: Int;
-        var out22: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos17: Int;
-        var out23: haxe.io.BytesBuffer;
         __ctx.addKnownRef(this._user);
         var itemProgress2: Array<tool.ItemMetaManager.ItemProgress> = cast this.itemProgress;
         if (itemProgress2 == null) {
@@ -1263,31 +1215,28 @@ class ItemMetaManager implements hxbit.Serializable {
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
             var var32: Int = itemProgress2.length + 1;
             if (var32 >= 0 && var32 < 128) {
-                out3 = __ctx.out;
+                var out3: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                b3 = (@:privateAccess out3.b);
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var32;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var32;
+                }
             } else {
-                out4 = __ctx.out;
+                var out4: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                b4 = (@:privateAccess out4.b);
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                out5 = __ctx.out;
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
                 }
@@ -1304,31 +1253,28 @@ class ItemMetaManager implements hxbit.Serializable {
             if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                 (@:privateAccess out6.__expand(0));
             }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 0;
+            @:privateAccess {
+                out6.b[out6.pos++] = 0;
+            }
         } else {
             var var78: Int = permanentItems2.length + 1;
             if (var78 >= 0 && var78 < 128) {
-                out7 = __ctx.out;
+                var out7: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
-                b6 = (@:privateAccess out7.b);
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = var78;
+                @:privateAccess {
+                    out7.b[out7.pos++] = var78;
+                }
             } else {
-                out8 = __ctx.out;
+                var out8: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
-                b7 = (@:privateAccess out8.b);
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = 128;
-                out9 = __ctx.out;
+                @:privateAccess {
+                    out8.b[out8.pos++] = 128;
+                }
+                var out9: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
                 }
@@ -1337,36 +1283,33 @@ class ItemMetaManager implements hxbit.Serializable {
             }
             for (var15 in permanentItems2) {
                 if (var15 == null) {
-                    out10 = __ctx.out;
+                    var out10: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                         (@:privateAccess out10.__expand(0));
                     }
-                    b8 = (@:privateAccess out10.b);
-                    pos8 = (@:privateAccess out10.pos);
-                    @:privateAccess out10.pos = pos8 + 1;
-                    b8[pos8] = 0;
+                    @:privateAccess {
+                        out10.b[out10.pos++] = 0;
+                    }
                 } else {
-                    ofString2 = haxe.io.Bytes.ofString(var15, null);
-                    var125 = ofString2.length + 1;
+                    var ofString2 = haxe.io.Bytes.ofString(var15, null);
+                    var var125 = ofString2.length + 1;
                     if (var125 >= 0 && var125 < 128) {
-                        out11 = __ctx.out;
+                        var out11: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                             (@:privateAccess out11.__expand(0));
                         }
-                        b9 = (@:privateAccess out11.b);
-                        pos9 = (@:privateAccess out11.pos);
-                        @:privateAccess out11.pos = pos9 + 1;
-                        b9[pos9] = var125;
+                        @:privateAccess {
+                            out11.b[out11.pos++] = var125;
+                        }
                     } else {
-                        out12 = __ctx.out;
+                        var out12: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                             (@:privateAccess out12.__expand(0));
                         }
-                        b10 = (@:privateAccess out12.b);
-                        pos10 = (@:privateAccess out12.pos);
-                        @:privateAccess out12.pos = pos10 + 1;
-                        b10[pos10] = 128;
-                        out13 = __ctx.out;
+                        @:privateAccess {
+                            out12.b[out12.pos++] = 128;
+                        }
+                        var out13: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                             (@:privateAccess out13.__expand(0));
                         }
@@ -1383,36 +1326,34 @@ class ItemMetaManager implements hxbit.Serializable {
             if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                 (@:privateAccess out14.__expand(0));
             }
-            var b11: hl.Bytes = (@:privateAccess out14.b);
-            var pos11: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos11 + 1;
-            b11[pos11] = 0;
+            @:privateAccess {
+                out14.b[out14.pos++] = 0;
+            }
         } else {
             var var20: Array<Int> = ([] : Array<Int>);
             var keys2: { function hasNext(): Bool; function next(): Int; } = forgeInvestedCells2.keys();
             while (keys2.hasNext()) {
-                var20.push(keys2.next());
+                var nextKey = keys2.next();
+                var20.push(nextKey);
             }
             var var176: Int = var20.length + 1;
             if (var176 >= 0 && var176 < 128) {
-                out15 = __ctx.out;
+                var out15: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
-                b12 = (@:privateAccess out15.b);
-                pos12 = (@:privateAccess out15.pos);
-                @:privateAccess out15.pos = pos12 + 1;
-                b12[pos12] = var176;
+                @:privateAccess {
+                    out15.b[out15.pos++] = var176;
+                }
             } else {
-                out16 = __ctx.out;
+                var out16: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
-                b13 = (@:privateAccess out16.b);
-                pos13 = (@:privateAccess out16.pos);
-                @:privateAccess out16.pos = pos13 + 1;
-                b13[pos13] = 128;
-                out17 = __ctx.out;
+                @:privateAccess {
+                    out16.b[out16.pos++] = 128;
+                }
+                var out17: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
                 }
@@ -1421,50 +1362,46 @@ class ItemMetaManager implements hxbit.Serializable {
             }
             for (var210 in var20) {
                 if (var210 >= 0 && var210 < 128) {
-                    out18 = __ctx.out;
+                    var out18: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
                         (@:privateAccess out18.__expand(0));
                     }
-                    b14 = (@:privateAccess out18.b);
-                    pos14 = (@:privateAccess out18.pos);
-                    @:privateAccess out18.pos = pos14 + 1;
-                    b14[pos14] = var210;
+                    @:privateAccess {
+                        out18.b[out18.pos++] = var210;
+                    }
                 } else {
-                    out19 = __ctx.out;
+                    var out19: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
                         (@:privateAccess out19.__expand(0));
                     }
-                    b15 = (@:privateAccess out19.b);
-                    pos15 = (@:privateAccess out19.pos);
-                    @:privateAccess out19.pos = pos15 + 1;
-                    b15[pos15] = 128;
-                    out20 = __ctx.out;
+                    @:privateAccess {
+                        out19.b[out19.pos++] = 128;
+                    }
+                    var out20: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
                         (@:privateAccess out20.__expand(0));
                     }
                     (@:privateAccess out20.b).setI32((@:privateAccess out20.pos), var210);
                     @:privateAccess out20.pos += 4;
                 }
-                get2 = cast(forgeInvestedCells2.get(var210), Int);
+                var get2 = cast(forgeInvestedCells2.get(var210), Int);
                 if (get2 >= 0 && get2 < 128) {
-                    out21 = __ctx.out;
+                    var out21: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
                         (@:privateAccess out21.__expand(0));
                     }
-                    b16 = (@:privateAccess out21.b);
-                    pos16 = (@:privateAccess out21.pos);
-                    @:privateAccess out21.pos = pos16 + 1;
-                    b16[pos16] = get2;
+                    @:privateAccess {
+                        out21.b[out21.pos++] = get2;
+                    }
                 } else {
-                    out22 = __ctx.out;
+                    var out22: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                         (@:privateAccess out22.__expand(0));
                     }
-                    b17 = (@:privateAccess out22.b);
-                    pos17 = (@:privateAccess out22.pos);
-                    @:privateAccess out22.pos = pos17 + 1;
-                    b17[pos17] = 128;
-                    out23 = __ctx.out;
+                    @:privateAccess {
+                        out22.b[out22.pos++] = 128;
+                    }
+                    var out23: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out23.size) < (@:privateAccess out23.pos) + 4) {
                         (@:privateAccess out23.__expand(0));
                     }
@@ -1619,45 +1556,35 @@ class ItemProgress implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         var itemId2: String = this.itemId;
         if (itemId2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(itemId2, null);
             var var19: Int = ofString2.length + 1;
             if (var19 >= 0 && var19 < 128) {
-                out3 = __ctx.out;
+                var out3: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                b3 = (@:privateAccess out3.b);
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var19;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var19;
+                }
             } else {
-                out4 = __ctx.out;
+                var out4: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                b4 = (@:privateAccess out4.b);
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                out5 = __ctx.out;
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
                 }
@@ -1672,19 +1599,17 @@ class ItemProgress implements hxbit.Serializable {
             if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                 (@:privateAccess out6.__expand(0));
             }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = investedCells2;
+            @:privateAccess {
+                out6.b[out6.pos++] = investedCells2;
+            }
         } else {
             var out7: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                 (@:privateAccess out7.__expand(0));
             }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = 128;
+            @:privateAccess {
+                out7.b[out7.pos++] = 128;
+            }
             var out8: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                 (@:privateAccess out8.__expand(0));
@@ -1697,19 +1622,17 @@ class ItemProgress implements hxbit.Serializable {
         if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
             (@:privateAccess out9.__expand(0));
         }
-        var b7: hl.Bytes = (@:privateAccess out9.b);
-        var pos7: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos7 + 1;
-        b7[pos7] = var84;
+        @:privateAccess {
+            out9.b[out9.pos++] = var84;
+        }
         var var94: Int = (this.unlocked ? 1 : 0);
         var out10: haxe.io.BytesBuffer = __ctx.out;
         if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
             (@:privateAccess out10.__expand(0));
         }
-        var b8: hl.Bytes = (@:privateAccess out10.b);
-        var pos8: Int = (@:privateAccess out10.pos);
-        @:privateAccess out10.pos = pos8 + 1;
-        b8[pos8] = var94;
+        @:privateAccess {
+            out10.b[out10.pos++] = var94;
+        }
     }
 
     public function getSerializeSchema(): hxbit.Schema {

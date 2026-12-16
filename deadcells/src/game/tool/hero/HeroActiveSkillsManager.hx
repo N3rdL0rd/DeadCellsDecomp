@@ -174,20 +174,6 @@ class HeroActiveSkill implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
         var bytesAlignBuffer: hl.Bytes;
         var bytesAlignBuffer2: hl.Bytes;
         var posId2: Int = this.posId;
@@ -196,19 +182,17 @@ class HeroActiveSkill implements hxbit.Serializable {
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = posId2;
+            @:privateAccess {
+                out2.b[out2.pos++] = posId2;
+            }
         } else {
             var out3: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                 (@:privateAccess out3.__expand(0));
             }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
+            @:privateAccess {
+                out3.b[out3.pos++] = 128;
+            }
             var out4: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
                 (@:privateAccess out4.__expand(0));
@@ -222,31 +206,28 @@ class HeroActiveSkill implements hxbit.Serializable {
             if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                 (@:privateAccess out5.__expand(0));
             }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = 0;
+            @:privateAccess {
+                out5.b[out5.pos++] = 0;
+            }
         } else {
             var var56: Int = entities2.length + 1;
             if (var56 >= 0 && var56 < 128) {
-                out6 = __ctx.out;
+                var out6: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
-                b5 = (@:privateAccess out6.b);
-                pos5 = (@:privateAccess out6.pos);
-                @:privateAccess out6.pos = pos5 + 1;
-                b5[pos5] = var56;
+                @:privateAccess {
+                    out6.b[out6.pos++] = var56;
+                }
             } else {
-                out7 = __ctx.out;
+                var out7: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
-                b6 = (@:privateAccess out7.b);
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = 128;
-                out8 = __ctx.out;
+                @:privateAccess {
+                    out7.b[out7.pos++] = 128;
+                }
+                var out8: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                     (@:privateAccess out8.__expand(0));
                 }
@@ -263,32 +244,29 @@ class HeroActiveSkill implements hxbit.Serializable {
             if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
                 (@:privateAccess out9.__expand(0));
             }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 0;
+            @:privateAccess {
+                out9.b[out9.pos++] = 0;
+            }
         } else {
             var fbits: Int = 0;
             var var100: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                out10 = __ctx.out;
+                var out10: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                     (@:privateAccess out10.__expand(0));
                 }
-                b8 = (@:privateAccess out10.b);
-                pos8 = (@:privateAccess out10.pos);
-                @:privateAccess out10.pos = pos8 + 1;
-                b8[pos8] = var100;
+                @:privateAccess {
+                    out10.b[out10.pos++] = var100;
+                }
             } else {
-                out11 = __ctx.out;
+                var out11: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
-                b9 = (@:privateAccess out11.b);
-                pos9 = (@:privateAccess out11.pos);
-                @:privateAccess out11.pos = pos9 + 1;
-                b9[pos9] = 128;
-                out12 = __ctx.out;
+                @:privateAccess {
+                    out11.b[out11.pos++] = 128;
+                }
+                var out12: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
                     (@:privateAccess out12.__expand(0));
                 }
@@ -1716,78 +1694,10 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var get2: Float;
-        var out13: haxe.io.BytesBuffer;
         var pos10: Int;
         var pos11: Int;
         var bytesAlignBuffer: hl.Bytes;
         var pos12: Int;
-        var out15: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos14: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos15: Int;
-        var out17: haxe.io.BytesBuffer;
-        var out19: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos17: Int;
-        var out20: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos18: Int;
-        var out21: haxe.io.BytesBuffer;
-        var out22: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos19: Int;
-        var out23: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos20: Int;
-        var out24: haxe.io.BytesBuffer;
-        var get3: Array<String>;
-        var out25: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos21: Int;
-        var var330: Int;
-        var out26: haxe.io.BytesBuffer;
-        var b19: hl.Bytes;
-        var pos22: Int;
-        var out27: haxe.io.BytesBuffer;
-        var b20: hl.Bytes;
-        var pos23: Int;
-        var out28: haxe.io.BytesBuffer;
-        var out29: haxe.io.BytesBuffer;
-        var b21: hl.Bytes;
-        var pos24: Int;
-        var ofString2: haxe.io.Bytes;
-        var var376: Int;
-        var out30: haxe.io.BytesBuffer;
-        var b22: hl.Bytes;
-        var pos25: Int;
-        var out31: haxe.io.BytesBuffer;
-        var b23: hl.Bytes;
-        var pos26: Int;
-        var out32: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var activeSkills2: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = cast this.activeSkills;
         if (activeSkills2 == null) {
@@ -1795,31 +1705,28 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
             var var37: Int = activeSkills2.length + 1;
             if (var37 >= 0 && var37 < 128) {
-                out3 = __ctx.out;
+                var out3: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                b3 = (@:privateAccess out3.b);
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var37;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var37;
+                }
             } else {
-                out4 = __ctx.out;
+                var out4: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                b4 = (@:privateAccess out4.b);
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                out5 = __ctx.out;
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
                 }
@@ -1836,36 +1743,34 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                 (@:privateAccess out6.__expand(0));
             }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 0;
+            @:privateAccess {
+                out6.b[out6.pos++] = 0;
+            }
         } else {
             var var16: Array<Int> = ([] : Array<Int>);
             var keys2: { function hasNext(): Bool; function next(): Int; } = savedCooldowns2.keys();
             while (keys2.hasNext()) {
-                var16.push(keys2.next());
+                var nextKey = keys2.next();
+                var16.push(nextKey);
             }
             var var87: Int = var16.length + 1;
             if (var87 >= 0 && var87 < 128) {
-                out7 = __ctx.out;
+                var out7: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
-                b6 = (@:privateAccess out7.b);
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = var87;
+                @:privateAccess {
+                    out7.b[out7.pos++] = var87;
+                }
             } else {
-                out8 = __ctx.out;
+                var out8: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
-                b7 = (@:privateAccess out8.b);
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = 128;
-                out9 = __ctx.out;
+                @:privateAccess {
+                    out8.b[out8.pos++] = 128;
+                }
+                var out9: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
                 }
@@ -1874,32 +1779,30 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             }
             for (var121 in var16) {
                 if (var121 >= 0 && var121 < 128) {
-                    out10 = __ctx.out;
+                    var out10: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                         (@:privateAccess out10.__expand(0));
                     }
-                    b8 = (@:privateAccess out10.b);
-                    pos8 = (@:privateAccess out10.pos);
-                    @:privateAccess out10.pos = pos8 + 1;
-                    b8[pos8] = var121;
+                    @:privateAccess {
+                        out10.b[out10.pos++] = var121;
+                    }
                 } else {
-                    out11 = __ctx.out;
+                    var out11: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                         (@:privateAccess out11.__expand(0));
                     }
-                    b9 = (@:privateAccess out11.b);
-                    pos9 = (@:privateAccess out11.pos);
-                    @:privateAccess out11.pos = pos9 + 1;
-                    b9[pos9] = 128;
-                    out12 = __ctx.out;
+                    @:privateAccess {
+                        out11.b[out11.pos++] = 128;
+                    }
+                    var out12: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
                         (@:privateAccess out12.__expand(0));
                     }
                     (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), var121);
                     @:privateAccess out12.pos += 4;
                 }
-                get2 = cast(savedCooldowns2.get(var121), Float);
-                out13 = __ctx.out;
+                var get2 = cast(savedCooldowns2.get(var121), Float);
+                var out13: haxe.io.BytesBuffer = __ctx.out;
                 pos10 = (@:privateAccess out13.pos);
                 if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                     (@:privateAccess out13.__expand(0));
@@ -1922,31 +1825,28 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                 (@:privateAccess out14.__expand(0));
             }
-            var b10: hl.Bytes = (@:privateAccess out14.b);
-            var pos13: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos13 + 1;
-            b10[pos13] = 0;
+            @:privateAccess {
+                out14.b[out14.pos++] = 0;
+            }
         } else {
             var var190: Int = passivePowers2.length + 1;
             if (var190 >= 0 && var190 < 128) {
-                out15 = __ctx.out;
+                var out15: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
-                b11 = (@:privateAccess out15.b);
-                pos14 = (@:privateAccess out15.pos);
-                @:privateAccess out15.pos = pos14 + 1;
-                b11[pos14] = var190;
+                @:privateAccess {
+                    out15.b[out15.pos++] = var190;
+                }
             } else {
-                out16 = __ctx.out;
+                var out16: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
-                b12 = (@:privateAccess out16.b);
-                pos15 = (@:privateAccess out16.pos);
-                @:privateAccess out16.pos = pos15 + 1;
-                b12[pos15] = 128;
-                out17 = __ctx.out;
+                @:privateAccess {
+                    out16.b[out16.pos++] = 128;
+                }
+                var out17: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
                 }
@@ -1963,36 +1863,34 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
                 (@:privateAccess out18.__expand(0));
             }
-            var b13: hl.Bytes = (@:privateAccess out18.b);
-            var pos16: Int = (@:privateAccess out18.pos);
-            @:privateAccess out18.pos = pos16 + 1;
-            b13[pos16] = 0;
+            @:privateAccess {
+                out18.b[out18.pos++] = 0;
+            }
         } else {
             var var241: Array<Int> = ([] : Array<Int>);
             var keys3: { function hasNext(): Bool; function next(): Int; } = skillControlLocks2.keys();
             while (keys3.hasNext()) {
-                var241.push(keys3.next());
+                var nextKey = keys3.next();
+                var241.push(nextKey);
             }
             var var249: Int = var241.length + 1;
             if (var249 >= 0 && var249 < 128) {
-                out19 = __ctx.out;
+                var out19: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
                     (@:privateAccess out19.__expand(0));
                 }
-                b14 = (@:privateAccess out19.b);
-                pos17 = (@:privateAccess out19.pos);
-                @:privateAccess out19.pos = pos17 + 1;
-                b14[pos17] = var249;
+                @:privateAccess {
+                    out19.b[out19.pos++] = var249;
+                }
             } else {
-                out20 = __ctx.out;
+                var out20: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
                     (@:privateAccess out20.__expand(0));
                 }
-                b15 = (@:privateAccess out20.b);
-                pos18 = (@:privateAccess out20.pos);
-                @:privateAccess out20.pos = pos18 + 1;
-                b15[pos18] = 128;
-                out21 = __ctx.out;
+                @:privateAccess {
+                    out20.b[out20.pos++] = 128;
+                }
+                var out21: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
                     (@:privateAccess out21.__expand(0));
                 }
@@ -2001,61 +1899,56 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             }
             for (var283 in var241) {
                 if (var283 >= 0 && var283 < 128) {
-                    out22 = __ctx.out;
+                    var out22: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                         (@:privateAccess out22.__expand(0));
                     }
-                    b16 = (@:privateAccess out22.b);
-                    pos19 = (@:privateAccess out22.pos);
-                    @:privateAccess out22.pos = pos19 + 1;
-                    b16[pos19] = var283;
+                    @:privateAccess {
+                        out22.b[out22.pos++] = var283;
+                    }
                 } else {
-                    out23 = __ctx.out;
+                    var out23: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
                         (@:privateAccess out23.__expand(0));
                     }
-                    b17 = (@:privateAccess out23.b);
-                    pos20 = (@:privateAccess out23.pos);
-                    @:privateAccess out23.pos = pos20 + 1;
-                    b17[pos20] = 128;
-                    out24 = __ctx.out;
+                    @:privateAccess {
+                        out23.b[out23.pos++] = 128;
+                    }
+                    var out24: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
                         (@:privateAccess out24.__expand(0));
                     }
                     (@:privateAccess out24.b).setI32((@:privateAccess out24.pos), var283);
                     @:privateAccess out24.pos += 4;
                 }
-                get3 = cast skillControlLocks2.get(var283);
+                var get3 = skillControlLocks2.get(var283);
                 if (get3 == null) {
-                    out25 = __ctx.out;
+                    var out25: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
                         (@:privateAccess out25.__expand(0));
                     }
-                    b18 = (@:privateAccess out25.b);
-                    pos21 = (@:privateAccess out25.pos);
-                    @:privateAccess out25.pos = pos21 + 1;
-                    b18[pos21] = 0;
+                    @:privateAccess {
+                        out25.b[out25.pos++] = 0;
+                    }
                 } else {
-                    var330 = get3.length + 1;
+                    var var330 = get3.length + 1;
                     if (var330 >= 0 && var330 < 128) {
-                        out26 = __ctx.out;
+                        var out26: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
                             (@:privateAccess out26.__expand(0));
                         }
-                        b19 = (@:privateAccess out26.b);
-                        pos22 = (@:privateAccess out26.pos);
-                        @:privateAccess out26.pos = pos22 + 1;
-                        b19[pos22] = var330;
+                        @:privateAccess {
+                            out26.b[out26.pos++] = var330;
+                        }
                     } else {
-                        out27 = __ctx.out;
+                        var out27: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
                             (@:privateAccess out27.__expand(0));
                         }
-                        b20 = (@:privateAccess out27.b);
-                        pos23 = (@:privateAccess out27.pos);
-                        @:privateAccess out27.pos = pos23 + 1;
-                        b20[pos23] = 128;
-                        out28 = __ctx.out;
+                        @:privateAccess {
+                            out27.b[out27.pos++] = 128;
+                        }
+                        var out28: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out28.size) < (@:privateAccess out28.pos) + 4) {
                             (@:privateAccess out28.__expand(0));
                         }
@@ -2064,36 +1957,33 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                     }
                     for (var27 in get3) {
                         if (var27 == null) {
-                            out29 = __ctx.out;
+                            var out29: haxe.io.BytesBuffer = __ctx.out;
                             if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
                                 (@:privateAccess out29.__expand(0));
                             }
-                            b21 = (@:privateAccess out29.b);
-                            pos24 = (@:privateAccess out29.pos);
-                            @:privateAccess out29.pos = pos24 + 1;
-                            b21[pos24] = 0;
+                            @:privateAccess {
+                                out29.b[out29.pos++] = 0;
+                            }
                         } else {
-                            ofString2 = haxe.io.Bytes.ofString(var27, null);
-                            var376 = ofString2.length + 1;
+                            var ofString2 = haxe.io.Bytes.ofString(var27, null);
+                            var var376 = ofString2.length + 1;
                             if (var376 >= 0 && var376 < 128) {
-                                out30 = __ctx.out;
+                                var out30: haxe.io.BytesBuffer = __ctx.out;
                                 if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
                                     (@:privateAccess out30.__expand(0));
                                 }
-                                b22 = (@:privateAccess out30.b);
-                                pos25 = (@:privateAccess out30.pos);
-                                @:privateAccess out30.pos = pos25 + 1;
-                                b22[pos25] = var376;
+                                @:privateAccess {
+                                    out30.b[out30.pos++] = var376;
+                                }
                             } else {
-                                out31 = __ctx.out;
+                                var out31: haxe.io.BytesBuffer = __ctx.out;
                                 if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
                                     (@:privateAccess out31.__expand(0));
                                 }
-                                b23 = (@:privateAccess out31.b);
-                                pos26 = (@:privateAccess out31.pos);
-                                @:privateAccess out31.pos = pos26 + 1;
-                                b23[pos26] = 128;
-                                out32 = __ctx.out;
+                                @:privateAccess {
+                                    out31.b[out31.pos++] = 128;
+                                }
+                                var out32: haxe.io.BytesBuffer = __ctx.out;
                                 if ((@:privateAccess out32.size) < (@:privateAccess out32.pos) + 4) {
                                     (@:privateAccess out32.__expand(0));
                                 }
