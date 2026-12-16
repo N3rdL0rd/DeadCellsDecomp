@@ -262,6 +262,8 @@ class HauntedArmor extends en.Mob {
         var var121: Null<Int> = 0;
         var var123: Null<Float> = 0.5;
         var var125: Null<Float> = 1.0;
+        var smoothSprite = null;
+        var parentSprite: h2d.Object<Dynamic> = null;
         if (var125 == null) {
             var125 = 0.0;
         }
@@ -272,23 +274,22 @@ class HauntedArmor extends en.Mob {
             var121 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "hauntedArmorStatue", var121, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (parentSprite != null) {
+            parentSprite.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var123, Float);
         pivot2.centerFactorY = cast(var125, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smoothSprite != null) {
+            hSprite.smooth = smoothSprite;
         }
         this.fakeStatue = hSprite;
-        var fakeStatue2: HSprite = this.fakeStatue;
-        fakeStatue2.posChanged = true;
-        fakeStatue2.x = (this.cx + this.xr) * 24.0;
-        fakeStatue2.posChanged = true;
-        fakeStatue2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        this.fakeStatue.posChanged = true;
+        this.fakeStatue.x = (this.cx + this.xr) * 24.0;
+        this.fakeStatue.posChanged = true;
+        this.fakeStatue.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this._level.scroller.addChildAt(this.fakeStatue, Const.DP_ROOM_WALLS);
         this._level.lDisp.applyLayerConf(this.fakeStatue, "MainBackWalls");
         super.disableOutline();

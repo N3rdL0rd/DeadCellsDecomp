@@ -5434,7 +5434,7 @@ class Collector extends en.mob.Boss {
         var collDrink: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("SpecialFlask", null), true, false);
         collDrink.init();
         var gameHero: en.Hero = this._level.game.hero;
-        collDrink.dx = 0.75 * ((this.cx + this.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+        collDrink.dx = 0.75 * ((gameHero.cx + gameHero.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
         collDrink.dy = -0.7;
         var audioTmp7 = this._level.lAudio;
         var loaderTmp7 = hxd.Res.get_loader();
@@ -6654,7 +6654,6 @@ class Collector extends en.mob.Boss {
     }
 
     public override function onDie(): Void {
-        var var31: User;
         super.onDie();
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
         if (!this._level.game.isTraining()) {
@@ -6663,6 +6662,7 @@ class Collector extends en.mob.Boss {
             en.BodyPart.fromEntity(this, [6843289], 2.0, null, null, null, null, null, null);
             en.BodyPart.fromEntity(this, [6843289], 2.0, null, null, null, null, null, null);
             super.giveAchievements();
+            var var31: User;
             if (this._level == null) {
                 var31 = null;
             } else {

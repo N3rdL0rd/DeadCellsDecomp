@@ -364,12 +364,12 @@ class Runner extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var anim: AnimManager = this.spr.get_anim();
+        var var98_src = ["land"];
         var var29: Array<String> = ["idle", "walk"];
         var var93: Null<Float> = 0.5;
         if (var93 == null) {
             var93 = 1.0;
         }
-        var var98_src = ["land"];
         for (var98 in var98_src) {
             for (var102 in var29) {
                 anim.registerTransition(var98, var102, "rise", var93, false, null);

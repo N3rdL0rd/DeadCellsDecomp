@@ -214,12 +214,12 @@ class Duelist extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("atkB", "idle", "loadIdleAtkA", 2.5, null, null);
         var anim: AnimManager = this.spr.get_anim();
+        var var114_src = ["idle", "walk"];
         var var29: Array<String> = ["loadAtkA"];
         var var109: Null<Float> = 1.0;
         if (var109 == null) {
             var109 = 1.0;
         }
-        var var114_src = ["idle", "walk"];
         for (var114 in var114_src) {
             for (var117 in var29) {
                 anim.registerTransition(var114, var117, "idleLoadAtkA", var109, false, null);

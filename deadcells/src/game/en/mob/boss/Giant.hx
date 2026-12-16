@@ -4018,7 +4018,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
-        var var32: User;
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
         }
@@ -4038,9 +4037,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
+            var var32: User;
             if (this._level == null) {
                 var32 = null;
-            } else {
+                } else {
                 var32 = this._level.game.user;
             }
             var32.story.counters.set("giantKilled", 1);

@@ -229,12 +229,12 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerStateAnim("behemothWalkIdleA", 0, null, () -> this.walkPhase);
         this.spr.get_anim().registerStateAnim("behemothWalkIdleB", 0, null, () -> !this.walkPhase);
         var anim: AnimManager = this.spr.get_anim();
+        var var87_src = ["behemothLand"];
         var var28: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
         var var82: Null<Float> = 0.5;
         if (var82 == null) {
             var82 = 1.0;
         }
-        var var87_src = ["behemothLand"];
         for (var87 in var87_src) {
             for (var90 in var28) {
                 anim.registerTransition(var87, var90, "behemothRise", var82, false, null);

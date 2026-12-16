@@ -221,6 +221,8 @@ class Hurler extends en.Mob {
         var var153: Null<Int> = 0;
         var var155: Null<Float> = 0.5;
         var var157: Null<Float> = 0.5;
+        var smoothSprite = null;
+        var parentSprite: h2d.Object<Dynamic> = null;
         if (var157 == null) {
             var157 = 0.0;
         }
@@ -231,16 +233,16 @@ class Hurler extends en.Mob {
             var153 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "explosiveBarrel", var153, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (parentSprite != null) {
+            parentSprite.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var155, Float);
         pivot2.centerFactorY = cast(var157, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smoothSprite != null) {
+            hSprite.smooth = smoothSprite;
         }
         this.barrelSpr = hSprite;
         this._level.scroller.addChildAt(this.barrelSpr, Const.DP_ROOM_BACK);

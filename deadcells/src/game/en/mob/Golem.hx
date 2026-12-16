@@ -224,6 +224,8 @@ class Golem extends en.Mob {
         this.spr.get_anim().registerTransition("stun", "Idle", "stunIdle", null, null, null);
         var var95: Null<Float> = 0.5;
         var var97: Null<Float> = 0.5;
+        var smoothSprite = null;
+        var parentSprite: h2d.Object<Dynamic> = null;
         if (var97 == null) {
             var97 = 0.0;
         }
@@ -231,16 +233,16 @@ class Golem extends en.Mob {
             var95 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxGolemPunch", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (parentSprite != null) {
+            parentSprite.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var95, Float);
         pivot2.centerFactorY = cast(var97, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smoothSprite != null) {
+            hSprite.smooth = smoothSprite;
         }
         this.fxPunch = hSprite;
         this.fxPunch.get_anim().play("fxGolemPunch", null, null).loop(null);

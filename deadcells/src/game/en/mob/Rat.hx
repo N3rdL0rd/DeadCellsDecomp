@@ -196,19 +196,22 @@ class Rat extends en.Mob {
             this._infos = Data.mob.byId.get(this.type);
         }
         anim.registerStateAnim("run", 1, this._infos.props.walkAnimSpeed, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var anim2: AnimManager = this.spr.get_anim();
+        anim = this.spr.get_anim();
+        anim.registerStateAnim("idle", 0, null, null);
+        anim = this.spr.get_anim();
+        anim.registerTransition("land", "idle", "rise", null, null, null);
+        anim = this.spr.get_anim();
+        anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        anim = this.spr.get_anim();
         var var108_src = ["idle", "run"];
         var var36: Array<String> = ["loadAtk"];
         for (var108 in var108_src) {
             for (var112 in var36) {
-                anim2.registerTransition(var108, var112, "idleLoadAtk", 1.0, false, null);
+                anim.registerTransition(var108, var112, "idleLoadAtk", 1.0, false, null);
             }
         }
-        anim2 = this.spr.get_anim();
-        anim2.registerTransition("atk", "idle", "atkLoadIdle", null, null, null);
+        anim = this.spr.get_anim();
+        anim.registerTransition("atk", "idle", "atkLoadIdle", null, null, null);
     }
 
     public function safeToDash(): Bool {

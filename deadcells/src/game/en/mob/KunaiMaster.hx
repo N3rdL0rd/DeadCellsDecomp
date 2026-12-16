@@ -217,29 +217,34 @@ class KunaiMaster extends en.Mob {
             this._infos = Data.mob.byId.get(this.type);
         }
         anim.registerStateAnim("walk", 1, this._infos.props.walkAnimSpeed, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkUp", "*", "atkUpIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkDown", "*", "atkDownIdle", null, null, null);
-        this.spr.get_anim().registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
-        var anim2: AnimManager = this.spr.get_anim();
+        anim = this.spr.get_anim();
+        anim.registerStateAnim("idle", 0, null, null);
+        anim = this.spr.get_anim();
+        anim.registerTransition("atk", "*", "atkIdle", null, null, null);
+        anim = this.spr.get_anim();
+        anim.registerTransition("atkUp", "*", "atkUpIdle", null, null, null);
+        anim = this.spr.get_anim();
+        anim.registerTransition("atkDown", "*", "atkDownIdle", null, null, null);
+        anim = this.spr.get_anim();
+        anim.registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
+        anim = this.spr.get_anim();
         var var130_src = ["land"];
         var var36: Array<String> = ["idle"];
         for (var130 in var130_src) {
             for (var134 in var36) {
-                anim2.registerTransition(var130, var134, "rise", 1.0, false, null);
+                anim.registerTransition(var130, var134, "rise", 1.0, false, null);
             }
         }
-        var anim3: AnimManager = this.spr.get_anim();
+        anim = this.spr.get_anim();
+        var var165_src = ["stun"];
         var var157: Array<String> = ["idle", "walk"];
         var var159: Null<Float> = 1.75;
         if (var159 == null) {
             var159 = 1.0;
         }
-        var var165_src = ["stun"];
         for (var165 in var165_src) {
             for (var171 in var157) {
-                anim3.registerTransition(var165, var171, "rise", var159, false, null);
+                anim.registerTransition(var165, var171, "rise", var159, false, null);
             }
         }
         this.sprScaleX = this.sprScaleY = 0.66;

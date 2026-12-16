@@ -614,6 +614,8 @@ class Fugitive extends en.Mob {
         var var122: Null<Int> = 0;
         var var124: Null<Float> = 0.5;
         var var126: Null<Float> = 0.5;
+        var smoothSprite = null;
+        var parentSprite: h2d.Object<Dynamic> = null;
         if (var126 == null) {
             var126 = 0.0;
         }
@@ -624,16 +626,16 @@ class Fugitive extends en.Mob {
             var122 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxFugitiveCharge", var122, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (parentSprite != null) {
+            parentSprite.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var124, Float);
         pivot2.centerFactorY = cast(var126, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smoothSprite != null) {
+            hSprite.smooth = smoothSprite;
         }
         this.chargeFx = hSprite;
         this.chargeFx.blendMode = h2d.BlendMode.Add;

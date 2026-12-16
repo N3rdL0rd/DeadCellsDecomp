@@ -474,12 +474,12 @@ class Medusa extends en.mob.Boss {
         this.spr.get_anim().registerStateAnim("Idle", 0, 1.0, null);
         this.spr.get_anim().registerTransition("Land", "Idle", "Rise", 1.0, null, null);
         var anim: AnimManager = this.spr.get_anim();
+        var var168_src = ["Idle", "IdleLeftToRight"];
         var var51: Array<String> = ["Walk"];
         var var163: Null<Float> = 1.5;
         if (var163 == null) {
             var163 = 1.0;
         }
-        var var168_src = ["Idle", "IdleLeftToRight"];
         for (var168 in var168_src) {
             for (var172 in var51) {
                 anim.registerTransition(var168, var172, "IdleToWalk", var163, false, null);
