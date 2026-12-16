@@ -59,7 +59,8 @@ class BankMoneyCheckDoor extends en.inter.Door {
         }
         if (this._level.game.data.debt > 0) {
             var e: Tooltip = super.createLargeTip(null);
-            e.iconText(Assets.fx.getTile("iconGold", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_PAY ::moneyLeftToPay::", { _moneyLeftToPay: this._level.game.data.debt }), 11607601, null);
+            var frameNull: Null<Int> = null;
+            e.iconText(Assets.fx.getTile("iconGold", frameNull, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_PAY ::moneyLeftToPay::", { _moneyLeftToPay: this._level.game.data.debt }), 11607601, null);
         } else {
             var e1: LightTip = super.createLightTip(null);
             e1.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
@@ -200,7 +201,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         }
         var valueToRetrieve: Int = Std.int(Math.min(debt, (this.baseMoneyValue : UInt)));
         var moneyRetrieved: Int = this._level.game.hero.tryToSubstractMoney(valueToRetrieve);
-        this.totalRepaidAmount = this.totalRepaidAmount + moneyRetrieved;
+        this.totalRepaidAmount += moneyRetrieved;
         this._level.game.hero.substractDebt(moneyRetrieved);
         return debt - moneyRetrieved;
     }

@@ -48,7 +48,8 @@ class PiggyBank extends en.Interactive {
         super.onActivate(by, lp);
         super.colorBlink(16767334, 0.2 + this.goldGaveByHero / (this.maxGold * 2), 0.25);
         var gameHero: en.Hero = this._level.game.hero;
-        super.recoil(((this.cx + this.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1) * this.goldGaveByHero);
+        var heroPos: Float = (gameHero.cx + gameHero.xr) * 24.0;
+        super.recoil(((this.cx + this.xr) * 24.0 < heroPos ? -1 : 1) * this.goldGaveByHero);
         by.substractMoney(1, true);
         this.goldGaveByHero++;
         if (this.goldGaveByHero == this.maxGold) {

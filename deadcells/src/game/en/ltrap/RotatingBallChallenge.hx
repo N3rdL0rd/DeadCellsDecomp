@@ -37,7 +37,8 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         var s: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/env/bank_trap_ball_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null, null, null);
-        s.holdWhile(() -> true, true, 0.0, null);
+        var fadeOutTime: Null<Float> = null;
+        s.holdWhile(() -> true, true, fadeOutTime, null);
     }
 
     public override function setChainSprite(): Void {

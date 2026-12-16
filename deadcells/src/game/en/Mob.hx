@@ -1852,25 +1852,23 @@ class Mob extends Entity {
         if (this._infos.props.cannotChangeDir == true) {
             return this.dir == d;
         }
-        if (!this.aiLocked() && !this.isUnconscious() && !this.moveBlocked()) {
-            if (this.delayedVolte != null && this.delayedVolte.dir == d) {
-                return false;
-            }
-            var t: Float = this.getVolteDelay();
-            if (this._level.game.infection.volteDivider.isActive && !this.elite) {
-                t /= this._level.game.infection.volteDivider.value;
-            }
-            if (this.cd.fastCheck.exists(58720256) && !this.elite) {
-                t /= pow.Taunt.VOLTEDIVIDER;
-            }
-            var var52: Float = t * 30.0;
-            var var53: { var dir: Int; var tf: Int; } = cast {};
-            var53.dir = d;
-            var53.tf = Std.int((var52 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0)));
-            this.delayedVolte = var53;
-            this.onDelayedVolteStart();
+        if (!(this.aiLocked() || this.isUnconscious() || !this.moveBlocked())) {
             return false;
         }
+        if (this.delayedVolte != null && this.delayedVolte.dir == d) {
+            return false;
+        }
+        var t: Float = this.getVolteDelay();
+        if (this._level.game.infection.volteDivider.isActive && !this.elite) {
+            t /= this._level.game.infection.volteDivider.value;
+        }
+        if (this.cd.fastCheck.exists(58720256) && !this.elite) {
+            t /= pow.Taunt.VOLTEDIVIDER;
+        }
+        var var52: Float = t * 30.0;
+        var var53: { var dir: Int; var tf: Int; } = { dir: d, tf: Std.int((var52 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0))) };
+        this.delayedVolte = var53;
+        this.onDelayedVolteStart();
         return false;
     }
 

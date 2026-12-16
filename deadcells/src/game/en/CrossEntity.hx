@@ -82,7 +82,7 @@ class CrossFake extends HSprite {
             }
         }
         this.nextX += this.dx;
-        if (this.killPos > -1.0 && this.killPos * -this.parentCross.initDir > this.nextX * -this.parentCross.initDir) {
+        if (this.killPos > -1.0 && this.nextX * -this.parentCross.initDir < this.killPos * -this.parentCross.initDir) {
             this.free();
         }
     }

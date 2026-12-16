@@ -37,7 +37,8 @@ class Shooter extends en.LevelTrap {
             }
             var var32: Int = Std.int(sx + Math.cos(shootAng));
             var var9: Int = Std.int(sy + Math.sin(shootAng));
-            if (var32 < 0 || var32 >= var14.wid || var9 < 0 || var9 >= var14.hei || var14.collisions[var32 + var9 * var14.wid] & 1 != 0) {
+            var var13: Bool = var32 < 0 || var32 >= var14.wid || var9 < 0 || var9 >= var14.hei || var14.collisions[var32 + var9 * var14.wid] & 1 != 0;
+            if (var13) {
                 break;
             }
             sx += Math.cos(shootAng);

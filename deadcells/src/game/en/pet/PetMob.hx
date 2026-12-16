@@ -366,7 +366,8 @@ class PetMob extends en.Mob {
         var oldCD: Float;
         var rep: tool.InventItem;
         var s: OldSkill;
-        for (i in (cast (cast this.parent : en.Hero).inventory.items : Array<tool.InventItem>)) {
+        var heroParent: en.Hero = cast this.parent;
+        for (i in (cast heroParent.inventory.items : Array<tool.InventItem>)) {
             if (i.hasTag("PetBuff") && i.permanentId == this.item.permanentId) {
                 if ((cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i) != null) {
                     oldSkill = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i);
@@ -1297,7 +1298,8 @@ class PetMob extends en.Mob {
         var var20: Bool;
         super.fixedUpdate();
         var itemInParentInventory: Bool = false;
-        for (i in (cast (cast this.parent : en.Hero).inventory.items : Array<tool.InventItem>)) {
+        var heroParent: en.Hero = cast this.parent;
+        for (i in (cast heroParent.inventory.items : Array<tool.InventItem>)) {
             if (this.item.permanentId == i.permanentId) {
                 itemInParentInventory = true;
                 break;
@@ -1309,12 +1311,11 @@ class PetMob extends en.Mob {
         } else {
             var28 = true;
         }
-        if (!var28 && itemInParentInventory && this.item != null || this.cd.fastCheck.exists(517996544)) {
-            var20 = this.item != null && Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) != this.parent.getRelevantTierFor(this.item);
-        } else {
+        if (!(!var28 && itemInParentInventory && this.item != null || this.cd.fastCheck.exists(517996544))) {
             this.depop();
             return;
         }
+        var20 = this.item != null && Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) != this.parent.getRelevantTierFor(this.item);
         if (var20) {
             var relevantTierFor: Int = this.parent.getRelevantTierFor(this.item);
             super.setBrutalityTier(relevantTierFor);

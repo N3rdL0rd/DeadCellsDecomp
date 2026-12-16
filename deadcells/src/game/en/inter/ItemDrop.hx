@@ -2879,12 +2879,7 @@ class ItemDrop extends en.Interactive {
             var var68: Float = v / stacks;
             var stack: Int = Const.getIdealMobTier(Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0))));
             while (v > 0) {
-                if (v < stack) {
-                    var34 = v;
-                } else {
-                    var34 = stack;
-                }
-                _createMoney(var34);
+                _createMoney(v < stack ? v : stack);
                 var75 = v - stack;
                 v = var75;
                 if (var75 <= 0) {

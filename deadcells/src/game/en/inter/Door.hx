@@ -2957,7 +2957,8 @@ class Door extends en.Interactive {
         super.onActivate(by, longPress);
         if (!this.locked || this.tryToUnlock(by)) {
             this.locked = false;
-            this.open(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), null, null);
+            var byPos: Float = (by.cx + by.xr) * 24.0;
+            this.open(((this.cx + this.xr) * 24.0 < byPos ? -1 : 1), null, null);
         }
         if (this.locked) {
             var audioRecv = this._level.lAudio;
