@@ -1004,8 +1004,10 @@ class LootGen {
             }
             return;
         }
-        if (this.lInfos.id != "Observatory" && this.lInfos.id != "QueenArena") {
-            if (this.user.br_getDifficulty() >= 3) {
+        if (this.lInfos.id == "Observatory" || this.lInfos.id == "QueenArena") {
+            return;
+        }
+        if (this.user.br_getDifficulty() >= 3) {
                 nbScrolls = this.lInfos.quarterUpsBC3;
                 if (this.user.br_getDifficulty() >= 4) {
                     nbScrolls += this.lInfos.quarterUpsBC4;
@@ -1016,9 +1018,6 @@ class LootGen {
                     boss.m.loots.push(LootType.InvItem(tool.InventItem.fromItem("QuarterUp", null)));
                 }
             }
-        } else {
-            return;
-        }
         if (this.lInfos.id == "Throne") {
             return;
         }
@@ -9475,7 +9474,7 @@ class LootGen {
         this.allCells.push({ n: n, source: source });
     }
 
-    public function finalizeLegendaryItem(i: tool.InventItem, iLevelBonus: Null<Int> = 0, overrideBaseLevel: Null<Bool> = false, r: Room, tags: Array<String>): tool.InventItem {
+    public function finalizeLegendaryItem(i: tool.InventItem, iLevelBonus: Null<Int> = 0, overrideBaseLevel: Bool = false, r: Room, tags: Array<String>): tool.InventItem {
         var curLootLevel: Int;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
@@ -11633,7 +11632,8 @@ class LootGen {
     public function createLegendaryItem(levelBonus: Null<Int> = 0): tool.InventItem {
         var item: tool.InventItem = this.legendItems.draw(null);
         this.legendItems.remove(item);
-        this.finalizeLegendaryItem(item, levelBonus, null, null, null);
+        var overrideBaseLevel: Null<Bool> = null;
+        this.finalizeLegendaryItem(item, levelBonus, overrideBaseLevel, null, null);
         return item;
     }
 
