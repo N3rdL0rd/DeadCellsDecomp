@@ -278,7 +278,7 @@ class GridSelector extends Process {
         var dy1: Array<Int> = [dy];
         var newX: Array<Int> = [this.curX];
         var newY: Array<Int> = [this.curY];
-        var computeMovement: ((Int, Int, Int, ?Null<Bool>) -> Int) = (__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Bool = false) -> __anon_37851(__ClosureCtx_24660.Ctx(dy1, wrapAround, newX, newY, this), __lam0, __lam1, __lam2, __lam3);
+        var computeMovement = (__anon_37851).bind(__ClosureCtx_24660.Ctx(dy1, wrapAround, newX, newY, this), _, _, _, _);
         if (dx != 0) {
             newX[0] = computeMovement(this.curX, dx, this.get_wid());
         }

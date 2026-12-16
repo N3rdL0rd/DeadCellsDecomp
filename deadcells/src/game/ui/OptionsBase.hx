@@ -1492,7 +1492,7 @@ class OptionsBase extends Process {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
         ow.isInScroller = true;
         this.widgets.push(ow);
-        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, (null : libs.heaps.slib.TileFlipMode)), ow);
+        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, 0.0, 0.0, null), ow);
         var pixelScale: Float = this.get_pixelScale();
         bitmap.posChanged = true;
         bitmap.scaleX = pixelScale;
@@ -1508,7 +1508,7 @@ class OptionsBase extends Process {
         this.initControlLabel();
         return;
     };
-        ow.interactive.onClick = (e) -> this.onValidate();
+        ow.interactive.onClick = (e) -> { this.onValidate(); };
         ow.interactive.onMove = (this_) -> {
         var indexOf2: Int;
         if (!this.cd.fastCheck.exists(285212672)) {

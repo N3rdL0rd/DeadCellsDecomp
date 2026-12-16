@@ -90,9 +90,6 @@ class LeaderboardPanel extends Process {
     }
 
     public function addEntry(rank: Int, name: String, score: Int, icon: String, wid: Int, alt: Bool, color: Null<Int>): h2d.Flow {
-        var var95: Float;
-        var cuttedNameLength: Int;
-        var substr2: String;
         var line: h2d.Flow = this.addLine(wid, alt);
         wid -= Std.int(this.get_pixelScale() * 8.0);
         name = Lang.cleanUtf16String(name);
@@ -101,7 +98,7 @@ class LeaderboardPanel extends Process {
         var lblName: Text = Assets.makeText(Std.string(name), color, true, line);
         lblName.autoCharset(null);
         var lblScore: Text = Assets.makeText(Std.string(score), color, true, line);
-        var stateIcon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(icon, 0, (null : libs.heaps.slib.TileFlipMode)), line);
+        var stateIcon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(icon, 0, 0.0, 0.0, null), line);
         var var61: Float = this.get_pixelScale() * 0.5;
         stateIcon.posChanged = true;
         stateIcon.scaleX = var61;
@@ -118,14 +115,8 @@ class LeaderboardPanel extends Process {
         var curNameWid: Int = lblName.get_textWidth();
         if (maxNameWid > 0.0 && maxNameWid < curNameWid) {
             var cuttedName: String = name;
-            while (true) {
-                var95 = curNameWid;
-                if (!(maxNameWid < var95)) {
-                    break;
-                }
-                cuttedNameLength = cuttedName.length;
-                substr2 = cuttedName.substr(0, cuttedName.length - 1);
-                cuttedName = substr2;
+            while (maxNameWid < curNameWid) {
+                cuttedName = cuttedName.substr(0, cuttedName.length - 1);
                 curNameWid = lblName.calcTextWidth(cuttedName + "...");
             }
             lblName.set_text(cuttedName + "...");
