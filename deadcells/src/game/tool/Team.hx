@@ -213,11 +213,7 @@ class Team implements hxbit.Serializable {
         var e0: Entity;
         var var49: Array<tool.Team>;
         var e01: tool.Team;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var22: Int = input2.get(inPos2);
+                var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -233,11 +229,7 @@ class Team implements hxbit.Serializable {
             }
         }
         this.members = var8;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var37: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var39: Int = input3.get(inPos3);
+                var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

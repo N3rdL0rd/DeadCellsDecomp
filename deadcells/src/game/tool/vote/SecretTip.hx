@@ -374,11 +374,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         var var59: Int;
         var var21: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var24: Int = input2.get(inPos2);
+                var var24: Int = __ctx.input.get(__ctx.inPos++);
         if (var24 == 128) {
             var24 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -389,11 +385,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
             var8 = ([] : Array<{ var t: Float; var u: String; }>);
             var var35: Int = var24 - 1;
             for (var11 in 0...var35) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var13 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var38 = input3.get(inPos3);
+                                var38 = __ctx.input.get(__ctx.inPos++);
                 if (var38 == 128) {
                     var38 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -405,11 +397,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
                     float = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     if (var38 - 1 & 1 != 0) {
-                        input4 = __ctx.input;
-                        inPos4 = __ctx.inPos;
-                        var57 = inPos4;
-                        __ctx.inPos = inPos4 + 1;
-                        var59 = input4.get(inPos4);
+                                                var59 = __ctx.input.get(__ctx.inPos++);
                         if (var59 == 128) {
                             var59 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -428,11 +416,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
             }
         }
         this.userVotesTimer = var8;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var76: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var78: Int = input5.get(inPos5);
+                var var78: Int = __ctx.input.get(__ctx.inPos++);
         if (var78 == 128) {
             var78 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

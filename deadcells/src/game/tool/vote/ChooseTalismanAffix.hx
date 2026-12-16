@@ -3920,11 +3920,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
         var input67: haxe.io.Bytes;
         var inPos173: Int;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var88: Int = input2.get(inPos2);
+                var var88: Int = __ctx.input.get(__ctx.inPos++);
         if (var88 == 128) {
             var88 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3935,11 +3931,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
             var8 = ([] : Array<{ var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }>);
             var var99: Int = var88 - 1;
             for (var11 in 0...var99) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var13 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var102 = input3.get(inPos3);
+                                var102 = __ctx.input.get(__ctx.inPos++);
                 if (var102 == 128) {
                     inPos5 = __ctx.inPos;
                     int32 = __ctx.input.getInt32(__ctx.inPos);
@@ -3964,18 +3956,10 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                     var27 = null;
                     var28 = null;
                     var29 = null;
-                    input4 = __ctx.input;
-                    inPos7 = __ctx.inPos;
-                    var113 = inPos7;
-                    __ctx.inPos = inPos7 + 1;
-                    get2 = input4.get(inPos7);
+                                        get2 = __ctx.input.get(__ctx.inPos++);
                     var30 = get2 != 0;
                     if (var110 & 1 != 0) {
-                        input5 = __ctx.input;
-                        inPos8 = __ctx.inPos;
-                        var122 = inPos8;
-                        __ctx.inPos = inPos8 + 1;
-                        var124 = input5.get(inPos8);
+                                                var124 = __ctx.input.get(__ctx.inPos++);
                         if (var124 == 128) {
                             inPos9 = __ctx.inPos;
                             int322 = __ctx.input.getInt32(__ctx.inPos);
@@ -3989,11 +3973,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var132 = var124 - 1;
                             var33 = ([] : Array<{ var item: String; }>);
                             for (var34 in 0...var132) {
-                                input6 = __ctx.input;
-                                inPos4 = __ctx.inPos;
-                                var36 = inPos4;
-                                __ctx.inPos = inPos4 + 1;
-                                var140 = input6.get(inPos4);
+                                                                var140 = __ctx.input.get(__ctx.inPos++);
                                 if (var140 == 128) {
                                     inPos11 = __ctx.inPos;
                                     int323 = __ctx.input.getInt32(__ctx.inPos);
@@ -4006,11 +3986,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 } else {
                                     var40 = null;
                                     if (var140 - 1 & 1 != 0) {
-                                        input7 = __ctx.input;
-                                        inPos13 = __ctx.inPos;
-                                        var154 = inPos13;
-                                        __ctx.inPos = inPos13 + 1;
-                                        var156 = input7.get(inPos13);
+                                                                                var156 = __ctx.input.get(__ctx.inPos++);
                                         if (var156 == 128) {
                                             inPos14 = __ctx.inPos;
                                             int324 = __ctx.input.getInt32(__ctx.inPos);
@@ -4035,11 +4011,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         }
                         var29 = var33;
                     }
-                    input8 = __ctx.input;
-                    inPos17 = __ctx.inPos;
-                    var173 = inPos17;
-                    __ctx.inPos = inPos17 + 1;
-                    var175 = input8.get(inPos17);
+                                        var175 = __ctx.input.get(__ctx.inPos++);
                     if (var175 == 128) {
                         inPos18 = __ctx.inPos;
                         int325 = __ctx.input.getInt32(__ctx.inPos);
@@ -4048,19 +4020,11 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         __ctx.inPos += 4;
                     }
                     if (var110 & 2 != 0) {
-                        input9 = __ctx.input;
-                        inPos20 = __ctx.inPos;
-                        var189 = inPos20;
-                        __ctx.inPos = inPos20 + 1;
-                        get3 = input9.get(inPos20);
+                                                get3 = __ctx.input.get(__ctx.inPos++);
                         if (get3 == 0) {
                             var28 = null;
                         } else {
-                            input10 = __ctx.input;
-                            inPos21 = __ctx.inPos;
-                            var195 = inPos21;
-                            __ctx.inPos = inPos21 + 1;
-                            var197 = input10.get(inPos21);
+                                                        var197 = __ctx.input.get(__ctx.inPos++);
                             if (var197 == 128) {
                                 inPos22 = __ctx.inPos;
                                 int326 = __ctx.input.getInt32(__ctx.inPos);
@@ -4072,11 +4036,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         }
                     }
                     if (var110 & 4 != 0) {
-                        input11 = __ctx.input;
-                        inPos24 = __ctx.inPos;
-                        var211 = inPos24;
-                        __ctx.inPos = inPos24 + 1;
-                        var213 = input11.get(inPos24);
+                                                var213 = __ctx.input.get(__ctx.inPos++);
                         if (var213 == 128) {
                             inPos25 = __ctx.inPos;
                             int327 = __ctx.input.getInt32(__ctx.inPos);
@@ -4093,63 +4053,35 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var50 = null;
                             var51 = null;
                             if (var223 & 1 != 0) {
-                                input12 = __ctx.input;
-                                inPos27 = __ctx.inPos;
-                                var229 = inPos27;
-                                __ctx.inPos = inPos27 + 1;
-                                get4 = input12.get(inPos27);
+                                                                get4 = __ctx.input.get(__ctx.inPos++);
                                 if (get4 == 0) {
                                     var51 = null;
                                 } else {
-                                    input13 = __ctx.input;
-                                    inPos28 = __ctx.inPos;
-                                    __ctx.inPos = inPos28 + 1;
-                                    var51 = input13.get(inPos28) != 0;
+                                                                        var51 = __ctx.input.get(__ctx.inPos++) != 0;
                                 }
                             }
                             if (var223 & 2 != 0) {
-                                input14 = __ctx.input;
-                                inPos29 = __ctx.inPos;
-                                var245 = inPos29;
-                                __ctx.inPos = inPos29 + 1;
-                                get5 = input14.get(inPos29);
+                                                                get5 = __ctx.input.get(__ctx.inPos++);
                                 if (get5 == 0) {
                                     var50 = null;
                                 } else {
-                                    input15 = __ctx.input;
-                                    inPos30 = __ctx.inPos;
-                                    __ctx.inPos = inPos30 + 1;
-                                    var50 = input15.get(inPos30) != 0;
+                                                                        var50 = __ctx.input.get(__ctx.inPos++) != 0;
                                 }
                             }
                             if (var223 & 4 != 0) {
-                                input16 = __ctx.input;
-                                inPos31 = __ctx.inPos;
-                                var263 = inPos31;
-                                __ctx.inPos = inPos31 + 1;
-                                get6 = input16.get(inPos31);
+                                                                get6 = __ctx.input.get(__ctx.inPos++);
                                 if (get6 == 0) {
                                     var49 = null;
                                 } else {
-                                    input17 = __ctx.input;
-                                    inPos32 = __ctx.inPos;
-                                    __ctx.inPos = inPos32 + 1;
-                                    var49 = input17.get(inPos32) != 0;
+                                                                        var49 = __ctx.input.get(__ctx.inPos++) != 0;
                                 }
                             }
                             if (var223 & 8 != 0) {
-                                input18 = __ctx.input;
-                                inPos33 = __ctx.inPos;
-                                var281 = inPos33;
-                                __ctx.inPos = inPos33 + 1;
-                                get7 = input18.get(inPos33);
+                                                                get7 = __ctx.input.get(__ctx.inPos++);
                                 if (get7 == 0) {
                                     var48 = null;
                                 } else {
-                                    input19 = __ctx.input;
-                                    inPos34 = __ctx.inPos;
-                                    __ctx.inPos = inPos34 + 1;
-                                    var48 = input19.get(inPos34) != 0;
+                                                                        var48 = __ctx.input.get(__ctx.inPos++) != 0;
                                 }
                             }
                             var27 = { isBadAffix: var51, isDmgAffix: var50, notInScoring: var49, syncBetweenPairedItems: var48 };
@@ -4161,11 +4093,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                     var299 = __ctx.inPos + 4;
                     __ctx.inPos = var299;
                     if (var110 & 8 != 0) {
-                        input20 = __ctx.input;
-                        inPos37 = __ctx.inPos;
-                        var305 = inPos37;
-                        __ctx.inPos = inPos37 + 1;
-                        var307 = input20.get(inPos37);
+                                                var307 = __ctx.input.get(__ctx.inPos++);
                         if (var307 == 128) {
                             inPos38 = __ctx.inPos;
                             int328 = __ctx.input.getInt32(__ctx.inPos);
@@ -4184,11 +4112,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         var26 = var43;
                     }
                     if (var110 & 16 != 0) {
-                        input21 = __ctx.input;
-                        inPos41 = __ctx.inPos;
-                        var328 = inPos41;
-                        __ctx.inPos = inPos41 + 1;
-                        var330 = input21.get(inPos41);
+                                                var330 = __ctx.input.get(__ctx.inPos++);
                         if (var330 == 128) {
                             inPos42 = __ctx.inPos;
                             int329 = __ctx.input.getInt32(__ctx.inPos);
@@ -4202,11 +4126,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var341 = var330 - 1;
                             var340 = ([] : Array<{ var affix: String; }>);
                             for (var347 in 0...var341) {
-                                input22 = __ctx.input;
-                                inPos44 = __ctx.inPos;
-                                var350 = inPos44;
-                                __ctx.inPos = inPos44 + 1;
-                                var352 = input22.get(inPos44);
+                                                                var352 = __ctx.input.get(__ctx.inPos++);
                                 if (var352 == 128) {
                                     inPos45 = __ctx.inPos;
                                     int3210 = __ctx.input.getInt32(__ctx.inPos);
@@ -4219,11 +4139,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 } else {
                                     var363 = null;
                                     if (var352 - 1 & 1 != 0) {
-                                        input23 = __ctx.input;
-                                        inPos47 = __ctx.inPos;
-                                        var369 = inPos47;
-                                        __ctx.inPos = inPos47 + 1;
-                                        var371 = input23.get(inPos47);
+                                                                                var371 = __ctx.input.get(__ctx.inPos++);
                                         if (var371 == 128) {
                                             inPos48 = __ctx.inPos;
                                             int3211 = __ctx.input.getInt32(__ctx.inPos);
@@ -4249,11 +4165,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         var25 = var340;
                     }
                     if (var110 & 32 != 0) {
-                        input24 = __ctx.input;
-                        inPos51 = __ctx.inPos;
-                        var393 = inPos51;
-                        __ctx.inPos = inPos51 + 1;
-                        var395 = input24.get(inPos51);
+                                                var395 = __ctx.input.get(__ctx.inPos++);
                         if (var395 == 128) {
                             inPos52 = __ctx.inPos;
                             int3212 = __ctx.input.getInt32(__ctx.inPos);
@@ -4267,11 +4179,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var406 = var395 - 1;
                             var405 = ([] : Array<{ var item: String; }>);
                             for (var412 in 0...var406) {
-                                input25 = __ctx.input;
-                                inPos54 = __ctx.inPos;
-                                var415 = inPos54;
-                                __ctx.inPos = inPos54 + 1;
-                                var417 = input25.get(inPos54);
+                                                                var417 = __ctx.input.get(__ctx.inPos++);
                                 if (var417 == 128) {
                                     inPos55 = __ctx.inPos;
                                     int3213 = __ctx.input.getInt32(__ctx.inPos);
@@ -4284,11 +4192,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 } else {
                                     var429 = null;
                                     if (var417 - 1 & 1 != 0) {
-                                        input26 = __ctx.input;
-                                        inPos57 = __ctx.inPos;
-                                        var435 = inPos57;
-                                        __ctx.inPos = inPos57 + 1;
-                                        var437 = input26.get(inPos57);
+                                                                                var437 = __ctx.input.get(__ctx.inPos++);
                                         if (var437 == 128) {
                                             inPos58 = __ctx.inPos;
                                             int3214 = __ctx.input.getInt32(__ctx.inPos);
@@ -4314,11 +4218,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         var24 = var405;
                     }
                     if (var110 & 64 != 0) {
-                        input27 = __ctx.input;
-                        inPos61 = __ctx.inPos;
-                        var461 = inPos61;
-                        __ctx.inPos = inPos61 + 1;
-                        var463 = input27.get(inPos61);
+                                                var463 = __ctx.input.get(__ctx.inPos++);
                         if (var463 == 128) {
                             inPos62 = __ctx.inPos;
                             int3215 = __ctx.input.getInt32(__ctx.inPos);
@@ -4332,11 +4232,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var474 = var463 - 1;
                             var473 = ([] : Array<{ var tag: String; }>);
                             for (var480 in 0...var474) {
-                                input28 = __ctx.input;
-                                inPos64 = __ctx.inPos;
-                                var483 = inPos64;
-                                __ctx.inPos = inPos64 + 1;
-                                var485 = input28.get(inPos64);
+                                                                var485 = __ctx.input.get(__ctx.inPos++);
                                 if (var485 == 128) {
                                     inPos65 = __ctx.inPos;
                                     int3216 = __ctx.input.getInt32(__ctx.inPos);
@@ -4349,11 +4245,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 } else {
                                     var496 = null;
                                     if (var485 - 1 & 1 != 0) {
-                                        input29 = __ctx.input;
-                                        inPos67 = __ctx.inPos;
-                                        var502 = inPos67;
-                                        __ctx.inPos = inPos67 + 1;
-                                        var504 = input29.get(inPos67);
+                                                                                var504 = __ctx.input.get(__ctx.inPos++);
                                         if (var504 == 128) {
                                             inPos68 = __ctx.inPos;
                                             int3217 = __ctx.input.getInt32(__ctx.inPos);
@@ -4378,11 +4270,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         }
                         var23 = var473;
                     }
-                    input30 = __ctx.input;
-                    inPos71 = __ctx.inPos;
-                    var525 = inPos71;
-                    __ctx.inPos = inPos71 + 1;
-                    var527 = input30.get(inPos71);
+                                        var527 = __ctx.input.get(__ctx.inPos++);
                     if (var527 == 128) {
                         inPos72 = __ctx.inPos;
                         int3218 = __ctx.input.getInt32(__ctx.inPos);
@@ -4391,11 +4279,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         __ctx.inPos += 4;
                     }
                     if (var110 & 128 != 0) {
-                        input31 = __ctx.input;
-                        inPos74 = __ctx.inPos;
-                        var541 = inPos74;
-                        __ctx.inPos = inPos74 + 1;
-                        var543 = input31.get(inPos74);
+                                                var543 = __ctx.input.get(__ctx.inPos++);
                         if (var543 == 128) {
                             inPos75 = __ctx.inPos;
                             int3219 = __ctx.input.getInt32(__ctx.inPos);
@@ -4411,11 +4295,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var61 = null;
                             var555 = null;
                             if (var553 & 1 != 0) {
-                                input32 = __ctx.input;
-                                inPos77 = __ctx.inPos;
-                                var561 = inPos77;
-                                __ctx.inPos = inPos77 + 1;
-                                var563 = input32.get(inPos77);
+                                                                var563 = __ctx.input.get(__ctx.inPos++);
                                 if (var563 == 128) {
                                     inPos78 = __ctx.inPos;
                                     int3220 = __ctx.input.getInt32(__ctx.inPos);
@@ -4434,19 +4314,11 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 var555 = var573;
                             }
                             if (var553 & 2 != 0) {
-                                input33 = __ctx.input;
-                                inPos81 = __ctx.inPos;
-                                var585 = inPos81;
-                                __ctx.inPos = inPos81 + 1;
-                                get8 = input33.get(inPos81);
+                                                                get8 = __ctx.input.get(__ctx.inPos++);
                                 if (get8 == 0) {
                                     var61 = null;
                                 } else {
-                                    input34 = __ctx.input;
-                                    inPos82 = __ctx.inPos;
-                                    var591 = inPos82;
-                                    __ctx.inPos = inPos82 + 1;
-                                    var593 = input34.get(inPos82);
+                                                                        var593 = __ctx.input.get(__ctx.inPos++);
                                     if (var593 == 128) {
                                         inPos83 = __ctx.inPos;
                                         int3221 = __ctx.input.getInt32(__ctx.inPos);
@@ -4457,11 +4329,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                     var61 = var593;
                                 }
                             }
-                            input35 = __ctx.input;
-                            inPos85 = __ctx.inPos;
-                            var604 = inPos85;
-                            __ctx.inPos = inPos85 + 1;
-                            var606 = input35.get(inPos85);
+                                                        var606 = __ctx.input.get(__ctx.inPos++);
                             if (var606 == 128) {
                                 inPos86 = __ctx.inPos;
                                 int3222 = __ctx.input.getInt32(__ctx.inPos);
@@ -4470,19 +4338,11 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 __ctx.inPos += 4;
                             }
                             if (var553 & 4 != 0) {
-                                input36 = __ctx.input;
-                                inPos88 = __ctx.inPos;
-                                var619 = inPos88;
-                                __ctx.inPos = inPos88 + 1;
-                                get9 = input36.get(inPos88);
+                                                                get9 = __ctx.input.get(__ctx.inPos++);
                                 if (get9 == 0) {
                                     var554 = null;
                                 } else {
-                                    input37 = __ctx.input;
-                                    inPos89 = __ctx.inPos;
-                                    var626 = inPos89;
-                                    __ctx.inPos = inPos89 + 1;
-                                    var628 = input37.get(inPos89);
+                                                                        var628 = __ctx.input.get(__ctx.inPos++);
                                     if (var628 == 128) {
                                         inPos90 = __ctx.inPos;
                                         int3223 = __ctx.input.getInt32(__ctx.inPos);
@@ -4493,11 +4353,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                     var554 = var628;
                                 }
                             }
-                            input38 = __ctx.input;
-                            inPos92 = __ctx.inPos;
-                            var639 = inPos92;
-                            __ctx.inPos = inPos92 + 1;
-                            var641 = input38.get(inPos92);
+                                                        var641 = __ctx.input.get(__ctx.inPos++);
                             if (var641 == 128) {
                                 inPos93 = __ctx.inPos;
                                 int3224 = __ctx.input.getInt32(__ctx.inPos);
@@ -4505,11 +4361,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 inPos94 = __ctx.inPos;
                                 __ctx.inPos += 4;
                             }
-                            input39 = __ctx.input;
-                            inPos95 = __ctx.inPos;
-                            var651 = inPos95;
-                            __ctx.inPos = inPos95 + 1;
-                            var653 = input39.get(inPos95);
+                                                        var653 = __ctx.input.get(__ctx.inPos++);
                             if (var653 == 128) {
                                 inPos96 = __ctx.inPos;
                                 int3225 = __ctx.input.getInt32(__ctx.inPos);
@@ -4521,11 +4373,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         }
                     }
                     if (var110 & 256 != 0) {
-                        input40 = __ctx.input;
-                        inPos98 = __ctx.inPos;
-                        var667 = inPos98;
-                        __ctx.inPos = inPos98 + 1;
-                        var669 = input40.get(inPos98);
+                                                var669 = __ctx.input.get(__ctx.inPos++);
                         if (var669 == 128) {
                             inPos99 = __ctx.inPos;
                             int3226 = __ctx.input.getInt32(__ctx.inPos);
@@ -4543,11 +4391,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         }
                         var21 = var679;
                     }
-                    input41 = __ctx.input;
-                    inPos102 = __ctx.inPos;
-                    var688 = inPos102;
-                    __ctx.inPos = inPos102 + 1;
-                    var690 = input41.get(inPos102);
+                                        var690 = __ctx.input.get(__ctx.inPos++);
                     if (var690 == 128) {
                         inPos103 = __ctx.inPos;
                         int3227 = __ctx.input.getInt32(__ctx.inPos);
@@ -4556,19 +4400,11 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         __ctx.inPos += 4;
                     }
                     if (var110 & 512 != 0) {
-                        input42 = __ctx.input;
-                        inPos105 = __ctx.inPos;
-                        var704 = inPos105;
-                        __ctx.inPos = inPos105 + 1;
-                        get10 = input42.get(inPos105);
+                                                get10 = __ctx.input.get(__ctx.inPos++);
                         if (get10 == 0) {
                             var20 = null;
                         } else {
-                            input43 = __ctx.input;
-                            inPos106 = __ctx.inPos;
-                            var711 = inPos106;
-                            __ctx.inPos = inPos106 + 1;
-                            var713 = input43.get(inPos106);
+                                                        var713 = __ctx.input.get(__ctx.inPos++);
                             if (var713 == 128) {
                                 inPos107 = __ctx.inPos;
                                 int3228 = __ctx.input.getInt32(__ctx.inPos);
@@ -4579,24 +4415,12 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var20 = var713;
                         }
                     }
-                    input44 = __ctx.input;
-                    inPos109 = __ctx.inPos;
-                    var724 = inPos109;
-                    __ctx.inPos = inPos109 + 1;
-                    get11 = input44.get(inPos109);
+                                        get11 = __ctx.input.get(__ctx.inPos++);
                     var728 = get11 != 0;
-                    input45 = __ctx.input;
-                    inPos110 = __ctx.inPos;
-                    var731 = inPos110;
-                    __ctx.inPos = inPos110 + 1;
-                    get12 = input45.get(inPos110);
+                                        get12 = __ctx.input.get(__ctx.inPos++);
                     var63 = get12 != 0;
                     if (var110 & 1024 != 0) {
-                        input46 = __ctx.input;
-                        inPos111 = __ctx.inPos;
-                        var740 = inPos111;
-                        __ctx.inPos = inPos111 + 1;
-                        var742 = input46.get(inPos111);
+                                                var742 = __ctx.input.get(__ctx.inPos++);
                         if (var742 == 128) {
                             inPos112 = __ctx.inPos;
                             int3229 = __ctx.input.getInt32(__ctx.inPos);
@@ -4622,11 +4446,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var73 = null;
                             var74 = null;
                             if (var752 & 1 != 0) {
-                                input47 = __ctx.input;
-                                inPos114 = __ctx.inPos;
-                                var761 = inPos114;
-                                __ctx.inPos = inPos114 + 1;
-                                get13 = input47.get(inPos114);
+                                                                get13 = __ctx.input.get(__ctx.inPos++);
                                 if (get13 == 0) {
                                     var74 = null;
                                 } else {
@@ -4639,11 +4459,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 2 != 0) {
-                                input48 = __ctx.input;
-                                inPos117 = __ctx.inPos;
-                                var776 = inPos117;
-                                __ctx.inPos = inPos117 + 1;
-                                get14 = input48.get(inPos117);
+                                                                get14 = __ctx.input.get(__ctx.inPos++);
                                 if (get14 == 0) {
                                     var73 = null;
                                 } else {
@@ -4656,19 +4472,11 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 4 != 0) {
-                                input49 = __ctx.input;
-                                inPos120 = __ctx.inPos;
-                                var793 = inPos120;
-                                __ctx.inPos = inPos120 + 1;
-                                get15 = input49.get(inPos120);
+                                                                get15 = __ctx.input.get(__ctx.inPos++);
                                 if (get15 == 0) {
                                     var755 = null;
                                 } else {
-                                    input50 = __ctx.input;
-                                    inPos121 = __ctx.inPos;
-                                    var800 = inPos121;
-                                    __ctx.inPos = inPos121 + 1;
-                                    var802 = input50.get(inPos121);
+                                                                        var802 = __ctx.input.get(__ctx.inPos++);
                                     if (var802 == 128) {
                                         inPos122 = __ctx.inPos;
                                         int3230 = __ctx.input.getInt32(__ctx.inPos);
@@ -4680,19 +4488,11 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 8 != 0) {
-                                input51 = __ctx.input;
-                                inPos124 = __ctx.inPos;
-                                var816 = inPos124;
-                                __ctx.inPos = inPos124 + 1;
-                                get16 = input51.get(inPos124);
+                                                                get16 = __ctx.input.get(__ctx.inPos++);
                                 if (get16 == 0) {
                                     var754 = null;
                                 } else {
-                                    input52 = __ctx.input;
-                                    inPos125 = __ctx.inPos;
-                                    var823 = inPos125;
-                                    __ctx.inPos = inPos125 + 1;
-                                    var825 = input52.get(inPos125);
+                                                                        var825 = __ctx.input.get(__ctx.inPos++);
                                     if (var825 == 128) {
                                         inPos126 = __ctx.inPos;
                                         int3231 = __ctx.input.getInt32(__ctx.inPos);
@@ -4704,11 +4504,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 16 != 0) {
-                                input53 = __ctx.input;
-                                inPos128 = __ctx.inPos;
-                                var839 = inPos128;
-                                __ctx.inPos = inPos128 + 1;
-                                get17 = input53.get(inPos128);
+                                                                get17 = __ctx.input.get(__ctx.inPos++);
                                 if (get17 == 0) {
                                     var72 = null;
                                 } else {
@@ -4721,11 +4517,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 32 != 0) {
-                                input54 = __ctx.input;
-                                inPos131 = __ctx.inPos;
-                                var856 = inPos131;
-                                __ctx.inPos = inPos131 + 1;
-                                get18 = input54.get(inPos131);
+                                                                get18 = __ctx.input.get(__ctx.inPos++);
                                 if (get18 == 0) {
                                     var71 = null;
                                 } else {
@@ -4738,11 +4530,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 64 != 0) {
-                                input55 = __ctx.input;
-                                inPos134 = __ctx.inPos;
-                                var873 = inPos134;
-                                __ctx.inPos = inPos134 + 1;
-                                var875 = input55.get(inPos134);
+                                                                var875 = __ctx.input.get(__ctx.inPos++);
                                 if (var875 == 128) {
                                     inPos135 = __ctx.inPos;
                                     int3232 = __ctx.input.getInt32(__ctx.inPos);
@@ -4761,11 +4549,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 var753 = var885;
                             }
                             if (var752 & 128 != 0) {
-                                input56 = __ctx.input;
-                                inPos138 = __ctx.inPos;
-                                var897 = inPos138;
-                                __ctx.inPos = inPos138 + 1;
-                                get19 = input56.get(inPos138);
+                                                                get19 = __ctx.input.get(__ctx.inPos++);
                                 if (get19 == 0) {
                                     var70 = null;
                                 } else {
@@ -4784,11 +4568,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 var68 = __ctx.getDynamic();
                             }
                             if (var752 & 1024 != 0) {
-                                input57 = __ctx.input;
-                                inPos141 = __ctx.inPos;
-                                var921 = inPos141;
-                                __ctx.inPos = inPos141 + 1;
-                                get20 = input57.get(inPos141);
+                                                                get20 = __ctx.input.get(__ctx.inPos++);
                                 if (get20 == 0) {
                                     var67 = null;
                                 } else {
@@ -4801,11 +4581,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 2048 != 0) {
-                                input58 = __ctx.input;
-                                inPos144 = __ctx.inPos;
-                                var938 = inPos144;
-                                __ctx.inPos = inPos144 + 1;
-                                get21 = input58.get(inPos144);
+                                                                get21 = __ctx.input.get(__ctx.inPos++);
                                 if (get21 == 0) {
                                     var66 = null;
                                 } else {
@@ -4818,11 +4594,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 }
                             }
                             if (var752 & 4096 != 0) {
-                                input59 = __ctx.input;
-                                inPos147 = __ctx.inPos;
-                                var955 = inPos147;
-                                __ctx.inPos = inPos147 + 1;
-                                get22 = input59.get(inPos147);
+                                                                get22 = __ctx.input.get(__ctx.inPos++);
                                 if (get22 == 0) {
                                     var65 = null;
                                 } else {
@@ -4838,11 +4610,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         }
                     }
                     if (var110 & 2048 != 0) {
-                        input60 = __ctx.input;
-                        inPos150 = __ctx.inPos;
-                        var973 = inPos150;
-                        __ctx.inPos = inPos150 + 1;
-                        var975 = input60.get(inPos150);
+                                                var975 = __ctx.input.get(__ctx.inPos++);
                         if (var975 == 128) {
                             inPos151 = __ctx.inPos;
                             int3233 = __ctx.input.getInt32(__ctx.inPos);
@@ -4856,11 +4624,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var986 = var975 - 1;
                             var985 = ([] : Array<{ var tag: String; }>);
                             for (var992 in 0...var986) {
-                                input61 = __ctx.input;
-                                inPos153 = __ctx.inPos;
-                                var995 = inPos153;
-                                __ctx.inPos = inPos153 + 1;
-                                var997 = input61.get(inPos153);
+                                                                var997 = __ctx.input.get(__ctx.inPos++);
                                 if (var997 == 128) {
                                     inPos154 = __ctx.inPos;
                                     int3234 = __ctx.input.getInt32(__ctx.inPos);
@@ -4873,11 +4637,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 } else {
                                     var1007 = null;
                                     if (var997 - 1 & 1 != 0) {
-                                        input62 = __ctx.input;
-                                        inPos156 = __ctx.inPos;
-                                        var1013 = inPos156;
-                                        __ctx.inPos = inPos156 + 1;
-                                        var1015 = input62.get(inPos156);
+                                                                                var1015 = __ctx.input.get(__ctx.inPos++);
                                         if (var1015 == 128) {
                                             inPos157 = __ctx.inPos;
                                             int3235 = __ctx.input.getInt32(__ctx.inPos);
@@ -4902,11 +4662,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         }
                         var18 = var985;
                     }
-                    input63 = __ctx.input;
-                    inPos160 = __ctx.inPos;
-                    var1034 = inPos160;
-                    __ctx.inPos = inPos160 + 1;
-                    var1036 = input63.get(inPos160);
+                                        var1036 = __ctx.input.get(__ctx.inPos++);
                     if (var1036 == 128) {
                         inPos161 = __ctx.inPos;
                         int3236 = __ctx.input.getInt32(__ctx.inPos);
@@ -4915,11 +4671,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                         __ctx.inPos += 4;
                     }
                     if (var110 & 4096 != 0) {
-                        input64 = __ctx.input;
-                        inPos163 = __ctx.inPos;
-                        var1050 = inPos163;
-                        __ctx.inPos = inPos163 + 1;
-                        var1052 = input64.get(inPos163);
+                                                var1052 = __ctx.input.get(__ctx.inPos++);
                         if (var1052 == 128) {
                             inPos164 = __ctx.inPos;
                             int3237 = __ctx.input.getInt32(__ctx.inPos);
@@ -4933,11 +4685,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                             var1063 = var1052 - 1;
                             var1062 = ([] : Array<{ var tag: String; var trigger: Bool; }>);
                             for (var1069 in 0...var1063) {
-                                input65 = __ctx.input;
-                                inPos166 = __ctx.inPos;
-                                var1072 = inPos166;
-                                __ctx.inPos = inPos166 + 1;
-                                var1074 = input65.get(inPos166);
+                                                                var1074 = __ctx.input.get(__ctx.inPos++);
                                 if (var1074 == 128) {
                                     inPos167 = __ctx.inPos;
                                     int3238 = __ctx.input.getInt32(__ctx.inPos);
@@ -4950,11 +4698,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                 } else {
                                     var1085 = null;
                                     if (var1074 - 1 & 1 != 0) {
-                                        input66 = __ctx.input;
-                                        inPos169 = __ctx.inPos;
-                                        var1091 = inPos169;
-                                        __ctx.inPos = inPos169 + 1;
-                                        var1093 = input66.get(inPos169);
+                                                                                var1093 = __ctx.input.get(__ctx.inPos++);
                                         if (var1093 == 128) {
                                             inPos170 = __ctx.inPos;
                                             int3239 = __ctx.input.getInt32(__ctx.inPos);
@@ -4972,10 +4716,7 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                         }
                                         var1085 = var1101;
                                     }
-                                    input67 = __ctx.input;
-                                    inPos173 = __ctx.inPos;
-                                    __ctx.inPos = inPos173 + 1;
-                                    var82 = { tag: var1085, trigger: input67.get(inPos173) != 0 };
+                                                                        var82 = { tag: var1085, trigger: __ctx.input.get(__ctx.inPos++) != 0 };
                                 }
                                 var1062[var1069] = var82;
                             }

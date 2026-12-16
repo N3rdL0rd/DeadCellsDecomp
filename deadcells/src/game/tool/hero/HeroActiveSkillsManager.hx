@@ -346,21 +346,13 @@ class HeroActiveSkill implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var9: Array<en.Active>;
         var e0: en.Active;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var23: Int = input2.get(inPos2);
+                var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.posId = var23;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var32: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var34: Int = input3.get(inPos3);
+                var var34: Int = __ctx.input.get(__ctx.inPos++);
         if (var34 == 128) {
             var34 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -376,11 +368,7 @@ class HeroActiveSkill implements hxbit.Serializable {
             }
         }
         this.entities = var9;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var49: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var51: Int = input4.get(inPos4);
+                var var51: Int = __ctx.input.get(__ctx.inPos++);
         if (var51 == 128) {
             var51 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2171,11 +2159,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var var172: Int;
         var var35: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var38: Int = input2.get(inPos2);
+                var var38: Int = __ctx.input.get(__ctx.inPos++);
         if (var38 == 128) {
             var38 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2195,11 +2179,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var8 = var48;
         }
         this.activeSkills = var8;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var60: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var62: Int = input3.get(inPos4);
+                var var62: Int = __ctx.input.get(__ctx.inPos++);
         if (var62 == 128) {
             var62 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2214,11 +2194,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 if (var70 <= 0) {
                     break;
                 }
-                input4 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var75 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                k0 = input4.get(inPos5);
+                                k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2229,11 +2205,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             }
         }
         this.savedCooldowns = var21;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var91: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var93: Int = input5.get(inPos6);
+                var var93: Int = __ctx.input.get(__ctx.inPos++);
         if (var93 == 128) {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2253,11 +2225,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var104 = var109;
         }
         this.passivePowers = var104;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var126: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var128: Int = input6.get(inPos7);
+                var var128: Int = __ctx.input.get(__ctx.inPos++);
         if (var128 == 128) {
             var128 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2272,20 +2240,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 if (var136 <= 0) {
                     break;
                 }
-                input7 = __ctx.input;
-                inPos8 = __ctx.inPos;
-                var142 = inPos8;
-                __ctx.inPos = inPos8 + 1;
-                k0 = input7.get(inPos8);
+                                k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                input8 = __ctx.input;
-                inPos9 = __ctx.inPos;
-                var154 = inPos9;
-                __ctx.inPos = inPos9 + 1;
-                var156 = input8.get(inPos9);
+                                var156 = __ctx.input.get(__ctx.inPos++);
                 if (var156 == 128) {
                     var156 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2296,11 +2256,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                     var164 = var156 - 1;
                     v01 = ([] : Array<String>);
                     for (var30 in 0...var164) {
-                        input9 = __ctx.input;
-                        inPos3 = __ctx.inPos;
-                        var32 = inPos3;
-                        __ctx.inPos = inPos3 + 1;
-                        var172 = input9.get(inPos3);
+                                                var172 = __ctx.input.get(__ctx.inPos++);
                         if (var172 == 128) {
                             var172 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;

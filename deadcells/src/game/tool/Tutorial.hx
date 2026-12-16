@@ -212,11 +212,7 @@ class Tutorial implements hxbit.Serializable {
         var var44: Int;
         var get2: Int;
         var v0: Bool;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var16: Int = input2.get(inPos2);
+                var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -231,11 +227,7 @@ class Tutorial implements hxbit.Serializable {
                 if (var23 <= 0) {
                     break;
                 }
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var27 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var29 = input3.get(inPos3);
+                                var29 = __ctx.input.get(__ctx.inPos++);
                 if (var29 == 128) {
                     var29 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -246,11 +238,7 @@ class Tutorial implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var29 - 1, null);
                     __ctx.inPos += var29 - 1;
                 }
-                input4 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var44 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                get2 = input4.get(inPos4);
+                                get2 = __ctx.input.get(__ctx.inPos++);
                 v0 = get2 != 0;
                 var8.set(k0, v0);
             }

@@ -2951,11 +2951,7 @@ class HeroHead implements hxbit.Serializable {
         __ctx.inPos += 4;
         this.eyeDir = float;
         this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var32: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var34: Int = input2.get(inPos3);
+                var var34: Int = __ctx.input.get(__ctx.inPos++);
         if (var34 == 128) {
             var34 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2966,11 +2962,7 @@ class HeroHead implements hxbit.Serializable {
             var14 = ([] : Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }>);
             var var45: Int = var34 - 1;
             for (var17 in 0...var45) {
-                input3 = __ctx.input;
-                inPos2 = __ctx.inPos;
-                var19 = inPos2;
-                __ctx.inPos = inPos2 + 1;
-                var48 = input3.get(inPos2);
+                                var48 = __ctx.input.get(__ctx.inPos++);
                 if (var48 == 128) {
                     var48 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2981,11 +2973,7 @@ class HeroHead implements hxbit.Serializable {
                     var23 = null;
                     float2 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
-                    input4 = __ctx.input;
-                    inPos4 = __ctx.inPos;
-                    var64 = inPos4;
-                    __ctx.inPos = inPos4 + 1;
-                    var66 = input4.get(inPos4);
+                                        var66 = __ctx.input.get(__ctx.inPos++);
                     if (var66 == 128) {
                         var66 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;

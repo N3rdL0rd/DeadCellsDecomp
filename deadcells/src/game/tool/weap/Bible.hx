@@ -118,7 +118,7 @@ class Bible extends tool.Cooldown.Weapon {
         if (super.isLastCycle() || (super.get_cycle() == 1 && !this.canThrow)) {
             super.set_cycle(0);
         } else {
-            super.set_cycle(this.get_cycle() + 1);
+            super.set_cycle(super.get_cycle() + 1);
         }
     }
 

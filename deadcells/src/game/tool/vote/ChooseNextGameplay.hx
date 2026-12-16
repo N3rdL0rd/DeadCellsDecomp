@@ -236,11 +236,7 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
         var k0: String;
         var v0: GameplayMod;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var15: Int = input2.get(inPos2);
+                var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
             var15 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -255,11 +251,7 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
                 if (var22 <= 0) {
                     break;
                 }
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var26 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var28 = input3.get(inPos3);
+                                var28 = __ctx.input.get(__ctx.inPos++);
                 if (var28 == 128) {
                     var28 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;

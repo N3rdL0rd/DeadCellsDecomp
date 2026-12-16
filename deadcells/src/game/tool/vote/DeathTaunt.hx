@@ -403,11 +403,7 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
         var var21: String;
         var v01: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var23: Int = input2.get(inPos2);
+                var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -422,11 +418,7 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
                 if (var30 <= 0) {
                     break;
                 }
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var34 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var36 = input3.get(inPos3);
+                                var36 = __ctx.input.get(__ctx.inPos++);
                 if (var36 == 128) {
                     var36 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -437,11 +429,7 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
                     k0 = __ctx.input.getString(__ctx.inPos, var36 - 1, null);
                     __ctx.inPos += var36 - 1;
                 }
-                input4 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var51 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                var53 = input4.get(inPos4);
+                                var53 = __ctx.input.get(__ctx.inPos++);
                 if (var53 == 128) {
                     var53 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -450,21 +438,13 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
                     v0 = null;
                 } else {
                     var16 = null;
-                    input5 = __ctx.input;
-                    inPos5 = __ctx.inPos;
-                    var64 = inPos5;
-                    __ctx.inPos = inPos5 + 1;
-                    var66 = input5.get(inPos5);
+                                        var66 = __ctx.input.get(__ctx.inPos++);
                     if (var66 == 128) {
                         var66 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
                     if (var53 - 1 & 1 != 0) {
-                        input6 = __ctx.input;
-                        inPos6 = __ctx.inPos;
-                        var77 = inPos6;
-                        __ctx.inPos = inPos6 + 1;
-                        var79 = input6.get(inPos6);
+                                                var79 = __ctx.input.get(__ctx.inPos++);
                         if (var79 == 128) {
                             var79 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -483,11 +463,7 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
             }
         }
         this.words = var8;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var95: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var97: Int = input7.get(inPos7);
+                var var97: Int = __ctx.input.get(__ctx.inPos++);
         if (var97 == 128) {
             var97 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

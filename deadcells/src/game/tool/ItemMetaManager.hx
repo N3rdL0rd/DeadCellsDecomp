@@ -628,7 +628,7 @@ class ItemMetaManager implements hxbit.Serializable {
                     }
                     fromItem2._itemData = dataItem.byId.get(var18);
                 }
-                var40 = fromItem2._itemData;
+                var var40 = fromItem2._itemData;
                 var20 = var40.group == 4 || var40.group == 5 || var40.group == 6;
             } else {
                 var20 = false;
@@ -684,7 +684,7 @@ class ItemMetaManager implements hxbit.Serializable {
                     }
                     fromItem2._itemData = dataItem.byId.get(var18);
                 }
-                var40 = fromItem2._itemData;
+                var var40 = fromItem2._itemData;
                 var20 = var40.group == 0 || var40.group == 1 || var40.group == 2 || var40.group == 3;
             } else {
                 var20 = false;
@@ -1511,11 +1511,7 @@ class ItemMetaManager implements hxbit.Serializable {
         var var112: Int;
         var v0: Int;
         this._user = (cast __ctx.getRef(User, User.__clid) : User);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var29: Int = input2.get(inPos2);
+                var var29: Int = __ctx.input.get(__ctx.inPos++);
         if (var29 == 128) {
             var29 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1531,11 +1527,7 @@ class ItemMetaManager implements hxbit.Serializable {
             }
         }
         this.itemProgress = var12;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var45: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var47: Int = input3.get(inPos3);
+                var var47: Int = __ctx.input.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1546,11 +1538,7 @@ class ItemMetaManager implements hxbit.Serializable {
             var57 = ([] : Array<String>);
             var var63: Int = var47 - 1;
             for (var64 in 0...var63) {
-                input4 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var67 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                var69 = input4.get(inPos4);
+                                var69 = __ctx.input.get(__ctx.inPos++);
                 if (var69 == 128) {
                     var69 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1565,11 +1553,7 @@ class ItemMetaManager implements hxbit.Serializable {
             }
         }
         this.permanentItems = var57;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var86: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var88: Int = input5.get(inPos5);
+                var var88: Int = __ctx.input.get(__ctx.inPos++);
         if (var88 == 128) {
             var88 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1584,20 +1568,12 @@ class ItemMetaManager implements hxbit.Serializable {
                 if (var96 <= 0) {
                     break;
                 }
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var101 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                k0 = input6.get(inPos6);
+                                k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                input7 = __ctx.input;
-                inPos7 = __ctx.inPos;
-                var112 = inPos7;
-                __ctx.inPos = inPos7 + 1;
-                v0 = input7.get(inPos7);
+                                v0 = __ctx.input.get(__ctx.inPos++);
                 if (v0 == 128) {
                     v0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1755,11 +1731,7 @@ class ItemProgress implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var12: Int = input2.get(inPos2);
+                var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1771,23 +1743,13 @@ class ItemProgress implements hxbit.Serializable {
             __ctx.inPos += var12 - 1;
         }
         this.itemId = v0;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var27: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var29: Int = input3.get(inPos3);
+                var var29: Int = __ctx.input.get(__ctx.inPos++);
         if (var29 == 128) {
             var29 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.investedCells = var29;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.isNew = input4.get(inPos4) != 0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        __ctx.inPos = inPos5 + 1;
-        this.unlocked = input5.get(inPos5) != 0;
+                this.isNew = __ctx.input.get(__ctx.inPos++) != 0;
+                this.unlocked = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }

@@ -1877,11 +1877,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         var var61: Int;
         var var22: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var25: Int = input2.get(inPos2);
+                var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1896,20 +1892,12 @@ class HeroWeaponsManager extends tool.HeroManager {
                 if (var32 <= 0) {
                     break;
                 }
-                input3 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var36 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                k0 = input3.get(inPos5);
+                                k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                input4 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var11 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var47 = input4.get(inPos3);
+                                var47 = __ctx.input.get(__ctx.inPos++);
                 if (var47 == 128) {
                     var47 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1920,11 +1908,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                     var55 = var47 - 1;
                     v0 = ([] : Array<String>);
                     for (var17 in 0...var55) {
-                        input5 = __ctx.input;
-                        inPos4 = __ctx.inPos;
-                        var19 = inPos4;
-                        __ctx.inPos = inPos4 + 1;
-                        var61 = input5.get(inPos4);
+                                                var61 = __ctx.input.get(__ctx.inPos++);
                         if (var61 == 128) {
                             var61 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;

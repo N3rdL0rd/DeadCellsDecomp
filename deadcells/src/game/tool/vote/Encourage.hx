@@ -292,11 +292,7 @@ class Encourage extends tool.Cooldown.TwitchVote {
         var var48: Int;
         var v0: String;
         super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var18: Int = input2.get(inPos2);
+                var var18: Int = __ctx.input.get(__ctx.inPos++);
         if (var18 == 128) {
             var18 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -311,11 +307,7 @@ class Encourage extends tool.Cooldown.TwitchVote {
                 if (var25 <= 0) {
                     break;
                 }
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var29 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var31 = input3.get(inPos3);
+                                var31 = __ctx.input.get(__ctx.inPos++);
                 if (var31 == 128) {
                     var31 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -326,11 +318,7 @@ class Encourage extends tool.Cooldown.TwitchVote {
                     k0 = __ctx.input.getString(__ctx.inPos, var31 - 1, null);
                     __ctx.inPos += var31 - 1;
                 }
-                input4 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var46 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                var48 = input4.get(inPos4);
+                                var48 = __ctx.input.get(__ctx.inPos++);
                 if (var48 == 128) {
                     var48 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -345,11 +333,7 @@ class Encourage extends tool.Cooldown.TwitchVote {
             }
         }
         this.words = var8;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var64: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var66: Int = input5.get(inPos5);
+                var var66: Int = __ctx.input.get(__ctx.inPos++);
         if (var66 == 128) {
             var66 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

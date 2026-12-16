@@ -309,7 +309,7 @@ class Scissor extends tool.Cooldown.Weapon {
             if (var27._infos == null) {
                 var27._infos = Data.mob.byId.get(var27.type);
             }
-            var19 = var27._infos.genTags & 1 << 2 == 0;
+            var19 = var27._infos.genTags & (1 << (2 : UInt)) == 0;
         } else {
             var19 = false;
         }

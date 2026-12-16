@@ -116,7 +116,7 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
         var b: en.bu.GodAxeBullet = new en.bu.GodAxeBullet(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), this, ang, cast(inf.props.speed, Float), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         b.init();
         b.enableHeroFalling(0.5);
-        b.shootFromWeapon(this);
+        (cast b : en.Bullet).shootFromWeapon(this);
         b.maxDist = range * 24.0;
         b.tail = en.BulletTail.Line(cast(c, Int), 0.4, null);
         var var74: Null<Float> = cast 2;
@@ -132,7 +132,7 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
         }
         return;
     };
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
+        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, (cast b : en.Bullet).getTailColor());
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }

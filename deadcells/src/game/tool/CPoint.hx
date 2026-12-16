@@ -94,21 +94,13 @@ class CPoint implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var9: Int = input2.get(inPos2);
+        var var9: Int = __ctx.input.get(__ctx.inPos++);
         if (var9 == 128) {
             var9 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cx = var9;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var18: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var20: Int = input3.get(inPos3);
+        var var20: Int = __ctx.input.get(__ctx.inPos++);
         if (var20 == 128) {
             var20 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

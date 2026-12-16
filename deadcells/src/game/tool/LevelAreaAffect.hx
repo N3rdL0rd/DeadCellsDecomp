@@ -1098,21 +1098,13 @@ class LevelAreaAffect implements hxbit.Serializable {
         var var116: Int;
         var e0: String;
         this.level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var8: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var31: Int = input2.get(inPos3);
+                var var31: Int = __ctx.input.get(__ctx.inPos++);
         if (var31 == 128) {
             var31 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cx = var31;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var40: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var42: Int = input3.get(inPos4);
+                var var42: Int = __ctx.input.get(__ctx.inPos++);
         if (var42 == 128) {
             var42 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1124,30 +1116,18 @@ class LevelAreaAffect implements hxbit.Serializable {
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.initDurationF = float2;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var61: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var get2: Int = input4.get(inPos5);
+                var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.prevAffect = null;
         } else {
-            var input5: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var67: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            v0 = input5.get(inPos6);
+                        v0 = __ctx.input.get(__ctx.inPos++);
             if (v0 == 128) {
                 v0 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             this.prevAffect = v0;
         }
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var78: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        v0 = input6.get(inPos7);
+                v0 = __ctx.input.get(__ctx.inPos++);
         if (v0 == 128) {
             v0 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1159,11 +1139,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         var float4: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.aValue = float4;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var99: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var101: Int = input7.get(inPos8);
+                var var101: Int = __ctx.input.get(__ctx.inPos++);
         if (var101 == 128) {
             var101 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1174,11 +1150,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             var19 = ([] : Array<String>);
             var var113: Int = var101 - 1;
             for (var22 in 0...var113) {
-                input8 = __ctx.input;
-                inPos2 = __ctx.inPos;
-                var24 = inPos2;
-                __ctx.inPos = inPos2 + 1;
-                var116 = input8.get(inPos2);
+                                var116 = __ctx.input.get(__ctx.inPos++);
                 if (var116 == 128) {
                     var116 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;

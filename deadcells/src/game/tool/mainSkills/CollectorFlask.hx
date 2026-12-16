@@ -272,7 +272,8 @@ class CollectorFlask extends tool.mainSkills.Heal {
             var trueMaxHealing: Int = Std.int((var10 > 0.0 ? var10 + 0.5 : (var10 < 0.0 ? var10 - 0.5 : 0.0)));
             super.set_healings(trueMaxHealing);
             HUD.ME.setHealings(super.get_healings(), trueMaxHealing);
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audio = Audio.ME;
+            audio.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null);
         }
     }
 

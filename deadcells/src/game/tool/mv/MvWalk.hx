@@ -1018,11 +1018,7 @@ class MvWalk extends tool.AutoMove {
         var v0: Float;
         super.unserialize(__ctx);
         this.path = (cast __ctx.getRef(tool.Path, tool.Path.__clid) : tool.Path);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var25: Int = input2.get(inPos2);
+                var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1044,16 +1040,8 @@ class MvWalk extends tool.AutoMove {
             }
         }
         this.pathFinderWeights = var12;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var41: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        this.set_canFall(input3.get(inPos3) != 0);
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var48: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var50: Int = input4.get(inPos4);
+                this.set_canFall(__ctx.input.get(__ctx.inPos++) != 0);
+                var var50: Int = __ctx.input.get(__ctx.inPos++);
         if (var50 == 128) {
             var50 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

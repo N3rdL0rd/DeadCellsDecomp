@@ -150,41 +150,25 @@ class CRect implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var11: Int = input2.get(inPos2);
+        var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cx = var11;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var20: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var22: Int = input3.get(inPos3);
+        var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cy = var22;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var31: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var33: Int = input4.get(inPos4);
+        var var33: Int = __ctx.input.get(__ctx.inPos++);
         if (var33 == 128) {
             var33 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.wid = var33;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var42: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var44: Int = input5.get(inPos5);
+        var var44: Int = __ctx.input.get(__ctx.inPos++);
         if (var44 == 128) {
             var44 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

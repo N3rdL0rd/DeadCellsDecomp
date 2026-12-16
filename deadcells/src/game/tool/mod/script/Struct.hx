@@ -322,7 +322,7 @@ class Struct {
         return tool.mod.script.RoomNode.p_RoomMap.get(room);
     }
 
-    public static function changeNextLevelsExit(_exitToChange: String, _newExit: String, nextModdedLevel: String): Void {
+    public static function changeNextLevelsExit(_exitToChange: String, _newExit: String, nextModdedLevel: String = ""): Void {
         var newLevel: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
         newLevel.set(CdbKindsByName.getLevelKind(_newExit), nextModdedLevel);
         pr.Game.ME.nextLevelOverridenExit.set(CdbKindsByName.getLevelKind(_exitToChange), newLevel);

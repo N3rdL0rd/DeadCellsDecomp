@@ -3223,11 +3223,7 @@ class HeroMainSkill implements hxbit.Serializable {
         var var522: Int;
         var var532: String;
         this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var9: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var55: Int = input2.get(inPos2);
+                var var55: Int = __ctx.input.get(__ctx.inPos++);
         if (var55 == 128) {
             var55 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3247,19 +3243,11 @@ class HeroMainSkill implements hxbit.Serializable {
             var duration: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
             if (fbits & 1 != 0) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var77 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                get2 = input3.get(inPos3);
+                                get2 = __ctx.input.get(__ctx.inPos++);
                 if (get2 == 0) {
                     flags = null;
                 } else {
-                    input4 = __ctx.input;
-                    inPos4 = __ctx.inPos;
-                    var83 = inPos4;
-                    __ctx.inPos = inPos4 + 1;
-                    var85 = input4.get(inPos4);
+                                        var85 = __ctx.input.get(__ctx.inPos++);
                     if (var85 == 128) {
                         var85 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3268,11 +3256,7 @@ class HeroMainSkill implements hxbit.Serializable {
                 }
             }
             if (fbits & 2 != 0) {
-                input5 = __ctx.input;
-                inPos5 = __ctx.inPos;
-                var98 = inPos5;
-                __ctx.inPos = inPos5 + 1;
-                var100 = input5.get(inPos5);
+                                var100 = __ctx.input.get(__ctx.inPos++);
                 if (var100 == 128) {
                     var100 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3286,11 +3270,7 @@ class HeroMainSkill implements hxbit.Serializable {
                 forbiddenItem = var24;
             }
             if (fbits & 4 != 0) {
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var119 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                var121 = input6.get(inPos6);
+                                var121 = __ctx.input.get(__ctx.inPos++);
                 if (var121 == 128) {
                     var121 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3321,11 +3301,7 @@ class HeroMainSkill implements hxbit.Serializable {
                     alpha = null;
                     affect = null;
                     if (fbits1 & 1 != 0) {
-                        input7 = __ctx.input;
-                        inPos7 = __ctx.inPos;
-                        var135 = inPos7;
-                        __ctx.inPos = inPos7 + 1;
-                        if (input7.get(inPos7) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             affect = null;
                         } else {
                             float3 = __ctx.input.getFloat(__ctx.inPos);
@@ -3334,11 +3310,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 2 != 0) {
-                        input8 = __ctx.input;
-                        inPos8 = __ctx.inPos;
-                        var150 = inPos8;
-                        __ctx.inPos = inPos8 + 1;
-                        if (input8.get(inPos8) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             alpha = null;
                         } else {
                             float4 = __ctx.input.getFloat(__ctx.inPos);
@@ -3347,11 +3319,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 4 != 0) {
-                        input9 = __ctx.input;
-                        inPos9 = __ctx.inPos;
-                        var167 = inPos9;
-                        __ctx.inPos = inPos9 + 1;
-                        if (input9.get(inPos9) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             buff = null;
                         } else {
                             float5 = __ctx.input.getFloat(__ctx.inPos);
@@ -3360,11 +3328,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 8 != 0) {
-                        input10 = __ctx.input;
-                        inPos10 = __ctx.inPos;
-                        var184 = inPos10;
-                        __ctx.inPos = inPos10 + 1;
-                        if (input10.get(inPos10) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             buff2 = null;
                         } else {
                             float6 = __ctx.input.getFloat(__ctx.inPos);
@@ -3373,19 +3337,11 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 16 != 0) {
-                        input11 = __ctx.input;
-                        inPos11 = __ctx.inPos;
-                        var201 = inPos11;
-                        __ctx.inPos = inPos11 + 1;
-                        get3 = input11.get(inPos11);
+                                                get3 = __ctx.input.get(__ctx.inPos++);
                         if (get3 == 0) {
                             color = null;
                         } else {
-                            input12 = __ctx.input;
-                            inPos12 = __ctx.inPos;
-                            var207 = inPos12;
-                            __ctx.inPos = inPos12 + 1;
-                            var209 = input12.get(inPos12);
+                                                        var209 = __ctx.input.get(__ctx.inPos++);
                             if (var209 == 128) {
                                 var209 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3394,19 +3350,11 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 32 != 0) {
-                        input13 = __ctx.input;
-                        inPos13 = __ctx.inPos;
-                        var222 = inPos13;
-                        __ctx.inPos = inPos13 + 1;
-                        get4 = input13.get(inPos13);
+                                                get4 = __ctx.input.get(__ctx.inPos++);
                         if (get4 == 0) {
                             color2 = null;
                         } else {
-                            input14 = __ctx.input;
-                            inPos14 = __ctx.inPos;
-                            var229 = inPos14;
-                            __ctx.inPos = inPos14 + 1;
-                            var231 = input14.get(inPos14);
+                                                        var231 = __ctx.input.get(__ctx.inPos++);
                             if (var231 == 128) {
                                 var231 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3415,19 +3363,11 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 64 != 0) {
-                        input15 = __ctx.input;
-                        inPos15 = __ctx.inPos;
-                        var245 = inPos15;
-                        __ctx.inPos = inPos15 + 1;
-                        get5 = input15.get(inPos15);
+                                                get5 = __ctx.input.get(__ctx.inPos++);
                         if (get5 == 0) {
                             color3 = null;
                         } else {
-                            input16 = __ctx.input;
-                            inPos16 = __ctx.inPos;
-                            var252 = inPos16;
-                            __ctx.inPos = inPos16 + 1;
-                            var254 = input16.get(inPos16);
+                                                        var254 = __ctx.input.get(__ctx.inPos++);
                             if (var254 == 128) {
                                 var254 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3436,19 +3376,11 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 128 != 0) {
-                        input17 = __ctx.input;
-                        inPos17 = __ctx.inPos;
-                        var268 = inPos17;
-                        __ctx.inPos = inPos17 + 1;
-                        get6 = input17.get(inPos17);
+                                                get6 = __ctx.input.get(__ctx.inPos++);
                         if (get6 == 0) {
                             count = null;
                         } else {
-                            input18 = __ctx.input;
-                            inPos18 = __ctx.inPos;
-                            var275 = inPos18;
-                            __ctx.inPos = inPos18 + 1;
-                            var277 = input18.get(inPos18);
+                                                        var277 = __ctx.input.get(__ctx.inPos++);
                             if (var277 == 128) {
                                 var277 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -3457,11 +3389,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 256 != 0) {
-                        input19 = __ctx.input;
-                        inPos19 = __ctx.inPos;
-                        var291 = inPos19;
-                        __ctx.inPos = inPos19 + 1;
-                        if (input19.get(inPos19) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration2 = null;
                         } else {
                             float7 = __ctx.input.getFloat(__ctx.inPos);
@@ -3470,11 +3398,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 512 != 0) {
-                        input20 = __ctx.input;
-                        inPos20 = __ctx.inPos;
-                        var308 = inPos20;
-                        __ctx.inPos = inPos20 + 1;
-                        if (input20.get(inPos20) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             duration3 = null;
                         } else {
                             float8 = __ctx.input.getFloat(__ctx.inPos);
@@ -3483,11 +3407,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 1024 != 0) {
-                        input21 = __ctx.input;
-                        inPos21 = __ctx.inPos;
-                        var325 = inPos21;
-                        __ctx.inPos = inPos21 + 1;
-                        if (input21.get(inPos21) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             pct = null;
                         } else {
                             float9 = __ctx.input.getFloat(__ctx.inPos);
@@ -3496,11 +3416,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 2048 != 0) {
-                        input22 = __ctx.input;
-                        inPos22 = __ctx.inPos;
-                        var342 = inPos22;
-                        __ctx.inPos = inPos22 + 1;
-                        if (input22.get(inPos22) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             pct2 = null;
                         } else {
                             float10 = __ctx.input.getFloat(__ctx.inPos);
@@ -3509,11 +3425,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 4096 != 0) {
-                        input23 = __ctx.input;
-                        inPos23 = __ctx.inPos;
-                        var359 = inPos23;
-                        __ctx.inPos = inPos23 + 1;
-                        if (input23.get(inPos23) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             pct3 = null;
                         } else {
                             float11 = __ctx.input.getFloat(__ctx.inPos);
@@ -3522,11 +3434,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 8192 != 0) {
-                        input24 = __ctx.input;
-                        inPos24 = __ctx.inPos;
-                        var376 = inPos24;
-                        __ctx.inPos = inPos24 + 1;
-                        if (input24.get(inPos24) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             power = null;
                         } else {
                             float12 = __ctx.input.getFloat(__ctx.inPos);
@@ -3535,11 +3443,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 16384 != 0) {
-                        input25 = __ctx.input;
-                        inPos25 = __ctx.inPos;
-                        var393 = inPos25;
-                        __ctx.inPos = inPos25 + 1;
-                        if (input25.get(inPos25) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             power2 = null;
                         } else {
                             float13 = __ctx.input.getFloat(__ctx.inPos);
@@ -3548,11 +3452,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 32768 != 0) {
-                        input26 = __ctx.input;
-                        inPos26 = __ctx.inPos;
-                        var410 = inPos26;
-                        __ctx.inPos = inPos26 + 1;
-                        if (input26.get(inPos26) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             power3 = null;
                         } else {
                             float14 = __ctx.input.getFloat(__ctx.inPos);
@@ -3561,11 +3461,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 65536 != 0) {
-                        input27 = __ctx.input;
-                        inPos27 = __ctx.inPos;
-                        var427 = inPos27;
-                        __ctx.inPos = inPos27 + 1;
-                        if (input27.get(inPos27) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             radius = null;
                         } else {
                             float15 = __ctx.input.getFloat(__ctx.inPos);
@@ -3574,11 +3470,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 131072 != 0) {
-                        input28 = __ctx.input;
-                        inPos28 = __ctx.inPos;
-                        var444 = inPos28;
-                        __ctx.inPos = inPos28 + 1;
-                        if (input28.get(inPos28) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             radius2 = null;
                         } else {
                             float16 = __ctx.input.getFloat(__ctx.inPos);
@@ -3587,11 +3479,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 262144 != 0) {
-                        input29 = __ctx.input;
-                        inPos29 = __ctx.inPos;
-                        var461 = inPos29;
-                        __ctx.inPos = inPos29 + 1;
-                        if (input29.get(inPos29) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             speed = null;
                         } else {
                             float17 = __ctx.input.getFloat(__ctx.inPos);
@@ -3600,11 +3488,7 @@ class HeroMainSkill implements hxbit.Serializable {
                         }
                     }
                     if (fbits1 & 524288 != 0) {
-                        input30 = __ctx.input;
-                        inPos30 = __ctx.inPos;
-                        var478 = inPos30;
-                        __ctx.inPos = inPos30 + 1;
-                        if (input30.get(inPos30) == 0) {
+                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
                             threshold = null;
                         } else {
                             float18 = __ctx.input.getFloat(__ctx.inPos);
@@ -3616,11 +3500,7 @@ class HeroMainSkill implements hxbit.Serializable {
                 }
             }
             if (fbits & 8 != 0) {
-                input31 = __ctx.input;
-                inPos31 = __ctx.inPos;
-                var496 = inPos31;
-                __ctx.inPos = inPos31 + 1;
-                var498 = input31.get(inPos31);
+                                var498 = __ctx.input.get(__ctx.inPos++);
                 if (var498 == 128) {
                     var498 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3634,11 +3514,7 @@ class HeroMainSkill implements hxbit.Serializable {
                 requiredItem = var508;
             }
             if (fbits & 16 != 0) {
-                input32 = __ctx.input;
-                inPos32 = __ctx.inPos;
-                var520 = inPos32;
-                __ctx.inPos = inPos32 + 1;
-                var522 = input32.get(inPos32);
+                                var522 = __ctx.input.get(__ctx.inPos++);
                 if (var522 == 128) {
                     var522 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -5736,11 +5612,7 @@ class TwitchVote implements hxbit.Serializable {
         var var267: Int;
         var var269: Int;
         var var299: String;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var37: Int = input2.get(inPos2);
+                var var37: Int = __ctx.input.get(__ctx.inPos++);
         if (var37 == 128) {
             var37 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5749,16 +5621,9 @@ class TwitchVote implements hxbit.Serializable {
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.dt = float;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        __ctx.inPos = inPos4 + 1;
-        this.destroyed = input3.get(inPos4) != 0;
+                this.destroyed = __ctx.input.get(__ctx.inPos++) != 0;
         this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var58: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var60: Int = input4.get(inPos5);
+                var var60: Int = __ctx.input.get(__ctx.inPos++);
         if (var60 == 128) {
             var60 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5770,11 +5635,7 @@ class TwitchVote implements hxbit.Serializable {
             __ctx.inPos += var60 - 1;
         }
         this.desc = v0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var75: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var77: Int = input5.get(inPos6);
+                var var77: Int = __ctx.input.get(__ctx.inPos++);
         if (var77 == 128) {
             var77 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5785,11 +5646,7 @@ class TwitchVote implements hxbit.Serializable {
             var19 = ([] : Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>);
             var var90: Int = var77 - 1;
             for (var22 in 0...var90) {
-                input6 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var24 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var93 = input6.get(inPos3);
+                                var93 = __ctx.input.get(__ctx.inPos++);
                 if (var93 == 128) {
                     var93 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -5803,11 +5660,7 @@ class TwitchVote implements hxbit.Serializable {
                     var16 = null;
                     var18 = null;
                     if (var101 & 1 != 0) {
-                        input7 = __ctx.input;
-                        inPos7 = __ctx.inPos;
-                        var108 = inPos7;
-                        __ctx.inPos = inPos7 + 1;
-                        var110 = input7.get(inPos7);
+                                                var110 = __ctx.input.get(__ctx.inPos++);
                         if (var110 == 128) {
                             var110 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -5821,11 +5674,7 @@ class TwitchVote implements hxbit.Serializable {
                         var18 = var30;
                     }
                     if (var101 & 2 != 0) {
-                        input8 = __ctx.input;
-                        inPos8 = __ctx.inPos;
-                        var129 = inPos8;
-                        __ctx.inPos = inPos8 + 1;
-                        var131 = input8.get(inPos8);
+                                                var131 = __ctx.input.get(__ctx.inPos++);
                         if (var131 == 128) {
                             var131 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -5838,21 +5687,13 @@ class TwitchVote implements hxbit.Serializable {
                         }
                         var16 = var141;
                     }
-                    input9 = __ctx.input;
-                    inPos9 = __ctx.inPos;
-                    var150 = inPos9;
-                    __ctx.inPos = inPos9 + 1;
-                    var152 = input9.get(inPos9);
+                                        var152 = __ctx.input.get(__ctx.inPos++);
                     if (var152 == 128) {
                         var152 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
                     if (var101 & 4 != 0) {
-                        input10 = __ctx.input;
-                        inPos10 = __ctx.inPos;
-                        var165 = inPos10;
-                        __ctx.inPos = inPos10 + 1;
-                        var167 = input10.get(inPos10);
+                                                var167 = __ctx.input.get(__ctx.inPos++);
                         if (var167 == 128) {
                             var167 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -5874,11 +5715,7 @@ class TwitchVote implements hxbit.Serializable {
             }
         }
         this.votes = var19;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var189: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var191: Int = input11.get(inPos11);
+                var var191: Int = __ctx.input.get(__ctx.inPos++);
         if (var191 == 128) {
             var191 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5893,11 +5730,7 @@ class TwitchVote implements hxbit.Serializable {
                 if (var199 <= 0) {
                     break;
                 }
-                input12 = __ctx.input;
-                inPos12 = __ctx.inPos;
-                var204 = inPos12;
-                __ctx.inPos = inPos12 + 1;
-                var206 = input12.get(inPos12);
+                                var206 = __ctx.input.get(__ctx.inPos++);
                 if (var206 == 128) {
                     var206 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -5908,21 +5741,13 @@ class TwitchVote implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var206 - 1, null);
                     __ctx.inPos += var206 - 1;
                 }
-                input13 = __ctx.input;
-                inPos13 = __ctx.inPos;
-                var224 = inPos13;
-                __ctx.inPos = inPos13 + 1;
-                get2 = input13.get(inPos13);
+                                get2 = __ctx.input.get(__ctx.inPos++);
                 v01 = get2 != 0;
                 var34.set(k0, v01);
             }
         }
         this.userVotes = var34;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var231: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        var var233: Int = input14.get(inPos14);
+                var var233: Int = __ctx.input.get(__ctx.inPos++);
         if (var233 == 128) {
             var233 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5937,11 +5762,7 @@ class TwitchVote implements hxbit.Serializable {
                 if (var241 <= 0) {
                     break;
                 }
-                input15 = __ctx.input;
-                inPos15 = __ctx.inPos;
-                var247 = inPos15;
-                __ctx.inPos = inPos15 + 1;
-                var249 = input15.get(inPos15);
+                                var249 = __ctx.input.get(__ctx.inPos++);
                 if (var249 == 128) {
                     var249 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -5952,11 +5773,7 @@ class TwitchVote implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var249 - 1, null);
                     __ctx.inPos += var249 - 1;
                 }
-                input16 = __ctx.input;
-                inPos16 = __ctx.inPos;
-                var267 = inPos16;
-                __ctx.inPos = inPos16 + 1;
-                var269 = input16.get(inPos16);
+                                var269 = __ctx.input.get(__ctx.inPos++);
                 if (var269 == 128) {
                     var269 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -5971,11 +5788,7 @@ class TwitchVote implements hxbit.Serializable {
             }
         }
         this.userDisplayNames = var243;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var287: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var289: Int = input17.get(inPos17);
+                var var289: Int = __ctx.input.get(__ctx.inPos++);
         if (var289 == 128) {
             var289 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5987,47 +5800,16 @@ class TwitchVote implements hxbit.Serializable {
             __ctx.inPos += var289 - 1;
         }
         this.firstVoter = var299;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        __ctx.inPos = inPos18 + 1;
-        this.visible = input18.get(inPos18) != 0;
-        var input19: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        __ctx.inPos = inPos19 + 1;
-        this.wasSuspended = input19.get(inPos19) != 0;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        var var322: Int = inPos20;
-        __ctx.inPos = inPos20 + 1;
-        this.set_oneVotePerUser(input20.get(inPos20) != 0);
-        var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        __ctx.inPos = inPos21 + 1;
-        this.keepOnNextLevel = input21.get(inPos21) != 0;
-        var input22: haxe.io.Bytes = __ctx.input;
-        var inPos22: Int = __ctx.inPos;
-        __ctx.inPos = inPos22 + 1;
-        this.longVoteLabels = input22.get(inPos22) != 0;
-        var input23: haxe.io.Bytes = __ctx.input;
-        var inPos23: Int = __ctx.inPos;
-        __ctx.inPos = inPos23 + 1;
-        this.onlyChoiceCmd = input23.get(inPos23) != 0;
-        var input24: haxe.io.Bytes = __ctx.input;
-        var inPos24: Int = __ctx.inPos;
-        __ctx.inPos = inPos24 + 1;
-        this.showPct = input24.get(inPos24) != 0;
-        var input25: haxe.io.Bytes = __ctx.input;
-        var inPos25: Int = __ctx.inPos;
-        __ctx.inPos = inPos25 + 1;
-        this.blinkOnVote = input25.get(inPos25) != 0;
-        var input26: haxe.io.Bytes = __ctx.input;
-        var inPos26: Int = __ctx.inPos;
-        __ctx.inPos = inPos26 + 1;
-        this.locksTwitchDoor = input26.get(inPos26) != 0;
-        var input27: haxe.io.Bytes = __ctx.input;
-        var inPos27: Int = __ctx.inPos;
-        __ctx.inPos = inPos27 + 1;
-        this.isClosing = input27.get(inPos27) != 0;
+                this.visible = __ctx.input.get(__ctx.inPos++) != 0;
+                this.wasSuspended = __ctx.input.get(__ctx.inPos++) != 0;
+                this.set_oneVotePerUser(__ctx.input.get(__ctx.inPos++) != 0);
+                this.keepOnNextLevel = __ctx.input.get(__ctx.inPos++) != 0;
+                this.longVoteLabels = __ctx.input.get(__ctx.inPos++) != 0;
+                this.onlyChoiceCmd = __ctx.input.get(__ctx.inPos++) != 0;
+                this.showPct = __ctx.input.get(__ctx.inPos++) != 0;
+                this.blinkOnVote = __ctx.input.get(__ctx.inPos++) != 0;
+                this.locksTwitchDoor = __ctx.input.get(__ctx.inPos++) != 0;
+                this.isClosing = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }
 

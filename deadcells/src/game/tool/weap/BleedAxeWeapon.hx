@@ -62,7 +62,7 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
         var b: BleedAxeBullet = new BleedAxeBullet(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), ang, cast(inf.props.speed, Float), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         b.init();
         b.enableHeroFalling(0.5);
-        b.shootFromWeapon(this);
+        (cast b : en.Bullet).shootFromWeapon(this);
         b.maxDist = range * 24.0;
         b.tail = en.BulletTail.Line(cast(c, Int), 0.4, null);
         var var74: Null<Float> = cast 2;
@@ -74,7 +74,7 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
         b.createLight(cast(c, Int), 1.2 * cast(var74, Float), 5.0 * var80, 0.35);
         b.beforeHit = (e, a) -> a.setTag(2, e.affects[89].length > 0 || e.affects[90].length > 0);
         b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36166(__ClosureCtx_22738.Ctx(inf, b, this), __lam0, __lam1);
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
+        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, (cast b : en.Bullet).getTailColor());
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }

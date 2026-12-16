@@ -50,8 +50,7 @@ class SpeedrunData implements hxbit.Serializable {
             return;
         }
         for (l in this.bestRunTime) {
-            var isMatch: Bool = l != null && pr.Game.ME.user.br_numActivated() == l.bc;
-            if (isMatch) {
+            if (l != null && pr.Game.ME.user.br_numActivated() == l.bc) {
                 lT = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS;
@@ -59,7 +58,7 @@ class SpeedrunData implements hxbit.Serializable {
                 return;
             }
         }
-        this.bestRunTime.push({ bc: pr.Game.ME.user.br_numActivated(), t: pr.Game.ME.data.gameTimeS });
+        this.bestRunTime.push(cast { bc: pr.Game.ME.user.br_numActivated(), t: pr.Game.ME.data.gameTimeS });
     }
 
     public function onLevelSaveGameTime(id: String): Void {
@@ -1504,11 +1503,7 @@ class SpeedrunData implements hxbit.Serializable {
         var var394: Int;
         var var396: Int;
         var float6: Float;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var25: Int = input2.get(inPos2);
+                var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1519,11 +1514,7 @@ class SpeedrunData implements hxbit.Serializable {
             var8 = ([] : Array<{ var id: String; var t: Float; }>);
             var var36: Int = var25 - 1;
             for (var11 in 0...var36) {
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var13 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var39 = input3.get(inPos3);
+                                var39 = __ctx.input.get(__ctx.inPos++);
                 if (var39 == 128) {
                     var39 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1533,11 +1524,7 @@ class SpeedrunData implements hxbit.Serializable {
                 } else {
                     var17 = null;
                     if (var39 - 1 & 1 != 0) {
-                        input4 = __ctx.input;
-                        inPos4 = __ctx.inPos;
-                        var53 = inPos4;
-                        __ctx.inPos = inPos4 + 1;
-                        var55 = input4.get(inPos4);
+                                                var55 = __ctx.input.get(__ctx.inPos++);
                         if (var55 == 128) {
                             var55 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -1558,11 +1545,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.bestAnchoredTimePerLevel = var8;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var77: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var79: Int = input5.get(inPos5);
+                var var79: Int = __ctx.input.get(__ctx.inPos++);
         if (var79 == 128) {
             var79 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1573,11 +1556,7 @@ class SpeedrunData implements hxbit.Serializable {
             var89 = ([] : Array<{ var id: String; var t: Float; }>);
             var var95: Int = var79 - 1;
             for (var96 in 0...var95) {
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var99 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                var101 = input6.get(inPos6);
+                                var101 = __ctx.input.get(__ctx.inPos++);
                 if (var101 == 128) {
                     var101 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1588,11 +1567,7 @@ class SpeedrunData implements hxbit.Serializable {
                 } else {
                     var112 = null;
                     if (var101 - 1 & 1 != 0) {
-                        input7 = __ctx.input;
-                        inPos7 = __ctx.inPos;
-                        var118 = inPos7;
-                        __ctx.inPos = inPos7 + 1;
-                        var120 = input7.get(inPos7);
+                                                var120 = __ctx.input.get(__ctx.inPos++);
                         if (var120 == 128) {
                             var120 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -1614,11 +1589,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.bestTimePerLevel = var89;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var147: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var149: Int = input8.get(inPos8);
+                var var149: Int = __ctx.input.get(__ctx.inPos++);
         if (var149 == 128) {
             var149 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1629,11 +1600,7 @@ class SpeedrunData implements hxbit.Serializable {
             var159 = ([] : Array<{ var id: String; var t: Float; }>);
             var var165: Int = var149 - 1;
             for (var166 in 0...var165) {
-                input9 = __ctx.input;
-                inPos9 = __ctx.inPos;
-                var169 = inPos9;
-                __ctx.inPos = inPos9 + 1;
-                var171 = input9.get(inPos9);
+                                var171 = __ctx.input.get(__ctx.inPos++);
                 if (var171 == 128) {
                     var171 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1644,11 +1611,7 @@ class SpeedrunData implements hxbit.Serializable {
                 } else {
                     var182 = null;
                     if (var171 - 1 & 1 != 0) {
-                        input10 = __ctx.input;
-                        inPos10 = __ctx.inPos;
-                        var188 = inPos10;
-                        __ctx.inPos = inPos10 + 1;
-                        var190 = input10.get(inPos10);
+                                                var190 = __ctx.input.get(__ctx.inPos++);
                         if (var190 == 128) {
                             var190 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -1670,11 +1633,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.runTimePerLevel = var159;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var217: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var219: Int = input11.get(inPos11);
+                var var219: Int = __ctx.input.get(__ctx.inPos++);
         if (var219 == 128) {
             var219 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1685,11 +1644,7 @@ class SpeedrunData implements hxbit.Serializable {
             var229 = ([] : Array<{ var id: String; var t: Float; }>);
             var var235: Int = var219 - 1;
             for (var236 in 0...var235) {
-                input12 = __ctx.input;
-                inPos12 = __ctx.inPos;
-                var239 = inPos12;
-                __ctx.inPos = inPos12 + 1;
-                var241 = input12.get(inPos12);
+                                var241 = __ctx.input.get(__ctx.inPos++);
                 if (var241 == 128) {
                     var241 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1700,11 +1655,7 @@ class SpeedrunData implements hxbit.Serializable {
                 } else {
                     var252 = null;
                     if (var241 - 1 & 1 != 0) {
-                        input13 = __ctx.input;
-                        inPos13 = __ctx.inPos;
-                        var258 = inPos13;
-                        __ctx.inPos = inPos13 + 1;
-                        var260 = input13.get(inPos13);
+                                                var260 = __ctx.input.get(__ctx.inPos++);
                         if (var260 == 128) {
                             var260 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -1726,11 +1677,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.anchoredRunLevelDelta = var229;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var287: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        var var289: Int = input14.get(inPos14);
+                var var289: Int = __ctx.input.get(__ctx.inPos++);
         if (var289 == 128) {
             var289 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1741,11 +1688,7 @@ class SpeedrunData implements hxbit.Serializable {
             var299 = ([] : Array<{ var id: String; var t: Float; }>);
             var var305: Int = var289 - 1;
             for (var306 in 0...var305) {
-                input15 = __ctx.input;
-                inPos15 = __ctx.inPos;
-                var309 = inPos15;
-                __ctx.inPos = inPos15 + 1;
-                var311 = input15.get(inPos15);
+                                var311 = __ctx.input.get(__ctx.inPos++);
                 if (var311 == 128) {
                     var311 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1756,11 +1699,7 @@ class SpeedrunData implements hxbit.Serializable {
                 } else {
                     var322 = null;
                     if (var311 - 1 & 1 != 0) {
-                        input16 = __ctx.input;
-                        inPos16 = __ctx.inPos;
-                        var328 = inPos16;
-                        __ctx.inPos = inPos16 + 1;
-                        var330 = input16.get(inPos16);
+                                                var330 = __ctx.input.get(__ctx.inPos++);
                         if (var330 == 128) {
                             var330 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -1782,11 +1721,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.runLevelDelta = var299;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var357: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var359: Int = input17.get(inPos17);
+                var var359: Int = __ctx.input.get(__ctx.inPos++);
         if (var359 == 128) {
             var359 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1797,11 +1732,7 @@ class SpeedrunData implements hxbit.Serializable {
             var369 = ([] : Array<{ var bc: Int; var t: Float; }>);
             var var375: Int = var359 - 1;
             for (var376 in 0...var375) {
-                input18 = __ctx.input;
-                inPos18 = __ctx.inPos;
-                var379 = inPos18;
-                __ctx.inPos = inPos18 + 1;
-                var381 = input18.get(inPos18);
+                                var381 = __ctx.input.get(__ctx.inPos++);
                 if (var381 == 128) {
                     var381 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1809,11 +1740,7 @@ class SpeedrunData implements hxbit.Serializable {
                 if (var381 == 0) {
                     e01 = null;
                 } else {
-                    input19 = __ctx.input;
-                    inPos19 = __ctx.inPos;
-                    var394 = inPos19;
-                    __ctx.inPos = inPos19 + 1;
-                    var396 = input19.get(inPos19);
+                                        var396 = __ctx.input.get(__ctx.inPos++);
                     if (var396 == 128) {
                         var396 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;

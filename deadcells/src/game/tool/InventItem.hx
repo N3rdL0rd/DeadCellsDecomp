@@ -2193,7 +2193,7 @@ Main.ME.user.itemMeta.getRecycleCount();
 (cast Data.item.byId.get("Recycling2") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct : (recycleCount == 1 ?
 (cast Data.item.byId.get("Recycling1") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct : cast 0);
         var var57: Float = cast(var56, Float);
-        defaultPriceWithAffixes *= var57;
+        defaultPriceWithAffixes = defaultPriceWithAffixes * var57;
         return Const.prettifyPrice(defaultPriceWithAffixes);
     }
 
@@ -14489,31 +14489,19 @@ Main.ME.user.itemMeta.getRecycleCount();
         var __e: tool.InventItemKind = hxbit.enumSer.Macros.Tool_InventItemKind.doUnserialize(__ctx);
         this.kind = __e;
         this.pairedItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var10: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var43: Int = input2.get(inPos3);
+                var var43: Int = __ctx.input.get(__ctx.inPos++);
         if (var43 == 128) {
             var43 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.posID = var43;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var52: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var54: Int = input3.get(inPos4);
+                var var54: Int = __ctx.input.get(__ctx.inPos++);
         if (var54 == 128) {
             var54 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this._itemLevel = var54;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var63: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var65: Int = input4.get(inPos5);
+                var var65: Int = __ctx.input.get(__ctx.inPos++);
         if (var65 == 128) {
             var65 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -14524,11 +14512,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             var15 = ([] : Array<String>);
             var var76: Int = var65 - 1;
             for (var18 in 0...var76) {
-                input5 = __ctx.input;
-                inPos2 = __ctx.inPos;
-                var20 = inPos2;
-                __ctx.inPos = inPos2 + 1;
-                var79 = input5.get(inPos2);
+                                var79 = __ctx.input.get(__ctx.inPos++);
                 if (var79 == 128) {
                     var79 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -14543,11 +14527,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
         }
         this.affixes = var15;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var96: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var98: Int = input6.get(inPos6);
+                var var98: Int = __ctx.input.get(__ctx.inPos++);
         if (var98 == 128) {
             var98 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -14558,11 +14538,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             var108 = ([] : Array<String>);
             var var114: Int = var98 - 1;
             for (var115 in 0...var114) {
-                input7 = __ctx.input;
-                inPos7 = __ctx.inPos;
-                var118 = inPos7;
-                __ctx.inPos = inPos7 + 1;
-                var120 = input7.get(inPos7);
+                                var120 = __ctx.input.get(__ctx.inPos++);
                 if (var120 == 128) {
                     var120 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -14577,11 +14553,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
         }
         this.inactiveAffixes = var108;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var140: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var142: Int = input8.get(inPos8);
+                var var142: Int = __ctx.input.get(__ctx.inPos++);
         if (var142 == 128) {
             var142 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -14680,30 +14652,18 @@ Main.ME.user.itemMeta.getRecycleCount();
             var190 = var142;
         }
         this.ammo = var190;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var193: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var195: Int = input9.get(inPos9);
+                var var195: Int = __ctx.input.get(__ctx.inPos++);
         if (var195 == 128) {
             var195 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.permanentId = var195;
         this.altItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var210: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var get2: Int = input10.get(inPos10);
+                var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.overridedMoneyValue = null;
         } else {
-            var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            var var217: Int = inPos11;
-            __ctx.inPos = inPos11 + 1;
-            var var219: Int = input11.get(inPos11);
+                        var var219: Int = __ctx.input.get(__ctx.inPos++);
             if (var219 == 128) {
                 var219 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;

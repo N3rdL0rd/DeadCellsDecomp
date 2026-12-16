@@ -189,21 +189,13 @@ class Path implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var9: Array<tool.CPoint>;
         var e0: tool.CPoint;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var23: Int = input2.get(inPos2);
+                var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.length = var23;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var32: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var34: Int = input3.get(inPos3);
+                var var34: Int = __ctx.input.get(__ctx.inPos++);
         if (var34 == 128) {
             var34 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -223,11 +215,7 @@ class Path implements hxbit.Serializable {
             var9 = var44;
         }
         this.data = var9;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var56: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var58: Int = input4.get(inPos4);
+                var var58: Int = __ctx.input.get(__ctx.inPos++);
         if (var58 == 128) {
             var58 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

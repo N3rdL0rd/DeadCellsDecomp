@@ -983,11 +983,7 @@ class StoryManager implements hxbit.Serializable {
         var inPos14: Int;
         var var202: Int;
         var e0: Int;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var26: Int = input2.get(inPos2);
+                var var26: Int = __ctx.input.get(__ctx.inPos++);
         if (var26 == 128) {
             var26 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1002,11 +998,7 @@ class StoryManager implements hxbit.Serializable {
                 if (var33 <= 0) {
                     break;
                 }
-                input3 = __ctx.input;
-                inPos3 = __ctx.inPos;
-                var37 = inPos3;
-                __ctx.inPos = inPos3 + 1;
-                var39 = input3.get(inPos3);
+                                var39 = __ctx.input.get(__ctx.inPos++);
                 if (var39 == 128) {
                     var39 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1017,11 +1009,7 @@ class StoryManager implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var39 - 1, null);
                     __ctx.inPos += var39 - 1;
                 }
-                input4 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var54 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                v01 = input4.get(inPos4);
+                                v01 = __ctx.input.get(__ctx.inPos++);
                 if (v01 == 128) {
                     v01 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1030,11 +1018,7 @@ class StoryManager implements hxbit.Serializable {
             }
         }
         this.counters = var9;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var64: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var66: Int = input5.get(inPos5);
+                var var66: Int = __ctx.input.get(__ctx.inPos++);
         if (var66 == 128) {
             var66 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1050,11 +1034,7 @@ class StoryManager implements hxbit.Serializable {
                     break;
                 }
                 k01 = hxbit.enumSer.Macros.NpcId.doUnserialize(__ctx);
-                input6 = __ctx.input;
-                inPos6 = __ctx.inPos;
-                var79 = inPos6;
-                __ctx.inPos = inPos6 + 1;
-                v01 = input6.get(inPos6);
+                                v01 = __ctx.input.get(__ctx.inPos++);
                 if (v01 == 128) {
                     v01 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1063,11 +1043,7 @@ class StoryManager implements hxbit.Serializable {
             }
         }
         this.npcProgresses = var17;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var91: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var93: Int = input7.get(inPos7);
+                var var93: Int = __ctx.input.get(__ctx.inPos++);
         if (var93 == 128) {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1082,11 +1058,7 @@ class StoryManager implements hxbit.Serializable {
                 if (var101 <= 0) {
                     break;
                 }
-                input8 = __ctx.input;
-                inPos8 = __ctx.inPos;
-                var106 = inPos8;
-                __ctx.inPos = inPos8 + 1;
-                var108 = input8.get(inPos8);
+                                var108 = __ctx.input.get(__ctx.inPos++);
                 if (var108 == 128) {
                     var108 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1097,11 +1069,7 @@ class StoryManager implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var108 - 1, null);
                     __ctx.inPos += var108 - 1;
                 }
-                input9 = __ctx.input;
-                inPos9 = __ctx.inPos;
-                var126 = inPos9;
-                __ctx.inPos = inPos9 + 1;
-                v01 = input9.get(inPos9);
+                                v01 = __ctx.input.get(__ctx.inPos++);
                 if (v01 == 128) {
                     v01 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1110,11 +1078,7 @@ class StoryManager implements hxbit.Serializable {
             }
         }
         this.loreRoomRunIds = var19;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var138: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var140: Int = input10.get(inPos10);
+                var var140: Int = __ctx.input.get(__ctx.inPos++);
         if (var140 == 128) {
             var140 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1129,11 +1093,7 @@ class StoryManager implements hxbit.Serializable {
                 if (var148 <= 0) {
                     break;
                 }
-                input11 = __ctx.input;
-                inPos11 = __ctx.inPos;
-                var155 = inPos11;
-                __ctx.inPos = inPos11 + 1;
-                var157 = input11.get(inPos11);
+                                var157 = __ctx.input.get(__ctx.inPos++);
                 if (var157 == 128) {
                     var157 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1144,21 +1104,13 @@ class StoryManager implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var157 - 1, null);
                     __ctx.inPos += var157 - 1;
                 }
-                input12 = __ctx.input;
-                inPos12 = __ctx.inPos;
-                var175 = inPos12;
-                __ctx.inPos = inPos12 + 1;
-                get2 = input12.get(inPos12);
+                                get2 = __ctx.input.get(__ctx.inPos++);
                 v0 = get2 != 0;
                 var150.set(k0, v0);
             }
         }
         this.visitedLoreRooms = var150;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        var var181: Int = inPos13;
-        __ctx.inPos = inPos13 + 1;
-        var var183: Int = input13.get(inPos13);
+                var var183: Int = __ctx.input.get(__ctx.inPos++);
         if (var183 == 128) {
             var183 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1169,11 +1121,7 @@ class StoryManager implements hxbit.Serializable {
             var22 = ([] : Array<Int>);
             var var198: Int = var183 - 1;
             for (var199 in 0...var198) {
-                input14 = __ctx.input;
-                inPos14 = __ctx.inPos;
-                var202 = inPos14;
-                __ctx.inPos = inPos14 + 1;
-                e0 = input14.get(inPos14);
+                                e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1182,11 +1130,7 @@ class StoryManager implements hxbit.Serializable {
             }
         }
         this.plannedLores = var22;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var215: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var217: Int = input15.get(inPos15);
+                var var217: Int = __ctx.input.get(__ctx.inPos++);
         if (var217 == 128) {
             var217 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
