@@ -111,8 +111,8 @@ class DiverseDeckBase extends PassivePower {
             newItem._itemData = dataItem.byId.get(var14);
         }
 
-        var castCD: Float = newItem._itemData.castCD;
-        (cast this.owner : en.Hero).startCooldownForItem(newItem, castCD);
+        var itemData = newItem._itemData;
+        (cast this.owner : en.Hero).startCooldownForItem(newItem, itemData.castCD);
         var audioTmp1 = this.owner._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEvent(loaderTmp1.loadCache("sfx/active/card_slaythespire_use.wav", hxd.res.Sound), null, null, null);

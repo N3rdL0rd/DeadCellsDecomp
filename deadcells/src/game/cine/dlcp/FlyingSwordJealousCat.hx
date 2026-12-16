@@ -180,7 +180,7 @@ class FlyingSwordJealousCat extends GameCinematic {
 
     public function catCharge(): Void {
         this.cat.spr.get_anim().play("LoadAtkA", null, null).loop(null);
-        this.cat.randomClawSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.cat.randomClawSkill.playChargeSfx(null, null);
     }
 
     public function catAttack(): Void {

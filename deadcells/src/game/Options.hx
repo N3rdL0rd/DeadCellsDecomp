@@ -1522,15 +1522,11 @@ class Options {
     }
 
     public function getPadMapping(key: Int): String {
-        var var12: String;
-        var field: String;
-        var keyArray: Array<Null<Int>>;
         if (this.get_gamepad() == null) {
             this.set_gamepad({});
         }
-        var keyValue: Null<Int> = key;
         for (action in Options.inGameAction) {
-            var12 = switch (action) {
+            var field: String = (switch (action) {
                 case 0: "JUMP";
                 case 1: "DODGE";
                 case 2: "MAIN_WEAPON";
@@ -1571,14 +1567,13 @@ class Options {
                 case 37: "JUMP_DOWN";
                 case 38: "LENGTH";
                 default: null;
-            }
-            field = var12.toLowerCase();
-            keyArray = Reflect.getProperty(this.get_gamepad(), field);
+            }).toLowerCase();
+            var keyArray: Array<Null<Int>> = Reflect.getProperty(this.get_gamepad(), field);
             if (keyArray == null) {
                 return null;
             }
             for (value in keyArray) {
-                if (value == keyValue) {
+                if (value == key) {
                     return field;
                 }
             }

@@ -14,7 +14,7 @@ enum __ClosureCtx_5692 {
 }
 
 enum __ClosureCtx_5698 {
-    Ctx(arg0: Array<Dynamic>, arg1: Float, arg2: ((Float, Float, Int) -> Void), arg3: Float, arg4: Array<Int>, arg5: Int, arg6: Array<Dynamic>, arg7: ParallaxGroup);
+    Ctx(arg0: Array<h2d.Tile>, arg1: Float, arg2: ((Float, Float, Int) -> Void), arg3: Float, arg4: Array<Int>, arg5: Int, arg6: Array<Dynamic>, arg7: ParallaxGroup);
 }
 
 class ParallaxGroup extends h2d.TileGroup {
@@ -354,7 +354,7 @@ class ParallaxGroup extends h2d.TileGroup {
         }
     }
 
-    public function vfillRand(tiles: Array<Dynamic>, x: Float, from: Null<Float>, to: Null<Float>, minSpace: Int, maxSpace: Int, rnd: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), scroll: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+    public function vfillRand(tiles: Array<h2d.Tile>, x: Float, from: Null<Float>, to: Null<Float>, minSpace: Int, maxSpace: Int, rnd: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), scroll: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
         this.autoScrollY = scroll;
         if (rnd == null) {
             rnd = Std.random;
@@ -379,7 +379,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var addedParallaxes: Array<{ var space: Int; var ti: Int; }> = ([] : Array<{ var space: Int; var ti: Int; }>);
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Array<Null<Float>> = [from];
-        var addParallax: ((Int, Int) -> Int) = (__lam0: Int, __lam1: Int) -> __anon_8446(__ClosureCtx_5698.Ctx(cast tiles, x, onAdd, scale, curHeight, dy, curY, this), __lam0, __lam1);
+        var addParallax: ((Int, Int) -> Int) = (__lam0: Int, __lam1: Int) -> __anon_8446(__ClosureCtx_5698.Ctx(tiles, x, onAdd, scale, curHeight, dy, curY, this), __lam0, __lam1);
         while (true) {
             if (!(curHeight[0] < totalHeight)) {
                 break;
