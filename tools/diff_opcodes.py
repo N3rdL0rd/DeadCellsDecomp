@@ -2,7 +2,7 @@
 """
 Function-level bytecode matching for the decompilation.
 
-Compares every function in the recompiled build (deadcells/bin/client.hl)
+Compares every function in the matching build (deadcells/bin/hlboot.match.dat)
 against the same-named function in the original game (hlboot.dat), using
 crashlink's disassembler as the source of truth for both. Functions that do
 not have identical opcodes are then checked with crashlink's behavioural
@@ -55,7 +55,7 @@ from crashlink.equivalence import Signature, signature
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINAL_HL = ROOT / "hlboot.dat"
-RECOMPILED_HL = ROOT / "deadcells" / "bin" / "client.hl"
+RECOMPILED_HL = ROOT / "deadcells" / "bin" / "hlboot.match.dat"
 SRC = ROOT / "deadcells" / "src" / "game"
 
 # Generated project tooling / module glue that lives under deadcells/src/game

@@ -45,7 +45,7 @@ class _MatchInclude {
         """\
 _base_no_main.hxml
 -D windowSize=1280x720
--hl bin/client.hl
+-hl bin/hlboot.match.dat
 -dce no
 -main _MatchInclude
 --macro include('', true, null, ['src/game', 'src/vendor'])

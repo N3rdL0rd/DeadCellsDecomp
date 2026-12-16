@@ -1,6 +1,6 @@
 _base.hxml
 -D windowSize=1280x720
--hl bin/client.hl
+-hl bin/hlboot.dat
 -lib hldx
 -lib hlsteam
 -lib hlchroma

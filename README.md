@@ -24,7 +24,8 @@ This project is not:
 
 - `deadcells/src/game` - Decompiled game source and generated match helper.
 - `deadcells/src/vendor` - Decompiled fallback copies of libraries currently compiled directly because their upstream versions trigger compiler memory blowups through macros or inlining.
-- `deadcells/build.match.hxml` - Matching build that includes all game and vendor modules.
+- `deadcells/build.match.hxml` - Matching build that includes all game and vendor modules and writes `deadcells/bin/hlboot.match.dat`.
+- `deadcells/build.opengl.hxml` / `deadcells/build.directx.hxml` - Runnable builds with `Boot` as the entry point; the OpenGL target writes `deadcells/bin/hlboot.dat`.
 - `tools` - Matching, diff reporting, progress site generation, decompilation automation, and library setup scripts.
 - `patches` - Patches applied to pinned upstream libraries for Haxe 4.0.5.
 - `docs` - Contributor guides, notes, and generated progress reports.
@@ -38,6 +39,13 @@ bash tools/setup_haxe405_libs.sh
 export HAXELIB_PATH="$PWD/.haxe405-libs/haxelib"
 cd deadcells && haxe build.match.hxml
 ```
+Build the runnable client separately (on Linux, the OpenGL target):
+
+```bash
+cd deadcells && haxe build.opengl.hxml
+```
+
+The matching build writes `bin/hlboot.match.dat`; the runnable OpenGL build writes `bin/hlboot.dat`. CI uploads them as the `hlboot.match.dat` and `hlboot.dat` artifacts respectively.
 
 Matching tools:
 

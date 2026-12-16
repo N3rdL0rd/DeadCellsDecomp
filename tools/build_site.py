@@ -315,7 +315,7 @@ PAGE = """<!doctype html>
     snapshot <strong>__COMMIT__</strong>__DIRTY__<br><time>__TIMESTAMP__</time>
   </div>
 </header>
-<p class="lede">Function-level match between the rebuilt <code>client.hl</code> and original <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
+<p class="lede">Function-level match between the rebuilt <code>hlboot.match.dat</code> and original <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
 
 <section class="overview" aria-label="Current match overview">
   <div class="overview-top">

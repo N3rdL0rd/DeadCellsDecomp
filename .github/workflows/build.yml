@@ -48,15 +48,27 @@ jobs:
       - name: Install patched Haxe libraries
         run: bash tools/setup_haxe405_libs.sh
 
-      - name: Build decompiled client
+      - name: Build matching client
         working-directory: deadcells
         run: haxe build.match.hxml
 
-      - name: Upload built client
+      - name: Upload matching client
         uses: actions/upload-artifact@v4
         with:
-          name: client-hl
-          path: deadcells/bin/client.hl
+          name: hlboot.match.dat
+          path: deadcells/bin/hlboot.match.dat
+          if-no-files-found: error
+
+      - name: Build runnable client
+        working-directory: deadcells
+        run: haxe build.opengl.hxml
+
+      - name: Upload runnable client
+        uses: actions/upload-artifact@v4
+        with:
+          name: hlboot.dat
+          path: deadcells/bin/hlboot.dat
+          if-no-files-found: error
 
       - name: Fetch original bytecode
         id: fetch

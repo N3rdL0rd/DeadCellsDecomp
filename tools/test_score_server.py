@@ -2,7 +2,7 @@
 """End-to-end test for tools/score_server.py (stdio mode).
 
 Starts the server as a subprocess, scores a handful of known functions
-against deadcells/bin/client.hl, and asserts the verdicts/scores match
+against deadcells/bin/hlboot.match.dat, and asserts the verdicts/scores match
 /tmp/score_one.py run on the same names (both outputs are parsed, so no
 verdict is hardcoded). Also covers a missing-function request and a
 missing-hl request (the server must report an error and keep serving).
@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SERVER = ROOT / "tools" / "score_server.py"
 SCORE_ONE = Path("/tmp/score_one.py")
 ORIGINAL = ROOT / "hlboot.dat"
-RECOMPILED = ROOT / "deadcells" / "bin" / "client.hl"
+RECOMPILED = ROOT / "deadcells" / "bin" / "hlboot.match.dat"
 
 # Small functions covering EXACT and EQUIVALENT (incl. a scored-below-100%
 # EQUIVALENT), plus one name that exists in neither image.
@@ -128,7 +128,7 @@ class StdioServer:
 
 @unittest.skipUnless(
     SCORE_ONE.exists() and ORIGINAL.exists() and RECOMPILED.exists() and SERVER.exists(),
-    "needs /tmp/score_one.py, hlboot.dat, deadcells/bin/client.hl and tools/score_server.py",
+    "needs /tmp/score_one.py, hlboot.dat, deadcells/bin/hlboot.match.dat and tools/score_server.py",
 )
 class ScoreServerTest(unittest.TestCase):
     @classmethod
@@ -192,10 +192,10 @@ class ScoreServerTest(unittest.TestCase):
 
     def test_missing_hl_reports_error_and_keeps_serving(self):
         resp = self.server.request(
-            {"hl": "/nonexistent/deadcells/bin/client.hl", "names": NAMES[:1]}
+            {"hl": "/nonexistent/deadcells/bin/hlboot.match.dat", "names": NAMES[:1]}
         )
         self.assertIn("error", resp)
-        self.assertIn("client.hl", resp["error"])
+        self.assertIn("hlboot.match.dat", resp["error"])
         # The failed load must not kill the server: a cached follow-up
         # request still answers with the same verdict as score_one.py.
         resp = self.server.request({"hl": str(RECOMPILED), "names": NAMES[:1]})

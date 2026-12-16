@@ -37,7 +37,7 @@ haxe build.match.hxml
 cd ..
 ```
 
-This writes `deadcells/bin/client.hl`. Compare it with the original bytecode:
+This writes `deadcells/bin/hlboot.match.dat`, a scoring build whose entry point is an empty `_MatchInclude.main` (not runnable). Compare it with the original bytecode:
 
 ```bash
 uv run tools/diff_opcodes.py --game-only
@@ -68,4 +68,14 @@ uv run tools/gen_match_include.py
 
 ## Running the built game
 
-`deadcells/bin/client.hl` is a HashLink bytecode file. To run it, place it in a directory next to the game's `res.pak`, language data, matching HashLink runtime libraries, and `steam.hdll` (or a compatible stub), and launch it with the HashLink VM as `hlboot.dat`. The original game files and platform libraries are not included in this repository.
+Build the runnable target from the `deadcells` directory:
+
+```bash
+cd deadcells
+haxe build.opengl.hxml
+cd ..
+```
+
+This writes `deadcells/bin/hlboot.dat` with `Boot` as the entry point. To run it, place it in a directory next to the game's `res.pak`, language data, matching HashLink runtime libraries, and `steam.hdll` (or a compatible stub), and launch it with the HashLink VM. The original game files and platform libraries are not included in this repository.
+
+CI publishes two artifacts: `hlboot.dat` (the runnable OpenGL build) and `hlboot.match.dat` (the matching/scoring build).

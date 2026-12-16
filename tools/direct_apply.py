@@ -47,7 +47,7 @@ from agent_pipeline import (
     find_function_span,
     load_ledger,
     parse_target_name,
-    rebuild_client_hl,
+    rebuild_match_hl,
     save_ledger,
     score_function,
     splice_method,
@@ -82,7 +82,7 @@ def try_direct_apply(original: Bytecode, orig_idx: SearchIndex, item, dry_run: b
         item.file_path.write_text(original_content)
         return False, f"compile error: {compile_err.strip()[:200]}"
 
-    build_err = rebuild_client_hl()
+    build_err = rebuild_match_hl()
     if build_err:
         item.file_path.write_text(original_content)
         return False, f"release build error: {build_err.strip()[:200]}"
