@@ -50,9 +50,10 @@ class FlyingCrow extends en.Mob {
         var innerColor: Int = 16711932;
         var outerColor: Int = 16580863;
         super.setGlowColor(innerColor, outerColor, null, null);
+        var fadeOutTime: Null<Float> = null;
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/env/trap_crow_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crow_loop").holdWhile(this.isAlive, true, 0.0, null);
+        audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/env/trap_crow_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crow_loop").holdWhile(this.isAlive, true, fadeOutTime, null);
         this.isNew = true;
         if (this.hero == null) {
             this.hero = this._level.game.hero;
