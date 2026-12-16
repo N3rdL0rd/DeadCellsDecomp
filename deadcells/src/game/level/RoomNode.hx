@@ -102,14 +102,8 @@ class RoomNode {
     }
 
     public function toString(): String {
-        var var30: String;
-        var var28: String = '${this.uid}(id=${this.id},rType=${this.rType},g=${Data.Room_group.NAMES[this.group]},forced=';
-        if (this.forcedTemplate != null) {
-            var30 = this.forcedTemplate.id;
-        } else {
-            var30 = "";
-        }
-        return var28 + var30 + ",d=" + this.spawnDistance + ")";
+        var var28: String = '${this.uid}(id=${this.id},rType=${this.rType},g=${(cast Data.Room_group.NAMES : Array<String>)[this.group]},forced=';
+        return var28 + (this.forcedTemplate != null ? this.forcedTemplate.id : "") + ",d=" + this.spawnDistance + ")";
     }
 
     public function forceTemplate(templateId: String): RoomNode {

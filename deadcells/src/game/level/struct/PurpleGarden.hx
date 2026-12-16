@@ -141,8 +141,8 @@ class PurpleGarden extends level.LevelStruct {
         var id2: RoomNode = overBridge.struct.getId(zEnd.uid);
         var overBridgeStruct: level.LevelStruct = overBridge.struct;
         var zLinkId2: Int = overBridgeStruct.zLinkId++;
-        overBridge.zLinks.push(cast { id: zLinkId2, dest: id2, doorId: null, contentClue: null });
-        id2.zLinks.push(cast { id: zLinkId2, dest: overBridge, doorId: null, contentClue: null });
+        overBridge.zLinks.push({ id: zLinkId2, dest: id2, doorId: null, contentClue: null });
+        id2.zLinks.push({ id: zLinkId2, dest: overBridge, doorId: null, contentClue: null });
     }
 
     public function addMerchants(towerNodes: Array<RoomNode>, secondPlateauNodes: Array<RoomNode>): Void {

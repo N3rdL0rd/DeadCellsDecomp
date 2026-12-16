@@ -29,7 +29,9 @@ class AlucardIntroRoom extends LoreManager {
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "AlucardShield", e.cx, e.cy - 1);
                 this.get_viewport().bumpDir(pr.Game.ME.hero.dir, null);
                 this.get_viewport().shakeS(0.2, 0.4, 1.0);
-                this.level.lAudio.playEvent(hxd.Res.get_loader().loadCache("sfx/cine/rtc_alucard_shield_loot.wav", hxd.res.Sound), null, null, null);
+                var la: level.LevelAudio = this.level.lAudio;
+                var loader = hxd.Res.get_loader();
+                la.playEvent((cast loader.loadCache("sfx/cine/rtc_alucard_shield_loot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             case "wakeAlucard":
                 new EncounterAlucard(h);
         }

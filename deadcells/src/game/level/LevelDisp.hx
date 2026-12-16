@@ -1008,7 +1008,6 @@ class LevelDisp extends Process {
     public function parallaxVFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void)): Void {
         var fromY: Null<Float>;
         var toY: Null<Float>;
-        var density: Null<Float>;
         if (inf.fill.fromY != null) {
             var pBounds: h2d.col.Bounds = p.bounds;
             fromY = p.bounds.yMin + (pBounds.yMax - pBounds.yMin) * cast(inf.fill.fromY, Float);
@@ -1022,15 +1021,11 @@ class LevelDisp extends Process {
             toY = null;
         }
         if (inf.fill.vfill == 1) {
-            if (cast(inf.fill.densityY, Float) > 0.0) {
-                density = inf.fill.densityY;
-            } else {
-                density = 1.0;
-            }
+            var density: Null<Float> = cast(inf.fill.densityY, Float) > 0.0 ? inf.fill.densityY : 1.0;
             p.vfill(tiles, cast(inf.fill.offsetX, Float), fromY, toY, density, rng, onAdd, 0.0, inf.fill.scrollY);
         } else {
             if (inf.fill.vfill == 2) {
-                p.vfillRand(tiles, cast(inf.fill.offsetX, Float), fromY, toY, cast(inf.fill.minSpaceY, Int), cast(inf.fill.maxSpaceY, Int), rng, onAdd, inf.fill.scrollY, null);
+                p.vfillRand(untyped tiles, cast(inf.fill.offsetX, Float), fromY, toY, cast(inf.fill.minSpaceY, Int), cast(inf.fill.maxSpaceY, Int), rng, onAdd, inf.fill.scrollY, null);
             }
         }
     }
@@ -2047,7 +2042,7 @@ class LevelDisp extends Process {
 
     public function getLayerConf(layer: String): { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } {
         var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = null;
-        var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }> = untyped this.lmap.biome.layers;
+        var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }> = (cast untyped this.lmap.biome.layers : Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }>);
         for (e in layers) {
             if (e.layer == layer) {
                 cfg = e;

@@ -23,27 +23,11 @@ class ConsoleVideo extends LoreManager {
     }
 
     public override function initGfx(): Void {
-        var var11: tool.CPoint;
-        var var14: tool.CPoint;
         super.initGfx();
         if (this.treasure != null) {
             this.treasure.destroy();
         }
-        var level2: pr.Level = this.level;
-        if (this._pt == null) {
-            var11 = super.getMarkerPoint("treasure");
-            this._pt = var11;
-        } else {
-            var11 = this._pt;
-        }
-        var cx2: Int = var11.cx;
-        if (this._pt == null) {
-            var14 = super.getMarkerPoint("treasure");
-            this._pt = var14;
-        } else {
-            var14 = this._pt;
-        }
-        var treasureChest: en.inter.TreasureChest = new en.inter.TreasureChest(level2, cx2, var14.cy, null);
+        var treasureChest: en.inter.TreasureChest = new en.inter.TreasureChest(this.level, (this._pt == null ? this._pt = super.getMarkerPoint("treasure") : this._pt).cx, (this._pt == null ? this._pt = super.getMarkerPoint("treasure") : this._pt).cy, null);
         treasureChest.init();
         this.treasure = treasureChest;
     }

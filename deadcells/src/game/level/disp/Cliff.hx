@@ -3068,17 +3068,12 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public override function updateBiomeFx(): Void {
-        var var18: Null<Int>;
         super.updateBiomeFx();
         var ratio: Float = this.getViewportBlendRatio();
         if (ratio > 0.0) {
             var levelFx: Fx = this.level.fx;
             var rainLayerSb2: HSpriteBatch = this.rainLayerSb;
-            if (this.lmap.biome.waterLight == null) {
-                var18 = Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25);
-            } else {
-                var18 = this.lmap.biome.waterLight;
-            }
+            var var18: Null<Int> = this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight;
             levelFx.biomeCliff(rainLayerSb2, cast(var18, Int), null, ratio, this.sbFxBack);
         }
     }

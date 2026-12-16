@@ -13,14 +13,9 @@ class DebugRTC extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var node2: RoomNode;
         var node: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
         node.addGenData({ specificBiome: DebugRTC.forcedBiome });
-        if (DebugRTC.forcedRoom == null) {
-            node2 = super.createNode(null, "RoomRTC", null, null);
-        } else {
-            node2 = super.createNode(null, DebugRTC.forcedRoom, null, null);
-        }
+        var node2: RoomNode = DebugRTC.forcedRoom == null ? super.createNode(null, "RoomRTC", null, null) : super.createNode(null, DebugRTC.forcedRoom, null, null);
         node2.addGenData({ specificBiome: DebugRTC.forcedBiome });
         node2.set_parent(node);
         return this.nodes.get("start");

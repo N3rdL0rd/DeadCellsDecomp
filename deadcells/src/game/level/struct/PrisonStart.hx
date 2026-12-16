@@ -477,15 +477,15 @@ class PrisonStart extends level.LevelStruct {
 
     public override function buildEssentialLoreRooms(): Void {
         var rRoom: String;
-        for (r in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>)) {
+        var loreRooms = (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>);
+        for (r in loreRooms) {
             rRoom = r.room;
             if (rRoom != null) {
                 switch (rRoom) {
                     case "BlasphemousRoom", "CurseofTheDeadGodsRoom", "GuacameleeRoom", "HLRoom", "HollowKnightRoom", "HotlineMiamiRoom", "HyperLightDrifterRoom", "KatanaZeroRoom", "LegacyBugRoom", "NunchuckPanRoom", "RiskOfRainRoom", "ShovelKnightRoom", "SkulRoom", "SlayTheSpireRoom", "TerrariaRoom":
-                        if (!this.user.game.canSpawnEvents() || !this.canGenerateThisLoreRoom(r)) {
-                            continue;
+                        if (this.user.game.canSpawnEvents() && this.canGenerateThisLoreRoom(r)) {
+                            super.addLoreRoom(r, null);
                         }
-                        super.addLoreRoom(r, null);
                     default:
                         continue;
                 }

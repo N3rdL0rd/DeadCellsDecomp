@@ -287,32 +287,47 @@ class LootGen {
 
     public function canPlaceHiddenWallBlock(pf: Platform, dir: Int): Bool {
         var var29: Bool;
-        var cx: Int;
         if (dir == -1) {
             var pfLMap: LevelMap = pf.lMap;
             var var16: Int = pf.left - 1;
             var pfWalkY: Int = pf.walkY;
-            var29 = !(var16 < 0 || var16 >= pfLMap.wid || pfWalkY < 0 || pfWalkY >= pfLMap.hei || pfLMap.collisions[var16 + pfWalkY * pfLMap.wid] & 1 != 0);
+            var29 = (var16 < 0 || var16 >= pfLMap.wid || pfWalkY < 0 || pfWalkY >= pfLMap.hei || pfLMap.collisions[var16 + pfWalkY * pfLMap.wid] & 1 != 0);
+            var29 = !var29;
         } else {
             var pfLMap2: LevelMap = pf.lMap;
             var var37: Int = pf.left + pf.wid - 1 + 1;
             var pfWalkY2: Int = pf.walkY;
-            var29 = !(var37 < 0 || var37 >= pfLMap2.wid || pfWalkY2 < 0 || pfWalkY2 >= pfLMap2.hei || pfLMap2.collisions[var37 + pfWalkY2 * pfLMap2.wid] & 1 != 0);
+            var29 = (var37 < 0 || var37 >= pfLMap2.wid || pfWalkY2 < 0 || pfWalkY2 >= pfLMap2.hei || pfLMap2.collisions[var37 + pfWalkY2 * pfLMap2.wid] & 1 != 0);
+            var29 = !var29;
         }
         if (var29) {
             return false;
         }
         var map: LevelMap = pf.lMap;
-        if (dir == -1) {
-            cx = pf.left;
-        } else {
-            cx = pf.left + pf.wid - 1;
-        }
+        var cx: Int = dir == -1 ? pf.left : pf.left + pf.wid - 1;
         if (!map.checkCollRect(cx + dir, pf.walkY - 1, 1, 2, true)) {
             return false;
         }
         if (map.getRoomAt(cx, pf.walkY) != null && !this.isTrapRoom(map, cx, pf.walkY)) {
-            var hasSpot: ((Int, Int) -> Bool) = (function(__a0: Int, __a1: Int): Bool { return __anon_32426(map, cx, __a0, __a1); });
+            var hasSpot: ((Int, Int) -> Bool) = (__a0, __a1) -> {
+                var var19: Int;
+                var var12: Int = cx + __a1 * map.wid;
+                var fastSpots2 = map.fastSpots;
+                if (var12 >= fastSpots2.length) {
+                    return false;
+                }
+                var var10: SpotFlags = map.fastSpots[var12];
+                if (var10 != null) {
+                    if (__a0 > 31) {
+                        var19 = var10.high;
+                    } else {
+                        var19 = var10.low;
+                    }
+                } else {
+                    return false;
+                }
+                return var19 & 1 << __a0 != 0;
+            };
             if (!hasSpot(17, pf.walkY) && !hasSpot(22, pf.collY) && !hasSpot(25, pf.walkY)) {
                 return !hasSpot(27, pf.walkY);
             }

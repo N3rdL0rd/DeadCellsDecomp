@@ -3424,7 +3424,7 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function hasMobStatue(): Bool {
-        var mobs: Array<{ var props: { var inStone: Bool; }; }> = cast this.infos.mobs;
+        var mobs: Array<{ @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; }> = cast untyped this.infos.mobs;
         var i: Int = 0;
         while (i < mobs.length) {
             var m = mobs[i++];
