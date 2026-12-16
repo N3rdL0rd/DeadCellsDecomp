@@ -565,7 +565,9 @@ class KingsFinger extends en.Mob {
             1.0 - (var7 < 0.0 ? -var7 : var7) / cast(inf.props.distance, Float);
         }
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
         this._level.viewport.shakeS(0.0, 0.3, 1.0);
         if (this._team == null) {
             e = null;

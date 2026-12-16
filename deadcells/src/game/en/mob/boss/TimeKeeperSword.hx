@@ -54,19 +54,12 @@ class TimeKeeperSword extends Entity {
     }
 
     public override function init(): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
         super.init();
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.sprAlpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, 250.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            return this.sprAlpha;
+        }, function(_setV: Dynamic): Void {
+            this.set_sprAlpha(cast(_setV, Float));
+        }, cast 0, 1.0, 250.0);
         this.area = new tool.Area(this.radius * 2.0, this.hei);
         this.area.setRelativePos(this, 0.0, 0.0);
     }
@@ -109,8 +102,6 @@ class TimeKeeperSword extends Entity {
 
     public function disappear(): Void {
         var cdInst: tool.Cooldown.CdInst;
-        var var18: (Void -> Float);
-        var var20: ((Float) -> Void);
         var t: Float = 0.1;
         var cd2: tool.Cooldown = this.cd;
         var var28: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
@@ -132,16 +123,11 @@ class TimeKeeperSword extends Entity {
                 }
             }
         }
-        var tw2: Tweenie = this.tw;
-        var var17: (Void -> Dynamic) = () -> this.sprAlpha;
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = () -> cast(var17(), Float);
-        }
-        var var19: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
-        var20 = var19;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, 0.0, t * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            return this.sprAlpha;
+        }, function(_setV: Dynamic): Void {
+            this.set_sprAlpha(cast(_setV, Float));
+        }, null, 0.0, t * 1000.0);
     }
 
     public override function dispose(): Void {

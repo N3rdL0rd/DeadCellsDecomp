@@ -258,7 +258,9 @@ class Tick extends en.Mob {
         this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         super.setAffectS(34, 99999.0);
         super.setAffectS(8, 1.0);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (enableBump) {
             if (this._team == null) {
                 e = null;

@@ -1300,7 +1300,9 @@ class Collector extends en.mob.Boss {
         var var499: en.mob.boss.Collector;
         var currentSay2: Int;
         var randomSay2: Array<Dynamic>;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_stomp_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_collector_stomp_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this._level.viewport.shakeS(0.0, 1.0, 1.0);
         for (i in 1...999) {
             if (this._level == null) {
@@ -2817,7 +2819,9 @@ class Collector extends en.mob.Boss {
                 }
             }
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         return;
     };
         this.switchRoomSkill.dynOnCharging = function(r: Float) {
@@ -2920,7 +2924,9 @@ class Collector extends en.mob.Boss {
         }
         var marker: Marker = var111.getMarker("CustomSpot", "spawnHero" + this.phase);
         this._level.viewport.stopTracking();
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp3 = this._level.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var gameHero: en.Hero = this._level.game.hero;
         if (this._level == null) {
             var133 = null;
@@ -3693,7 +3699,9 @@ class Collector extends en.mob.Boss {
                 get5.frames = 0.0;
                 cd4.fastCheck.remove(get5.k);
             }
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp4 = this._level.lAudio;
+            var loaderTmp4 = hxd.Res.get_loader();
+            audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             if (this._level.game.hero != null) {
                 gameHero = this._level.game.hero;
                 var871 = gameHero.life > 0 && !gameHero.destroyed;
@@ -4410,8 +4418,6 @@ class Collector extends en.mob.Boss {
     }
 
     public function popSpikeBall(): Void {
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
         var cdInst2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         if (this.ringPortal == null) {
@@ -4426,16 +4432,11 @@ class Collector extends en.mob.Boss {
         csb.init();
         csb.setPosPixel(this.ringPortal.x, this.ringPortal.y + 25.0);
         csb.spr.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
-        var var20: (Void -> Dynamic) = () -> csb.sprAlpha;
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> cast(var20(), Float);
-        }
-        var var22: ((Dynamic) -> Void) = (_setV) -> csb.set_sprAlpha(cast(_setV, Float));
-        var23 = var22;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var21, var23, cast 0, 1.0, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            return csb.sprAlpha;
+        }, function(_setV: Dynamic): Void {
+            csb.set_sprAlpha(cast(_setV, Float));
+        }, cast 0, 1.0, 200.0);
         this._level.fx.collectorPortalEnd(this.ringPortal.x, this.ringPortal.y, 8450041);
         this.ringPortal.set_visible(false);
         var numSB: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 40219) : Array<Dynamic>).length;
@@ -4525,8 +4526,6 @@ class Collector extends en.mob.Boss {
     }
 
     public function endLaserBeamPhase(interrupt: Bool): Void {
-        var var17: (Void -> Float);
-        var var19: ((Float) -> Void);
         var cd2: tool.Cooldown;
         var var64: Float;
         var get2: tool.Cooldown.CdInst;
@@ -4597,15 +4596,11 @@ class Collector extends en.mob.Boss {
         this.spr.get_anim().stopWithStateAnims();
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var16: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var19 = var18;
-        tw2.create_(var17, var19, null, 1.0, null, cast 1000).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic {
+            return viewport2.zoom;
+        }, function(var1: Dynamic): Void {
+            viewport2.set_zoom(cast(var1, Float));
+        }, null, 1.0, null, cast 1000).update(viewport2.updateSizes);
         if (interrupt) {
             var var52: Null<Float> = cast 1;
             if (var52 == null) {
@@ -5361,7 +5356,9 @@ class Collector extends en.mob.Boss {
         this.move.stop();
         super.cleanDOT();
         var temp: Bool = this.drinkPhase >= 4;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_potion_grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp5 = this._level.lAudio;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/enm/enm_collector_potion_grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this.delayer.addS(null, () -> __anon_29147(__ClosureCtx_14560.Ctx(temp, this)), 1.3333333333333333);
         if (this.drinkPhase < 4) {
             super.setAffectS(28, 99999.0);
@@ -5386,7 +5383,9 @@ class Collector extends en.mob.Boss {
         }
         if (var95 <= 5.0) {
             Boot.ME.slowMo(1.0, 0.3, null, null);
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_hit_slow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp6 = this._level.lAudio;
+            var loaderTmp6 = hxd.Res.get_loader();
+            audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/enm/enm_collector_hit_slow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this._level.game.hero.setAffectS(8, 1.0);
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
@@ -5437,7 +5436,9 @@ class Collector extends en.mob.Boss {
         var gameHero: en.Hero = this._level.game.hero;
         collDrink.dx = 0.75 * ((this.cx + this.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
         collDrink.dy = -0.7;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_drop_potion.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp7 = this._level.lAudio;
+        var loaderTmp7 = hxd.Res.get_loader();
+        audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/enm/enm_collector_drop_potion.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this.endDrinkPhase();
         super.setAffectS(8, 4.0);
     }
@@ -6145,8 +6146,6 @@ class Collector extends en.mob.Boss {
         var var95: LevelMap;
         var var103: Room;
         var var105: LevelMap;
-        var var27: (Void -> Float);
-        var var29: ((Float) -> Void);
         var cdInst: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
         var var153: Float;
@@ -6234,15 +6233,11 @@ class Collector extends en.mob.Boss {
         this.isSafe = false;
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var26: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var26 == null) {
-            var27 = null;
-        } else {
-            var27 = () -> cast(var26(), Float);
-        }
-        var var28: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var29 = var28;
-        tw2.create_(var27, var29, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic {
+            return viewport2.zoom;
+        }, function(var1: Dynamic): Void {
+            viewport2.set_zoom(cast(var1, Float));
+        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this.cameraTrackingDisabled = false;
         this.numAtkBeforePause = 0;
         if (this.phase == 4) {
@@ -6439,7 +6434,9 @@ class Collector extends en.mob.Boss {
         var var122: Int;
         this.life = 1;
         Audio.ME.stopMusic(cast 1);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp8 = this._level.lAudio;
+        var loaderTmp8 = hxd.Res.get_loader();
+        audioTmp8.playEvent((cast loaderTmp8.loadCache("sfx/enm/enm_collector_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this._level.game.hud.hideBossBar();
         var cd2: tool.Cooldown = this.cd;
         var var53: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -7148,7 +7145,9 @@ class Collector extends en.mob.Boss {
                             this.onDirChange(var278);
                         }
                         this.dir = var278;
-                        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                        var audioTmp9 = this._level.lAudio;
+                        var loaderTmp9 = hxd.Res.get_loader();
+                        audioTmp9.playEvent((cast loaderTmp9.loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                         this._level.viewport.shakeS(1.0, 0.0, 0.5);
                         if (this._level.game.hero != null) {
                             gameHero = this._level.game.hero;

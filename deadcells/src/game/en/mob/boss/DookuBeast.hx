@@ -3049,7 +3049,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this._level.fx.customMask(16711680, cast(var387, Float), 0.04, cast(var73, Float), cast(var73, Float) * 1.5, null);
         atk.playReleaseSfx(null, null, false, 0.0, null);
-        var e: Event = this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        var e: Event = audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         e.holdWhile(this.isLasering, true, 0.2, null);
         this.sprite.resetGlowToBaseColor();
         this.head.unlockHead();
@@ -4568,7 +4570,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             createSmoke(j, 9);
         }
         this.phasefloatingPlatforms = ([] : Array<en.inter.DookuBreakableFloor>);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_phaseAttack_giantFireBall.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_phaseAttack_giantFireBall.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var magmaBallSpeed: Null<Float> = this.phaseAttackInf.props.speed;
         if (this.get_hardMode() && !this.bossRushModifiers.enabled) {
             var var222: Float = cast(magmaBallSpeed, Float);
@@ -8953,8 +8957,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var573: Float;
         var aRelativeTo20: Entity;
         var aRelativeTo21: Entity;
-        var var61: (Void -> Float);
-        var var63: ((Float) -> Void);
         this.forcedNextAttack = en.mob.boss.DookuBeastAction.PhaseAttackEnd;
         this.curAction = en.mob.boss.DookuBeastAction.Idle;
         var r: Int = 1080;
@@ -9185,16 +9187,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this._level.fx.dookuGiantMagmaBallExplosion(this.sbDookuFx, this.lvlDisp.emitterSpot.x, this.lvlDisp.emitterSpot.y);
         if (Main.ME.options.lightFlashes) {
-            var tw2: Tweenie = this.tw;
-            var var60: (Void -> Dynamic) = () -> this.flashBangMask.spr.alpha;
-            if (var60 == null) {
-                var61 = null;
-            } else {
-                var61 = () -> cast(var60(), Float);
-            }
-            var var62: ((Dynamic) -> Void) = (_setV) -> this.flashBangMask.spr.alpha = cast(_setV, Float);
-            var63 = var62;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var61, var63, this.flashBangMask.spr.alpha, 0.0, 800.0);
+            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                return this.flashBangMask.spr.alpha;
+            }, function(_setV: Dynamic): Void {
+                this.flashBangMask.spr.alpha = cast(_setV, Float);
+            }, this.flashBangMask.spr.alpha, 0.0, 800.0);
         }
         if (this.alertGradients.length > 0) {
             for (ag in this.alertGradients) {
@@ -9271,7 +9268,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             dookuRock.init();
             bu = dookuRock;
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/purpleDLC_dookuBeast_wallRocks_release.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
+        var audioTmp3 = this._level.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/enm/purpleDLC_dookuBeast_wallRocks_release.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
         bu.initOrigin(x, y);
         var rseed2: Rand = this.rseed;
         var var55: Float = (rseed2.seed * 16807.0) % 2147483647.0;
@@ -9771,7 +9770,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.3, 1.0);
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_shout.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
+        var audioTmp4 = this._level.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_shout.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
     }
 
     public override function canLevelUp(): Bool {
@@ -10443,8 +10444,6 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function colorBlink(c: Int, pow_: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
         var spr: HSprite;
-        var var20: (Void -> Float);
-        var var22: ((Float) -> Void);
         var var6: Null<Float> = cast(pow_, Float) / 1.5;
         if (this.damageSprOverride != null) {
             spr = this.damageSprOverride;
@@ -10458,16 +10457,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.sprite.anim.set_colorMatrix(h3d.Matrix.I());
         }
         var blinkPow: Array<Null<Float>> = [var6];
-        var tw2: Tweenie = this.tw;
-        var var19: (Void -> Dynamic) = () -> blinkPow[0];
-        if (var19 == null) {
-            var20 = null;
-        } else {
-            var20 = () -> cast(var19(), Float);
-        }
-        var var21: ((Dynamic) -> Void) = (_setV) -> blinkPow[0] = _setV;
-        var22 = var21;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var20, var22, null, 0.0, cast(t, Float) * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            return blinkPow[0];
+        }, function(_setV: Dynamic): Void {
+            blinkPow[0] = _setV;
+        }, null, 0.0, cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
         _tween.onUpdate = () -> {
         if (this.destroyed) {

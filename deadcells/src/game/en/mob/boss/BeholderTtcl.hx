@@ -616,8 +616,6 @@ class BeholderTtcl extends en.Mob {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
         this.strokeAtk.dynOnInterrupt = function(_arg: Float) {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
         var var56: Float;
         if (this.isStrokeAttk) {
             this.delayer.cancelEverything();
@@ -636,16 +634,11 @@ class BeholderTtcl extends en.Mob {
                 this.removeAllAffects(5);
             }
             this.isStrokeAttk = false;
-            var arg0Tw: Tweenie = this.tw;
-            var var11: (Void -> Dynamic) = () -> this.sprScaleY;
-            if (var11 == null) {
-                var12 = null;
-            } else {
-                var12 = () -> cast(var11(), Float);
-            }
-            var var13: ((Dynamic) -> Void) = (var1) -> this.sprScaleY = cast(var1, Float);
-            var14 = var13;
-            arg0Tw.create_(var12, var14, null, 0.0, null, 50.0);
+            this.tw.create_(function(): Dynamic {
+                return this.sprScaleY;
+            }, function(var1: Dynamic): Void {
+                this.sprScaleY = cast(var1, Float);
+            }, null, 0.0, null, 50.0);
             this.radius = 0.0;
             this.hei = this.radius;
             this.unlockAi();
@@ -817,8 +810,6 @@ class BeholderTtcl extends en.Mob {
         var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var pf: Platform;
         var var95: Int;
-        var var130: (Void -> Float);
-        var var132: ((Float) -> Void);
         var tw4: Tweenie;
         var var183: (Void -> Dynamic);
         var var184: (Void -> Float);
@@ -898,16 +889,11 @@ class BeholderTtcl extends en.Mob {
             }
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
-            var tw3: Tweenie = this.tw;
-            var var129: (Void -> Dynamic) = () -> this.sprScaleY;
-            if (var129 == null) {
-                var130 = null;
-            } else {
-                var130 = () -> cast(var129(), Float);
-            }
-            var var131: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
-            var132 = var131;
-            var _tween: Tween = Tweenie.inlineL357(tw3, var130, var132, null, 1.0, 50.0);
+            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                return this.sprScaleY;
+            }, function(_setV: Dynamic): Void {
+                this.sprScaleY = cast(_setV, Float);
+            }, null, 1.0, 50.0);
             this.spr.get_anim().play("groundTentacleDash" + this.idLevel, null, null).loop(null);
             var var149: Int = ((this.sweepBeginX < this.sweepEndX ? 1 : -1) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var149) {

@@ -93,7 +93,9 @@ class Worm extends en.Mob {
         for (i in 0...cast(propsCount, Int)) {
             g = new en.Grenade(this, 3.0);
             g.init();
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_leech_egg_charge.wav", hxd.res.Sound) : hxd.res.Sound), g, null, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_leech_egg_charge.wav", hxd.res.Sound) : hxd.res.Sound), g, null, null, null);
             var64 = 0.05 + Math.random() * 0.3;
             var68 = 0.1 + Math.random() * 0.5;
             g.throwFree(var64 * (i % 2 == 0 ? -1 : 1), -var68);

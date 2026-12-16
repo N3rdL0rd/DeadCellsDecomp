@@ -582,8 +582,12 @@ class WeakHomunculusHead extends Entity {
             }
         }
         if (this.hasMoveSounds) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
+            var audioTmp2 = this._level.lAudio;
+            var loaderTmp2 = hxd.Res.get_loader();
+            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
         }
         if (floors >= 1.0) {
             var cd3: tool.Cooldown = this.cd;
@@ -1536,7 +1540,9 @@ class WeakHomunculusHead extends Entity {
                         }
                     }
                 }
-                e11 = this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+                var audioTmp3 = this._level.lAudio;
+                var loaderTmp3 = hxd.Res.get_loader();
+                e11 = audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
                 e11.holdWhile(function(): Bool {
         var headY: Bool;
         var var9: LevelMap;

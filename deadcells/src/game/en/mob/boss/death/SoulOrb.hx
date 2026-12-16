@@ -55,8 +55,6 @@ class SoulOrb extends Entity {
 
     public override function init(): Void {
         var var7: Int;
-        var var16: (Void -> Float);
-        var var18: ((Float) -> Void);
         super.init();
         if (this.initPos) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -75,16 +73,11 @@ class SoulOrb extends Entity {
             this.startY = this._level.game.hero.get_headY() + 18.0;
             this.setPosPixel(this.startX, this.startY);
             super.updateLastSprPos();
-            var tw2: Tweenie = this.tw;
-            var var15: (Void -> Dynamic) = () -> this.initPosRatio;
-            if (var15 == null) {
-                var16 = null;
-            } else {
-                var16 = () -> cast(var15(), Float);
-            }
-            var var17: ((Dynamic) -> Void) = (_setV) -> this.initPosRatio = cast(_setV, Float);
-            var18 = var17;
-            var _tween: Tween = tw2.create_(var16, var18, null, 1.0, TType.TEase, 1500.0);
+            var _tween: Tween = this.tw.create_(function(): Dynamic {
+                return this.initPosRatio;
+            }, function(_setV: Dynamic): Void {
+                this.initPosRatio = cast(_setV, Float);
+            }, null, 1.0, TType.TEase, 1500.0);
             var initTw: Tween = _tween;
             _tween.onEnd = function() {
         this.initPos = false;
@@ -154,18 +147,11 @@ class SoulOrb extends Entity {
     }
 
     public function startSpiral(duration: Float): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.curDist;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.curDist = cast(_setV, Float);
-        var8 = var7;
-        var _tween: Tween = tw2.create_(var6, var8, null, 0.0, TType.TElasticEnd, duration * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.curDist;
+        }, function(_setV: Dynamic): Void {
+            this.curDist = cast(_setV, Float);
+        }, null, 0.0, TType.TElasticEnd, duration * 1000.0);
     }
 
     public override function getCLID(): Int {

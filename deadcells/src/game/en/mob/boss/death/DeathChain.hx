@@ -129,7 +129,9 @@ class DeathChain extends Entity {
         var a: Float = Math.atan2(this.originY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), this.originX - (this.cx + this.xr) * 24.0);
         return (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(a) * this.radius;
     };
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        var e: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.holdWhile(() -> !this.targetReached, true, 0.1, null);
     }
 

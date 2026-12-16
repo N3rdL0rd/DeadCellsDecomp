@@ -415,7 +415,9 @@ class SpikedSatyr extends en.Mob {
         super.onTouchWall(wDir);
         if (this.cd.fastCheck.exists(595591168)) {
             this.stopRoll(true, -this.dir);
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_satyr_roll_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_satyr_roll_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
         }
     }
 
@@ -1130,7 +1132,9 @@ class SpikedSatyr extends en.Mob {
                                 var370 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                             }
                             this.stopRoll(true, -var370);
-                            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_satyr_roll_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
+                            var audioTmp2 = this._level.lAudio;
+                            var loaderTmp2 = hxd.Res.get_loader();
+                            audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/enm/enm_satyr_roll_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
                             break;
                         }
                     }

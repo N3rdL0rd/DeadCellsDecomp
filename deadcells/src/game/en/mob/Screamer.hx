@@ -487,7 +487,9 @@ class Screamer extends en.Mob {
         }
         this._level.fx.behemothScream(this.get_headX(), this.get_headY(), this.dir);
         this._level.viewport.shakeS(0.0, 1.0, 3.0);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         this._level.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
         var var85: Int = 0;
         for (var37 in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {

@@ -153,40 +153,26 @@ class SewerTtcl extends en.Mob {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.SewerTtcl);
 
     public function set_isInGround(v: Bool): Bool {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
         var _tween: Tween;
-        var var28: (Void -> Float);
-        var var30: ((Float) -> Void);
         if (v) {
             this.radius = 0.0;
             this.hei = this.radius;
-            var tw2: Tweenie = this.tw;
-            var var6: (Void -> Dynamic) = () -> this.sprScaleY;
-            if (var6 == null) {
-                var7 = null;
-            } else {
-                var7 = () -> cast(var6(), Float);
-            }
-            var var8: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
-            var9 = var8;
-            _tween = Tweenie.inlineL357(tw2, var7, var9, null, 0.0, 50.0);
+            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                return this.sprScaleY;
+            }, function(_setV: Dynamic): Void {
+                this.sprScaleY = cast(_setV, Float);
+            }, null, 0.0, 50.0);
             super.removeAllAffects(23);
             super.removeAllAffects(8);
             super.removeAllAffects(15);
             super.setAffectS(5, 99999.0);
             super.removeAllAffects(88);
         } else {
-            var tw3: Tweenie = this.tw;
-            var var27: (Void -> Dynamic) = () -> this.sprScaleY;
-            if (var27 == null) {
-                var28 = null;
-            } else {
-                var28 = () -> cast(var27(), Float);
-            }
-            var var29: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
-            var30 = var29;
-            _tween = Tweenie.inlineL357(tw3, var28, var30, null, 0.75, 50.0);
+            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                return this.sprScaleY;
+            }, function(_setV: Dynamic): Void {
+                this.sprScaleY = cast(_setV, Float);
+            }, null, 0.75, 50.0);
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
             super.setAffectResist(23, 0.0);

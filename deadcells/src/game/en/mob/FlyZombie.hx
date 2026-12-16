@@ -223,7 +223,9 @@ class FlyZombie extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = var31;
         }
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
     }
 
     public override function initSkills(): Void {
@@ -424,7 +426,7 @@ class FlyZombie extends en.Mob {
             throw "Not a OldMobSkill: " + "birdCage";
         }
         var atk: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-        if ((this.queuedOldSkill == null || this.queuedOldSkill.a != atk) && atk.coolDownF <= 0.0 && count < cast(this.birdCageSkillInfo.props.count, Int) && count > 0) {
+        if ((this.queuedOldSkill == null || this.queuedOldSkill.a != atk) && !(0.0 < atk.coolDownF) && count < cast(this.birdCageSkillInfo.props.count, Int) && count > 0) {
             super.queueAttack(atk, false, null);
         }
         if (this.cd.fastCheck.exists(1700790272)) {

@@ -471,7 +471,9 @@ class BoilerRoom extends en.Mob {
         atk1.dynOnExecute = (inf) -> {
         var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
         if (oneWayToDestroyCandidatesLength != 0) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             for (e in this.oneWayToDestroyCandidates) {
                 e.kill();
             }

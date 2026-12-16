@@ -6089,7 +6089,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.stopDash();
             this._level.viewport.bumpDir(this.dir, 0.5);
             this.bump(this.dir * 0.05, 0.0, null);
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             if (this._level.game.hero != null) {
                 gameHero = this._level.game.hero;
                 var834 = gameHero.life > 0 && !gameHero.destroyed;
@@ -7216,7 +7218,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var31 = var30;
                 _tween = tw2.create_(var29, var31, null, 1.0, TType.TEaseOut, loadDuration * 1000.0);
                 _tween.onUpdate = () -> __anon_29929(__ClosureCtx_15065.Ctx(hoverRatio, this));
-                this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_split_anim.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+                var audioTmp2 = this._level.lAudio;
+                var loaderTmp2 = hxd.Res.get_loader();
+                audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/enm/enm_queen_split_anim.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             }
             return;
         }
@@ -7517,7 +7521,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var120: Float;
         var cdInst: tool.Cooldown.CdInst;
         this._level.fx.outOfScreenDeath(this, 13417215);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/queen_fall.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp3 = this._level.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/enm/queen_fall.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         super.removeAllAffects(22);
         var var14: Array<Float> = [500.0];
         if (var14.length == 1) {
@@ -10740,108 +10746,52 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setHeadPosition(direction: en.mob.boss.HeadPosition, duration: Float): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         var _tween: Tween;
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
-        var var33: (Void -> Float);
-        var var35: ((Float) -> Void);
-        var var45: (Void -> Float);
-        var var47: ((Float) -> Void);
-        var var57: (Void -> Float);
-        var var59: ((Float) -> Void);
-        var var69: (Void -> Float);
-        var var71: ((Float) -> Void);
-        var var81: (Void -> Float);
-        var var83: ((Float) -> Void);
-        var var93: (Void -> Float);
-        var var95: ((Float) -> Void);
         switch (direction) {
             case Normal:
-                var tw2: Tweenie = this.tw;
-                var var7: (Void -> Dynamic) = () -> this.eyeOffsetX;
-                if (var7 == null) {
-                    var8 = null;
-                } else {
-                    var8 = () -> cast(var7(), Float);
-                }
-                var var9: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetX = cast(_setV, Float);
-                var10 = var9;
-                _tween = Tweenie.inlineL357(tw2, var8, var10, null, 0.0, duration * 1000.0);
-                var tw3: Tweenie = this.tw;
-                var var20: (Void -> Dynamic) = () -> this.eyeOffsetY;
-                if (var20 == null) {
-                    var21 = null;
-                } else {
-                    var21 = () -> cast(var20(), Float);
-                }
-                var var22: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetY = cast(_setV, Float);
-                var23 = var22;
-                _tween = Tweenie.inlineL357(tw3, var21, var23, null, 0.0, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetX;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetX = cast(_setV, Float);
+                }, null, 0.0, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetY;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetY = cast(_setV, Float);
+                }, null, 0.0, duration * 1000.0);
             case LookingUpRight:
-                var tw4: Tweenie = this.tw;
-                var var32: (Void -> Dynamic) = () -> this.eyeOffsetX;
-                if (var32 == null) {
-                    var33 = null;
-                } else {
-                    var33 = () -> cast(var32(), Float);
-                }
-                var var34: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetX = cast(_setV, Float);
-                var35 = var34;
-                _tween = Tweenie.inlineL357(tw4, var33, var35, null, 3.0, duration * 1000.0);
-                var tw5: Tweenie = this.tw;
-                var var44: (Void -> Dynamic) = () -> this.eyeOffsetY;
-                if (var44 == null) {
-                    var45 = null;
-                } else {
-                    var45 = () -> cast(var44(), Float);
-                }
-                var var46: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetY = cast(_setV, Float);
-                var47 = var46;
-                _tween = Tweenie.inlineL357(tw5, var45, var47, null, -2.0, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetX;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetX = cast(_setV, Float);
+                }, null, 3.0, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetY;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetY = cast(_setV, Float);
+                }, null, -2.0, duration * 1000.0);
             case LookingUpLeft:
-                var tw6: Tweenie = this.tw;
-                var var56: (Void -> Dynamic) = () -> this.eyeOffsetX;
-                if (var56 == null) {
-                    var57 = null;
-                } else {
-                    var57 = () -> cast(var56(), Float);
-                }
-                var var58: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetX = cast(_setV, Float);
-                var59 = var58;
-                _tween = Tweenie.inlineL357(tw6, var57, var59, null, -3.0, duration * 1000.0);
-                var tw7: Tweenie = this.tw;
-                var var68: (Void -> Dynamic) = () -> this.eyeOffsetY;
-                if (var68 == null) {
-                    var69 = null;
-                } else {
-                    var69 = () -> cast(var68(), Float);
-                }
-                var var70: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetY = cast(_setV, Float);
-                var71 = var70;
-                _tween = Tweenie.inlineL357(tw7, var69, var71, null, -3.0, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetX;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetX = cast(_setV, Float);
+                }, null, -3.0, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetY;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetY = cast(_setV, Float);
+                }, null, -3.0, duration * 1000.0);
             case LookingDownLeft:
-                var tw8: Tweenie = this.tw;
-                var var80: (Void -> Dynamic) = () -> this.eyeOffsetX;
-                if (var80 == null) {
-                    var81 = null;
-                } else {
-                    var81 = () -> cast(var80(), Float);
-                }
-                var var82: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetX = cast(_setV, Float);
-                var83 = var82;
-                _tween = Tweenie.inlineL357(tw8, var81, var83, null, -2.5, duration * 1000.0);
-                var tw9: Tweenie = this.tw;
-                var var92: (Void -> Dynamic) = () -> this.eyeOffsetY;
-                if (var92 == null) {
-                    var93 = null;
-                } else {
-                    var93 = () -> cast(var92(), Float);
-                }
-                var var94: ((Dynamic) -> Void) = (_setV) -> this.eyeOffsetY = cast(_setV, Float);
-                var95 = var94;
-                _tween = Tweenie.inlineL357(tw9, var93, var95, null, 2.5, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetX;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetX = cast(_setV, Float);
+                }, null, -2.5, duration * 1000.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                    return this.eyeOffsetY;
+                }, function(_setV: Dynamic): Void {
+                    this.eyeOffsetY = cast(_setV, Float);
+                }, null, 2.5, duration * 1000.0);
         }
     }
 

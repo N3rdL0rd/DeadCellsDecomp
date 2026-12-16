@@ -313,7 +313,10 @@ class HauntedArmor extends en.Mob {
         ccAtk.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
-        ccAtk.dynOnExecute = function(__lam0: Float): Void { __anon_28044(__ClosureCtx_13172.Ctx(ccInf, ccAtk, this), __lam0); };
+        ccAtk.dynOnExecute = function(ratio: Float): Void {
+            this.spr.get_anim().play(ccInf.execAnim, null, null);
+            ccAtk.playReleaseSfx(null, null, false, 0.0, null);
+        };
         ccAtk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, ccInf.power, null, this_);
         };
@@ -1714,35 +1717,23 @@ class HauntedArmor extends en.Mob {
     }
 
     public function awake(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var var31: (Void -> Float);
-        var var33: ((Float) -> Void);
         if (this.life <= 0) {
             return;
         }
         var fadeTime: Float = 0.1;
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.spr.color.w;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.spr.color.w = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = tw2.create_(var8, var10, null, 1.0, TType.TLinear, fadeTime * 1000.0);
-        var tw3: Tweenie = this.tw;
-        var var30: (Void -> Dynamic) = () -> this.fakeStatue.color.w;
-        if (var30 == null) {
-            var31 = null;
-        } else {
-            var31 = () -> cast(var30(), Float);
-        }
-        var var32: ((Dynamic) -> Void) = (_setV) -> this.fakeStatue.color.w = cast(_setV, Float);
-        var33 = var32;
-        _tween = tw3.create_(var31, var33, null, 0.0, TType.TLinear, fadeTime * 2.0 * 1000.0);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_HauntedArmor_Awake.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.spr.color.w;
+        }, function(_setV: Dynamic): Void {
+            this.spr.color.w = cast(_setV, Float);
+        }, null, 1.0, TType.TLinear, fadeTime * 1000.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.fakeStatue.color.w;
+        }, function(_setV: Dynamic): Void {
+            this.fakeStatue.color.w = cast(_setV, Float);
+        }, null, 0.0, TType.TLinear, fadeTime * 2.0 * 1000.0);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_HauntedArmor_Awake.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this.delayer.addS(null, () -> this.endAwake(), fadeTime);
     }
 

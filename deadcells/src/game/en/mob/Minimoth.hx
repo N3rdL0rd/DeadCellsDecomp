@@ -790,7 +790,9 @@ class Minimoth extends en.Mob {
         super.onTouchWall(wDir);
         if (this.cd.fastCheck.exists(595591168)) {
             this.stopRoll();
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_minimoth_wall_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_minimoth_wall_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
         }
     }
 

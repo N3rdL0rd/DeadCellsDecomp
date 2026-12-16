@@ -39,7 +39,7 @@ class ShootGridPattern implements hxbit.Serializable {
         if (this.wid < x || x < 0 || this.hei < y || y < 0) {
             return false;
         }
-        return this.grid[y * this.wid + x];
+        return cast(this.grid[y * this.wid + x], Bool);
     }
 
     public function getCLID(): Int {
@@ -1007,7 +1007,9 @@ class HandBase extends en.Mob {
                     get2.frames = 0.0;
                     cd2.fastCheck.remove(get2.k);
                 }
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_giant_stomp_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioTmp1 = this._level.lAudio;
+                var loaderTmp1 = hxd.Res.get_loader();
+                audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_giant_stomp_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
         }
         if (this._level.game.hasCinematic() || !this.giant.isReady()) {
@@ -1050,7 +1052,9 @@ class HandBase extends en.Mob {
         this.bump(0.0, -0.2, true);
         this.justGotKilled = true;
         this.stopMove();
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_giant_fist_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_giant_fist_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         return false;
     }
 

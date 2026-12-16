@@ -131,7 +131,9 @@ class Skull extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_deathmage_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        var e: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_deathmage_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
     }
 

@@ -2185,7 +2185,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this._level.game.isTraining()) {
             super.giveAchievements();
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_hand_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, cast 1, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_hand_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, cast 1, null, null);
         this._level.game.hero.noDamageDuringBossBattle = null;
         if (!this._level.game.get_isInSubMode()) {
             if (this._level == null) {
@@ -3667,7 +3669,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             1.0 - (var7 < 0.0 ? -var7 : var7) / cast(inf.props.distance, Float);
         }
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_char2.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/enm/stomp_char2.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
         this._level.viewport.shakeS(0.0, 0.3, 1.0);
         if (this._team == null) {
             e = null;
@@ -4708,7 +4712,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var804 = false;
                 }
                 if (var804) {
-                    this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+                    var audioTmp3 = this._level.lAudio;
+                    var loaderTmp3 = hxd.Res.get_loader();
+                    audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
                     var810 = this.shieldChargeCpt - 1;
                     this.shieldChargeCpt = var810;
                     if (var810 > 0) {
@@ -4732,7 +4738,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                             }
                         }
-                        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_hand_cccharge2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                        var audioTmp4 = this._level.lAudio;
+                        var loaderTmp4 = hxd.Res.get_loader();
+                        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_hand_cccharge2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         var870 = (this.dir * -1 >= 0 ? 1 : -1);
                         if (this.onDirChange != null && this.dir != var870) {
                             this.onDirChange(var870);

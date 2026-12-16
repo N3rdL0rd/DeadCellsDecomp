@@ -1834,7 +1834,9 @@ class AmazonTactic extends en.mob.AmazonBase {
                     hitDir = (var268 > 0.0 ? 1 : (var268 < 0.0 ? -1 : 0));
                     this._level.fx.pulleyExplosion((pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, 14063996, 16776960);
                     this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 50, hitDir);
-                    this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, null, null, null);
+                    var audioTmp1 = this._level.lAudio;
+                    var loaderTmp1 = hxd.Res.get_loader();
+                    audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, null, null, null);
                 }
             }
         }
@@ -3264,7 +3266,9 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public function scream(): Void {
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_t_yell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_amazon_t_yell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }
 
     public override function postUpdate(): Void {

@@ -1042,24 +1042,15 @@ class Medusa extends en.mob.Boss {
     }
 
     public function medusaLookEnd(): Void {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
         var _tween: Tween;
-        var var39: (Void -> Float);
-        var var41: ((Float) -> Void);
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gorgonLook");
         this.spr.get_anim().play("PetrificationToIdle", null, null);
         if (this.lookDarkness != null) {
-            var tw2: Tweenie = this.tw;
-            var var11: (Void -> Dynamic) = () -> this.lookDarkness.alpha;
-            if (var11 == null) {
-                var12 = null;
-            } else {
-                var12 = () -> cast(var11(), Float);
-            }
-            var var13: ((Dynamic) -> Void) = (_setV) -> this.lookDarkness.alpha = cast(_setV, Float);
-            var14 = var13;
-            _tween = tw2.create_(var12, var14, 0.5, 0.0, TType.TEaseIn, 300.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.lookDarkness.alpha;
+            }, function(_setV: Dynamic): Void {
+                this.lookDarkness.alpha = cast(_setV, Float);
+            }, 0.5, 0.0, TType.TEaseIn, 300.0);
             var darknessReduce: Tween = _tween;
             _tween.onEnd = function() {
         if (this.lookDarkness != null) {
@@ -1072,16 +1063,11 @@ class Medusa extends en.mob.Boss {
     };
         }
         if (this.sightCone != null) {
-            var tw3: Tweenie = this.tw;
-            var var38: (Void -> Dynamic) = () -> this.sightCone.alpha;
-            if (var38 == null) {
-                var39 = null;
-            } else {
-                var39 = () -> cast(var38(), Float);
-            }
-            var var40: ((Dynamic) -> Void) = (_setV) -> this.sightCone.alpha = cast(_setV, Float);
-            var41 = var40;
-            _tween = tw3.create_(var39, var41, 4.0, 0.0, TType.TEaseIn, 300.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.sightCone.alpha;
+            }, function(_setV: Dynamic): Void {
+                this.sightCone.alpha = cast(_setV, Float);
+            }, 4.0, 0.0, TType.TEaseIn, 300.0);
             var sightConeReduce: Tween = _tween;
             _tween.onUpdate = this.updateSightCone;
             _tween.onEnd = function() {

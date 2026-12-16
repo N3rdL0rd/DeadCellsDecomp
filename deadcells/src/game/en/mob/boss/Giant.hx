@@ -2618,7 +2618,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.addTag(19);
             var bu: en.bu.Stalactite = new en.bu.Stalactite(this, atk);
             bu.init();
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_giant_stalactite.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_giant_stalactite.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             bu.initOrigin(x, y);
             return;
         }
@@ -2742,8 +2744,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onScream(): Void {
         var cdInst: tool.Cooldown.CdInst;
-        var var29: (Void -> Float);
-        var var31: ((Float) -> Void);
         var cdInst2: tool.Cooldown.CdInst;
         super.onScream();
         this._level.viewport.shakeS(3.0, 3.0, 3.0);
@@ -2767,19 +2767,17 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_giant_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (!this._level.game.hasCinematic()) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            var var28: (Void -> Dynamic) = () -> viewport2.zoom;
-            if (var28 == null) {
-                var29 = null;
-            } else {
-                var29 = () -> cast(var28(), Float);
-            }
-            var var30: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var31 = var30;
-            tw2.create_(var29, var31, null, 1.1, null, 1500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic {
+                return viewport2.zoom;
+            }, function(var1: Dynamic): Void {
+                viewport2.set_zoom(cast(var1, Float));
+            }, null, 1.1, null, 1500.0).update(viewport2.updateSizes);
             var cd3: tool.Cooldown = this.cd;
             var var75: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1837105152);
@@ -3060,8 +3058,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function subColorBlink(s: HSprite, c: Int, pow_: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
-        var var18: (Void -> Float);
-        var var20: ((Float) -> Void);
         if (this.destroyed || s == null) {
             return;
         }
@@ -3069,16 +3065,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             s.set_colorMatrix(h3d.Matrix.I());
         }
         var blinkPow: Array<Null<Float>> = [pow_];
-        var tw2: Tweenie = this.tw;
-        var var17: (Void -> Dynamic) = () -> blinkPow[0];
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = () -> cast(var17(), Float);
-        }
-        var var19: ((Dynamic) -> Void) = (_setV) -> blinkPow[0] = _setV;
-        var20 = var19;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, 0.0, cast(t, Float) * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            return blinkPow[0];
+        }, function(_setV: Dynamic): Void {
+            blinkPow[0] = _setV;
+        }, null, 0.0, cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
         _tween.onUpdate = () -> {
         if (this.destroyed) {

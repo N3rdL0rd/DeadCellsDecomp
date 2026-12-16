@@ -147,7 +147,9 @@ class MariaCat extends en.Mob {
         key.init();
         key.dx = 0.15;
         key.dy = -0.3;
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
         var var60: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_CAT_MEOW", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var60, null, null, null);

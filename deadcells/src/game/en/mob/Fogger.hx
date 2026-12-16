@@ -29,7 +29,9 @@ class Fogger extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        var loop: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_fogger_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        var loop: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_fogger_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
         loop.holdWhile(this.isAlive, true, 0.25, null);
     }
 

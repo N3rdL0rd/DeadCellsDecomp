@@ -210,7 +210,9 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         this.hei = var26;
         this.initPaws(this.get_isGrownUp());
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_staphy_summon.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_staphy_summon.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public function initPaws(withClaw: Bool): Void {
@@ -469,7 +471,7 @@ class S_LilStaphy extends en.pet.PetMob {
             var arg0Cd: tool.Cooldown = this.cd;
             var var82: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(377487360);
-            if (get2 == null || var82 >= get2.frames) {
+            if (get2 == null || !(var82 < get2.frames)) {
                 if (var82 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -3022,20 +3024,13 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         super.onCooldownEnd(k, subIndex);
         if (k == "evolving") {
-            var tw2: Tweenie = this.tw;
-            var var7: (Void -> Dynamic) = () -> this.hei;
-            if (var7 == null) {
-                var8 = null;
-            } else {
-                var8 = () -> cast(var7(), Float);
-            }
-            var var9: ((Dynamic) -> Void) = (_setV) -> this.hei = cast(_setV, Float);
-            var10 = var9;
-            var _tween: Tween = tw2.create_(var8, var10, null, this.grownUpHeight, TType.TElasticEnd, 100.0);
+            var _tween: Tween = this.tw.create_(function(): Dynamic {
+                return this.hei;
+            }, function(_setV: Dynamic): Void {
+                this.hei = cast(_setV, Float);
+            }, null, this.grownUpHeight, TType.TElasticEnd, 100.0);
         }
     }
 
@@ -3351,7 +3346,9 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         var radius: Int = 15;
         this._level.fx.dispShockWave(super.get_headX(), super.get_headY(), radius * 24, null, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_staphy_evolve.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/active/active_staphy_evolve.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this._level.viewport.shakeS(0.5, 0.5, 0.2);
         if (this._team == null) {
             o = null;

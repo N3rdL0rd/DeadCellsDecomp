@@ -1338,7 +1338,9 @@ class ShopMimic extends en.Mob {
         }
         this.hookObj.launch(a, ang);
         this.lockAiS(2.0);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     };
         this.hookObj.onRetractComplete = function(hooked: Bool) {
         this.unlockAi();

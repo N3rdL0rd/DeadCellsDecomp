@@ -657,7 +657,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var35 = var34;
         tw2.create_(var33, var35, null, 0.85, null, cast 1000).update(viewport2.updateSizes);
         this.lockAiS(99999.0);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_berserk_lvluploop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(function(): Bool {
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_berserk_lvluploop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(function(): Bool {
         if (!this.destroyed) {
             return this.cd.fastCheck.exists(1761607680);
         }
@@ -895,7 +897,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.hook.launch(a, ang);
         this.lockAiS(1.0);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         return;
     };
         this.hook.onRetractStart = function() {
@@ -1644,8 +1648,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function endLevelUp(): Void {
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
         this.shootCircleShuriken();
         var cd2: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1761607680);
@@ -1659,15 +1661,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpRadiusAttk.playReleaseSfx(null, null, false, 0.0, null);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var20: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> cast(var20(), Float);
-        }
-        var var22: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var23 = var22;
-        tw2.create_(var21, var23, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic {
+            return viewport2.zoom;
+        }, function(var1: Dynamic): Void {
+            viewport2.set_zoom(cast(var1, Float));
+        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         super.setAffectResist(8, this.resistStun);
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("castIdle", null, null);
@@ -3121,7 +3119,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         super.onDie();
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_berserk_die.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp3 = this._level.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/enm/enm_berserk_die.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         if (!this._level.game.isTraining()) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
                 e.open();
@@ -5506,20 +5506,14 @@ private class RadiusSword {
     }
 
     public function show(baseRadius: Float): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         this.baseRadius = baseRadius;
         this.radius = baseRadius;
         var beTw: Tweenie = this.be.tw;
-        var var7: (Void -> Dynamic) = () -> this.spr.alpha;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = Tweenie.inlineL357(beTw, var8, var10, null, 1.0, 100.0);
+        var _tween: Tween = Tweenie.inlineL357(beTw, function(): Dynamic {
+            return this.spr.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.spr.alpha = cast(_setV, Float);
+        }, null, 1.0, 100.0);
         this.isHidden = false;
         this.speedAng = this.defaultSpeedAng;
         this.ang = this.idx * (6.28 / this.max);

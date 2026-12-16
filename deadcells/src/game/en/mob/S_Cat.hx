@@ -100,7 +100,9 @@ class S_Cat extends en.pet.PetMob {
             this.radius *= this.statusMultiplier;
         }
         super.init();
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_cat_spawn.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/weapon/purpleDLC_cat_spawn.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         en.mob.S_Cat.heroHasCatAttached = this.attached;
     }
 
@@ -261,7 +263,9 @@ class S_Cat extends en.pet.PetMob {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function getDepopSound(): hxd.res.Sound {
@@ -703,7 +707,9 @@ class S_Cat extends en.pet.PetMob {
             var24 = true;
         }
         if (!var24 && this.canAttach() && !en.mob.S_Cat.heroHasCatAttached) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_cat_onShoulders.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioTmp3 = this._level.lAudio;
+            var loaderTmp3 = hxd.Res.get_loader();
+            audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/weapon/purpleDLC_cat_onShoulders.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this.attached = true;
             en.mob.S_Cat.heroHasCatAttached = true;
             this.trackParent();
@@ -2960,7 +2966,9 @@ class S_Cat extends en.pet.PetMob {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp4 = this._level.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function getCLID(): Int {

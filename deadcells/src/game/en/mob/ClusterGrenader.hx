@@ -1098,7 +1098,9 @@ class ClusterGrenader extends en.Mob {
             }
             if (r >= var328 && g.cy < e2.cy) {
                 e2.kill();
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var audioTmp1 = this._level.lAudio;
+                var loaderTmp1 = hxd.Res.get_loader();
+                audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             }
         }
     }

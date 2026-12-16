@@ -1189,7 +1189,9 @@ class AxeStatue extends en.Mob {
         var get3: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
         if (this.life <= 0) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_statue_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_statue_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         } else {
             var dotCd: Float = 0.25;
             var var44: Int = Type.enumIndex(a.dmgType);

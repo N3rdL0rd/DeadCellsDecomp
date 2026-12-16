@@ -597,7 +597,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
             }
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var cd3: tool.Cooldown = this.cd;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1719664640);
         if (get3 != null) {
@@ -2169,7 +2171,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }
 
     public function scream(): Void {
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_b_yell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_amazon_b_yell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }
 
     public override function onLeaveMap(): Void {

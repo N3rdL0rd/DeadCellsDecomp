@@ -59,7 +59,9 @@ class Defender extends en.Mob {
     public override function init(): Void {
         this.runInfos = super.getOldSkillInfos("run");
         super.init();
-        var activeLoop: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_shielder_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        var activeLoop: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_shielder_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         activeLoop.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var target: Float = (this.shieldingSomeone ? 1.0 : 0.0);
         chan.set_volume(chan.volume + (target - chan.volume) * 0.1);

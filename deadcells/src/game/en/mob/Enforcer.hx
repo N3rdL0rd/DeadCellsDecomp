@@ -1385,7 +1385,9 @@ class Enforcer extends en.Mob {
                 var27 = false;
             }
             if (var27) {
-                this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_enforcer_shield_break.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+                var audioTmp1 = this._level.lAudio;
+                var loaderTmp1 = hxd.Res.get_loader();
+                audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_enforcer_shield_break.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
                 var100 = 0.1;
                 if (var100 == null) {
                     var100 = 0.35;

@@ -143,7 +143,9 @@ class TickWall extends en.inter.ForceField {
         super.applyCollisions();
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         if (cast(feedbacks, Bool)) {
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_mamatick_side_charge.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_mamatick_side_charge.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         }
         this.show();
     }

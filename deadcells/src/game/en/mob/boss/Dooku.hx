@@ -606,8 +606,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         var cdInst: tool.Cooldown.CdInst;
-        var var19: (Void -> Float);
-        var var21: ((Float) -> Void);
         var cdInst2: tool.Cooldown.CdInst;
         var var143: Float;
         var var145: Float;
@@ -635,16 +633,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         super.tryToPreventDeath(a, prevLife);
-        var tw2: Tweenie = this.tw;
-        var var18: (Void -> Dynamic) = () -> this.spr.alpha;
-        if (var18 == null) {
-            var19 = null;
-        } else {
-            var19 = () -> cast(var18(), Float);
-        }
-        var var20: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-        var21 = var20;
-        tw2.terminate_(var19, var21, false);
+        this.tw.terminate_(function(): Dynamic {
+            return this.spr.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.spr.alpha = cast(_setV, Float);
+        }, false);
         this.life = 1;
         this._level.viewport.track(this, null);
         if (this.manager != null) {
@@ -1907,8 +1900,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
-        var var23: (Void -> Float);
-        var var25: ((Float) -> Void);
         super.onAffectChange(x, isActive);
         if (x == 8 || x == 15 || x == 23) {
             var propsCount: Null<Int> = this.shootAngInf.props.count;
@@ -1922,16 +1913,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.grabbedHero.setDepth(Const.DP_ROOM_MAIN_HERO);
                 this.grabbedHero = null;
             }
-            var tw2: Tweenie = this.tw;
-            var var22: (Void -> Dynamic) = () -> this.spr.alpha;
-            if (var22 == null) {
-                var23 = null;
-            } else {
-                var23 = () -> cast(var22(), Float);
-            }
-            var var24: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-            var25 = var24;
-            tw2.terminate_(var23, var25, false);
+            this.tw.terminate_(function(): Dynamic {
+                return this.spr.alpha;
+            }, function(_setV: Dynamic): Void {
+                this.spr.alpha = cast(_setV, Float);
+            }, false);
             var waitTime: Float = 0.5;
             if (this.bossLevel >= 3) {
                 waitTime *= 0.8;
@@ -2625,18 +2611,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function destroy(): Void {
-        var var4: (Void -> Float);
-        var var6: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.spr.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-        var6 = var5;
-        tw2.terminate_(var4, var6, false);
+        this.tw.terminate_(function(): Dynamic {
+            return this.spr.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.spr.alpha = cast(_setV, Float);
+        }, false);
         if (this.grabFxAlpha != null) {
             this.grabFxAlpha.endWithoutCallbacks();
         }

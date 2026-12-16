@@ -950,8 +950,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.CdInst;
         var var45: (Void -> Float);
         var var47: ((Float) -> Void);
-        var var195: (Void -> Float);
-        var var197: ((Float) -> Void);
         var cdInst2: tool.Cooldown.CdInst;
         this.soulUltimate.playReleaseSfx(null, null, false, 0.0, null);
         this.currentAction = en.mob.boss.death.DeathAction.None;
@@ -1014,15 +1012,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         Boot.ME.slowMoTweenie(0.0, 0.1, 0.5, 0.1, TType.TEaseOut, TType.TEaseIn);
         this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         var tw3: Tweenie = this._level.tw;
-        var var194: (Void -> Dynamic) = () -> this._level.scroller.lightningAmount;
-        if (var194 == null) {
-            var195 = null;
-        } else {
-            var195 = () -> cast(var194(), Float);
-        }
-        var var196: ((Dynamic) -> Void) = (_setV) -> this._level.scroller.lightningAmount = cast(_setV, Float);
-        var197 = var196;
-        var _tween: Tween = Tweenie.inlineL357(tw3, var195, var197, cast 1, 0.0, 600.0);
+        var _tween: Tween = Tweenie.inlineL357(tw3, function(): Dynamic {
+            return this._level.scroller.lightningAmount;
+        }, function(_setV: Dynamic): Void {
+            this._level.scroller.lightningAmount = cast(_setV, Float);
+        }, cast 1, 0.0, 600.0);
         HUD.ME.show(null);
         for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
             pet.depop();
@@ -1096,7 +1090,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
-        if (get2 == null || var18 >= get2.frames) {
+        if (get2 == null || !(var18 < get2.frames)) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1118,9 +1112,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function lockAiAdaptedS(sec: Float): Void {
         var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(this.adaptLockDuration(sec) * this.cd.baseFps * 1000.0) / 1000.0;
+        var var19: Float = Math.ffloor(this.adaptLockDuration(sec) * cd2.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
-        if (get2 == null || var19 >= get2.frames) {
+        if (get2 == null || !(var19 < get2.frames)) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1755,7 +1749,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.viewport.shakeS(0.0, 1.0, 3.0);
         this._level.fx.scream(super.get_headX() + 20 * this.dir, super.get_headY() + 35.0, this.dir, 1.2, 8);
         this.spr.get_anim().play("scream", null, null);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/purpleDLC_Death_interphaseScream.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/purpleDLC_Death_interphaseScream.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var var55: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1602224128);
@@ -2288,8 +2284,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
-        var var28: (Void -> Float);
-        var var30: ((Float) -> Void);
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
         }
@@ -2298,15 +2292,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         Boot.ME.slowMo(1.5, 0.35, true, false);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var27: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var27 == null) {
-            var28 = null;
-        } else {
-            var28 = () -> cast(var27(), Float);
-        }
-        var var29: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var30 = var29;
-        tw2.create_(var28, var30, null, 1.0, null, 4000.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic {
+            return viewport2.zoom;
+        }, function(var1: Dynamic): Void {
+            viewport2.set_zoom(cast(var1, Float));
+        }, null, 1.0, null, 4000.0).update(viewport2.updateSizes);
         this._level.game.delayer.addS(null, function() {
         if (this._level.viewport.tracked != this._level.game.hero) {
             this._level.viewport.track(this._level.game.hero, null);
@@ -2315,7 +2305,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
             e.openAndUnlock();
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
         super.giveAchievements();
     }
 
@@ -2923,7 +2915,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gameHero3.dir = var137;
         this.startHeroChoke();
         super.unlockAi();
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), this._level.game.hero, null, null, null);
+        var audioTmp3 = this._level.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), this._level.game.hero, null, null, null);
         return true;
     }
 

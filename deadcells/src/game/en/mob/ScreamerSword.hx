@@ -33,22 +33,15 @@ class ScreamerSword extends Entity {
     }
 
     public function prepare(xp: Float): Void {
-        var var11: (Void -> Float);
-        var var13: ((Float) -> Void);
         var cdInst: tool.Cooldown.CdInst;
         this.cy = this.scr.cy;
         this.yr = this.scr.yr;
         super.setPosPixel(xp, (this.cy + this.yr) * 24.0);
-        var tw2: Tweenie = this.tw;
-        var var10: (Void -> Dynamic) = () -> this.sprScaleY;
-        if (var10 == null) {
-            var11 = null;
-        } else {
-            var11 = () -> cast(var10(), Float);
-        }
-        var var12: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
-        var13 = var12;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var11, var13, null, 1.0, cast(this.inf.props.duration, Float) * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            return this.sprScaleY;
+        }, function(_setV: Dynamic): Void {
+            this.sprScaleY = cast(_setV, Float);
+        }, null, 1.0, cast(this.inf.props.duration, Float) * 1000.0);
         var t: Tween = _tween;
         _tween.onUpdate = () -> this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0;
         var cd2: tool.Cooldown = this.cd;
@@ -84,21 +77,14 @@ class ScreamerSword extends Entity {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
         var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, idx);
         if (k == "goBackIn") {
-            var tw2: Tweenie = this.tw;
-            var var8: (Void -> Dynamic) = () -> this.sprScaleY;
-            if (var8 == null) {
-                var9 = null;
-            } else {
-                var9 = () -> cast(var8(), Float);
-            }
-            var var10: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
-            var11 = var10;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, cast(this.inf.props.duration, Float) * 1000.0);
+            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                return this.sprScaleY;
+            }, function(_setV: Dynamic): Void {
+                this.sprScaleY = cast(_setV, Float);
+            }, null, 0.0, cast(this.inf.props.duration, Float) * 1000.0);
             var t: Tween = _tween;
             _tween.onUpdate = () -> this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0;
             var cd2: tool.Cooldown = this.cd;

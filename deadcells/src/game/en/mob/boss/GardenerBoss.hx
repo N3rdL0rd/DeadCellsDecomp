@@ -708,7 +708,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_hoe_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_gardener_hoe_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this._level.fx.stoneExplosion((this.cx + 3 * this.dir) * 24, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
     };
         this.atkHoe.dynOnChargeComplete = function() {
@@ -877,7 +879,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_pitchfork.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/enm/enm_gardener_pitchfork.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkPitchFork.dynOnChargeComplete = () -> {
@@ -984,7 +988,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_sickleAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp3 = this._level.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/enm/enm_gardener_sickleAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle.dynOnAttackAnim = () -> {
@@ -995,7 +1001,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
         this.sickleThrow(false);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp4 = this._level.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle.dynOnChargeComplete = function(): Void { atkSickle.playReleaseSfx(null, null, false, 0.0, null); };
@@ -1088,7 +1096,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_sickleAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp5 = this._level.lAudio;
+        var loaderTmp5 = hxd.Res.get_loader();
+        audioTmp5.playEventAt((cast loaderTmp5.loadCache("sfx/enm/enm_gardener_sickleAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle1.dynOnAttackAnim = () -> {
@@ -1099,7 +1109,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.sickleThrow(true);
         this.spr.get_anim().onEnd(this.endAirSickle);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp6 = this._level.lAudio;
+        var loaderTmp6 = hxd.Res.get_loader();
+        audioTmp6.playEventAt((cast loaderTmp6.loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle1.dynOnChargeComplete = function(): Void { atkSickle1.playReleaseSfx(null, null, false, 0.0, null); };
@@ -1219,7 +1231,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_shovelAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp7 = this._level.lAudio;
+        var loaderTmp7 = hxd.Res.get_loader();
+        audioTmp7.playEventAt((cast loaderTmp7.loadCache("sfx/enm/enm_gardener_shovelAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkShovel.dynOnAttackAnim = () -> {
@@ -1346,7 +1360,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, var8, null, inf);
         if (a.isSuccess() && Std.is(inf, en.Hero)) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_shovel_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp8 = this._level.lAudio;
+            var loaderTmp8 = hxd.Res.get_loader();
+            audioTmp8.playEventAt((cast loaderTmp8.loadCache("sfx/weapon/weapon_shovel_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
         return;
     };
@@ -1559,7 +1575,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         this.spr.get_anim().onEnd(this.vineEnd);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_ligaments.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp9 = this._level.lAudio;
+        var loaderTmp9 = hxd.Res.get_loader();
+        audioTmp9.playEventAt((cast loaderTmp9.loadCache("sfx/enm/enm_gardener_ligaments.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkVine.dynOnChargeComplete = () -> {
@@ -2183,7 +2201,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     }
                 }
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_shout.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+                var audioTmp10 = this._level.lAudio;
+                var loaderTmp10 = hxd.Res.get_loader();
+                audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/enm/enm_gardener_shout.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
                 var gameHero: en.Hero = this._level.game.hero;
                 if (gameHero == null) {
                     var251 = this.dir;
@@ -2240,7 +2260,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cd10.fastCheck.remove(get10.k);
                 }
             case "throwSpores":
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwtorch_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioTmp11 = this._level.lAudio;
+                var loaderTmp11 = hxd.Res.get_loader();
+                audioTmp11.playEventAt((cast loaderTmp11.loadCache("sfx/weapon/weapon_throwtorch_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this.createSpores();
                 var i: Int = 0;
                 var var324: Int = 5 + Std.random(6);
@@ -2268,7 +2290,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.spr.get_anim().play("introAngryLoop", null, null).loop(null);
                 Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_hoe_charge.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
             case "wateringAnticipation":
-                var e: Event = this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_wateringCan.wav", hxd.res.Sound) : hxd.res.Sound), 0.08, null, null);
+                var audioTmp12 = this._level.lAudio;
+                var loaderTmp12 = hxd.Res.get_loader();
+                var e: Event = audioTmp12.playEvent((cast loaderTmp12.loadCache("sfx/enm/enm_gardener_wateringCan.wav", hxd.res.Sound) : hxd.res.Sound), 0.08, null, null);
                 e.holdWhile(function(): Bool {
         var var3: LevelMap;
         var var25: LevelMap;
@@ -3425,7 +3449,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var255 = false;
         }
         if (var255) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_run.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp13 = this._level.lAudio;
+            var loaderTmp13 = hxd.Res.get_loader();
+            audioTmp13.playEventAt((cast loaderTmp13.loadCache("sfx/enm/enm_gardener_run.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
         if (this._level == null) {
             var68 = null;
@@ -3482,10 +3508,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function initMushroomSide(): Void {
         var var9: LevelMap;
-        var var19: (Void -> Float);
-        var var21: ((Float) -> Void);
-        var var46: (Void -> Float);
-        var var48: ((Float) -> Void);
         var roomSide: Int = 0;
         var plantCx: Int = 0;
         if (this.leftCarn == false) {
@@ -3511,26 +3533,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.mushesSide.push(mush);
         mush.sprScaleX = 0.0;
         mush.sprScaleY = 0.0;
-        var tw2: Tweenie = this.tw;
-        var var18: (Void -> Dynamic) = () -> mush.sprScaleX;
-        if (var18 == null) {
-            var19 = null;
-        } else {
-            var19 = () -> cast(var18(), Float);
-        }
-        var var20: ((Dynamic) -> Void) = (_setV) -> mush.sprScaleX = cast(_setV, Float);
-        var21 = var20;
-        var _tween: Tween = tw2.create_(var19, var21, null, 1.0 * roomSide, TType.TElasticEnd, 400.0);
-        var tw3: Tweenie = this.tw;
-        var var45: (Void -> Dynamic) = () -> mush.sprScaleY;
-        if (var45 == null) {
-            var46 = null;
-        } else {
-            var46 = () -> cast(var45(), Float);
-        }
-        var var47: ((Dynamic) -> Void) = (_setV) -> mush.sprScaleY = cast(_setV, Float);
-        var48 = var47;
-        _tween = tw3.create_(var46, var48, null, 1.0, TType.TElasticEnd, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return mush.sprScaleX;
+        }, function(_setV: Dynamic): Void {
+            mush.sprScaleX = cast(_setV, Float);
+        }, null, 1.0 * roomSide, TType.TElasticEnd, 400.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return mush.sprScaleY;
+        }, function(_setV: Dynamic): Void {
+            mush.sprScaleY = cast(_setV, Float);
+        }, null, 1.0, TType.TElasticEnd, 400.0);
         this.nbHoe++;
         if (this.leftCarn == false) {
             this.leftCarn = true;
@@ -3608,18 +3620,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function attackOnLigaments(): Void {
         var side: Int;
         var var34: Float;
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
         var _tween: Tween;
         var var46: Float;
-        var var58: (Void -> Float);
-        var var60: ((Float) -> Void);
         var var73: Float;
-        var var83: (Void -> Float);
-        var var85: ((Float) -> Void);
         var var95: Float;
-        var var107: (Void -> Float);
-        var var109: ((Float) -> Void);
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
             side = this.dir;
@@ -3632,36 +3636,26 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var34 = (this.cx + this.xr) * 24.0;
             }
-            var tw2: Tweenie = this.tw;
-            var var14: (Void -> Dynamic) = () -> this.tw_roomLeftPointX;
-            if (var14 == null) {
-                var15 = null;
-            } else {
-                var15 = () -> cast(var14(), Float);
-            }
-            var var16: ((Dynamic) -> Void) = (_setV) -> this.tw_roomLeftPointX = cast(_setV, Int);
-            var17 = var16;
             var var41: Int = Std.int(var34 - 15.0);
             var var19: TType = TType.TEaseOut;
-            _tween = tw2.create_(var15, var17, null, var41, var19, 300.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.tw_roomLeftPointX;
+            }, function(_setV: Dynamic): Void {
+                this.tw_roomLeftPointX = cast(_setV, Int);
+            }, null, var41, var19, 300.0);
             if (this.spr != null) {
                 var46 = this.spr.y;
             } else {
                 var46 = (this.cy + this.yr) * 24.0;
             }
             var var55: Float = var46 - this.hei / 4.0;
-            var tw3: Tweenie = this.tw;
-            var var57: (Void -> Dynamic) = () -> this.tw_roomTopLeftPointY;
-            if (var57 == null) {
-                var58 = null;
-            } else {
-                var58 = () -> cast(var57(), Float);
-            }
-            var var59: ((Dynamic) -> Void) = (_setV) -> this.tw_roomTopLeftPointY = cast(_setV, Int);
-            var60 = var59;
             var var62: Int = Std.int(var55);
             var var64: TType = TType.TEaseOut;
-            _tween = tw3.create_(var58, var60, null, var62, var64, 300.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.tw_roomTopLeftPointY;
+            }, function(_setV: Dynamic): Void {
+                this.tw_roomTopLeftPointY = cast(_setV, Int);
+            }, null, var62, var64, 300.0);
             _tween.end(__anon_29505);
             this.upLigamentFromSource = true;
             if (this.rightLigamentAttacked || this.leftLigamentAttacked) {
@@ -3674,36 +3668,26 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var73 = (this.cx + this.xr) * 24.0;
             }
-            var tw4: Tweenie = this.tw;
-            var var82: (Void -> Dynamic) = () -> this.tw_roomRightPointX;
-            if (var82 == null) {
-                var83 = null;
-            } else {
-                var83 = () -> cast(var82(), Float);
-            }
-            var var84: ((Dynamic) -> Void) = (_setV) -> this.tw_roomRightPointX = cast(_setV, Int);
-            var85 = var84;
             var var87: Int = Std.int(var73 + 15.0);
             var var89: TType = TType.TEaseOut;
-            _tween = tw4.create_(var83, var85, null, var87, var89, 300.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.tw_roomRightPointX;
+            }, function(_setV: Dynamic): Void {
+                this.tw_roomRightPointX = cast(_setV, Int);
+            }, null, var87, var89, 300.0);
             if (this.spr != null) {
                 var95 = this.spr.y;
             } else {
                 var95 = (this.cy + this.yr) * 24.0;
             }
             var var104: Float = var95 - this.hei / 4.0;
-            var tw5: Tweenie = this.tw;
-            var var106: (Void -> Dynamic) = () -> this.tw_roomTopRightPointY;
-            if (var106 == null) {
-                var107 = null;
-            } else {
-                var107 = () -> cast(var106(), Float);
-            }
-            var var108: ((Dynamic) -> Void) = (_setV) -> this.tw_roomTopRightPointY = cast(_setV, Int);
-            var109 = var108;
             var var111: Int = Std.int(var104);
             var var113: TType = TType.TEaseOut;
-            _tween = tw5.create_(var107, var109, null, var111, var113, 300.0);
+            _tween = this.tw.create_(function(): Dynamic {
+                return this.tw_roomTopRightPointY;
+            }, function(_setV: Dynamic): Void {
+                this.tw_roomTopRightPointY = cast(_setV, Int);
+            }, null, var111, var113, 300.0);
             _tween.end(__anon_29510);
             this.upLigamentFromSource = true;
             if (this.rightLigamentAttacked || this.leftLigamentAttacked) {
@@ -3715,17 +3699,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function removeLigaments(): Void {
         var var32: Float;
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
         var var43: Float;
-        var var53: (Void -> Float);
-        var var55: ((Float) -> Void);
         var var65: Float;
-        var var77: (Void -> Float);
-        var var79: ((Float) -> Void);
         var var89: Float;
-        var var101: (Void -> Float);
-        var var103: ((Float) -> Void);
         this.isLigamentRemoval = true;
         this.rightLigamentAttacked = true;
         this.leftLigamentAttacked = true;
@@ -3741,71 +3717,51 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var32 = (this.cx + this.xr) * 24.0;
         }
-        var tw2: Tweenie = this.tw;
-        var var14: (Void -> Dynamic) = () -> this.tw_roomLeftPointX;
-        if (var14 == null) {
-            var15 = null;
-        } else {
-            var15 = () -> cast(var14(), Float);
-        }
-        var var16: ((Dynamic) -> Void) = (_setV) -> this.tw_roomLeftPointX = cast(_setV, Int);
-        var17 = var16;
         var var39: Int = Std.int(var32 - 15.0);
         var var19: TType = TType.TEaseOut;
-        var _tween: Tween = tw2.create_(var15, var17, null, var39, var19, 200.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomLeftPointX;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomLeftPointX = cast(_setV, Int);
+        }, null, var39, var19, 200.0);
         if (this.spr != null) {
             var43 = this.spr.x;
         } else {
             var43 = (this.cx + this.xr) * 24.0;
         }
-        var tw3: Tweenie = this.tw;
-        var var52: (Void -> Dynamic) = () -> this.tw_roomRightPointX;
-        if (var52 == null) {
-            var53 = null;
-        } else {
-            var53 = () -> cast(var52(), Float);
-        }
-        var var54: ((Dynamic) -> Void) = (_setV) -> this.tw_roomRightPointX = cast(_setV, Int);
-        var55 = var54;
         var var57: Int = Std.int(var43 + 15.0);
         var var59: TType = TType.TEaseOut;
-        _tween = tw3.create_(var53, var55, null, var57, var59, 200.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomRightPointX;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomRightPointX = cast(_setV, Int);
+        }, null, var57, var59, 200.0);
         if (this.spr != null) {
             var65 = this.spr.y;
         } else {
             var65 = (this.cy + this.yr) * 24.0;
         }
         var var74: Float = var65 - this.hei / 4.0;
-        var tw4: Tweenie = this.tw;
-        var var76: (Void -> Dynamic) = () -> this.tw_roomTopLeftPointY;
-        if (var76 == null) {
-            var77 = null;
-        } else {
-            var77 = () -> cast(var76(), Float);
-        }
-        var var78: ((Dynamic) -> Void) = (_setV) -> this.tw_roomTopLeftPointY = cast(_setV, Int);
-        var79 = var78;
         var var81: Int = Std.int(var74);
         var var83: TType = TType.TEaseOut;
-        _tween = tw4.create_(var77, var79, null, var81, var83, 200.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomTopLeftPointY;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomTopLeftPointY = cast(_setV, Int);
+        }, null, var81, var83, 200.0);
         if (this.spr != null) {
             var89 = this.spr.y;
         } else {
             var89 = (this.cy + this.yr) * 24.0;
         }
         var var98: Float = var89 - this.hei / 4.0;
-        var tw5: Tweenie = this.tw;
-        var var100: (Void -> Dynamic) = () -> this.tw_roomTopRightPointY;
-        if (var100 == null) {
-            var101 = null;
-        } else {
-            var101 = () -> cast(var100(), Float);
-        }
-        var var102: ((Dynamic) -> Void) = (_setV) -> this.tw_roomTopRightPointY = cast(_setV, Int);
-        var103 = var102;
         var var105: Int = Std.int(var98);
         var var107: TType = TType.TEaseOut;
-        _tween = tw5.create_(var101, var103, null, var105, var107, 200.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomTopRightPointY;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomTopRightPointY = cast(_setV, Int);
+        }, null, var105, var107, 200.0);
         _tween.end(() -> this.removeLigament_exe());
     }
 
@@ -3895,14 +3851,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var88: Float;
         var var98: Float;
         var var108: Float;
-        var var20: (Void -> Float);
-        var var22: ((Float) -> Void);
-        var var120: (Void -> Float);
-        var var122: ((Float) -> Void);
-        var var132: (Void -> Float);
-        var var134: ((Float) -> Void);
-        var var144: (Void -> Float);
-        var var146: ((Float) -> Void);
         var e: tool.BrambleLigament;
         var e1: tool.BrambleLigament;
         var e11: tool.BrambleLigament;
@@ -3949,46 +3897,26 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var108 = (this.cy + this.yr) * 24.0;
         }
         this.tw_roomTopRightPointY = Std.int(var108 - this.hei);
-        var tw2: Tweenie = this.tw;
-        var var19: (Void -> Dynamic) = () -> this.tw_roomLeftPointX;
-        if (var19 == null) {
-            var20 = null;
-        } else {
-            var20 = () -> cast(var19(), Float);
-        }
-        var var21: ((Dynamic) -> Void) = (_setV) -> this.tw_roomLeftPointX = cast(_setV, Int);
-        var22 = var21;
-        var _tween: Tween = tw2.create_(var20, var22, null, this.roomLeftPointX, TType.TEaseOut, 400.0);
-        var tw3: Tweenie = this.tw;
-        var var119: (Void -> Dynamic) = () -> this.tw_roomRightPointX;
-        if (var119 == null) {
-            var120 = null;
-        } else {
-            var120 = () -> cast(var119(), Float);
-        }
-        var var121: ((Dynamic) -> Void) = (_setV) -> this.tw_roomRightPointX = cast(_setV, Int);
-        var122 = var121;
-        _tween = tw3.create_(var120, var122, null, this.roomRightPointX, TType.TEaseOut, 400.0);
-        var tw4: Tweenie = this.tw;
-        var var131: (Void -> Dynamic) = () -> this.tw_roomTopLeftPointY;
-        if (var131 == null) {
-            var132 = null;
-        } else {
-            var132 = () -> cast(var131(), Float);
-        }
-        var var133: ((Dynamic) -> Void) = (_setV) -> this.tw_roomTopLeftPointY = cast(_setV, Int);
-        var134 = var133;
-        _tween = tw4.create_(var132, var134, null, this.roomTopPointY, TType.TEaseOut, 400.0);
-        var tw5: Tweenie = this.tw;
-        var var143: (Void -> Dynamic) = () -> this.tw_roomTopRightPointY;
-        if (var143 == null) {
-            var144 = null;
-        } else {
-            var144 = () -> cast(var143(), Float);
-        }
-        var var145: ((Dynamic) -> Void) = (_setV) -> this.tw_roomTopRightPointY = cast(_setV, Int);
-        var146 = var145;
-        _tween = tw5.create_(var144, var146, null, this.roomTopPointY, TType.TEaseOut, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomLeftPointX;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomLeftPointX = cast(_setV, Int);
+        }, null, this.roomLeftPointX, TType.TEaseOut, 400.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomRightPointX;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomRightPointX = cast(_setV, Int);
+        }, null, this.roomRightPointX, TType.TEaseOut, 400.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomTopLeftPointY;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomTopLeftPointY = cast(_setV, Int);
+        }, null, this.roomTopPointY, TType.TEaseOut, 400.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.tw_roomTopRightPointY;
+        }, function(_setV: Dynamic): Void {
+            this.tw_roomTopRightPointY = cast(_setV, Int);
+        }, null, this.roomTopPointY, TType.TEaseOut, 400.0);
         if (this.ligamentsLeft1 == null) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             if (assetsGameElements.pages.length > 1) {
@@ -4483,7 +4411,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         get4.frames = 0.0;
                         cd4.fastCheck.remove(get4.k);
                     }
-                    this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    var audioTmp14 = this._level.lAudio;
+                    var loaderTmp14 = hxd.Res.get_loader();
+                    audioTmp14.playEventAt((cast loaderTmp14.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     this.spr.get_anim().play("stompLand", null, null).stopOnLastFrame();
                     this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, null, null);
                     this.onCeiling = false;
@@ -4552,7 +4482,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onCeiling = false;
             this.onCeilingPitchFork = false;
             this.nextStep(null);
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_stomp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp15 = this._level.lAudio;
+            var loaderTmp15 = hxd.Res.get_loader();
+            audioTmp15.playEventAt((cast loaderTmp15.loadCache("sfx/enm/enm_gardener_stomp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             return;
         }
         this.bump(this.dir * -1 * 3.5, 0.0, null);
@@ -4769,36 +4701,24 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function toggleVisibility(zoom: Bool = true): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
-        var var26: (Void -> Float);
-        var var28: ((Float) -> Void);
         if (!zoom) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            var var8: (Void -> Dynamic) = () -> viewport2.zoom;
-            if (var8 == null) {
-                var9 = null;
-            } else {
-                var9 = () -> cast(var8(), Float);
-            }
-            var var10: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var11 = var10;
-            tw2.create_(var9, var11, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic {
+                return viewport2.zoom;
+            }, function(var1: Dynamic): Void {
+                viewport2.set_zoom(cast(var1, Float));
+            }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
             this.extraOffsetY = 0;
         } else {
             var viewport3: Viewport = this._level.viewport;
             var defaultZoom2: Float = this.defaultZoom;
             var tw3: Tweenie = viewport3.tw;
-            var var25: (Void -> Dynamic) = () -> viewport3.zoom;
-            if (var25 == null) {
-                var26 = null;
-            } else {
-                var26 = () -> cast(var25(), Float);
-            }
-            var var27: ((Dynamic) -> Void) = (var1) -> viewport3.set_zoom(cast(var1, Float));
-            var28 = var27;
-            tw3.create_(var26, var28, null, defaultZoom2, null, 500.0).update(viewport3.updateSizes);
+            tw3.create_(function(): Dynamic {
+                return viewport3.zoom;
+            }, function(var1: Dynamic): Void {
+                viewport3.set_zoom(cast(var1, Float));
+            }, null, defaultZoom2, null, 500.0).update(viewport3.updateSizes);
             this.extraOffsetY = 100;
         }
     }
@@ -5277,10 +5197,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function createMushMob(): Void {
-        var var17: (Void -> Float);
-        var var19: ((Float) -> Void);
-        var var44: (Void -> Float);
-        var var46: ((Float) -> Void);
         var e: en.Mob = null;
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnPitcher && this.nbPitchFork == 1) {
             e = this.createAlly("Pitcher", "", false);
@@ -5294,26 +5210,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e.sprScaleX = 0.0;
             e.sprScaleY = 0.0;
         }
-        var tw2: Tweenie = this.tw;
-        var var16: (Void -> Dynamic) = () -> e.sprScaleX;
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = (_setV) -> e.sprScaleX = cast(_setV, Float);
-        var19 = var18;
-        var _tween: Tween = tw2.create_(var17, var19, null, 1.0, TType.TElasticEnd, 400.0);
-        var tw3: Tweenie = this.tw;
-        var var43: (Void -> Dynamic) = () -> e.sprScaleY;
-        if (var43 == null) {
-            var44 = null;
-        } else {
-            var44 = () -> cast(var43(), Float);
-        }
-        var var45: ((Dynamic) -> Void) = (_setV) -> e.sprScaleY = cast(_setV, Float);
-        var46 = var45;
-        _tween = tw3.create_(var44, var46, null, 1.0, TType.TElasticEnd, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return e.sprScaleX;
+        }, function(_setV: Dynamic): Void {
+            e.sprScaleX = cast(_setV, Float);
+        }, null, 1.0, TType.TElasticEnd, 400.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return e.sprScaleY;
+        }, function(_setV: Dynamic): Void {
+            e.sprScaleY = cast(_setV, Float);
+        }, null, 1.0, TType.TElasticEnd, 400.0);
         this._level.fx.chargeSemiCircle(e.cx, e.cy, 1.0, 1.0, 11218261);
     }
 
@@ -6524,7 +6430,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (!var30) {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_burry.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioTmp16 = this._level.lAudio;
+                var loaderTmp16 = hxd.Res.get_loader();
+                audioTmp16.playEventAt((cast loaderTmp16.loadCache("sfx/enm/enm_gardener_burry.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(2034237440);
             if (get4 == null) {
@@ -6563,7 +6471,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var43 = false;
                 }
                 if (!var43) {
-                    this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_shovelDig.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    var audioTmp17 = this._level.lAudio;
+                    var loaderTmp17 = hxd.Res.get_loader();
+                    audioTmp17.playEventAt((cast loaderTmp17.loadCache("sfx/enm/enm_gardener_shovelDig.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }
             }
             var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(2034237440);
@@ -6583,7 +6493,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.action = en.mob.boss.BossAction.ShovelUp;
                         this.spr.get_anim().stopWithStateAnims();
                         this.mushes[0].willBeThrown = true;
-                        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_digUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                        var audioTmp18 = this._level.lAudio;
+                        var loaderTmp18 = hxd.Res.get_loader();
+                        audioTmp18.playEventAt((cast loaderTmp18.loadCache("sfx/enm/enm_gardener_digUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         oldSkill = super.getOldSkill("shovelUp");
                         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                             throw "Not a OldMobSkill: " + "shovelUp";
@@ -6651,7 +6563,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             this.spr.get_anim().stopWithStateAnims();
                             this.spr.get_anim().play("shovelAppear", null, null);
                             this.spr.get_anim().stack[0].speed = this.currentSpeed;
-                            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                            var audioTmp19 = this._level.lAudio;
+                            var loaderTmp19 = hxd.Res.get_loader();
+                            audioTmp19.playEventAt((cast loaderTmp19.loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         }
                     }
                 } else {
@@ -6716,7 +6630,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.spr.get_anim().stopWithStateAnims();
                         this.spr.get_anim().play("shovelAppear", null, null);
                         this.spr.get_anim().stack[0].speed = this.currentSpeed;
-                        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                        var audioTmp20 = this._level.lAudio;
+                        var loaderTmp20 = hxd.Res.get_loader();
+                        audioTmp20.playEventAt((cast loaderTmp20.loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     }
                 }
             }
@@ -6819,7 +6735,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.spr.get_anim().onEnd(this.shovelDisappear_end);
             this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_hide.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp21 = this._level.lAudio;
+            var loaderTmp21 = hxd.Res.get_loader();
+            audioTmp21.playEventAt((cast loaderTmp21.loadCache("sfx/enm/enm_gardener_hide.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 
@@ -6860,7 +6778,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             this.spr.get_anim().onEnd(this.shovelEndAppear_end);
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioTmp22 = this._level.lAudio;
+            var loaderTmp22 = hxd.Res.get_loader();
+            audioTmp22.playEventAt((cast loaderTmp22.loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 
@@ -7033,7 +6953,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
-            if (get2 == null || var19 >= get2.frames) {
+            if (get2 == null || !(var19 < get2.frames)) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -7059,7 +6979,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var var16: Float = Math.ffloor(frames * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
-            if (get2 == null || var16 >= get2.frames) {
+            if (get2 == null || !(var16 < get2.frames)) {
                 if (var16 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -7332,7 +7252,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.giveAchievements();
         }
         this._level.game.hero.noDamageDuringBossBattle = null;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        var audioTmp23 = this._level.lAudio;
+        var loaderTmp23 = hxd.Res.get_loader();
+        audioTmp23.playEvent((cast loaderTmp23.loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             var441 = anim.stack[0].group;

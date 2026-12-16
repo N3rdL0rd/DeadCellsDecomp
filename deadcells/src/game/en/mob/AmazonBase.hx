@@ -894,8 +894,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function addAfterImage(x: Float, y: Float, dir: Float): Void {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
         var var33: (Void -> Float);
         var var35: ((Float) -> Void);
         var var50: (Void -> Float);
@@ -910,15 +908,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         managerAfterImageAmazon3.posChanged = true;
         managerAfterImageAmazon3.y = y;
         var managerTw: Tweenie = this.manager.tw;
-        var var11: (Void -> Dynamic) = () -> this.manager.afterImageAmazon.alpha;
-        if (var11 == null) {
-            var12 = null;
-        } else {
-            var12 = () -> cast(var11(), Float);
-        }
-        var var13: ((Dynamic) -> Void) = (_setV) -> this.manager.afterImageAmazon.alpha = cast(_setV, Float);
-        var14 = var13;
-        var _tween: Tween = managerTw.create_(var12, var14, null, 0.0, TType.TLinear, 200.0);
+        var _tween: Tween = managerTw.create_(function(): Dynamic {
+            return this.manager.afterImageAmazon.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.manager.afterImageAmazon.alpha = cast(_setV, Float);
+        }, null, 0.0, TType.TLinear, 200.0);
         var managerTw2: Tweenie = this.manager.tw;
         var var32: (Void -> Dynamic) = () -> this.manager.afterImageAmazon.x;
         if (var32 == null) {
@@ -1329,8 +1323,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     public function endBossFight(delay: Float): Void {
         var cdInst: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
         var cd2: tool.Cooldown = this.cd;
         var var48: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1744830464);
@@ -1376,15 +1368,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.manager.openedDoors = true;
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var20: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> cast(var20(), Float);
-        }
-        var var22: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var23 = var22;
-        tw2.create_(var21, var23, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic {
+            return viewport2.zoom;
+        }, function(var1: Dynamic): Void {
+            viewport2.set_zoom(cast(var1, Float));
+        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
         var cd4: tool.Cooldown = this.cd;
         var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1746927616);
         if (get4 != null) {
@@ -1892,7 +1880,9 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         if (!stopOnLastFrame2.destroyed && stopOnLastFrame2.stack.length > 0) {
             stopOnLastFrame2.stack[stopOnLastFrame2.stack.length - 1].speed = 0.6;
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_b_charge4.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_amazon_b_charge4.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
         this._level.fx.servantChaseDefeat(this);
     }
 

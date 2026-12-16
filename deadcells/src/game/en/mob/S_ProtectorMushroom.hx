@@ -724,7 +724,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var arg0Cd: tool.Cooldown = this.cd;
             var var76: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(377487360);
-            if (get2 == null || var76 >= get2.frames) {
+            if (get2 == null || !(var76 < get2.frames)) {
                 if (var76 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);

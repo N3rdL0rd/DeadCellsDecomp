@@ -103,30 +103,23 @@ class DeathSickle extends Entity {
     }
 
     public override function init(): Void {
-        var var13: (Void -> Float);
-        var var15: ((Float) -> Void);
         var var18: Float;
         super.init();
         if (this.cd.fastCheck.exists(750780416)) {
             this.spr.alpha = 0.0;
             super.set_sprAlpha(0.0);
-            var tw2: Tweenie = this.tw;
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(750780416);
-            var var12: (Void -> Dynamic) = () -> this.sprAlpha;
-            if (var12 == null) {
-                var13 = null;
-            } else {
-                var13 = () -> cast(var12(), Float);
-            }
-            var var14: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
-            var15 = var14;
             var var17: TType = TType.TEaseOut;
             if (get2 == null) {
                 var18 = 0.0;
             } else {
                 var18 = get2.frames;
             }
-            var _tween: Tween = tw2.create_(var13, var15, null, 1.0, var17, var18 / this.cd.baseFps * 1000.0);
+            var _tween: Tween = this.tw.create_(function(): Dynamic {
+                return this.sprAlpha;
+            }, function(_setV: Dynamic): Void {
+                this.set_sprAlpha(cast(_setV, Float));
+            }, null, 1.0, var17, var18 / this.cd.baseFps * 1000.0);
         }
     }
 
@@ -233,7 +226,9 @@ class DeathSickle extends Entity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.kill();
         this._level.fx.deathSickleDestroy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4678275);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/purpleDLC_Death_scytheSmall_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/purpleDLC_Death_scytheSmall_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

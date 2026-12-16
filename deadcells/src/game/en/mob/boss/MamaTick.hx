@@ -131,8 +131,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function setReady(): Void {
-        var var19: (Void -> Float);
-        var var21: ((Float) -> Void);
         super.setReady();
         this.detectsWater = true;
         super.lockAiS(2.0);
@@ -144,15 +142,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.viewport.minZoom = 0.9;
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var18: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var18 == null) {
-            var19 = null;
-        } else {
-            var19 = () -> cast(var18(), Float);
-        }
-        var var20: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var21 = var20;
-        tw2.create_(var19, var21, null, 0.9, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic {
+            return viewport2.zoom;
+        }, function(var1: Dynamic): Void {
+            viewport2.set_zoom(cast(var1, Float));
+        }, null, 0.9, null, 500.0).update(viewport2.updateSizes);
     }
 
     public override function init(): Void {
@@ -664,34 +658,20 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function breathIn(): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.breathRatio;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (_setV) -> this.breathRatio = cast(_setV, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, -1.0, TType.TEase, cast 2000);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.breathRatio;
+        }, function(_setV: Dynamic): Void {
+            this.breathRatio = cast(_setV, Float);
+        }, null, -1.0, TType.TEase, cast 2000);
         this.breathTween = _tween.end(this.breathOut);
     }
 
     public function breathOut(): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.breathRatio;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (_setV) -> this.breathRatio = cast(_setV, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 1.0, TType.TEase, cast 2000);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.breathRatio;
+        }, function(_setV: Dynamic): Void {
+            this.breathRatio = cast(_setV, Float);
+        }, null, 1.0, TType.TEase, cast 2000);
         this.breathTween = _tween.end(this.breathIn);
     }
 
@@ -1558,7 +1538,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             super.giveAchievements();
         }
         this._level.game.hero.noDamageDuringBossBattle = null;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }
 
     public override function behaviourAi(): Void {
@@ -3884,28 +3866,21 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function emerge(t: Float, target: Float): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         var var12: TType;
         var var19: (Void -> Void);
         super.lockAiS(t);
         this.hasEntityTouchChecks = true;
         super.set_targetable(true);
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.sprOffsetY;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-        var10 = var9;
         if (target == 410.0) {
             var12 = TType.TElasticEnd;
         } else {
             var12 = TType.TEaseOut;
         }
-        var _tween: Tween = tw2.create_(var8, var10, null, target, var12, t * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.sprOffsetY;
+        }, function(_setV: Dynamic): Void {
+            this.sprOffsetY = cast(_setV, Float);
+        }, null, target, var12, t * 1000.0);
         var var18: (Void -> Bool) = function(): Bool {
         this.removeAllAffects(5);
         this.cameraTrackingDisabled = false;
@@ -8385,31 +8360,22 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function publicEmerge(): Void {
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
         if (this.isEmerged) {
             return;
         }
         this.isEmerged = true;
         this.cancelDelayers();
         this._level.lAudio.playEvent(hxd.Res.load(this.changePosInf.sfxRelease).toSound(), null, null, null);
-        var tw2: Tweenie = this.tw;
-        var var14: (Void -> Dynamic) = () -> this.sprOffsetY;
-        if (var14 == null) {
-            var15 = null;
-        } else {
-            var15 = () -> cast(var14(), Float);
-        }
-        var var16: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-        var17 = var16;
-        var _tween: Tween = tw2.create_(var15, var17, null, 410.0, TType.TElasticEnd, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.sprOffsetY;
+        }, function(_setV: Dynamic): Void {
+            this.sprOffsetY = cast(_setV, Float);
+        }, null, 410.0, TType.TElasticEnd, 400.0);
         this.delayer.addS(null, () -> this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY), 0.1);
         super.removeAllAffects(5);
     }
 
     public function publicSubmerge(): Void {
-        var var13: (Void -> Float);
-        var var15: ((Float) -> Void);
         var var39: (Void -> Void);
         if (!this.isEmerged) {
             return;
@@ -8418,16 +8384,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.isEmerged = false;
         this.cancelDelayers();
         this._level.game.data.maxKillCount = -99999;
-        var tw2: Tweenie = this.tw;
-        var var12: (Void -> Dynamic) = () -> this.sprOffsetY;
-        if (var12 == null) {
-            var13 = null;
-        } else {
-            var13 = () -> cast(var12(), Float);
-        }
-        var var14: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-        var15 = var14;
-        var _tween: Tween = tw2.create_(var13, var15, null, 610.0, TType.TElasticStart, 500.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
+            return this.sprOffsetY;
+        }, function(_setV: Dynamic): Void {
+            this.sprOffsetY = cast(_setV, Float);
+        }, null, 610.0, TType.TElasticStart, 500.0);
         _tween.end(function() {
         this.destroy();
         this._level.game.user.story.setNpcProgress(NpcId.TickPriest, 0);

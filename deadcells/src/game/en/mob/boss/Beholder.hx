@@ -436,7 +436,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (i in 0...n) {
             this.delayer.addMs(null, () -> __anon_28993(__ClosureCtx_14458.Ctx(this, n, i)), 50 * i);
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioTmp1 = this._level.lAudio;
+        var loaderTmp1 = hxd.Res.get_loader();
+        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_beholder_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -524,7 +526,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function init(): Void {
         super.init();
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_move.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        var e: Event = audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/enm/enm_beholder_move.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.holdWhile(function(): Bool {
         if (this.bossLevel <= 5) {
             if (this.life > 0) {
@@ -1158,8 +1162,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var groupName7: String;
         var var277: LibGroup;
         var var280: FrameData;
-        var var43: (Void -> Float);
-        var var45: ((Float) -> Void);
         var eye2: HSprite = this.eye;
         if (null != null) {
             if (null.pages == null || null.pages.length == 0) {
@@ -1398,15 +1400,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var viewport2: Viewport = this._level.viewport;
             var defaultZoom2: Float = this.defaultZoom;
             var tw2: Tweenie = viewport2.tw;
-            var var42: (Void -> Dynamic) = () -> viewport2.zoom;
-            if (var42 == null) {
-                var43 = null;
-            } else {
-                var43 = () -> cast(var42(), Float);
-            }
-            var var44: ((Dynamic) -> Void) = (eye2) -> viewport2.set_zoom(cast(eye2, Float));
-            var45 = var44;
-            tw2.create_(var43, var45, null, defaultZoom2, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic {
+                return viewport2.zoom;
+            }, function(eye2: Dynamic): Void {
+                viewport2.set_zoom(cast(eye2, Float));
+            }, null, defaultZoom2, null, 500.0).update(viewport2.updateSizes);
         }
         if (this.shockAtk != null) {
             this.shockAtk.interrupt();
@@ -1938,7 +1936,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eye2.x = 0.0;
         eye2.posChanged = true;
         eye2.y = 0.0;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_shot.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var audioTmp3 = this._level.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_beholder_shot.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         var num: Int = this.numSpikesThrowed * 2;
         for (i in 0...num) {
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -2055,8 +2055,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var groupName3: String;
         var var116: LibGroup;
         var var119: FrameData;
-        var var56: (Void -> Float);
-        var var58: ((Float) -> Void);
         var pivot3: SpritePivot;
         var lib4: SpriteLib;
         var groupName4: String;
@@ -2068,7 +2066,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.CdInst;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("megaSpikesShoot");
         this.curNumShootSpikes--;
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_shot.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var audioTmp4 = this._level.lAudio;
+        var loaderTmp4 = hxd.Res.get_loader();
+        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/enm/enm_beholder_shot.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         for (i in 0...(this.numSpikesThrowed)) {
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
             (new en.bu.BeholderSpike(this, atk, Math.PI / (this.numSpikesThrowed + 1) * (i + 1))).init();
@@ -2148,15 +2148,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var viewport2: Viewport = this._level.viewport;
             var defaultZoom2: Float = this.defaultZoom;
             var tw2: Tweenie = viewport2.tw;
-            var var55: (Void -> Dynamic) = () -> viewport2.zoom;
-            if (var55 == null) {
-                var56 = null;
-            } else {
-                var56 = () -> cast(var55(), Float);
-            }
-            var var57: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var58 = var57;
-            tw2.create_(var56, var58, null, defaultZoom2, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic {
+                return viewport2.zoom;
+            }, function(var1: Dynamic): Void {
+                viewport2.set_zoom(cast(var1, Float));
+            }, null, defaultZoom2, null, 500.0).update(viewport2.updateSizes);
         } else {
             var var167: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
             for (var67 in this.availableSquares) {
@@ -2905,25 +2901,17 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function toggleVisibility(show: Bool = true): Void {
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
-        var var45: (Void -> Float);
-        var var47: ((Float) -> Void);
         this.bHidden = !show;
         if (this.bHidden) {
             en.loot.Ammo.dropFromEntity(this, null, null);
             this.setAffectS(5, 99999.0);
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            var var14: (Void -> Dynamic) = () -> viewport2.zoom;
-            if (var14 == null) {
-                var15 = null;
-            } else {
-                var15 = () -> cast(var14(), Float);
-            }
-            var var16: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var17 = var16;
-            tw2.create_(var15, var17, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic {
+                return viewport2.zoom;
+            }, function(var1: Dynamic): Void {
+                viewport2.set_zoom(cast(var1, Float));
+            }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         } else {
             if (this.bossLevel != 1) {
                 super.lockAiS(2.0);
@@ -2934,15 +2922,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var viewport3: Viewport = this._level.viewport;
             var defaultZoom2: Float = this.defaultZoom;
             var tw3: Tweenie = viewport3.tw;
-            var var44: (Void -> Dynamic) = () -> viewport3.zoom;
-            if (var44 == null) {
-                var45 = null;
-            } else {
-                var45 = () -> cast(var44(), Float);
-            }
-            var var46: ((Dynamic) -> Void) = (var1) -> viewport3.set_zoom(cast(var1, Float));
-            var47 = var46;
-            tw3.create_(var45, var47, null, defaultZoom2, null, 500.0).update(viewport3.updateSizes);
+            tw3.create_(function(): Dynamic {
+                return viewport3.zoom;
+            }, function(var1: Dynamic): Void {
+                viewport3.set_zoom(cast(var1, Float));
+            }, null, defaultZoom2, null, 500.0).update(viewport3.updateSizes);
         }
         this.hasEntityTouchChecks = !this.bHidden;
         this.setPlatformsState(this.bHidden);
@@ -3010,8 +2994,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onBossLevelUp(): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
         var var68: Int;
         var var107: Int;
         var var162: Int;
@@ -3021,16 +3003,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hasSpikesOut = false;
         this.isAttacking = false;
         this.lastSkillUsed = null;
-        var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = () -> this.radius;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> this.radius = cast(_setV, Float);
-        var9 = var8;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var7, var9, null, 24.0 * this.radiusC, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            return this.radius;
+        }, function(_setV: Dynamic): Void {
+            this.radius = cast(_setV, Float);
+        }, null, 24.0 * this.radiusC, 200.0);
         if (this.bossLevel != 1) {
             this._level.viewport.track(this, null);
             this._level.game.hero.setAffectS(5, 1.1);

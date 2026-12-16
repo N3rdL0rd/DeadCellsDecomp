@@ -252,8 +252,6 @@ class Golem extends en.Mob {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var var20: (Void -> Float);
-        var var22: ((Float) -> Void);
         super.onCooldownEnd(k, idx);
         if (k == "dashing") {
             this.spr.get_anim().stopWithStateAnims();
@@ -265,16 +263,11 @@ class Golem extends en.Mob {
                 get2.frames = 0.0;
                 cd2.fastCheck.remove(get2.k);
             }
-            var tw2: Tweenie = this.tw;
-            var var19: (Void -> Dynamic) = () -> this.fxPunch.alpha;
-            if (var19 == null) {
-                var20 = null;
-            } else {
-                var20 = () -> cast(var19(), Float);
-            }
-            var var21: ((Dynamic) -> Void) = (var1) -> this.fxPunch.alpha = cast(var1, Float);
-            var22 = var21;
-            tw2.create_(var20, var22, null, 0.0, null, 100.0);
+            this.tw.create_(function(): Dynamic {
+                return this.fxPunch.alpha;
+            }, function(var1: Dynamic): Void {
+                this.fxPunch.alpha = cast(var1, Float);
+            }, null, 0.0, null, 100.0);
         }
     }
 
@@ -1082,8 +1075,6 @@ class Golem extends en.Mob {
         var var254: Int;
         var var255: Platform;
         var var260: Bool;
-        var var49: (Void -> Float);
-        var var51: ((Float) -> Void);
         super.behaviourAi();
         if (this.nemesisTarget != null && !this.nemesisTarget.canBeDetected()) {
             this.nemesisTarget = null;
@@ -1269,16 +1260,11 @@ class Golem extends en.Mob {
                 get2.frames = 0.0;
                 cd2.fastCheck.remove(get2.k);
             }
-            var tw2: Tweenie = this.tw;
-            var var48: (Void -> Dynamic) = () -> this.fxPunch.alpha;
-            if (var48 == null) {
-                var49 = null;
-            } else {
-                var49 = () -> cast(var48(), Float);
-            }
-            var var50: ((Dynamic) -> Void) = (var1) -> this.fxPunch.alpha = cast(var1, Float);
-            var51 = var50;
-            tw2.create_(var49, var51, null, 0.0, null, 100.0);
+            this.tw.create_(function(): Dynamic {
+                return this.fxPunch.alpha;
+            }, function(var1: Dynamic): Void {
+                this.fxPunch.alpha = cast(var1, Float);
+            }, null, 0.0, null, 100.0);
         }
     }
 
