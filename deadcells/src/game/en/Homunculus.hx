@@ -520,12 +520,7 @@ class Homunculus extends Entity {
             this._level.fx.dirtExplosion(this._level.game.hero.get_headX(), this._level.game.hero.get_headY(), 24.0, this.color, 4026967);
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            if (this.sourceSkill != null && this.sourceSkill.isEnabled() && this.sourceSkill.canUse()) {
-                var19 = tool.HeadMode.Fire(4115065, 3188596);
-            } else {
-                var19 = tool.HeadMode.Electric(15279135, 15279135);
-            }
-            e.setHeadMode(var19, 0.2, null);
+            e.setHeadMode(this.sourceSkill != null && this.sourceSkill.isEnabled() && this.sourceSkill.canUse() ? tool.HeadMode.Fire(4115065, 3188596) : tool.HeadMode.Electric(15279135, 15279135), 0.2, null);
         }
     }
 

@@ -408,17 +408,7 @@ class Loot extends Entity {
     }
 
     public function vanish(): Void {
-        var var23: Int;
-        var fx2: Fx = this._level.fx;
-        var var12: Float = (this.cx + this.xr) * 24.0;
-        var var22: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var9: Bool = this.tailColor == null;
-        if (var9) {
-            var23 = 16711680;
-        } else {
-            var23 = cast(this.tailColor, Int);
-        }
-        fx2.itemTimeOut(var12, var22, var23);
+        this._level.fx.itemTimeOut((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.tailColor == null ? 16711680 : cast(this.tailColor, Int));
         super.destroy();
     }
 

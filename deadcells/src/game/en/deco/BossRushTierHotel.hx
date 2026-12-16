@@ -53,6 +53,7 @@ class BossRushTierHotel extends Entity {
         var var59: Null<Int> = 0;
         var var61: Null<Float> = 0.5;
         var var63: Null<Float> = cast 1;
+        var smooth = null;
         var spr2: h2d.Object<Dynamic> = this.spr;
         if (var63 == null) {
             var63 = 0.0;
@@ -72,14 +73,15 @@ class BossRushTierHotel extends Entity {
         pivot2.centerFactorY = cast(var63, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smooth != null) {
+            hSprite.smooth = smooth;
         }
         this.brutalitySprite = hSprite;
         var get4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var var77: Null<Int> = 1;
         var var79: Null<Float> = 0.5;
         var var33: Null<Float> = cast 1;
+        var smooth2 = null;
         var spr3: h2d.Object<Dynamic> = this.spr;
         if (var33 == null) {
             var33 = 0.0;
@@ -99,14 +101,15 @@ class BossRushTierHotel extends Entity {
         pivot3.centerFactorY = cast(var33, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (smooth2 != null) {
+            hSprite2.smooth = smooth2;
         }
         this.tacticSprite = hSprite2;
         var get5: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var var96: Null<Int> = 2;
         var var98: Null<Float> = 0.5;
         var var41: Null<Float> = cast 1;
+        var smooth3 = null;
         var spr4: h2d.Object<Dynamic> = this.spr;
         if (var41 == null) {
             var41 = 0.0;
@@ -126,8 +129,8 @@ class BossRushTierHotel extends Entity {
         pivot4.centerFactorY = cast(var41, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (smooth3 != null) {
+            hSprite3.smooth = smooth3;
         }
         this.survivalSprite = hSprite3;
         this.brutalityGlow = new GradientHiLo(0, 0, null);

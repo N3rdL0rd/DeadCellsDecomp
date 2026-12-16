@@ -40,7 +40,8 @@ class RandomWeaponSpawner extends Entity {
         }
         this.qualityProbabilities = var31;
         var var71: Int = 0;
-        while (var71 < en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT) {
+        var qc: Int = en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT;
+        while (var71 < qc) {
             var i: Int = var71;
             var71++;
             this.qualityProbabilities[i] = 0.0;

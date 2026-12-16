@@ -311,7 +311,7 @@ class ATStatue extends Entity {
     public function release(): Void {
         this.isReleased = true;
         this._level.cm.__beginNewQueue();
-        this._level.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/temple_enmpop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null), 0, null);
+        this._level.cm.__add(function() { this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/temple_enmpop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null); }, 0, null);
         this._level.cm.__add(function() {
         var var7: LevelMap;
         var fx2: Fx = this._level.fx;

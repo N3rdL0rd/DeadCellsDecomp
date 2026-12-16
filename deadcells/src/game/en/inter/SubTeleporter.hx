@@ -378,7 +378,10 @@ class SubTeleporter extends en.Interactive {
             this.failed(by);
             return;
         }
-        new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, () -> __anon_23250(__ClosureCtx_9503.Ctx(by, this, to)), null);
+        var cBy: en.Hero = by;
+        var cThis: en.inter.SubTeleporter = this;
+        var cTo: { var isTeleporter: Bool; var pt: tool.CPoint; } = to;
+        new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, () -> __anon_23250(__ClosureCtx_9503.Ctx(cBy, cThis, cTo)), null);
     }
 
     public override function postUpdate(): Void {

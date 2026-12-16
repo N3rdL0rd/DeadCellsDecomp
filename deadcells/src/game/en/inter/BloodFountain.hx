@@ -57,6 +57,7 @@ class BloodFountain extends en.Interactive {
             var var58: Null<Int> = 0;
             var var60: Null<Float> = 0.5;
             var var62: Null<Float> = cast 1;
+            var smooth = null;
             var spr2: h2d.Object<Dynamic> = this.spr;
             if (var62 == null) {
                 var62 = 0.0;
@@ -76,14 +77,15 @@ class BloodFountain extends en.Interactive {
             pivot2.centerFactorY = cast(var62, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (smooth != null) {
+                hSprite.smooth = smooth;
             }
             this.bloodFlow = hSprite;
         } else {
             var var76: Null<Int> = 0;
             var var78: Null<Float> = 0.5;
             var var80: Null<Float> = cast 1;
+            var smooth2 = null;
             var spr3: h2d.Object<Dynamic> = this.spr;
             if (var80 == null) {
                 var80 = 0.0;
@@ -103,8 +105,8 @@ class BloodFountain extends en.Interactive {
             pivot3.centerFactorY = cast(var80, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (smooth2 != null) {
+                hSprite2.smooth = smooth2;
             }
             this.bloodFlow = hSprite2;
         }
@@ -114,7 +116,9 @@ class BloodFountain extends en.Interactive {
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = 0.1;
             }
-            this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/blood_fountain_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.addAmbientPoint((cast loader.loadCache("sfx/env/blood_fountain_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
         this.bloodFlow.set_visible(this.visible && this.bloodFlowActive);
     }
