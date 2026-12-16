@@ -49,6 +49,39 @@ Options:
 
 The summary classifies functions as byte-identical, proven equivalent, partial, or missing, and reports the average equivalence-adjusted score. A function is matched when it is byte-identical or proven equivalent. Partial functions include those with differing signatures and those for which crashlink cannot produce a signature.
 
+### `tools/score_server.py` and `tools/score_fast.py` (fast per-function loop)
+
+Loading `hlboot.dat` and the recompiled image dominates single-function scoring: a fresh `score_one.py` invocation pays both loads (tens of seconds) for every call, however many names it scores. The score server pays those loads once and then answers repeat queries from memory, which is the loop to use while editing one function at a time.
+
+Start the server in its own terminal and leave it running:
+
+```bash
+uv run tools/score_server.py
+```
+
+It loads `hlboot.dat` at startup (a few seconds), then listens on a Unix socket (`/tmp/deadcells-score.sock` by default; override with `--socket PATH` or `SCORE_SOCKET`, and `--original PATH` for a different original). Score functions from another terminal:
+
+```bash
+uv run tools/score_fast.py --hl deadcells/bin/client.hl '$Assets.getItem'
+uv run tools/score_fast.py --hl deadcells/bin/client.hl --diff Power.onEnd
+```
+
+`--hl` is the recompiled image to score against (a full `client.hl` or a small stub-built `.hl` from `tools/stub_build.py`). Output lines match `score_one.py` exactly: `name: pct VERDICT (orig vs recomp ops)`, with `MISSING IN ORIGINAL` / `MISSING IN RECOMPILED` for absent functions. Verdicts and scores are the same computation as `score_one.py` (signature equivalence first, then exact opcode match).
+
+Costs, on the current images:
+
+- Server startup: one `hlboot.dat` load and index build.
+- First request for a given `.hl`: one load and index build for that image. Images are cached by path, mtime and size (up to four at once), so a rebuilt file is picked up on the next request and a stub-built `.hl` loads far faster than the full `client.hl`.
+- Repeat requests against an unchanged `.hl`: effectively instant for small functions (well under a second), versus a full reload per `score_one.py` call. After the one-off startup and first-request loads, iterating on one function is a rebuild (or stub build) plus a sub-second query.
+
+For scripts, `--stdio` mode reads newline-delimited JSON requests on stdin and writes one JSON response per line on stdout; logs go to stderr. A request is `{"hl": PATH, "names": [NAME, ...], "diff": false}` and the response is `{"results": [...]}` with `name`, `score`, `verdict`, `orig_ops` and `recomp_ops` per function (plus `diff` when requested, `missing_in` for missing functions, or a top-level `error` for a request that cannot be served, such as a missing `.hl` file; the server keeps serving after such errors). `tools/test_score_server.py` exercises this mode end to end against `score_one.py`, including missing-function and missing-`.hl` cases:
+
+```bash
+uv run python tools/test_score_server.py
+```
+
+Fall back to the full build plus `diff_opcodes.py` / `diff_report.py` when the question is whole-program rather than per-function: field and method ordering, `$Data`/`$Const` index shifts, generic signature changes at call sites, functions missing from the full build, and any final progress count. A stub-built `.hl` contains only its target classes, so functions outside the stub report as missing in the recompiled image by construction; that is a property of the stub, not a match result. Use the server to iterate, then confirm on a full `build.match.hxml` build.
+
 ### `tools/diff_report.py`
 
 Builds a standalone HTML report containing unified opcode diffs for every function that is not byte-identical. The report includes partial functions, functions proven equivalent despite differing opcodes, and functions missing from the recompiled build.

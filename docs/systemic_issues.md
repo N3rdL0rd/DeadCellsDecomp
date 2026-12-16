@@ -4,6 +4,14 @@ These are recurring causes of non-matching functions found while repairing the
 current build. Each entry names the evidence, the source-level fix, and whether
 crashlink could detect or fix it automatically.
 
+## Score-server iteration loop
+
+**Evidence:** Per-function scoring cost is dominated by reloading bytecode, not by scoring: a fresh `score_one.py` invocation loads `hlboot.dat` and the recompiled image and builds both search indexes before answering, so checking one function after each edit costs tens of seconds regardless of function size. Most iterations in a repair session are exactly that check.
+
+**Fix:** Keep `tools/score_server.py` running (it loads the original once and caches recompiled images by path, mtime and size, up to four) and query it with `tools/score_fast.py --hl deadcells/bin/client.hl NAME`. Repeat queries against an unchanged `.hl` return in well under a second. A rebuilt image is picked up on the next request; a stub-built `.hl` from `tools/stub_build.py` loads faster still. Verdicts are the `score_one.py` computation, so the server changes iteration cost only, not match criteria. Confirm whole-program questions (field/method order, `$Data`/`$Const` shifts, missing functions, progress counts) on a full `build.match.hxml` build with `diff_opcodes.py`: functions outside a stub build report as missing in the recompiled image by construction.
+
+**Automation:** `tools/test_score_server.py` pins the server to `score_one.py` output (verdict, score and op counts) over stdio, including missing-function and missing-`.hl` error cases.
+
 ## Static field declaration order
 
 **Evidence:** `$Data` and `$Const` field indices in recompiled code are shifted
