@@ -233,11 +233,11 @@ class LootGen {
         return true;
     }
 
-    public function dropInScore(e: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }): Bool {
+    public function dropInScore(e: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }): Bool {
         if (this.lInfos.group != 4) {
             return false;
         }
-        var tags: Array<Dynamic> = e.tags;
+        var tags: Array<{ var tag: String; }> = e.tags;
         var i: Int = 0;
         while (i < tags.length) {
             var t: { var tag: String; } = tags[i++];
@@ -947,8 +947,6 @@ class LootGen {
     }
 
     public function generateBossLoot(boss: { var m: Mob; var r: Room; }): Void {
-        var nbScrolls: Int;
-        var i: Int;
         if (this.lInfos.group == 4) {
             if (this.user != null) {
                 for (reward in this.user.getDailyRewards()) {
@@ -958,10 +956,41 @@ class LootGen {
             return;
         }
         if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
-            var spawnCond: ((tool.InventItem) -> Bool) = __anon_32427;
+            var spawnCond: ((tool.InventItem) -> Bool) = function(item: tool.InventItem): Bool {
+                var var4: String = "";
+                var itemKind: tool.InventItemKind = item.kind;
+                switch (itemKind) {
+                    case Weapon(enumParam22):
+                        var4 = enumParam22;
+                    case Active(enumParam23):
+                        var4 = enumParam23;
+                    case Talisman(enumParam24):
+                        var4 = enumParam24;
+                    case BagItem(enumParam25):
+                        var4 = enumParam25;
+                    case __D_Passive:
+                        var4 = null;
+                    case Consumable(enumParam26):
+                        var4 = enumParam26;
+                    case PreciousLoot(enumParam27):
+                        var4 = enumParam27;
+                    case Meta(enumParam28):
+                        var4 = enumParam28;
+                    case Perk(enumParam29):
+                        var4 = enumParam29;
+                    case Skin(enumParam30):
+                        var4 = enumParam30;
+                    case Head(enumParam31):
+                        var4 = enumParam31;
+                    case Aspect(enumParam32):
+                        var4 = enumParam32;
+                    case BossRushStatueUnlock(enumParam33):
+                        var4 = enumParam33;
+                }
+                return !pr.Game.ME.bossRush.isItemDisabled(var4);
+        };
             var pool: tool.ItemPool = null;
-            var bossRushMainTier: String = pr.Game.ME.bossRush.mainTier;
-            pool = switch (bossRushMainTier) {
+            pool = switch (pr.Game.ME.bossRush.mainTier) {
                 case "Survival": this.survivalPool;
                 case "Tactic": this.finessePool;
                 default: this.brutalityPool;
@@ -1008,13 +1037,11 @@ class LootGen {
             return;
         }
         if (this.user.br_getDifficulty() >= 3) {
-                nbScrolls = this.lInfos.quarterUpsBC3;
+                var nbScrolls: Int = this.lInfos.quarterUpsBC3;
                 if (this.user.br_getDifficulty() >= 4) {
                     nbScrolls += this.lInfos.quarterUpsBC4;
                 }
-                i = 0;
-                while (i < nbScrolls) {
-                    i++;
+                for (i in 0...nbScrolls) {
                     boss.m.loots.push(LootType.InvItem(tool.InventItem.fromItem("QuarterUp", null)));
                 }
             }
@@ -1025,17 +1052,18 @@ class LootGen {
         for (item in loots) {
             if (item == null) {
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available on boss rewards", c: 16711680 });
-                if (null == null) {
+                var varSep: String = null;
+                if (varSep == null) {
                     level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
-            } else {
-                this.finalizeItem(item, Std.int(cast 1), boss.r, ["boss"]);
-                boss.m.loots.push(LootType.InvItem(item));
+                continue;
             }
+            this.finalizeItem(item, Std.int(cast 1), boss.r, ["boss"]);
+            boss.m.loots.push(LootType.InvItem(item));
         }
     }
 
@@ -1470,11 +1498,12 @@ class LootGen {
                 mob.m.loots.push(LootType.InvItem(item));
             } else {
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random item", c: 16711680 });
-                if (null == null) {
+                var varSep: String = null;
+                if (varSep == null) {
                     level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }
@@ -9478,7 +9507,7 @@ class LootGen {
         var curLootLevel: Int;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
-        var var23: String = "";
+        var var23: String;
         var br_minAmuletLevel2: Int;
         var var68: Int;
         var var113: Int;
@@ -9488,6 +9517,7 @@ class LootGen {
             curLootLevel = this.lootLevel;
         }
         var itemLevel: Int = curLootLevel + cast(iLevelBonus, Int);
+
         if (this.user != null) {
             if (this.user.game != null && this.user.game.isBossRush()) {
                 itemLevel = this.user.game.bossRush.getItemLevel() + cast(iLevelBonus, Int);
@@ -9538,14 +9568,15 @@ class LootGen {
         i.setItemLevel(itemLevel);
         var tries: Int = 50;
         while (true) {
-            if (!this.itemGen.generateStats(i, this.user, 0, true, false, false, 0, null)) {
+            if (!this.itemGen.generateStats(i, this.user, cast null, true, cast null, cast null, cast null, null)) {
                 var var76: Dynamic = "Failed to generate affixes for legendary " + Std.string(i) + "!";
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(var76), c: 16711680 });
-                if (null == null) {
+                var varSep: String = null;
+                if (varSep == null) {
                     level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }

@@ -331,16 +331,16 @@ class LevelDisp extends Process {
             t.set_wrap(h3d.mat.Wrap.Repeat);
             var s: CamFog = new CamFog(t);
             this.camFogShader = s;
-            var sTopColor__: h3d.Vector = s.topColor__;
-            sTopColor__.x = (topColor >>> 16 & 255) / 255.0;
-            sTopColor__.y = (topColor >>> 8 & 255) / 255.0;
-            sTopColor__.z = (topColor & 255) / 255.0;
-            sTopColor__.w = (topColor >>> 24) / 255.0;
-            var sBotColor__: h3d.Vector = s.botColor__;
-            sBotColor__.x = (botColor >>> 16 & 255) / 255.0;
-            sBotColor__.y = (botColor >>> 8 & 255) / 255.0;
-            sBotColor__.z = (botColor & 255) / 255.0;
-            sBotColor__.w = (botColor >>> 24) / 255.0;
+            var sColor__: h3d.Vector = s.topColor__;
+            sColor__.x = (topColor >>> 16 & 255) / 255.0;
+            sColor__.y = (topColor >>> 8 & 255) / 255.0;
+            sColor__.z = (topColor & 255) / 255.0;
+            sColor__.w = (topColor >>> 24) / 255.0;
+            sColor__ = s.botColor__;
+            sColor__.x = (botColor >>> 16 & 255) / 255.0;
+            sColor__.y = (botColor >>> 8 & 255) / 255.0;
+            sColor__.z = (botColor & 255) / 255.0;
+            sColor__.w = (botColor >>> 24) / 255.0;
             s.topColor__.w = topAlpha;
             s.botColor__.w = botAlpha;
             (cast this.camFog.addShader(s) : CamFog);
@@ -2042,8 +2042,10 @@ class LevelDisp extends Process {
 
     public function getLayerConf(layer: String): { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } {
         var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = null;
-        var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }> = (cast untyped this.lmap.biome.layers : Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }>);
-        for (e in layers) {
+        var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }> = this.lmap.biome.layers;
+        var i: Int = 0;
+        while (i < layers.length) {
+            var e: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = layers[i++];
             if (e.layer == layer) {
                 cfg = e;
                 break;

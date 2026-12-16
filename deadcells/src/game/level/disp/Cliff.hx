@@ -3071,10 +3071,7 @@ class Cliff extends DynamicBiomeDisp {
         super.updateBiomeFx();
         var ratio: Float = this.getViewportBlendRatio();
         if (ratio > 0.0) {
-            var levelFx: Fx = this.level.fx;
-            var rainLayerSb2: HSpriteBatch = this.rainLayerSb;
-            var var18: Null<Int> = this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight;
-            levelFx.biomeCliff(rainLayerSb2, cast(var18, Int), null, ratio, this.sbFxBack);
+            this.level.fx.biomeCliff(this.rainLayerSb, cast(this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight, Int), null, ratio, this.sbFxBack);
         }
     }
 
