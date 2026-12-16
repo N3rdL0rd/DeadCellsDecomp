@@ -71,7 +71,6 @@ class AlchemicGun extends tool.weap.BaseBow {
     }
 
     public function explode(b: en.Bullet, te: Entity): Void {
-        var dotDmg: Float;
         if (this.destroyed || super.get_curSkill() == null) {
             return;
         }
@@ -707,7 +706,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             a.carrier = b;
             tool.atk.AttackUtils.hit(a, te);
             if (a.isSuccess()) {
-                dotDmg = this.owner.getDoTValue(this.item, this.itemInf.props.dps, te, this);
+                var dotDmg = this.owner.getDoTValue(this.item, this.itemInf.props.dps, te, this);
                 te.setAffectS(90, cast(this.itemInf.props.duration, Float), dotDmg, null);
             }
         }

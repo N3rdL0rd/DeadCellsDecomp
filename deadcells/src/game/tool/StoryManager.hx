@@ -339,187 +339,77 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var ofString2: haxe.io.Bytes;
-        var var83: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var get2: Int;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var out14: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos11: Int;
-        var out15: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out16: haxe.io.BytesBuffer;
-        var get3: Int;
-        var out17: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var out18: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos14: Int;
-        var out19: haxe.io.BytesBuffer;
-        var out21: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos16: Int;
-        var out22: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos17: Int;
-        var out23: haxe.io.BytesBuffer;
-        var out24: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos18: Int;
-        var ofString3: haxe.io.Bytes;
-        var var308: Int;
-        var out25: haxe.io.BytesBuffer;
-        var b19: hl.Bytes;
-        var pos19: Int;
-        var out26: haxe.io.BytesBuffer;
-        var b20: hl.Bytes;
-        var pos20: Int;
-        var out27: haxe.io.BytesBuffer;
-        var get4: Int;
-        var out28: haxe.io.BytesBuffer;
-        var b21: hl.Bytes;
-        var pos21: Int;
-        var out29: haxe.io.BytesBuffer;
-        var b22: hl.Bytes;
-        var pos22: Int;
-        var out30: haxe.io.BytesBuffer;
-        var out32: haxe.io.BytesBuffer;
-        var b24: hl.Bytes;
-        var pos24: Int;
-        var out33: haxe.io.BytesBuffer;
-        var b25: hl.Bytes;
-        var pos25: Int;
-        var out34: haxe.io.BytesBuffer;
-        var out35: haxe.io.BytesBuffer;
-        var b26: hl.Bytes;
-        var pos26: Int;
-        var ofString4: haxe.io.Bytes;
-        var var448: Int;
-        var out36: haxe.io.BytesBuffer;
-        var b27: hl.Bytes;
-        var pos27: Int;
-        var out37: haxe.io.BytesBuffer;
-        var b28: hl.Bytes;
-        var pos28: Int;
-        var out38: haxe.io.BytesBuffer;
-        var var485: Int;
-        var out39: haxe.io.BytesBuffer;
-        var b29: hl.Bytes;
-        var pos29: Int;
-        var out41: haxe.io.BytesBuffer;
-        var b31: hl.Bytes;
-        var pos31: Int;
-        var out42: haxe.io.BytesBuffer;
-        var b32: hl.Bytes;
-        var pos32: Int;
-        var out43: haxe.io.BytesBuffer;
-        var out44: haxe.io.BytesBuffer;
-        var b33: hl.Bytes;
-        var pos33: Int;
-        var out45: haxe.io.BytesBuffer;
-        var b34: hl.Bytes;
-        var pos34: Int;
-        var out46: haxe.io.BytesBuffer;
-        var counters2: haxe.ds.StringMap<Int> = this.counters;
+        var counters2 = this.counters;
         if (counters2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
+            var out2 = __ctx.out;
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
-            var var9: Array<String> = ([] : Array<String>);
+            var var9 = ([] : Array<String>);
             var keys2: { function hasNext(): Bool; function next(): String; } = counters2.keys();
             while (keys2.hasNext()) {
-                var9.push(keys2.next());
+                var nextKey = keys2.next();
+                var9.push(nextKey);
             }
-            var var37: Int = var9.length + 1;
+            var var9Copy = var9;
+            var var37 = var9.length + 1;
             if (var37 >= 0 && var37 < 128) {
-                out3 = __ctx.out;
+                var out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                b3 = (@:privateAccess out3.b);
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var37;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var37;
+                }
             } else {
-                out4 = __ctx.out;
+                var out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                b4 = (@:privateAccess out4.b);
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5 = __ctx.out;
+                if ((@:privateAccess out5.pos) + 4 > (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
                 (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var37);
                 @:privateAccess out5.pos += 4;
             }
-            for (var70 in var9) {
+            for (var70 in var9Copy) {
                 if (var70 == null) {
-                    out6 = __ctx.out;
+                    var out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
-                    b5 = (@:privateAccess out6.b);
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
-                    b5[pos5] = 0;
+                    @:privateAccess {
+                        out6.b[out6.pos++] = 0;
+                    }
                 } else {
-                    ofString2 = haxe.io.Bytes.ofString(var70, null);
-                    var83 = ofString2.length + 1;
+                    var ofString2 = haxe.io.Bytes.ofString(var70, null);
+                    var var83 = ofString2.length + 1;
                     if (var83 >= 0 && var83 < 128) {
-                        out7 = __ctx.out;
+                        var out7 = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
-                        b6 = (@:privateAccess out7.b);
-                        pos6 = (@:privateAccess out7.pos);
-                        @:privateAccess out7.pos = pos6 + 1;
-                        b6[pos6] = var83;
+                        @:privateAccess {
+                            out7.b[out7.pos++] = var83;
+                        }
                     } else {
-                        out8 = __ctx.out;
+                        var out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
-                        b7 = (@:privateAccess out8.b);
-                        pos7 = (@:privateAccess out8.pos);
-                        @:privateAccess out8.pos = pos7 + 1;
-                        b7[pos7] = 128;
-                        out9 = __ctx.out;
-                        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
+                        @:privateAccess {
+                            out8.b[out8.pos++] = 128;
+                        }
+                        var out9 = __ctx.out;
+                        if ((@:privateAccess out9.pos) + 4 > (@:privateAccess out9.size)) {
                             (@:privateAccess out9.__expand(0));
                         }
                         (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var83);
@@ -527,27 +417,25 @@ class StoryManager implements hxbit.Serializable {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
-                get2 = cast(counters2.get(var70), Int);
+                var get2 = cast(counters2.get(var70), Int);
                 if (get2 >= 0 && get2 < 128) {
-                    out10 = __ctx.out;
+                    var out10 = __ctx.out;
                     if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                         (@:privateAccess out10.__expand(0));
                     }
-                    b8 = (@:privateAccess out10.b);
-                    pos8 = (@:privateAccess out10.pos);
-                    @:privateAccess out10.pos = pos8 + 1;
-                    b8[pos8] = get2;
+                    @:privateAccess {
+                        out10.b[out10.pos++] = get2;
+                    }
                 } else {
-                    out11 = __ctx.out;
+                    var out11 = __ctx.out;
                     if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                         (@:privateAccess out11.__expand(0));
                     }
-                    b9 = (@:privateAccess out11.b);
-                    pos9 = (@:privateAccess out11.pos);
-                    @:privateAccess out11.pos = pos9 + 1;
-                    b9[pos9] = 128;
-                    out12 = __ctx.out;
-                    if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
+                    @:privateAccess {
+                        out11.b[out11.pos++] = 128;
+                    }
+                    var out12 = __ctx.out;
+                    if ((@:privateAccess out12.pos) + 4 > (@:privateAccess out12.size)) {
                         (@:privateAccess out12.__expand(0));
                     }
                     (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), get2);
@@ -555,71 +443,68 @@ class StoryManager implements hxbit.Serializable {
                 }
             }
         }
-        var npcProgresses2: haxe.ds.EnumValueMap<Dynamic,Int> = this.npcProgresses;
+        var npcProgresses2 = this.npcProgresses;
         if (npcProgresses2 == null) {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
+            var out13 = __ctx.out;
             if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                 (@:privateAccess out13.__expand(0));
             }
-            var b10: hl.Bytes = (@:privateAccess out13.b);
-            var pos10: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos10 + 1;
-            b10[pos10] = 0;
+            @:privateAccess {
+                out13.b[out13.pos++] = 0;
+            }
         } else {
-            var var161: Array<NpcId> = ([] : Array<NpcId>);
+            var var161 = ([] : Array<NpcId>);
             var keys3: { function hasNext(): Bool; function next(): NpcId; } = npcProgresses2.keys();
             while (keys3.hasNext()) {
-                var161.push(keys3.next());
+                var nextKey = keys3.next();
+                var161.push(nextKey);
             }
-            var var167: Int = var161.length + 1;
+            var var161Copy = var161;
+            var var167 = var161.length + 1;
             if (var167 >= 0 && var167 < 128) {
-                out14 = __ctx.out;
+                var out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                     (@:privateAccess out14.__expand(0));
                 }
-                b11 = (@:privateAccess out14.b);
-                pos11 = (@:privateAccess out14.pos);
-                @:privateAccess out14.pos = pos11 + 1;
-                b11[pos11] = var167;
+                @:privateAccess {
+                    out14.b[out14.pos++] = var167;
+                }
             } else {
-                out15 = __ctx.out;
+                var out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
-                b12 = (@:privateAccess out15.b);
-                pos12 = (@:privateAccess out15.pos);
-                @:privateAccess out15.pos = pos12 + 1;
-                b12[pos12] = 128;
-                out16 = __ctx.out;
-                if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
+                @:privateAccess {
+                    out15.b[out15.pos++] = 128;
+                }
+                var out16 = __ctx.out;
+                if ((@:privateAccess out16.pos) + 4 > (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
                 (@:privateAccess out16.b).setI32((@:privateAccess out16.pos), var167);
                 @:privateAccess out16.pos += 4;
             }
-            for (var201 in var161) {
+            for (var201 in var161Copy) {
                 hxbit.enumSer.Macros.NpcId.doSerialize(__ctx, var201);
-                get3 = cast(npcProgresses2.get(var201), Int);
+                var get3 = cast(npcProgresses2.get(var201), Int);
                 if (get3 >= 0 && get3 < 128) {
-                    out17 = __ctx.out;
+                    var out17 = __ctx.out;
                     if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
                         (@:privateAccess out17.__expand(0));
                     }
-                    b13 = (@:privateAccess out17.b);
-                    pos13 = (@:privateAccess out17.pos);
-                    @:privateAccess out17.pos = pos13 + 1;
-                    b13[pos13] = get3;
+                    @:privateAccess {
+                        out17.b[out17.pos++] = get3;
+                    }
                 } else {
-                    out18 = __ctx.out;
+                    var out18 = __ctx.out;
                     if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
                         (@:privateAccess out18.__expand(0));
                     }
-                    b14 = (@:privateAccess out18.b);
-                    pos14 = (@:privateAccess out18.pos);
-                    @:privateAccess out18.pos = pos14 + 1;
-                    b14[pos14] = 128;
-                    out19 = __ctx.out;
-                    if ((@:privateAccess out19.size) < (@:privateAccess out19.pos) + 4) {
+                    @:privateAccess {
+                        out18.b[out18.pos++] = 128;
+                    }
+                    var out19 = __ctx.out;
+                    if ((@:privateAccess out19.pos) + 4 > (@:privateAccess out19.size)) {
                         (@:privateAccess out19.__expand(0));
                     }
                     (@:privateAccess out19.b).setI32((@:privateAccess out19.pos), get3);
@@ -627,81 +512,77 @@ class StoryManager implements hxbit.Serializable {
                 }
             }
         }
-        var loreRoomRunIds2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.loreRoomRunIds;
+        var loreRoomRunIds2 = this.loreRoomRunIds;
         if (loreRoomRunIds2 == null) {
-            var out20: haxe.io.BytesBuffer = __ctx.out;
+            var out20 = __ctx.out;
             if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
                 (@:privateAccess out20.__expand(0));
             }
-            var b15: hl.Bytes = (@:privateAccess out20.b);
-            var pos15: Int = (@:privateAccess out20.pos);
-            @:privateAccess out20.pos = pos15 + 1;
-            b15[pos15] = 0;
+            @:privateAccess {
+                out20.b[out20.pos++] = 0;
+            }
         } else {
-            var var249: Array<String> = ([] : Array<String>);
+            var var249 = ([] : Array<String>);
             var keys4: { function hasNext(): Bool; function next(): String; } = loreRoomRunIds2.keys();
             while (keys4.hasNext()) {
-                var249.push(keys4.next());
+                var nextKey = keys4.next();
+                var249.push(nextKey);
             }
-            var var258: Int = var249.length + 1;
+            var var249Copy = var249;
+            var var258 = var249.length + 1;
             if (var258 >= 0 && var258 < 128) {
-                out21 = __ctx.out;
+                var out21 = __ctx.out;
                 if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
                     (@:privateAccess out21.__expand(0));
                 }
-                b16 = (@:privateAccess out21.b);
-                pos16 = (@:privateAccess out21.pos);
-                @:privateAccess out21.pos = pos16 + 1;
-                b16[pos16] = var258;
+                @:privateAccess {
+                    out21.b[out21.pos++] = var258;
+                }
             } else {
-                out22 = __ctx.out;
+                var out22 = __ctx.out;
                 if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                     (@:privateAccess out22.__expand(0));
                 }
-                b17 = (@:privateAccess out22.b);
-                pos17 = (@:privateAccess out22.pos);
-                @:privateAccess out22.pos = pos17 + 1;
-                b17[pos17] = 128;
-                out23 = __ctx.out;
-                if ((@:privateAccess out23.size) < (@:privateAccess out23.pos) + 4) {
+                @:privateAccess {
+                    out22.b[out22.pos++] = 128;
+                }
+                var out23 = __ctx.out;
+                if ((@:privateAccess out23.pos) + 4 > (@:privateAccess out23.size)) {
                     (@:privateAccess out23.__expand(0));
                 }
                 (@:privateAccess out23.b).setI32((@:privateAccess out23.pos), var258);
                 @:privateAccess out23.pos += 4;
             }
-            for (var292 in var249) {
+            for (var292 in var249Copy) {
                 if (var292 == null) {
-                    out24 = __ctx.out;
+                    var out24 = __ctx.out;
                     if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
                         (@:privateAccess out24.__expand(0));
                     }
-                    b18 = (@:privateAccess out24.b);
-                    pos18 = (@:privateAccess out24.pos);
-                    @:privateAccess out24.pos = pos18 + 1;
-                    b18[pos18] = 0;
+                    @:privateAccess {
+                        out24.b[out24.pos++] = 0;
+                    }
                 } else {
-                    ofString3 = haxe.io.Bytes.ofString(var292, null);
-                    var308 = ofString3.length + 1;
+                    var ofString3 = haxe.io.Bytes.ofString(var292, null);
+                    var var308 = ofString3.length + 1;
                     if (var308 >= 0 && var308 < 128) {
-                        out25 = __ctx.out;
+                        var out25 = __ctx.out;
                         if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
                             (@:privateAccess out25.__expand(0));
                         }
-                        b19 = (@:privateAccess out25.b);
-                        pos19 = (@:privateAccess out25.pos);
-                        @:privateAccess out25.pos = pos19 + 1;
-                        b19[pos19] = var308;
+                        @:privateAccess {
+                            out25.b[out25.pos++] = var308;
+                        }
                     } else {
-                        out26 = __ctx.out;
+                        var out26 = __ctx.out;
                         if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
                             (@:privateAccess out26.__expand(0));
                         }
-                        b20 = (@:privateAccess out26.b);
-                        pos20 = (@:privateAccess out26.pos);
-                        @:privateAccess out26.pos = pos20 + 1;
-                        b20[pos20] = 128;
-                        out27 = __ctx.out;
-                        if ((@:privateAccess out27.size) < (@:privateAccess out27.pos) + 4) {
+                        @:privateAccess {
+                            out26.b[out26.pos++] = 128;
+                        }
+                        var out27 = __ctx.out;
+                        if ((@:privateAccess out27.pos) + 4 > (@:privateAccess out27.size)) {
                             (@:privateAccess out27.__expand(0));
                         }
                         (@:privateAccess out27.b).setI32((@:privateAccess out27.pos), var308);
@@ -709,109 +590,104 @@ class StoryManager implements hxbit.Serializable {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
                 }
-                get4 = cast(loreRoomRunIds2.get(var292), Int);
-                if (get4 >= 0 && get4 < 128) {
-                    out28 = __ctx.out;
+                var get4: Int = loreRoomRunIds2.get(var292);
+                var get4v = cast(get4, Int);
+                if (get4v >= 0 && get4v < 128) {
+                    var out28 = __ctx.out;
                     if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
                         (@:privateAccess out28.__expand(0));
                     }
-                    b21 = (@:privateAccess out28.b);
-                    pos21 = (@:privateAccess out28.pos);
-                    @:privateAccess out28.pos = pos21 + 1;
-                    b21[pos21] = get4;
+                    @:privateAccess {
+                        out28.b[out28.pos++] = get4v;
+                    }
                 } else {
-                    out29 = __ctx.out;
+                    var out29 = __ctx.out;
                     if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
                         (@:privateAccess out29.__expand(0));
                     }
-                    b22 = (@:privateAccess out29.b);
-                    pos22 = (@:privateAccess out29.pos);
-                    @:privateAccess out29.pos = pos22 + 1;
-                    b22[pos22] = 128;
-                    out30 = __ctx.out;
-                    if ((@:privateAccess out30.size) < (@:privateAccess out30.pos) + 4) {
+                    @:privateAccess {
+                        out29.b[out29.pos++] = 128;
+                    }
+                    var out30 = __ctx.out;
+                    if ((@:privateAccess out30.pos) + 4 > (@:privateAccess out30.size)) {
                         (@:privateAccess out30.__expand(0));
                     }
-                    (@:privateAccess out30.b).setI32((@:privateAccess out30.pos), get4);
+                    (@:privateAccess out30.b).setI32((@:privateAccess out30.pos), get4v);
                     @:privateAccess out30.pos += 4;
                 }
             }
         }
-        var visitedLoreRooms2: haxe.Constraints.IMap<String, Bool> = this.visitedLoreRooms;
+        var visitedLoreRooms2 = this.visitedLoreRooms;
         if (visitedLoreRooms2 == null) {
-            var out31: haxe.io.BytesBuffer = __ctx.out;
+            var out31 = __ctx.out;
             if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
                 (@:privateAccess out31.__expand(0));
             }
-            var b23: hl.Bytes = (@:privateAccess out31.b);
-            var pos23: Int = (@:privateAccess out31.pos);
-            @:privateAccess out31.pos = pos23 + 1;
-            b23[pos23] = 0;
+            @:privateAccess {
+                out31.b[out31.pos++] = 0;
+            }
         } else {
-            var var389: Array<String> = ([] : Array<String>);
+            var var389 = ([] : Array<String>);
             var keys5: { function hasNext(): Bool; function next(): String; } = visitedLoreRooms2.keys();
             while (keys5.hasNext()) {
-                var389.push(keys5.next());
+                var nextKey = keys5.next();
+                var389.push(nextKey);
             }
-            var var398: Int = var389.length + 1;
+            var var389Copy = var389;
+            var var398 = var389.length + 1;
             if (var398 >= 0 && var398 < 128) {
-                out32 = __ctx.out;
+                var out32 = __ctx.out;
                 if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
                     (@:privateAccess out32.__expand(0));
                 }
-                b24 = (@:privateAccess out32.b);
-                pos24 = (@:privateAccess out32.pos);
-                @:privateAccess out32.pos = pos24 + 1;
-                b24[pos24] = var398;
+                @:privateAccess {
+                    out32.b[out32.pos++] = var398;
+                }
             } else {
-                out33 = __ctx.out;
+                var out33 = __ctx.out;
                 if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
                     (@:privateAccess out33.__expand(0));
                 }
-                b25 = (@:privateAccess out33.b);
-                pos25 = (@:privateAccess out33.pos);
-                @:privateAccess out33.pos = pos25 + 1;
-                b25[pos25] = 128;
-                out34 = __ctx.out;
-                if ((@:privateAccess out34.size) < (@:privateAccess out34.pos) + 4) {
+                @:privateAccess {
+                    out33.b[out33.pos++] = 128;
+                }
+                var out34 = __ctx.out;
+                if ((@:privateAccess out34.pos) + 4 > (@:privateAccess out34.size)) {
                     (@:privateAccess out34.__expand(0));
                 }
                 (@:privateAccess out34.b).setI32((@:privateAccess out34.pos), var398);
                 @:privateAccess out34.pos += 4;
             }
-            for (var432 in var389) {
+            for (var432 in var389Copy) {
                 if (var432 == null) {
-                    out35 = __ctx.out;
+                    var out35 = __ctx.out;
                     if ((@:privateAccess out35.pos) == (@:privateAccess out35.size)) {
                         (@:privateAccess out35.__expand(0));
                     }
-                    b26 = (@:privateAccess out35.b);
-                    pos26 = (@:privateAccess out35.pos);
-                    @:privateAccess out35.pos = pos26 + 1;
-                    b26[pos26] = 0;
+                    @:privateAccess {
+                        out35.b[out35.pos++] = 0;
+                    }
                 } else {
-                    ofString4 = haxe.io.Bytes.ofString(var432, null);
-                    var448 = ofString4.length + 1;
+                    var ofString4 = haxe.io.Bytes.ofString(var432, null);
+                    var var448 = ofString4.length + 1;
                     if (var448 >= 0 && var448 < 128) {
-                        out36 = __ctx.out;
+                        var out36 = __ctx.out;
                         if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
                             (@:privateAccess out36.__expand(0));
                         }
-                        b27 = (@:privateAccess out36.b);
-                        pos27 = (@:privateAccess out36.pos);
-                        @:privateAccess out36.pos = pos27 + 1;
-                        b27[pos27] = var448;
+                        @:privateAccess {
+                            out36.b[out36.pos++] = var448;
+                        }
                     } else {
-                        out37 = __ctx.out;
+                        var out37 = __ctx.out;
                         if ((@:privateAccess out37.pos) == (@:privateAccess out37.size)) {
                             (@:privateAccess out37.__expand(0));
                         }
-                        b28 = (@:privateAccess out37.b);
-                        pos28 = (@:privateAccess out37.pos);
-                        @:privateAccess out37.pos = pos28 + 1;
-                        b28[pos28] = 128;
-                        out38 = __ctx.out;
-                        if ((@:privateAccess out38.size) < (@:privateAccess out38.pos) + 4) {
+                        @:privateAccess {
+                            out37.b[out37.pos++] = 128;
+                        }
+                        var out38 = __ctx.out;
+                        if ((@:privateAccess out38.pos) + 4 > (@:privateAccess out38.size)) {
                             (@:privateAccess out38.__expand(0));
                         }
                         (@:privateAccess out38.b).setI32((@:privateAccess out38.pos), var448);
@@ -819,49 +695,45 @@ class StoryManager implements hxbit.Serializable {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString4.b), 0, ofString4.length));
                 }
-                var485 = (cast(visitedLoreRooms2.get(var432), Bool) ? 1 : 0);
-                out39 = __ctx.out;
+                var var485 = (cast(visitedLoreRooms2.get(var432), Bool) ? 1 : 0);
+                var out39 = __ctx.out;
                 if ((@:privateAccess out39.pos) == (@:privateAccess out39.size)) {
                     (@:privateAccess out39.__expand(0));
                 }
-                b29 = (@:privateAccess out39.b);
-                pos29 = (@:privateAccess out39.pos);
-                @:privateAccess out39.pos = pos29 + 1;
-                b29[pos29] = var485;
+                @:privateAccess {
+                    out39.b[out39.pos++] = var485;
+                }
             }
         }
-        var plannedLores2: Array<Int> = this.plannedLores;
+        var plannedLores2 = this.plannedLores;
         if (plannedLores2 == null) {
-            var out40: haxe.io.BytesBuffer = __ctx.out;
+            var out40 = __ctx.out;
             if ((@:privateAccess out40.pos) == (@:privateAccess out40.size)) {
                 (@:privateAccess out40.__expand(0));
             }
-            var b30: hl.Bytes = (@:privateAccess out40.b);
-            var pos30: Int = (@:privateAccess out40.pos);
-            @:privateAccess out40.pos = pos30 + 1;
-            b30[pos30] = 0;
+            @:privateAccess {
+                out40.b[out40.pos++] = 0;
+            }
         } else {
-            var var505: Int = plannedLores2.length + 1;
+            var var505 = plannedLores2.length + 1;
             if (var505 >= 0 && var505 < 128) {
-                out41 = __ctx.out;
+                var out41 = __ctx.out;
                 if ((@:privateAccess out41.pos) == (@:privateAccess out41.size)) {
                     (@:privateAccess out41.__expand(0));
                 }
-                b31 = (@:privateAccess out41.b);
-                pos31 = (@:privateAccess out41.pos);
-                @:privateAccess out41.pos = pos31 + 1;
-                b31[pos31] = var505;
+                @:privateAccess {
+                    out41.b[out41.pos++] = var505;
+                }
             } else {
-                out42 = __ctx.out;
+                var out42 = __ctx.out;
                 if ((@:privateAccess out42.pos) == (@:privateAccess out42.size)) {
                     (@:privateAccess out42.__expand(0));
                 }
-                b32 = (@:privateAccess out42.b);
-                pos32 = (@:privateAccess out42.pos);
-                @:privateAccess out42.pos = pos32 + 1;
-                b32[pos32] = 128;
-                out43 = __ctx.out;
-                if ((@:privateAccess out43.size) < (@:privateAccess out43.pos) + 4) {
+                @:privateAccess {
+                    out42.b[out42.pos++] = 128;
+                }
+                var out43 = __ctx.out;
+                if ((@:privateAccess out43.pos) + 4 > (@:privateAccess out43.size)) {
                     (@:privateAccess out43.__expand(0));
                 }
                 (@:privateAccess out43.b).setI32((@:privateAccess out43.pos), var505);
@@ -869,25 +741,23 @@ class StoryManager implements hxbit.Serializable {
             }
             for (var539 in plannedLores2) {
                 if (var539 >= 0 && var539 < 128) {
-                    out44 = __ctx.out;
+                    var out44 = __ctx.out;
                     if ((@:privateAccess out44.pos) == (@:privateAccess out44.size)) {
                         (@:privateAccess out44.__expand(0));
                     }
-                    b33 = (@:privateAccess out44.b);
-                    pos33 = (@:privateAccess out44.pos);
-                    @:privateAccess out44.pos = pos33 + 1;
-                    b33[pos33] = var539;
+                    @:privateAccess {
+                        out44.b[out44.pos++] = var539;
+                    }
                 } else {
-                    out45 = __ctx.out;
+                    var out45 = __ctx.out;
                     if ((@:privateAccess out45.pos) == (@:privateAccess out45.size)) {
                         (@:privateAccess out45.__expand(0));
                     }
-                    b34 = (@:privateAccess out45.b);
-                    pos34 = (@:privateAccess out45.pos);
-                    @:privateAccess out45.pos = pos34 + 1;
-                    b34[pos34] = 128;
-                    out46 = __ctx.out;
-                    if ((@:privateAccess out46.size) < (@:privateAccess out46.pos) + 4) {
+                    @:privateAccess {
+                        out45.b[out45.pos++] = 128;
+                    }
+                    var out46 = __ctx.out;
+                    if ((@:privateAccess out46.pos) + 4 > (@:privateAccess out46.size)) {
                         (@:privateAccess out46.__expand(0));
                     }
                     (@:privateAccess out46.b).setI32((@:privateAccess out46.pos), var539);
@@ -895,27 +765,25 @@ class StoryManager implements hxbit.Serializable {
                 }
             }
         }
-        var storyDataVersion2: Int = this.storyDataVersion;
+        var storyDataVersion2 = this.storyDataVersion;
         if (storyDataVersion2 >= 0 && storyDataVersion2 < 128) {
-            var out47: haxe.io.BytesBuffer = __ctx.out;
+            var out47 = __ctx.out;
             if ((@:privateAccess out47.pos) == (@:privateAccess out47.size)) {
                 (@:privateAccess out47.__expand(0));
             }
-            var b35: hl.Bytes = (@:privateAccess out47.b);
-            var pos35: Int = (@:privateAccess out47.pos);
-            @:privateAccess out47.pos = pos35 + 1;
-            b35[pos35] = storyDataVersion2;
+            @:privateAccess {
+                out47.b[out47.pos++] = storyDataVersion2;
+            }
         } else {
-            var out48: haxe.io.BytesBuffer = __ctx.out;
+            var out48 = __ctx.out;
             if ((@:privateAccess out48.pos) == (@:privateAccess out48.size)) {
                 (@:privateAccess out48.__expand(0));
             }
-            var b36: hl.Bytes = (@:privateAccess out48.b);
-            var pos36: Int = (@:privateAccess out48.pos);
-            @:privateAccess out48.pos = pos36 + 1;
-            b36[pos36] = 128;
-            var out49: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out49.size) < (@:privateAccess out49.pos) + 4) {
+            @:privateAccess {
+                out48.b[out48.pos++] = 128;
+            }
+            var out49 = __ctx.out;
+            if ((@:privateAccess out49.pos) + 4 > (@:privateAccess out49.size)) {
                 (@:privateAccess out49.__expand(0));
             }
             (@:privateAccess out49.b).setI32((@:privateAccess out49.pos), storyDataVersion2);

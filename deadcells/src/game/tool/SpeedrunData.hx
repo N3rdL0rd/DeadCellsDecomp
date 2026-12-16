@@ -221,313 +221,46 @@ class SpeedrunData implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
         var var71: Int;
         var var75: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var pos8: Int;
-        var b8: hl.Bytes;
-        var pos9: Int;
-        var pos10: Int;
-        var id2: String;
-        var out10: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos11: Int;
-        var ofString2: haxe.io.Bytes;
-        var length2: Int;
-        var var119: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos12: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos13: Int;
-        var out13: haxe.io.BytesBuffer;
-        var pos14: Int;
-        var b12: hl.Bytes;
-        var pos15: Int;
-        var pos16: Int;
-        var t2: Float;
-        var out14: haxe.io.BytesBuffer;
-        var pos17: Int;
-        var pos18: Int;
-        var bytesAlignBuffer: hl.Bytes;
-        var pos19: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos21: Int;
-        var out17: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos22: Int;
-        var out18: haxe.io.BytesBuffer;
-        var out19: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos23: Int;
         var var235: Int;
         var var240: Int;
-        var out20: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos24: Int;
-        var out21: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos25: Int;
-        var out22: haxe.io.BytesBuffer;
-        var pos26: Int;
-        var b19: hl.Bytes;
-        var pos27: Int;
-        var pos28: Int;
-        var id3: String;
-        var out23: haxe.io.BytesBuffer;
-        var b20: hl.Bytes;
-        var pos29: Int;
-        var ofString3: haxe.io.Bytes;
-        var length3: Int;
-        var var288: Int;
-        var out24: haxe.io.BytesBuffer;
-        var b21: hl.Bytes;
-        var pos30: Int;
-        var out25: haxe.io.BytesBuffer;
-        var b22: hl.Bytes;
-        var pos31: Int;
-        var out26: haxe.io.BytesBuffer;
-        var pos32: Int;
-        var b23: hl.Bytes;
-        var pos33: Int;
-        var pos34: Int;
-        var t3: Float;
-        var out27: haxe.io.BytesBuffer;
-        var pos35: Int;
-        var pos36: Int;
-        var bytesAlignBuffer2: hl.Bytes;
-        var pos37: Int;
-        var out29: haxe.io.BytesBuffer;
-        var b25: hl.Bytes;
-        var pos39: Int;
-        var out30: haxe.io.BytesBuffer;
-        var b26: hl.Bytes;
-        var pos40: Int;
-        var out31: haxe.io.BytesBuffer;
-        var out32: haxe.io.BytesBuffer;
-        var b27: hl.Bytes;
-        var pos41: Int;
         var var408: Int;
         var var413: Int;
-        var out33: haxe.io.BytesBuffer;
-        var b28: hl.Bytes;
-        var pos42: Int;
-        var out34: haxe.io.BytesBuffer;
-        var b29: hl.Bytes;
-        var pos43: Int;
-        var out35: haxe.io.BytesBuffer;
-        var pos44: Int;
-        var b30: hl.Bytes;
-        var pos45: Int;
-        var pos46: Int;
-        var id4: String;
-        var out36: haxe.io.BytesBuffer;
-        var b31: hl.Bytes;
-        var pos47: Int;
-        var ofString4: haxe.io.Bytes;
-        var length4: Int;
-        var var461: Int;
-        var out37: haxe.io.BytesBuffer;
-        var b32: hl.Bytes;
-        var pos48: Int;
-        var out38: haxe.io.BytesBuffer;
-        var b33: hl.Bytes;
-        var pos49: Int;
-        var out39: haxe.io.BytesBuffer;
-        var pos50: Int;
-        var b34: hl.Bytes;
-        var pos51: Int;
-        var pos52: Int;
-        var t4: Float;
-        var out40: haxe.io.BytesBuffer;
-        var pos53: Int;
-        var pos54: Int;
-        var bytesAlignBuffer3: hl.Bytes;
-        var pos55: Int;
-        var out42: haxe.io.BytesBuffer;
-        var b36: hl.Bytes;
-        var pos57: Int;
-        var out43: haxe.io.BytesBuffer;
-        var b37: hl.Bytes;
-        var pos58: Int;
-        var out44: haxe.io.BytesBuffer;
-        var out45: haxe.io.BytesBuffer;
-        var b38: hl.Bytes;
-        var pos59: Int;
         var var581: Int;
         var var586: Int;
-        var out46: haxe.io.BytesBuffer;
-        var b39: hl.Bytes;
-        var pos60: Int;
-        var out47: haxe.io.BytesBuffer;
-        var b40: hl.Bytes;
-        var pos61: Int;
-        var out48: haxe.io.BytesBuffer;
-        var pos62: Int;
-        var b41: hl.Bytes;
-        var pos63: Int;
-        var pos64: Int;
-        var id5: String;
-        var out49: haxe.io.BytesBuffer;
-        var b42: hl.Bytes;
-        var pos65: Int;
-        var ofString5: haxe.io.Bytes;
-        var length5: Int;
-        var var634: Int;
-        var out50: haxe.io.BytesBuffer;
-        var b43: hl.Bytes;
-        var pos66: Int;
-        var out51: haxe.io.BytesBuffer;
-        var b44: hl.Bytes;
-        var pos67: Int;
-        var out52: haxe.io.BytesBuffer;
-        var pos68: Int;
-        var b45: hl.Bytes;
-        var pos69: Int;
-        var pos70: Int;
-        var t5: Float;
-        var out53: haxe.io.BytesBuffer;
-        var pos71: Int;
-        var pos72: Int;
-        var bytesAlignBuffer4: hl.Bytes;
-        var pos73: Int;
-        var out55: haxe.io.BytesBuffer;
-        var b47: hl.Bytes;
-        var pos75: Int;
-        var out56: haxe.io.BytesBuffer;
-        var b48: hl.Bytes;
-        var pos76: Int;
-        var out57: haxe.io.BytesBuffer;
-        var out58: haxe.io.BytesBuffer;
-        var b49: hl.Bytes;
-        var pos77: Int;
         var var754: Int;
         var var759: Int;
-        var out59: haxe.io.BytesBuffer;
-        var b50: hl.Bytes;
-        var pos78: Int;
-        var out60: haxe.io.BytesBuffer;
-        var b51: hl.Bytes;
-        var pos79: Int;
-        var out61: haxe.io.BytesBuffer;
-        var pos80: Int;
-        var b52: hl.Bytes;
-        var pos81: Int;
-        var pos82: Int;
-        var id6: String;
-        var out62: haxe.io.BytesBuffer;
-        var b53: hl.Bytes;
-        var pos83: Int;
-        var ofString6: haxe.io.Bytes;
-        var length6: Int;
-        var var807: Int;
-        var out63: haxe.io.BytesBuffer;
-        var b54: hl.Bytes;
-        var pos84: Int;
-        var out64: haxe.io.BytesBuffer;
-        var b55: hl.Bytes;
-        var pos85: Int;
-        var out65: haxe.io.BytesBuffer;
-        var pos86: Int;
-        var b56: hl.Bytes;
-        var pos87: Int;
-        var pos88: Int;
-        var t6: Float;
-        var out66: haxe.io.BytesBuffer;
-        var pos89: Int;
-        var pos90: Int;
-        var bytesAlignBuffer5: hl.Bytes;
-        var pos91: Int;
-        var out68: haxe.io.BytesBuffer;
-        var b58: hl.Bytes;
-        var pos93: Int;
-        var out69: haxe.io.BytesBuffer;
-        var b59: hl.Bytes;
-        var pos94: Int;
-        var out70: haxe.io.BytesBuffer;
-        var out71: haxe.io.BytesBuffer;
-        var b60: hl.Bytes;
-        var pos95: Int;
         var var928: Int;
-        var out72: haxe.io.BytesBuffer;
-        var b61: hl.Bytes;
-        var pos96: Int;
-        var out73: haxe.io.BytesBuffer;
-        var b62: hl.Bytes;
-        var pos97: Int;
-        var out74: haxe.io.BytesBuffer;
-        var pos98: Int;
-        var b63: hl.Bytes;
-        var pos99: Int;
-        var pos100: Int;
-        var bc2: Int;
-        var out75: haxe.io.BytesBuffer;
-        var b64: hl.Bytes;
-        var pos101: Int;
-        var out76: haxe.io.BytesBuffer;
-        var b65: hl.Bytes;
-        var pos102: Int;
-        var out77: haxe.io.BytesBuffer;
-        var pos103: Int;
-        var b66: hl.Bytes;
-        var pos104: Int;
-        var pos105: Int;
-        var t7: Float;
-        var out78: haxe.io.BytesBuffer;
-        var pos106: Int;
-        var pos107: Int;
-        var bytesAlignBuffer6: hl.Bytes;
-        var pos108: Int;
         var bestAnchoredTimePerLevel2: Array<{ var id: String; var t: Float; }> = cast this.bestAnchoredTimePerLevel;
         if (bestAnchoredTimePerLevel2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
+            var out2 = __ctx.out;
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
-            var var29: Int = bestAnchoredTimePerLevel2.length + 1;
+            var var29 = bestAnchoredTimePerLevel2.length + 1;
             if (var29 >= 0 && var29 < 128) {
-                out3 = __ctx.out;
+                var out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                b3 = (@:privateAccess out3.b);
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var29;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var29;
+                }
             } else {
-                out4 = __ctx.out;
+                var out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                b4 = (@:privateAccess out4.b);
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5 = __ctx.out;
+                if ((@:privateAccess out5.pos) + 4 > (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
                 (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var29);
@@ -535,147 +268,127 @@ class SpeedrunData implements hxbit.Serializable {
             }
             for (var11 in bestAnchoredTimePerLevel2) {
                 if (var11 == null) {
-                    out6 = __ctx.out;
+                    var out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
-                    b5 = (@:privateAccess out6.b);
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
-                    b5[pos5] = 0;
+                    @:privateAccess {
+                        out6.b[out6.pos++] = 0;
+                    }
                 } else {
-                    var71 = 0;
+                    var var71 = 0;
                     if (var11.id != null) {
                         var71 = var71 | 1;
                     }
-                    var75 = var71 + 1;
-                    if (var71 + 1 >= 0 && var71 + 1 < 128) {
-                        out7 = __ctx.out;
+                    var var75 = var71 + 1;
+                    if (var75 >= 0 && var75 < 128) {
+                        var out7 = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
-                        b6 = (@:privateAccess out7.b);
-                        pos6 = (@:privateAccess out7.pos);
-                        @:privateAccess out7.pos = pos6 + 1;
-                        b6[pos6] = var75;
+                        @:privateAccess {
+                            out7.b[out7.pos++] = var75;
+                        }
                     } else {
-                        out8 = __ctx.out;
+                        var out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
-                        b7 = (@:privateAccess out8.b);
-                        pos7 = (@:privateAccess out8.pos);
-                        @:privateAccess out8.pos = pos7 + 1;
-                        b7[pos7] = 128;
-                        out9 = __ctx.out;
-                        pos8 = (@:privateAccess out9.pos);
-                        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
+                        @:privateAccess {
+                            out8.b[out8.pos++] = 128;
+                        }
+                        var out9 = __ctx.out;
+                        if ((@:privateAccess out9.pos) + 4 > (@:privateAccess out9.size)) {
                             (@:privateAccess out9.__expand(0));
                         }
-                        b8 = (@:privateAccess out9.b);
-                        pos9 = (@:privateAccess out9.pos);
-                        b8.setI32((@:privateAccess out9.pos), var75);
-                        pos10 = (@:privateAccess out9.pos);
+                        (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var75);
                         @:privateAccess out9.pos += 4;
                     }
                     if (var71 & 1 != 0) {
-                        id2 = var11.id;
+                        var id2 = var11.id;
                         if (id2 == null) {
-                            out10 = __ctx.out;
+                            var out10 = __ctx.out;
                             if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                                 (@:privateAccess out10.__expand(0));
                             }
-                            b9 = (@:privateAccess out10.b);
-                            pos11 = (@:privateAccess out10.pos);
-                            @:privateAccess out10.pos = pos11 + 1;
-                            b9[pos11] = 0;
+                            @:privateAccess {
+                                out10.b[out10.pos++] = 0;
+                            }
                         } else {
-                            ofString2 = haxe.io.Bytes.ofString(id2, null);
-                            length2 = ofString2.length;
-                            var119 = ofString2.length + 1;
+                            var ofString2 = haxe.io.Bytes.ofString(id2, null);
+                            var length2 = ofString2.length;
+                            var var119 = ofString2.length + 1;
                             if (var119 >= 0 && var119 < 128) {
-                                out11 = __ctx.out;
+                                var out11 = __ctx.out;
                                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                                     (@:privateAccess out11.__expand(0));
                                 }
-                                b10 = (@:privateAccess out11.b);
-                                pos12 = (@:privateAccess out11.pos);
-                                @:privateAccess out11.pos = pos12 + 1;
-                                b10[pos12] = var119;
+                                @:privateAccess {
+                                    out11.b[out11.pos++] = var119;
+                                }
                             } else {
-                                out12 = __ctx.out;
+                                var out12 = __ctx.out;
                                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                                     (@:privateAccess out12.__expand(0));
                                 }
-                                b11 = (@:privateAccess out12.b);
-                                pos13 = (@:privateAccess out12.pos);
-                                @:privateAccess out12.pos = pos13 + 1;
-                                b11[pos13] = 128;
-                                out13 = __ctx.out;
-                                pos14 = (@:privateAccess out13.pos);
-                                if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
+                                @:privateAccess {
+                                    out12.b[out12.pos++] = 128;
+                                }
+                                var out13 = __ctx.out;
+                                if ((@:privateAccess out13.pos) + 4 > (@:privateAccess out13.size)) {
                                     (@:privateAccess out13.__expand(0));
                                 }
-                                b12 = (@:privateAccess out13.b);
-                                pos15 = (@:privateAccess out13.pos);
-                                b12.setI32((@:privateAccess out13.pos), var119);
-                                pos16 = (@:privateAccess out13.pos);
+                                (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), var119);
                                 @:privateAccess out13.pos += 4;
                             }
                             (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                         }
                     }
-                    t2 = var11.t;
-                    out14 = __ctx.out;
-                    pos17 = (@:privateAccess out14.pos);
-                    if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
+                    var t2 = var11.t;
+                    var out14 = __ctx.out;
+                    if ((@:privateAccess out14.pos) + 4 > (@:privateAccess out14.size)) {
                         (@:privateAccess out14.__expand(0));
                     }
-                    pos18 = (@:privateAccess out14.pos);
                     if ((@:privateAccess out14.pos) & 3 == 0) {
                         (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), t2);
                     } else {
-                        bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                        var bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer.setF32(0, t2);
                         ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
-                    pos19 = (@:privateAccess out14.pos);
                     @:privateAccess out14.pos += 4;
                 }
             }
         }
         var bestTimePerLevel2: Array<{ var id: String; var t: Float; }> = cast this.bestTimePerLevel;
         if (bestTimePerLevel2 == null) {
-            var out15: haxe.io.BytesBuffer = __ctx.out;
+            var out15 = __ctx.out;
             if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                 (@:privateAccess out15.__expand(0));
             }
-            var b13: hl.Bytes = (@:privateAccess out15.b);
-            var pos20: Int = (@:privateAccess out15.pos);
-            @:privateAccess out15.pos = pos20 + 1;
-            b13[pos20] = 0;
+            @:privateAccess {
+                out15.b[out15.pos++] = 0;
+            }
         } else {
-            var var189: Int = bestTimePerLevel2.length + 1;
+            var var189 = bestTimePerLevel2.length + 1;
             if (var189 >= 0 && var189 < 128) {
-                out16 = __ctx.out;
+                var out16 = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
-                b14 = (@:privateAccess out16.b);
-                pos21 = (@:privateAccess out16.pos);
-                @:privateAccess out16.pos = pos21 + 1;
-                b14[pos21] = var189;
+                @:privateAccess {
+                    out16.b[out16.pos++] = var189;
+                }
             } else {
-                out17 = __ctx.out;
+                var out17 = __ctx.out;
                 if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
                     (@:privateAccess out17.__expand(0));
                 }
-                b15 = (@:privateAccess out17.b);
-                pos22 = (@:privateAccess out17.pos);
-                @:privateAccess out17.pos = pos22 + 1;
-                b15[pos22] = 128;
-                out18 = __ctx.out;
-                if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
+                @:privateAccess {
+                    out17.b[out17.pos++] = 128;
+                }
+                var out18 = __ctx.out;
+                if ((@:privateAccess out18.pos) + 4 > (@:privateAccess out18.size)) {
                     (@:privateAccess out18.__expand(0));
                 }
                 (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), var189);
@@ -683,147 +396,127 @@ class SpeedrunData implements hxbit.Serializable {
             }
             for (var223 in bestTimePerLevel2) {
                 if (var223 == null) {
-                    out19 = __ctx.out;
+                    var out19 = __ctx.out;
                     if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
                         (@:privateAccess out19.__expand(0));
                     }
-                    b16 = (@:privateAccess out19.b);
-                    pos23 = (@:privateAccess out19.pos);
-                    @:privateAccess out19.pos = pos23 + 1;
-                    b16[pos23] = 0;
+                    @:privateAccess {
+                        out19.b[out19.pos++] = 0;
+                    }
                 } else {
-                    var235 = 0;
+                    var var235 = 0;
                     if (var223.id != null) {
                         var235 = var235 | 1;
                     }
-                    var240 = var235 + 1;
-                    if (var235 + 1 >= 0 && var235 + 1 < 128) {
-                        out20 = __ctx.out;
+                    var var240 = var235 + 1;
+                    if (var240 >= 0 && var240 < 128) {
+                        var out20 = __ctx.out;
                         if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
                             (@:privateAccess out20.__expand(0));
                         }
-                        b17 = (@:privateAccess out20.b);
-                        pos24 = (@:privateAccess out20.pos);
-                        @:privateAccess out20.pos = pos24 + 1;
-                        b17[pos24] = var240;
+                        @:privateAccess {
+                            out20.b[out20.pos++] = var240;
+                        }
                     } else {
-                        out21 = __ctx.out;
+                        var out21 = __ctx.out;
                         if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
                             (@:privateAccess out21.__expand(0));
                         }
-                        b18 = (@:privateAccess out21.b);
-                        pos25 = (@:privateAccess out21.pos);
-                        @:privateAccess out21.pos = pos25 + 1;
-                        b18[pos25] = 128;
-                        out22 = __ctx.out;
-                        pos26 = (@:privateAccess out22.pos);
-                        if ((@:privateAccess out22.size) < (@:privateAccess out22.pos) + 4) {
+                        @:privateAccess {
+                            out21.b[out21.pos++] = 128;
+                        }
+                        var out22 = __ctx.out;
+                        if ((@:privateAccess out22.pos) + 4 > (@:privateAccess out22.size)) {
                             (@:privateAccess out22.__expand(0));
                         }
-                        b19 = (@:privateAccess out22.b);
-                        pos27 = (@:privateAccess out22.pos);
-                        b19.setI32((@:privateAccess out22.pos), var240);
-                        pos28 = (@:privateAccess out22.pos);
+                        (@:privateAccess out22.b).setI32((@:privateAccess out22.pos), var240);
                         @:privateAccess out22.pos += 4;
                     }
                     if (var235 & 1 != 0) {
-                        id3 = var223.id;
+                        var id3 = var223.id;
                         if (id3 == null) {
-                            out23 = __ctx.out;
+                            var out23 = __ctx.out;
                             if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
                                 (@:privateAccess out23.__expand(0));
                             }
-                            b20 = (@:privateAccess out23.b);
-                            pos29 = (@:privateAccess out23.pos);
-                            @:privateAccess out23.pos = pos29 + 1;
-                            b20[pos29] = 0;
+                            @:privateAccess {
+                                out23.b[out23.pos++] = 0;
+                            }
                         } else {
-                            ofString3 = haxe.io.Bytes.ofString(id3, null);
-                            length3 = ofString3.length;
-                            var288 = ofString3.length + 1;
+                            var ofString3 = haxe.io.Bytes.ofString(id3, null);
+                            var length3 = ofString3.length;
+                            var var288 = ofString3.length + 1;
                             if (var288 >= 0 && var288 < 128) {
-                                out24 = __ctx.out;
+                                var out24 = __ctx.out;
                                 if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
                                     (@:privateAccess out24.__expand(0));
                                 }
-                                b21 = (@:privateAccess out24.b);
-                                pos30 = (@:privateAccess out24.pos);
-                                @:privateAccess out24.pos = pos30 + 1;
-                                b21[pos30] = var288;
+                                @:privateAccess {
+                                    out24.b[out24.pos++] = var288;
+                                }
                             } else {
-                                out25 = __ctx.out;
+                                var out25 = __ctx.out;
                                 if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
                                     (@:privateAccess out25.__expand(0));
                                 }
-                                b22 = (@:privateAccess out25.b);
-                                pos31 = (@:privateAccess out25.pos);
-                                @:privateAccess out25.pos = pos31 + 1;
-                                b22[pos31] = 128;
-                                out26 = __ctx.out;
-                                pos32 = (@:privateAccess out26.pos);
-                                if ((@:privateAccess out26.size) < (@:privateAccess out26.pos) + 4) {
+                                @:privateAccess {
+                                    out25.b[out25.pos++] = 128;
+                                }
+                                var out26 = __ctx.out;
+                                if ((@:privateAccess out26.pos) + 4 > (@:privateAccess out26.size)) {
                                     (@:privateAccess out26.__expand(0));
                                 }
-                                b23 = (@:privateAccess out26.b);
-                                pos33 = (@:privateAccess out26.pos);
-                                b23.setI32((@:privateAccess out26.pos), var288);
-                                pos34 = (@:privateAccess out26.pos);
+                                (@:privateAccess out26.b).setI32((@:privateAccess out26.pos), var288);
                                 @:privateAccess out26.pos += 4;
                             }
                             (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
                         }
                     }
-                    t3 = var223.t;
-                    out27 = __ctx.out;
-                    pos35 = (@:privateAccess out27.pos);
-                    if ((@:privateAccess out27.size) < (@:privateAccess out27.pos) + 4) {
+                    var t3 = var223.t;
+                    var out27 = __ctx.out;
+                    if ((@:privateAccess out27.pos) + 4 > (@:privateAccess out27.size)) {
                         (@:privateAccess out27.__expand(0));
                     }
-                    pos36 = (@:privateAccess out27.pos);
                     if ((@:privateAccess out27.pos) & 3 == 0) {
                         (@:privateAccess out27.b).setF32((@:privateAccess out27.pos), t3);
                     } else {
-                        bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                        var bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer2.setF32(0, t3);
                         ((@:privateAccess out27.b)).blit((@:privateAccess out27.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
-                    pos37 = (@:privateAccess out27.pos);
                     @:privateAccess out27.pos += 4;
                 }
             }
         }
         var runTimePerLevel2: Array<{ var id: String; var t: Float; }> = cast this.runTimePerLevel;
         if (runTimePerLevel2 == null) {
-            var out28: haxe.io.BytesBuffer = __ctx.out;
+            var out28 = __ctx.out;
             if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
                 (@:privateAccess out28.__expand(0));
             }
-            var b24: hl.Bytes = (@:privateAccess out28.b);
-            var pos38: Int = (@:privateAccess out28.pos);
-            @:privateAccess out28.pos = pos38 + 1;
-            b24[pos38] = 0;
+            @:privateAccess {
+                out28.b[out28.pos++] = 0;
+            }
         } else {
-            var var362: Int = runTimePerLevel2.length + 1;
+            var var362 = runTimePerLevel2.length + 1;
             if (var362 >= 0 && var362 < 128) {
-                out29 = __ctx.out;
+                var out29 = __ctx.out;
                 if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
                     (@:privateAccess out29.__expand(0));
                 }
-                b25 = (@:privateAccess out29.b);
-                pos39 = (@:privateAccess out29.pos);
-                @:privateAccess out29.pos = pos39 + 1;
-                b25[pos39] = var362;
+                @:privateAccess {
+                    out29.b[out29.pos++] = var362;
+                }
             } else {
-                out30 = __ctx.out;
+                var out30 = __ctx.out;
                 if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
                     (@:privateAccess out30.__expand(0));
                 }
-                b26 = (@:privateAccess out30.b);
-                pos40 = (@:privateAccess out30.pos);
-                @:privateAccess out30.pos = pos40 + 1;
-                b26[pos40] = 128;
-                out31 = __ctx.out;
-                if ((@:privateAccess out31.size) < (@:privateAccess out31.pos) + 4) {
+                @:privateAccess {
+                    out30.b[out30.pos++] = 128;
+                }
+                var out31 = __ctx.out;
+                if ((@:privateAccess out31.pos) + 4 > (@:privateAccess out31.size)) {
                     (@:privateAccess out31.__expand(0));
                 }
                 (@:privateAccess out31.b).setI32((@:privateAccess out31.pos), var362);
@@ -831,147 +524,127 @@ class SpeedrunData implements hxbit.Serializable {
             }
             for (var396 in runTimePerLevel2) {
                 if (var396 == null) {
-                    out32 = __ctx.out;
+                    var out32 = __ctx.out;
                     if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
                         (@:privateAccess out32.__expand(0));
                     }
-                    b27 = (@:privateAccess out32.b);
-                    pos41 = (@:privateAccess out32.pos);
-                    @:privateAccess out32.pos = pos41 + 1;
-                    b27[pos41] = 0;
+                    @:privateAccess {
+                        out32.b[out32.pos++] = 0;
+                    }
                 } else {
-                    var408 = 0;
+                    var var408 = 0;
                     if (var396.id != null) {
                         var408 = var408 | 1;
                     }
-                    var413 = var408 + 1;
-                    if (var408 + 1 >= 0 && var408 + 1 < 128) {
-                        out33 = __ctx.out;
+                    var var413 = var408 + 1;
+                    if (var413 >= 0 && var413 < 128) {
+                        var out33 = __ctx.out;
                         if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
                             (@:privateAccess out33.__expand(0));
                         }
-                        b28 = (@:privateAccess out33.b);
-                        pos42 = (@:privateAccess out33.pos);
-                        @:privateAccess out33.pos = pos42 + 1;
-                        b28[pos42] = var413;
+                        @:privateAccess {
+                            out33.b[out33.pos++] = var413;
+                        }
                     } else {
-                        out34 = __ctx.out;
+                        var out34 = __ctx.out;
                         if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
                             (@:privateAccess out34.__expand(0));
                         }
-                        b29 = (@:privateAccess out34.b);
-                        pos43 = (@:privateAccess out34.pos);
-                        @:privateAccess out34.pos = pos43 + 1;
-                        b29[pos43] = 128;
-                        out35 = __ctx.out;
-                        pos44 = (@:privateAccess out35.pos);
-                        if ((@:privateAccess out35.size) < (@:privateAccess out35.pos) + 4) {
+                        @:privateAccess {
+                            out34.b[out34.pos++] = 128;
+                        }
+                        var out35 = __ctx.out;
+                        if ((@:privateAccess out35.pos) + 4 > (@:privateAccess out35.size)) {
                             (@:privateAccess out35.__expand(0));
                         }
-                        b30 = (@:privateAccess out35.b);
-                        pos45 = (@:privateAccess out35.pos);
-                        b30.setI32((@:privateAccess out35.pos), var413);
-                        pos46 = (@:privateAccess out35.pos);
+                        (@:privateAccess out35.b).setI32((@:privateAccess out35.pos), var413);
                         @:privateAccess out35.pos += 4;
                     }
                     if (var408 & 1 != 0) {
-                        id4 = var396.id;
+                        var id4 = var396.id;
                         if (id4 == null) {
-                            out36 = __ctx.out;
+                            var out36 = __ctx.out;
                             if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
                                 (@:privateAccess out36.__expand(0));
                             }
-                            b31 = (@:privateAccess out36.b);
-                            pos47 = (@:privateAccess out36.pos);
-                            @:privateAccess out36.pos = pos47 + 1;
-                            b31[pos47] = 0;
+                            @:privateAccess {
+                                out36.b[out36.pos++] = 0;
+                            }
                         } else {
-                            ofString4 = haxe.io.Bytes.ofString(id4, null);
-                            length4 = ofString4.length;
-                            var461 = ofString4.length + 1;
+                            var ofString4 = haxe.io.Bytes.ofString(id4, null);
+                            var length4 = ofString4.length;
+                            var var461 = ofString4.length + 1;
                             if (var461 >= 0 && var461 < 128) {
-                                out37 = __ctx.out;
+                                var out37 = __ctx.out;
                                 if ((@:privateAccess out37.pos) == (@:privateAccess out37.size)) {
                                     (@:privateAccess out37.__expand(0));
                                 }
-                                b32 = (@:privateAccess out37.b);
-                                pos48 = (@:privateAccess out37.pos);
-                                @:privateAccess out37.pos = pos48 + 1;
-                                b32[pos48] = var461;
+                                @:privateAccess {
+                                    out37.b[out37.pos++] = var461;
+                                }
                             } else {
-                                out38 = __ctx.out;
+                                var out38 = __ctx.out;
                                 if ((@:privateAccess out38.pos) == (@:privateAccess out38.size)) {
                                     (@:privateAccess out38.__expand(0));
                                 }
-                                b33 = (@:privateAccess out38.b);
-                                pos49 = (@:privateAccess out38.pos);
-                                @:privateAccess out38.pos = pos49 + 1;
-                                b33[pos49] = 128;
-                                out39 = __ctx.out;
-                                pos50 = (@:privateAccess out39.pos);
-                                if ((@:privateAccess out39.size) < (@:privateAccess out39.pos) + 4) {
+                                @:privateAccess {
+                                    out38.b[out38.pos++] = 128;
+                                }
+                                var out39 = __ctx.out;
+                                if ((@:privateAccess out39.pos) + 4 > (@:privateAccess out39.size)) {
                                     (@:privateAccess out39.__expand(0));
                                 }
-                                b34 = (@:privateAccess out39.b);
-                                pos51 = (@:privateAccess out39.pos);
-                                b34.setI32((@:privateAccess out39.pos), var461);
-                                pos52 = (@:privateAccess out39.pos);
+                                (@:privateAccess out39.b).setI32((@:privateAccess out39.pos), var461);
                                 @:privateAccess out39.pos += 4;
                             }
                             (@:privateAccess __ctx.out.__add((@:privateAccess ofString4.b), 0, ofString4.length));
                         }
                     }
-                    t4 = var396.t;
-                    out40 = __ctx.out;
-                    pos53 = (@:privateAccess out40.pos);
-                    if ((@:privateAccess out40.size) < (@:privateAccess out40.pos) + 4) {
+                    var t4 = var396.t;
+                    var out40 = __ctx.out;
+                    if ((@:privateAccess out40.pos) + 4 > (@:privateAccess out40.size)) {
                         (@:privateAccess out40.__expand(0));
                     }
-                    pos54 = (@:privateAccess out40.pos);
                     if ((@:privateAccess out40.pos) & 3 == 0) {
                         (@:privateAccess out40.b).setF32((@:privateAccess out40.pos), t4);
                     } else {
-                        bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                        var bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer3.setF32(0, t4);
                         ((@:privateAccess out40.b)).blit((@:privateAccess out40.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
-                    pos55 = (@:privateAccess out40.pos);
                     @:privateAccess out40.pos += 4;
                 }
             }
         }
         var anchoredRunLevelDelta2: Array<{ var id: String; var t: Float; }> = cast this.anchoredRunLevelDelta;
         if (anchoredRunLevelDelta2 == null) {
-            var out41: haxe.io.BytesBuffer = __ctx.out;
+            var out41 = __ctx.out;
             if ((@:privateAccess out41.pos) == (@:privateAccess out41.size)) {
                 (@:privateAccess out41.__expand(0));
             }
-            var b35: hl.Bytes = (@:privateAccess out41.b);
-            var pos56: Int = (@:privateAccess out41.pos);
-            @:privateAccess out41.pos = pos56 + 1;
-            b35[pos56] = 0;
+            @:privateAccess {
+                out41.b[out41.pos++] = 0;
+            }
         } else {
-            var var535: Int = anchoredRunLevelDelta2.length + 1;
+            var var535 = anchoredRunLevelDelta2.length + 1;
             if (var535 >= 0 && var535 < 128) {
-                out42 = __ctx.out;
+                var out42 = __ctx.out;
                 if ((@:privateAccess out42.pos) == (@:privateAccess out42.size)) {
                     (@:privateAccess out42.__expand(0));
                 }
-                b36 = (@:privateAccess out42.b);
-                pos57 = (@:privateAccess out42.pos);
-                @:privateAccess out42.pos = pos57 + 1;
-                b36[pos57] = var535;
+                @:privateAccess {
+                    out42.b[out42.pos++] = var535;
+                }
             } else {
-                out43 = __ctx.out;
+                var out43 = __ctx.out;
                 if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
                     (@:privateAccess out43.__expand(0));
                 }
-                b37 = (@:privateAccess out43.b);
-                pos58 = (@:privateAccess out43.pos);
-                @:privateAccess out43.pos = pos58 + 1;
-                b37[pos58] = 128;
-                out44 = __ctx.out;
-                if ((@:privateAccess out44.size) < (@:privateAccess out44.pos) + 4) {
+                @:privateAccess {
+                    out43.b[out43.pos++] = 128;
+                }
+                var out44 = __ctx.out;
+                if ((@:privateAccess out44.pos) + 4 > (@:privateAccess out44.size)) {
                     (@:privateAccess out44.__expand(0));
                 }
                 (@:privateAccess out44.b).setI32((@:privateAccess out44.pos), var535);
@@ -979,147 +652,127 @@ class SpeedrunData implements hxbit.Serializable {
             }
             for (var569 in anchoredRunLevelDelta2) {
                 if (var569 == null) {
-                    out45 = __ctx.out;
+                    var out45 = __ctx.out;
                     if ((@:privateAccess out45.pos) == (@:privateAccess out45.size)) {
                         (@:privateAccess out45.__expand(0));
                     }
-                    b38 = (@:privateAccess out45.b);
-                    pos59 = (@:privateAccess out45.pos);
-                    @:privateAccess out45.pos = pos59 + 1;
-                    b38[pos59] = 0;
+                    @:privateAccess {
+                        out45.b[out45.pos++] = 0;
+                    }
                 } else {
-                    var581 = 0;
+                    var var581 = 0;
                     if (var569.id != null) {
                         var581 = var581 | 1;
                     }
-                    var586 = var581 + 1;
-                    if (var581 + 1 >= 0 && var581 + 1 < 128) {
-                        out46 = __ctx.out;
+                    var var586 = var581 + 1;
+                    if (var586 >= 0 && var586 < 128) {
+                        var out46 = __ctx.out;
                         if ((@:privateAccess out46.pos) == (@:privateAccess out46.size)) {
                             (@:privateAccess out46.__expand(0));
                         }
-                        b39 = (@:privateAccess out46.b);
-                        pos60 = (@:privateAccess out46.pos);
-                        @:privateAccess out46.pos = pos60 + 1;
-                        b39[pos60] = var586;
+                        @:privateAccess {
+                            out46.b[out46.pos++] = var586;
+                        }
                     } else {
-                        out47 = __ctx.out;
+                        var out47 = __ctx.out;
                         if ((@:privateAccess out47.pos) == (@:privateAccess out47.size)) {
                             (@:privateAccess out47.__expand(0));
                         }
-                        b40 = (@:privateAccess out47.b);
-                        pos61 = (@:privateAccess out47.pos);
-                        @:privateAccess out47.pos = pos61 + 1;
-                        b40[pos61] = 128;
-                        out48 = __ctx.out;
-                        pos62 = (@:privateAccess out48.pos);
-                        if ((@:privateAccess out48.size) < (@:privateAccess out48.pos) + 4) {
+                        @:privateAccess {
+                            out47.b[out47.pos++] = 128;
+                        }
+                        var out48 = __ctx.out;
+                        if ((@:privateAccess out48.pos) + 4 > (@:privateAccess out48.size)) {
                             (@:privateAccess out48.__expand(0));
                         }
-                        b41 = (@:privateAccess out48.b);
-                        pos63 = (@:privateAccess out48.pos);
-                        b41.setI32((@:privateAccess out48.pos), var586);
-                        pos64 = (@:privateAccess out48.pos);
+                        (@:privateAccess out48.b).setI32((@:privateAccess out48.pos), var586);
                         @:privateAccess out48.pos += 4;
                     }
                     if (var581 & 1 != 0) {
-                        id5 = var569.id;
+                        var id5 = var569.id;
                         if (id5 == null) {
-                            out49 = __ctx.out;
+                            var out49 = __ctx.out;
                             if ((@:privateAccess out49.pos) == (@:privateAccess out49.size)) {
                                 (@:privateAccess out49.__expand(0));
                             }
-                            b42 = (@:privateAccess out49.b);
-                            pos65 = (@:privateAccess out49.pos);
-                            @:privateAccess out49.pos = pos65 + 1;
-                            b42[pos65] = 0;
+                            @:privateAccess {
+                                out49.b[out49.pos++] = 0;
+                            }
                         } else {
-                            ofString5 = haxe.io.Bytes.ofString(id5, null);
-                            length5 = ofString5.length;
-                            var634 = ofString5.length + 1;
+                            var ofString5 = haxe.io.Bytes.ofString(id5, null);
+                            var length5 = ofString5.length;
+                            var var634 = ofString5.length + 1;
                             if (var634 >= 0 && var634 < 128) {
-                                out50 = __ctx.out;
+                                var out50 = __ctx.out;
                                 if ((@:privateAccess out50.pos) == (@:privateAccess out50.size)) {
                                     (@:privateAccess out50.__expand(0));
                                 }
-                                b43 = (@:privateAccess out50.b);
-                                pos66 = (@:privateAccess out50.pos);
-                                @:privateAccess out50.pos = pos66 + 1;
-                                b43[pos66] = var634;
+                                @:privateAccess {
+                                    out50.b[out50.pos++] = var634;
+                                }
                             } else {
-                                out51 = __ctx.out;
+                                var out51 = __ctx.out;
                                 if ((@:privateAccess out51.pos) == (@:privateAccess out51.size)) {
                                     (@:privateAccess out51.__expand(0));
                                 }
-                                b44 = (@:privateAccess out51.b);
-                                pos67 = (@:privateAccess out51.pos);
-                                @:privateAccess out51.pos = pos67 + 1;
-                                b44[pos67] = 128;
-                                out52 = __ctx.out;
-                                pos68 = (@:privateAccess out52.pos);
-                                if ((@:privateAccess out52.size) < (@:privateAccess out52.pos) + 4) {
+                                @:privateAccess {
+                                    out51.b[out51.pos++] = 128;
+                                }
+                                var out52 = __ctx.out;
+                                if ((@:privateAccess out52.pos) + 4 > (@:privateAccess out52.size)) {
                                     (@:privateAccess out52.__expand(0));
                                 }
-                                b45 = (@:privateAccess out52.b);
-                                pos69 = (@:privateAccess out52.pos);
-                                b45.setI32((@:privateAccess out52.pos), var634);
-                                pos70 = (@:privateAccess out52.pos);
+                                (@:privateAccess out52.b).setI32((@:privateAccess out52.pos), var634);
                                 @:privateAccess out52.pos += 4;
                             }
                             (@:privateAccess __ctx.out.__add((@:privateAccess ofString5.b), 0, ofString5.length));
                         }
                     }
-                    t5 = var569.t;
-                    out53 = __ctx.out;
-                    pos71 = (@:privateAccess out53.pos);
-                    if ((@:privateAccess out53.size) < (@:privateAccess out53.pos) + 4) {
+                    var t5 = var569.t;
+                    var out53 = __ctx.out;
+                    if ((@:privateAccess out53.pos) + 4 > (@:privateAccess out53.size)) {
                         (@:privateAccess out53.__expand(0));
                     }
-                    pos72 = (@:privateAccess out53.pos);
                     if ((@:privateAccess out53.pos) & 3 == 0) {
                         (@:privateAccess out53.b).setF32((@:privateAccess out53.pos), t5);
                     } else {
-                        bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                        var bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer4.setF32(0, t5);
                         ((@:privateAccess out53.b)).blit((@:privateAccess out53.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
-                    pos73 = (@:privateAccess out53.pos);
                     @:privateAccess out53.pos += 4;
                 }
             }
         }
         var runLevelDelta2: Array<{ var id: String; var t: Float; }> = cast this.runLevelDelta;
         if (runLevelDelta2 == null) {
-            var out54: haxe.io.BytesBuffer = __ctx.out;
+            var out54 = __ctx.out;
             if ((@:privateAccess out54.pos) == (@:privateAccess out54.size)) {
                 (@:privateAccess out54.__expand(0));
             }
-            var b46: hl.Bytes = (@:privateAccess out54.b);
-            var pos74: Int = (@:privateAccess out54.pos);
-            @:privateAccess out54.pos = pos74 + 1;
-            b46[pos74] = 0;
+            @:privateAccess {
+                out54.b[out54.pos++] = 0;
+            }
         } else {
-            var var708: Int = runLevelDelta2.length + 1;
+            var var708 = runLevelDelta2.length + 1;
             if (var708 >= 0 && var708 < 128) {
-                out55 = __ctx.out;
+                var out55 = __ctx.out;
                 if ((@:privateAccess out55.pos) == (@:privateAccess out55.size)) {
                     (@:privateAccess out55.__expand(0));
                 }
-                b47 = (@:privateAccess out55.b);
-                pos75 = (@:privateAccess out55.pos);
-                @:privateAccess out55.pos = pos75 + 1;
-                b47[pos75] = var708;
+                @:privateAccess {
+                    out55.b[out55.pos++] = var708;
+                }
             } else {
-                out56 = __ctx.out;
+                var out56 = __ctx.out;
                 if ((@:privateAccess out56.pos) == (@:privateAccess out56.size)) {
                     (@:privateAccess out56.__expand(0));
                 }
-                b48 = (@:privateAccess out56.b);
-                pos76 = (@:privateAccess out56.pos);
-                @:privateAccess out56.pos = pos76 + 1;
-                b48[pos76] = 128;
-                out57 = __ctx.out;
-                if ((@:privateAccess out57.size) < (@:privateAccess out57.pos) + 4) {
+                @:privateAccess {
+                    out56.b[out56.pos++] = 128;
+                }
+                var out57 = __ctx.out;
+                if ((@:privateAccess out57.pos) + 4 > (@:privateAccess out57.size)) {
                     (@:privateAccess out57.__expand(0));
                 }
                 (@:privateAccess out57.b).setI32((@:privateAccess out57.pos), var708);
@@ -1127,147 +780,127 @@ class SpeedrunData implements hxbit.Serializable {
             }
             for (var742 in runLevelDelta2) {
                 if (var742 == null) {
-                    out58 = __ctx.out;
+                    var out58 = __ctx.out;
                     if ((@:privateAccess out58.pos) == (@:privateAccess out58.size)) {
                         (@:privateAccess out58.__expand(0));
                     }
-                    b49 = (@:privateAccess out58.b);
-                    pos77 = (@:privateAccess out58.pos);
-                    @:privateAccess out58.pos = pos77 + 1;
-                    b49[pos77] = 0;
+                    @:privateAccess {
+                        out58.b[out58.pos++] = 0;
+                    }
                 } else {
-                    var754 = 0;
+                    var var754 = 0;
                     if (var742.id != null) {
                         var754 = var754 | 1;
                     }
-                    var759 = var754 + 1;
-                    if (var754 + 1 >= 0 && var754 + 1 < 128) {
-                        out59 = __ctx.out;
+                    var var759 = var754 + 1;
+                    if (var759 >= 0 && var759 < 128) {
+                        var out59 = __ctx.out;
                         if ((@:privateAccess out59.pos) == (@:privateAccess out59.size)) {
                             (@:privateAccess out59.__expand(0));
                         }
-                        b50 = (@:privateAccess out59.b);
-                        pos78 = (@:privateAccess out59.pos);
-                        @:privateAccess out59.pos = pos78 + 1;
-                        b50[pos78] = var759;
+                        @:privateAccess {
+                            out59.b[out59.pos++] = var759;
+                        }
                     } else {
-                        out60 = __ctx.out;
+                        var out60 = __ctx.out;
                         if ((@:privateAccess out60.pos) == (@:privateAccess out60.size)) {
                             (@:privateAccess out60.__expand(0));
                         }
-                        b51 = (@:privateAccess out60.b);
-                        pos79 = (@:privateAccess out60.pos);
-                        @:privateAccess out60.pos = pos79 + 1;
-                        b51[pos79] = 128;
-                        out61 = __ctx.out;
-                        pos80 = (@:privateAccess out61.pos);
-                        if ((@:privateAccess out61.size) < (@:privateAccess out61.pos) + 4) {
+                        @:privateAccess {
+                            out60.b[out60.pos++] = 128;
+                        }
+                        var out61 = __ctx.out;
+                        if ((@:privateAccess out61.pos) + 4 > (@:privateAccess out61.size)) {
                             (@:privateAccess out61.__expand(0));
                         }
-                        b52 = (@:privateAccess out61.b);
-                        pos81 = (@:privateAccess out61.pos);
-                        b52.setI32((@:privateAccess out61.pos), var759);
-                        pos82 = (@:privateAccess out61.pos);
+                        (@:privateAccess out61.b).setI32((@:privateAccess out61.pos), var759);
                         @:privateAccess out61.pos += 4;
                     }
                     if (var754 & 1 != 0) {
-                        id6 = var742.id;
+                        var id6 = var742.id;
                         if (id6 == null) {
-                            out62 = __ctx.out;
+                            var out62 = __ctx.out;
                             if ((@:privateAccess out62.pos) == (@:privateAccess out62.size)) {
                                 (@:privateAccess out62.__expand(0));
                             }
-                            b53 = (@:privateAccess out62.b);
-                            pos83 = (@:privateAccess out62.pos);
-                            @:privateAccess out62.pos = pos83 + 1;
-                            b53[pos83] = 0;
+                            @:privateAccess {
+                                out62.b[out62.pos++] = 0;
+                            }
                         } else {
-                            ofString6 = haxe.io.Bytes.ofString(id6, null);
-                            length6 = ofString6.length;
-                            var807 = ofString6.length + 1;
+                            var ofString6 = haxe.io.Bytes.ofString(id6, null);
+                            var length6 = ofString6.length;
+                            var var807 = ofString6.length + 1;
                             if (var807 >= 0 && var807 < 128) {
-                                out63 = __ctx.out;
+                                var out63 = __ctx.out;
                                 if ((@:privateAccess out63.pos) == (@:privateAccess out63.size)) {
                                     (@:privateAccess out63.__expand(0));
                                 }
-                                b54 = (@:privateAccess out63.b);
-                                pos84 = (@:privateAccess out63.pos);
-                                @:privateAccess out63.pos = pos84 + 1;
-                                b54[pos84] = var807;
+                                @:privateAccess {
+                                    out63.b[out63.pos++] = var807;
+                                }
                             } else {
-                                out64 = __ctx.out;
+                                var out64 = __ctx.out;
                                 if ((@:privateAccess out64.pos) == (@:privateAccess out64.size)) {
                                     (@:privateAccess out64.__expand(0));
                                 }
-                                b55 = (@:privateAccess out64.b);
-                                pos85 = (@:privateAccess out64.pos);
-                                @:privateAccess out64.pos = pos85 + 1;
-                                b55[pos85] = 128;
-                                out65 = __ctx.out;
-                                pos86 = (@:privateAccess out65.pos);
-                                if ((@:privateAccess out65.size) < (@:privateAccess out65.pos) + 4) {
+                                @:privateAccess {
+                                    out64.b[out64.pos++] = 128;
+                                }
+                                var out65 = __ctx.out;
+                                if ((@:privateAccess out65.pos) + 4 > (@:privateAccess out65.size)) {
                                     (@:privateAccess out65.__expand(0));
                                 }
-                                b56 = (@:privateAccess out65.b);
-                                pos87 = (@:privateAccess out65.pos);
-                                b56.setI32((@:privateAccess out65.pos), var807);
-                                pos88 = (@:privateAccess out65.pos);
+                                (@:privateAccess out65.b).setI32((@:privateAccess out65.pos), var807);
                                 @:privateAccess out65.pos += 4;
                             }
                             (@:privateAccess __ctx.out.__add((@:privateAccess ofString6.b), 0, ofString6.length));
                         }
                     }
-                    t6 = var742.t;
-                    out66 = __ctx.out;
-                    pos89 = (@:privateAccess out66.pos);
-                    if ((@:privateAccess out66.size) < (@:privateAccess out66.pos) + 4) {
+                    var t6 = var742.t;
+                    var out66 = __ctx.out;
+                    if ((@:privateAccess out66.pos) + 4 > (@:privateAccess out66.size)) {
                         (@:privateAccess out66.__expand(0));
                     }
-                    pos90 = (@:privateAccess out66.pos);
                     if ((@:privateAccess out66.pos) & 3 == 0) {
                         (@:privateAccess out66.b).setF32((@:privateAccess out66.pos), t6);
                     } else {
-                        bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                        var bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer5.setF32(0, t6);
                         ((@:privateAccess out66.b)).blit((@:privateAccess out66.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
-                    pos91 = (@:privateAccess out66.pos);
                     @:privateAccess out66.pos += 4;
                 }
             }
         }
         var bestRunTime2: Array<{ var bc: Int; var t: Float; }> = cast this.bestRunTime;
         if (bestRunTime2 == null) {
-            var out67: haxe.io.BytesBuffer = __ctx.out;
+            var out67 = __ctx.out;
             if ((@:privateAccess out67.pos) == (@:privateAccess out67.size)) {
                 (@:privateAccess out67.__expand(0));
             }
-            var b57: hl.Bytes = (@:privateAccess out67.b);
-            var pos92: Int = (@:privateAccess out67.pos);
-            @:privateAccess out67.pos = pos92 + 1;
-            b57[pos92] = 0;
+            @:privateAccess {
+                out67.b[out67.pos++] = 0;
+            }
         } else {
-            var var881: Int = bestRunTime2.length + 1;
+            var var881 = bestRunTime2.length + 1;
             if (var881 >= 0 && var881 < 128) {
-                out68 = __ctx.out;
+                var out68 = __ctx.out;
                 if ((@:privateAccess out68.pos) == (@:privateAccess out68.size)) {
                     (@:privateAccess out68.__expand(0));
                 }
-                b58 = (@:privateAccess out68.b);
-                pos93 = (@:privateAccess out68.pos);
-                @:privateAccess out68.pos = pos93 + 1;
-                b58[pos93] = var881;
+                @:privateAccess {
+                    out68.b[out68.pos++] = var881;
+                }
             } else {
-                out69 = __ctx.out;
+                var out69 = __ctx.out;
                 if ((@:privateAccess out69.pos) == (@:privateAccess out69.size)) {
                     (@:privateAccess out69.__expand(0));
                 }
-                b59 = (@:privateAccess out69.b);
-                pos94 = (@:privateAccess out69.pos);
-                @:privateAccess out69.pos = pos94 + 1;
-                b59[pos94] = 128;
-                out70 = __ctx.out;
-                if ((@:privateAccess out70.size) < (@:privateAccess out70.pos) + 4) {
+                @:privateAccess {
+                    out69.b[out69.pos++] = 128;
+                }
+                var out70 = __ctx.out;
+                if ((@:privateAccess out70.pos) + 4 > (@:privateAccess out70.size)) {
                     (@:privateAccess out70.__expand(0));
                 }
                 (@:privateAccess out70.b).setI32((@:privateAccess out70.pos), var881);
@@ -1275,103 +908,88 @@ class SpeedrunData implements hxbit.Serializable {
             }
             for (var22 in bestRunTime2) {
                 if (var22 == null) {
-                    out71 = __ctx.out;
+                    var out71 = __ctx.out;
                     if ((@:privateAccess out71.pos) == (@:privateAccess out71.size)) {
                         (@:privateAccess out71.__expand(0));
                     }
-                    b60 = (@:privateAccess out71.b);
-                    pos95 = (@:privateAccess out71.pos);
-                    @:privateAccess out71.pos = pos95 + 1;
-                    b60[pos95] = 0;
+                    @:privateAccess {
+                        out71.b[out71.pos++] = 0;
+                    }
                 } else {
-                    var928 = 0 + 1;
-                    if (0 + 1 >= 0 && 0 + 1 < 128) {
-                        out72 = __ctx.out;
+                    var fbits = 0;
+                    var var928 = fbits + 1;
+                    if (var928 >= 0 && var928 < 128) {
+                        var out72 = __ctx.out;
                         if ((@:privateAccess out72.pos) == (@:privateAccess out72.size)) {
                             (@:privateAccess out72.__expand(0));
                         }
-                        b61 = (@:privateAccess out72.b);
-                        pos96 = (@:privateAccess out72.pos);
-                        @:privateAccess out72.pos = pos96 + 1;
-                        b61[pos96] = var928;
+                        @:privateAccess {
+                            out72.b[out72.pos++] = var928;
+                        }
                     } else {
-                        out73 = __ctx.out;
+                        var out73 = __ctx.out;
                         if ((@:privateAccess out73.pos) == (@:privateAccess out73.size)) {
                             (@:privateAccess out73.__expand(0));
                         }
-                        b62 = (@:privateAccess out73.b);
-                        pos97 = (@:privateAccess out73.pos);
-                        @:privateAccess out73.pos = pos97 + 1;
-                        b62[pos97] = 128;
-                        out74 = __ctx.out;
-                        pos98 = (@:privateAccess out74.pos);
-                        if ((@:privateAccess out74.size) < (@:privateAccess out74.pos) + 4) {
+                        @:privateAccess {
+                            out73.b[out73.pos++] = 128;
+                        }
+                        var out74 = __ctx.out;
+                        if ((@:privateAccess out74.pos) + 4 > (@:privateAccess out74.size)) {
                             (@:privateAccess out74.__expand(0));
                         }
-                        b63 = (@:privateAccess out74.b);
-                        pos99 = (@:privateAccess out74.pos);
-                        b63.setI32((@:privateAccess out74.pos), var928);
-                        pos100 = (@:privateAccess out74.pos);
+                        (@:privateAccess out74.b).setI32((@:privateAccess out74.pos), var928);
                         @:privateAccess out74.pos += 4;
                     }
-                    bc2 = var22.bc;
+                    var bc2 = var22.bc;
                     if (bc2 >= 0 && bc2 < 128) {
-                        out75 = __ctx.out;
+                        var out75 = __ctx.out;
                         if ((@:privateAccess out75.pos) == (@:privateAccess out75.size)) {
                             (@:privateAccess out75.__expand(0));
                         }
-                        b64 = (@:privateAccess out75.b);
-                        pos101 = (@:privateAccess out75.pos);
-                        @:privateAccess out75.pos = pos101 + 1;
-                        b64[pos101] = bc2;
+                        @:privateAccess {
+                            out75.b[out75.pos++] = bc2;
+                        }
                     } else {
-                        out76 = __ctx.out;
+                        var out76 = __ctx.out;
                         if ((@:privateAccess out76.pos) == (@:privateAccess out76.size)) {
                             (@:privateAccess out76.__expand(0));
                         }
-                        b65 = (@:privateAccess out76.b);
-                        pos102 = (@:privateAccess out76.pos);
-                        @:privateAccess out76.pos = pos102 + 1;
-                        b65[pos102] = 128;
-                        out77 = __ctx.out;
-                        pos103 = (@:privateAccess out77.pos);
-                        if ((@:privateAccess out77.size) < (@:privateAccess out77.pos) + 4) {
+                        @:privateAccess {
+                            out76.b[out76.pos++] = 128;
+                        }
+                        var out77 = __ctx.out;
+                        if ((@:privateAccess out77.pos) + 4 > (@:privateAccess out77.size)) {
                             (@:privateAccess out77.__expand(0));
                         }
-                        b66 = (@:privateAccess out77.b);
-                        pos104 = (@:privateAccess out77.pos);
-                        b66.setI32((@:privateAccess out77.pos), bc2);
-                        pos105 = (@:privateAccess out77.pos);
+                        (@:privateAccess out77.b).setI32((@:privateAccess out77.pos), bc2);
                         @:privateAccess out77.pos += 4;
                     }
-                    t7 = var22.t;
-                    out78 = __ctx.out;
-                    pos106 = (@:privateAccess out78.pos);
-                    if ((@:privateAccess out78.size) < (@:privateAccess out78.pos) + 4) {
+                    var t7 = var22.t;
+                    var out78 = __ctx.out;
+                    if ((@:privateAccess out78.pos) + 4 > (@:privateAccess out78.size)) {
                         (@:privateAccess out78.__expand(0));
                     }
-                    pos107 = (@:privateAccess out78.pos);
                     if ((@:privateAccess out78.pos) & 3 == 0) {
                         (@:privateAccess out78.b).setF32((@:privateAccess out78.pos), t7);
                     } else {
-                        bytesAlignBuffer6 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                        var bytesAlignBuffer6 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer6.setF32(0, t7);
                         ((@:privateAccess out78.b)).blit((@:privateAccess out78.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
-                    pos108 = (@:privateAccess out78.pos);
                     @:privateAccess out78.pos += 4;
                 }
             }
         }
-        var previousLevelTime2: Float = this.previousLevelTime;
-        var out79: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out79.size) < (@:privateAccess out79.pos) + 4) {
+        var previousLevelTime2 = this.previousLevelTime;
+        var out79 = __ctx.out;
+        if ((@:privateAccess out79.pos) + 4 > (@:privateAccess out79.size)) {
             (@:privateAccess out79.__expand(0));
         }
         if ((@:privateAccess out79.pos) & 3 == 0) {
             (@:privateAccess out79.b).setF32((@:privateAccess out79.pos), previousLevelTime2);
         } else {
-            var bytesAlignBuffer7: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
+            var bytesAlignBuffer7 = (@:privateAccess haxe.io.Bytes.alignBuffer);
             bytesAlignBuffer7.setF32(0, previousLevelTime2);
             ((@:privateAccess out79.b)).blit((@:privateAccess out79.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
         }

@@ -522,6 +522,9 @@ enum __ClosureCtx_21853 {
 }
 
 class LangMod {
+    public static var __dummy0: Int;
+    public static var __dummy1: Int;
+    public static var __dummy2: Int;
     public static var REG_TAG: EReg = new EReg("\\{(.*?)@([A-Z]{2}|img)\\}", "g");
 
     public static function listBitmapFontGlyphs(font: hxd.res.BitmapFont): haxe.ds.IntMap<h2d.Font.FontChar> {

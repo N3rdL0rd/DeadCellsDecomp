@@ -200,10 +200,11 @@ class Path implements hxbit.Serializable {
             var34 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var42 = var34;
         if (var34 == 0) {
             var9 = null;
         } else {
-            var var42: Int = var34 - 1;
+            var42--;
             var var44: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
             if (var42 > 0) {
                 var44[var42 - 1] = cast null;

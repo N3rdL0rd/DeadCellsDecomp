@@ -2956,11 +2956,12 @@ class HeroHead implements hxbit.Serializable {
             var34 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var45 = var34;
         if (var34 == 0) {
             var14 = null;
         } else {
+            var45--;
             var14 = ([] : Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }>);
-            var var45: Int = var34 - 1;
             for (var17 in 0...var45) {
                                 var48 = __ctx.input.get(__ctx.inPos++);
                 if (var48 == 128) {
