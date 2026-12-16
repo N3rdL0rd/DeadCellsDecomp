@@ -518,14 +518,14 @@ class Parser {
                 holes.push(p);
             }
         }
-        var var33: Array<Array<Dynamic>> = [];
+        var var33: Array<Array<Polygon>> = [];
         var i: Int = 0;
         var shapesLength2: Int = shapes.length;
         while (i < shapesLength2) {
             i++;
             var33.push(new Array());
         }
-        var shapeHoles: Array<Array<Dynamic>> = var33;
+        var shapeHoles: Array<Array<Polygon>> = var33;
         var holesLength: Int = holes.length;
         for (i in 0...holesLength) {
             bestShape = -1;
@@ -533,11 +533,10 @@ class Parser {
             shapesLength = shapes.length;
             for (j in 0...shapesLength) {
                 score = holes[i].inclusionScore(shapes[j]);
-                if (score < 0 || bestShape >= 0 && !(score < bestScore)) {
-                    continue;
+                if (score >= 0 && (bestShape < 0 || score < bestScore)) {
+                    bestScore = score;
+                    bestShape = j;
                 }
-                bestScore = score;
-                bestShape = j;
             }
             if (bestShape >= 0) {
                 shapeHoles[bestShape].push(holes[i]);

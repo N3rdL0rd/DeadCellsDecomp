@@ -1065,7 +1065,7 @@ class TrackEntry implements spine.support.utils.Poolable {
     public function hasTimeline(id: Int): Bool {
         var timelines: Array<spine.Timeline> = cast this.animation.timelines;
         var i: Int = 0;
-        var n: Int = timelines.length;
+        var n: Int = this.animation.timelines.length;
         while (i < n) {
             if (timelines[i].getPropertyId() == id) {
                 return true;

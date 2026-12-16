@@ -63,17 +63,10 @@ class AnimManager {
     }
 
     public function setPlayRatio(r: Float): AnimManager {
-        var var46: Int;
         if (!this.destroyed && this.stack.length > 0) {
             this.stack[0].animCursor = Std.int(r * (this.stack[0].frames.length - 1));
             var var39: AnimInstance = this.stack[0];
-            var frames2: Array<Int> = var39.frames;
-            if (var39.reverse) {
-                var46 = var39.frames.length - 1 - var39.animCursor;
-            } else {
-                var46 = var39.animCursor;
-            }
-            var var47: Int = frames2[var46];
+            var var47: Int = var39.frames[var39.reverse ? var39.frames.length - 1 - var39.animCursor : var39.animCursor];
             if (var39.spr.get_anim().onEnterFrame != null && var39.lastFrame != var47) {
                 var39.spr.get_anim().onEnterFrame(var47);
             }
@@ -90,17 +83,10 @@ class AnimManager {
     }
 
     public function setFrame(frame: Int): AnimManager {
-        var var32: Int;
         if (!this.destroyed && this.stack.length > 0) {
             this.stack[0].animCursor = frame;
             var var26: AnimInstance = this.stack[0];
-            var frames2: Array<Int> = var26.frames;
-            if (var26.reverse) {
-                var32 = frames2.length - 1 - var26.animCursor;
-            } else {
-                var32 = var26.animCursor;
-            }
-            var var33: Int = frames2[var32];
+            var var33: Int = var26.frames[var26.reverse ? var26.frames.length - 1 - var26.animCursor : var26.animCursor];
             if (var26.spr.get_anim().onEnterFrame != null && var26.lastFrame != var33) {
                 var26.spr.get_anim().onEnterFrame(var33);
             }
@@ -172,13 +158,7 @@ class AnimManager {
                 }
             }
             var var71: AnimInstance = this.stack[0];
-            var frames2: Array<Int> = var71.frames;
-            if (var71.reverse) {
-                var78 = var71.frames.length - 1 - var71.animCursor;
-            } else {
-                var78 = var71.animCursor;
-            }
-            var var79: Int = frames2[var78];
+            var var79: Int = var71.frames[var71.reverse ? var71.frames.length - 1 - var71.animCursor : var71.animCursor];
             if (var71.spr.get_anim().onEnterFrame != null && var71.lastFrame != var79) {
                 var71.spr.get_anim().onEnterFrame(var79);
             }
@@ -230,13 +210,7 @@ class AnimManager {
                 }
             }
             var var66: AnimInstance = this.stack[0];
-            var frames2: Array<Int> = var66.frames;
-            if (var66.reverse) {
-                var73 = var66.frames.length - 1 - var66.animCursor;
-            } else {
-                var73 = var66.animCursor;
-            }
-            var var74: Int = frames2[var73];
+            var var74: Int = var66.frames[var66.reverse ? var66.frames.length - 1 - var66.animCursor : var66.animCursor];
             if (var66.spr.get_anim().onEnterFrame != null && var66.lastFrame != var74) {
                 var66.spr.get_anim().onEnterFrame(var74);
             }
@@ -261,13 +235,7 @@ class AnimManager {
         this.overlap = new AnimInstance(this.spr, g);
         this.overlap.speed = cast(spd, Float);
         var overlap2: AnimInstance = this.overlap;
-        var frames2: Array<Int> = overlap2.frames;
-        if (overlap2.reverse) {
-            var35 = overlap2.frames.length - 1 - overlap2.animCursor;
-        } else {
-            var35 = overlap2.animCursor;
-        }
-        var var36: Int = frames2[var35];
+        var var36: Int = overlap2.frames[overlap2.reverse ? overlap2.frames.length - 1 - overlap2.animCursor : overlap2.animCursor];
         if (overlap2.spr.get_anim().onEnterFrame != null && overlap2.lastFrame != var36) {
             overlap2.spr.get_anim().onEnterFrame(var36);
         }
@@ -325,13 +293,7 @@ class AnimManager {
             var length2: Int = stack2.length;
             if (var31 == stack2[0]) {
                 var40 = this.stack[0];
-                frames2 = var40.frames;
-                if (var40.reverse) {
-                    var46 = var40.frames.length - 1 - var40.animCursor;
-                } else {
-                    var46 = var40.animCursor;
-                }
-                var47 = frames2[var46];
+                var47 = var40.frames[var40.reverse ? var40.frames.length - 1 - var40.animCursor : var40.animCursor];
                 if (var40.spr.get_anim().onEnterFrame != null && var40.lastFrame != var47) {
                     var40.spr.get_anim().onEnterFrame(var47);
                 }
@@ -652,13 +614,7 @@ class AnimManager {
                 a.animCursor++;
                 var9 = a.frames.length;
                 if (a.animCursor < var9) {
-                    aFrames = a.frames;
-                    if (a.reverse) {
-                        var66 = a.frames.length - 1 - a.animCursor;
-                    } else {
-                        var66 = a.animCursor;
-                    }
-                    var67 = aFrames[var66];
+                    var67 = a.frames[a.reverse ? a.frames.length - 1 - a.animCursor : a.animCursor];
                     if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != var67) {
                         a.spr.get_anim().onEnterFrame(var67);
                     }
@@ -709,13 +665,7 @@ class AnimManager {
                                     stack5 = cast this.stack;
                                     var27 = stack5.length;
                                     var161 = stack5[0];
-                                    frames2 = var161.frames;
-                                    if (var161.reverse) {
-                                        var169 = var161.frames.length - 1 - var161.animCursor;
-                                    } else {
-                                        var169 = var161.animCursor;
-                                    }
-                                    var170 = frames2[var169];
+                                    var170 = var161.frames[var161.reverse ? var161.frames.length - 1 - var161.animCursor : var161.animCursor];
                                     if (var161.spr.get_anim().onEnterFrame != null && var161.lastFrame != var170) {
                                         var161.spr.get_anim().onEnterFrame(var170);
                                     }
@@ -781,13 +731,7 @@ class AnimManager {
                         stack7 = cast this.stack;
                         var30 = stack7.length;
                         var227 = stack7[0];
-                        frames3 = var227.frames;
-                        if (var227.reverse) {
-                            var235 = var227.frames.length - 1 - var227.animCursor;
-                        } else {
-                            var235 = var227.animCursor;
-                        }
-                        var236 = frames3[var235];
+                        var236 = var227.frames[var227.reverse ? var227.frames.length - 1 - var227.animCursor : var227.animCursor];
                         if (var227.spr.get_anim().onEnterFrame != null && var227.lastFrame != var236) {
                             var227.spr.get_anim().onEnterFrame(var236);
                         }
@@ -805,13 +749,7 @@ class AnimManager {
             }
             if (this.overlap != null) {
                 overlap6 = this.overlap;
-                frames4 = overlap6.frames;
-                if (overlap6.reverse) {
-                    var261 = overlap6.frames.length - 1 - overlap6.animCursor;
-                } else {
-                    var261 = overlap6.animCursor;
-                }
-                var262 = frames4[var261];
+                var262 = overlap6.frames[overlap6.reverse ? overlap6.frames.length - 1 - overlap6.animCursor : overlap6.animCursor];
                 if (overlap6.spr.get_anim().onEnterFrame != null && overlap6.lastFrame != var262) {
                     overlap6.spr.get_anim().onEnterFrame(var262);
                 }

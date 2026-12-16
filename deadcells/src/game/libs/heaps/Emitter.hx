@@ -159,12 +159,13 @@ class Emitter {
         this.dt = dt;
         this.cd.update(dt);
         this.delayer.update(dt);
-        if (!(0.0 >= this.tickS)) {
+        if (this.tickS > 0.0) {
             var cd2: Cooldown = this.cd;
             var var34: Float = this.tickS * this.cd.baseFps;
             if (cd2.fastCheck.exists(763363328)) {
                 var36 = true;
             } else {
+                var cb: (Void -> Void) = null;
                 var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
                 var18 = cd2._getCdObject(763363328);
                 if (var18 == null || !(var40 < var18.frames) || !false) {
@@ -183,15 +184,15 @@ class Emitter {
                             cd2.cdList.push(new CdInst(763363328, var40));
                         }
                     }
-                    if (null != null) {
+                    if (cb != null) {
                         if (var40 <= 0.0) {
-                            (null : () -> Dynamic)();
+                            cb();
                         } else {
                             var59 = cd2._getCdObject(763363328);
                             if (var59 == null) {
                                 throw 'cannot bind onComplete(${763363328}): cooldown ${763363328} isn\'t running';
                             }
-                            var59.cb = null;
+                            var59.cb = cb;
                         }
                     }
                 }

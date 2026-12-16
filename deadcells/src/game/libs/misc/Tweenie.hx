@@ -131,48 +131,28 @@ class Tween {
     }
 
     public function set_type(t: TType): TType {
-        var var4: ((Float) -> Float) = null;
+        var var4: ((Float) -> Float);
         this.type = t;
-        var var3: Int = Type.enumIndex(this.type);
-        switch (var3) {
-            case 0:
-                var4 = (step) -> step;
-            case 1:
-                var4 = __anon_33652;
-            case 2:
-                var4 = __anon_33653;
-            case 3:
-                var4 = __anon_33654;
-            case 4:
-                var4 = __anon_33655;
-            case 5:
-                var4 = __anon_33656;
-            case 6:
-                var4 = __anon_33657;
-            case 7:
-                var4 = __anon_33658;
-            case 8:
-                var4 = __anon_33659;
-            case 9:
-                var4 = __anon_33660;
-            case 10:
-                var4 = __anon_33661;
-            case 11:
-                var4 = (step) -> step;
-            case 12:
-                var4 = __anon_33663;
-            case 13:
-                var4 = __anon_33664;
-            case 14:
-                var4 = __anon_33665;
-            case 15:
-                var4 = __anon_33666;
-            case 16:
-                var4 = __anon_33667;
-            case 17:
-                var4 = __anon_33668;
-            case 18:
-                var4 = __anon_33669;
+        switch (this.type) {
+            case TLinear: var4 = (step) -> step;
+            case TLoop: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.33 + 3.0 * (step * step) * (1.0 - step) * 1.33 + step * step * step * 0.0; };
+            case TLoopEaseIn: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 2.25 + step * step * step * 0.0; };
+            case TLoopEaseOut: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.25 + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step * 0.0; };
+            case TEase: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) + step * step * step; };
+            case TEaseIn: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 0.5 + step * step * step; };
+            case TEaseOut: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.5 + 3.0 * (step * step) * (1.0 - step) + step * step * step; };
+            case TBurn: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step; };
+            case TBurnIn: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) + 3.0 * (step * step) * (1.0 - step) + step * step * step; };
+            case TBurnOut: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step; };
+            case TZigZag: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.5 + 3.0 * (step * step) * (1.0 - step) * -1.5 + step * step * step; };
+            case TRand: var4 = (step) -> step;
+            case TShake: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.5 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.22 + 3.0 * (step * step) * (1.0 - step) * 1.25 + step * step * step * 0.0; };
+            case TShakeBoth: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.5 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.22 + 3.0 * (step * step) * (1.0 - step) * 1.25 + step * step * step * 0.0; };
+            case TJump: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.0 + 3.0 * (step * step) * (1.0 - step) * 2.79 + step * step * step; };
+            case TElasticEnd: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.7 + 3.0 * (step * step) * (1.0 - step) * 1.5 + step * step * step; };
+            case TElasticStart: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * -0.5 + 3.0 * (step * step) * (1.0 - step) * 0.7 + step * step * step; };
+            case TElasticBoth: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * -0.62 + 3.0 * (step * step) * (1.0 - step) + step * step * step * 1.59; };
+            case TBackOut: var4 = function(step) { var s: Float = 1.70158; step = step / 1.0 - 1.0; return step * step * ((s + 1.0) * step + s) + 1.0; };
         }
         this.interpolate = var4;
         return this.type;
