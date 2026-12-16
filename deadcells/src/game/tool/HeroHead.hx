@@ -2968,9 +2968,11 @@ class HeroHead implements hxbit.Serializable {
                     var48 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var var48x = var48;
                 if (var48 == 0) {
                     e0 = null;
                 } else {
+                    var48x--;
                     var23 = null;
                     float2 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2979,7 +2981,7 @@ class HeroHead implements hxbit.Serializable {
                         var66 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                    if (var48 - 1 & 1 != 0) {
+                    if (var48x & 1 != 0) {
                         var23 = hxbit.enumSer.Macros.Tool_HeadMode.doUnserialize(__ctx);
                     }
                     e0 = { duration: float2, id: var66, mode: var23 };

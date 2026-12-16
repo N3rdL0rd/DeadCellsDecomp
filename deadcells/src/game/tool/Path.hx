@@ -209,11 +209,11 @@ class Path implements hxbit.Serializable {
             if (var42 > 0) {
                 var44[var42 - 1] = cast null;
             }
+            var9 = var44;
             for (var16 in 0...var42) {
                 e0 = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-                var44[var16] = e0;
+                var9[var16] = e0;
             }
-            var9 = var44;
         }
         this.data = var9;
                 var var58: Int = __ctx.input.get(__ctx.inPos++);

@@ -74,7 +74,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         if (this.destroyed || super.get_curSkill() == null) {
             return;
         }
-        super.playHitSfx(null, null, false, null, null);
+        super.playHitSfx(null, null);
         this.owner._level.fx.brokenGlass((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5);
         this.owner._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0 * cast(super.get_curSkillInf().props.range, Float), 9749053, 5404333);
         this.owner._level.fx.slimeExplosion((b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, 24.0, -b.dir, 5353062, 9520745);

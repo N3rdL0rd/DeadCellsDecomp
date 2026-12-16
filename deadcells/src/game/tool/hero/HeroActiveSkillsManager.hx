@@ -2021,27 +2021,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var var8: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>;
         var e0: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
         var var21: haxe.ds.IntMap<Float>;
-        var input4: haxe.io.Bytes;
-        var inPos5: Int;
-        var var75: Int;
         var k0: Int;
         var v0: Float;
         var var104: Array<PassivePower>;
         var e01: PassivePower;
         var var138: haxe.ds.IntMap<Array<String>>;
-        var input7: haxe.io.Bytes;
-        var inPos8: Int;
-        var var142: Int;
-        var input8: haxe.io.Bytes;
-        var inPos9: Int;
-        var var154: Int;
-        var var156: Int;
         var v01: Array<String>;
-        var var164: Int;
-        var input9: haxe.io.Bytes;
-        var inPos3: Int;
-        var var32: Int;
-        var var172: Int;
         var var35: String;
         super.unserialize(__ctx);
                 var var38: Int = __ctx.input.get(__ctx.inPos++);
@@ -2049,19 +2034,20 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var38 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var46 = var38;
         if (var38 == 0) {
             var8 = null;
         } else {
-            var var46: Int = var38 - 1;
+            var46--;
             var var48: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
             if (var46 > 0) {
                 var48[var46 - 1] = cast null;
             }
+            var8 = var48;
             for (var15 in 0...var46) {
                 e0 = (cast __ctx.getRef(tool.hero.HeroActiveSkillsManager.HeroActiveSkill, tool.hero.HeroActiveSkillsManager.HeroActiveSkill.__clid) : tool.hero.HeroActiveSkillsManager.HeroActiveSkill);
-                var48[var15] = e0;
+                var8[var15] = e0;
             }
-            var8 = var48;
         }
         this.activeSkills = var8;
                 var var62: Int = __ctx.input.get(__ctx.inPos++);
@@ -2074,11 +2060,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var21 = null;
         } else {
             var21 = new haxe.ds.IntMap<Float>();
-            while (true) {
-                var70--;
-                if (var70 <= 0) {
-                    break;
-                }
+            while (--var70 > 0) {
                                 k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
@@ -2095,19 +2077,20 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var105 = var93;
         if (var93 == 0) {
             var104 = null;
         } else {
-            var var105: Int = var93 - 1;
+            var105--;
             var var109: Array<PassivePower> = ([] : Array<PassivePower>);
             if (var105 > 0) {
                 var109[var105 - 1] = cast null;
             }
+            var104 = var109;
             for (var119 in 0...var105) {
                 e01 = (cast __ctx.getRef(PassivePower, PassivePower.__clid) : PassivePower);
-                var109[var119] = e01;
+                var104[var119] = e01;
             }
-            var104 = var109;
         }
         this.passivePowers = var104;
                 var var128: Int = __ctx.input.get(__ctx.inPos++);
@@ -2120,37 +2103,37 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var138 = null;
         } else {
             var138 = new haxe.ds.IntMap<Array<String>>();
-            while (true) {
-                var136--;
-                if (var136 <= 0) {
-                    break;
-                }
+            while (--var136 > 0) {
                                 k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                                var156 = __ctx.input.get(__ctx.inPos++);
+                                var var156: Int = __ctx.input.get(__ctx.inPos++);
                 if (var156 == 128) {
                     var156 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var var156x = var156;
                 if (var156 == 0) {
                     v01 = null;
                 } else {
-                    var164 = var156 - 1;
+                    var156x--;
+                    var var164: Int = var156x;
                     v01 = ([] : Array<String>);
                     for (var30 in 0...var164) {
-                                                var172 = __ctx.input.get(__ctx.inPos++);
+                                                var var172: Int = __ctx.input.get(__ctx.inPos++);
                         if (var172 == 128) {
                             var172 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var var172x = var172;
                         if (var172 == 0) {
                             var35 = null;
                         } else {
-                            var35 = __ctx.input.getString(__ctx.inPos, var172 - 1, null);
-                            __ctx.inPos += var172 - 1;
+                            var172x--;
+                            var35 = __ctx.input.getString(__ctx.inPos, var172x, null);
+                            __ctx.inPos += var172x;
                         }
                         v01[var30] = var35;
                     }

@@ -1539,126 +1539,37 @@ class BossRushData implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var13: Int;
-        var var44: Int;
         var e0: { var idx: Int; var unlock: Bool; };
-        var input4: haxe.io.Bytes;
-        var inPos5: Int;
-        var var55: Int;
-        var var57: Int;
-        var input5: haxe.io.Bytes;
-        var inPos6: Int;
         var var206: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input18: haxe.io.Bytes;
-        var inPos4: Int;
-        var var24: Int;
-        var var215: Int;
         var var16: { var idx: Int; var unlock: Bool; };
-        var input19: haxe.io.Bytes;
-        var inPos19: Int;
-        var var226: Int;
-        var var228: Int;
-        var input20: haxe.io.Bytes;
-        var inPos20: Int;
         var e01: { var idx: Int; var unlock: Bool; };
         var var257: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input22: haxe.io.Bytes;
-        var inPos22: Int;
-        var var267: Int;
-        var var269: Int;
         var var1610: { var idx: Int; var unlock: Bool; };
-        var input23: haxe.io.Bytes;
-        var inPos23: Int;
-        var var282: Int;
-        var var284: Int;
-        var input24: haxe.io.Bytes;
-        var inPos24: Int;
         var var315: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input26: haxe.io.Bytes;
-        var inPos26: Int;
-        var var325: Int;
-        var var327: Int;
         var var1611: { var idx: Int; var unlock: Bool; };
-        var input27: haxe.io.Bytes;
-        var inPos27: Int;
-        var var340: Int;
-        var var342: Int;
-        var input28: haxe.io.Bytes;
-        var inPos28: Int;
         var var373: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input30: haxe.io.Bytes;
-        var inPos30: Int;
-        var var383: Int;
-        var var385: Int;
         var var1612: { var idx: Int; var unlock: Bool; };
-        var input31: haxe.io.Bytes;
-        var inPos31: Int;
-        var var398: Int;
-        var var400: Int;
-        var input32: haxe.io.Bytes;
-        var inPos32: Int;
         var var431: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input34: haxe.io.Bytes;
-        var inPos34: Int;
-        var var441: Int;
-        var var443: Int;
         var var1613: { var idx: Int; var unlock: Bool; };
-        var input35: haxe.io.Bytes;
-        var inPos35: Int;
-        var var456: Int;
-        var var458: Int;
-        var input36: haxe.io.Bytes;
-        var inPos36: Int;
         var var489: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input38: haxe.io.Bytes;
-        var inPos38: Int;
-        var var499: Int;
-        var var501: Int;
         var var1614: { var idx: Int; var unlock: Bool; };
-        var input39: haxe.io.Bytes;
-        var inPos39: Int;
-        var var514: Int;
-        var var516: Int;
-        var input40: haxe.io.Bytes;
-        var inPos40: Int;
         var var547: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input42: haxe.io.Bytes;
-        var inPos42: Int;
-        var var557: Int;
-        var var559: Int;
         var var1615: { var idx: Int; var unlock: Bool; };
-        var input43: haxe.io.Bytes;
-        var inPos43: Int;
-        var var572: Int;
-        var var574: Int;
-        var input44: haxe.io.Bytes;
-        var inPos44: Int;
         var var605: Array<{ var idx: Int; var unlock: Bool; }>;
-        var input46: haxe.io.Bytes;
-        var inPos46: Int;
-        var var615: Int;
-        var var617: Int;
         var var1616: { var idx: Int; var unlock: Bool; };
-        var input47: haxe.io.Bytes;
-        var inPos47: Int;
-        var var630: Int;
-        var var632: Int;
-        var input48: haxe.io.Bytes;
-        var inPos48: Int;
                 var var30: Int = __ctx.input.get(__ctx.inPos++);
         if (var30 == 128) {
             var30 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var41 = var30;
         if (var30 == 0) {
             var8 = null;
         } else {
+            var41--;
             var8 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var41: Int = var30 - 1;
             for (var11 in 0...var41) {
-                                var44 = __ctx.input.get(__ctx.inPos++);
+                                var var44: Int = __ctx.input.get(__ctx.inPos++);
                 if (var44 == 128) {
                     var44 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1666,7 +1577,7 @@ class BossRushData implements hxbit.Serializable {
                 if (var44 == 0) {
                     e0 = null;
                 } else {
-                                        var57 = __ctx.input.get(__ctx.inPos++);
+                                        var var57: Int = __ctx.input.get(__ctx.inPos++);
                     if (var57 == 128) {
                         var57 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1742,13 +1653,14 @@ class BossRushData implements hxbit.Serializable {
             var197 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var212 = var197;
         if (var197 == 0) {
             var206 = null;
         } else {
+            var212--;
             var206 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var212: Int = var197 - 1;
             for (var22 in 0...var212) {
-                                var215 = __ctx.input.get(__ctx.inPos++);
+                                var var215: Int = __ctx.input.get(__ctx.inPos++);
                 if (var215 == 128) {
                     var215 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1757,7 +1669,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var16 = e0;
                 } else {
-                                        var228 = __ctx.input.get(__ctx.inPos++);
+                                        var var228: Int = __ctx.input.get(__ctx.inPos++);
                     if (var228 == 128) {
                         var228 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1774,13 +1686,14 @@ class BossRushData implements hxbit.Serializable {
             var247 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var263 = var247;
         if (var247 == 0) {
             var257 = null;
         } else {
+            var263--;
             var257 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var263: Int = var247 - 1;
             for (var264 in 0...var263) {
-                                var269 = __ctx.input.get(__ctx.inPos++);
+                                var var269: Int = __ctx.input.get(__ctx.inPos++);
                 if (var269 == 128) {
                     var269 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1789,7 +1702,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var1610 = e0;
                 } else {
-                                        var284 = __ctx.input.get(__ctx.inPos++);
+                                        var var284: Int = __ctx.input.get(__ctx.inPos++);
                     if (var284 == 128) {
                         var284 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1806,13 +1719,14 @@ class BossRushData implements hxbit.Serializable {
             var305 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var321 = var305;
         if (var305 == 0) {
             var315 = null;
         } else {
+            var321--;
             var315 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var321: Int = var305 - 1;
             for (var322 in 0...var321) {
-                                var327 = __ctx.input.get(__ctx.inPos++);
+                                var var327: Int = __ctx.input.get(__ctx.inPos++);
                 if (var327 == 128) {
                     var327 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1821,7 +1735,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var1611 = e0;
                 } else {
-                                        var342 = __ctx.input.get(__ctx.inPos++);
+                                        var var342: Int = __ctx.input.get(__ctx.inPos++);
                     if (var342 == 128) {
                         var342 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1838,13 +1752,14 @@ class BossRushData implements hxbit.Serializable {
             var363 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var379 = var363;
         if (var363 == 0) {
             var373 = null;
         } else {
+            var379--;
             var373 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var379: Int = var363 - 1;
             for (var380 in 0...var379) {
-                                var385 = __ctx.input.get(__ctx.inPos++);
+                                var var385: Int = __ctx.input.get(__ctx.inPos++);
                 if (var385 == 128) {
                     var385 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1853,7 +1768,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var1612 = e0;
                 } else {
-                                        var400 = __ctx.input.get(__ctx.inPos++);
+                                        var var400: Int = __ctx.input.get(__ctx.inPos++);
                     if (var400 == 128) {
                         var400 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1870,13 +1785,14 @@ class BossRushData implements hxbit.Serializable {
             var421 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var437 = var421;
         if (var421 == 0) {
             var431 = null;
         } else {
+            var437--;
             var431 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var437: Int = var421 - 1;
             for (var438 in 0...var437) {
-                                var443 = __ctx.input.get(__ctx.inPos++);
+                                var var443: Int = __ctx.input.get(__ctx.inPos++);
                 if (var443 == 128) {
                     var443 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1885,7 +1801,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var1613 = e0;
                 } else {
-                                        var458 = __ctx.input.get(__ctx.inPos++);
+                                        var var458: Int = __ctx.input.get(__ctx.inPos++);
                     if (var458 == 128) {
                         var458 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1902,13 +1818,14 @@ class BossRushData implements hxbit.Serializable {
             var479 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var495 = var479;
         if (var479 == 0) {
             var489 = null;
         } else {
+            var495--;
             var489 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var495: Int = var479 - 1;
             for (var496 in 0...var495) {
-                                var501 = __ctx.input.get(__ctx.inPos++);
+                                var var501: Int = __ctx.input.get(__ctx.inPos++);
                 if (var501 == 128) {
                     var501 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1917,7 +1834,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var1614 = e0;
                 } else {
-                                        var516 = __ctx.input.get(__ctx.inPos++);
+                                        var var516: Int = __ctx.input.get(__ctx.inPos++);
                     if (var516 == 128) {
                         var516 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1934,13 +1851,14 @@ class BossRushData implements hxbit.Serializable {
             var537 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var553 = var537;
         if (var537 == 0) {
             var547 = null;
         } else {
+            var553--;
             var547 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var553: Int = var537 - 1;
             for (var554 in 0...var553) {
-                                var559 = __ctx.input.get(__ctx.inPos++);
+                                var var559: Int = __ctx.input.get(__ctx.inPos++);
                 if (var559 == 128) {
                     var559 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1949,7 +1867,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var1615 = e0;
                 } else {
-                                        var574 = __ctx.input.get(__ctx.inPos++);
+                                        var var574: Int = __ctx.input.get(__ctx.inPos++);
                     if (var574 == 128) {
                         var574 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -1966,13 +1884,14 @@ class BossRushData implements hxbit.Serializable {
             var595 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var611 = var595;
         if (var595 == 0) {
             var605 = null;
         } else {
+            var611--;
             var605 = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-            var var611: Int = var595 - 1;
             for (var612 in 0...var611) {
-                                var617 = __ctx.input.get(__ctx.inPos++);
+                                var var617: Int = __ctx.input.get(__ctx.inPos++);
                 if (var617 == 128) {
                     var617 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -1981,7 +1900,7 @@ class BossRushData implements hxbit.Serializable {
                     e0 = null;
                     var1616 = e0;
                 } else {
-                                        var632 = __ctx.input.get(__ctx.inPos++);
+                                        var var632: Int = __ctx.input.get(__ctx.inPos++);
                     if (var632 == 128) {
                         var632 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
