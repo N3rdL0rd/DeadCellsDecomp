@@ -1057,7 +1057,7 @@ class LogManager extends Process {
     }
 
     public function elite(name: String): Void {
-        this.text(GetText.inlineL113(Lang.t, "::name:: !", { _name: name }), Text.COLORS.get("MO"), Assets.gameElements.getTile("elite", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+        this.text(GetText.inlineL113(Lang.t, "::name:: !", { _name: name }), Text.COLORS.get("MO"), Assets.gameElements.getTile("elite", (null : libs.heaps.slib.TileFlipMode)), null);
     }
 
     public function textWithTitle(title: String, str: String, c: Null<Int> = 16760576, icon: h2d.Tile): Void {

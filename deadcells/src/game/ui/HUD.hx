@@ -646,7 +646,7 @@ class HUD extends Process {
     }
 
     public function createPart(t: h2d.Tile, x: Null<Float>, y: Null<Float>, back: Null<Bool> = false): HParticle {
-        return this.ppool.alloc(cast(back, Bool) ? this.pbatchBack : this.pbatchFront, new tool.FxTileCache.FxTile(null, t), cast(x, Float), cast(y, Float), false, null, null);
+        return this.ppool.alloc(cast(back, Bool) ? this.pbatchBack : this.pbatchFront, new tool.FxTileCache.FxTile(null, t), cast(x, Float), cast(y, Float), (null : { var __alloc: Int; }), null);
     }
 
     public function hide(instant: Null<Bool> = false): Void {
@@ -1067,7 +1067,6 @@ class HUD extends Process {
     }
 
     public function updateLifeSize(overrideMaxLife: Null<Float>): Void {
-        var maxLife: Null<Float>;
         var b: Int = this.leftFlowT.get_outerWidth();
         var tierBar2: TierBar = this.tierBar;
         var startX: Int = Std.int(Math.round(tierBar2.widAsk * tierBar2.get_pixelScale()) * 3 + Std.int(2.0 * tierBar2.get_pixelScale()) * 2) + this.leftFlowB.getProperties(this.heroLifeBar).offsetX;
@@ -1077,13 +1076,9 @@ class HUD extends Process {
         }
         var minWid: Int = Math.round(Std.int(this.get_pixelScale() * 217.0) - startX);
         var maxWid: Int = Math.round(Std.int(this.get_pixelScale() * 350.0) / widDiv);
-        if (overrideMaxLife == null) {
-            maxLife = Const.scaleHeroLifeToTier(100.0, this.game.hero.inventory, this.tierBar.brutalityTier.value, this.tierBar.tacticTier.value, this.tierBar.survivalTier.value) / 100.0;
-        } else {
-            maxLife = overrideMaxLife;
-        }
+        var maxLife = overrideMaxLife == null ? Const.scaleHeroLifeToTier(100.0, this.game.hero.inventory, this.tierBar.brutalityTier.value, this.tierBar.tacticTier.value, this.tierBar.survivalTier.value) / 100.0 : overrideMaxLife;
         var lq: Float = Math.log(cast(maxLife, Float)) / Math.log(10.0 + cast(maxLife, Float));
-        this.heroLifeBar.setSize(Math.round((maxWid - minWid) * lq + minWid), Std.int(this.get_pixelScale() * 14.0));
+        this.heroLifeBar.setSize(Math.round(((maxWid : Float) - (minWid : Float)) * lq + (minWid : Float)), Std.int(this.get_pixelScale() * 14.0));
     }
 
     public function updateSkillBgs(): Void {
