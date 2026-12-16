@@ -7047,9 +7047,10 @@ class Fx extends Process {
     }
 
     public function createMask(color: Int, add: Null<Bool> = true): { var proc: Process; var spr: HSprite; } {
-        var parent: HSprite = null;
+        var e: HSprite;
         var smoo: Null<Bool> = null;
-        var e: HSprite = new HSprite(Assets.fx, "fxSquareWhite", 0, null);
+        var parent: h2d.Object<Dynamic> = null;
+        e = new HSprite(Assets.fx, "fxSquareWhite", 0, null);
         if (parent != null) {
             parent.addChild(e);
         }
@@ -7062,11 +7063,12 @@ class Fx extends Process {
             e.smooth = smoo;
         }
         var eColor: h3d.Vector = e.color;
+        var var40: Int;
         var var18: Null<Float> = 1.0;
         if (var18 == null) {
             var18 = 1.0;
         }
-        var var40: Int = Std.int(cast(var18, Float) * 255.0) << 24 | color;
+        var40 = Std.int(cast(var18, Float) * 255.0) << 24 | color;
         eColor.x = (var40 >> 16 & 255) / 255.0;
         eColor.y = (var40 >> 8 & 255) / 255.0;
         eColor.z = (var40 & 255) / 255.0;
@@ -9150,12 +9152,18 @@ class Fx extends Process {
         var n: Int = 30;
         var x: Float = Math.random() * 20.0 * (Std.random(2) * 2 - 1);
         for (i in 0...n) {
+            var varDy: Float;
+            var varSc: Float;
             assetsFxTile = Assets.fxTile;
             var p: HParticle = this.allocTopNormal(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], 0.0, 0.0);
-            p.dy = -0.3 + Math.random() * 2.3;
+            varDy = -0.3;
+            varDy += Math.random() * 2.3;
+            p.dy = varDy;
             p.gy = (0.3 + Math.random() * 0.2) * (speedUp ? 2 : 1);
             p.rotation = Math.atan2(p.dy, p.dx);
-            p.scaleX = p.scaleY = 0.25 + Math.random() * 0.75;
+            varSc = 0.25;
+            varSc += Math.random() * 0.75;
+            p.scaleX = p.scaleY = varSc;
             p.setFadeS(0.6 + Math.random() * 0.30000000000000004, 0.1, 0.3);
             p.scaleMul = 0.9;
             p.set_lifeS(0.2 + Math.random() * 0.6000000000000001);
@@ -13473,8 +13481,10 @@ class Fx extends Process {
         var var79: Float = (cast(16777215, UInt)) & 255;
         var var84: Float = var79 + ((cast(var38, UInt) & 255) - var79) * var38Ratio1;
         p.b = Std.int((var84 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0))) / 255.0;
-        p.scaleX = (e.sprScaleX + e.sprScaleY) * 0.5 * e.dir * cast(scale, Float);
-        p.scaleY = (e.sprScaleX + e.sprScaleY) * 0.5 * cast(scale, Float);
+        var38Ratio1 = (e.sprScaleX + e.sprScaleY) * 0.5 * e.dir * cast(scale, Float);
+        p.scaleX = var38Ratio1;
+        var38Ratio1 = (e.sprScaleX + e.sprScaleY) * 0.5 * cast(scale, Float);
+        p.scaleY = var38Ratio1;
         p.playAnimAndKill(Assets.fxEnemy, id, speed);
         return p;
     }
@@ -25875,8 +25885,8 @@ class Fx extends Process {
     }
 
     public function addBrumeEmitter(posX: Float, posY: Float, width: Float, height: Float, front: Bool): Void {
-        var var31: Float;
         var nx: Dynamic = null;
+        var self = this;
         var ny: Dynamic = null;
         var nt: Dynamic = null;
         var e: Emitter = new Emitter("brume", 60);
@@ -25894,7 +25904,7 @@ class Fx extends Process {
         e.activeCond = () -> {
         var var44: Float;
         var hei2: Float;
-        var viewport2: Viewport = this.viewport;
+        var viewport2: Viewport = self.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
@@ -25915,6 +25925,7 @@ class Fx extends Process {
         return false;
     };
         var w: Dynamic = null;
+        var var31: Float;
         var h: Dynamic = null;
         e.x = posX;
         e.y = posY;
@@ -26130,11 +26141,11 @@ class Fx extends Process {
     }
 
     public function addSmogEmitter(posX: Float, posY: Float, width: Float, height: Float, front: Bool, parent: HSpriteBatch, tickS: Float = 0.5): Emitter {
-        var self = this;
         var nx: Dynamic = null;
-        var e: Emitter;
+        var self = this;
         var ny: Dynamic = null;
         var nt: Dynamic = null;
+        var e: Emitter;
         e = new Emitter("smog", 60);
         if (nx != null) {
             e.x = cast(nx, Float);
@@ -39749,10 +39760,6 @@ class Fx extends Process {
     }
 
     public function attackAnnounceOutOfScreen(e: Entity, fCenterX: Null<Float>, fCenterY: Null<Float>, viewport: Viewport): Void {
-        var centerX: Null<Float>;
-        var centerY: Null<Float>;
-        var posX: Float;
-        var posY: Float;
         if (Main.ME.options.offScreenAnnounceOff) {
             return;
         }
@@ -39761,6 +39768,10 @@ class Fx extends Process {
         var right: Float = viewport.realX + viewport.wid / 2.0;
         var up: Float = viewport.realY - viewport.hei / 2.0;
         var down: Float = viewport.realY + viewport.hei / 2.0;
+        var centerX: Null<Float>;
+        var centerY: Null<Float>;
+        var posX: Float;
+        var posY: Float;
         if (e != null) {
             centerX = (e.cx + e.xr) * 24.0;
         } else {
@@ -39795,8 +39806,10 @@ class Fx extends Process {
                 posY = var23;
             }
         }
-        var var84: Float = (cast(centerX, Float) < left ? -1.0 : (right < cast(centerX, Float) ? 1.0 : 0.0));
-        var var86: Float = (cast(centerY, Float) < up ? -1.0 : (down < cast(centerY, Float) ? 1.0 : 0.0));
+        var var84: Float = 0.0;
+        var var86: Float = 0.0;
+        var84 = (cast(centerX, Float) < left ? -1.0 : (right < cast(centerX, Float) ? 1.0 : 0.0));
+        var86 = (cast(centerY, Float) < up ? -1.0 : (down < cast(centerY, Float) ? 1.0 : 0.0));
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocTopNormal(assetsFxTile._fxWarning[Std.random(assetsFxTile._fxWarning.length)], posX, posY);
         p.dx = -var84 * 6.0;
@@ -39806,14 +39819,46 @@ class Fx extends Process {
         p.fadeOutSpeed = p.a * 0.2;
         var var103: Main = Main.ME;
         p.scaleX = p.scaleY = var103.options.attackAnnounceScale;
-        p.onUpdate = (__anon_8093).bind(__ClosureCtx_5378.Ctx(viewport, padding), _);
+        p.onUpdate = (part) -> {
+        var var17: Float = viewport.realX - viewport.wid / 2.0 + padding;
+        var var26: Float = viewport.realX + viewport.wid / 2.0 - padding;
+        if (part.x < var17) {
+            part.x = var17;
+        } else {
+            if (var26 < part.x) {
+                part.x = var26;
+            }
+        }
+        var var36: Float = viewport.realY - viewport.hei / 2.0 + padding;
+        var var45: Float = viewport.realY + viewport.hei / 2.0 - padding;
+        if (part.y < var36) {
+            part.y = var36;
+        } else {
+            if (var45 < part.y) {
+                part.y = var45;
+            }
+        }
+        return;
+    };
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var arrow: HParticle = this.allocTopNormal(assetsFxTile2._SimpleArrow[Std.random(assetsFxTile2._SimpleArrow.length)], posX + var84 * 5.0, posY + var86 * 5.0);
         arrow.scaleX = arrow.scaleY = 0.75;
         arrow.frictX = arrow.frictY = 0.78;
         arrow.set_lifeS(0.32);
         arrow.fadeOutSpeed = p.a * 0.2;
-        arrow.onUpdate = (__anon_8094).bind(__ClosureCtx_5380.Ctx(padding, left, right, up, down, centerX, centerY, p), _);
+        arrow.onUpdate = (part) -> {
+        var _pad: Float = padding;
+        var _l: Float = left;
+        var _r: Float = right;
+        var _u: Float = up;
+        var _d: Float = down;
+        var var13: Float = (cast(centerX, Float) < _l ? -1.0 : (_r < cast(centerX, Float) ? 1.0 : 0.0));
+        var var21: Float = (cast(centerY, Float) < _u ? -1.0 : (_d < cast(centerY, Float) ? 1.0 : 0.0));
+        part.rotation = Math.atan2(var21, var13) + Math.PI / 2.0;
+        part.x = p.x + var13 * _pad / 2.0;
+        part.y = p.y + var21 * _pad / 2.0;
+        return;
+    };
     }
 
     public function warnSpecialSkill(e: Entity): Void {
