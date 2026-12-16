@@ -12,7 +12,7 @@ class PurpleTeleport extends GameCinematic {
 
     public function new(hero: en.Hero, from: Entity, onComplete: (Void -> Void)) {
         super();
-        hero = pr.Game.ME.hero;
+        var hero: en.Hero = pr.Game.ME.hero;
         var totalTime: Float = 4.1;
         this.container = new TopFx(null);
         hero._level.scroller.addChildAt(this.container, Const.DP_FOREGROUND_FX);

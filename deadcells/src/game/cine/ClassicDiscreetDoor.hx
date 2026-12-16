@@ -8,9 +8,11 @@ class ClassicDiscreetDoor extends GameCinematic {
         var sfx: hxd.res.Sound;
         super();
         if (Std.is(door, en.inter.exit.BgDoor)) {
-            sfx = (cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/daily_endbonus.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loaderTmp: hxd.res.Loader = hxd.Res.get_loader();
+            sfx = (cast loaderTmp.loadCache("sfx/gpfeedback/daily_endbonus.wav", hxd.res.Sound) : hxd.res.Sound);
         } else {
-            sfx = (cast hxd.Res.get_loader().loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loaderTmp: hxd.res.Loader = hxd.Res.get_loader();
+            sfx = (cast loaderTmp.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound);
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
