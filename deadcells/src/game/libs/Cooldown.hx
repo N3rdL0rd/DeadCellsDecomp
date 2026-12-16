@@ -106,6 +106,40 @@ import cine.EDBR_Maria;
         return var7 / max;
     }
 
+    public inline function _setCd(k: Int, frames: Float, cb: (Void -> Void)): Void {
+        frames = Math.ffloor(frames * 1000.0) / 1000.0;
+        var inst: CdInst = _getCdObject(k);
+        if (inst != null && frames < inst.frames && cb != null) {
+            return;
+        }
+        if (frames <= 0.0) {
+            if (inst != null) {
+                cdList.remove(inst);
+                inst.frames = 0.0;
+                inst.cb = null;
+                fastCheck.remove(inst.k);
+            }
+        } else {
+            fastCheck.set(k, true);
+            if (inst != null) {
+                inst.frames = frames;
+            } else {
+                cdList.push(new CdInst(k, frames));
+            }
+        }
+        if (cb != null) {
+            if (frames <= 0.0) {
+                cb();
+            } else {
+                var inst2: CdInst = _getCdObject(k);
+                if (inst2 == null) {
+                    throw 'cannot bind onComplete(${k}): cooldown ${k} isn\'t running';
+                }
+                inst2.cb = cb;
+            }
+        }
+    }
+
     public function _getCdObject(k: Int): CdInst {
         for (cd in this.cdList) {
             if (cd.k == k) {

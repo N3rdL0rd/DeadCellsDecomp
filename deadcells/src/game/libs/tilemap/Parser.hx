@@ -12,7 +12,7 @@ import libs.tilemap.SplitMode;
 import libs.tilemap.Vertex;
 
 class Parser {
-    public static var START_MATRIX: Array<Null<Bool>>;
+    public static var START_MATRIX: Array<Bool>;
     public static var STEP_MATRIX: Array<Array<Int>>;
 
     public var grid: Array<Int>;

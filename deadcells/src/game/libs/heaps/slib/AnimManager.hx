@@ -150,6 +150,7 @@ class AnimManager {
             var transition: Transition = this.getTransition(this.spr.groupName, this.stack[0].group);
             if (transition != null && transition.anim != this.spr.groupName) {
                 sprLib2 = this.spr.lib;
+
                 if (transition.anim != null && 0 >= 0 && sprLib2.groups.exists(transition.anim) && (sprLib2.groups.get(transition.anim) : LibGroup).frames.length > 0) {
                     animInstance = new AnimInstance(this.spr, transition.anim);
                     this.stack.insert(0, animInstance);
@@ -202,7 +203,8 @@ class AnimManager {
             var transition: Transition = this.getTransition(this.spr.groupName, this.stack[0].group);
             if (transition != null && transition.anim != this.spr.groupName) {
                 sprLib2 = this.spr.lib;
-                if (transition.anim != null && 0 >= 0 && sprLib2.groups.exists(transition.anim) && (sprLib2.groups.get(transition.anim) : LibGroup).frames.length > 0) {
+                var zero: Int = 0;
+                if (transition.anim != null && zero >= 0 && sprLib2.groups.exists(transition.anim) && (sprLib2.groups.get(transition.anim) : LibGroup).frames.length > zero) {
                     animInstance = new AnimInstance(this.spr, transition.anim);
                     this.stack.insert(0, animInstance);
                     animInstance.speed = transition.spd;
@@ -229,7 +231,8 @@ class AnimManager {
     public function playOverlap(g: String, spd: Null<Float> = 1.0): Void {
         var var35: Int;
         var sprLib: SpriteLib = this.spr.lib;
-        if (g == null || 0 < 0 || !sprLib.groups.exists(g) || (sprLib.groups.get(g) : LibGroup).frames.length <= 0) {
+        var zero: Int = 0;
+        if (g == null || zero < 0 || !sprLib.groups.exists(g) || !(zero < (sprLib.groups.get(g) : LibGroup).frames.length)) {
             return;
         }
         this.overlap = new AnimInstance(this.spr, g);
@@ -663,6 +666,7 @@ class AnimManager {
                                     transition = this.getTransition(this.spr.groupName, this.stack[0].group);
                                     if (transition != null && transition.anim != this.spr.groupName) {
                                         sprLib = this.spr.lib;
+
                                         if (transition.anim != null && 0 >= 0 && sprLib.groups.exists(transition.anim) && (sprLib.groups.get(transition.anim) : LibGroup).frames.length > 0) {
                                             animInstance = new AnimInstance(this.spr, transition.anim);
                                             this.stack.insert(0, animInstance);
@@ -814,7 +818,8 @@ class AnimInstance {
         this.spr = s;
         this.group = g;
         var sprLib: SpriteLib = this.spr.lib;
-        if (this.group == null || 0 < 0 || !sprLib.groups.exists(this.group) || (sprLib.groups.get(this.group) : LibGroup).frames.length <= 0) {
+        var zero: Int = 0;
+        if (this.group == null || zero < 0 || !sprLib.groups.exists(this.group) || !(zero < (sprLib.groups.get(this.group) : LibGroup).frames.length)) {
             throw "unknown group " + this.group;
         }
         var sprLib2: SpriteLib = this.spr.lib;
@@ -905,50 +910,44 @@ class SpriteLib {
     }
 
     public function reloadUsing(l: SpriteLib): Void {
-        var tile: h2d.Tile;
-        var newTile: h2d.Tile;
-        var sGroupName: String;
-        var sFrame: Int;
-        var sGroupName2: String;
-        var var60: LibGroup;
-        var var8: Int;
-        var sAnim: AnimManager;
-        var var30: AnimInstance;
-        var sGroupName3: String;
-        var var73: LibGroup;
-        var pagesLength: Int = this.pages.length;
-        for (i in 0...pagesLength) {
-            tile = this.pages[i];
-            newTile = l.pages[i];
+        for (i in 0...this.pages.length) {
+            var tile: h2d.Tile = this.pages[i];
+            var newTile: h2d.Tile = l.pages[i];
             tile.setTexture(newTile.innerTex);
         }
         this.groups = l.groups;
         this.currentGroup = null;
         for (s in this.children) {
-            if (s.groupName == null || 0 < 0 || !this.groups.exists(s.groupName) || (this.groups.get(s.groupName) : LibGroup).frames.length <= 0) {
+            var sGroupName0: String = s.groupName;
+            var zero: Int = 0;
+            if (sGroupName0 == null || zero < 0 || !this.groups.exists(sGroupName0) || !(zero < (this.groups.get(sGroupName0) : LibGroup).frames.length)) {
                 throw "Group " + s.groupName + " is missing from the target SLib";
             }
-            sGroupName = s.groupName;
-            sFrame = s.frame;
-            sGroupName2 = s.groupName;
-            if (sGroupName2 == null || 0 < 0 || !this.groups.exists(sGroupName2) || (this.groups.get(sGroupName2) : LibGroup).frames.length <= 0) {
+            var sGroupName: String = s.groupName;
+            var sFrame: Int = s.frame;
+            var sGroupName2: String = s.groupName;
+            var zero2: Int = 0;
+            if (sGroupName2 == null || zero2 < 0 || !this.groups.exists(sGroupName2) || !(zero2 < (this.groups.get(sGroupName2) : LibGroup).frames.length)) {
                 throw "Unknown group " + sGroupName2;
             }
+            var var60: LibGroup;
             if (sGroupName2 == null) {
                 var60 = this.currentGroup;
             } else {
                 var60 = this.groups.get(sGroupName2);
             }
+            var var8: Int;
             if (sFrame >= var60.frames.length) {
                 var8 = 0;
             } else {
                 var8 = s.frame;
             }
             s.set(this, sGroupName, var8, false);
-            sAnim = s.get_anim();
+            var sAnim: AnimManager = s.get_anim();
             if (!sAnim.destroyed && sAnim.stack.length > 0) {
-                var30 = s.get_anim().stack[0];
-                sGroupName3 = s.groupName;
+                var var30: AnimInstance = s.get_anim().stack[0];
+                var sGroupName3: String = s.groupName;
+                var var73: LibGroup;
                 if (sGroupName3 == null) {
                     var73 = this.currentGroup;
                 } else {

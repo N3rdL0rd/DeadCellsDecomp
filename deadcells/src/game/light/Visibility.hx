@@ -4815,83 +4815,70 @@ class Visibility {
     }
 
     public function sortAndRemoveDuplicateEdges(edges: Edge): Edge {
-        var var32: Edge;
-        var var33: Edge;
-        var var12: Int;
-        var var34: Edge;
-        var var36: Int;
-        var var37: Int;
-        var next2: Edge;
-        var var38: Int;
-        var var42: Edge;
-        var next3: Edge;
-        var next5: Edge;
-        var next4: Edge;
         var other: Edge;
         var angle: Float;
         var min2: Float;
         var max2: Float;
-        var var2: Edge = edges;
+        var head: Edge = edges;
         var cmp: (Edge, Edge) -> Int = Visibility.compareEdge;
         if (edges == null) {
             edges = null;
         } else {
-            var var6: Int = 1;
+            var width: Int = 1;
+            var left: Int = 0;
+            var right: Int = 0;
             while (true) {
-                var32 = var2;
-                var2 = null;
-                var33 = null;
-                var12 = 0;
-                while (var32 != null) {
-                    var12++;
-                    var34 = var32;
-                    var36 = 0;
-                    var37 = 0;
-                    while (var37 < var6) {
-                        var37++;
-                        var36++;
-                        next2 = var34.next;
-                        var34 = next2;
-                        if (next2 == null) {
+                var cur: Edge = head;
+                head = null;
+                var tail: Edge = null;
+                var count: Int = 0;
+                while (cur != null) {
+                    count++;
+                    var rightNode: Edge = cur;
+                    left = 0;
+                    var i: Int = 0;
+                    while (i < width) {
+                        i++;
+                        left++;
+                        rightNode = rightNode.next;
+                        if (rightNode == null) {
                             break;
                         }
                     }
-                    var38 = var6;
-                    while (var36 > 0 || var38 > 0 && var34 != null) {
-                        if (var36 == 0) {
-                            var42 = var34;
-                            next3 = var34.next;
-                            var34 = next3;
-                            var38--;
+                    right = width;
+                    while (left > 0 || right > 0 && rightNode != null) {
+                        var pick: Edge;
+                        if (left == 0) {
+                            pick = rightNode;
+                            rightNode = rightNode.next;
+                            right--;
                         } else {
-                            if (var38 != 0 && var34 != null && cmp(var32, var34) > 0) {
-                                var42 = var34;
-                                next5 = var34.next;
-                                var34 = next5;
-                                var38--;
+                            if (right != 0 && rightNode != null && cmp(cur, rightNode) > 0) {
+                                pick = rightNode;
+                                rightNode = rightNode.next;
+                                right--;
                             } else {
-                                var42 = var32;
-                                next4 = var32.next;
-                                var32 = next4;
-                                var36--;
+                                pick = cur;
+                                cur = cur.next;
+                                left--;
                             }
                         }
-                        if (var33 != null) {
-                            var33.next = var42;
+                        if (tail != null) {
+                            tail.next = pick;
                         } else {
-                            var2 = var42;
+                            head = pick;
                         }
-                        var33 = var42;
+                        tail = pick;
                     }
-                    var32 = var34;
+                    cur = rightNode;
                 }
-                var33.next = null;
-                if (var12 <= 1) {
+                tail.next = null;
+                if (count <= 1) {
                     break;
                 }
-                var6 *= 2;
+                width *= 2;
             }
-            edges = var2;
+            edges = head;
         }
         var e: Edge = edges;
         while (e != null) {

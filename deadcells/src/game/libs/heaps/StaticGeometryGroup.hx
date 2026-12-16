@@ -33,7 +33,8 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
         for (spriteLib in this.spriteLibs) {
             if (useNoBloodIfExist) {
                 noBloodSpriteName = "" + spriteName + "_noblood";
-                if (noBloodSpriteName != null && 0 >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
+                var zero: Int = 0;
+                if (noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
                     get2 = spriteLib.groups.get(noBloodSpriteName);
                     var18 = get2.frames.length > 0 && get2.frames[0] != null;
                 } else {
@@ -62,6 +63,7 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
             var11++;
             if (useNoBloodIfExist) {
                 var noBloodSpriteName: String = "" + spriteName + "_noblood";
+
                 if (noBloodSpriteName != null && 0 >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
                     get2 = spriteLib.groups.get(noBloodSpriteName);
                     var25 = get2.frames.length > 0 && get2.frames[0] != null;
@@ -90,7 +92,8 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
         for (spriteLib in this.spriteLibs) {
             if (useNoBloodIfExist) {
                 noBloodSpriteName = "" + spriteName + "_noblood";
-                if (noBloodSpriteName != null && 0 >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
+                var zero: Int = 0;
+                if (noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
                     get2 = spriteLib.groups.get(noBloodSpriteName);
                     var25 = get2.frames.length > 0 && get2.frames[0] != null;
                 } else {
@@ -100,7 +103,8 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
                     return spriteLib.getTileRandom(noBloodSpriteName, pivotX, pivotY, rndFunc, flipMode);
                 }
             }
-            if (spriteName != null && 0 >= 0 && spriteLib.groups.exists(spriteName) && (spriteLib.groups.get(spriteName) : LibGroup).frames.length > 0) {
+            var zero: Int = 0;
+            if (spriteName != null && zero >= 0 && spriteLib.groups.exists(spriteName) && (spriteLib.groups.get(spriteName) : LibGroup).frames.length > zero) {
                 return spriteLib.getTileRandom(spriteName, pivotX, pivotY, rndFunc, flipMode);
             }
         }

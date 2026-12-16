@@ -76,39 +76,7 @@ class Emitter {
     }
 
     public function setDurationS(t: Float): Void {
-        var var40: CdInst;
-        var cd2: Cooldown = this.cd;
-        var cb: (Void -> Void) = null;
-        var var24: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var var9: CdInst = cd2._getCdObject(767557632);
-        if (var9 == null || !(var24 < var9.frames) || cb != null) {
-            if (var24 <= 0.0) {
-                if (var9 != null) {
-                    cd2.cdList.remove(var9);
-                    var9.frames = 0.0;
-                    var9.cb = null;
-                    cd2.fastCheck.remove(var9.k);
-                }
-            } else {
-                cd2.fastCheck.set(767557632, true);
-                if (var9 != null) {
-                    var9.frames = var24;
-                } else {
-                    cd2.cdList.push(new CdInst(767557632, var24));
-                }
-            }
-            if (cb != null) {
-                if (var24 <= 0.0) {
-                    cb();
-                } else {
-                    var40 = cd2._getCdObject(767557632);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${767557632}): cooldown ${767557632} isn\'t running';
-                    }
-                    var40.cb = cb;
-                }
-            }
-        }
+        this.cd._setCd(767557632, t * this.cd.baseFps, null);
         this.permanent = false;
     }
 
