@@ -4,10 +4,10 @@ package spine;
 class Animation {
     public var hashCode: Int;
     public var name: String;
-    public var timelines: Array<Dynamic>;
+    public var timelines: Array<spine.Timeline>;
     public var duration: Float;
 
-    public function new(name: String, timelines: Array<Dynamic>, duration: Float) {
+    public function new(name: String, timelines: Array<spine.Timeline>, duration: Float) {
         this.duration = 0.0;
         this.hashCode = Std.int(Math.random() * 99999999.0);
         if (name == null) {

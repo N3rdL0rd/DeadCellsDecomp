@@ -905,7 +905,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
             try {
                 var name7: String = var670.get_name();
                 var scale3: Float = skeletonJson.scale;
-                var var675: std.Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: std.Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = ([] : std.Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: std.Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }>);
+                var var675: std.Array<spine.Timeline> = ([] : std.Array<spine.Timeline>);
                 var var677: Float = 0.0;
                 var var679: CrashlinkStructs.Rec14778 = var670.getChild("slots");
                 while (var679 != null) {
@@ -937,7 +937,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                 var144 = next2;
                                 continue;
                             }
-                            var675.push(cast attachmentTimeline);
+                            var675.push(attachmentTimeline);
                             frames3 = attachmentTimeline.frames;
                             var94 = attachmentTimeline.frames.length;
                             var94 = attachmentTimeline.frames.length - 1;
@@ -1000,7 +1000,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                     var714 = next3;
                                     continue;
                                 }
-                                var675.push(cast colorTimeline);
+                                var675.push(colorTimeline);
                                 curves2 = colorTimeline.curves;
                                 var94 = colorTimeline.curves.length;
                                 var130 = var94;
@@ -1079,7 +1079,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                         var793 = next4;
                                         continue;
                                     }
-                                    var675.push(cast twoColorTimeline);
+                                    var675.push(twoColorTimeline);
                                     curves3 = twoColorTimeline.curves;
                                     var94 = twoColorTimeline.curves.length;
                                     var130 = var94;
@@ -1158,7 +1158,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                 var917 = next7;
                                 continue;
                             }
-                            var675.push(cast rotateTimeline);
+                            var675.push(rotateTimeline);
                             curves4 = rotateTimeline.curves;
                             var94 = rotateTimeline.curves.length;
                             var130 = var94;
@@ -1231,7 +1231,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                 var979 = next8;
                                 continue;
                             }
-                            var675.push(cast var973);
+                            var675.push(var973);
                             curves5 = var973.curves;
                             var94 = var973.curves.length;
                             var155 = var94;
@@ -1305,7 +1305,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                         var1059 = next11;
                         continue;
                     }
-                    var675.push(cast ikConstraintTimeline);
+                    var675.push(ikConstraintTimeline);
                     curves6 = ikConstraintTimeline.curves;
                     var94 = ikConstraintTimeline.curves.length;
                     var130 = var94;
@@ -1384,7 +1384,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                         var1122 = next13;
                         continue;
                     }
-                    var675.push(cast transformConstraintTimeline);
+                    var675.push(transformConstraintTimeline);
                     curves7 = transformConstraintTimeline.curves;
                     var94 = transformConstraintTimeline.curves.length;
                     var130 = var94;
@@ -1461,7 +1461,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                     var1281 = next16;
                                     continue;
                                 }
-                                var675.push(cast pathConstraintMixTimeline);
+                                var675.push(pathConstraintMixTimeline);
                                 curves9 = pathConstraintMixTimeline.curves;
                                 var130 = pathConstraintMixTimeline.curves.length;
                                 var130 /= 19.0;
@@ -1528,7 +1528,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                 var183 = next15;
                                 continue;
                             }
-                            var675.push(cast var1223);
+                            var675.push(var1223);
                             curves8 = var1223.curves;
                             var175 = var1223.curves.length;
                             var175 /= 19.0;
@@ -1741,7 +1741,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                                 var193 = next19;
                                 continue;
                             }
-                            var675.push(cast deformTimeline);
+                            var675.push(deformTimeline);
                             curves10 = deformTimeline.curves;
                             var130 = deformTimeline.curves.length;
                             var130 /= 19.0;
@@ -1873,7 +1873,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                         var1513 = next24;
                         continue;
                     }
-                    var675.push(cast drawOrderTimeline);
+                    var675.push(drawOrderTimeline);
                     frames31 = drawOrderTimeline.frames;
                     var677 = Math.max(var677, drawOrderTimeline.frames[drawOrderTimeline.frames.length - 1]);
                 }
@@ -1911,7 +1911,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
                         var1634 = next25;
                         continue;
                     }
-                    var675.push(cast eventTimeline);
+                    var675.push(eventTimeline);
                     frames33 = eventTimeline.frames;
                     var677 = Math.max(var677, eventTimeline.frames[eventTimeline.frames.length - 1]);
                 }

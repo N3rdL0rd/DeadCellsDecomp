@@ -4832,6 +4832,7 @@ class Visibility {
         var min2: Float;
         var max2: Float;
         var var2: Edge = edges;
+        var cmp: (Edge, Edge) -> Int = Visibility.compareEdge;
         if (edges == null) {
             edges = null;
         } else {
@@ -4860,18 +4861,18 @@ class Visibility {
                         if (var36 == 0) {
                             var42 = var34;
                             next3 = var34.next;
-                            var34 = var34.next;
+                            var34 = next3;
                             var38--;
                         } else {
-                            if (var38 != 0 && var34 != null && Visibility.compareEdge(var32, var34) > 0) {
+                            if (var38 != 0 && var34 != null && cmp(var32, var34) > 0) {
                                 var42 = var34;
                                 next5 = var34.next;
-                                var34 = var34.next;
+                                var34 = next5;
                                 var38--;
                             } else {
                                 var42 = var32;
                                 next4 = var32.next;
-                                var32 = var32.next;
+                                var32 = next4;
                                 var36--;
                             }
                         }

@@ -919,7 +919,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
             try {
                 var name7: String = var678.get_name();
                 var scale3: Float = skeletonJson.scale;
-                var var683: std.Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: std.Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = ([] : std.Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: std.Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }>);
+                var var683: std.Array<spine.Timeline> = ([] : std.Array<spine.Timeline>);
                 var var685: Float = 0.0;
                 var var687: CrashlinkStructs.Rec14778 = var678.getChild("slots");
                 while (var687 != null) {
@@ -951,7 +951,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                 var144 = next2;
                                 continue;
                             }
-                            var683.push(cast attachmentTimeline);
+                            var683.push(attachmentTimeline);
                             frames3 = attachmentTimeline.frames;
                             var94 = attachmentTimeline.frames.length;
                             var94 = attachmentTimeline.frames.length - 1;
@@ -1014,7 +1014,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                     var722 = next3;
                                     continue;
                                 }
-                                var683.push(cast colorTimeline);
+                                var683.push(colorTimeline);
                                 curves2 = colorTimeline.curves;
                                 var94 = colorTimeline.curves.length;
                                 var130 = var94;
@@ -1093,7 +1093,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                         var801 = next4;
                                         continue;
                                     }
-                                    var683.push(cast twoColorTimeline);
+                                    var683.push(twoColorTimeline);
                                     curves3 = twoColorTimeline.curves;
                                     var94 = twoColorTimeline.curves.length;
                                     var130 = var94;
@@ -1172,7 +1172,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                 var925 = next7;
                                 continue;
                             }
-                            var683.push(cast rotateTimeline);
+                            var683.push(rotateTimeline);
                             curves4 = rotateTimeline.curves;
                             var94 = rotateTimeline.curves.length;
                             var130 = var94;
@@ -1245,7 +1245,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                 var987 = next8;
                                 continue;
                             }
-                            var683.push(cast var981);
+                            var683.push(var981);
                             curves5 = var981.curves;
                             var94 = var981.curves.length;
                             var155 = var94;
@@ -1319,7 +1319,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                         var1067 = next11;
                         continue;
                     }
-                    var683.push(cast ikConstraintTimeline);
+                    var683.push(ikConstraintTimeline);
                     curves6 = ikConstraintTimeline.curves;
                     var94 = ikConstraintTimeline.curves.length;
                     var130 = var94;
@@ -1398,7 +1398,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                         var1129 = next13;
                         continue;
                     }
-                    var683.push(cast transformConstraintTimeline);
+                    var683.push(transformConstraintTimeline);
                     curves7 = transformConstraintTimeline.curves;
                     var94 = transformConstraintTimeline.curves.length;
                     var130 = var94;
@@ -1475,7 +1475,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                     var1288 = next16;
                                     continue;
                                 }
-                                var683.push(cast pathConstraintMixTimeline);
+                                var683.push(pathConstraintMixTimeline);
                                 curves9 = pathConstraintMixTimeline.curves;
                                 var130 = pathConstraintMixTimeline.curves.length;
                                 var130 /= 19.0;
@@ -1542,7 +1542,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                 var183 = next15;
                                 continue;
                             }
-                            var683.push(cast var1230);
+                            var683.push(var1230);
                             curves8 = var1230.curves;
                             var175 = var1230.curves.length;
                             var175 /= 19.0;
@@ -1755,7 +1755,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                                 var193 = next19;
                                 continue;
                             }
-                            var683.push(cast deformTimeline);
+                            var683.push(deformTimeline);
                             curves10 = deformTimeline.curves;
                             var130 = deformTimeline.curves.length;
                             var130 /= 19.0;
@@ -1887,7 +1887,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                         var1520 = next24;
                         continue;
                     }
-                    var683.push(cast drawOrderTimeline);
+                    var683.push(drawOrderTimeline);
                     frames31 = drawOrderTimeline.frames;
                     var685 = Math.max(var685, drawOrderTimeline.frames[drawOrderTimeline.frames.length - 1]);
                 }
@@ -1925,7 +1925,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
                         var1641 = next25;
                         continue;
                     }
-                    var683.push(cast eventTimeline);
+                    var683.push(eventTimeline);
                     frames33 = eventTimeline.frames;
                     var685 = Math.max(var685, eventTimeline.frames[eventTimeline.frames.length - 1]);
                 }

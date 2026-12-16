@@ -907,7 +907,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
             try {
                 var name7: String = var675.get_name();
                 var scale3: Float = skeletonJson.scale;
-                var var680: std.Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: std.Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = ([] : std.Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: std.Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }>);
+                var var680: std.Array<spine.Timeline> = ([] : std.Array<spine.Timeline>);
                 var var682: Float = 0.0;
                 var var684: CrashlinkStructs.Rec14778 = var675.getChild("slots");
                 while (var684 != null) {
@@ -939,7 +939,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                 var145 = next2;
                                 continue;
                             }
-                            var680.push(cast attachmentTimeline);
+                            var680.push(attachmentTimeline);
                             frames3 = attachmentTimeline.frames;
                             var95 = attachmentTimeline.frames.length;
                             var95 = attachmentTimeline.frames.length - 1;
@@ -1002,7 +1002,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                     var719 = next3;
                                     continue;
                                 }
-                                var680.push(cast colorTimeline);
+                                var680.push(colorTimeline);
                                 curves2 = colorTimeline.curves;
                                 var95 = colorTimeline.curves.length;
                                 var131 = var95;
@@ -1081,7 +1081,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                         var798 = next4;
                                         continue;
                                     }
-                                    var680.push(cast twoColorTimeline);
+                                    var680.push(twoColorTimeline);
                                     curves3 = twoColorTimeline.curves;
                                     var95 = twoColorTimeline.curves.length;
                                     var131 = var95;
@@ -1160,7 +1160,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                 var922 = next7;
                                 continue;
                             }
-                            var680.push(cast rotateTimeline);
+                            var680.push(rotateTimeline);
                             curves4 = rotateTimeline.curves;
                             var95 = rotateTimeline.curves.length;
                             var131 = var95;
@@ -1233,7 +1233,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                 var984 = next8;
                                 continue;
                             }
-                            var680.push(cast var978);
+                            var680.push(var978);
                             curves5 = var978.curves;
                             var95 = var978.curves.length;
                             var156 = var95;
@@ -1307,7 +1307,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                         var1064 = next11;
                         continue;
                     }
-                    var680.push(cast ikConstraintTimeline);
+                    var680.push(ikConstraintTimeline);
                     curves6 = ikConstraintTimeline.curves;
                     var95 = ikConstraintTimeline.curves.length;
                     var131 = var95;
@@ -1386,7 +1386,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                         var1127 = next13;
                         continue;
                     }
-                    var680.push(cast transformConstraintTimeline);
+                    var680.push(transformConstraintTimeline);
                     curves7 = transformConstraintTimeline.curves;
                     var95 = transformConstraintTimeline.curves.length;
                     var131 = var95;
@@ -1463,7 +1463,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                     var1286 = next16;
                                     continue;
                                 }
-                                var680.push(cast pathConstraintMixTimeline);
+                                var680.push(pathConstraintMixTimeline);
                                 curves9 = pathConstraintMixTimeline.curves;
                                 var131 = pathConstraintMixTimeline.curves.length;
                                 var131 /= 19.0;
@@ -1530,7 +1530,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                 var184 = next15;
                                 continue;
                             }
-                            var680.push(cast var1228);
+                            var680.push(var1228);
                             curves8 = var1228.curves;
                             var176 = var1228.curves.length;
                             var176 /= 19.0;
@@ -1743,7 +1743,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                                 var194 = next19;
                                 continue;
                             }
-                            var680.push(cast deformTimeline);
+                            var680.push(deformTimeline);
                             curves10 = deformTimeline.curves;
                             var131 = deformTimeline.curves.length;
                             var131 /= 19.0;
@@ -1875,7 +1875,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                         var1518 = next24;
                         continue;
                     }
-                    var680.push(cast drawOrderTimeline);
+                    var680.push(drawOrderTimeline);
                     frames31 = drawOrderTimeline.frames;
                     var682 = Math.max(var682, drawOrderTimeline.frames[drawOrderTimeline.frames.length - 1]);
                 }
@@ -1913,7 +1913,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
                         var1639 = next25;
                         continue;
                     }
-                    var680.push(cast eventTimeline);
+                    var680.push(eventTimeline);
                     frames33 = eventTimeline.frames;
                     var682 = Math.max(var682, eventTimeline.frames[eventTimeline.frames.length - 1]);
                 }

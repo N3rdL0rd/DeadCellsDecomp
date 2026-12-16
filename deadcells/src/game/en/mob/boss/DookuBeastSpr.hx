@@ -934,7 +934,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
             try {
                 var name7: String = var686.get_name();
                 var117 = skeletonJson.scale;
-                var var690: Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }> = ([] : Array<{ function getPropertyId(): Int; function apply(a0: spine.Skeleton, a1: Float, a2: Float, a3: Array<Dynamic>, a4: Float, a5: Int, a6: Int): Void; }>);
+                var var690: Array<spine.Timeline> = ([] : Array<spine.Timeline>);
                 var133 = 0.0;
                 var var693: CrashlinkStructs.Rec14778 = var686.getChild("slots");
                 while (var693 != null) {
@@ -966,7 +966,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                 var148 = next2;
                                 continue;
                             }
-                            var690.push(cast attachmentTimeline);
+                            var690.push(attachmentTimeline);
                             frames3 = attachmentTimeline.frames;
                             var98 = attachmentTimeline.frames.length;
                             var98 = attachmentTimeline.frames.length - 1;
@@ -1029,7 +1029,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                     var728 = next3;
                                     continue;
                                 }
-                                var690.push(cast colorTimeline);
+                                var690.push(colorTimeline);
                                 curves2 = colorTimeline.curves;
                                 var98 = colorTimeline.curves.length;
                                 var134 = var98;
@@ -1108,7 +1108,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                         var807 = next4;
                                         continue;
                                     }
-                                    var690.push(cast twoColorTimeline);
+                                    var690.push(twoColorTimeline);
                                     curves3 = twoColorTimeline.curves;
                                     var98 = twoColorTimeline.curves.length;
                                     var134 = var98;
@@ -1187,7 +1187,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                 var931 = next7;
                                 continue;
                             }
-                            var690.push(cast rotateTimeline);
+                            var690.push(rotateTimeline);
                             curves4 = rotateTimeline.curves;
                             var98 = rotateTimeline.curves.length;
                             var134 = var98;
@@ -1260,7 +1260,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                 var993 = next8;
                                 continue;
                             }
-                            var690.push(cast var987);
+                            var690.push(var987);
                             curves5 = var987.curves;
                             var98 = var987.curves.length;
                             var159 = var98;
@@ -1334,7 +1334,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                         var1073 = next11;
                         continue;
                     }
-                    var690.push(cast ikConstraintTimeline);
+                    var690.push(ikConstraintTimeline);
                     curves6 = ikConstraintTimeline.curves;
                     var98 = ikConstraintTimeline.curves.length;
                     var134 = var98;
@@ -1413,7 +1413,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                         var1136 = next13;
                         continue;
                     }
-                    var690.push(cast transformConstraintTimeline);
+                    var690.push(transformConstraintTimeline);
                     curves7 = transformConstraintTimeline.curves;
                     var98 = transformConstraintTimeline.curves.length;
                     var134 = var98;
@@ -1490,7 +1490,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                     var1295 = next16;
                                     continue;
                                 }
-                                var690.push(cast pathConstraintMixTimeline);
+                                var690.push(pathConstraintMixTimeline);
                                 curves9 = pathConstraintMixTimeline.curves;
                                 var134 = pathConstraintMixTimeline.curves.length;
                                 var134 /= 19.0;
@@ -1557,7 +1557,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                 var187 = next15;
                                 continue;
                             }
-                            var690.push(cast var1237);
+                            var690.push(var1237);
                             curves8 = var1237.curves;
                             var179 = var1237.curves.length;
                             var179 /= 19.0;
@@ -1770,7 +1770,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                                 var197 = next19;
                                 continue;
                             }
-                            var690.push(cast deformTimeline);
+                            var690.push(deformTimeline);
                             curves10 = deformTimeline.curves;
                             var134 = deformTimeline.curves.length;
                             var134 /= 19.0;
@@ -1902,7 +1902,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                         var1527 = next24;
                         continue;
                     }
-                    var690.push(cast drawOrderTimeline);
+                    var690.push(drawOrderTimeline);
                     frames31 = drawOrderTimeline.frames;
                     var133 = Math.max(var133, drawOrderTimeline.frames[drawOrderTimeline.frames.length - 1]);
                 }
@@ -1940,7 +1940,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
                         var1648 = next25;
                         continue;
                     }
-                    var690.push(cast eventTimeline);
+                    var690.push(eventTimeline);
                     frames33 = eventTimeline.frames;
                     var133 = Math.max(var133, eventTimeline.frames[eventTimeline.frames.length - 1]);
                 }
