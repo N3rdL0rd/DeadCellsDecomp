@@ -806,7 +806,9 @@ class ShopReroll extends en.Interactive {
             var var86: Int = Std.int(cast 0);
             by.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: var86 }), 16744448);
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
         var e: en.inter.ShopBooth = null;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
             e = e_it;

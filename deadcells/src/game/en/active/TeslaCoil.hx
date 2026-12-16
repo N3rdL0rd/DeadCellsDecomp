@@ -1177,7 +1177,9 @@ class TeslaCoil extends en.active.Turret {
                             var247 = item7._itemData;
                         }
                         fx2.lightningBolt(headX, headY, var208 * 24.0, var220, 0.2, cast(propsColor2, Int), cast(var247.props.color, Int), null, null, null);
-                        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_teslaCoil_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                        var audioRecv = this._level.lAudio;
+                        var loader: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_teslaCoil_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
                         if (this.item == null) {
                             var291 = null;
                         } else {

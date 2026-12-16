@@ -147,7 +147,9 @@ class CollectorAddDoor extends en.Deco {
         }
         return;
     };
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_door_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_collector_door_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public function close(): Void {
@@ -163,7 +165,9 @@ class CollectorAddDoor extends en.Deco {
         var var6: ((Dynamic) -> Void) = (_setV) -> this.offY = cast(_setV, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 500.0);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_door_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_collector_door_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onFocus(): Void {

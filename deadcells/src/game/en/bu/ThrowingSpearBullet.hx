@@ -134,7 +134,9 @@ class ThrowingSpearBullet extends en.Bullet {
             var32 = (a.cy + a.yr) * 24.0;
         }
         fx2.pickUpSpear(var5, var32, a.spr.rotation + 3.14, 40.0, 5728667);
-        a._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound) : hxd.res.Sound), (a.cx + a.xr) * 24.0, (a.cy + a.yr) * 24.0 - a.hei * 0.5, null, null, null);
+        var audioRecv = a._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound) : hxd.res.Sound), (a.cx + a.xr) * 24.0, (a.cy + a.yr) * 24.0 - a.hei * 0.5, null, null, null);
         return;
     };
         a.doCustomUpdate = () -> {

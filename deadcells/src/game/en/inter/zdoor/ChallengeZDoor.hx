@@ -97,8 +97,12 @@ class ChallengeZDoor extends en.inter.ZDoor {
         l.offY = -28.0;
         this.state = 2;
         this._level.fx.challengeDoorBraseroChange((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 16711680);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/spell_ice_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
+        var audioRecv1 = this._level.lAudio;
+        var loader1: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv1.playEventAt((cast loader1.loadCache("sfx/inter/door_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/spell_ice_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
     }
 
     public function permaOpen(): Void {
@@ -369,7 +373,9 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var22: (Void -> Float);
         var var24: ((Float) -> Void);
         this.isOpen = true;
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.hsDarkDoor.set_visible(true);
         var tw2: Tweenie = this.tw;
         var var21: (Void -> Dynamic) = () -> this.hsDoor.scaleX;

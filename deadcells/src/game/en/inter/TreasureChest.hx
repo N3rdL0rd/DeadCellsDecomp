@@ -701,7 +701,9 @@ class TreasureChest extends en.Interactive {
         } else {
             spr2.setEmptyTexture();
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/chest_open1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/chest_open1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -2006,7 +2008,9 @@ class TreasureChest extends en.Interactive {
                     }
                 }
             }
-            Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/prison_chestroom2.wav", hxd.res.Sound) : hxd.res.Sound), cast 2);
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom2.wav", hxd.res.Sound) : hxd.res.Sound), cast 2);
         }
         var gameHero3: en.Hero = this._level.game.hero;
         if (gameHero3 == null) {

@@ -189,7 +189,9 @@ class EliteShrine extends en.Interactive {
                 var7 = var8.getRoomAt(this.cx, this.cy);
             }
             if (var7.rType != "Boss") {
-                popJingle = Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
+                var audioRecv1 = Audio.ME;
+                var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                popJingle = audioRecv1.playJingle((cast loader1.loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
                 r = this._level.lDisp.lmap.getRoomAt(this.cx, this.cy);
                 var66 = r.rType;
                 overrideMusic = switch (var66) {
@@ -204,7 +206,9 @@ class EliteShrine extends en.Interactive {
                 }
             }
         } else {
-            popJingle = Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            popJingle = audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
             r = this._level.lDisp.lmap.getRoomAt(this.cx, this.cy);
             var66 = r.rType;
             overrideMusic = switch (var66) {

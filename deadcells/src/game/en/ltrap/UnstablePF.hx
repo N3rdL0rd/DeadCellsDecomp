@@ -104,14 +104,20 @@ class UnstablePF extends en.LevelTrap {
         switch (var2) {
             case 0:
                 this.spr.get_anim().play(this.tDown, null, null);
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/hero/step_trap.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioRecv2 = this._level.lAudio;
+                var loader2: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv2.playEventAt((cast loader2.loadCache("sfx/hero/step_trap.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             case 1:
                 this._level.fx.breakGround(this.cx, this.cy, 1, 1);
                 this.visible = false;
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/crystal_trap_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioRecv1 = this._level.lAudio;
+                var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv1.playEventAt((cast loader1.loadCache("sfx/inter/crystal_trap_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             case 2:
                 this._level.fx.breakGround(this.cx, this.cy, 1, 1);
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/unstable_platform_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEventAt((cast loader.loadCache("sfx/inter/unstable_platform_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this._level.needReparsePlatforms(null);
         }
     }
@@ -220,7 +226,9 @@ class UnstablePF extends en.LevelTrap {
                 var51 = var50;
                 _tween = Tweenie.inlineL357(tw3, var49, var51, cast 0, 1.0, 200.0);
                 this.visible = true;
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/crystal_trap_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEventAt((cast loader.loadCache("sfx/inter/crystal_trap_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             case 2:
         }
     }

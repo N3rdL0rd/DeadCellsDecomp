@@ -1066,7 +1066,9 @@ class CellShrine extends en.Interactive {
         var var56: LevelMap;
         super.onActivate(by, lp);
         this._level.fx.brokenGlass((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_scroll_breakglass.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_scroll_breakglass.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var var77: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1004535808);

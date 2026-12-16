@@ -731,7 +731,9 @@ class TimedDoor extends en.inter.Door {
                 }
                 if (var173 <= 3.0 && (e.sightCheckCase(this.cx - 1, this.cy, false, null) || e.sightCheckCase(this.cx + 1, this.cy, false, null))) {
                     this._level.fx.timedDoorReached(this);
-                    this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_speed.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    var audioRecv = this._level.lAudio;
+                    var loader: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_speed.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
                     cd4 = this.cd;
                     var257 = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;

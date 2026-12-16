@@ -526,7 +526,9 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function tpFeedback(e: en.Hero, from: tool.FPoint): Void {
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/trap_electric_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/env/trap_electric_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this._level.fx.entityTeleport(from.x, from.y, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16711680);
         this._level.fx.heroRespawnArrival((e.cx + e.xr) * 24.0 + e.dir * 5, (e.cy + e.yr) * 24.0, 13796397);
     }

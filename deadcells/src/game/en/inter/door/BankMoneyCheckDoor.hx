@@ -153,7 +153,9 @@ class BankMoneyCheckDoor extends en.inter.Door {
             if (previousTotal == this.totalRepaidAmount) {
                 super.popError(GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_REFUSAL", null), null);
                 this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this._level.lAudio.playEvent(this.cantRepayedSound, null, null, null);
             } else {
                 fx2 = this._level.fx;

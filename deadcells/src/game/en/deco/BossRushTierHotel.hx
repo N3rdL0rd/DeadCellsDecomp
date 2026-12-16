@@ -307,7 +307,9 @@ class BossRushTierHotel extends Entity {
         var var75: (Void -> Float);
         var var77: ((Float) -> Void);
         this._level.viewport.shakeS(6.0, 6.0, 1.0);
-        Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/inter/bossrush_scrollaltar.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+        var audioRecv = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playJingle((cast loader.loadCache("sfx/inter/bossrush_scrollaltar.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
         switch (tier) {
             case "Survival":
                 spr = this.survivalSprite;

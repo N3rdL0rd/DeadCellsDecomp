@@ -84,7 +84,9 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         var _tween: Tween = tw2.create_(var8, var10, null, lockFactor2, var12, var14);
         var openTw: Tween = _tween;
         if (cast(delayMs, Int) > 0) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/tumulus_statue_door_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/env/tumulus_statue_door_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 
@@ -363,7 +365,9 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         var openTw: Tween = _tween;
         _tween.onEnd = () -> this.state = 1;
         if (cast(delayMs, Float) > 0.0) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/tumulus_statue_door_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/env/tumulus_statue_door_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 

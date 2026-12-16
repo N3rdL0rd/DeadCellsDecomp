@@ -1150,7 +1150,9 @@ class LegendaryAltar extends en.Interactive {
         }
         if (lp) {
             if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+                var audioRecv1 = this._level.lAudio;
+                var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
                 this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 _createMoney = (this_) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
@@ -1188,7 +1190,9 @@ class LegendaryAltar extends en.Interactive {
             } else {
                 this.removeLargeTip(true);
                 if (this.item.hasTag("Key")) {
-                    this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    var audioRecv = this._level.lAudio;
+                    var loader: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
                 }
                 by.pickItem(this, this.item, null);
             }

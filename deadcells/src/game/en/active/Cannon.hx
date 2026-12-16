@@ -515,7 +515,9 @@ class Cannon extends en.active.Turret {
             var363 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX());
         }
         fx2.shoot(shootX, shootY, var363, b.getTailColor());
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_cannon_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_cannon_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
     }
 
     public override function postUpdate(): Void {

@@ -1448,7 +1448,9 @@ class SwitchBossRune extends en.Interactive {
                 }
                 br_numGot2 = var444.br_numGot();
                 if (br_numActivated2 < br_numGot2) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    var audioRecv2 = Audio.ME;
+                    var loader2: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv2.playUIEvent((cast loader2.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
                     if (this._level == null) {
                         var451 = null;
                     } else {
@@ -1656,7 +1658,9 @@ class SwitchBossRune extends en.Interactive {
                         }
                         var856 = var853.br_numActivated();
                         if (var856 > 0) {
-                            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                            var audioRecv1 = Audio.ME;
+                            var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                            audioRecv1.playUIEvent((cast loader1.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
                             if (this._level == null) {
                                 var868 = null;
                             } else {
@@ -1868,7 +1872,9 @@ class SwitchBossRune extends en.Interactive {
                     }
                     var856 = var853.br_numActivated();
                     if (var856 > 0) {
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                        var audioRecv = Audio.ME;
+                        var loader: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
                         if (this._level == null) {
                             var868 = null;
                         } else {

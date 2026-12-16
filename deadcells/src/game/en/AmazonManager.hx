@@ -2357,7 +2357,9 @@ class AmazonManager extends Entity {
                 FlashLight.create(this._level, (gameHero9.cx + gameHero9.xr) * 24.0, (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5, c, 192.0, cast 2, cast 2, null);
                 this._level.fx.heroHeadPopFinal(this._level.game.hero, c, null, null);
                 this._level.viewport.shakeS(0.2, 0.8, 1.0);
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEvent((cast loader.loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             }
         }
     }

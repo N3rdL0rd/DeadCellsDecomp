@@ -107,9 +107,13 @@ class Heart extends en.Loot {
 
     public override function pickUpFeedBack(isHero: Bool = true): Void {
         if (this.big) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/purpleDLC_RichterMode_Heart_Big01.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv1 = this._level.lAudio;
+            var loader1: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/purpleDLC_RichterMode_Heart_Big01.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         } else {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/purpleDLC_RichterMode_Heart.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/inter/purpleDLC_RichterMode_Heart.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }
     }
 

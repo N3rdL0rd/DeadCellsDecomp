@@ -52,13 +52,17 @@ class PiggyBank extends en.Interactive {
         by.substractMoney(1, true);
         this.goldGaveByHero++;
         if (this.goldGaveByHero == this.maxGold) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/bank_piggybank_coin_full.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv1 = this._level.lAudio;
+            var loader1: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv1.playEventAt((cast loader1.loadCache("sfx/inter/bank_piggybank_coin_full.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             if (this.kid == null) {
                 this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<en.inter.npc.PiggyBankKid>)[0];
             }
             this._level.fx.wormGrenadeParry(this.kid);
         } else {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/bank_piggybank_coin.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/bank_piggybank_coin.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 

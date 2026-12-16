@@ -331,7 +331,9 @@ class CannonBullet extends en.Bullet {
         var var893: pr.Level;
         this._level.fx.deflagration((bomb.cx + bomb.xr) * 24.0, (bomb.cy + bomb.yr) * 24.0 - bomb.hei * 0.5, 24.0 * cast(this.weaponProps.distance, Float), 16701503, 9717936);
         this._level.viewport.shakeS(0.6, 0.2, 0.5);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/explosive_crossbow_hit.wav", hxd.res.Sound) : hxd.res.Sound), (bomb.cx + bomb.xr) * 24.0, (bomb.cy + bomb.yr) * 24.0 - bomb.hei * 0.5, 0.5, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/env/explosive_crossbow_hit.wav", hxd.res.Sound) : hxd.res.Sound), (bomb.cx + bomb.xr) * 24.0, (bomb.cy + bomb.yr) * 24.0 - bomb.hei * 0.5, 0.5, null, null);
         if (this._team == null) {
             e = null;
         } else {

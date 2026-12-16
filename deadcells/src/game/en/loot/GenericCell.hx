@@ -250,7 +250,9 @@ class GenericCell extends en.Loot {
                     }
                 }
             }
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/absorb.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/absorb.wav", hxd.res.Sound) : hxd.res.Sound), null);
         }
     }
 

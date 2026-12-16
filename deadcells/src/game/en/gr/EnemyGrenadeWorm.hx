@@ -92,7 +92,9 @@ class EnemyGrenadeWorm extends en.Grenade {
         var cdInst2: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
         if (playSound) {
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventOn((cast loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         }
         var hero: en.Hero = pr.Game.ME.hero;
         var existings: Int = 0;

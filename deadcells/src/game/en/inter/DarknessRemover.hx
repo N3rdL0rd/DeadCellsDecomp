@@ -358,7 +358,9 @@ class DarknessRemover extends en.Interactive {
         }
         this.updateSprite();
         this._level.fx.darknessRemoverSpawn(super.get_headX(), super.get_headY(), this.getLightRadius(), this.getParticuleColorBright());
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/crypt_light.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/crypt_light.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
     }
 
     public function getLightColor(): Int {
@@ -1741,7 +1743,9 @@ class DarknessRemover extends en.Interactive {
                     var82 = 1.0;
                 }
                 FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, lightColor, 120.0, var82, null, null);
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEventAt((cast loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
                 if (this._level == null) {
                     var938 = null;
                 } else {

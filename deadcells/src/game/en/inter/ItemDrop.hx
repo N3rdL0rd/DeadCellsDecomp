@@ -2056,7 +2056,9 @@ class ItemDrop extends en.Interactive {
             this.dy = -(0.1 + Math.random() * 0.04999999999999999);
             this.dr *= 0.2;
             if (floors > 0.2) {
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/hit_blade.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.25, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_blade.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.25, null, null);
             }
             var icon2: Icon = this.icon;
             var rotation2: Float = icon2.rotation;
@@ -2840,10 +2842,14 @@ class ItemDrop extends en.Interactive {
                             var18 = enumParam83;
                     }
                     if (var18 == "TridentMapQuarter") {
-                        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                        var audioRecv1 = this._level.lAudio;
+                        var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                     } else {
                         if (this.item.hasTag("Key")) {
-                            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                            var audioRecv = this._level.lAudio;
+                            var loader: hxd.res.Loader = hxd.Res.get_loader();
+                            audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
                         }
                     }
                     by.pickItem(this, this.item, null);
@@ -2856,7 +2862,9 @@ class ItemDrop extends en.Interactive {
         var var34: Int;
         var var75: Int;
         if (!this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle") {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
             this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
             var _createMoney: ((Int) -> Void) = (this_) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);

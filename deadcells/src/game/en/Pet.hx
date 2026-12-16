@@ -176,13 +176,12 @@ class Pet extends Entity {
     }
 
     public function lockAiS(sec: Float): Void {
+        var cdInst: tool.Cooldown.CdInst;
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(486539264);
-            if (get2 != null && var19 < get2.frames) {
-                return;
-            }
+            if (get2 == null || !(var19 < get2.frames) || !false) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -193,11 +192,13 @@ class Pet extends Entity {
                 if (get2 != null) {
                     get2.frames = var19;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(486539264, var19);
+                    cdInst = new tool.Cooldown.CdInst(486539264, var19);
                     cd2.fastCheck.set(486539264, cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
+            }
+
         }
     }
 

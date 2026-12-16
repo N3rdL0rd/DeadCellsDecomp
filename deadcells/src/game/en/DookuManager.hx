@@ -283,7 +283,9 @@ class DookuManager extends Entity {
         var var207: Null<Float>;
         var var209: Null<Float>;
         var lvlDisp: DookuArena = (cast this.hero._level.lDisp : DookuArena);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_dracula_impact.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/cine/rtc_dracula_impact.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
         if (this.roomMiddle != null && lvlDisp != null) {
             if (this.fe == null) {
                 focusEntity = new en.FocusEntity(this._level, this._level.game.hero.cx, this.roomMiddle.cy - 6, false);

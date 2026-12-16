@@ -227,7 +227,9 @@ class TrainingArmoryButton extends en.Interactive {
         var var105: Float;
         super.onActivate(by, lp);
         this.flush();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/temple_switch.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/temple_switch.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
         if (this._level == null) {

@@ -453,7 +453,9 @@ class NecromantForceField extends en.Interactive {
         this.applyCollisions();
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         if (cast(feedbacks, Bool)) {
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_necromancer_barrier.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventOn((cast loader.loadCache("sfx/enm/enm_necromancer_barrier.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

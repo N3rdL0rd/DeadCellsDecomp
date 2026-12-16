@@ -148,7 +148,9 @@ class BossRushNPC extends en.inter.Npc {
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = 0.35;
             }
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/mentor_sword_anim.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/mentor_sword_anim.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             this.talkBossRushFinish();
             var cd2: tool.Cooldown = this.cd;
             var var89: Float = 99999.0 * this.cd.baseFps;

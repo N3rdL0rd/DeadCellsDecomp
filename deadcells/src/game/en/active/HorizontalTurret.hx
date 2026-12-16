@@ -303,7 +303,9 @@ class HorizontalTurret extends en.active.Turret {
         this.subShoot(pickTurretTarget2, -2.0);
         return;
     }, cast(var6.props.duration2, Float));
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_turret_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_turret_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 
     public function subShoot(e: Entity, offY: Float): Void {

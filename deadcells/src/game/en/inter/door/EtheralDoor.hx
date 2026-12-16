@@ -695,7 +695,9 @@ class EtheralDoor extends en.inter.Door {
         var _tween: Tween = tw2.create_(var49, var51, cast 0, 1.0, TType.TBurnIn, cast 150);
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         super.applyPermanentlyOpen();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_etheral_door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_etheral_door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.updateDoorSkin();
         var var236: Int = (this.lastHitDir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var236) {

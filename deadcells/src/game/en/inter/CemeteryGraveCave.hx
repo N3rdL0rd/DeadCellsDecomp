@@ -311,7 +311,9 @@ class CemeteryGraveCave extends en.Interactive {
                 gc.cm.__add(() -> __anon_23487(__ClosureCtx_9687.Ctx(by, gc, standX)), 0, null);
                 gc.cm.__add(function() {}, 0, "");
             }
-            gc.cm.__add(() -> Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/cine/insert_cavern_key.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0), 0, null);
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            gc.cm.__add(() -> audioRecv.playJingle((cast loader.loadCache("sfx/cine/insert_cavern_key.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0), 0, null);
             gc.cm.__add(() -> by.lookAt(this), 0, null);
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND), 0, null);

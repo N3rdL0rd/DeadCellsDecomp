@@ -284,7 +284,9 @@ class PreciousItem extends en.Loot {
                     }
                 }
             }
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/gold_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/inter/gold_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }
     }
 

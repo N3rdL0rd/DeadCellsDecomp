@@ -969,7 +969,9 @@ class Door extends en.Interactive {
         var23 = var22;
         var _tween: Tween = tw2.create_(var21, var23, null, 0.0, TType.TEaseIn, cast 230);
         _tween.end(() -> {
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/inter/door_close.wav", hxd.res.Sound) : hxd.res.Sound), this, 0.75, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventOn((cast loader.loadCache("sfx/inter/door_close.wav", hxd.res.Sound) : hxd.res.Sound), this, 0.75, null, null);
         this._level.viewport.shakeS(0.7, 0.4, 1.5);
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 14332798, null);
         if (cb != null) {
@@ -1253,7 +1255,9 @@ class Door extends en.Interactive {
                 }
             }
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         if (this._level.game.hasGameplayMod(GameplayMod.ExplodingDoors)) {
             var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g.init();
@@ -2956,7 +2960,9 @@ class Door extends en.Interactive {
             this.open(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), null, null);
         }
         if (this.locked) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 

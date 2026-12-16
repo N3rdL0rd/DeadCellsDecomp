@@ -66,7 +66,7 @@ class PrisonBatCine extends Entity {
             var9 = Const.DP_FOREGROUND;
         }
         super.initSprite(assetsFx, "batDooku", var6, var8, var9, false, null, null);
-        this.spr.get_anim().registerStateAnim("batDooku", 0, 0.5, () -> true);
+        this.spr.get_anim().registerStateAnim("batDooku", 0, 0.5, () -> true, true, null);
         this.sprScaleX = this.sprScaleY = this.speed;
         var var37: Float = this.speed - 1.0;
         var lerp: Float = (var37 < 0.0 ? 0.0 : (var37 > 1.0 ? 1.0 : var37));

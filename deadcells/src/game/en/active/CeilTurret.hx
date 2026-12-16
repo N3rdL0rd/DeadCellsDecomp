@@ -201,7 +201,9 @@ class CeilTurret extends en.active.Turret {
         if (pt != null) {
             this.target = new tool.CPoint(pt.x, pt.y);
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound) : hxd.res.Sound), cx * 24, cy * 24, 0.6, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound) : hxd.res.Sound), cx * 24, cy * 24, 0.6, null, null);
     }
 
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.CeilTurret {
@@ -634,7 +636,9 @@ class CeilTurret extends en.active.Turret {
             var364 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX());
         }
         fx2.shoot(shootX, shootY, var364, b.getTailColor());
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_ceillingturret_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_ceillingturret_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 
     public override function onTouchCeil(): Void {
@@ -1035,7 +1039,9 @@ class CeilTurret extends en.active.Turret {
         this.floating = false;
         this.snapTimer = 0.0;
         this.initStats();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
         var e: HSprite = null;
         for (e_it in this.balloons) {
             e = e_it;

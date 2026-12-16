@@ -391,7 +391,9 @@ class TwitchChest extends en.Interactive {
     public override function onDamage(a: tool.atk.AttackData): Void {
         var var54: Int;
         super.onDamage(a);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/hit_broadsword.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_broadsword.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
         var gameHero: en.Hero = this._level.game.hero;
         var fx2: Fx = this._level.fx;
         var var41: Float = this.cx + this.xr;

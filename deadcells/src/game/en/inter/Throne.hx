@@ -278,7 +278,9 @@ class Throne extends en.Interactive {
     public function loseShield(): Void {
         var var77: Int;
         Boot.ME.slowMo(1.0, 0.4, true, null);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/king_shield_off.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/cine/king_shield_off.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this._level.fx.throneShieldExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         var var52: Null<Float> = 0.4;
         var var54: Null<Float> = 1.5;

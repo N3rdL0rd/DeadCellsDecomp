@@ -783,7 +783,9 @@ class Blueprint extends en.Loot {
         this._level.fx.pickUpUpgrade(h, 15834369, null);
         if (h.pickBlueprint(this.itemId)) {
             HUD.ME.onBlueprintPick(this.itemId, super.get_globalSprX(), super.get_globalSprY());
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/pick_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null);
             var ii: tool.InventItem = tool.InventItem.fromItem(this.itemId, null);
             var gameLog: LogManager = this._level.game.log;
             var itemId2: String = this.itemId;

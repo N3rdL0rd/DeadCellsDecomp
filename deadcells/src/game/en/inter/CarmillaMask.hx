@@ -126,7 +126,9 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__add(() -> __anon_23436(__ClosureCtx_9652.Ctx(loreAtlas, blood, this)), 0, null);
         gc.cm.__add(() -> __anon_23438(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
         gc.cm.__add(() -> __anon_23439(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
-        gc.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/purpleDLC_bloodFountain_active.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        gc.cm.__add(() -> audioRecv.playEventAt((cast loader.loadCache("sfx/inter/purpleDLC_bloodFountain_active.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
         gc.cm.__add(function() {}, 300, null);
         gc.cm.__add(() -> this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/inter/purpleDLC_bloodFountain_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
         gc.cm.__add(() -> __anon_23443(__ClosureCtx_9656.Ctx(h, gc)), 0, null);

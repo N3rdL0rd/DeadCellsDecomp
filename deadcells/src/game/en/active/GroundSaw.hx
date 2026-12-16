@@ -727,7 +727,9 @@ class GroundSaw extends en.Active {
         }
         if (!this.hasSound) {
             if (this.affects[37].length <= 0) {
-                e = this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_saw_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.4, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                e = audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_saw_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.4, null, null);
                 e.holdWhile(function(): Bool {
         var var9: Array<Dynamic>;
         if (this.life > 0 && !this.destroyed) {

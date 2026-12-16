@@ -186,7 +186,8 @@ class HealDrop extends en.Loot {
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_food.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.playEventAt((cast loader.loadCache("sfx/inter/drop_food.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onLand(floors: Float): Void {
@@ -328,7 +329,9 @@ class HealDrop extends en.Loot {
         var var22: Float = h.maxLife * this.healPct;
         new pow.Heal(h, Const.getIdealMobTier(Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0)))), null, null);
         this._level.fx.pickUpLeech((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

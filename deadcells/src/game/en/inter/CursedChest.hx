@@ -2524,7 +2524,9 @@ class CursedChest extends en.Interactive {
             if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                 new tool.vote.DoOrDont(GetText.inlineL113(Lang.t, "Un coffre maudit a été trouvé !", null));
             }
-            Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/prison_chestroom1.wav", hxd.res.Sound) : hxd.res.Sound));
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom1.wav", hxd.res.Sound) : hxd.res.Sound));
         }
         var gameHero3: en.Hero = this._level.game.hero;
         if (gameHero3 == null) {

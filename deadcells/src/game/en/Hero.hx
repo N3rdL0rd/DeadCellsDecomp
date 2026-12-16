@@ -1126,7 +1126,9 @@ class Hero extends Entity {
             var78 = false;
         }
         if (var78) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/malaise_tier.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/gpfeedback/malaise_tier.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this.notifyAboutInfectionTier(cast(notify, Bool));
         }
     }
@@ -1192,7 +1194,7 @@ class Hero extends Entity {
         var var24: Float;
         var infectionMax: Float;
         var var13: Float;
-        if (cast(forced, Bool) || n > 0.0 && !this._level.game.infection.isLessThanTenPrctMobsLeft) {
+        if (cast(forced, Bool) || !(0.0 >= n) && !this._level.game.infection.isLessThanTenPrctMobsLeft) {
             if (this._level == null) {
                 var11 = null;
             } else {
@@ -1290,12 +1292,16 @@ class Hero extends Entity {
                 if (this._level.game.data.maxKillCount == Std.int(this.perfectKillsCount * 0.5)) {
                     super.popText(Std.string("x" + Std.int(this.perfectKillsCount * 0.5)), 14626093);
                     this._level.fx.perfectKillsDeathFeedback(this, false);
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perfectKillsStep.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    var audioRecv1 = Audio.ME;
+                    var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv1.playUIEvent((cast loader1.loadCache("sfx/gpfeedback/perfectKillsStep.wav", hxd.res.Sound) : hxd.res.Sound), null);
                 }
                 if (this._level.game.data.maxKillCount == this.perfectKillsCount) {
                     super.popText(Std.string("x" + this.perfectKillsCount), 15375872);
                     this._level.fx.perfectKillsDeathFeedback(this, true);
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perfectKillsStep.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    var audioRecv = Audio.ME;
+                    var loader: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv.playUIEvent((cast loader.loadCache("sfx/gpfeedback/perfectKillsStep.wav", hxd.res.Sound) : hxd.res.Sound), null);
                 }
             }
         }
@@ -3595,7 +3601,8 @@ this.applyHudLockFade();
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_Food");
             this.setAffectS(118, cast(inf.props.duration, Float), cast 1, null);
             var la: level.LevelAudio = this._level.lAudio;
-            la.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            la.playEvent((cast loader.loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }
     }
 
@@ -3962,9 +3969,13 @@ this.applyHudLockFade();
                 var iKind13: tool.InventItemKind = i.kind;
                 switch (iKind13) {
                     case Weapon(_):
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_weapon.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        var audioRecv13 = Audio.ME;
+                        var loader13: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv13.playUIEvent((cast loader13.loadCache("sfx/inter/pick_weapon.wav", hxd.res.Sound) : hxd.res.Sound), null);
                     case Active(_):
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        var audioRecv12 = Audio.ME;
+                        var loader12: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv12.playUIEvent((cast loader12.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null);
                     default:
                 }
             case Active(_):
@@ -4051,16 +4062,22 @@ this.applyHudLockFade();
                 var iKind16: tool.InventItemKind = i.kind;
                 switch (iKind16) {
                     case Weapon(_):
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_weapon.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        var audioRecv11 = Audio.ME;
+                        var loader11: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv11.playUIEvent((cast loader11.loadCache("sfx/inter/pick_weapon.wav", hxd.res.Sound) : hxd.res.Sound), null);
                     case Active(_):
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        var audioRecv10 = Audio.ME;
+                        var loader10: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv10.playUIEvent((cast loader10.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null);
                     default:
                 }
             case Talisman(_):
                 this.inventory.add(i);
                 this.onEquipedItemsChange();
                 this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                var audioRecv9 = Audio.ME;
+                var loader9: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv9.playUIEvent((cast loader9.loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
             case BagItem(_):
                 this.inventory.add(i);
                 var iKind17: tool.InventItemKind = i.kind;
@@ -4560,7 +4577,9 @@ this.applyHudLockFade();
                         super.popText(GetText.inlineL113(langT, "+::prct::% PV", { _prct: Std.int((var703 > 0.0 ? var703 + 0.5 : (var703 < 0.0 ? var703 - 0.5 : 0.0))) }), 3132017);
                     }
                     new pow.Heal(this, hp, inf.props.duration, null);
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_food.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    var audioRecv8 = Audio.ME;
+                    var loader8: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv8.playUIEvent((cast loader8.loadCache("sfx/inter/pick_food.wav", hxd.res.Sound) : hxd.res.Sound), null);
                     if (this.inventory.hasItem("P_EasierCurse")) {
                         inf1 = Data.item.byId.get("P_EasierCurse");
                         this.curse(Std.int(cast(inf1.props.count, Int) / cast(inf1.props.prct, Float)), null);
@@ -4734,7 +4753,9 @@ this.applyHudLockFade();
                                     var20 = enumParam1544;
                             }
                             gameLog6.textBmp(var13, 16762368, Icon.createItemIcon(var20, null), null);
-                            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_book.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            var audioRecv7 = Audio.ME;
+                            var loader7: hxd.res.Loader = hxd.Res.get_loader();
+                            audioRecv7.playUIEvent((cast loader7.loadCache("sfx/inter/pick_book.wav", hxd.res.Sound) : hxd.res.Sound), null);
                         case "AnyUp", "BSUp", "BTUp", "TSUp":
                             new TierSelect(this, from, i);
                         case "BossRushUp":
@@ -4861,7 +4882,9 @@ this.applyHudLockFade();
                                         var20 = enumParam1556;
                                 }
                                 gameLog7.textBmp(var13, 16762368, Icon.createItemIcon(var20, null), null);
-                                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_book.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                                var audioRecv6 = Audio.ME;
+                                var loader6: hxd.res.Loader = hxd.Res.get_loader();
+                                audioRecv6.playUIEvent((cast loader6.loadCache("sfx/inter/pick_book.wav", hxd.res.Sound) : hxd.res.Sound), null);
                             }
                         case "CellBonus":
                             new pow.CellBonus(this, i);
@@ -4879,7 +4902,9 @@ this.applyHudLockFade();
                             }
                             super.popText(var13, cast(Text.COLORS.get("CE"), Int));
                             this.addCells(v, true);
-                            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            var audioRecv5 = Audio.ME;
+                            var loader5: hxd.res.Loader = hxd.Res.get_loader();
+                            audioRecv5.playUIEvent((cast loader5.loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
                         case "DeathMoney":
                             if (this._level == null) {
                                 var1064 = null;
@@ -4889,7 +4914,9 @@ this.applyHudLockFade();
                             v = var1064.pickDeathMoney();
                             super.popText(GetText.inlineL113(Lang.t, "::n:: {iconCoin@img} retrouvé", { _n: v }), 16760576);
                             this.addMoney(v, true);
-                            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            var audioRecv4 = Audio.ME;
+                            var loader4: hxd.res.Loader = hxd.Res.get_loader();
+                            audioRecv4.playUIEvent((cast loader4.loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
                         case "InfectionRemedy":
                             if (i._itemData == null) {
                                 dataItem7 = Data.item;
@@ -5011,7 +5038,9 @@ this.applyHudLockFade();
                                 }
                             }
                             new pow.Heal(this, var1160, 0.5, null);
-                            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            var audioRecv3 = Audio.ME;
+                            var loader3: hxd.res.Loader = hxd.Res.get_loader();
+                            audioRecv3.playUIEvent((cast loader3.loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null);
                         case "TwitchAnyUp":
                             new tool.vote.ChooseScroll(true, true, true);
                         case "TwitchBSUp":
@@ -5174,7 +5203,9 @@ this.applyHudLockFade();
                     }
                 }
                 this._level.fx.pickUpMoney((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                var audioRecv2 = Audio.ME;
+                var loader2: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv2.playUIEvent((cast loader2.loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
             case Meta(_):
                 if (this._level == null) {
                     var1297 = null;
@@ -5593,7 +5624,9 @@ this.applyHudLockFade();
                 this.refillAllAmmo();
                 this.onEquipedItemsChange();
                 this.refreshInfectionHud();
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                var audioRecv1 = Audio.ME;
+                var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv1.playUIEvent((cast loader1.loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
             case Skin(_):
                 throw "Cannot apply item pick effect on Skin";
             case Head(_):
@@ -5603,7 +5636,9 @@ this.applyHudLockFade();
                 this.refillAllAmmo();
                 this.onEquipedItemsChange();
                 this.refreshInfectionHud();
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                var audioRecv = Audio.ME;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
             case BossRushStatueUnlock(_):
                 throw "Cannot apply item pick effect on Skin";
         }
@@ -6250,7 +6285,9 @@ this.applyHudLockFade();
         if (useAltSound) {
             Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_WeaponCurse", SoundType.GpFeedback));
         } else {
-            Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/curse_pop2.wav", hxd.res.Sound) : hxd.res.Sound));
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/curse_pop2.wav", hxd.res.Sound) : hxd.res.Sound));
         }
         this.setAffectS(32, 99999.0);
         if (this.curseCounter > 0) {
@@ -6309,7 +6346,9 @@ this.applyHudLockFade();
         if (this.cd.fastCheck.exists(681574400)) {
             Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_CurseEnd", SoundType.GpFeedback));
         } else {
-            Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/curse_end.wav", hxd.res.Sound) : hxd.res.Sound));
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/curse_end.wav", hxd.res.Sound) : hxd.res.Sound));
         }
         var cd2: tool.Cooldown = this.cd;
         var var83: Float = Math.ffloor(15.0 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -6630,7 +6669,9 @@ this.applyHudLockFade();
         super.removeAllAffects(44);
         this.setHeadMode(tool.HeadMode.Normal, 99999.0, null);
         new cine.HeroDeathRespawn(this);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/hero_die.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audioRecv = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playUIEvent((cast loader.loadCache("sfx/hero/hero_die.wav", hxd.res.Sound) : hxd.res.Sound), null);
         HUD.ME.hide(null);
     }
 
@@ -8217,7 +8258,9 @@ this.applyHudLockFade();
                 }
                 this._level.fx.customMask(15843890, cast(var42, Float), 0.04, cast(var43, Float), cast(var43, Float) * 1.5, null);
                 this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 15843890);
-                Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/inter/epic_mutation.wav", hxd.res.Sound) : hxd.res.Sound));
+                var audioRecv = Audio.ME;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playJingle((cast loader.loadCache("sfx/inter/epic_mutation.wav", hxd.res.Sound) : hxd.res.Sound));
                 gameLog = this._level.game.log;
                 itemToLegKind4 = itemToLeg.kind;
                 switch (itemToLegKind4) {
@@ -8712,7 +8755,9 @@ this.applyHudLockFade();
             }
         }
         if (any) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/hero/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }
     }
 
@@ -8787,7 +8832,9 @@ this.applyHudLockFade();
             this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20);
         }
         if (height >= 0.3) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/land.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/hero/land.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
             this.playStepSound();
         }
         if (!(0.6 >= height)) {
@@ -10542,13 +10589,12 @@ this.applyHudLockFade();
     }
 
     public function setHeadMode(m: tool.HeadMode, durationS: Float, id: Null<Int>): Void {
+        var cdInst: tool.Cooldown.CdInst;
         this.heroHead.pushHeadMode(m, durationS, id);
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = Math.ffloor(durationS * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(360710144);
-        if (get2 != null && var21 < get2.frames) {
-            return;
-        }
+        if (get2 == null || !(var21 < get2.frames) || !false) {
         if (var21 <= 0.0 && get2 != null) {
             if (get2 != null) {
                 cd2.cdList.remove(get2);
@@ -10559,11 +10605,13 @@ this.applyHudLockFade();
             if (get2 != null) {
                 get2.frames = var21;
             } else {
-                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(360710144, var21);
+                cdInst = new tool.Cooldown.CdInst(360710144, var21);
                 cd2.fastCheck.set(360710144, cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
+        }
+
     }
 
     public function setHeadDepth(layer: Int): Void {
@@ -11486,7 +11534,7 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(174063616);
-        if (get2 == null || var18 >= get2.frames) {
+        if (get2 == null || !(var18 < get2.frames)) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -11777,12 +11825,11 @@ this.applyHudLockFade();
     }
 
     public function blink(frames: Float): Void {
+        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var15: Float = Math.ffloor(frames * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1514143744);
-        if (get2 != null && var15 < get2.frames) {
-            return;
-        }
+        if (get2 == null || !(var15 < get2.frames) || !false) {
         if (var15 <= 0.0 && get2 != null) {
             if (get2 != null) {
                 cd2.cdList.remove(get2);
@@ -11793,11 +11840,13 @@ this.applyHudLockFade();
             if (get2 != null) {
                 get2.frames = var15;
             } else {
-                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1514143744, var15);
+                cdInst = new tool.Cooldown.CdInst(1514143744, var15);
                 cd2.fastCheck.set(1514143744, cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
+        }
+
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
@@ -12299,7 +12348,9 @@ this.applyHudLockFade();
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         if (feedback) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_map_use.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/active/active_map_use.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 240.0, null, null);
             this._level.game.log.text(GetText.inlineL113(Lang.t, "Instinct de l'explorateur", null), null, null, null);
         }
@@ -12337,7 +12388,9 @@ this.applyHudLockFade();
                     this._level.game.scoring.started = true;
                     this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, null, null);
                     this._level.game.log.text(GetText.inlineL113(Lang.t, "C'est parti !", null), 12898011, null, null);
-                    Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/daily_start1.wav", hxd.res.Sound) : hxd.res.Sound));
+                    var audioRecv = Audio.ME;
+                    var loader: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/daily_start1.wav", hxd.res.Sound) : hxd.res.Sound));
                 }
             case "Shop", "ShopMimic":
                 Audio.ME.stopOverrideMusic(1.33);
@@ -14261,13 +14314,12 @@ this.applyHudLockFade();
     }
 
     public function _setPerkCooldownS(item: tool.InventItem, s: Float): Void {
+        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var19: Int = 239075328 | (item.permanentId & 2097151);
         var var23: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var19);
-        if (get2 != null && var23 < get2.frames) {
-            return;
-        }
+        if (get2 == null || !(var23 < get2.frames) || !false) {
         if (var23 <= 0.0 && get2 != null) {
             if (get2 != null) {
                 cd2.cdList.remove(get2);
@@ -14278,11 +14330,13 @@ this.applyHudLockFade();
             if (get2 != null) {
                 get2.frames = var23;
             } else {
-                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(var19, var23);
+                cdInst = new tool.Cooldown.CdInst(var19, var23);
                 cd2.fastCheck.set(var19, cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
+        }
+
     }
 
     public function setPerkCooldownS(item: tool.InventItem, perkKind: String, s: Float): Void {
@@ -15992,7 +16046,7 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(44040192);
-        if (get2 == null || var18 >= get2.frames) {
+        if (get2 == null || !(var18 < get2.frames)) {
             if (var18 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -16143,7 +16197,7 @@ this.applyHudLockFade();
             var cd6: tool.Cooldown = this.cd;
             var var154: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get6: tool.Cooldown.CdInst = cd6.fastCheck.get(44040192);
-            if (get6 == null || var154 >= get6.frames) {
+            if (get6 == null || !(var154 < get6.frames)) {
                 if (var154 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         cd6.cdList.remove(get6);
@@ -23793,7 +23847,8 @@ this.applyHudLockFade();
     public override function onEnterWater(): Void {
         super.onEnterWater();
         var la: level.LevelAudio = this._level.lAudio;
-        la.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/hero/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        la.playEventAt((cast loader.loadCache("sfx/hero/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -25943,7 +25998,9 @@ this.applyHudLockFade();
                         }
                         this.bump(0.0, -0.2, null);
                         this._level.fx.wallGrabPush(this, null);
-                        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/climb1.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
+                        var audioRecv1 = this._level.lAudio;
+                        var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                        audioRecv1.playEvent((cast loader1.loadCache("sfx/hero/climb1.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
                         cd7 = this.cd;
                         var19 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0);
                         var19 /= 1000.0;
@@ -26036,7 +26093,9 @@ this.applyHudLockFade();
                     play2.stack[play2.stack.length - 1].speed = var1229 * var18;
                 }
             }
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/climb2.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/hero/climb2.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
         }
         if (this.collisionMode == CollisionMode.WallGrab && !this.cd.fastCheck.exists(1258291200) && this.bdy < 0.0) {
             this.bdy *= 0.7;
@@ -30596,7 +30655,9 @@ this.applyHudLockFade();
             }
             if (var24 && this._level.game.infection.isLessThanTenPrctMobsLeft == false) {
                 infectionToRemove = this._level.get_mobsLeftCount() * this.infectionReductionOnMobKill;
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/malaise_clear.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEvent((cast loader.loadCache("sfx/gpfeedback/malaise_clear.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                 this.removeInfection(infectionToRemove, false, null);
                 this._level.game.log.text(GetText.inlineL113(Lang.t, "Malaise cleared", null), 5215927, null, null);
                 this._level.game.infection.isLessThanTenPrctMobsLeft = true;

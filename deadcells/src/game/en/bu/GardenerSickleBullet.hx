@@ -80,7 +80,9 @@ class GardenerSickleBullet extends en.Bullet {
     public override function init(): Void {
         this.itemInf = Data.item.byId.get("GardenerSickles");
         this.pickupWidth = cast(this.itemInf.props.width, Float) * 24.0;
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_axe_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var e: Event = audioRecv.playEventOn((cast loader.loadCache("sfx/enm/enm_axe_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         e.holdWhile(this.isAlive, true, 0.1, null);
         super.init();
         if (this.atk == null) {

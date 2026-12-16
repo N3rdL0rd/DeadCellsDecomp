@@ -132,7 +132,9 @@ class ShopMimicManager extends Entity {
                 var98 = var100.getRoomAt(this.cx, this.cy);
             }
             if (var91 == var98) {
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_shopmimic_transform.wav", hxd.res.Sound) : hxd.res.Sound), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, null, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_shopmimic_transform.wav", hxd.res.Sound) : hxd.res.Sound), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, null, null, null);
                 e2Cd = e2.cd;
                 var127 = Math.ffloor(99999.0 * e2.cd.baseFps * 1000.0) / 1000.0;
                 get2 = e2Cd.fastCheck.get(616562688);

@@ -156,7 +156,7 @@ class HolyRain extends Entity {
             } else {
                 var36 = () -> cast(var35(), Float);
             }
-            var var37: ((Dynamic) -> Void) = (_setV) -> this._level.scroller.lightningAmount = cast(_setV, Float);
+            var var37: ((Dynamic) -> Void) = (_setV) -> { this._level.scroller.lightningAmount = cast(_setV, Float); };
             var38 = var37;
             var _tween: Tween = tw2.create_(var36, var38, cast 1, 0.0, TType.TEaseIn, 1000.0);
         }

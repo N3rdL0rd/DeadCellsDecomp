@@ -2276,7 +2276,9 @@ class WallEgg extends en.Interactive {
         }
         this.setDepth(Const.DP_ROOM_BACK);
         this._level.fx.gibExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/egg_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/enm/egg_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var e1: en.Mob = this._level.attachMob(this.mobData);
         e1.setPosCase(this.cx, this.cy, null, null);
         e1.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);

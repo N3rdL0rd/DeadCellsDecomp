@@ -733,7 +733,9 @@ class VineLadder extends en.Interactive {
             return;
         }
         this._level.fx.vineLadderReact((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 3047732);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public function activate(): Void {
@@ -749,7 +751,9 @@ class VineLadder extends en.Interactive {
             }
         }
         this._level.fx.groundExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 3710533, null);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/rune_grow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/inter/rune_grow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public function buildLadder(): Void {

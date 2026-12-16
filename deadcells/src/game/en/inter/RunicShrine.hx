@@ -603,7 +603,9 @@ class RunicShrine extends en.Interactive {
     }
 
     public function breakIt(): Void {
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_scroll_breakglass.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_scroll_breakglass.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this.icon.set_visible(false);
         this.glowingCells.set_visible(false);
         if (HUD.ME != null && HUD.ME.minimap != null) {

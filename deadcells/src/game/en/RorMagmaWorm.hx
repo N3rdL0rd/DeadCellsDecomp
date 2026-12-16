@@ -152,7 +152,9 @@ class RorMagmaWorm extends Entity {
         tailSpr.posChanged = true;
         tailSpr.y = bodyHeight + tailSpr.rawTile.height;
         super.setGlowColor(16769576, null, glowPower, tailSpr);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/loreroom_ror.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/inter/loreroom_ror.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
     public function comeDown(): Void {

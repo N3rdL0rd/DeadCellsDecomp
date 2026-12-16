@@ -815,8 +815,12 @@ class FireTurret extends en.active.Turret {
         var cdInst: tool.Cooldown.CdInst;
         super.shoot(e);
         if (!this.isFiring()) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_turret_fire.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
-            var e1: Event = this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/fire_spell2_loop.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+            var audioRecv1 = this._level.lAudio;
+            var loader1: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv1.playEventAt((cast loader1.loadCache("sfx/active/active_turret_fire.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            var e1: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/active/fire_spell2_loop.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
             e1.holdWhile(this.isFiring, true, 0.2, null);
         }
         var cd2: tool.Cooldown = this.cd;

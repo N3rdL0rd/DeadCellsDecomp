@@ -288,8 +288,12 @@ class Tailor extends en.inter.Npc {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this.spr.get_anim().onEachLoop(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null));
+        var audioRecv1 = this._level.lAudio;
+        var loader1: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv1.playEventAt((cast loader1.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        this.spr.get_anim().onEachLoop(() -> audioRecv.playEventAt((cast loader.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null));
     }
 
     public override function onFocus(): Void {

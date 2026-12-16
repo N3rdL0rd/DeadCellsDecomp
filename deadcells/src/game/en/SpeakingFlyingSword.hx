@@ -106,7 +106,9 @@ class SpeakingFlyingSword extends Entity {
         }
         play2.play("idle", 1, true);
         play2.loop(null);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_sword_pop.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/active/active_sword_pop.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }
 
     public override function postUpdate(): Void {

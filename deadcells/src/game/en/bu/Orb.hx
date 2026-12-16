@@ -198,8 +198,12 @@ class Orb extends en.Bullet {
                 }
             }
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_orb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/active/spell_thunder.wav", hxd.res.Sound) : hxd.res.Sound), this, 0.5, null, null);
+        var audioRecv1 = this._level.lAudio;
+        var loader1: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv1.playEvent((cast loader1.loadCache("sfx/active/active_orb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var e: Event = audioRecv.playEventOn((cast loader.loadCache("sfx/active/spell_thunder.wav", hxd.res.Sound) : hxd.res.Sound), this, 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
     }
 
@@ -417,7 +421,9 @@ class Orb extends en.Bullet {
                 e1.bump(dir2 * var149, 0.0, null);
             }
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_grenade_flash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_grenade_flash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function fixedUpdate(): Void {

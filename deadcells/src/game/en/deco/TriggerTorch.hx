@@ -112,7 +112,9 @@ class TriggerTorch extends en.Deco {
         torchStartFx.x = (this.cx + this.xr) * 24.0;
         torchStartFx.posChanged = true;
         torchStartFx.y = (this.cy + this.yr) * 24.0;
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_candlesLighting.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/env/purpleDLC_candlesLighting.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this._level.scroller.addChildAt(torchStartFx, Const.DP_ROOM_BACK_FX);
         var fx: Fx = this._level.fx;
         var e: Emitter = new Emitter("torch", 60);

@@ -578,7 +578,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        return this._infos.genTags & 1 << 1 != 0;
+        return this._infos.genTags & ((cast 1 : Int) << 1) != 0;
     }
 
     public function get_slowPerStack(): Float {
@@ -1573,6 +1573,7 @@ class Mob extends Entity {
     }
 
     public function delayedRevealS(s: Float): Void {
+        var cdInst: tool.Cooldown.CdInst;
         if (!this.hidden || this.cd.fastCheck.exists(343932928)) {
             return;
         }
@@ -1582,9 +1583,7 @@ class Mob extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var var21: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(343932928);
-            if (get2 != null && var21 < get2.frames) {
-                return;
-            }
+            if (get2 == null || !(var21 < get2.frames) || !false) {
             if (var21 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1595,11 +1594,13 @@ class Mob extends Entity {
                 if (get2 != null) {
                     get2.frames = var21;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(343932928, var21);
+                    cdInst = new tool.Cooldown.CdInst(343932928, var21);
                     cd2.fastCheck.set(343932928, cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
+            }
+
         }
     }
 
@@ -1816,7 +1817,9 @@ class Mob extends Entity {
                 }
             }
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         Boot.ME.slowMo(0.7, 0.2, true, null);
         return e;
     }
@@ -2299,7 +2302,9 @@ class Mob extends Entity {
             this.eTeleport.setTimers(0.5, 0.4, null);
         }
         this.eTeleport.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
-        this.eTeleport.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        this.eTeleport.dynOnChargeStart = function(): Void { audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
         this.revive = this.createOldSkill("immortalRevive", this.onTemporaryDeathRevive);
         this.revive.ignoreUnconsciousness = true;
         this.revive.setTimers(1.2, 0.0, null);
@@ -5658,13 +5663,12 @@ class Mob extends Entity {
     }
 
     public function queueAttack(a: tool.skill.OldMobSkill, requiresTargetInArea: Bool, data: Null<Int>): Void {
+        var cdInst: tool.Cooldown.CdInst;
         this.queuedOldSkill = { a: a, reqTargetInArea: requiresTargetInArea, data: data };
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(327155712);
-        if (get2 != null && var20 < get2.frames) {
-            return;
-        }
+        if (get2 == null || !(var20 < get2.frames) || !false) {
         if (var20 <= 0.0 && get2 != null) {
             if (get2 != null) {
                 cd2.cdList.remove(get2);
@@ -5675,11 +5679,13 @@ class Mob extends Entity {
             if (get2 != null) {
                 get2.frames = var20;
             } else {
-                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(327155712, var20);
+                cdInst = new tool.Cooldown.CdInst(327155712, var20);
                 cd2.fastCheck.set(327155712, cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
+        }
+
     }
 
     public function resetQueuedOldSkill(): Void {
@@ -6308,7 +6314,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var14 = this._infos.genTags & 1 << 2 == 0;
+            var14 = this._infos.genTags & (cast 1 : Int) << 2 == 0;
         } else {
             var14 = false;
         }
@@ -8118,7 +8124,9 @@ class Mob extends Entity {
             if (this.elite) {
                 if (this.affects[35].length <= 0) {
                     Boot.ME.slowMo(0.8, 0.3, true, true);
-                    jingle = Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_elite_win.wav", hxd.res.Sound) : hxd.res.Sound));
+                    var audioRecv1 = Audio.ME;
+                    var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                    jingle = audioRecv1.playJingle((cast loader1.loadCache("sfx/gpfeedback/jingle_elite_win.wav", hxd.res.Sound) : hxd.res.Sound));
                     Audio.ME.stopOverrideMusic(jingle.duration);
                     this._level.fx.heavyMobDeath(this, 6785688);
                 } else {
@@ -8250,7 +8258,9 @@ class Mob extends Entity {
             var inf14: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; } = Data.affix.byId.get("BleedPropagation");
             this._level.fx.bloodNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf14.props.radius, Float) * 24.0);
             Splatter.explosion(this);
-            this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/hit_blood_stack.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventOn((cast loader.loadCache("sfx/env/hit_blood_stack.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             var var2253: Float = this.cx + this.xr;
             var15 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             FlashLight.create(this._level, var2253 * 24.0, var15, 11141120, 60.0, 2.5, 1.5, null);
@@ -8501,7 +8511,7 @@ class Mob extends Entity {
         }
         if (var20) {
             if (this.affects[79].length <= 0) {
-                return (pr.Level.inlineL41(this._level.entitiesByClass, 47958) : Array<Dynamic>).length > 0;
+                return (pr.Level.inlineL41(this._level.entitiesByClass, 47958) : Array<Entity>).length > 0;
             }
         }
         return false;
@@ -9025,9 +9035,13 @@ class Mob extends Entity {
             }
             var g: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = this._level.game.hero.getSkinInfo();
             if (g.consoleCmdId == "sklaus") {
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/xmas_crit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
+                var audioRecv1 = this._level.lAudio;
+                var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv1.playEventAt((cast loader1.loadCache("sfx/weapon/xmas_crit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
             } else {
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
             }
         }
         if (!this.disableSplatter) {
@@ -9224,7 +9238,9 @@ class Mob extends Entity {
         var get3: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
         if (this.life <= 0) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         } else {
             var dotCd: Float = 0.25;
             var var44: Int = Type.enumIndex(a.dmgType);
@@ -11247,19 +11263,20 @@ class Mob extends Entity {
             Splatter.explosion(this);
         }
         this._level.fx.bloodNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius * 1.2);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/hit_blood_stack.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventOn((cast loader.loadCache("sfx/enm/hit_blood_stack.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
     }
 
     public function interruptRunningEliteSkills(): Void {
+        var cdInst: tool.Cooldown.CdInst;
         if (this.eSpecialAtkInterrupt != null) {
             this.eSpecialAtkInterrupt();
         }
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(62914560);
-        if (get2 != null && var18 < get2.frames) {
-            return;
-        }
+        if (get2 == null || !(var18 < get2.frames) || !false) {
         if (var18 <= 0.0 && get2 != null) {
             if (get2 != null) {
                 cd2.cdList.remove(get2);
@@ -11270,11 +11287,13 @@ class Mob extends Entity {
             if (get2 != null) {
                 get2.frames = var18;
             } else {
-                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(62914560, var18);
+                cdInst = new tool.Cooldown.CdInst(62914560, var18);
                 cd2.fastCheck.set(62914560, cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
+        }
+
     }
 
     public function interruptSkills(): Void {
@@ -12939,7 +12958,9 @@ class Mob extends Entity {
             }
         }
         if (this.affects[46].length > 0 && this.life <= 0) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_MedusaHead_Body_Destroyed.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/purpleDLC_MedusaHead_Body_Destroyed.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
         super.removeAllAffects(46);
     }
@@ -14488,7 +14509,9 @@ class Mob extends Entity {
         }
         this.dir = var57;
         this.setPosCase(this.etTarget.cx, this.etTarget.cy, null, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.interruptRunningEliteSkills();
     }
 
@@ -15152,7 +15175,9 @@ class Mob extends Entity {
         this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         this.setAffectS(34, 99999.0);
         this.setAffectS(8, 1.0);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (enableBump) {
             if (this._team == null) {
                 e = null;

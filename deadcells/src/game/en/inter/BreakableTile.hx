@@ -420,7 +420,9 @@ class BreakableTile extends en.Interactive {
         super.onDie();
         this.visible = false;
         this.removeSpotLogic(this.cx, this.cy);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var x: Int = Std.int(this.cx);
         var y: Int = Std.int(this.cy);
         var map2: LevelMap = this._level.map;

@@ -423,7 +423,9 @@ class TriggeredDoor extends en.inter.Door {
         var e: Pointer;
         super.onDistantTrigger(trigger, by);
         if (this._closed) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             var var55: Float = by.cx + by.xr - (this.cx + this.xr);
             var var68: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
             if (Math.sqrt(var55 * var55 + var68 * var68) >= 6.0) {

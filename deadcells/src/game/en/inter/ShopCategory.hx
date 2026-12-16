@@ -814,7 +814,9 @@ class ShopCategory extends en.Interactive {
         var cy4: Int;
         var var244: Int;
         super.onActivate(by, lp);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/mechanism2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/inter/mechanism2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
         var left: Int = this.cx;
         var e: en.inter.ShopCategory = null;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 26073) : Array<en.inter.ShopCategory>)) {

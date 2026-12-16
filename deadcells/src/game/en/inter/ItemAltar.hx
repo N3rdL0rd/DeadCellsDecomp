@@ -1253,7 +1253,9 @@ class ItemAltar extends en.Interactive {
         }
         if (lp) {
             if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+                var audioRecv1 = this._level.lAudio;
+                var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
                 this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 _createMoney = (this_) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
@@ -1291,7 +1293,9 @@ class ItemAltar extends en.Interactive {
             } else {
                 this.removeLargeTip(true);
                 if (this.item.hasTag("Key")) {
-                    this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    var audioRecv = this._level.lAudio;
+                    var loader: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
                 }
                 by.pickItem(this, this.item, null);
             }
@@ -1408,7 +1412,9 @@ class ItemAltar extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.off, "MainProps");
         if (!isPicked) {
             this._level.fx.itemAltarDisabled(super.get_headX(), super.get_headY(), 16711680);
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/daily_itemdisappear.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var audioRecv = Audio.ME;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playUIEvent((cast loader.loadCache("sfx/gpfeedback/daily_itemdisappear.wav", hxd.res.Sound) : hxd.res.Sound), null);
         } else {
             if (!this.item.hasTag("TierUpgrade")) {
                 this._level.fx.itemAltarPicked(super.get_headX(), super.get_headY(), this.item, 33023);

@@ -273,7 +273,9 @@ class HiddenGroundBlock extends en.Interactive {
         }
         gameLog.text(var119, 16777215, var29, 0.6);
         tool.vote.SecretTip.onSecretFound();
-        Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/prison_secret.wav", hxd.res.Sound) : hxd.res.Sound));
+        var audioRecv = Audio.ME;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_secret.wav", hxd.res.Sound) : hxd.res.Sound));
         var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.5, 0.25);

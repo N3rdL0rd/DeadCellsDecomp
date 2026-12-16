@@ -136,7 +136,9 @@ class Shooter extends en.LevelTrap {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var76, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.shootAng, 0.5)).init();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_shot.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/env/trap_shot.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 16132) : Array<en.ltrap.Shooter>)) {
             if (e.cy == this.cy && (e.cx == this.cx - 1 || e.cx == this.cx + 1)) {
                 e.trigger();

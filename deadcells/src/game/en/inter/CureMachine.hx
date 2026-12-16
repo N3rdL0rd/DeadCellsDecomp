@@ -269,9 +269,15 @@ class CureMachine extends en.Interactive {
         }
         hole2.y = var264 + 295.0 - this.hei;
         this._level.scroller.addChildAt(this.hole, Const.DP_ROOM_MAIN_BACK);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_machine_loop1.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, 0.0, null);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_machine_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (chan) -> chan.set_volume(chan.volume + ((this.state != en.inter.CMState.ShakeSteam && this.state != en.inter.CMState.EmptyBigTank && this.state != en.inter.CMState.EmptyLittleTank ? 0 : 1) - chan.volume) * 0.1));
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_machine_loop3.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (chan) -> chan.set_volume(chan.volume + ((this.state != en.inter.CMState.ShakeSteam && this.state != en.inter.CMState.EmptyBigTank && this.state != en.inter.CMState.Wait1 ? 0 : 1) - chan.volume) * 0.1));
+        var audioRecv2 = this._level.lAudio;
+        var loader2: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv2.playEventOn((cast loader2.loadCache("sfx/cine/rtc_collector_machine_loop1.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, 0.0, null);
+        var audioRecv1 = this._level.lAudio;
+        var loader1: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv1.playEventOn((cast loader1.loadCache("sfx/cine/rtc_collector_machine_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (chan) -> chan.set_volume(chan.volume + ((this.state != en.inter.CMState.ShakeSteam && this.state != en.inter.CMState.EmptyBigTank && this.state != en.inter.CMState.EmptyLittleTank ? 0 : 1) - chan.volume) * 0.1));
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventOn((cast loader.loadCache("sfx/cine/rtc_collector_machine_loop3.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (chan) -> chan.set_volume(chan.volume + ((this.state != en.inter.CMState.ShakeSteam && this.state != en.inter.CMState.EmptyBigTank && this.state != en.inter.CMState.Wait1 ? 0 : 1) - chan.volume) * 0.1));
         var userStory: tool.StoryManager = this._level.game.user.story;
         if (userStory.counters.exists("collectorMet")) {
             var313 = userStory.counters.get("collectorMet");

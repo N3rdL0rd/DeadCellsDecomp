@@ -508,7 +508,9 @@ class BossRushDoor extends en.Interactive {
         var11 = var10;
         var _tween: Tween = tw2.create_(var9, var11, null, this.lockFactor, TType.TElasticEnd, (delayMs : Float));
         var closeTw: Tween = _tween;
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_fence_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_fence_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
     }
 
     public override function minimapTracking(): Void {

@@ -652,7 +652,9 @@ class Homunculus extends Entity {
                 }
             }
         }
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/homunculus_comeback.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEvent((cast loader.loadCache("sfx/hero/homunculus_comeback.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
     }
 
     public function controlsToHero(): Void {
@@ -710,11 +712,19 @@ class Homunculus extends Entity {
         }
         if (this.hasMoveSounds) {
             if (this.forCinematic) {
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+                var audioRecv3 = this._level.lAudio;
+                var loader3: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv3.playEvent((cast loader3.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+                var audioRecv2 = this._level.lAudio;
+                var loader2: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv2.playEvent((cast loader2.loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
             } else {
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
-                this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
+                var audioRecv1 = this._level.lAudio;
+                var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv1.playEvent((cast loader1.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
+                var audioRecv = this._level.lAudio;
+                var loader: hxd.res.Loader = hxd.Res.get_loader();
+                audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
             }
         }
         if (floors >= 1.0) {
@@ -3015,7 +3025,9 @@ class Homunculus extends Entity {
                     }
                     this.dy = -0.4;
                     this.jumpExtra = Std.int(cast 3);
-                    this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    var audioRecv1 = this._level.lAudio;
+                    var loader1: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv1.playEvent((cast loader1.loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
                     if (Main.ME.options.holdToJump) {
                         this.isHoldJumpLock = true;
                         cd8 = this.cd;
@@ -3240,7 +3252,9 @@ class Homunculus extends Entity {
                     }
                     this.dy = -0.8;
                     this.fallStartY = (this.cy + this.yr) * 24.0;
-                    this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    var audioRecv = this._level.lAudio;
+                    var loader: hxd.res.Loader = hxd.Res.get_loader();
+                    audioRecv.playEvent((cast loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
                     this._level.fx.homunculusJump(this, this.color);
                 }
             }
@@ -6906,7 +6920,9 @@ class Homunculus extends Entity {
                     }
                 }
             }
-            var e11: Event = this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            var e11: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
             e11.holdWhile(function(): Bool {
         var var6: Bool;
         var headY: LevelMap;

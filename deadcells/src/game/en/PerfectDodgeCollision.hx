@@ -70,13 +70,12 @@ class PerfectDodgeCollision extends Entity {
     }
 
     public override function applyAttackResult(attackData: tool.atk.AttackData): Void {
+        var cdInst: tool.Cooldown.CdInst;
         this.attackData = attackData;
         var cd2: tool.Cooldown = this.cd;
         var var16: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(742391808);
-        if (get2 != null && var16 < get2.frames) {
-            return;
-        }
+        if (get2 == null || !(var16 < get2.frames) || !false) {
         if (var16 <= 0.0 && get2 != null) {
             if (get2 != null) {
                 cd2.cdList.remove(get2);
@@ -87,11 +86,13 @@ class PerfectDodgeCollision extends Entity {
             if (get2 != null) {
                 get2.frames = var16;
             } else {
-                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(742391808, var16);
+                cdInst = new tool.Cooldown.CdInst(742391808, var16);
                 cd2.fastCheck.set(742391808, cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
+        }
+
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

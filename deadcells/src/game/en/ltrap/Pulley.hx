@@ -530,7 +530,9 @@ class Pulley extends en.LevelTrap {
             return;
         }
         if (fromHero) {
-            var e: Event = this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/pulley_gear.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
+            var audioRecv1 = this._level.lAudio;
+            var loader1: hxd.res.Loader = hxd.Res.get_loader();
+            var e: Event = audioRecv1.playEventAt((cast loader1.loadCache("sfx/inter/pulley_gear.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
             e.holdWhile(function(): Bool {
         if (!this.end) {
             if (this.life > 0) {
@@ -540,7 +542,9 @@ class Pulley extends en.LevelTrap {
         }
         return false;
     }, true, 0.6, null);
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/pulley_gear.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/pulley_gear.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             if (this.directionPlacement == 1) {
                 var71 = this.get_chainLeftEndPointX() - 10.0;
             } else {
@@ -590,7 +594,9 @@ class Pulley extends en.LevelTrap {
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         this.triggerPlate.active = false;
         if (fromHero) {
-            this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/lighthouse_rope.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/env/lighthouse_rope.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             if (this.directionPlacement == 1) {
                 var96 = this.get_chainLeftEndPointX() - 10.0;
             } else {

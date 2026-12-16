@@ -638,7 +638,9 @@ class FlyingSword extends en.Pet {
             this.initSkill(skillInfo, i);
             i++;
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_sword_pop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        var audioRecv = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_sword_pop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
         this.move = new tool.mv.MvFly(this);
         this.move.onTargetReached = this.onMoveTargetReached;
         this.onMoveTargetReached();
@@ -2644,7 +2646,7 @@ class FlyingSword extends en.Pet {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(time * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1268776960);
-            if (get2 == null || var19 >= get2.frames) {
+            if (get2 == null || !(var19 < get2.frames)) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
