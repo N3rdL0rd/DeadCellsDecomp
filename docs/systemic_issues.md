@@ -252,6 +252,48 @@ empty-array widening, and the `duration`/`duration_` schema split) are
 crashlink exporter bugs worth fixing upstream before any future wholesale
 regeneration.
 
+### Harvest candidates from the regeneration
+
+The 32 functions matched only by the regenerated build (curated score in
+parentheses) are the cheapest known wins; port their regenerated forms:
+`$Data.loadFrom` (0.009), `$Data.loadJson` (0.009),
+`Entity.disableRepellingForS` (0.179), `Options.getKeyMapping` (0.531),
+`Options.setKeyMapping` (0.737), `User.br_getDifficultyData` (0.903),
+`en.Hero._setPerkCooldownS` (0.385), `en.Hero.addInfection` (0.796),
+`en.Hero.blink` (0.674), `en.Hero.lockControlFromSkill` (0.140),
+`en.Hero.onCombatAction` (0.086), `en.Hero.setHeadMode` (0.312),
+`en.Mob.delayedRevealS` (0.580), `en.Mob.interruptRunningEliteSkills` (0.324),
+`en.Mob.queueAttack` (0.324), `en.PerfectDodgeCollision.applyAttackResult` (0.227),
+`en.Pet.lockAiS` (0.280), `en.PrisonBatCine.initGfx` (0.069),
+`en.TwitchPet.lockAiS` (0.272), `en.inter.TrainingWeaponSpawner.spawnItem` (0.473),
+`en.mob.FlyZombie.fixedUpdate` (0.376), `en.mob.boss.GardenerBoss.lockAiF` (0.811),
+`en.mob.boss.GardenerBoss.lockAiS` (0.474), `en.mob.boss.death.Death.lockAiS` (0.140),
+`en.pet.FlyingSword.setDepopTimer` (0.231), `tool.SpeedrunData.saveBestRunTime` (0.817),
+`tool.mod.script.$Struct.changeNextLevelsExit` (0.186),
+`ui.$LineSection.__constructor__` (0.147), `ui.DebugHud.initLogsUi` (0.153),
+`ui.DebugHud.updateLogsDisplay` (0.255), `ui.LeaderboardPanel.addEntry` (0.109),
+`ui.OptionsBase.addRadioLangWidget` (0.435).
+
+Near-wins where the regenerated form is much closer but still partial:
+`Fx._slimeExplosion` (curated 0.074 vs regenerated 0.787) and
+`ui.sel.GridSelector.moveSelection` (0.182 vs 0.792). Porting those forms
+and fixing the residual diff is cheaper than reconstructing from scratch.
+
+Additional crashlink exporter bugs found by the regeneration, to fix
+upstream before any future wholesale regeneration:
+
+- Secondary types in a module file are emitted `private` (e.g. `Data`
+  abstracts) even when other modules reference them as `Data.X`.
+- Empty-array initializers are widened to `Array<Entity>` (the base element
+  type) instead of the declared subclass array type.
+- One schema field is rendered under two names (`duration` vs `duration_`)
+  in different generated types within the same module.
+- Library-provided packages (`cdb` from castle, `hscript`, `steam` from
+  hlsteam) are also exported as project types, colliding with `-lib`
+  copies; the exporter should skip packages supplied by build libraries.
+- Nested types can land in the wrong module (e.g. `steam.ugc.Item`
+  rendered as `steam.UID.Item`), breaking `Pkg_*` import aliases.
+
 ## Haxe-version codegen gaps (4.0.5 vs shipped build)
 
 Several remaining mismatches cannot be reached from Haxe 4.0.5 source because the
