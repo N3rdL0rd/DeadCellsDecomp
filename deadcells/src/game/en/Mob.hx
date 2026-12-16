@@ -1852,7 +1852,7 @@ class Mob extends Entity {
         if (this._infos.props.cannotChangeDir == true) {
             return this.dir == d;
         }
-        if (!(this.aiLocked() || this.isUnconscious() || !this.moveBlocked())) {
+        if (this.aiLocked() || this.isUnconscious() || this.moveBlocked()) {
             return false;
         }
         if (this.delayedVolte != null && this.delayedVolte.dir == d) {

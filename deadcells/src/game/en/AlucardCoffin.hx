@@ -172,8 +172,7 @@ class AlucardCoffin extends Entity {
     }
 
     public function disappear(): Void {
-        var getter: (Void -> Dynamic) = () -> (this.glow.alpha : Dynamic);
-        var _tween: Tween = this.tw.create_(getter, (_setV) -> this.glow.alpha = cast(_setV, Float), cast 1, 0.0, null, 700.0);
+        var _tween: Tween = this.tw.create_(function():Dynamic { return this.glow.alpha; }, (_setV:Dynamic) -> this.glow.alpha = cast(_setV, Float), cast 1, 0.0, null, 700.0);
         _tween.onEnd = function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);

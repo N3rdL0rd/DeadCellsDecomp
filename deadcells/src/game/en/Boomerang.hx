@@ -306,8 +306,8 @@ class Boomerang extends Entity {
         var var2: LevelMap = this._level == null ? null : this._level.map;
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        var b: Bool = !(cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || (var2.collisions[cx2 + cy2 * var2.wid] & 1) != 0);
-        if (b) {
+        var b: Bool = cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || (var2.collisions[cx2 + cy2 * var2.wid] & 1) != 0;
+        if (!b) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             lastStablePt2.cx = this.cx;
             lastStablePt2.cy = this.cy;

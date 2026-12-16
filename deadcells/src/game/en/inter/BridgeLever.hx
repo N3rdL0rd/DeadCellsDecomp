@@ -214,8 +214,7 @@ class BridgeLever extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var gc: GameCinematic = new GameCinematic();
-        var var7: User = this._level == null ? null : this._level.game.user;
-        var7.story.counters.set("activatedGardenBridge", 1);
+        (this._level == null ? null : this._level.game.user).story.counters.set("activatedGardenBridge", 1);
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 30.0, this.dir, 2.0, null), 0, null);
         gc.cm.__add(function() {}, 0, "");

@@ -201,27 +201,16 @@ class ConditionalZDoor extends en.inter.ZDoor {
     }
 
     public function open(): Void {
-        var var22: (Void -> Float);
-        var var24: ((Float) -> Void);
         this.isOpen = true;
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.hsDarkDoor.set_visible(true);
-        var tw2: Tweenie = this.tw;
-        var var21: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        if (var21 == null) {
-            var22 = null;
-        } else {
-            var22 = () -> cast(var21(), Float);
-        }
-        var var23: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function():Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
-    };
-        var24 = var23;
-        var _tween: Tween = tw2.create_(var22, var24, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
+    }, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
         _tween.end(function() {
         var var4: (Void -> Float);
         var var6: ((Float) -> Void);

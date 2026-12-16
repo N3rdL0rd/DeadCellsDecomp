@@ -44,8 +44,7 @@ class BgDoor extends en.inter.Exit {
 
     public function open(delayMs: Int = 600): Void {
         this.lockFactor = 0.0;
-        var getter: (Void -> Dynamic) = () -> (this.fxLockFactor : Dynamic);
-        var _tween: Tween = this.tw.create_(getter, (_setV) -> this.fxLockFactor = cast(_setV, Float), null, this.lockFactor, TType.TLinear, (delayMs : Float));
+        var _tween: Tween = this.tw.create_(function():Dynamic { return this.fxLockFactor; }, (_setV:Dynamic) -> this.fxLockFactor = cast(_setV, Float), null, this.lockFactor, TType.TLinear, (delayMs : Float));
     }
 
     public override function close(delayMs: Int = 1200, offsetMs: Int = 0): Void {

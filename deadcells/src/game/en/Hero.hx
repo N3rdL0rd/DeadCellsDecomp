@@ -1370,11 +1370,7 @@ class Hero extends Entity {
         if (Std.is(opponent, en.Mob)) {
             var mob: en.Mob = (cast opponent : en.Mob);
             if (this.inventory.countItemKind("Pokebomb") > 0) {
-                if (this._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = this._level.game.user;
-                }
+                var10 = this._level == null ? null : this._level.game.user;
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }

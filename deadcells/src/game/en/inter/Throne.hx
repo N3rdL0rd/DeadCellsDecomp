@@ -53,8 +53,8 @@ class Throne extends en.Interactive {
 
     public function inBossBattle(): Bool {
         var var9: en.mob.boss.KingsHand;
-        if (!this._level.game.hasCinematic() && (pr.Level.inlineL41(this._level.entitiesByClass, 50208) : Array<Dynamic>).length > 0) {
-            var9 = (pr.Level.inlineL41(this._level.entitiesByClass, 50208) : Array<Dynamic>)[0];
+        if (!this._level.game.hasCinematic() && (pr.Level.inlineL41(this._level.entitiesByClass, 50208) : Array<en.mob.boss.KingsHand>).length > 0) {
+            var9 = (pr.Level.inlineL41(this._level.entitiesByClass, 50208) : Array<en.mob.boss.KingsHand>)[0];
         } else {
             return false;
         }
@@ -276,7 +276,6 @@ class Throne extends en.Interactive {
     }
 
     public function loseShield(): Void {
-        var var77: Int;
         Boot.ME.slowMo(1.0, 0.4, true, null);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -295,11 +294,7 @@ class Throne extends en.Interactive {
         super.setGlitch(false);
         super.removeAllAffects(28);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            if (e == null) {
-                var77 = this.dir;
-            } else {
-                var77 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var77: Int = e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
             e.bump(var77 * 0.9, -0.1, null);
             e.setAffectS(8, 1.0);
             e.spr.get_anim().stopWithStateAnims();
