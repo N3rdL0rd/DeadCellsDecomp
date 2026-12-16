@@ -1221,10 +1221,6 @@ class AsyncHttp {
 
     public function readData(): Bool {
         var len: Int;
-        var sockInput: haxe.io.Input;
-        var buf2: haxe.io.Bytes;
-        var var39: Int;
-        var size2: Int;
         if (this.chunked) {
             while (true) {
                 len = this.sock.input.readBytes(this.buf, 0, this.bufsize);

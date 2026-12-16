@@ -346,11 +346,19 @@ class AnimManager {
         var var40: Float = a.frames.length / 3.0;
         if (var40 > 0.0) {
             var var43: Int = Std.int(var40 + 0.5);
-            offset = (var43 < var40 ? var43 + 1 : var43);
+            if (var43 < var40) {
+                offset = var43 + 1;
+            } else {
+                offset = var43;
+            }
         } else {
             if (var40 < 0.0) {
                 var48 = Std.int(var40 - 0.5);
-                offset = (var48 < var40 ? var48 + 1 : var48);
+                if (var48 < var40) {
+                    offset = var48 + 1;
+                } else {
+                    offset = var48;
+                }
             } else {
                 offset = 0;
             }
@@ -1051,10 +1059,11 @@ class SpriteLib {
     }
 
     public function getAllFramesSize(k: String): Array<tool.CPoint> {
+        var zero: Int = 0;
         var group: LibGroup;
         var var37: LibGroup;
         var frame: FrameData;
-        if (k == null || 0 < 0 || !this.groups.exists(k) || (this.groups.get(k) : LibGroup).frames.length <= 0) {
+        if (k == null || zero < 0 || !this.groups.exists(k) || (this.groups.get(k) : LibGroup).frames.length <= 0) {
             return ([] : Array<tool.CPoint>);
         }
         var resultArray: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
@@ -1063,7 +1072,7 @@ class SpriteLib {
         } else {
             group = this.groups.get(k);
         }
-        if (k == null || 0 < 0 || !this.groups.exists(k) || (this.groups.get(k) : LibGroup).frames.length <= 0) {
+        if (k == null || zero < 0 || !this.groups.exists(k) || (this.groups.get(k) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + k;
         }
         if (k == null) {
@@ -1117,7 +1126,8 @@ class SpriteLib {
         var g: LibGroup;
         var var30: Int;
         var var21: Int;
-        if (groupName != null && 0 >= 0 && this.groups.exists(groupName) && (this.groups.get(groupName) : LibGroup).frames.length > 0) {
+        var zero: Int = 0;
+        if (groupName != null && zero >= 0 && this.groups.exists(groupName) && (this.groups.get(groupName) : LibGroup).frames.length > 0) {
             if (groupName == null) {
                 g = this.currentGroup;
             } else {
@@ -1150,7 +1160,8 @@ class SpriteLib {
         var g: LibGroup;
         var var13: Int;
         var var15: Int;
-        if (groupName != null && 0 >= 0 && this.groups.exists(groupName) && (this.groups.get(groupName) : LibGroup).frames.length > 0) {
+        var zero: Int = 0;
+        if (groupName != null && zero >= 0 && this.groups.exists(groupName) && (this.groups.get(groupName) : LibGroup).frames.length > 0) {
             if (groupName == null) {
                 g = this.currentGroup;
             } else {
@@ -1182,9 +1193,6 @@ class SpriteLib {
 
     public function toString(): String {
         var g: LibGroup;
-        var var43: String;
-        var var55: String;
-        var var21: ((Dynamic, Dynamic) -> Int);
         var l: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = this.groups.keys();
         while (k.hasNext()) {
@@ -1194,26 +1202,16 @@ class SpriteLib {
             } else {
                 g = this.groups.get(k1);
             }
-            var var34: String = k1 + " (" + g.maxWid + "x" + g.maxHei + ")";
+            var s: String = k1 + " (" + g.maxWid + "x" + g.maxHei + ")";
             if (g.frames.length > 1) {
-                var43 = " " + g.frames.length + "f";
-            } else {
-                var43 = "";
+                s += " " + g.frames.length + "f";
             }
-            var var44: String = var34 + var43;
             if (g.anim.length > 1) {
-                var55 = " animated(" + g.anim.length + "f)";
-            } else {
-                var55 = "";
+                s += " animated(" + g.anim.length + "f)";
             }
-            l.push(var44 + var55);
+            l.push(s);
         }
-        if (((a, b) -> Reflect.compare(a, b)) == null) {
-            var21 = null;
-        } else {
-            var21 = (__anon_6724).bind((a, b) -> Reflect.compare(a, b), _, _);
-        }
-        l.sort(var21);
+        l.sort((a, b) -> Reflect.compare(a, b));
         return "| " + l.join("\n| ");
     }
 
@@ -1304,11 +1302,12 @@ class SpriteLib {
     }
 
     public function getTileRandom(g: String, px: Float = 0.0, py: Float = 0.0, rndFunc: ((Int) -> Int), flipMode: TileFlipMode): h2d.Tile {
+        var zero: Int = 0;
         var var25: LibGroup;
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
-        if (g == null || 0 < 0 || !this.groups.exists(g) || (this.groups.get(g) : LibGroup).frames.length <= 0) {
+        if (g == null || zero < 0 || !this.groups.exists(g) || (this.groups.get(g) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + g;
         }
         if (g == null) {

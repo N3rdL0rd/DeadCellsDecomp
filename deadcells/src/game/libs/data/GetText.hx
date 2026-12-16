@@ -103,16 +103,15 @@ class GetText {
     }
 
     public function readNextMo(data: haxe.io.Bytes): Void {
-        var v: String;
         var r: haxe.ds.StringMap<String> = cast (new libs.data.GetText.MoReader(data)).parse();
         var k: { function hasNext(): Bool; function next(): String; } = this.texts.keys();
         while (k.hasNext()) {
             var k1: String = k.next();
-            v = this.texts.get(k1);
+            var v: String = this.texts.get(k1);
             if (r.exists(v)) {
                 this.texts.set(k1, r.get(v));
             } else {
-                var v2: String = StringTools.rtrim((v : Dynamic).split("||")[0]);
+                var v2: String = StringTools.rtrim(v.split("||")[0]);
                 if (r.exists(v2)) {
                     this.texts.set(k1, r.get(v2));
                 }
