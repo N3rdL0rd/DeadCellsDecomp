@@ -195,12 +195,11 @@ class SpikedSatyr extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("defend", 2, null, () -> this.cd.fastCheck.exists(2113929216) && this.delayedVolte == null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var anim: AnimManager = this.spr.get_anim();
         var var114_src = ["land"];
         var var29: Array<String> = ["idle"];
         for (var114 in var114_src) {
             for (var117 in var29) {
-                anim.registerTransition(var114, var117, "rise", 1.0, false, null);
+                this.spr.get_anim().registerTransition(var114, var117, "rise", 1.0, false, null);
             }
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
@@ -209,6 +208,8 @@ class SpikedSatyr extends en.Mob {
         var var148: Null<Int> = 0;
         var var150: Null<Float> = 0.5;
         var var152: Null<Float> = 0.5;
+        var smoothSprite = null;
+        var parentSprite: h2d.Object<Dynamic> = null;
         if (var152 == null) {
             var152 = 0.0;
         }
@@ -219,16 +220,16 @@ class SpikedSatyr extends en.Mob {
             var148 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxSpin", var148, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (parentSprite != null) {
+            parentSprite.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var150, Float);
         pivot2.centerFactorY = cast(var152, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smoothSprite != null) {
+            hSprite.smooth = smoothSprite;
         }
         this.spin = hSprite;
         this._level.scroller.addChildAt(this.spin, Const.DP_ROOM_MAIN_FX);

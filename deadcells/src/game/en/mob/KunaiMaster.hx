@@ -227,15 +227,15 @@ class KunaiMaster extends en.Mob {
         anim.registerTransition("atkDown", "*", "atkDownIdle", null, null, null);
         anim = this.spr.get_anim();
         anim.registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
-        anim = this.spr.get_anim();
+        var animLoop: AnimManager = this.spr.get_anim();
         var var130_src = ["land"];
         var var36: Array<String> = ["idle"];
         for (var130 in var130_src) {
             for (var134 in var36) {
-                anim.registerTransition(var130, var134, "rise", 1.0, false, null);
+                animLoop.registerTransition(var130, var134, "rise", 1.0, false, null);
             }
         }
-        anim = this.spr.get_anim();
+        var animLoop2: AnimManager = this.spr.get_anim();
         var var165_src = ["stun"];
         var var157: Array<String> = ["idle", "walk"];
         var var159: Null<Float> = 1.75;
@@ -244,7 +244,7 @@ class KunaiMaster extends en.Mob {
         }
         for (var165 in var165_src) {
             for (var171 in var157) {
-                anim.registerTransition(var165, var171, "rise", var159, false, null);
+                animLoop2.registerTransition(var165, var171, "rise", var159, false, null);
             }
         }
         this.sprScaleX = this.sprScaleY = 0.66;

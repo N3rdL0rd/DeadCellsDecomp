@@ -2460,7 +2460,7 @@ class Comboter extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var maxDist: Null<Float> = inf3.props.distance;
         atk.addFrontRect(cast(maxDist, Float) - 8.0, 2.0, cast 8, null, null);
-        var target: hl.NativeArray<tool.CPoint> = cast [null];
+        var target: hl.NativeArray<tool.CPoint> = (cast ([null] : Array<tool.CPoint>) : hl.NativeArray<tool.CPoint>);
         atk.dynOnChargeStart = () -> {
         var var19: Float;
         var var20: Bool;
@@ -2592,6 +2592,7 @@ class Comboter extends en.Mob {
         }
         return;
     };
+        atk.canUseOn = (__lam0: Entity) -> __anon_27715(__ClosureCtx_12729.Ctx(this, maxDist), __lam0);
         atk.dynOnChargeComplete = () -> {
         var fx2: Fx;
         var var35: en.mob.Comboter;
@@ -2651,7 +2652,6 @@ class Comboter extends en.Mob {
         }
         return;
     };
-        atk.canUseOn = (__lam0: Entity) -> __anon_27715(__ClosureCtx_12729.Ctx(this, maxDist), __lam0);
     }
 
     public override function postUpdate(): Void {

@@ -294,6 +294,8 @@ class Mimic extends en.Mob {
         if (this.hidden) {
             var var110: Null<Float> = 0.5;
             var var112: Null<Float> = 1.0;
+            var smoothSprite = null;
+            var parentSprite: h2d.Object<Dynamic> = null;
             if (var112 == null) {
                 var112 = 0.0;
             }
@@ -301,16 +303,16 @@ class Mimic extends en.Mob {
                 var110 = 0.0;
             }
             var hSprite: HSprite = new HSprite(Assets.gameElements, "mimic_hidden", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (parentSprite != null) {
+                parentSprite.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var110, Float);
             pivot2.centerFactorY = cast(var112, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (smoothSprite != null) {
+                hSprite.smooth = smoothSprite;
             }
             this.hideSpr = hSprite;
             this._level.lDisp.applyLayerConf(this.hideSpr, "MainBackProps");
