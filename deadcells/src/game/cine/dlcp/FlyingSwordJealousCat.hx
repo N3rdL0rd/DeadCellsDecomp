@@ -185,7 +185,8 @@ class FlyingSwordJealousCat extends GameCinematic {
 
     public function catAttack(): Void {
         this.cat.spr.get_anim().play("AtkA", null, null);
-        pr.Game.ME.curLevel.fx.playWeaponFx(this.cat, "fxCatAtkA", (null : Dynamic), null, null, null);
+        var speed: Null<Float> = null;
+        pr.Game.ME.curLevel.fx.playWeaponFx(this.cat, "fxCatAtkA", speed, null, null, null);
         this.cat.randomClawSkill.playReleaseSfx(null, null);
     }
 

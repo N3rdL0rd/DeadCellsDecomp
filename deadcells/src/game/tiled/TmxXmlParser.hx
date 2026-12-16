@@ -11,7 +11,6 @@ class TmxXmlParser {
     public static function parseTmx(tmxBytes: haxe.io.Bytes, tmxPath: String, objectTypes: haxe.ds.StringMap<haxe.ds.StringMap<String>>): tiled.Tmx {
         var tmx: tiled.Tmx = new tiled.Tmx();
         tmx.objectTypes = objectTypes;
-        var node1: Xml;
         var sign: String = tmxBytes.toString().substr(0, 4);
         if (sign == "BTMX") {
             var r: haxe.io.BytesInput = new haxe.io.BytesInput(tmxBytes, null, null);

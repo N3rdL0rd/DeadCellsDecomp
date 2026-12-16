@@ -2159,15 +2159,17 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function isCompatibleHead(headId: String): Bool {
-        var heroSkin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = this.user.getHeroSkinInfos();
+        var heroSkin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = this.user.getHeroSkinInfos();
         if (heroSkin == null) {
             return false;
         }
         if (heroSkin.onlyDefaultHead && headId != "BaseFlame") {
             return false;
         }
-        var heroSkinIncompatibleHeads: Array<{ var head: String; }> = cast heroSkin.incompatibleHeads;
-        for (item in heroSkinIncompatibleHeads) {
+        var heroSkinIncompatibleHeads: Array<{ var head: String; }> = heroSkin.incompatibleHeads;
+        var heroSkinIncompatibleHeadsIndex: Int = 0;
+        while (heroSkinIncompatibleHeadsIndex < heroSkinIncompatibleHeads.length) {
+            var item = heroSkinIncompatibleHeads[heroSkinIncompatibleHeadsIndex++];
             if (item.head == headId) {
                 return false;
             }

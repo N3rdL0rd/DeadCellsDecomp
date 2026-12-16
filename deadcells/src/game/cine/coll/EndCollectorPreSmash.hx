@@ -18,7 +18,7 @@ class EndCollectorPreSmash extends GameCinematic {
         lt.addControlLabel([14], get3, null);
         lt.hide();
         pr.Game.ME.data.stopGameTime = true;
-        var reduceCollectorHei: (Void -> Float) = function(): Float {
+        var reduceCollectorHei = function(): Float {
         collector.hei = 36.0;
         return collector.hei;
     };
@@ -72,7 +72,7 @@ class EndCollectorPreSmash extends GameCinematic {
 
     
         }, 1500, null);
-        this.cm.__add((cast reduceCollectorHei : (Void -> Void)), 0, null);
+        this.cm.__add((cast reduceCollectorHei : Dynamic), 0, null);
         this.cm.__add(function() {
         var get2: String = Lang.t.get("Qu'avez vous fait, misérable...", null);
         collector.say(get2, null, null, null);

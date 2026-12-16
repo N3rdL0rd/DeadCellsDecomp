@@ -64,7 +64,10 @@ class Cdb {
         while (true) {
             if (varI3_47 >= varArr3_47.length) break;
             var t = varArr3_47[varI3_47++];
-            if (t != null && t.tag != null && t.tag.id == tag) {
+            if (t == null || t.tag == null) {
+                continue;
+            }
+            if (t.tag.id == tag) {
                 return true;
             }
         }
