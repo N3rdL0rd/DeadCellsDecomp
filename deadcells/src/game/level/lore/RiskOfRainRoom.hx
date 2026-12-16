@@ -55,40 +55,16 @@ class RiskOfRainRoom extends LoreManager {
     }
 
     public function startGolemFadeOutTw(): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
         var twDuration: Float = 1.5 + Math.random() * 0.5;
         var lightValue: Float = 0.2 + Math.random() * 0.2;
-        var tw2: Tweenie = this.tw;
-        var var8: (Void -> Dynamic) = () -> this.golemLightSpr.alpha;
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.golemLightSpr.alpha = cast(_setV, Float);
-        var11 = var10;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, lightValue, twDuration * 1000.0);
-        var fadeOutTw: Tween = _tween;
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function():Dynamic { return this.golemLightSpr.alpha; }, (_setV:Dynamic) -> this.golemLightSpr.alpha = cast(_setV, Float), null, lightValue, twDuration * 1000.0);
         _tween.onEnd = this.startGolemFadeInTw;
     }
 
     public function startGolemFadeInTw(): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
         var twDuration: Float = 1.5 + Math.random() * 0.5;
         var lightValue: Float = 0.5 + Math.random() * 0.5;
-        var tw2: Tweenie = this.tw;
-        var var8: (Void -> Dynamic) = () -> this.golemLightSpr.alpha;
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.golemLightSpr.alpha = cast(_setV, Float);
-        var11 = var10;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, lightValue, twDuration * 1000.0);
-        var fadeInTw: Tween = _tween;
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function():Dynamic { return this.golemLightSpr.alpha; }, (_setV:Dynamic) -> this.golemLightSpr.alpha = cast(_setV, Float), null, lightValue, twDuration * 1000.0);
         _tween.onEnd = this.startGolemFadeOutTw;
     }
 

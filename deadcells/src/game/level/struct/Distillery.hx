@@ -83,22 +83,22 @@ class Distillery extends level.LevelStruct {
         if (branchesLength == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, this.rng.arraySplice((cast this.branches : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
         var branchesLength2: Int = this.branches.length;
         if (branchesLength2 == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, this.rng.arraySplice((cast this.branches : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
         var branchesLength3: Int = this.branches.length;
         if (branchesLength3 == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, this.rng.arraySplice((cast this.branches : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
         var branchesLength4: Int = this.branches.length;
         if (branchesLength4 == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, this.rng.arraySplice((cast this.branches : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
     }
 
     public override function addTeleports(): Void {

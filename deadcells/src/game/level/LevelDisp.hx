@@ -1025,7 +1025,7 @@ class LevelDisp extends Process {
             p.vfill(tiles, cast(inf.fill.offsetX, Float), fromY, toY, density, rng, onAdd, 0.0, inf.fill.scrollY);
         } else {
             if (inf.fill.vfill == 2) {
-                p.vfillRand(untyped tiles, cast(inf.fill.offsetX, Float), fromY, toY, cast(inf.fill.minSpaceY, Int), cast(inf.fill.maxSpaceY, Int), rng, onAdd, inf.fill.scrollY, null);
+                p.vfillRand(tiles, cast(inf.fill.offsetX, Float), fromY, toY, cast(inf.fill.minSpaceY, Int), cast(inf.fill.maxSpaceY, Int), rng, onAdd, inf.fill.scrollY, null);
             }
         }
     }
