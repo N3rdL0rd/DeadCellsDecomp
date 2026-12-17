@@ -109,6 +109,24 @@ The page combines the per-function matching results with the `// This file has b
 
 Snapshots record the commit, dirty state, timestamp, match counts, average score, and marked-file counts. Rerunning on the same commit updates that commit's snapshot.
 
+## Variant batching
+
+To compare several alternative bodies in one build, append numbered siblings to the target class. Body files can contain the statements or a complete `{ ... }` block. Run the scoring server from this checkout, then:
+
+```bash
+uv run tools/variants.py add tool.CPoint.clone --file deadcells/src/game/tool/CPoint.hx --body-file first.txt
+uv run tools/variants.py add tool.CPoint.clone --file deadcells/src/game/tool/CPoint.hx --body-file second.txt
+(cd deadcells && ../tools/haxe_guard.sh haxe build.opengl.hxml)
+uv run tools/score_fast.py --hl deadcells/bin/hlboot.dat --variants tool.CPoint.clone
+uv run tools/variants.py apply tool.CPoint.clone v2
+uv run tools/variants.py clean
+uv run tools/variants.py check
+```
+
+`--variants` reports each sibling against the original method and prints `BEST:` for each requested name. Matches rank ahead of partial results, then by opcode score. Pass multiple names for a batch across methods, or `--pair ORIGINAL RECOMPILED` for an explicit comparison. Use the bytecode name for static methods (for example, `'$Assets.getItem'`) and constructors (for example, `'tool.$CPoint.__constructor__'`). `variants.py list` shows temporary methods; `apply` replaces only the original body and removes that method's siblings.
+
+Use the variant build only to score the siblings: appending methods can shift subclass method slots. The helper works on braced class methods, not interfaces or abstract members; constructor variants are ordinary instance methods and cannot use constructor-only operations such as `super(...)`. Keep `-dce no` or make sure the build retains the temporary methods (for example, with `@:keep` on the siblings). Run `clean` and `check` before committing or reporting results, and use a regular build to confirm the chosen body in its original position.
+
 ## Reachability and module layout
 
 Haxe type-checks and emits code only for classes reachable from `-main` unless explicitly included. The build keeps `-main Boot` and adds `-dce no` plus a scoped `--macro include()` call over `src/game` and `src/vendor`, so every decompiled class is present in `hlboot.dat` (as in the original game) while vendor library classpaths cannot collide with game packages. `build.windows.hxml` does the same with `-D deadcells_windows` and `src/windows`.

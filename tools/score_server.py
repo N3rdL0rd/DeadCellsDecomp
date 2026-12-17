@@ -10,9 +10,11 @@ EQUIVALENT when crashlink signature digests match, else EXACT when the
 opcode score is 1.0, else DIFFERENT with the raw score, else MISSING.
 
 Request:  hl = path to recompiled hl, names = [function names],
+          variants = discover numbered siblings for names (default false),
+          or pairs = [[original name, recompiled name], ...] instead of names,
           diff = include unified diffs (default false)
 Response: {"results": [{name, score, verdict, orig_ops, recomp_ops,
-                        diff?, missing_in?, error?}, ...]}
+                        recomp_name?, diff?, missing_in?, error?}, ...]}
 A malformed request yields {"error": "..."} and the server keeps serving.
 
 Start: uv run tools/score_server.py [--socket PATH] [--original PATH]
@@ -23,6 +25,7 @@ import argparse
 import difflib
 import json
 import os
+import re
 import socket
 import socketserver
 import sys
@@ -37,6 +40,7 @@ from crashlink.core import Bytecode, SearchIndex  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOCKET = "/tmp/deadcells-score.sock"
 MAX_CACHE = 4
+VARIANT_NAME = re.compile(r"(.+)__v([0-9]+)")
 
 
 def log(msg):
@@ -74,12 +78,12 @@ class Scorer:
                 self._cache.popitem(last=False)
         return entry
 
-    def score_one(self, name, code, idx, want_diff):
+    def score_one(self, name, code, idx, want_diff, *, recomp_name=None):
         of = self.orig_index._full.get(name)
         if not of:
             return {"name": name, "score": 0.0, "verdict": "MISSING",
                     "orig_ops": 0, "recomp_ops": 0, "missing_in": "original"}
-        rf = idx._full.get(name)
+        rf = idx._full.get(name if recomp_name is None else recomp_name)
         if not rf:
             return {"name": name, "score": 0.0, "verdict": "MISSING",
                     "orig_ops": len(of[0].ops), "recomp_ops": 0,
@@ -106,25 +110,68 @@ class Scorer:
         if not isinstance(req, dict):
             return {"error": "request must be a JSON object"}
         hl = req.get("hl") or req.get("recompiled")
+        variants = bool(req.get("variants", False))
         names = req.get("names")
+        pairs = req.get("pairs")
         want_diff = bool(req.get("diff", False))
         if not isinstance(hl, str) or not hl:
             return {"error": "request requires 'hl' (path to recompiled hl)"}
-        if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        if "pairs" in req:
+            if "names" in req or variants:
+                return {"error": "'pairs' cannot be combined with 'names' or 'variants'"}
+            if not isinstance(pairs, list) or not all(
+                isinstance(p, list) and len(p) == 2 and all(isinstance(n, str) for n in p)
+                for p in pairs
+            ):
+                return {"error": "'pairs' must be a list of [original name, recompiled name]"}
+        elif not isinstance(names, list) or not all(isinstance(n, str) for n in names):
             return {"error": "request requires 'names' (list of strings)"}
         try:
             code, idx = self.recompiled(hl)
         except Exception as exc:
             return {"error": f"cannot load hl {hl!r}: {type(exc).__name__}: {exc}"}
+        if pairs is None:
+            pairs = variant_pairs(names, idx) if variants else ((n, n) for n in names)
         results = []
-        for name in names:
+        for name, recomp_name in pairs:
+            if recomp_name is None:
+                # Never score the unmodified method when its siblings were not emitted.
+                results.append({"name": name, "score": 0.0, "verdict": "MISSING",
+                                "orig_ops": 0, "recomp_ops": 0, "missing_in": "variants"})
+                continue
             try:
-                results.append(self.score_one(name, code, idx, want_diff))
+                result = self.score_one(name, code, idx, want_diff, recomp_name=recomp_name)
             except Exception as exc:
-                results.append({"name": name, "score": 0.0, "verdict": "ERROR",
-                                "orig_ops": 0, "recomp_ops": 0,
-                                "error": f"{type(exc).__name__}: {exc}"})
+                result = {"name": name, "score": 0.0, "verdict": "ERROR",
+                          "orig_ops": 0, "recomp_ops": 0,
+                          "error": f"{type(exc).__name__}: {exc}"}
+            if recomp_name != name:
+                result["recomp_name"] = recomp_name
+            results.append(result)
         return {"results": results}
+
+
+def variant_pairs(names, index):
+    def stem(name):
+        owner, _, method = name.rpartition(".")
+        if method == "__constructor__":
+            # HashLink exposes constructors on the static type; temporary
+            # new__vN siblings are normal instance methods.
+            return owner.replace("$", "") + ".new"
+        return name
+
+    matches = {stem(name): [] for name in names}
+    for full_name in index._full:
+        match = VARIANT_NAME.fullmatch(full_name)
+        if match and match[1] in matches:
+            matches[match[1]].append((int(match[2]), full_name))
+    for name in names:
+        siblings = matches[stem(name)]
+        if siblings:
+            for _, full_name in sorted(siblings):
+                yield name, full_name
+        else:
+            yield name, None
 
 
 class Handler(socketserver.StreamRequestHandler):
