@@ -22,10 +22,13 @@ Start: uv run tools/score_server.py [--socket PATH] [--original PATH]
 Client: tools/score_fast.py
 """
 import argparse
+import ctypes
 import difflib
+import gc
 import json
 import os
 import re
+import resource
 import socket
 import socketserver
 import sys
@@ -47,6 +50,15 @@ def log(msg):
     print(msg, file=sys.stderr, flush=True)
 
 
+def release_memory():
+    """Return an evicted image's memory: it is a reference cycle, and glibc keeps freed arenas."""
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except OSError:
+        pass
+
+
 class Scorer:
     def __init__(self, original_path):
         self.original_path = str(original_path)
@@ -56,6 +68,14 @@ class Scorer:
         log(f"original ready ({len(self.orig_index._full)} functions)")
         self._cache = OrderedDict()
         self._lock = threading.Lock()
+        self._load_lock = threading.Lock()
+
+    def _lookup(self, key):
+        with self._lock:
+            hit = self._cache.pop(key, None)
+            if hit is not None:
+                self._cache[key] = hit
+            return hit
 
     def recompiled(self, hl_path):
         p = Path(hl_path).expanduser()
@@ -63,20 +83,28 @@ class Scorer:
             p = (Path.cwd() / p)
         st = p.stat()
         key = (str(p), st.st_mtime_ns, st.st_size)
-        with self._lock:
-            hit = self._cache.pop(key, None)
+        hit = self._lookup(key)
+        if hit is not None:
+            return hit
+        # One load at a time. A full image is ~1.7 GB resident and a load peaks above that, so a client
+        # per agent all scoring a fresh build at once would multiply it; queueing bounds the peak, and
+        # the re-check lets clients asking for the same image share a single load.
+        with self._load_lock:
+            hit = self._lookup(key)
             if hit is not None:
-                self._cache[key] = hit
                 return hit
-        log(f"loading recompiled {p} ...")
-        code = Bytecode.from_path(str(p))
-        idx = SearchIndex.build(code)
-        entry = (code, idx)
-        with self._lock:
-            self._cache[key] = entry
-            while len(self._cache) > MAX_CACHE:
-                self._cache.popitem(last=False)
-        return entry
+            log(f"loading recompiled {p} ...")
+            code = Bytecode.from_path(str(p))
+            entry = (code, SearchIndex.build(code))
+            evicted = 0
+            with self._lock:
+                self._cache[key] = entry
+                while len(self._cache) > MAX_CACHE:
+                    self._cache.popitem(last=False)
+                    evicted += 1
+            if evicted:
+                release_memory()
+            return entry
 
     def score_one(self, name, code, idx, want_diff, *, recomp_name=None):
         of = self.orig_index._full.get(name)
@@ -253,7 +281,13 @@ def main():
     ap.add_argument("--socket", default=os.environ.get("SCORE_SOCKET", DEFAULT_SOCKET))
     ap.add_argument("--stdio", action="store_true",
                     help="read newline-delimited JSON requests from stdin")
+    ap.add_argument("--max-gb", type=float, default=40.0,
+                    help="address-space ceiling in GB (0 disables); a runaway request then fails with "
+                         "MemoryError instead of exhausting the machine")
     a = ap.parse_args()
+    if a.max_gb > 0:
+        limit = int(a.max_gb * 1024 ** 3)
+        resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
     scorer = Scorer(a.original)
     if a.stdio:
         serve_stdio(scorer)
