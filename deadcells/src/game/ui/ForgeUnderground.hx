@@ -813,7 +813,10 @@ class ForgeUnderground extends Process {
 
     public function setItemDesc(i: tool.InventItem): Void {
         if (this.itemDesc == null) {
-            this.itemDesc = new NewItemDesc(this, i, -1.0, null);
+            var nWid: Null<Float> = null;
+            var nSyn: Null<Bool> = null;
+            var nNeu: Null<Bool> = null;
+            this.itemDesc = new NewItemDesc(this, i, nWid, null, nSyn, nNeu);
             this.itemDesc.onResize(cast -1, this.choiceMask.height);
             this.fb.addChild(this.itemDesc);
             this.fb.getProperties(this.itemDesc).set_isAbsolute(true);

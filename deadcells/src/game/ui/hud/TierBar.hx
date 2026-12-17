@@ -23,13 +23,14 @@ class TierBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         super(p);
         this.widAsk = wid;
         this.heiAsk = hei;
-        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", 0, (null : libs.heaps.slib.TileFlipMode)), 2, 2, this);
+        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode)), 2, 2, this);
         this.brutalityTier = new Tier("Brutality", bigText, this);
         this.tacticTier = new Tier("Tactic", bigText, this);
         this.survivalTier = new Tier("Survival", bigText, this);
-        var v02: Null<Float> = (cast Data.gui.byId.get("hud_bgOpacity") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var hudKey: String = "hud_bgOpacity";
+        var v02: Null<Float> = (cast Data.gui.byId.get(hudKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "hud_bgOpacity";
+            throw "Castle - GUI : there is no float value for " + hudKey;
         }
         this.bg.alpha = cast(v02, Float);
         this.onResize();

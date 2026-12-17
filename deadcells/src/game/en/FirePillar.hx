@@ -49,7 +49,9 @@ class FirePillar extends Entity {
     }
 
     public function playCreationFx(): Void {
-        this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, "verticalflame2Load", this.cx * 24, this.dooku.maxBattleZoneY - 432, 1, false, 90, null, null);
+        var nLoop: Null<Bool> = null;
+        var nTime: Null<Int> = null;
+        this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, "verticalflame2Load", this.cx * 24, this.dooku.maxBattleZoneY - 432, 1, nLoop, nTime, null, null);
         this._level.fx.attackAnnounceOutOfScreen(null, (this.cx + this.xr) * 24.0, (this.dooku.maxBattleZoneY : Float), this._level.viewport);
     }
 

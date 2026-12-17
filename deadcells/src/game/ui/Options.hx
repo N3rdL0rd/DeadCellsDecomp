@@ -658,8 +658,7 @@ class Options extends OptionsBase {
 
     public function toggleBackpackNextToWeapon(): Bool {
         var options2: std.Options = Main.ME.options;
-        var optionsBackpackNextToWeapon: Bool = Main.ME.options.backpackNextToWeapon;
-        options2.backpackNextToWeapon = !optionsBackpackNextToWeapon;
+        options2.backpackNextToWeapon = !Main.ME.options.backpackNextToWeapon;
         if (HUD != null && HUD.ME != null) {
             HUD.ME.initLeftFlowT();
         }

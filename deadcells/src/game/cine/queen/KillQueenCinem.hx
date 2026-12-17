@@ -412,6 +412,8 @@ class KillQueenCinem extends KeyframesCinematic {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
             var endMask2: h2d.Graphics = this.endMask;
+            var zero0: Float = 0.0;
+            var zero1: Float = 0.0;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var19 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -423,7 +425,7 @@ class KillQueenCinem extends KeyframesCinematic {
             } else {
                 var24 = hxd.Window.getInstance().get_height();
             }
-            endMask2.drawRect(0.0, 0.0, var13, var24);
+            endMask2.drawRect(zero0, zero1, var13, var24);
             this.endMask.endFill();
         }
     }

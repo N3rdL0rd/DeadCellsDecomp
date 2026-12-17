@@ -49,7 +49,9 @@ class S_LilStaphy extends en.pet.PetMob {
         super.set_team(this._level.teamHero);
         this.t = 0.0;
         super.setAffectS(5, 99999.0);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/active/active_staphy_use.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var au = this._level.lAudio;
+        var loader = hxd.Res.get_loader();
+        au.playEventOn((cast loader.loadCache("sfx/active/active_staphy_use.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         this.pawGroundOffset = 6;
         this.superbite = false;
         this.canBePet = true;

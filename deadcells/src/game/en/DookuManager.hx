@@ -124,7 +124,8 @@ class DookuManager extends Entity {
             var viewport2: Viewport = this._level.viewport;
             var getter = function(): Dynamic { return viewport2.zoom; };
             var setter = function(value: Dynamic): Void { viewport2.set_zoom(cast(value, Float)); };
-            viewport2.tw.create_(getter, setter, null, 0.76, null, 150.0, false).update(viewport2.updateSizes);
+            var nFalse: Null<Bool> = null;
+            viewport2.tw.create_(getter, setter, null, 0.76, null, 150.0, nFalse).update(viewport2.updateSizes);
             this.startBeastPhase(this.dookuBeast, true);
         } else {
             this._level.fx.gravityFactor = 1.0;

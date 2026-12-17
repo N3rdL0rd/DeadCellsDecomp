@@ -154,7 +154,7 @@ class Achievements {
             case FEAT_ENDGAME_BOSSRUNE_4:
                 tile = Assets.achievements.getTile("FEAT_ENDGAME_BOSSRUNE", 4, (null : libs.heaps.slib.TileFlipMode));
             default:
-                tile = Assets.achievements.getTile(Std.string(id), 0, (null : libs.heaps.slib.TileFlipMode));
+                tile = Assets.achievements.getTile(Std.string(id), (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode));
         }
         pr.Game.ME.log.displayAchievements(Lang.getAchievementName(id), Lang.getAchievementDesc(id), tile);
     }

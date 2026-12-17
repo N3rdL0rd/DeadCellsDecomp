@@ -350,7 +350,8 @@ class CeilTurret extends en.active.Turret {
         }
         var t = this._team.get_targetHelper().init(this);
         t.filterByDeltaCells(this.activeCells);
-        t.filterBySight(null, false, null);
+        var noOneWay: Null<Bool> = null;
+        t.filterBySight(null, noOneWay, null);
         t.filterInCollisions();
         t.filterUntargetables();
         t.filterByClass(en.Mob);

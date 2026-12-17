@@ -1275,18 +1275,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
         var diverseDeckWatcherGameDataChargekeyName: String = pow.DiverseDeck.DiverseDeckWatcher.gameDataChargekeyName;
         var var17: Int = this.getCharge() + 1;
         var maxChargeNeeded2: Int = this.maxChargeNeeded;
-        var gameFlags2: haxe.ds.StringMap<Int> = gameData.gameFlags;
-        var var11: Int;
-        if (var17 < 0) {
-            var11 = 0;
-        } else {
-            if (maxChargeNeeded2 < var17) {
-                var11 = maxChargeNeeded2;
-            } else {
-                var11 = var17;
-            }
-        }
-        gameFlags2.set(diverseDeckWatcherGameDataChargekeyName, var11);
+        gameData.gameFlags.set(diverseDeckWatcherGameDataChargekeyName, if (var17 < 0) 0 else if (maxChargeNeeded2 < var17) maxChargeNeeded2 else var17);
         if (this.getCharge() >= this.maxChargeNeeded) {
             var owner2: en.Hero = (cast this.owner : en.Hero);
             owner2.customStatuses.remove("affectIntangibleEnd");

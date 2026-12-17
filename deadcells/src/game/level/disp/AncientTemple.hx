@@ -538,9 +538,7 @@ class AncientTemple extends BiomeDisp {
                 var lmap2: LevelMap = this.lmap;
                 var cx: Int = r.x + x;
                 var cy: Int = r.y + y;
-                var idx: Int = x + y * r.wid;
-                var v: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0;
-                rGrid[idx] = v & 32 == 0;
+                rGrid[x + y * r.wid] = (((cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0) & 32) == 0;
             }
         }
         return rGrid;

@@ -71,8 +71,7 @@ class Loading extends h2d.Layers {
 
     public function setColor(col: Null<Int>): Void {
         this.bgMask.clear();
-        var hasCol: Bool = col != null;
-        this.bgMask.beginFill(hasCol ? cast(col, Int) : 0);
+        this.bgMask.beginFill(col != null ? cast(col, Int) : 0);
         this.bgMask.drawRect(0.0, 0.0, 1.0, 1.0);
     }
 

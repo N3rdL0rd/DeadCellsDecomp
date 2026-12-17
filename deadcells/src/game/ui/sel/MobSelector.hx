@@ -132,7 +132,7 @@ class MobSelector extends GridSelector {
     }
 
     public override function initRightFlow(): Void {
-        this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
+        this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, (null : Null<Bool>), null);
         this.rightFlow.set_isVertical(true);
         this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.FlowAlign.Middle));
         this.mainFlow.addChild(this.rightFlow);

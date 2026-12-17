@@ -107,8 +107,9 @@ class Rapier extends tool.Cooldown.Weapon {
         if (this.owner.affects[3].length > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var29: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
+            var falseFlag: Bool = false;
             var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1539309568);
-            if (get2 == null || !(var29 < get2.frames) || !false) {
+            if (get2 == null || !(var29 < get2.frames) || falseFlag) {
                 if (var29 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         ownerCd.cdList.remove(get2);

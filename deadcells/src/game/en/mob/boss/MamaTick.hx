@@ -138,7 +138,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
         var skl: OldSkill = super.getOldSkill("change position");
         skl.startCooldown(null);
-        skl.playReleaseSfx(null, null, false, 0.0, null);
+        skl.playReleaseSfx(null, null, (null : Null<Bool>), (null : Null<Float>), null);
         this._level.viewport.minZoom = 0.9;
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;

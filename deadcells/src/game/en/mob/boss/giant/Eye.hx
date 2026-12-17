@@ -155,8 +155,8 @@ class Eye extends en.Mob {
     public override function init(): Void {
         super.init();
         this.levelUpSteps = ([] : Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>);
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.75, cond: null });
-        this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.5, cond: null });
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.75, cond: null });
+        this.levelUpSteps.push({ curLB: 2, lifeStep: 0.5, cond: null });
         this.disableDeathSplatter = true;
     }
 

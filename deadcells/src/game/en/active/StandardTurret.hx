@@ -228,7 +228,10 @@ class StandardTurret extends en.active.Turret {
         }
         var t: tool.TargetHelper = this._team.get_targetHelper().init(this);
         t.filterByDeltaCells(this.activeCells);
-        t.filterBySight(null, false, null);
+        var src: Entity = null;
+        var oneWay: Null<Bool> = null;
+        var spot: Null<Int> = null;
+        t.filterBySight(src, oneWay, spot);
         t.filterUntargetables();
         t.filterByClass(en.Mob);
         t.importantMob(3.0);

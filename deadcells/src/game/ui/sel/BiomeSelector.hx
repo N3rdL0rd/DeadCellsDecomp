@@ -121,7 +121,8 @@ class BiomeSelector extends GridSelector {
     }
 
     public override function initRightFlow(): Void {
-        this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
+        var noBg: Null<Bool> = null;
+        this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, noBg, null);
         this.rightFlow.set_multiline(true);
         this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.FlowAlign.Middle));
         this.mainFlow.addChild(this.rightFlow);

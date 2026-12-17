@@ -829,7 +829,10 @@ class TeslaCoil extends en.active.Turret {
         var t: tool.TargetHelper = this._team.get_targetHelper().init(this);
         t.filterUntargetables();
         t.filterByDeltaCells(this.activeCells);
-        t.filterBySight(null, false, null);
+        var src: Entity = null;
+        var oneWay: Null<Bool> = null;
+        var spot: Null<Int> = null;
+        t.filterBySight(src, oneWay, spot);
         t.filterByClass(en.Mob);
         var var9: Array<Entity> = ([] : Array<Entity>);
         for (var16 in t.currents) {

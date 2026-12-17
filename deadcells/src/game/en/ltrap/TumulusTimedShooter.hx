@@ -74,10 +74,9 @@ class TumulusTimedShooter extends en.LevelTrap {
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
         this.shoot.setTimers(0.4, 0.0, null);
-        var shoot2: OldSkill = this.shoot;
         var var8: (Void -> Event) = () -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_shot_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var9 = var8;
-        shoot2.dynOnChargeStart = var9;
+        this.shoot.dynOnChargeStart = var9;
         this.shoot.dynOnCharging = function(r: Float) {
         var fx2: Fx = this._level.fx;
         var var10: Float = Math.sin(this.ang);
