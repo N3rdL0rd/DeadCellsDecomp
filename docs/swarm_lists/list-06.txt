@@ -1,0 +1,267 @@
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/BarrelLauncher.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/BaseBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/AlchemicGun.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/CloseCombatBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/CrossBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/DualBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/ExplosiveCrossBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/FastBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/FrostBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/FrostCrossBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/HeavyBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/InfiniteBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/LongBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/MagicBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/MarkBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/MultiCrossBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/MultiCrossBowOffHand.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/PreciseBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/SonicCrossbow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/bow/StartBow.hx
+# Own shared root 17 (BaseBow.shoot projectile array): deadcells/src/game/tool/weap/dual/LanternRanged.hx
+# Shared root bodies and quick probes in their owner modules
+tool.weap.BarrelLauncher.shoot
+tool.weap.$BaseBow.__constructor__
+tool.weap.dual.$LanternRanged.__constructor__
+tool.weap.bow.$HeavyBow.__constructor__
+# Small far-off functions (<=60 original ops, <0.8 raw score)
+tool.weap.RhythmicBlade.getRealCurArea
+tool.weap.$NotFlyingSword.__constructor__
+tool.weap.QueenRapier.get_sliceLength
+ui._CollectorPanel.CellCount.update
+tool.weap.VampireKiller.onOwnerAttackDealt
+tool.weap.ParryBlade.hitFromWeapon
+tool.weap.Tombstone.set_cycle
+tool.weap.$PureNail.__constructor__
+tool.weap.WiggleWhip.fixedUpdate
+tool.weap.NunchuckPan.dynOnFxFrame
+tool.weap.ThrowingAxeWeapon.initSkill
+tool.weap.Tombstone.initSkill
+tool.weap.WreckingBall.ownerIsInWreckingBallAnim
+tool.weap.Pan.dynOnFxFrame
+tool.weap.Whip.dynOnFxFrame
+tool.weap.OilSword.dynOnFxFrame
+ui.$ControlIcon.syncAll
+tool.weap.QueenRapier.hitFromWeapon
+# Named cluster candidates
+tool.weap.TentacleWhip.launchTentacle
+tool.weap.PureNail.fixedUpdate
+tool.weap.SismicBlade.hitFromWeapon
+tool.weap.TentacleWhip.pullOwnerTo
+tool.weap.PureNail.onBeforeCurSkillPrepare
+tool.weap.WreckingBall.doGroundShake
+tool.weap.Tombstone.onExecute
+tool.weap.PureNail.dynOnAttackAnim
+tool.weap.PureNail.dynOnFxFrame
+tool.weap.PureNail.hitFromWeapon
+tool.weap.ThrowableStuff.onOwnerAttackResultDealt
+tool.weap.TentacleWhip.fixedUpdate
+ui._CollectorPanel.MetaList.processEntriesBatch
+ui.CustomGame.select
+ui.CustomGame.createItemsGroupWidget
+ui._CollectorPanel.$MetaList.__constructor__
+ui.ControlIcon.setKey
+tool.weap.SnakeFang.onExecute
+ui._CollectorPanel.MetaList.select
+ui.CollectorPanel.makeItem
+ui.AssistMode.showMain
+ui.CollectorPanel.unlockedFx
+ui.CollectorPanel.completeFx
+ui.BossCell.fxNucleus
+tool.weap.WiggleWhip.updateChainHitPos
+tool.weap.PerfectHalberd.stopCrit
+tool.weap.ParryBlade.activateCrits
+tool.weap.Rapier.onOwnerAttackResultDealt
+tool.weap.Rapier.fixedUpdate
+tool.weap.RevengeSword.onOwnerDamaged
+tool.weap.ThrowingSpearWeapon.onExecute
+ui.CustomGame.flash
+ui.CustomGame.updateSelectionPos
+ui.CustomGame.createNumberWidget
+ui.$Bar.__constructor__
+ui.AspectSelect.addaspect
+ui.CustomGame.createItemWidget
+ui.AssistMode.showTuto
+ui.$Confirmation.__constructor__
+ui.$AspectSelect.__constructor__
+tool.weap.RhythmicBlade.resetBeatFx
+tool.weap.bow.CrossBow.onBowCharging
+tool.weap.StartSword.onExecute
+tool.weap.NotFlyingSword.onExecute
+tool.weap.ParryBlade.onExecute
+tool.weap.Starfury.onExecute
+tool.weap.Rapier.onExecute
+tool.weap.SkulBone.playAttack
+tool.weap.SpikedBoots.onExecute
+tool.weap.OilSword.onExecute
+tool.weap.SpeedBlade.onExecute
+tool.weap.PerfectHalberd.onExecute
+tool.weap.BaseBow.onExecute
+tool.weap.bow.LongBow.shoot
+tool.weap.bow.MarkBow.shoot
+tool.weap.bow.CloseCombatBow.shoot
+tool.weap.bow.ExplosiveCrossBow.shoot
+tool.weap.bow.AlchemicGun.shoot
+tool.weap.bow.HeavyBow.shoot
+tool.weap.bow.FrostBow.shoot
+tool.weap.bow.SonicCrossbow.shoot
+tool.weap.bow.StartBow.shoot
+tool.weap.bow.InfiniteBow.shoot
+tool.weap.NunchuckPan.onExecute
+ui.CustomGame.redraw
+tool.weap.NotFlyingSword.hitFromWeapon
+# High raw overlap
+tool.weap.Trident.initSkill
+tool.weap.ThrowingAxeWeapon.onExecute
+tool.weap.ThrowingTorch.onExecute
+tool.weap.ThrowingCards.createCardBullet
+tool.weap.TentacleWhip.incrementCycle
+tool.weap.OilSword.hitFromWeapon
+ui.CustomGame.presetFireAndFlame
+ui.CustomGame.presetFullCloseCombat
+tool.weap.QuickSword.hitFromWeapon
+ui.CustomGame.presetFullDistance
+ui.CustomGame.presetGlassNinja
+# Other structural partials
+tool.weap.BarrelLauncher.spawnBarrel
+tool.weap.dual.LanternRanged.consumeSoul
+tool.weap.dual.LanternRanged.gainSoul
+tool.weap.dual.LanternRanged.shoot
+tool.weap.dual.LanternRanged.interrupt
+tool.weap.BaseBow.interrupt
+tool.weap.BarrelLauncher.get_shootX
+tool.weap.dual.LanternRanged.postUpdate
+tool.weap.dual.LanternRanged.shootSingleSoul
+tool.weap.bow.PreciseBow.onBowCharging
+tool.weap.bow.FastBow.shoot
+tool.weap.bow.FrostCrossBow.shoot
+tool.weap.bow.MultiCrossBow.shoot
+tool.weap.bow.MagicBow.shoot
+tool.weap.BaseBow.shoot
+tool.weap.bow.FrostCrossBowOffHand.shoot
+tool.weap.bow.MultiCrossBowOffHand.shoot
+tool.weap.bow.PreciseBow.shoot
+tool.weap.bow.CrossBow.shoot
+tool.weap.bow.DualBow.shoot
+tool.weap.bow.ExplosiveCrossBow.explode
+ui.CustomGame.createRadioWidget
+tool.weap.TPSword.dynOnAttackAnim
+ui.CustomGame.createToggleWidget
+ui.CustomGame.createPresetRadioWidget
+ui.CollectorPanel.applyEffect
+ui.AspectSelect.resetAspects
+tool.weap.Pan.dynOnAttackAnim
+tool.weap.Tombstone.dynOnAttackAnim
+tool.weap.Whip.dynOnAttackAnim
+tool.weap.$Tombstone.__constructor__
+tool.weap.StunMace.hitFromWeapon
+tool.weap.RichterVampireKiller.dynOnAttackAnim
+ui.CollectorPanel.baseFilter
+ui.$Console.__constructor__
+ui.ListEntry.onResize
+tool.weap.$WreckingBall.__constructor__
+ui.CollectorPanel.updateEntry
+tool.weap.RichterVampireKiller.onExecute
+tool.weap.TentacleWhip.dynOnFxFrame
+tool.weap.Scissor.onExecute
+tool.weap.$ThrowingSpearWeapon.__constructor__
+tool.weap.TentacleWhip.onExecute
+tool.weap.ThrowableStuff.gainAmmo
+tool.weap.ThrowingSpearWeapon.resetAmmo
+ui.CustomGame.createSliderWidget
+ui.$BG.__constructor__
+tool.weap.QuickFists.hitFromWeapon
+tool.weap.VampireKiller.dynOnAttackAnim
+ui.CustomGame.createVariousMetaWidget
+tool.weap.QueenRapier.onExecute
+tool.weap.Spear.onExecute
+tool.weap.QuickSword.onExecute
+tool.weap.Trident.onExecute
+ui.$ControlLabel.__constructor__
+tool.weap.NunchuckPan.hitFromWeapon
+tool.weap.QuickFists.onExecute
+tool.weap.WreckingBall.hitFromWeapon
+tool.weap.SismicBlade.onExecute
+tool.weap.PureNail.onExecute
+tool.weap.WiggleWhip.doTick
+tool.weap.StunMace.onExecute
+tool.weap.Scissor.createSlice
+tool.weap.TPSword.onExecute
+tool.weap.Shark.throwShark
+tool.weap.Whip.onExecute
+tool.weap.TentacleWhip.initSprite
+ui.$ListEntry.__constructor__
+tool.weap.$WiggleWhip.__constructor__
+tool.weap.TentacleWhip.punchHit
+tool.weap.Whip.hitFromWeapon
+tool.weap.Pan.onExecute
+tool.weap.Tombstone.doGlas
+ui.BossCell.postUpdate
+ui.BossCell.fxPlanets
+tool.weap.RevengeSword.onExecute
+ui.CollectorPanel.investAutoFire
+tool.weap.Shark.getTargetAng
+tool.weap.RhythmicBlade.dynOnFxFrame
+ui.CustomGame.createCustomSlider
+tool.weap.WreckingBall.onExecute
+ui.CustomGame.createItemWrapper
+tool.weap.ThrowableStuff.onExecute
+tool.weap.WreckingBall.initSkill
+ui.Bar.showLock
+ui.Bar.showUnlock
+ui.$CollectorPanel.__constructor__
+ui.CollectorPanel.close
+tool.weap.Shovel.onExecute
+tool.weap.TPSword.prepareTeleport
+ui.AssistMode.update
+tool.weap.VampireKiller.onExecute
+tool.weap.QueenRapier.queenStrike
+tool.weap.RhythmicBlade.onExecute
+ui.CustomGame.onResize
+tool.weap.$TPSword.__constructor__
+ui.Confirmation.close
+ui.AspectSelect.onResize
+ui.CustomGame.createBaseEquipmentWidget
+tool.weap.Tombstone.hitFromWeapon
+ui.BG.onResize
+ui.$BossCell.__constructor__
+ui.CollectorPanel.tryInvest
+tool.weap.PureNail.checkLevelCollisionsHit
+tool.weap.SnakeFang.teleportTo
+ui.CollectorPanel.onValidate
+ui._CollectorPanel.MetaList.onResize
+tool.weap.ThrowingCards.onExecute
+ui.Confirmation.update
+tool.weap.SkulBone.playWhirlwindIntermediateAttack
+ui.$CustomGame.__constructor__
+tool.weap.PureNail.dirInputValueHorizontal
+tool.weap.PureNail.dirInputValueVertical
+ui.AspectSelect.select
+ui.CollectorPanel.makeDesc
+ui.Console.activateDebug
+tool.weap.TPSword.tpOnion
+ui.Bar.setInnerSize
+ui.ControlIcon.setAction
+tool.weap.TPSword.teleportTo
+tool.weap.SismicBlade.fixedUpdate
+tool.weap.ThrowingSpearWeapon.onOutOfAmmoTry
+tool.weap.RhythmicBlade.updateBeatFx
+tool.weap.ThrowingKnife.onExecute
+tool.weap.WiggleWhip.stopWiggling
+tool.weap.QueenRapier.queenStrikeTrigger
+tool.weap.SkulBone.hitFromWeapon
+tool.weap.PerfectHalberd.onOwnerAttackResultReceived
+tool.weap.Starfury.shootStars
+tool.weap.Trident.doChargeAttack
+tool.weap.Scissor.setRandomFrame
+tool.weap.QuickFists.explode
+ui.AspectSelect.update
+ui.CustomGame.update
+ui.CollectorPanel.update
+tool.weap.Whip.canHitWith
+tool.weap.PureNail.canHit
+tool.weap.ParryBlade.doAreaEffect
+tool.weap.NunchuckPan.checkAreahit
+tool.weap.WiggleWhip.segmentTouch
+tool.weap.Starfury.pickEnemies
+tool.weap.PureNail.checkLevelTrapsHit
