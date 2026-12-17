@@ -152,10 +152,10 @@
 <header class="masthead">
   <h1>Dead Cells decompilation progress</h1>
   <div class="snapshot">
-    snapshot <strong>bd27b6b</strong> (working tree dirty)<br><time>2026-12-16T04:46:21Z</time>
+    snapshot <strong>069a7eb</strong> (working tree dirty)<br><time>2026-12-17T00:32:31Z</time><br><a href="windows/">Windows build &rarr;</a>
   </div>
 </header>
-<p class="lede">Function-level match between the rebuilt <code>client.hl</code> and original <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
+<p class="lede">Function-level match between the rebuilt <code>hlboot.dat</code> and the original Linux <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
 
 <section class="overview" aria-label="Current match overview">
   <div class="overview-top">
@@ -165,7 +165,7 @@
     </div>
     <div class="overview-side">
       <div class="metric"><span class="metric-value">81.8%</span><span class="metric-label">average opcode score</span></div>
-      <div class="metric"><span class="metric-value">1,769/1,769</span><span class="metric-label">files marked complete</span></div>
+      <div class="metric"><span class="metric-value">1,768/1,768</span><span class="metric-label">files marked complete</span></div>
       <div class="metric"><span class="metric-value">5,003</span><span class="metric-label">functions partial</span></div>
       <div class="metric"><span class="metric-value">0</span><span class="metric-label">functions missing</span></div>
     </div>
@@ -192,11 +192,11 @@
   <div class="chart-wrap">
 <svg viewBox="0 0 900 220" role="img" aria-label="Average opcode match score over time, ending at 81.8%">
   <line x1="46" y1="190.0" x2="882" y2="190.0" class="chart-grid"/><text x="36" y="194.0" text-anchor="end" class="chart-axis">0%</text><line x1="46" y1="147.0" x2="882" y2="147.0" class="chart-grid"/><text x="36" y="151.0" text-anchor="end" class="chart-axis">25%</text><line x1="46" y1="104.0" x2="882" y2="104.0" class="chart-grid"/><text x="36" y="108.0" text-anchor="end" class="chart-axis">50%</text><line x1="46" y1="61.0" x2="882" y2="61.0" class="chart-grid"/><text x="36" y="65.0" text-anchor="end" class="chart-axis">75%</text><line x1="46" y1="18.0" x2="882" y2="18.0" class="chart-grid"/><text x="36" y="22.0" text-anchor="end" class="chart-axis">100%</text>
-  <polyline points="46.0,185.4 90.0,175.4 134.0,174.0 178.0,173.1 222.0,170.0 266.0,169.4 310.0,162.9 354.0,63.8 398.0,62.0 442.0,60.9 486.0,60.8 530.0,56.6 574.0,55.9 618.0,54.1 662.0,51.3 706.0,51.0 750.0,49.6 794.0,49.5 838.0,49.4 882.0,49.3" class="chart-line"/>
-  <circle cx="46.0" cy="185.4" r="3.5" class="chart-dot"><title>8ce979d: 2.7%</title></circle><circle cx="90.0" cy="175.4" r="3.5" class="chart-dot"><title>c5da53c: 8.5%</title></circle><circle cx="134.0" cy="174.0" r="3.5" class="chart-dot"><title>3d91275: 9.3%</title></circle><circle cx="178.0" cy="173.1" r="3.5" class="chart-dot"><title>09ba533: 9.8%</title></circle><circle cx="222.0" cy="170.0" r="3.5" class="chart-dot"><title>87a748c: 11.6%</title></circle><circle cx="266.0" cy="169.4" r="3.5" class="chart-dot"><title>6414c8f: 12.0%</title></circle><circle cx="310.0" cy="162.9" r="3.5" class="chart-dot"><title>1d05f20: 15.8%</title></circle><circle cx="354.0" cy="63.8" r="3.5" class="chart-dot"><title>5e61b87: 73.3%</title></circle><circle cx="398.0" cy="62.0" r="3.5" class="chart-dot"><title>eb1974d: 74.4%</title></circle><circle cx="442.0" cy="60.9" r="3.5" class="chart-dot"><title>963f057: 75.1%</title></circle><circle cx="486.0" cy="60.8" r="3.5" class="chart-dot"><title>bb21a5c: 75.1%</title></circle><circle cx="530.0" cy="56.6" r="3.5" class="chart-dot"><title>1669d2c: 77.5%</title></circle><circle cx="574.0" cy="55.9" r="3.5" class="chart-dot"><title>275592f: 78.0%</title></circle><circle cx="618.0" cy="54.1" r="3.5" class="chart-dot"><title>5374ba2: 79.0%</title></circle><circle cx="662.0" cy="51.3" r="3.5" class="chart-dot"><title>5f9a3bd: 80.7%</title></circle><circle cx="706.0" cy="51.0" r="3.5" class="chart-dot"><title>f5b46b9: 80.8%</title></circle><circle cx="750.0" cy="49.6" r="3.5" class="chart-dot"><title>5034f9e: 81.6%</title></circle><circle cx="794.0" cy="49.5" r="3.5" class="chart-dot"><title>c99d103: 81.7%</title></circle><circle cx="838.0" cy="49.4" r="3.5" class="chart-dot"><title>90bdd86: 81.7%</title></circle><circle cx="882.0" cy="49.3" r="5" class="chart-dot chart-dot-last"><title>bd27b6b: 81.8%</title></circle>
+  <polyline points="46.0,185.4 87.8,175.4 129.6,174.0 171.4,173.1 213.2,170.0 255.0,169.4 296.8,162.9 338.6,63.8 380.4,62.0 422.2,60.9 464.0,60.8 505.8,56.6 547.6,55.9 589.4,54.1 631.2,51.3 673.0,51.0 714.8,49.6 756.6,49.5 798.4,49.4 840.2,49.3 882.0,49.3" class="chart-line"/>
+  <circle cx="46.0" cy="185.4" r="3.5" class="chart-dot"><title>8ce979d: 2.7%</title></circle><circle cx="87.8" cy="175.4" r="3.5" class="chart-dot"><title>c5da53c: 8.5%</title></circle><circle cx="129.6" cy="174.0" r="3.5" class="chart-dot"><title>3d91275: 9.3%</title></circle><circle cx="171.4" cy="173.1" r="3.5" class="chart-dot"><title>09ba533: 9.8%</title></circle><circle cx="213.2" cy="170.0" r="3.5" class="chart-dot"><title>87a748c: 11.6%</title></circle><circle cx="255.0" cy="169.4" r="3.5" class="chart-dot"><title>6414c8f: 12.0%</title></circle><circle cx="296.8" cy="162.9" r="3.5" class="chart-dot"><title>1d05f20: 15.8%</title></circle><circle cx="338.6" cy="63.8" r="3.5" class="chart-dot"><title>5e61b87: 73.3%</title></circle><circle cx="380.4" cy="62.0" r="3.5" class="chart-dot"><title>eb1974d: 74.4%</title></circle><circle cx="422.2" cy="60.9" r="3.5" class="chart-dot"><title>963f057: 75.1%</title></circle><circle cx="464.0" cy="60.8" r="3.5" class="chart-dot"><title>bb21a5c: 75.1%</title></circle><circle cx="505.8" cy="56.6" r="3.5" class="chart-dot"><title>1669d2c: 77.5%</title></circle><circle cx="547.6" cy="55.9" r="3.5" class="chart-dot"><title>275592f: 78.0%</title></circle><circle cx="589.4" cy="54.1" r="3.5" class="chart-dot"><title>5374ba2: 79.0%</title></circle><circle cx="631.2" cy="51.3" r="3.5" class="chart-dot"><title>5f9a3bd: 80.7%</title></circle><circle cx="673.0" cy="51.0" r="3.5" class="chart-dot"><title>f5b46b9: 80.8%</title></circle><circle cx="714.8" cy="49.6" r="3.5" class="chart-dot"><title>5034f9e: 81.6%</title></circle><circle cx="756.6" cy="49.5" r="3.5" class="chart-dot"><title>c99d103: 81.7%</title></circle><circle cx="798.4" cy="49.4" r="3.5" class="chart-dot"><title>90bdd86: 81.7%</title></circle><circle cx="840.2" cy="49.3" r="3.5" class="chart-dot"><title>bd27b6b: 81.8%</title></circle><circle cx="882.0" cy="49.3" r="5" class="chart-dot chart-dot-last"><title>069a7eb: 81.8%</title></circle>
   <text x="874.0" y="39.3" text-anchor="end" class="chart-current">81.8%</text>
   <text x="46" y="214" class="chart-axis">2026-07-23</text>
-  <text x="882" y="214" text-anchor="end" class="chart-axis">2026-12-16</text>
+  <text x="882" y="214" text-anchor="end" class="chart-axis">2026-12-17</text>
 </svg>
 </div>
 </section>
