@@ -152,7 +152,7 @@
 <header class="masthead">
   <h1>Dead Cells decompilation progress &middot; Windows</h1>
   <div class="snapshot">
-    snapshot <strong>069a7eb</strong> (working tree dirty)<br><time>2026-12-17T00:26:56Z</time><br><a href="../">&larr; Linux build</a>
+    snapshot <strong>eb270cb</strong> (working tree dirty)<br><time>2026-12-17T01:24:03Z</time><br><a href="../">&larr; Linux build</a>
   </div>
 </header>
 <p class="lede">Function-level match between the rebuilt Windows <code>hlboot.dat</code> (<code>build.windows.hxml</code>, <code>-D deadcells_windows</code>) and the original Windows bytecode embedded in <code>deadcells.exe</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
@@ -161,23 +161,23 @@
   <div class="overview-top">
     <div class="match-summary">
       <p class="label">Matched functions</p>
-      <div class="match-number">75.4% <small>15,393 of 20,409</small></div>
+      <div class="match-number">75.5% <small>15,450 of 20,453</small></div>
     </div>
     <div class="overview-side">
-      <div class="metric"><span class="metric-value">81.7%</span><span class="metric-label">average opcode score</span></div>
+      <div class="metric"><span class="metric-value">81.8%</span><span class="metric-label">average opcode score</span></div>
       <div class="metric"><span class="metric-value">1,768/1,768</span><span class="metric-label">files marked complete</span></div>
-      <div class="metric"><span class="metric-value">5,011</span><span class="metric-label">functions partial</span></div>
-      <div class="metric"><span class="metric-value">5</span><span class="metric-label">functions missing</span></div>
+      <div class="metric"><span class="metric-value">5,003</span><span class="metric-label">functions partial</span></div>
+      <div class="metric"><span class="metric-value">0</span><span class="metric-label">functions missing</span></div>
     </div>
   </div>
-  <div class="seg-bar" role="img" aria-label="11,311 byte-identical, 4,082 proven equivalent, 5,011 partial, 5 missing">
-    <span class="seg seg-exact" style="width:55.42%" title="Byte-identical: 11,311"></span><span class="seg seg-equiv" style="width:20.00%" title="Proven equivalent: 4,082"></span><span class="seg seg-partial" style="width:24.55%" title="Partial: 5,011"></span><span class="seg seg-missing" style="width:0.02%" title="Missing: 5"></span>
+  <div class="seg-bar" role="img" aria-label="11,354 byte-identical, 4,096 proven equivalent, 5,003 partial, 0 missing">
+    <span class="seg seg-exact" style="width:55.51%" title="Byte-identical: 11,354"></span><span class="seg seg-equiv" style="width:20.03%" title="Proven equivalent: 4,096"></span><span class="seg seg-partial" style="width:24.46%" title="Partial: 5,003"></span><span class="seg seg-missing" style="width:0.00%" title="Missing: 0"></span>
   </div>
   <ul class="legend">
-    <li><span class="swatch swatch-exact"></span><strong>11,311</strong> byte-identical</li>
-    <li><span class="swatch swatch-equiv"></span><strong>4,082</strong> proven equivalent</li>
-    <li><span class="swatch swatch-partial"></span><strong>5,011</strong> partial</li>
-    <li><span class="swatch swatch-missing"></span><strong>5</strong> missing</li>
+    <li><span class="swatch swatch-exact"></span><strong>11,354</strong> byte-identical</li>
+    <li><span class="swatch swatch-equiv"></span><strong>4,096</strong> proven equivalent</li>
+    <li><span class="swatch swatch-partial"></span><strong>5,003</strong> partial</li>
+    <li><span class="swatch swatch-missing"></span><strong>0</strong> missing</li>
   </ul>
   <details class="method">
     <summary>How matching and file completion are measured</summary>
@@ -189,7 +189,16 @@
   <div class="section-head">
     <h2 id="history-heading">Match score over time</h2>
   </div>
-  <p class="empty-note">Not enough snapshots yet to draw a trend. Rebuild the site after another commit.</p>
+  <div class="chart-wrap">
+<svg viewBox="0 0 900 220" role="img" aria-label="Average opcode match score over time, ending at 81.8%">
+  <line x1="46" y1="190.0" x2="882" y2="190.0" class="chart-grid"/><text x="36" y="194.0" text-anchor="end" class="chart-axis">0%</text><line x1="46" y1="147.0" x2="882" y2="147.0" class="chart-grid"/><text x="36" y="151.0" text-anchor="end" class="chart-axis">25%</text><line x1="46" y1="104.0" x2="882" y2="104.0" class="chart-grid"/><text x="36" y="108.0" text-anchor="end" class="chart-axis">50%</text><line x1="46" y1="61.0" x2="882" y2="61.0" class="chart-grid"/><text x="36" y="65.0" text-anchor="end" class="chart-axis">75%</text><line x1="46" y1="18.0" x2="882" y2="18.0" class="chart-grid"/><text x="36" y="22.0" text-anchor="end" class="chart-axis">100%</text>
+  <polyline points="46.0,49.4 882.0,49.3" class="chart-line"/>
+  <circle cx="46.0" cy="49.4" r="3.5" class="chart-dot"><title>069a7eb: 81.7%</title></circle><circle cx="882.0" cy="49.3" r="5" class="chart-dot chart-dot-last"><title>eb270cb: 81.8%</title></circle>
+  <text x="874.0" y="39.3" text-anchor="end" class="chart-current">81.8%</text>
+  <text x="46" y="214" class="chart-axis">2026-12-17</text>
+  <text x="882" y="214" text-anchor="end" class="chart-axis">2026-12-17</text>
+</svg>
+</div>
 </section>
 
 <section id="classes" aria-labelledby="classes-heading">
@@ -209,7 +218,7 @@
         <option value="zero">0% only</option>
       </select>
     </label>
-    <span class="table-count" id="table-count">3,395 classes</span>
+    <span class="table-count" id="table-count">3,421 classes</span>
   </div>
   <div class="table-wrap">
     <table id="class-table">
@@ -221,16 +230,6 @@
         </tr>
       </thead>
       <tbody>
-        <tr data-name="pr.$chromaeffectplayer" data-methods="2" data-score="0.0000">
-          <td class="cls">pr.$ChromaEffectPlayer</td>
-          <td class="methods">2</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:0.0%"></span></span><span class="score-text">0.0%</span></div></td>
-        </tr>
-        <tr data-name="pr.chromaeffectplayer" data-methods="3" data-score="0.0000">
-          <td class="cls">pr.ChromaEffectPlayer</td>
-          <td class="methods">3</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:0.0%"></span></span><span class="score-text">0.0%</span></div></td>
-        </tr>
         <tr data-name="ui.pause.$defaultpause" data-methods="1" data-score="0.0042">
           <td class="cls">ui.pause.$DefaultPause</td>
           <td class="methods">1</td>
@@ -2896,7 +2895,7 @@
           <td class="methods">6</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:64.7%"></span></span><span class="score-text">64.7%</span></div></td>
         </tr>
-        <tr data-name="ui.options" data-methods="40" data-score="0.6468">
+        <tr data-name="ui.options" data-methods="40" data-score="0.6467">
           <td class="cls">ui.Options</td>
           <td class="methods">40</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:64.7%"></span></span><span class="score-text">64.7%</span></div></td>
@@ -2926,14 +2925,14 @@
           <td class="methods">5</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:64.9%"></span></span><span class="score-text">64.9%</span></div></td>
         </tr>
+        <tr data-name="ui.hud.lifebar" data-methods="20" data-score="0.6511">
+          <td class="cls">ui.hud.LifeBar</td>
+          <td class="methods">20</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:65.1%"></span></span><span class="score-text">65.1%</span></div></td>
+        </tr>
         <tr data-name="cine.coll.collectortransform" data-methods="2" data-score="0.6512">
           <td class="cls">cine.coll.CollectorTransform</td>
           <td class="methods">2</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:65.1%"></span></span><span class="score-text">65.1%</span></div></td>
-        </tr>
-        <tr data-name="ui.hud.lifebar" data-methods="20" data-score="0.6513">
-          <td class="cls">ui.hud.LifeBar</td>
-          <td class="methods">20</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:65.1%"></span></span><span class="score-text">65.1%</span></div></td>
         </tr>
         <tr data-name="tool.weap.dashsword" data-methods="3" data-score="0.6527">
@@ -3176,11 +3175,6 @@
           <td class="methods">14</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:67.5%"></span></span><span class="score-text">67.5%</span></div></td>
         </tr>
-        <tr data-name="pr.level" data-methods="98" data-score="0.6747">
-          <td class="cls">pr.Level</td>
-          <td class="methods">98</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:67.5%"></span></span><span class="score-text">67.5%</span></div></td>
-        </tr>
         <tr data-name="en.mob.grenader" data-methods="11" data-score="0.6748">
           <td class="cls">en.mob.Grenader</td>
           <td class="methods">11</td>
@@ -3269,6 +3263,11 @@
         <tr data-name="en.mob.rat" data-methods="14" data-score="0.6820">
           <td class="cls">en.mob.Rat</td>
           <td class="methods">14</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:68.2%"></span></span><span class="score-text">68.2%</span></div></td>
+        </tr>
+        <tr data-name="pr.level" data-methods="98" data-score="0.6822">
+          <td class="cls">pr.Level</td>
+          <td class="methods">98</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:68.2%"></span></span><span class="score-text">68.2%</span></div></td>
         </tr>
         <tr data-name="tool.weap.oilsword" data-methods="5" data-score="0.6828">
@@ -4291,11 +4290,6 @@
           <td class="methods">7</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76.6%"></span></span><span class="score-text">76.6%</span></div></td>
         </tr>
-        <tr data-name="en.hero" data-methods="254" data-score="0.7660">
-          <td class="cls">en.Hero</td>
-          <td class="methods">254</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76.6%"></span></span><span class="score-text">76.6%</span></div></td>
-        </tr>
         <tr data-name="tool.weap.skulbone" data-methods="9" data-score="0.7662">
           <td class="cls">tool.weap.SkulBone</td>
           <td class="methods">9</td>
@@ -4406,6 +4400,11 @@
           <td class="methods">31</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.3%"></span></span><span class="score-text">77.3%</span></div></td>
         </tr>
+        <tr data-name="en.hero" data-methods="254" data-score="0.7727">
+          <td class="cls">en.Hero</td>
+          <td class="methods">254</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.3%"></span></span><span class="score-text">77.3%</span></div></td>
+        </tr>
         <tr data-name="ui.sel.mobselector" data-methods="15" data-score="0.7730">
           <td class="cls">ui.sel.MobSelector</td>
           <td class="methods">15</td>
@@ -4436,6 +4435,11 @@
           <td class="methods">15</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.4%"></span></span><span class="score-text">77.4%</span></div></td>
         </tr>
+        <tr data-name="en.mob.boss.queen" data-methods="107" data-score="0.7741">
+          <td class="cls">en.mob.boss.Queen</td>
+          <td class="methods">107</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.4%"></span></span><span class="score-text">77.4%</span></div></td>
+        </tr>
         <tr data-name="en.mob" data-methods="182" data-score="0.7746">
           <td class="cls">en.Mob</td>
           <td class="methods">182</td>
@@ -4444,11 +4448,6 @@
         <tr data-name="en.mob.librarian" data-methods="15" data-score="0.7748">
           <td class="cls">en.mob.Librarian</td>
           <td class="methods">15</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.5%"></span></span><span class="score-text">77.5%</span></div></td>
-        </tr>
-        <tr data-name="en.mob.boss.queen" data-methods="107" data-score="0.7748">
-          <td class="cls">en.mob.boss.Queen</td>
-          <td class="methods">107</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.5%"></span></span><span class="score-text">77.5%</span></div></td>
         </tr>
         <tr data-name="en.inter.gift" data-methods="9" data-score="0.7750">
@@ -5091,11 +5090,6 @@
           <td class="methods">4</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:81.2%"></span></span><span class="score-text">81.2%</span></div></td>
         </tr>
-        <tr data-name="ui.hud" data-methods="57" data-score="0.8118">
-          <td class="cls">ui.HUD</td>
-          <td class="methods">57</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:81.2%"></span></span><span class="score-text">81.2%</span></div></td>
-        </tr>
         <tr data-name="level.disp.purplegarden" data-methods="26" data-score="0.8122">
           <td class="cls">level.disp.PurpleGarden</td>
           <td class="methods">26</td>
@@ -5409,6 +5403,11 @@
         <tr data-name="en.mob.earthquaker" data-methods="16" data-score="0.8288">
           <td class="cls">en.mob.Earthquaker</td>
           <td class="methods">16</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:82.9%"></span></span><span class="score-text">82.9%</span></div></td>
+        </tr>
+        <tr data-name="ui.hud" data-methods="57" data-score="0.8294">
+          <td class="cls">ui.HUD</td>
+          <td class="methods">57</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:82.9%"></span></span><span class="score-text">82.9%</span></div></td>
         </tr>
         <tr data-name="en.inter.cursedchest" data-methods="29" data-score="0.8297">
@@ -5819,11 +5818,6 @@
         <tr data-name="tool.weap.magicsalve" data-methods="3" data-score="0.8472">
           <td class="cls">tool.weap.MagicSalve</td>
           <td class="methods">3</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:84.7%"></span></span><span class="score-text">84.7%</span></div></td>
-        </tr>
-        <tr data-name="main" data-methods="29" data-score="0.8473">
-          <td class="cls">Main</td>
-          <td class="methods">29</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:84.7%"></span></span><span class="score-text">84.7%</span></div></td>
         </tr>
         <tr data-name="tool.mainskills.healcaptainchicken" data-methods="12" data-score="0.8473">
@@ -6771,7 +6765,7 @@
           <td class="methods">9</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:89.5%"></span></span><span class="score-text">89.5%</span></div></td>
         </tr>
-        <tr data-name="tool.mainskills.heal" data-methods="23" data-score="0.8953">
+        <tr data-name="tool.mainskills.heal" data-methods="23" data-score="0.8952">
           <td class="cls">tool.mainSkills.Heal</td>
           <td class="methods">23</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:89.5%"></span></span><span class="score-text">89.5%</span></div></td>
@@ -7099,6 +7093,11 @@
         <tr data-name="tool.inventory" data-methods="51" data-score="0.9112">
           <td class="cls">tool.Inventory</td>
           <td class="methods">51</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.1%"></span></span><span class="score-text">91.1%</span></div></td>
+        </tr>
+        <tr data-name="main" data-methods="29" data-score="0.9115">
+          <td class="cls">Main</td>
+          <td class="methods">29</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.1%"></span></span><span class="score-text">91.1%</span></div></td>
         </tr>
         <tr data-name="en.$homunculus" data-methods="2" data-score="0.9115">
@@ -7581,7 +7580,7 @@
           <td class="methods">26</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.2%"></span></span><span class="score-text">94.2%</span></div></td>
         </tr>
-        <tr data-name="options" data-methods="36" data-score="0.9415">
+        <tr data-name="options" data-methods="36" data-score="0.9420">
           <td class="cls">Options</td>
           <td class="methods">36</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.2%"></span></span><span class="score-text">94.2%</span></div></td>
@@ -7984,6 +7983,131 @@
         <tr data-name="achievements.steamachievementmanager" data-methods="5" data-score="1.0000">
           <td class="cls">achievements.SteamAchievementManager</td>
           <td class="methods">5</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$chromaeffect" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$ChromaEffect</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$headseteffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$HeadsetEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$key" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$Key</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$keyboardeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$KeyboardEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$keypadeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$KeypadEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$linkeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$LinkEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$mouseeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$MouseEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.$mousepadeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.$MousepadEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.chromaeffect" data-methods="5" data-score="1.0000">
+          <td class="cls">chroma.ChromaEffect</td>
+          <td class="methods">5</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.headseteffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.HeadsetEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.key" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.Key</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.keyboardeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.KeyboardEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.keypadeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.KeypadEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.linkeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.LinkEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.mouseeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.MouseEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.mousepadeffectkey" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.MousepadEffectKey</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma._api.$chromalinkcustomeffect_impl_" data-methods="2" data-score="1.0000">
+          <td class="cls">chroma._Api.$ChromaLinkCustomEffect_Impl_</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma._api.$headsetcustomeffect_impl_" data-methods="2" data-score="1.0000">
+          <td class="cls">chroma._Api.$HeadsetCustomEffect_Impl_</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma._api.$keyboardcustomkeyeffect_impl_" data-methods="7" data-score="1.0000">
+          <td class="cls">chroma._Api.$KeyboardCustomKeyEffect_Impl_</td>
+          <td class="methods">7</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma._api.$keypadcustomeffect_impl_" data-methods="2" data-score="1.0000">
+          <td class="cls">chroma._Api.$KeypadCustomEffect_Impl_</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma._api.$mousecustomeffect_impl_" data-methods="2" data-score="1.0000">
+          <td class="cls">chroma._Api.$MouseCustomEffect_Impl_</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma._api.$mousepadcustomeffect_impl_" data-methods="2" data-score="1.0000">
+          <td class="cls">chroma._Api.$MousepadCustomEffect_Impl_</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.effects.$chromablinkeffect" data-methods="1" data-score="1.0000">
+          <td class="cls">chroma.effects.$ChromaBlinkEffect</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.effects.$chromaeffectlist" data-methods="3" data-score="1.0000">
+          <td class="cls">chroma.effects.$ChromaEffectList</td>
+          <td class="methods">3</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="chroma.effects.chromablinkeffect" data-methods="2" data-score="1.0000">
+          <td class="cls">chroma.effects.ChromaBlinkEffect</td>
+          <td class="methods">2</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
         </tr>
         <tr data-name="cine.$aftercredits" data-methods="1" data-score="1.0000">
@@ -8663,6 +8787,11 @@
         </tr>
         <tr data-name="critter.$rat" data-methods="1" data-score="1.0000">
           <td class="cls">critter.$Rat</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="discord.$api" data-methods="1" data-score="1.0000">
+          <td class="cls">discord.$Api</td>
           <td class="methods">1</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
         </tr>
@@ -13971,6 +14100,11 @@
           <td class="methods">1</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
         </tr>
+        <tr data-name="pr.$chromaeffectplayer" data-methods="2" data-score="1.0000">
+          <td class="cls">pr.$ChromaEffectPlayer</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
         <tr data-name="pr.$infection" data-methods="4" data-score="1.0000">
           <td class="cls">pr.$Infection</td>
           <td class="methods">4</td>
@@ -13999,6 +14133,11 @@
         <tr data-name="pr.challengemanager" data-methods="10" data-score="1.0000">
           <td class="cls">pr.ChallengeManager</td>
           <td class="methods">10</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="pr.chromaeffectplayer" data-methods="3" data-score="1.0000">
+          <td class="cls">pr.ChromaEffectPlayer</td>
+          <td class="methods">3</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
         </tr>
         <tr data-name="pr.infectionrule" data-methods="9" data-score="1.0000">
