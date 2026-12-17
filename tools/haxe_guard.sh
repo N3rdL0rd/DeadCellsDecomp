@@ -7,11 +7,12 @@
 # RAM and OOM the desktop session. All worktrees on the machine use the same
 # slot directory, so the cap is global rather than per-agent.
 #
-# HAXE_GUARD_SLOTS defaults to 8 (well under 60% of a 125 GB host at ~4 GB per
-# build). Set it lower on smaller machines.
+# HAXE_GUARD_SLOTS defaults to 12: a build peaks at ~4.3 GB and uses one core, so
+# 12 slots is ~52 GB (41% of a 125 GB host) and well inside 24 cores. Set it
+# lower on smaller machines.
 set -euo pipefail
 
-SLOTS="${HAXE_GUARD_SLOTS:-8}"
+SLOTS="${HAXE_GUARD_SLOTS:-12}"
 LOCKDIR="${HAXE_GUARD_DIR:-/tmp/deadcells-haxe-slots}"
 mkdir -p "$LOCKDIR"
 

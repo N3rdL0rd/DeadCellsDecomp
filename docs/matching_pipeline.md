@@ -14,7 +14,7 @@ This describes how bytecode matching is measured and reported in this project, a
    When several worktrees or agents compile concurrently, wrap the command with
    `tools/haxe_guard.sh haxe build.opengl.hxml`. It serialises builds through a
    shared set of `flock` slots under `/tmp/deadcells-haxe-slots` (`HAXE_GUARD_SLOTS`,
-   default 8) so parallel compiles cannot exhaust RAM.
+   default 12) so parallel compiles cannot exhaust RAM.
 
    This produces `deadcells/bin/hlboot.dat`. `build.opengl.hxml` uses `-main Boot`, sets `-dce no`, and includes both `src/game` and `src/vendor` so every decompiled module is present in the output. The same file is the runnable client and the image that is scored.
 
