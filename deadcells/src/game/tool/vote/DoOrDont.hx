@@ -349,12 +349,10 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
     public override function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("words");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var5: hxbit.PropTypeDesc = hxbit.PropTypeDesc.PString;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var8[0] = cast { name: "c", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[1] = cast { name: "t", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PMap((var5 : Dynamic), (hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap(hxbit.PropTypeDesc.PString, hxbit.PropTypeDesc.PObj([
+            { name: "c", opt: false, type: hxbit.PropTypeDesc.PInt },
+            { name: "t", opt: false, type: hxbit.PropTypeDesc.PString },
+        ])));
         schema.fieldsNames.push("reason");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
         schema.isFinal = hxbit.Serializer.isClassFinal(tool.vote.DoOrDont.__clid);

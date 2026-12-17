@@ -1893,25 +1893,25 @@ import ui.hud.MiniMap;
         }
     }
 
-    public function addAreaAffectS(cx: Int, cy: Int, aoeDurationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<Dynamic>): Void {
-        var cur: tool.LevelAreaAffect;
-        if (!(cx >= 0 && cx < this.map.wid && cy >= 0 && cy < this.map.hei) || !tool.LevelAreaAffect.isValidPosFor(this, a, cx, cy)) {
+    public function addAreaAffectS(cx: Int, cy: Int, aoeDurationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
+        var map = this.map;
+        if (cx < 0 || cx >= map.wid || cy < 0 || cy >= map.hei) {
             return;
         }
-        if (cx >= 0 && cx < this.map.wid && cy >= 0 && cy < this.map.hei) {
-            cur = this.fastAoeAccess[cx + cy * this.map.wid];
-        } else {
-            cur = null;
+        if (!tool.LevelAreaAffect.isValidPosFor(this, a, cx, cy)) {
+            return;
         }
+        var map = this.map;
+        var cur = cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei ? this.fastAoeAccess[cx + cy * this.map.wid] : null;
         if (cur != null) {
-            cur.applyAnotherAffect(aoeDurationS, a, aDurationS, aValue, cast affixes);
+            cur.applyAnotherAffect(aoeDurationS, a, aDurationS, aValue, affixes);
             return;
         }
         for (e in this.areaAffects) {
             if (e.frames > 0.0) {
                 continue;
             }
-            e.init(cx, cy, aoeDurationS, a, aDurationS, aValue, cast affixes);
+            e.init(cx, cy, aoeDurationS, a, aDurationS, aValue, affixes);
             break;
         }
     }
@@ -4056,38 +4056,18 @@ import ui.hud.MiniMap;
     }
 
     public function blur(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
         this.isBlur = true;
-        var permanentTW2: Tweenie = this.permanentTW;
-        var var5: (Void -> Dynamic) = () -> this.scroller.blur;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.scroller.set_blur(cast(_setV, Int));
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(permanentTW2, var6, var8, null, 5.0, 100.0);
+        this.permanentTW.create_(function(): Dynamic return this.scroller.blur,
+            function(value: Dynamic): Void { this.scroller.set_blur(cast(value, Int)); }, null, 5.0, null, 100.0);
         for (p in this.uiProcesses) {
             p.blur();
         }
     }
 
     public function unblur(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
         this.isBlur = false;
-        var permanentTW2: Tweenie = this.permanentTW;
-        var var5: (Void -> Dynamic) = () -> this.scroller.blur;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.scroller.set_blur(cast(_setV, Int));
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(permanentTW2, var6, var8, null, 0.0, 100.0);
+        this.permanentTW.create_(function(): Dynamic return this.scroller.blur,
+            function(value: Dynamic): Void { this.scroller.set_blur(cast(value, Int)); }, null, 0.0, null, 100.0);
         for (p in this.uiProcesses) {
             p.unblur();
         }
@@ -7002,25 +6982,31 @@ import ui.hud.MiniMap;
     }
 
     public function onMouseMove(e: hxd.Event): Void {
-        if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) || this.game.hero != null && this.game.hero.controlsLocked()) {
-            var m: { var cx: Int; var cy: Int; var gx: Int; var gy: Int; var sx: Int; var sy: Int; } = this.getMouse();
-            if (this.oldMouseX == m.gx && this.oldMouseY == m.gy) {
-                return;
-            }
-            this.oldMouseX = m.gx;
-            this.oldMouseY = m.gy;
+        var controller = this.controller;
+        if ((controller.manualLock || controller.parent.isLocked || (controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id) || Sys.time() < controller.parent.suspendTimer)
+            && (this.game.hero == null || !this.game.hero.controlsLocked())) {
             return;
         }
+        var m = this.getMouse();
+        if (this.oldMouseX == m.gx && this.oldMouseY == m.gy) {
+            return;
+        }
+        this.oldMouseX = m.gx;
+        this.oldMouseY = m.gy;
     }
 
     public function onMouseDown(e: hxd.Event): Void {
-        if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) || this.game.hero == null || !this.game.hero.awake || this.game.hero.controlsLocked()) {
+        var controller = this.controller;
+        if ((controller.manualLock || controller.parent.isLocked || (controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id) || Sys.time() < controller.parent.suspendTimer)
+            && this.game.hero != null && this.game.hero.awake && !this.game.hero.controlsLocked()) {
             return;
         }
     }
 
     public function onMouseUp(e: hxd.Event): Void {
-        if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) && this.game.hero != null && this.game.hero.awake) {
+        var controller = this.controller;
+        if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)
+            && this.game.hero != null && !this.game.hero.awake) {
             return;
         }
     }

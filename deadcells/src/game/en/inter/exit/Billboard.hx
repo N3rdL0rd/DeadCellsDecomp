@@ -184,11 +184,13 @@ class Billboard extends en.inter.Exit {
             var lanternA2: HSpriteBE = this.lanternA;
             lanternA2.x = px;
             lanternA2.y = py;
-            this.lanternA.a = 0.25 + Math.cos(pr.Game.ME.ftime * 0.005) * 0.2;
+            var glow = this.lanternA;
+            glow.a = 0.25 + Math.cos(pr.Game.ME.ftime * 0.005) * 0.2;
             var lanternB2: HSpriteBE = this.lanternB;
             lanternB2.x = px;
             lanternB2.y = py;
-            this.lanternB.a = 0.2 + this.lanternA.a * 0.12 + Math.random() * 0.15;
+            var halo = this.lanternB;
+            halo.a = 0.2 + this.lanternA.a * 0.12 + Math.random() * 0.15;
         }
     }
 

@@ -773,15 +773,15 @@ class Assets {
         var res: h2d.Tile;
         var k: String = "textures/loadingScreens/" + level_.id + ".png";
         var kNoBlood: String = "textures/loadingScreens/" + level_.id + "_noblood.png";
-        if (Main.ME != null && Main.ME.options.noBlood == false || !hxd.Res.get_loader().exists(kNoBlood)) {
-            if (hxd.Res.get_loader().exists(k)) {
-                res = hxd.Res.load(k).toTile();
-                return res.sub(0, 0, 640, 180);
-            }
-            return null;
+        if ((Main.ME == null || Main.ME.options.noBlood != false) && hxd.Res.get_loader().exists(kNoBlood)) {
+            res = hxd.Res.load(kNoBlood).toTile();
+            return res.sub(0, 0, 640, 180);
         }
-        res = hxd.Res.load(kNoBlood).toTile();
-        return res.sub(0, 0, 640, 180);
+        if (hxd.Res.get_loader().exists(k)) {
+            res = hxd.Res.load(k).toTile();
+            return res.sub(0, 0, 640, 180);
+        }
+        return null;
     }
 
     public static function getControlId(id: tool.MainKey): String {

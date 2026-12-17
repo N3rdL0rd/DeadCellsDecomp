@@ -109,19 +109,9 @@ class LogoSplashscreen extends Process {
     }
 
     public function displaySecondLogo(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var tweenDuration: Float = 0.5;
-        var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.logoMT.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
-        var var7: ((Dynamic) -> Void) = (_setV) -> this.logoMT.alpha = cast(_setV, Float);
-        var8 = var7;
-        var _tween: Tween = tw2.create_(var6, var8, cast 1, 0.0, TType.TEaseOut, 500.0);
+        var tweenDuration = 0.5;
+        var _tween = this.tw.create_(function(): Dynamic return this.logoMT.alpha,
+            function(value: Dynamic): Void { this.logoMT.alpha = cast(value, Float); }, cast 1, 0.0, TType.TEaseOut, 500.0);
         this.tween = _tween.end(function(): Void {
 
         var var6: (Void -> Float);

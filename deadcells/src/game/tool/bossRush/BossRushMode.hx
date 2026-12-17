@@ -243,20 +243,15 @@ class BossRushMode {
     }
 
     public function getCdbStageData(stage: Null<Int>): { var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; } {
-        var var10: String;
         if (stage == null) {
             stage = this.currentStage;
         }
-        var stages: Array<Dynamic> = (cast (Data.bossRush.all));
-        if (cast(stage, Int) >= stages.length) {
-            if (stage == null) {
-                var10 = null;
-            } else {
-                var10 = Std.string(stage);
-            }
-            throw "BossRush unexpected stage " + var10;
+        var stages: Array<{ var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; }> = cast Data.bossRush.all;
+        var index:Int = stage;
+        if (index >= stages.length) {
+            throw "BossRush unexpected stage " + stage;
         }
-        return stages[cast(stage, Int)];
+        return stages[index];
     }
 
     public function getAvailableBosses(): Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }> {
@@ -450,9 +445,8 @@ class BossRushMode {
             case 3: Cdb.getMobTier("Astrolab", 0);
             default: 0;
         }
-        var br_getDifficultyData2: { var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; @:optional var levelSettings: Array<Dynamic>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; } = user.br_getDifficultyData();
-        var var21: Float = mobTier * br_getDifficultyData2.approxUpMobTierRatio;
-        return Std.int((var21 > 0.0 ? var21 + 0.5 : (var21 < 0.0 ? var21 - 0.5 : 0.0)));
+        var estimate = (mobTier : Float) * user.br_getDifficultyData().approxUpMobTierRatio;
+        return Std.int(estimate > 0.0 ? estimate + 0.5 : estimate < 0.0 ? estimate - 0.5 : 0.0);
     }
 
     public function getScrollRepartition(): haxe.Constraints.IMap<Dynamic, Dynamic> {
@@ -619,19 +613,9 @@ class BossRushMode {
     }
 
     public function getItemLevel(): Int {
-        var var5: Int;
-        var var10: Int = this.currentStage + this.skippedStage;
-        var var11: Int = tool.bossRush.BossRushMode.LAST_STAGE;
-        if (var10 < 0) {
-            var5 = 0;
-        } else {
-            if (var11 < var10) {
-                var5 = var11;
-            } else {
-                var5 = var10;
-            }
-        }
-        var cdbData: { var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; } = this.getCdbStageData(var5);
+        var stage = this.currentStage + this.skippedStage;
+        var lastStage = LAST_STAGE;
+        var cdbData = this.getCdbStageData(stage < 0 ? 0 : lastStage < stage ? lastStage : stage);
         return cdbData.baseLootLevel + this.game.user.br_getExtraLootLevel();
     }
 

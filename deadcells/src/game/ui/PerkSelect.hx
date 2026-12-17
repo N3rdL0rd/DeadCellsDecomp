@@ -2906,17 +2906,12 @@ class PerkSelect extends Process {
     }
 
     public function refreshResetLabel(): Void {
-        var var30: String;
-        if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            var reset2: Text = this.reset;
-            if (pr.Game.ME.data.money < this.getResetCost()) {
-                var30 = GetText.inlineL113(Lang.t, "Reset mutations ({::gold::@LO}{iconCoin@img})", { _gold: this.getResetCost() });
-            } else {
-                var30 = GetText.inlineL113(Lang.t, "Reset mutations ({::gold::@GO}{iconCoin@img})", { _gold: this.getResetCost() });
-            }
-            reset2.set_text(var30);
-        } else {
+        if (pr.Game.ME.isTraining() || (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
             this.reset.set_text(GetText.inlineL113(Lang.t, "Reset mutations || Mutation reset", null));
+        } else {
+            this.reset.set_text(pr.Game.ME.data.money < this.getResetCost()
+                ? GetText.inlineL113(Lang.t, "Reset mutations ({::gold::@LO}{iconCoin@img})", { _gold: this.getResetCost() })
+                : GetText.inlineL113(Lang.t, "Reset mutations ({::gold::@GO}{iconCoin@img})", { _gold: this.getResetCost() }));
         }
     }
 

@@ -343,11 +343,10 @@ class SecretTip extends tool.Cooldown.TwitchVote {
     public override function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("userVotesTimer");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var7[0] = cast { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[1] = cast { name: "u", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([
+            { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat },
+            { name: "u", opt: false, type: hxbit.PropTypeDesc.PString },
+        ])));
         schema.fieldsNames.push("recentCount");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.isFinal = hxbit.Serializer.isClassFinal(tool.vote.SecretTip.__clid);

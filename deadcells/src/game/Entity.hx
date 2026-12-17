@@ -3211,11 +3211,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function bumpAwayFrom(e: Entity, pow_: Null<Float> = 1.0, ignoreResist: Null<Bool> = false): Void {
-        var var20: Int = ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1);
-        var var24: Float = Math.random() * 0.10000000000000003;
-        var var28: Float = var20 * (0.3 + var24) * cast(pow_, Float);
-        var var33: Float = 0.2 + Math.random() * 0.09999999999999998;
-        this.bump(var28, -var33 * cast(pow_, Float), ignoreResist);
+        var sourceX = (e.cx + e.xr) * 24.0;
+        var direction = (this.cx + this.xr) * 24.0 < sourceX ? -1 : 1;
+        this.bump(direction * (0.3 + Math.random() * 0.10000000000000003) * cast(pow_, Float),
+            -(0.2 + Math.random() * 0.09999999999999998) * cast(pow_, Float), ignoreResist);
     }
 
     public function set_easeSpritePos(v: Bool): Bool {
@@ -3830,9 +3829,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return v;
     }
 
-    public function getShortestAffect(x: Null<Int>, xArray: Array<Dynamic>): { var a: Int; var t: Float; var uniqId: Int; var val: Float; } {
-        var ret: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = null;
-        var list: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast (xArray != null ? xArray : this.affects[cast(x, Int)]);
+    public function getShortestAffect(x: Null<Int>, xArray: Array<Affect>): Affect {
+        var ret: Affect = null;
+        var list = xArray != null ? xArray : this.affects[cast(x, Int)];
         for (e in list) {
             if (ret == null || e.t < ret.t) {
                 ret = e;
@@ -3892,12 +3891,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function resetAllAffectToTime(x: Int, sec: Float): Void {
-        var t: Float = (60.0 * sec < 0.0 ? 0.0 : 60.0 * sec) * (1.0 - this.getAffectResist(x));
+        var frames = 60.0 * sec;
+        var t = (frames < 0.0 ? 0.0 : frames) * (1.0 - this.getAffectResist(x));
         if (Math.isNaN(t) || sec <= 0.0) {
             return;
         }
-        var var20: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast this.affects[x];
-        for (a in var20) {
+        for (a in this.affects[x]) {
             a.t = t;
         }
     }

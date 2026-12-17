@@ -503,8 +503,6 @@ class OptionsBase extends Process {
     }
 
     public function clean(): Void {
-        var var11: (Void -> Float);
-        var var13: ((Float) -> Void);
         if (this.cbmpScroller != null && this.curSection == this.mainSection) {
             var cbmpScroller2: h2d.Mask = this.cbmpScroller;
             if (cbmpScroller2 != null && cbmpScroller2.parent != null) {
@@ -514,20 +512,8 @@ class OptionsBase extends Process {
             this.pressText.set_visible(false);
             this.boxScroller.destroy();
             this.boxScroller = null;
-            var tw2: Tweenie = this.tw;
-            var var10: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            if (var10 == null) {
-                var11 = null;
-            } else {
-                var11 = () -> cast(var10(), Float);
-            }
-            var var12: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-    };
-            var13 = var12;
-            tw2.terminate_(var11, var13, false);
+            this.tw.terminate_(function(): Dynamic return this.sliderScroller.y,
+                function(value: Dynamic): Void { this.sliderScroller.y = cast(value, Float); }, false);
             var sliderScroller2: HSprite = this.sliderScroller;
             if (sliderScroller2 != null && sliderScroller2.parent != null) {
                 sliderScroller2.parent.removeChild(sliderScroller2);

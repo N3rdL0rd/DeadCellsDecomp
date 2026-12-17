@@ -45,36 +45,17 @@ class RockDoor extends en.inter.Exit {
     }
 
     public function open(delayMs: Int = 600): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         this.lockFactor = 0.0;
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.fxLockFactor;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = tw2.create_(var8, var10, null, this.lockFactor, TType.TLinear, (delayMs : Float));
+        this.tw.create_(function():Dynamic { return this.fxLockFactor; },
+            function(value:Dynamic):Void { this.fxLockFactor = cast(value, Float); },
+            null, this.lockFactor, TType.TLinear, delayMs);
     }
 
     public override function close(delayMs: Int = 1200, offsetMs: Int = 0): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
         this.lockFactor = 1.0;
-        var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> this.fxLockFactor;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
-        var12 = var11;
-        var _tween: Tween = tw2.create_(var10, var12, null, this.lockFactor, TType.TElasticEnd, (delayMs : Float));
-        var closeTw: Tween = _tween;
+        var _tween = this.tw.create_(function():Dynamic { return this.fxLockFactor; },
+            function(value:Dynamic):Void { this.fxLockFactor = cast(value, Float); },
+            null, this.lockFactor, TType.TElasticEnd, delayMs);
         _tween.delayMs(offsetMs);
         _tween.start(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_rock.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null));
     }

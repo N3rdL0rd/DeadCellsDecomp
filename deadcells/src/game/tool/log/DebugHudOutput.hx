@@ -5,27 +5,14 @@ class DebugHudOutput implements tool.log.ILogOutput {
     public var bgColor: Int;
     public var severityData: haxe.ds.EnumValueMap<Dynamic,Dynamic>;
 
-    public function new(data: { var bgColor: { var b: Int; var g: Int; var r: Int; }; var severityParameters: Array<Dynamic>; }) {
-        var severity: tool.log.Severity;
-        var paramTextColor: { var b: Int; var g: Int; var r: Int; };
-        var r2: Int;
-        var var31: Int;
-        var g2: Int;
-        var var34: Int;
-        var b2: Int;
-        var textColor: Int;
-        var dataBgColor: { var b: Int; var g: Int; var r: Int; } = data.bgColor;
-        this.bgColor = dataBgColor.r << 16 | dataBgColor.g << 8 | dataBgColor.b;
+    public function new(data: { var bgColor: { var b: Int; var g: Int; var r: Int; }; var severityParameters: Array<{ var severity: String; var textColor: { var b: Int; var g: Int; var r: Int; }; }>; }) {
+        var bg = data.bgColor;
+        this.bgColor = bg.r << 16 | bg.g << 8 | bg.b;
         this.severityData = new haxe.ds.EnumValueMap<Dynamic,Dynamic>();
         for (param in data.severityParameters) {
-            severity = Type.createEnum(tool.log.Severity, param.severity, null);
-            paramTextColor = param.textColor;
-            r2 = paramTextColor.r;
-            var31 = paramTextColor.r << 16;
-            g2 = paramTextColor.g;
-            var34 = var31 | paramTextColor.g << 8;
-            b2 = paramTextColor.b;
-            textColor = var34 | paramTextColor.b;
+            var severity = Type.createEnum(tool.log.Severity, param.severity);
+            var color = param.textColor;
+            var textColor = color.r << 16 | color.g << 8 | color.b;
             this.severityData.set(severity, { textColor: textColor, count: 0 });
         }
     }

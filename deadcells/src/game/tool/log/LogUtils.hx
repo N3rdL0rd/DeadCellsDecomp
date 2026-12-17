@@ -103,13 +103,13 @@ class LogUtils {
     }
 
     public static function getDefaultConfigData(): { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; } {
-        var var0: { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; } = cast {};
-        var0.minSeverity = "WARNING";
-        var var3: hl.NativeArray<{ var configData: Dynamic; var kind: String; }> = new hl.NativeArray<{ var configData: Dynamic; var kind: String; }>(2);
-        var3[0] = cast { kind: "BufferedFileOutput", configData: { logDir: "logs/", logPrefix: "dead-cells", bufferSize: 100 } };
-        var3[1] = cast { kind: "TraceOutput", configData: { minSeverity: "TRACE" } };
-        var0.outputsData = cast hl.types.ArrayObj.alloc(var3);
-        return var0;
+        return {
+            minSeverity: "WARNING",
+            outputsData: [
+                { kind: "BufferedFileOutput", configData: { logDir: "logs/", logPrefix: "dead-cells", bufferSize: 100 } },
+                { kind: "TraceOutput", configData: { minSeverity: "TRACE" } },
+            ],
+        };
     }
 
 }

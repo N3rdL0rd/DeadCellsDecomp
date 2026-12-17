@@ -19,20 +19,10 @@ class JumpDoor extends en.inter.Exit {
     }
 
     public override function close(delayMs: Int = 600, offsetMs: Int = 0): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
         this.lockFactor = 1.0;
-        var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> this.fxLockFactor;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
-        var12 = var11;
-        var _tween: Tween = tw2.create_(var10, var12, null, this.lockFactor, TType.TElasticEnd, (delayMs : Float));
-        var closeTw: Tween = _tween;
+        var _tween = this.tw.create_(function():Dynamic { return this.fxLockFactor; },
+            function(value:Dynamic):Void { this.fxLockFactor = cast(value, Float); },
+            null, this.lockFactor, TType.TElasticEnd, delayMs);
         _tween.delayMs(offsetMs);
     }
 

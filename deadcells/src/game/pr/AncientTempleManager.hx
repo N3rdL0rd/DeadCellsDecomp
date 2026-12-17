@@ -200,10 +200,7 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         this.lvl = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        __ctx.inPos = inPos2 + 1;
-        this.isOpened = input2.get(inPos2) != 0;
+        this.isOpened = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
 

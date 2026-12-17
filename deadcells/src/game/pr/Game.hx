@@ -484,16 +484,9 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function initTwitchConnection(): Void {
-        var var4: ((tool.TwitchMessage) -> Void);
         this.twitch = new tool.TwitchIrc();
         this.twitch.onJoin = this.onTwitchJoin;
-        var twitch2: tool.TwitchIrc = this.twitch;
-        if (this.data.twitchNewVoteSystem) {
-            var4 = this.refuseChatMessage;
-        } else {
-            var4 = this.onTwitchMessage;
-        }
-        twitch2.onMessage = var4;
+        this.twitch.onMessage = this.data.twitchNewVoteSystem ? this.refuseChatMessage : this.onTwitchMessage;
         this.twitch.onSubscribe = this.onTwitchSubscribe;
         if (this.data.twitchNewVoteSystem) {
             this.connectToTwitchExtension("twitch.dead-cells.com");
@@ -3899,7 +3892,7 @@ class Game extends Process implements hxbit.Serializable {
         var var9: Int = pr.Game.KEYBOARD_KONAMI_CODE[this.konamiCodeIdx];
         if (var9 == key) {
             this.konamiCodeIdx++;
-            if (pr.Game.KONAMI_CODE.length - 1 < this.konamiCodeIdx) {
+            if (this.konamiCodeIdx > pr.Game.KONAMI_CODE.length - 1) {
                 this.konamiCode();
                 this.konamiCodeIdx = 0;
             }

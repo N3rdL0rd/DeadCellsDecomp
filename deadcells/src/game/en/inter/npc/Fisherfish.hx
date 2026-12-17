@@ -252,24 +252,14 @@ class Fisherfish extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var14: Int;
-        var var27: Float;
-        var var13: Bool;
         super.fixedUpdate();
-        var h: en.Hero = this._level.game.hero;
+        var h = this._level.game.hero;
         if (!this.cd.fastCheck.exists(228589568)) {
-            if (h == null) {
-                var14 = this.dir;
-            } else {
-                var14 = ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            if (var14 != this.dir) {
-                var27 = h.cx - this.cx;
-                var13 = (var27 < 0.0 ? -var27 : var27) >= 2.0;
-            } else {
-                var13 = false;
-            }
-            this.setHeadFlip(var13);
+            var facing = if (h == null) this.dir else {
+                var x = (this.cx + this.xr) * 24.0;
+                (h.cx + h.xr) * 24.0 < x ? -1 : 1;
+            };
+            this.setHeadFlip(facing != this.dir && Math.abs(h.cx - this.cx) >= 2.0);
         }
     }
 
