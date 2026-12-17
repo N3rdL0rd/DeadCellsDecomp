@@ -50,8 +50,20 @@ def log(msg):
     print(msg, file=sys.stderr, flush=True)
 
 
+SOFT_RSS = 20 * 1024 ** 3  # past this resident size, an eviction forces a collection
+
+
+def resident_bytes():
+    with open("/proc/self/statm") as f:
+        return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
+
+
 def release_memory():
-    """Return an evicted image's memory: it is a reference cycle, and glibc keeps freed arenas."""
+    """Return evicted images' memory once the process is large. An evicted image is a reference cycle the
+    collector frees on its own schedule, so the server saw-tooths; a full collection over every resident
+    image costs ~20 s, which would double each load, so it only runs when the size warrants it."""
+    if resident_bytes() < SOFT_RSS:
+        return
     gc.collect()
     try:
         ctypes.CDLL("libc.so.6").malloc_trim(0)

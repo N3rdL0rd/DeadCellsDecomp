@@ -302,10 +302,31 @@ upstream before any future wholesale regeneration:
 - Nested types can land in the wrong module (e.g. `steam.ugc.Item`
   rendered as `steam.UID.Item`), breaking `Pkg_*` import aliases.
 
-## Haxe-version codegen gaps (4.0.5 vs shipped build)
+## Compiler version is not the lever
 
-Several remaining mismatches cannot be reached from Haxe 4.0.5 source because the
-shipped bytecode shows a newer compiler's lowering:
+The same source tree was built with Haxe 4.0.5, 4.1.5, 4.2.5 and 4.3.7 (all link; only
+deprecation warnings) and each image was scored against the original:
+
+| Compiler | Matched | Matched by this compiler only |
+|---|---|---|
+| 4.0.5 (the tree is tuned for it) | 15,573 | 367 vs 4.3.7, 565 vs 4.1.5, 579 vs 4.2.5 |
+| 4.3.7 | 15,218 | 12 |
+| 4.1.5 | 15,020 | 12 |
+| 4.2.5 | 15,005 | 11 |
+
+Of the 15,218 functions 4.3.7 matches, 15,206 are also matched by 4.0.5, and the union of
+all four is 15,586 (76.4%), only 13 more than 4.0.5 alone. A different compiler therefore
+does not unlock the unmatched functions: the differences below are in the source forms, not
+in a compiler version, and 4.0.5 stays the build compiler. `NullCheck` is the most
+widespread difference (inserted in ~2,400 unmatched functions and missing in ~2,600), which
+points at evaluation order and placement rather than at a codegen change.
+
+## Constructs the current source forms do not reproduce
+
+The shipped bytecode differs from the build output for these. Earlier notes blamed an older
+compiler; the sweep above shows that switching compiler fixes at most 12 functions in
+total, so these are not cured by a compiler change (each construct was not checked
+individually):
 
 - `Std.is(x, T)` in the original compiles directly to `hl.BaseType.check(T, x)`;
   4.0.5 emits a call to `Std.is` instead. The `(cast T : hl.BaseType).check(x)`
