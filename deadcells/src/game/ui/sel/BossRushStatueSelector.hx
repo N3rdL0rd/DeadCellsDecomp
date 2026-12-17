@@ -20,7 +20,7 @@ class BossRushStatueSelector extends GridSelector {
 
     public function new(_architect: en.inter.npc.Architect) {
         this.architect = _architect;
-        this.statue = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 23410) : Array<Dynamic>)[0];
+        this.statue = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 23410) : Array<en.deco.BossRushStatue>)[0];
         super();
         this.closeOnValidate = false;
     }

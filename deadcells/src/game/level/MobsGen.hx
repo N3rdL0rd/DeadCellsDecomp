@@ -1689,30 +1689,18 @@ class MobsGen {
     }
 
     public function getDmgTier(map: LevelMap, room: Room, levelMaxDist: Int): Int {
-        var var19: String;
         var dmgTier: Int = map.mobDmgTier;
         var dmgExtra: Int = 0;
-        if (this.lInfos.id == "Bank") {
-            var19 = this.user.game.data.bankReplacedLevel;
-        } else {
-            var19 = this.lInfos.id;
-        }
-        dmgExtra = cast(Cdb.getExtraMobTierValue(var19, this.user.br_getDifficulty()), Int);
+        dmgExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == "Bank" ? this.user.game.data.bankReplacedLevel : this.lInfos.id, this.user.br_getDifficulty()), Int);
         dmgExtra *= room.spawnDistance;
         var var22: Float = dmgExtra / levelMaxDist;
         return dmgTier + Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0)));
     }
 
     public function getLifeTier(map: LevelMap, room: Room, levelMaxDist: Int): Int {
-        var var20: String;
         var lifeTier: Int = map.mobLifeTier;
         var lifeExtra: Int = 0;
-        if (this.lInfos.id == "Bank") {
-            var20 = this.user.game.data.bankReplacedLevel;
-        } else {
-            var20 = this.lInfos.id;
-        }
-        lifeExtra = cast(Cdb.getExtraMobTierValue(var20, this.user.br_getDifficulty(), true), Int);
+        lifeExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == "Bank" ? this.user.game.data.bankReplacedLevel : this.lInfos.id, this.user.br_getDifficulty(), true), Int);
         lifeExtra *= room.spawnDistance;
         var var23: Float = lifeExtra / levelMaxDist;
         return lifeTier + Std.int((var23 > 0.0 ? var23 + 0.5 : (var23 < 0.0 ? var23 - 0.5 : 0.0)));

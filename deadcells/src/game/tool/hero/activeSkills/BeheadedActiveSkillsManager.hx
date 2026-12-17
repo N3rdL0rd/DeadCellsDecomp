@@ -21,18 +21,16 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     public var bubblePowers: Array<Power>;
 
     public function new(h: en.Hero) {
-        var activeSkills2: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>;
-        var heroActiveSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
         this.bubblePowers = ([] : Array<Power>);
         super(h);
         var var17: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
         var17[1] = cast null;
         this.activeSkills = var17;
-        var activeSkillsLength: Int = this.activeSkills.length;
-        for (id in 0...activeSkillsLength) {
-            activeSkills2 = cast this.activeSkills;
-            heroActiveSkill = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(id);
-            activeSkills2[id] = heroActiveSkill;
+        var id = 0;
+        var count = this.activeSkills.length;
+        while (id < count) {
+            var slot = id++;
+            this.activeSkills[slot] = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(slot);
         }
         var var28: Array<PassivePower> = ([] : Array<PassivePower>);
         var28[1] = cast null;
@@ -1534,13 +1532,10 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     }
 
     public override function hasAnySpeedBuff(): Bool {
-        var var8: Array<Dynamic>;
         if (!super.hasAnySpeedBuff()) {
-            var8 = this.hero.affects[78];
-        } else {
-            return true;
+            return this.hero.affects[78].length > 0;
         }
-        return var8.length > 0;
+        return true;
     }
 
     public override function speedBuffTimeLeftS(): Float {

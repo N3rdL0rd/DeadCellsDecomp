@@ -660,27 +660,18 @@ class MedusaHeadBullet extends en.Bullet {
     }
 
     public function tweenDisappear(): Void {
-        var var16: (Void -> Float);
-        var var18: ((Float) -> Void);
         var vec3: h3d.Vector = new h3d.Vector(1.0, 1.0, 1.0, 1.0);
         this.spr.blendMode = h2d.BlendMode.Add;
-        var tw2: Tweenie = this.tw;
-        var var15: (Void -> Dynamic) = () -> vec3.w;
-        if (var15 == null) {
-            var16 = null;
-        } else {
-            var16 = () -> cast(var15(), Float);
-        }
-        var var17: ((Dynamic) -> Void) = (_setV) -> vec3.w = cast(_setV, Float);
-        var18 = var17;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var16, var18, null, 0.0, this.DEATH_FX_DISAPPEAR_TWEEN_DURATION * 1000.0);
-        var tween: Tween = _tween;
-        _tween.onUpdate = () -> {
-        if (this.outlineShader != null) {
-            this.outlineShader.color__.w = vec3.w;
-        }
-        return;
-    };
+        var tween = this.tw.create_(
+            function(): Dynamic { return vec3.w; },
+            function(value: Dynamic): Void { vec3.w = cast(value, Float); },
+            null, 0.0, null, this.DEATH_FX_DISAPPEAR_TWEEN_DURATION * 1000.0
+        );
+        tween.onUpdate = () -> {
+            if (this.outlineShader != null) {
+                this.outlineShader.color__.w = vec3.w;
+            }
+        };
         this.spr.color = vec3;
     }
 

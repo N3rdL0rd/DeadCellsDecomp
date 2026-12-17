@@ -27,9 +27,9 @@ class HoleGenerator {
         bounds.xMax = wid;
         bounds.yMax = hei;
         var npoints: Int = Std.int(wid * hei * density);
-        var points: Array<Dynamic> = tool.VoronoiExt.genPoints(rnd, Const.VORONOI_EPSILON, 0.0, 0.0, wid, hei, npoints);
+        var points = tool.VoronoiExt.genPoints(rnd, Const.VORONOI_EPSILON, 0.0, 0.0, wid, hei, npoints);
         try {
-            var diag: h2d.col.Voronoi.Diagram = voronoi.compute(untyped points, bounds);
+            var diag: h2d.col.Voronoi.Diagram = voronoi.compute(points, bounds);
             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);

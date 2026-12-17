@@ -544,7 +544,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         this.owner.pushScarf(1.5);
     }
 
-    public function shoot(bulletsOut: Array<Dynamic>): Void {
+    public function shoot(bulletsOut: Array<en.Bullet>): Void {
         var var46: Bool;
         var area: tool.Area;
         var owner3: en.Hero;

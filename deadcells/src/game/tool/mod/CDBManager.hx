@@ -29,14 +29,12 @@ class CDBManager {
     }
 
     public function getAlteredCDB(): String {
-        var filesContent: haxe.ds.StringMap<Dynamic> = null;
-        var fileTree: haxe.ds.StringMap<Array<Dynamic>> = null;
-        var jsonStr: String = hxd.Res.get_loader().loadCache("data.cdb", hxd.res.Resource).entry.getBytes().toString();
-        this.linesIgnored = ([] : Array<String>);
+        var jsonStr = hxd.Res.get_loader().loadCache("data.cdb", hxd.res.Resource).entry.getBytes().toString();
+        this.linesIgnored = [];
         if (this.originalPak.exists("data.cdb_")) {
             try {
-                filesContent = new haxe.ds.StringMap<Dynamic>();
-                fileTree = new haxe.ds.StringMap<Array<Dynamic>>();
+                var filesContent = new haxe.ds.StringMap<Dynamic>();
+                var fileTree = new haxe.ds.StringMap<Array<Dynamic>>();
                 this.expand(jsonStr, filesContent, fileTree);
                 this.parseOverloadedCDB(function(_subDirName: String, _entry: hxd.fmt.pak.FileSystem.PakEntry, _additionalData: String): Bool {
         filesContent.set(_subDirName + _entry.name, { content: _entry.getBytes().toString(), additionalData: _additionalData });

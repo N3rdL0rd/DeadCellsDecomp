@@ -566,11 +566,13 @@ class WreckingBall extends tool.Cooldown.Weapon {
 
     public function ownerIsInWreckingBallAnim(): Bool {
         var curAnim: String = this.owner.spr.groupName;
-        for (skillInf in this.wInfos.strikeChain) {
-            if (curAnim != skillInf.animId && curAnim != skillInf.props.altAnim) {
-                continue;
+        var chain = this.wInfos.strikeChain;
+        var i = 0;
+        while (i < chain.length) {
+            var skillInf = chain[i++];
+            if (curAnim == skillInf.animId || curAnim == skillInf.props.altAnim) {
+                return true;
             }
-            return true;
         }
         return false;
     }

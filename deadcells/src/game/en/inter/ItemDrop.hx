@@ -739,7 +739,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public override function init(): Void {
-        var var6: String = "";
+        var var6: String;
         super.init();
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
@@ -3425,11 +3425,12 @@ class ItemDrop extends en.Interactive {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var var11: Int = (this.dir * -1 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var11) {
-            this.onDirChange(var11);
+        var self = this;
+        var nextDir = (self.dir * -1 >= 0 ? 1 : -1);
+        if (self.onDirChange != null && self.dir != nextDir) {
+            self.onDirChange(nextDir);
         }
-        this.dir = var11;
+        self.dir = nextDir;
         this.dx *= -1.0;
         this.dx += this.dir * 0.2;
     }

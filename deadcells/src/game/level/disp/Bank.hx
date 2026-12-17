@@ -987,13 +987,8 @@ class Bank extends BiomeDisp {
     }
 
     public function checkWindowBorder(cx: Int, cy: Int): Bool {
-        var df: Int;
         var lmap2: LevelMap = this.lmap;
-        if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-            df = lmap2.decoGrid[cx + cy * lmap2.wid];
-        } else {
-            df = 0;
-        }
+        var df = cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0;
         if (df & 8 == 0 && df & 64 == 0 || df & 16 != 0 || df & 1024 != 0 || df & 131072 != 0 || df & 4096 != 0) {
             return false;
         }

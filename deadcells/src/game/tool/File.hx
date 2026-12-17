@@ -174,10 +174,7 @@ class File {
 
     public static function listFiles(): Array<String> {
         var a: Array<String> = [Options.FILE, Options.LEGACY_FILE];
-        var var15: Int = 0;
-        while (var15 < tool.Save.NUM_SLOTS) {
-            var i: Int = var15;
-            var15++;
+        for (i in 0...tool.Save.NUM_SLOTS) {
             a.push(tool.Save.fileName(i));
         }
         return a;

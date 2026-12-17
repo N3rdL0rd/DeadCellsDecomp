@@ -28,7 +28,7 @@ class Any extends hxd.res.Resource {
         return (cast this.loader.loadCache(this.entry.get_path(), hxd.res.Sound) : hxd.res.Sound);
     }
 
-    public function to(c: Class<Dynamic>): hxd.res.Resource {
+    public function to<T: hxd.res.Resource>(c: Class<T>): T {
         return this.loader.loadCache(this.entry.get_path(), c);
     }
 }

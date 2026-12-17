@@ -1077,7 +1077,8 @@ class DebugHud extends Pkg_libs_Process {
             var severity1: tool.log.Severity = severity.next();
             var text: h2d.Text = this.logsTexts.get(severity1);
             var count: Int = (cast logOutput.severityData.get(severity1) : { var count: Int; var textColor: Int; }).count;
-            var severityShort: String = ("" + Std.string(severity1)).substr(0, 3);
+            var severityName = "" + Std.string(severity1);
+            var severityShort = severityName.substr(0, 3);
             text.set_text('$severityShort : $count');
             if (count > 0) {
                 this.logsFlow.set_visible(true);
@@ -1096,9 +1097,9 @@ class DebugHud extends Pkg_libs_Process {
         var logsFlow2: h2d.Flow = this.logsFlow;
         logsFlow2.set_paddingLeft(10);
         logsFlow2.set_paddingRight(10);
-        var logsFlow3: h2d.Flow = this.logsFlow;
-        logsFlow3.set_paddingTop(5);
-        logsFlow3.set_paddingBottom(5);
+        logsFlow2 = this.logsFlow;
+        logsFlow2.set_paddingTop(5);
+        logsFlow2.set_paddingBottom(5);
         this.logsFlow.set_horizontalSpacing(25);
         this.logsFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.logsFlow.set_verticalAlign(h2d.FlowAlign.Middle);

@@ -22,14 +22,12 @@ class DookuCastleMapBuilder extends MapBuilder {
     }
 
     public override function buildMap(): LevelMap {
-        var viewportRectYMin: Int;
         var dat: LevelMap = super.buildMap();
         dat = this.buildBigRoomExtensionTransitions(dat);
-        var datWid: Int = dat.wid;
-        for (cx in 0...datWid) {
-            viewportRectYMin = dat.viewportRect.yMin;
-            for (cy in 0...viewportRectYMin) {
-                if (!(cx < 0 || cx >= dat.wid || cy < 0 || cy >= dat.hei || dat.collisions[cx + cy * dat.wid] & 1 != 0)) {
+        for (cx in 0...dat.wid) {
+            for (cy in 0...dat.viewportRect.yMin) {
+                var solid = cx < 0 || cx >= dat.wid || cy < 0 || cy >= dat.hei || dat.collisions[cx + cy * dat.wid] & 1 != 0;
+                if (!solid) {
                     dat.setCell(cx, cy, ColType.Invisible);
                 }
             }

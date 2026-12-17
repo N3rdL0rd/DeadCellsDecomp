@@ -52,41 +52,30 @@ class PopDamageSts extends PopDamage {
     }
 
     public override function doMovement(e: Entity, ad: tool.atk.AttackData): Void {
-        var var39: (Void -> Float);
-        var var19: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var dirSourceToTarget2: Int = ad.dirSourceToTarget();
         var var8: Float = 35 + Std.random(16);
         var var29: Int = dirSourceToTarget2 * Std.int(this.get_pixelScale() * var8);
         var random2: Int = Std.random(5);
         var var35: Int = Std.random(2) * 2 - 1;
-        var var38: Float = this.get_pixelScale() * random2 * var35;
-        var var17: (Void -> Dynamic) = () -> this.flow.x;
-        if (var17 == null) {
-            var39 = null;
-        } else {
-            var39 = () -> cast(var17(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Flow: h2d.Flow = this.flow;
-        arg0Flow.posChanged = true;
-        arg0Flow.x = cast(_setV, Float);
-    };
-        var19 = var18;
-        var var40: Int = Std.int(var38);
-        var var21: TType = TType.TEaseOut;
-        var _tween: Tween = tw2.create_(var39, var19, null, var29 + var40, var21, cast 120);
+        var drift: Float = random2 * var35;
+        var scaledDrift = this.get_pixelScale() * drift;
+        tw2.create_(function(): Dynamic { return this.flow.x; }, function(value: Dynamic): Void {
+            var flow = this.flow;
+            flow.posChanged = true;
+            flow.x = cast(value, Float);
+        }, null, var29 + Std.int(scaledDrift), TType.TEaseOut, (120 : Float));
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         this.dy -= this.dyFallOffSpeed * this.tmod;
         var flow2: h2d.Flow = this.flow;
-        var var7: Float = flow2.x + Std.int(this.get_pixelScale() * this.dx) * this.tmod;
+        var var7: Float = flow2.x + Std.int(this.dx * this.get_pixelScale()) * this.tmod;
         flow2.posChanged = true;
         flow2.x = var7;
         var flow3: h2d.Flow = this.flow;
-        var var29: Float = flow3.y - Std.int(this.get_pixelScale() * this.dy) * this.tmod;
+        var var29: Float = flow3.y - Std.int(this.dy * this.get_pixelScale()) * this.tmod;
         flow3.posChanged = true;
         flow3.y = var29;
     }

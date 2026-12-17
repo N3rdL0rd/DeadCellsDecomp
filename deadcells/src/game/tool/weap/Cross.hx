@@ -3,7 +3,7 @@ package tool.weap;
 
 class Cross extends tool.Cooldown.Weapon {
     public var throwHeight: Float;
-    public var putain: Array<Dynamic>;
+    public var putain: Array<hxd.res.Sound>;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
         var var11: String;
@@ -58,7 +58,8 @@ class Cross extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         if (this.owner.hasSkin(null, "Simon")) {
-            this.owner._level.lAudio.playEvent(this.putain[Std.random(this.putain.length - 1 + 1)], cast 1, null, null);
+            var lastSound = this.putain.length - 1;
+            this.owner._level.lAudio.playEvent(this.putain[Std.random(lastSound + 1)], cast 1, null, null);
         } else {
             this.owner.tryToPlayAtkSound(cast 1);
         }

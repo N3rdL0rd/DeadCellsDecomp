@@ -16,7 +16,10 @@ class GoldDigger extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.evolved && cast(this.itemInf.props.bonus, Float) < this.owner._level.game.data.money) {
+        if (!this.evolved && {
+            var gold: Float = this.owner._level.game.data.money;
+            cast(this.itemInf.props.bonus, Float) < gold;
+        }) {
             this.evolved = true;
             this.replaceItem();
             super.setCritFeedback(cast 99999);
@@ -339,18 +342,15 @@ class GoldDigger extends tool.Cooldown.Weapon {
     }
 
     public function drop(amount: Int, from: Entity): Void {
-        var var36: Int;
         var var23: Float = ((from.cy + from.yr) * 24.0 - from.hei * 0.5) / 24.0;
         var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGold(amount), this.owner._level, from.cx, Std.int(var23));
         droppedGold.dy = -(0.3 + Math.random() * 0.2);
         var var34: Float = -0.15 + Math.random() * 0.55;
         var owner2: en.Hero = this.owner;
-        if (from == null) {
-            var36 = owner2.dir;
-        } else {
-            var36 = ((from.cx + from.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-        }
-        droppedGold.dx = var34 * var36;
+        droppedGold.dx = var34 * (from == null ? owner2.dir : {
+            var ownerX = (owner2.cx + owner2.xr) * 24.0;
+            (from.cx + from.xr) * 24.0 < ownerX ? -1 : 1;
+        });
     }
 
     public function dropGold(goldAmount: Int, dropNumber: Int, from: Entity): Void {

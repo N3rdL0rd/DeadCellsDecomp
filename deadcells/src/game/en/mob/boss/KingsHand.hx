@@ -1844,7 +1844,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.xr = 0.8;
         }
         var playZone3: Platform = this.playZone;
-        if (playZone3.left + playZone3.wid - 1 - cast(padding, Int) < this.cx) {
+        cx2 = this.cx;
+        if (playZone3.left + playZone3.wid - 1 - cast(padding, Int) < cx2) {
             var playZone2: Platform = this.playZone;
             this.cx = playZone2.left + playZone2.wid - 1 - cast(padding, Int);
             this.xr = 0.2;

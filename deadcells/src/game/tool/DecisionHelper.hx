@@ -129,14 +129,8 @@ class DecisionHelper {
 
     public function getBest<T>(): T {
         var best: tool.DecisionHelper.DecisionElement = null;
-        var elementsCount2: Int = this.elementsCount;
-        for (i in 0...elementsCount2) {
-            if (!this.all[i].out) {
-                if (best != null) {
-                    if (best.score >= this.all[i].score) {
-                        continue;
-                    }
-                }
+        for (i in 0...this.elementsCount) {
+            if (!this.all[i].out && (best == null || this.all[i].score > best.score)) {
                 best = this.all[i];
             }
         }
@@ -200,8 +194,6 @@ class DecisionHelper {
     }
 
     public function initDecisionElements(items: Array<Dynamic>): Void {
-        var all2: Array<tool.DecisionHelper.DecisionElement>;
-        var decisionElement: tool.DecisionHelper.DecisionElement;
         this.elementsCount = items.length;
         var elementsCount2: Int = this.elementsCount;
         var var4: Array<tool.DecisionHelper.DecisionElement> = ([] : Array<tool.DecisionHelper.DecisionElement>);
@@ -209,11 +201,8 @@ class DecisionHelper {
             var4[elementsCount2 - 1] = cast null;
         }
         this.all = var4;
-        var elementsCount3: Int = this.elementsCount;
-        for (i in 0...elementsCount3) {
-            all2 = cast this.all;
-            decisionElement = new tool.DecisionHelper.DecisionElement(items[i]);
-            all2[i] = decisionElement;
+        for (i in 0...this.elementsCount) {
+            this.all[i] = new tool.DecisionHelper.DecisionElement(items[i]);
         }
     }
 }

@@ -366,14 +366,16 @@ class DebugPopUp extends Window {
         if (indexRightElement < 0) {
             return this.getFirstInteractive();
         }
-        var var13: WindowElement = this.elements[indexRightElement];
-        if (!var13.isInteractive) {
+        var element = this.elements[indexRightElement];
+        if (!element.isInteractive) {
             if (indexRightElement == 0) {
-                return this.getFirstInteractive();
+                element = this.getFirstInteractive();
+                return element;
             }
             indexRightElement--;
         }
-        return this.elements[indexRightElement];
+        element = this.elements[indexRightElement];
+        return element;
     }
 
     public function getRightInteractive(cur: WindowElement): WindowElement {
@@ -381,14 +383,16 @@ class DebugPopUp extends Window {
         if (this.elements.length - 1 < indexRightElement) {
             return this.getLastInteractive();
         }
-        var var16: WindowElement = this.elements[indexRightElement];
-        if (!var16.isInteractive) {
+        var element = this.elements[indexRightElement];
+        if (!element.isInteractive) {
             if (indexRightElement == this.elements.length - 1) {
-                return this.getLastInteractive();
+                element = this.getLastInteractive();
+                return element;
             }
             indexRightElement++;
         }
-        return this.elements[indexRightElement];
+        element = this.elements[indexRightElement];
+        return element;
     }
 
     public override function postUpdate(): Void {

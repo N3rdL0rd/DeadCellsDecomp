@@ -27,22 +27,14 @@ class DookuBFireBall extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var var18: (Void -> Float);
-        var var20: ((Float) -> Void);
         super.initGfx();
         super.initSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku), "dookuMiniFireBall", 0.5, 0.5, null, true, null, null);
         this.spr.get_anim().play("dookuMiniFireBall", null, null).loop(null);
-        var tw2: Tweenie = this.tw;
-        var var17: (Void -> Dynamic) = () -> this.tweenVal;
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = () -> cast(var17(), Float);
-        }
-        var var19: ((Dynamic) -> Void) = (_setV) -> this.tweenVal = cast(_setV, Float);
-        var20 = var19;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, 0.6, 1.0, 70.0);
-        this.btween = _tween;
+        this.btween = this.tw.create_(
+            function(): Dynamic { return this.tweenVal; },
+            function(value: Dynamic): Void { this.tweenVal = cast(value, Float); },
+            0.6, 1.0, null, 70.0
+        );
         super.disableOutline();
     }
 

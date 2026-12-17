@@ -785,19 +785,10 @@ class Door extends en.Interactive {
     }
 
     public function close(delayMs: Int = 400): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         this.openFactor = 0.0;
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-        var10 = var9;
-        var _tween: Tween = tw2.create_(var8, var10, null, this.openFactor, TType.TLinear, (delayMs : Float));
+        this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(value: Dynamic): Void {
+            this.fxOpenFactor = cast(value, Float);
+        }, null, this.openFactor, TType.TLinear, (delayMs : Float));
         this.set_closed(true);
         var var21: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 30318);
         this.bumpOutOfTheDoor(var21);
@@ -809,13 +800,14 @@ class Door extends en.Interactive {
         this.bumpOutOfTheDoor(var38);
     }
 
-    public function bumpOutOfTheDoor(all: Array<Dynamic>): Void {
-        var chei: Int = Std.int(this.hei / 24.0);
-        for (e in (cast all : Array<Entity>)) {
-            if (e.cx == this.cx && e.cy >= this.cy - chei && this.cy >= e.cy) {
-                e.cx += e.dir;
-                e.xr = (e.dir == 1 ? 0.1 : 0.9);
+    public function bumpOutOfTheDoor(all: Array<Entity>): Void {
+        var chei = Std.int(this.hei / 24.0);
+        for (e in all) {
+            if (e.cx != this.cx || e.cy < this.cy - chei || this.cy < e.cy) {
+                continue;
             }
+            e.cx += e.dir;
+            e.xr = e.dir == 1 ? 0.1 : 0.9;
         }
     }
 

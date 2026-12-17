@@ -46,15 +46,13 @@ class CollectorDoorSign extends en.Interactive {
     }
 
     public override function init(): Void {
-        var var16: Int;
         super.init();
-        var var8: en.inter.door.TriggeredDoor = (pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<Dynamic>)[0];
-        if (var8 == null) {
-            var16 = this.dir;
-        } else {
-            var16 = ((var8.cx + var8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var27: Int = (var16 >= 0 ? 1 : -1);
+        var door = (pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)[0];
+        var direction = if (door == null) this.dir else {
+            var x = (this.cx + this.xr) * 24.0;
+            (door.cx + door.xr) * 24.0 < x ? -1 : 1;
+        };
+        var var27 = direction >= 0 ? 1 : -1;
         if (this.onDirChange != null && this.dir != var27) {
             this.onDirChange(var27);
         }

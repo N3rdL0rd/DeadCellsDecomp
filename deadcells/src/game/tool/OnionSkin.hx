@@ -27,8 +27,6 @@ class OnionSkin extends h2d.Bitmap {
     }
 
     public static function alloc(level_: pr.Level, n: Int): Void {
-        var level_OnionSkins: Array<tool.OnionSkin>;
-        var onionSkin: tool.OnionSkin;
         if (level_.onionSkins != null) {
             for (e in level_.onionSkins) {
                 e.dispose();
@@ -40,9 +38,7 @@ class OnionSkin extends h2d.Bitmap {
         }
         level_.onionSkins = var17;
         for (i in 0...n) {
-            level_OnionSkins = cast level_.onionSkins;
-            onionSkin = new tool.OnionSkin(level_);
-            level_OnionSkins[i] = onionSkin;
+            level_.onionSkins[i] = new tool.OnionSkin(level_);
         }
     }
 

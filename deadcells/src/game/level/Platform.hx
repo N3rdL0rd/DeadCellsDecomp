@@ -79,21 +79,19 @@ class Platform {
     }
 
     public function addOccupation(globalCx: Int, dist: Null<Int> = 1): Void {
-        var var9: Int;
         if (globalCx < this.left || this.left + this.wid - 1 < globalCx) {
             return;
         }
         if (this.occupations == null) {
             this.occupations = new haxe.ds.IntMap<Dynamic>();
         }
-        var var23: Int = cast(dist, Int) + 1;
-        for (i in -cast(dist, Int)...var23) {
-            var9 = globalCx + i;
-            if (globalCx + i >= this.left && this.left + this.wid - 1 >= globalCx + i) {
-                if (this.occupations == null || !this.occupations.exists(var9 - this.left)) {
+        for (i in -cast(dist, Int)...(cast(dist, Int) + 1)) {
+            var cx = globalCx + i;
+            if (cx >= this.left && this.left + this.wid - 1 >= cx) {
+                if (this.occupations == null || !this.occupations.exists(cx - this.left)) {
                     this.occupiedCount++;
                 }
-                this.occupations.set(var9 - this.left, true);
+                this.occupations.set(cx - this.left, true);
             }
         }
     }

@@ -145,7 +145,7 @@ class PreciseBow extends tool.weap.BaseBow {
         }
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var c: Null<Int>;
         var var101: Bool;
         var var23: en.BulletTail;

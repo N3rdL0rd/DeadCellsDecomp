@@ -183,18 +183,14 @@ class ModManager {
     }
 
     public function needReload(modIds: Array<haxe.Int64>): Bool {
-        var modStateId: Dynamic;
         for (modState in this.modStates) {
-            modStateId = (modState.item.id : UID).getInt64();
+            var modStateId = (modState.item.id : UID).getInt64();
             for (modId in modIds) {
-                if (!(modId.high != modStateId.high)) {
-                    if (modId.low != modStateId.low) {
-                        continue;
-                    }
-                    if (!modState.activated) {
-                        return true;
-                    }
-                    break;
+                if (modId != modStateId) {
+                    continue;
+                }
+                if (!modState.activated) {
+                    return true;
                 }
             }
         }
@@ -220,16 +216,11 @@ class ModManager {
     }
 
     public function findMod(_modID: haxe.Int64): tool.mod.ModManager.ModState {
-        var int64: Dynamic;
         var modState: tool.mod.ModManager.ModState = null;
         var i: Int = 0;
-        while (modState == null) {
-            if (i >= this.modStates.length) {
-                break;
-            }
-            int64 = (this.modStates[i].item.id : UID).getInt64();
-            var high2: Int = int64.high;
-            if (int64.high == _modID.high && int64.low == _modID.low) {
+        while (modState == null && i < this.modStates.length) {
+            var int64 = (this.modStates[i].item.id : UID).getInt64();
+            if (int64 == _modID) {
                 modState = this.modStates[i];
             }
             i++;
@@ -288,15 +279,11 @@ class ModState {
     }
 
     public function isCompatibleWith(_modIDs: Array<haxe.Int64>): Bool {
-        var int64: Dynamic;
-        var otherModState: tool.mod.ModManager.ModState;
         for (modID in _modIDs) {
-            int64 = (this.item.id : UID).getInt64();
-            if (modID.high == int64.high && modID.low == int64.low) {
+            if (modID == (this.item.id : UID).getInt64()) {
                 return true;
             }
-            otherModState = tool.mod.ModManager.instance.findMod(modID);
-            if (!this.isCompatibleWithMod(otherModState)) {
+            if (!this.isCompatibleWithMod(tool.mod.ModManager.instance.findMod(modID))) {
                 return false;
             }
         }

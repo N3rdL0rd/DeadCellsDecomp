@@ -309,11 +309,10 @@ class HeroActiveSkill implements hxbit.Serializable {
         schema.fieldsNames.push("entities");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("en.Active") : Dynamic)));
         schema.fieldsNames.push("timers");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var8[0] = cast { name: "chargeF", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[1] = cast { name: "coolDownF", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([
+            { name: "chargeF", opt: false, type: hxbit.PropTypeDesc.PFloat },
+            { name: "coolDownF", opt: false, type: hxbit.PropTypeDesc.PFloat },
+        ]));
         schema.isFinal = hxbit.Serializer.isClassFinal(tool.hero.HeroActiveSkillsManager.HeroActiveSkill.__clid);
         return schema;
     }

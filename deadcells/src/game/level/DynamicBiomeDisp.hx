@@ -484,11 +484,12 @@ class DynamicBiomeDisp extends BiomeDisp {
     }
 
     public function readOrCacheLightConf(lightKind: String, biomeKind: String): { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } {
-        if (this.cachedLightConfs.get(biomeKind) == null) {
-            var stringMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-            this.cachedLightConfs.set(biomeKind, stringMap);
+        var biomeConfs: haxe.Constraints.IMap<Dynamic, Dynamic> = this.cachedLightConfs.get(biomeKind);
+        if (biomeConfs == null) {
+            this.cachedLightConfs.set(biomeKind, new haxe.ds.StringMap<Dynamic>());
         }
-        if ((cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind) == null) {
+        var conf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind);
+        if (conf == null) {
             (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).set(lightKind, DynamicBiomeDisp.readLightConf(lightKind, biomeKind));
         }
         return (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind);

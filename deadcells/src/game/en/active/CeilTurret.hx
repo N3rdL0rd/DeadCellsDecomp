@@ -345,22 +345,19 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function getAttackTarget(): Entity {
-        var t: tool.TargetHelper;
-        if (this.snapped || this.floating) {
-            if (this.affects[37].length <= 0) {
-                t = this._team.get_targetHelper().init(this);
-                t.filterByDeltaCells(this.activeCells);
-                t.filterBySight(null, false, null);
-                t.filterInCollisions();
-                t.filterUntargetables();
-                t.filterByClass(en.Mob);
-                t.importantMob(3.0);
-                t.weaks(2.5);
-                t.wounded(0.5);
-                return t.getBest();
-            }
+        if ((this.snapped || this.floating) && this.affects[37].length > 0) {
+            return null;
         }
-        return null;
+        var t = this._team.get_targetHelper().init(this);
+        t.filterByDeltaCells(this.activeCells);
+        t.filterBySight(null, false, null);
+        t.filterInCollisions();
+        t.filterUntargetables();
+        t.filterByClass(en.Mob);
+        t.importantMob(3.0);
+        t.weaks(2.5);
+        t.wounded(0.5);
+        return t.getBest();
     }
 
     public override function shoot(e: Entity): Void {

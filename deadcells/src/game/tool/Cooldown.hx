@@ -3900,7 +3900,7 @@ class TwitchVote implements hxbit.Serializable {
         }
         this.descFlow.removeChildren();
         if (this.desc != null) {
-            this.descText = new Text(this.descFlow, null, null, 1.0, null, null);
+            this.descText = new Text(this.descFlow);
             this.descText.set_text(this.desc);
             this.descText.set_textColor(16763904);
         }
@@ -4410,7 +4410,9 @@ class TwitchVote implements hxbit.Serializable {
         } else {
             var8 = () -> cast(var7(), Float);
         }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.window.alpha = cast(_setV, Float);
+        var var9: ((Dynamic) -> Void) = function(_setV):Void {
+            this.window.alpha = cast(_setV, Float);
+        };
         var10 = var9;
         var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, null, 0.0, 300.0);
         _tween.onEnd = this.destroy;
@@ -9748,7 +9750,10 @@ class Weapon {
     }
 
     public function isPlayingAttackAnim(): Bool {
-        for (e in this.wInfos.strikeChain) {
+        var strikes = this.wInfos.strikeChain;
+        var i = 0;
+        while (i < strikes.length) {
+            var e = strikes[i++];
             if (this.owner.spr.groupName == e.animId) {
                 return true;
             }

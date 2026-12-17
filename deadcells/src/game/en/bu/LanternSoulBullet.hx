@@ -58,22 +58,9 @@ class LanternSoulBullet extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var17: Float;
         super.postUpdate();
         this.soul.set_easeSpritePos(false);
-        var soul2: en.SmallSoul = this.soul;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
-        if (this.spr != null) {
-            var17 = this.spr.y;
-        } else {
-            var17 = (this.cy + this.yr) * 24.0;
-        }
-        soul2.setPosPixel(var4, var17);
+        this.soul.setPosPixel((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
         this.soul.set_easeSpritePos(true);
     }
 

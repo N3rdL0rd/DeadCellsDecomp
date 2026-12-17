@@ -15,7 +15,7 @@ class MagicBow extends tool.weap.BaseBow {
         super(o, i);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var arrowsToShoot: Float;
         var pivot2: SpritePivot;
         var var58: LibGroup;

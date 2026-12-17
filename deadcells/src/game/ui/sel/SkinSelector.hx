@@ -292,11 +292,9 @@ class SkinSelector extends GridSelector {
         }
         if (var10 < 0) {
             if (heroHeadSkin != "BaseFlame") {
-                var25 = this.skins[i];
-            } else {
-                return false;
+                return this.skins[i].onlyDefaultHead;
             }
-            return var25.onlyDefaultHead;
+            return false;
         }
         return true;
     }
@@ -4103,10 +4101,12 @@ class SkinSelector extends GridSelector {
         } else {
             curSkin = this.skins[super.getEntryAt(this.curX, this.curY).i];
         }
-        if (pr.Game.ME.user.itemMeta.hasUnlockedItem(curSkin.id) && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
+        if (pr.Game.ME.user.itemMeta.hasUnlockedItem(curSkin.id)) {
+            if (this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
+                return;
+            }
             this.userSkin = curSkin.id;
             super.onValidate();
-            return;
         }
     }
 

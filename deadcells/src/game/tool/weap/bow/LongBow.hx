@@ -12,12 +12,12 @@ class LongBow extends tool.weap.BaseBow {
         super(o, i);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var32: LibGroup;
         var var92: LibGroup;
         var var37: FrameData;
-        super.shoot(cast bulletsOut);
+        super.shoot(bulletsOut);
         var ang: Float = super.getBowTargetAng(cast 11, null, false);
         var owner2: en.Hero = this.owner;
         var createFromHeroWeapon2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);

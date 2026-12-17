@@ -12,12 +12,12 @@ class InfiniteBow extends tool.weap.BaseBow {
         super(o, i);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var94: LibGroup;
         var var96: LibGroup;
         var var99: FrameData;
-        super.shoot(cast bulletsOut);
+        super.shoot(bulletsOut);
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);

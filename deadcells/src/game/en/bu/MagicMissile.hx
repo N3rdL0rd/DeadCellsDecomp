@@ -129,22 +129,10 @@ class MagicMissile extends en.Bullet {
     }
 
     public override function playBlockSound(): Void {
-        var var11: Float;
-        var var24: Float;
         if (this.hasSound) {
             var lAudio2: LevelAudio = this._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound);
-            if (this.spr != null) {
-                var11 = this.spr.x;
-            } else {
-                var11 = (this.cx + this.xr) * 24.0;
-            }
-            if (this.spr != null) {
-                var24 = this.spr.y;
-            } else {
-                var24 = (this.cy + this.yr) * 24.0;
-            }
-            lAudio2.playEventAt(loadCache2, var11, var24, null, null, null);
+            var loader = hxd.Res.get_loader();
+            lAudio2.playEventAt((cast loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
         }
     }
 

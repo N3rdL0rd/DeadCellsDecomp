@@ -13,20 +13,15 @@ class StiltVillageMapBuilder extends MapBuilder {
         super(user, infos, seed, genMapData, rnd);
     }
 
-    public override function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Dynamic>): Void {
-        var markerHeight: Int;
-        var markerWidth: Int;
-        var cx: Int;
-        var cy: Int;
-        super.fillRoomCollisions(rn, dat, cast inRoomCells);
+    public override function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Bool>): Void {
+
+        super.fillRoomCollisions(rn, dat, inRoomCells);
         for (marker in rn.template.markers) {
             if (marker.kind == "BreakableOneWay") {
-                markerHeight = marker.height;
-                for (ty in 0...markerHeight) {
-                    markerWidth = marker.width;
-                    for (tx in 0...markerWidth) {
-                        cx = rn.x + marker.cx + tx;
-                        cy = rn.y + marker.cy + ty;
+                for (ty in 0...marker.height) {
+                    for (tx in 0...marker.width) {
+                        var cx = rn.x + marker.cx + tx;
+                        var cy = rn.y + marker.cy + ty;
                         if (dat.collisions[cx + cy * dat.wid] == CollisionData.fromColType(ColType.Empty)) {
                             dat.setCell(cx, cy, ColType.OneWay);
                         }

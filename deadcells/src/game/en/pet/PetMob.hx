@@ -1213,7 +1213,8 @@ class PetMob extends en.Mob {
     }
 
     public function playIdleAnim(): Void {
-        if (this.spr != null && this.spr.get_anim() != null && this.spr.lib.groups.get("idle") != null) {
+        var hasIdle = this.spr != null && this.spr.get_anim() != null && this.spr.lib.groups.get("idle") != null;
+        if (hasIdle) {
             this.spr.get_anim().play("idle", null, null).setPlayRatio(0.0);
         }
     }

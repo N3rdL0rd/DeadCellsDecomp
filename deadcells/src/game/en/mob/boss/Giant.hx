@@ -3064,7 +3064,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (s.get_colorMatrix() == null) {
             s.set_colorMatrix(h3d.Matrix.I());
         }
-        var blinkPow: Array<Null<Float>> = [pow_];
+        var powers = new hl.NativeArray<Null<Float>>(1);
+        powers[0] = pow_;
+        var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
             return blinkPow[0];
         }, function(_setV: Dynamic): Void {
@@ -4022,7 +4024,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         super.onDie();
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio = Audio.ME;
+        var loader = hxd.Res.get_loader();
+        audio.playUIEvent(loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound), null);
         for (hand in this.hands) {
             hand.kill();
         }
@@ -4037,13 +4041,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
-            var var32: User;
-            if (this._level == null) {
-                var32 = null;
-                } else {
-                var32 = this._level.game.user;
-            }
-            var32.story.counters.set("giantKilled", 1);
+            var game = this._level == null ? null : this._level.game;
+            game.user.story.counters.set("giantKilled", 1);
             super.giveAchievements();
         }
         this._level.game.hero.noDamageDuringBossBattle = null;

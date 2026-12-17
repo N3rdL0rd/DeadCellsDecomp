@@ -51,10 +51,8 @@ class ErrorHandler {
                     return { s: tool.ErrorHandler.stackItemToObj(s1), file: file, line: line };
                 }
                 switch (s1) {
-                    case Method(enumParam27, enumParam26):
-                        meth = enumParam26;
-                        cname = enumParam27;
-                        return { cname: enumParam27, method: enumParam26, file: file, line: line };
+                    case Method(cname, meth):
+                        return { cname: cname, method: meth, file: file, line: line };
                     default:
                         return { s: tool.ErrorHandler.stackItemToObj(s1), file: file, line: line };
                 }
@@ -453,11 +451,9 @@ class ErrorHandler {
     }
 
     public static function addSave<T:{ var saveBytes64: String; }>(obj: T): Void {
-        var bytes: haxe.io.Bytes = cast null;
         try {
-            var exists2: Bool = tool.File.exists(tool.Save.fileName(null));
-            if (exists2) {
-                bytes = tool.File.getBytes(tool.Save.fileName(null));
+            if (tool.File.exists(tool.Save.fileName(null))) {
+                var bytes = tool.File.getBytes(tool.Save.fileName(null));
                 obj.saveBytes64 = haxe.crypto.Base64.encode(bytes);
             }
         } catch (var1:Dynamic) {
@@ -492,13 +488,10 @@ class ErrorHandler {
     }
 
     public static function reportError(e: Dynamic, inclSave: Bool = false, isException: Bool = true): Void {
-        var obj: Dynamic = null;
-        var var10: Dynamic = null;
-        try {
-            obj = tool.ErrorHandler.prepareErrorReportObj(e, inclSave, isException);
-        } catch (var6:Dynamic) {
-            var10 = null;
-            obj = null;
+        var obj: Dynamic = try {
+            tool.ErrorHandler.prepareErrorReportObj(e, inclSave, isException);
+        } catch (_:Dynamic) {
+            null;
         }
         try {
             if (obj == null) {

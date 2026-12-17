@@ -26,22 +26,15 @@ class MoneyShooter extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.hasEnoughGold) {
-            var heroGold: Int = this.get_heroGold();
-            if (cast(this.get_minGold(), Int) < heroGold) {
-                this.hasEnoughGold = true;
-                super.setCritFeedback(cast 99999);
-            } else {
-                if (this.hasEnoughGold && this.get_heroGold() < cast(this.get_minGold(), Int)) {
-                    this.hasEnoughGold = false;
-                    super.stopCritFeedback();
-                }
-            }
-        } else {
-            if (this.hasEnoughGold && this.get_heroGold() < cast(this.get_minGold(), Int)) {
-                this.hasEnoughGold = false;
-                super.stopCritFeedback();
-            }
+        if (!this.hasEnoughGold && {
+            var heroGold = this.get_heroGold();
+            cast(this.get_minGold(), Int) < heroGold;
+        }) {
+            this.hasEnoughGold = true;
+            super.setCritFeedback(cast 99999);
+        } else if (this.hasEnoughGold && this.get_heroGold() < cast(this.get_minGold(), Int)) {
+            this.hasEnoughGold = false;
+            super.stopCritFeedback();
         }
     }
 

@@ -69,12 +69,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
             l2.x = var16;
             l2.posChanged = true;
             l2.y = shootY;
-            var l3: PointLight = this.l;
-            var shaderIntensity__: Float = l3.shader.intensity__;
-            var var23: Float = 2.0 + Math.random();
-            var shader2: Pkg_shader_PointLight = l3.shader;
-            var var26: Float = (var23 - this.l.shader.intensity__) * 0.2;
-            shader2.intensity__ = shaderIntensity__ + var26;
+            this.l.shader.intensity__ += (2.0 + Math.random() - this.l.shader.intensity__) * 0.2;
         } else {
             var lShader: Pkg_shader_PointLight = this.l.shader;
             lShader.intensity__ *= 0.9;

@@ -128,8 +128,8 @@ class QueenRapier extends tool.Cooldown.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         tool.atk.AttackUtils.hit(atk, e);
         var angle: Float = this.getStrikeAngle(super.get_cycle());
-        var var15: (Void -> Void) = () -> __anon_36242(__ClosureCtx_23041.Ctx(this.queenStrike, e, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, angle));
-        this.owner.delayer.addS(null, var15, cast(this.itemInf.props.duration, Float));
+        var strike = this.queenStrike.bind(e, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, angle);
+        this.owner.delayer.addS(null, strike, cast(this.itemInf.props.duration, Float));
     }
 
     public override function onLevelChanged(lvl: pr.Level): Void {

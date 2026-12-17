@@ -301,12 +301,11 @@ class EndScoreMode extends Process {
 
     public function growTotalScore(scoreAdded: Int): Void {
         var nt: Int = this.totalScore + scoreAdded;
-        var tw2: Tweenie = this.tw;
-        var getter = () -> this.totalScore;
-        var _tween: Tween = Tweenie.inlineL357(tw2, getter, (_setV) -> this.totalScore = cast(_setV, Int), null, nt, 200.0);
-        var t: Tween = _tween;
-        _tween.onUpdate = () -> this.stepTotal.v.set_text(Lang.t.untranslated(this.totalScore));
-        _tween.end(() -> this.cm.signal("growScore"));
+        var tween = this.tw.create_(() -> this.totalScore, value -> this.totalScore = cast(value, Int), null, nt, null, 200.0);
+        tween.onUpdate = function(): Void {
+            this.stepTotal.v.set_text(Lang.t.untranslated(this.totalScore));
+        };
+        tween.end(() -> this.cm.signal("growScore"));
     }
 
     public function addStep(desc: String, v: String, textBig: Bool = false): { var flow: h2d.Flow; var v: Text; } {

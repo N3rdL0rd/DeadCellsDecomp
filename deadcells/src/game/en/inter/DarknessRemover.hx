@@ -397,8 +397,12 @@ class DarknessRemover extends en.Interactive {
         var var22: Int = particuleColor >> 8 & 255;
         var var23: Int = particuleColor & 255;
         var var6: { var b: Int; var g: Int; var r: Int; } = Color.WHITE;
-        var var25: Float = (0.2 < 0.0 ? 0.0 : (1.0 < 0.2 ? 1.0 : 0.2));
-        return Std.int(var19 + (var6.r - var19) * var25) << 16 | Std.int(var22 + (var6.g - var22) * var25) << 8 | Std.int(var23 + (var6.b - var23) * var25);
+        var ratio = 0.2;
+        ratio = if (ratio < 0.0) 0.0 else if (1.0 < ratio) 1.0 else ratio;
+        var r = Std.int(var19 + (var6.r - var19) * ratio);
+        var g = Std.int(var22 + (var6.g - var22) * ratio);
+        var b = Std.int(var23 + (var6.b - var23) * ratio);
+        return r << 16 | g << 8 | b;
     }
 
     public override function postUpdate(): Void {

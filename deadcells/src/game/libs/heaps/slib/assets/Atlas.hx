@@ -26,14 +26,11 @@ class Atlas {
         }
         var propertiesMap: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
         if (properties != null) {
-            var propertiesLength: Int = properties.length;
-            var i: Int = 0;
-            while (i < propertiesLength) {
+            for (i in 0...properties.length) {
                 propertiesMap.set(properties[i], properties.length - 1 - i);
-                i++;
             }
         }
-        var atlas: hxd.res.Atlas = cast hxd.Res.load(atlasPath).to(hxd.res.Atlas);
+        var atlas = hxd.Res.load(atlasPath).to(hxd.res.Atlas);
         var lib: SpriteLib = Atlas.convertToSlib(atlas, notZeroMap, propertiesMap, atlasPath);
         return lib;
     }

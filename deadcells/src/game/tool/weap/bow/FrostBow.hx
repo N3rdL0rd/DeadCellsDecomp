@@ -29,12 +29,12 @@ class FrostBow extends tool.weap.BaseBow {
         bSpr.scaleY *= -1.0;
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var31: LibGroup;
         var var94: LibGroup;
         var var36: FrameData;
-        super.shoot(cast bulletsOut);
+        super.shoot(bulletsOut);
         var c: Int = 8747717;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);

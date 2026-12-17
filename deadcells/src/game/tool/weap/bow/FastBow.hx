@@ -24,7 +24,7 @@ class FastBow extends tool.weap.BaseBow {
         play2.setPlayRatio(0.5).stopOnLastFrame();
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var35: LibGroup;
         var var110: LibGroup;

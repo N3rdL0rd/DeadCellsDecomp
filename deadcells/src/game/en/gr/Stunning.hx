@@ -21,22 +21,8 @@ class Stunning extends en.gr.GrenadeSkill {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var22: Float;
         super.postUpdate();
-        var fx2: Fx = this._level.fx;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
-        var var19: Float = var4 + this.radius * this.dir * 0.8;
-        if (this.spr != null) {
-            var22 = this.spr.y;
-        } else {
-            var22 = (this.cy + this.yr) * 24.0;
-        }
-        fx2.sparkBomb(var19, var22 - this.hei * 0.8, 16769471);
+        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir * 0.8, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei * 0.8, 16769471);
     }
 
     public override function getCLID(): Int {

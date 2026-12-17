@@ -17,12 +17,12 @@ class CloseCombatBow extends tool.weap.BaseBow {
         this.startAnimRatio = 0.4;
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var32: LibGroup;
         var var89: LibGroup;
         var var37: FrameData;
-        super.shoot(cast bulletsOut);
+        super.shoot(bulletsOut);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
         var var56: Null<Float> = 1.2;

@@ -4486,7 +4486,9 @@ class Collector extends en.mob.Boss {
     }
 
     public function endPopSpikeBall(): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/portal_depop.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio = Audio.ME;
+        var loader = hxd.Res.get_loader();
+        audio.playUIEvent(loader.loadCache("sfx/inter/portal_depop.wav", hxd.res.Sound));
         if (this.ringPortal != null && this._level != null && this._level.fx != null) {
             this._level.fx.collectorPortalClose(this.ringPortal.x, this.ringPortal.y, 14849133);
         }
@@ -5445,7 +5447,7 @@ class Collector extends en.mob.Boss {
 
     public function canSwitchPhase(): Bool {
         var var23: Bool;
-        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 17578) : Array<Dynamic>).length;
+        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 17578) : Array<Entity>).length;
         if (length2 > 0) {
             return false;
         }
@@ -6107,23 +6109,18 @@ class Collector extends en.mob.Boss {
         var var11: LevelMap;
         var var22: LevelMap;
         var x: Null<Int> = this.rseed.arrayPick((cast this.cxsBomb : Array<Dynamic>));
-        if (this._level == null) {
-            var9 = null;
-        } else {
+        new en.mob.boss.collector.CollectorBomb(this, {
             if (this._level == null) {
-                var11 = null;
+                var9 = null;
             } else {
-                var11 = this._level.map;
+                var11 = this._level == null ? null : this._level.map;
+                var9 = var11.getRoomAt(this.cx, this.cy);
             }
-            var9 = var11.getRoomAt(this.cx, this.cy);
-        }
-        var var20: Int = var9.x + cast(x, Int);
-        if (this._level == null) {
-            var22 = null;
-        } else {
-            var22 = this._level.map;
-        }
-        (new en.mob.boss.collector.CollectorBomb(this, var20, var22.getCeilY(cast(x, Int), this.cyBomb, null, null))).init();
+            var9.x + cast(x, Int);
+        }, {
+            var22 = this._level == null ? null : this._level.map;
+            var22.getCeilY(cast(x, Int), this.cyBomb);
+        }).init();
     }
 
     public function mobsAreDead(): Bool {

@@ -22,15 +22,12 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     }
 
     public function getObjectFromTile(tile: h2d.Tile): HSpriteBatch {
-        var objectsByTextureId2: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var textureId: Int = tile.innerTex.id;
-        if ((cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).exists(textureId)) {
-            objectsByTextureId2 = this.objectsByTextureId;
-        } else {
-            tool.log.LogUtils.logError("No object found with texture name " + tile.innerTex.name, cast { fileName: "libs/heaps/MultiTileObject.hx", lineNumber: 33, className: "libs.heaps.MultiTileObject", methodName: "getObjectFromTile" });
-            return null;
+        var textureId = tile.innerTex.id;
+        if ((cast this.objectsByTextureId : haxe.Constraints.IMap<Int, Dynamic>).exists(textureId)) {
+            return (cast this.objectsByTextureId : haxe.Constraints.IMap<Int, Dynamic>).get(textureId);
         }
-        return objectsByTextureId2.get(textureId);
+        tool.log.LogUtils.logError("No object found with texture name " + tile.innerTex.name, cast { fileName: "libs/heaps/MultiTileObject.hx", lineNumber: 33, className: "libs.heaps.MultiTileObject", methodName: "getObjectFromTile" });
+        return null;
     }
 
     public function remove(): Void {
@@ -93,15 +90,12 @@ class MultiTileObject_h2d_TileGroup {
     }
 
     public function getObjectFromTile(tile: h2d.Tile): h2d.TileGroup {
-        var objectsByTextureId2: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var textureId: Int = tile.innerTex.id;
-        if ((cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).exists(textureId)) {
-            objectsByTextureId2 = this.objectsByTextureId;
-        } else {
-            tool.log.LogUtils.logError("No object found with texture name " + tile.innerTex.name, cast { fileName: "libs/heaps/MultiTileObject.hx", lineNumber: 33, className: "libs.heaps.MultiTileObject", methodName: "getObjectFromTile" });
-            return null;
+        var textureId = tile.innerTex.id;
+        if ((cast this.objectsByTextureId : haxe.Constraints.IMap<Int, Dynamic>).exists(textureId)) {
+            return (cast this.objectsByTextureId : haxe.Constraints.IMap<Int, Dynamic>).get(textureId);
         }
-        return objectsByTextureId2.get(textureId);
+        tool.log.LogUtils.logError("No object found with texture name " + tile.innerTex.name, cast { fileName: "libs/heaps/MultiTileObject.hx", lineNumber: 33, className: "libs.heaps.MultiTileObject", methodName: "getObjectFromTile" });
+        return null;
     }
 
     public function addShader(shader_: hxsl.Shader): Void {

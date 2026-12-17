@@ -21,19 +21,13 @@ class BossSign extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var t: String = "";
         super.initGfx();
-        var var2: Int = Type.enumIndex(this.direction);
-        switch (var2) {
-            case 0:
-                t = "dailyRunBossUp";
-            case 1:
-                t = "dailyRunBossDown";
-            case 2:
-                t = "dailyRunBossLeft";
-            case 3:
-                t = "dailyRunBossRight";
-        }
+        var t = switch (this.direction) {
+            case Up: "dailyRunBossUp";
+            case Down: "dailyRunBossDown";
+            case Left: "dailyRunBossLeft";
+            case Right: "dailyRunBossRight";
+        };
         super.initSprite(Assets.gameElements, t, 0.5, 0.5, null, null, null, null);
         this.spr.blendMode = h2d.BlendMode.Add;
     }

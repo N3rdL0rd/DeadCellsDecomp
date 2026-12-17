@@ -1674,7 +1674,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     r = 1.0;
                 } else {
                     var17 = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
-                    r = (var17 < 0.0 ? 0.0 : (var17 > 1.0 ? 1.0 : var17));
+                    r = var17 < 0.0 ? 0.0 : (1.0 < var17 ? 1.0 : var17);
                 }
             }
             this.tick(r);

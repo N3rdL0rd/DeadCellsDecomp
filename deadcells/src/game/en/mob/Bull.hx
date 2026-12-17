@@ -342,19 +342,17 @@ class Bull extends en.Mob {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (this.cd.fastCheck.exists(134217728) && this.currentTarget == null && e._targetable && e.isOpponent(this)) {
-            var h: en.Hero = (cast e : en.Hero);
-            if (h != null) {
-                if (h.affects[3].length > 0) {
-                    return;
-                }
-            }
-            this.currentTarget = e;
-            var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.infCharge.power, null);
-            ad.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_27651(__ClosureCtx_12637.Ctx(ad, this), __lam0, __lam1);
-            tool.atk.AttackUtils.hit(ad, this.currentTarget);
+        if (!this.cd.fastCheck.exists(134217728) || this.currentTarget != null || !e._targetable || !e.isOpponent(this)) {
             return;
         }
+        var h: en.Hero = cast e;
+        if (h != null && h.affects[3].length > 0) {
+            return;
+        }
+        this.currentTarget = e;
+        var ad = tool.atk.AttackUtils.createFromMob(this, this.infCharge.power, null);
+        ad.onHit = (source, target) -> __anon_27651(__ClosureCtx_12637.Ctx(ad, this), source, target);
+        tool.atk.AttackUtils.hit(ad, this.currentTarget);
     }
 
     public override function fixedUpdate(): Void {

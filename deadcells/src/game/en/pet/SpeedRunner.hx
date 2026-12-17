@@ -103,18 +103,13 @@ class SpeedRunner extends en.Pet {
     }
 
     public override function depop(): Void {
-        var var23: Int;
         super.depop();
-        var parent2: Entity = this.parent;
-        var fx2: Fx = this._level.fx;
-        var var12: Float = this.cx + this.xr;
-        var var22: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        if (parent2 == null) {
-            var23 = this.dir;
-        } else {
-            var23 = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        fx2.frostExplosion(var12 * 24.0, var22, -var23, 24.0, this.color);
+        var parent = this.parent;
+        this._level.fx.frostExplosion(
+            (this.cx + this.xr) * 24.0,
+            (this.cy + this.yr) * 24.0 - this.hei * 0.5,
+            -(parent == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent.cx + parent.xr) * 24.0 ? -1 : 1)),
+            24.0, this.color);
     }
 
     public override function postUpdate(): Void {

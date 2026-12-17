@@ -59,8 +59,8 @@ class Consume {
         bounds.yMin = 0.0;
         bounds.xMax = wid;
         bounds.yMax = hei;
-        var points: Array<Dynamic> = tool.VoronoiExt.genPoints(rng, 0.1, (bounds.xMax - bounds.xMin) * 0.1, (bounds.yMax - bounds.yMin) * 0.1, (bounds.xMax - bounds.xMin) * 0.9, (bounds.yMax - bounds.yMin) * 0.9, n);
-        var diag: h2d.col.Voronoi.Diagram = voronoi.compute(cast points, bounds);
+        var points = tool.VoronoiExt.genPoints(rng, 0.1, (bounds.xMax - bounds.xMin) * 0.1, (bounds.yMax - bounds.yMin) * 0.1, (bounds.xMax - bounds.xMin) * 0.9, (bounds.yMax - bounds.yMin) * 0.9, n);
+        var diag: h2d.col.Voronoi.Diagram = voronoi.compute(points, bounds);
         diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
         diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
         diag = tool.VoronoiExt.relax(voronoi, diag, bounds);

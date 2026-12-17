@@ -179,11 +179,11 @@ class MapBuilder {
             }
         }
         var var172: Int = dat.wid * dat.hei;
-        var var176: Array<Dynamic> = [];
+        var var176: Array<Bool> = [];
         if (var172 > 0) {
             var176[var172 - 1] = cast(null, Bool);
         }
-        var inRoomCells: Array<Dynamic> = var176;
+        var inRoomCells: Array<Bool> = var176;
         var inRoomCellsLength: Int = inRoomCells.length;
         for (i in 0...inRoomCellsLength) {
             inRoomCells[i] = false;
@@ -309,7 +309,7 @@ class MapBuilder {
         return levelMap;
     }
 
-    public function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Dynamic>, inRoomCells: Array<Dynamic>, hasError: Bool): Void {
+    public function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Room>, inRoomCells: Array<Bool>, hasError: Bool): Void {
         var var14: Bool;
         var var23: Bool;
         var var139: Int;
@@ -783,7 +783,7 @@ class MapBuilder {
         }
     }
 
-    public function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Dynamic>, drooms: Array<Dynamic>): Void {
+    public function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
         var var169: Int;
         var var171: Int;
         var var39: ColType = cast null;
@@ -857,7 +857,7 @@ class MapBuilder {
             }
             n = n.parent;
         }
-        this.fillRoomCollisions(rn, dat, cast inRoomCells);
+        this.fillRoomCollisions(rn, dat, inRoomCells);
         var m: Marker = null;
         for (m_it in rn.template.markers) {
             m = m_it;
@@ -968,19 +968,13 @@ class MapBuilder {
         }
     }
 
-    public function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Dynamic>): Void {
-        var templateWid: Int;
-        var ctype: ColType;
-        var idx: Int;
-        var oldCol: Int;
-        var templateHei: Int = rn.template.hei;
-        for (ty in 0...templateHei) {
-            templateWid = rn.template.wid;
-            for (tx in 0...templateWid) {
-                ctype = rn.template.cols[tx + ty * rn.template.wid];
-                idx = rn.x + tx + (rn.y + ty) * dat.wid;
+    public function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Bool>): Void {
+        for (ty in 0...rn.template.hei) {
+            for (tx in 0...rn.template.wid) {
+                var ctype = rn.template.cols[tx + ty * rn.template.wid];
+                var idx = rn.x + tx + (rn.y + ty) * dat.wid;
                 if (inRoomCells[idx]) {
-                    oldCol = dat.collisions[rn.x + tx + (rn.y + ty) * dat.wid];
+                    var oldCol = dat.collisions[rn.x + tx + (rn.y + ty) * dat.wid];
                     if (oldCol & 1 != 0 && (oldCol & 32 == 0 || ctype != ColType.Plain)) {
                         continue;
                     }

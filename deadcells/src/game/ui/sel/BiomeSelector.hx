@@ -161,14 +161,9 @@ class BiomeSelector extends GridSelector {
     }
 
     public override function updateRightFlow(): Void {
-        var var14: String;
-        var nameText2: Text = this.nameText;
-        if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            var14 = GetText.inlineL113(Lang.t, "VERROUILLÉ", null);
-        } else {
-            var14 = this.get_curBiome().name;
-        }
-        nameText2.set_text(var14);
+        this.nameText.set_text(this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)
+            ? GetText.inlineL113(Lang.t, "VERROUILLÉ", null)
+            : this.get_curBiome().name);
         this.updateTextsPosition();
     }
 

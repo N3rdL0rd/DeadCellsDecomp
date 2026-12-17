@@ -5018,14 +5018,9 @@ class CellCount extends h2d.Flow {
     }
 
     public function update(): Void {
-        var var16: String;
-        var text2: Text = this.text;
-        if (pr.Game.ME.hero.cells > 1) {
-            var16 = GetText.inlineL113(Lang.t, "::n:: cellules restantes", { _n: pr.Game.ME.hero.cells });
-        } else {
-            var16 = GetText.inlineL113(Lang.t, "::n:: cellule restante", { _n: pr.Game.ME.hero.cells });
-        }
-        text2.set_text(var16);
+        this.text.set_text(pr.Game.ME.hero.cells > 1
+            ? GetText.inlineL113(Lang.t, "::n:: cellules restantes", { _n: pr.Game.ME.hero.cells })
+            : GetText.inlineL113(Lang.t, "::n:: cellule restante", { _n: pr.Game.ME.hero.cells }));
     }
 
     public function onResize(): Void {

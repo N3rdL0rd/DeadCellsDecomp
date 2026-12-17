@@ -34,7 +34,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         this.owner.spr.get_anim().playCustomSequence(super.getShootAnimId(), a[a.length - (4 + Std.random(3))], a[a.length - 1], null);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var123: LibGroup;
         var var127: LibGroup;

@@ -111,7 +111,8 @@ class GetText {
             if (r.exists(v)) {
                 this.texts.set(k1, r.get(v));
             } else {
-                var v2: String = StringTools.rtrim(v.split("||")[0]);
+                var parts: Array<String> = (v : Dynamic).split("||");
+                var v2: String = StringTools.rtrim(parts[0]);
                 if (r.exists(v2)) {
                     this.texts.set(k1, r.get(v2));
                 }

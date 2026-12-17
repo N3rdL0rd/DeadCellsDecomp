@@ -207,7 +207,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
         super.initSkills();
         this.throwHeadInf = super.getOldSkillInfos("throwHead");
         this.throwHead = super.createOldMobSkill(this.throwHeadInf);
-        this.throwHead.addFrontRect((cast 11) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        this.throwHead.addFrontRect((11 : Float) * ((this.elite ? 2 : 1) : Float), 3.0, null, null, null);
         this.throwHead.canUse = () -> !this.homunculusOut;
         this.throwHead.dynOnAttackAnim = function() {
         this.lookAt(this.aTarget);

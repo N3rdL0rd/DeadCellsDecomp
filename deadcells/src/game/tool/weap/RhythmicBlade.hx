@@ -435,13 +435,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
     }
 
     public function getRealCurArea(): tool.Area {
-        var area: tool.Area;
+        var area = this.areas != null ? this.areas[super.get_cycle()] : null;
         var a: tool.Area;
-        if (this.areas != null) {
-            area = this.areas[super.get_cycle()];
-        } else {
-            area = null;
-        }
         if (this.shouldCrit) {
             if (super.get_cycle() == 1) {
                 a = new tool.Area(144.0, cast 120);

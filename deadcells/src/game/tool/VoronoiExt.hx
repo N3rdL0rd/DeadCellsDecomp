@@ -5,23 +5,14 @@ import libs.Rand;
 
 class VoronoiExt {
     public static function relax(voronoi: h2d.col.Voronoi, diag: h2d.col.Voronoi.Diagram, bounds: h2d.col.Bounds): h2d.col.Voronoi.Diagram {
-        var point: h2d.col.Point;
-        var cPoint: h2d.col.Point;
-        var x2: Float;
-        var var24: Float;
-        var y2: Float;
-        var var26: Float;
-        var dist: Float;
         var cells: Array<h2d.col.Voronoi.Cell> = cast diag.cells;
-        var points: Array<h2d.col.Point> = ([] : Array<h2d.col.Point>);
+        var points: Array<h2d.col.Point> = [];
         for (c in cells) {
-            point = tool.VoronoiExt.cellCentroid(c);
-            cPoint = c.point;
-            x2 = cPoint.x;
-            var24 = point.x - cPoint.x;
-            y2 = cPoint.y;
-            var26 = point.y - cPoint.y;
-            dist = Math.sqrt(var24 * var24 + var26 * var26);
+            var point = cellCentroid(c);
+            var cPoint = c.point;
+            var dx = point.x - cPoint.x;
+            var dy = point.y - cPoint.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
             if (dist > 2.0) {
                 point.x = (point.x + c.point.x) / 2.0;
                 point.y = (point.y + c.point.y) / 2.0;
@@ -93,40 +84,24 @@ class VoronoiExt {
         return area;
     }
 
-    public static function genPoints(rng: Rand, epsilon: Float, xmin: Float, ymin: Float, xmax: Float, ymax: Float, n: Int, maxTries: Int = 128): Array<Dynamic> {
-        var point: h2d.col.Point;
-        var var44: h2d.col.Point;
-        var var49: Float;
-        var var58: Float;
-        var var63: Float;
-        var var69: Float;
+    public static function genPoints(rng: Rand, epsilon: Float, xmin: Float, ymin: Float, xmax: Float, ymax: Float, n: Int, maxTries: Int = 128): Array<h2d.col.Point> {
         var var9: Array<h2d.col.Point> = ([] : Array<h2d.col.Point>);
         if (n > 0) {
             var9[n - 1] = cast null;
         }
         var points: Array<h2d.col.Point> = var9;
         for (i in 0...n) {
-            point = new h2d.col.Point();
-            points[i] = point;
+            points[i] = new h2d.col.Point();
         }
-        var valid: Bool = false;
-        var ntry: Int = 0;
-        while (!valid) {
-            var var42: Int = ntry;
-            ntry++;
-            if (var42 >= maxTries) {
-                break;
-            }
+        var valid = false;
+        var ntry = 0;
+        while (!valid && ntry++ < maxTries) {
             for (i in 0...n) {
-                var44 = points[i];
-                var49 = (rng.seed * 16807.0) % 2147483647.0;
-                rng.seed = var49;
-                var58 = xmin + ((Std.int(var49) & 1073741823) : Int) % 10007 / 10007.0 * (xmax - xmin);
-                var63 = (rng.seed * 16807.0) % 2147483647.0;
-                rng.seed = var63;
-                var69 = ((Std.int(var63) & 1073741823) : Int) % 10007 / 10007.0;
-                var44.x = var58;
-                var44.y = ymin + var69 * (ymax - ymin);
+                var point = points[i];
+                var x = xmin + ((Std.int(rng.seed = (rng.seed * 16807.0) % 2147483647.0) & 1073741823) : Int) % 10007 / 10007.0 * (xmax - xmin);
+                var y = ymin + ((Std.int(rng.seed = (rng.seed * 16807.0) % 2147483647.0) & 1073741823) : Int) % 10007 / 10007.0 * (ymax - ymin);
+                point.x = x;
+                point.y = y;
             }
             valid = tool.VoronoiExt.checkMinDist(points, epsilon);
         }

@@ -12,10 +12,10 @@ class ClockTowerMapBuilder extends MapBuilder {
         super(user, infos, seed, genMapData, rnd);
     }
 
-    public override function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Dynamic>, inRoomCells: Array<Dynamic>, hasError: Bool): Void {
+    public override function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Room>, inRoomCells: Array<Bool>, hasError: Bool): Void {
         var var33: Int;
         var var40: Int;
-        super.removeCollisionOutOfRooms(dat, cast drooms, cast inRoomCells, hasError);
+        super.removeCollisionOutOfRooms(dat, drooms, inRoomCells, hasError);
         var enter: RoomNode = null;
         var exit: RoomNode = null;
         for (r in this.roomNodes) {

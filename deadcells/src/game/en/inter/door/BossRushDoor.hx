@@ -473,41 +473,26 @@ class BossRushDoor extends en.Interactive {
     }
 
     public function open(delayMs: Int = 600): Void {
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
         if (!this._level.game.user.userStats.bossRushData.isAvailable(this.typeIdx)) {
             return;
         }
         this.locked = false;
         this.lockFactor = 0.0;
-        var tw2: Tweenie = this.tw;
-        var var14: (Void -> Dynamic) = () -> this.fxLockFactor;
-        if (var14 == null) {
-            var15 = null;
-        } else {
-            var15 = () -> cast(var14(), Float);
-        }
-        var var16: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
-        var17 = var16;
-        var _tween: Tween = tw2.create_(var15, var17, null, this.lockFactor, TType.TLinear, (delayMs : Float));
+        this.tw.create_(
+            function(): Dynamic { return this.fxLockFactor; },
+            function(value: Dynamic): Void { this.fxLockFactor = cast(value, Float); },
+            null, this.lockFactor, TType.TLinear, (delayMs : Float)
+        );
     }
 
     public function close(delayMs: Int = 1200): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
         this.locked = true;
         this.lockFactor = 1.0;
-        var tw2: Tweenie = this.tw;
-        var var8: (Void -> Dynamic) = () -> this.fxLockFactor;
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
-        var11 = var10;
-        var _tween: Tween = tw2.create_(var9, var11, null, this.lockFactor, TType.TElasticEnd, (delayMs : Float));
-        var closeTw: Tween = _tween;
+        this.tw.create_(
+            function(): Dynamic { return this.fxLockFactor; },
+            function(value: Dynamic): Void { this.fxLockFactor = cast(value, Float); },
+            null, this.lockFactor, TType.TElasticEnd, (delayMs : Float)
+        );
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_fence_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
@@ -529,20 +514,13 @@ class BossRushDoor extends en.Interactive {
     }
 
     public function onBossSelectorUIClose(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         this.isCustomBossRushUIOpen = false;
         var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        viewport2.tw.create_(
+            function(): Dynamic { return viewport2.zoom; },
+            function(value: Dynamic): Void { viewport2.set_zoom(cast(value, Float)); },
+            null, 1.0, null, 500.0
+        ).update(viewport2.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(this._level.game.hero, null);
         this._level.game.hud.show(null);

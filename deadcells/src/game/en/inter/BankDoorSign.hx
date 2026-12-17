@@ -21,15 +21,13 @@ class BankDoorSign extends en.Interactive {
     }
 
     public override function init(): Void {
-        var var34: Int;
         super.init();
-        var var8: en.inter.door.BankNpcDoor = (pr.Level.inlineL41(this._level.entitiesByClass, 28307) : Array<Dynamic>)[0];
-        if (var8 == null) {
-            var34 = this.dir;
-        } else {
-            var34 = ((var8.cx + var8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var45: Int = (var34 >= 0 ? 1 : -1);
+        var door = (pr.Level.inlineL41(this._level.entitiesByClass, 28307) : Array<en.inter.door.BankNpcDoor>)[0];
+        var direction = if (door == null) this.dir else {
+            var x = (this.cx + this.xr) * 24.0;
+            (door.cx + door.xr) * 24.0 < x ? -1 : 1;
+        };
+        var var45 = direction >= 0 ? 1 : -1;
         if (this.onDirChange != null && this.dir != var45) {
             this.onDirChange(var45);
         }

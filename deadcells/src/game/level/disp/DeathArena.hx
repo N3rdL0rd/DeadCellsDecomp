@@ -278,23 +278,11 @@ class DeathArena extends BiomeDisp {
     }
 
     public override function _addFloorStamps(r: Rectangle, first: Bool, last: Bool): Void {
-        var var25: Int;
-        var lmap2: LevelMap;
-        var decoGrid2: Array<Int>;
-        var wid2: Int;
-        var var12: Int;
-        var wid3: Int;
-        var setFlags: Int = 16777216;
-        var var20: Int = r.y + 2;
-        for (cy in r.y...var20) {
-            var25 = r.x + r.wid + 4;
-            for (cx in r.x - 3...var25) {
-                lmap2 = this.lmap;
-                decoGrid2 = lmap2.decoGrid;
-                wid2 = lmap2.wid;
-                var12 = cx + cy * lmap2.wid;
-                wid3 = lmap2.wid;
-                decoGrid2[var12] = lmap2.decoGrid[cx + cy * lmap2.wid] | setFlags;
+        var setFlags = 16777216;
+        for (cy in r.y...r.y + 2) {
+            for (cx in r.x - 3...r.x + r.wid + 4) {
+                var map = this.lmap;
+                map.decoGrid[cx + cy * map.wid] = map.decoGrid[cx + cy * map.wid] | setFlags;
             }
         }
     }

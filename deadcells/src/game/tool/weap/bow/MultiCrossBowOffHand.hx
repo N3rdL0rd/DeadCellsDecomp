@@ -34,7 +34,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 10, this.get_shootY(), 20.0, r, 14768158, null);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var186: LibGroup;
         var var190: LibGroup;

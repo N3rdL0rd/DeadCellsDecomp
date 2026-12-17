@@ -712,12 +712,12 @@ class AlchemicGun extends tool.weap.BaseBow {
         }
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var32: LibGroup;
         var var95: LibGroup;
         var var37: FrameData;
-        super.shoot(cast bulletsOut);
+        super.shoot(bulletsOut);
         var ang: Float = super.getBowTargetAng(cast 11, null, false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.overrideBaseDamage(0);

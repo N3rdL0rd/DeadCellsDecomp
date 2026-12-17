@@ -195,8 +195,9 @@ class WorkshopManager {
     }
 
     public function read(prompt: String, defValue: String, valid: ((String) -> Bool)): String {
-        var var18: String = null;
-        var r: String = null;
+        if (defValue == null) {
+            defValue = "";
+        }
         while (true) {
             if (prompt != null) {
                 Sys.print(prompt);
@@ -207,20 +208,15 @@ class WorkshopManager {
             } else {
                 Sys.print("> ");
             }
-            try {
-                var18 = StringTools.trim(Sys.stdin().readLine());
-                r = var18;
-            } catch (var8:Dynamic) {
-                var18 = null;
-                r = null;
-            }
-            if (var18 == "") {
+            var r = try StringTools.trim(Sys.stdin().readLine()) catch (_: Dynamic) null;
+            if (r == "") {
                 r = defValue;
             }
-            if (r != null && (valid == null || valid(r))) {
+            if (r == null || (valid != null && !valid(r))) {
+                Sys.println("Invalid input.");
+            } else {
                 return r;
             }
-            Sys.println("Invalid input.");
         }
         return null;
     }

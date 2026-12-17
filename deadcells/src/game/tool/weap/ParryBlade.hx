@@ -2145,9 +2145,7 @@ class ParryBlade extends tool.Cooldown.Weapon {
         atk.setTag(2, this.owner.cd.fastCheck.exists(1453326336 | (this.item.permanentId & 2097151)));
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
-            var ownerDir: Int = this.owner.dir;
-            var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
-            e.bump(ownerDir * propsDuration, 0.0, null);
+            e.bump(this.owner.dir * cast(super.get_curSkillInf().props.duration, Float), 0.0, null);
         }
     }
 

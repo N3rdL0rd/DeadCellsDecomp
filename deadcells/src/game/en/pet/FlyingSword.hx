@@ -4839,21 +4839,16 @@ class FlyingSword extends en.Pet {
     }
 
     public override function depop(): Void {
-        var var29: Int;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
             super.debuff(null);
         }
         super.depop();
-        var parent2: Entity = this.parent;
-        var fx2: Fx = this._level.fx;
-        var var18: Float = this.cx + this.xr;
-        var var28: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        if (parent2 == null) {
-            var29 = this.dir;
-        } else {
-            var29 = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        fx2.frostExplosion(var18 * 24.0, var28, -var29, 24.0, this.fxColor);
+        var parent = this.parent;
+        this._level.fx.frostExplosion(
+            (this.cx + this.xr) * 24.0,
+            (this.cy + this.yr) * 24.0 - this.hei * 0.5,
+            -(parent == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent.cx + parent.xr) * 24.0 ? -1 : 1)),
+            24.0, this.fxColor);
     }
 
     public override function buff(buffItem: tool.InventItem): Void {
@@ -5118,7 +5113,7 @@ class FlyingSword extends en.Pet {
             if (this.weaponItem == null) {
                 return null;
             }
-            for (weapon in (cast (cast this.parent : en.Hero).weaponsManager.mainWeapons : Array<tool.Cooldown.Weapon>)) {
+            for (weapon in cast(this.parent, en.Hero).weaponsManager.mainWeapons) {
                 if (weapon.item.permanentId == this.weaponItem.permanentId) {
                     return weapon;
                 }
@@ -5126,7 +5121,7 @@ class FlyingSword extends en.Pet {
             return null;
         }
         if (nbNotFlyingSwords > 0) {
-            for (weapon in (cast (cast this.parent : en.Hero).weaponsManager.mainWeapons : Array<tool.Cooldown.Weapon>)) {
+            for (weapon in cast(this.parent, en.Hero).weaponsManager.mainWeapons) {
                 if (weapon.wInfos.item != "NotFlyingSword") {
                     return weapon;
                 }
@@ -5153,7 +5148,7 @@ class FlyingSword extends en.Pet {
         (cast this.parent : en.Hero).inventory.add(this.weaponItem);
         (cast this.parent : en.Hero).onEquipedItemsChange(true, false, true);
         var notFlyingSwordWeapon: tool.Cooldown.Weapon = null;
-        for (weapon in (cast (cast this.parent : en.Hero).weaponsManager.mainWeapons : Array<tool.Cooldown.Weapon>)) {
+        for (weapon in cast(this.parent, en.Hero).weaponsManager.mainWeapons) {
             if (weapon != null && weapon.item == this.weaponItem) {
                 notFlyingSwordWeapon = weapon;
                 break;

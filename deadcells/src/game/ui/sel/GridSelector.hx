@@ -244,15 +244,10 @@ class GridSelector extends Process {
     }
 
     public function addEntryAt(i: Int, cx: Int, cy: Int, sectionIdx: Int = 0): { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } {
-        var bmp: h2d.Object<Dynamic>;
         this.hei = cy + 1;
-        var f: h2d.Flow = new h2d.Flow(this.wrapperItem);
-        var isLocked: Bool = this.isEntryLocked(i);
-        if (isLocked) {
-            bmp = this.getLockSprite(f, i);
-        } else {
-            bmp = this.getIconBmp(i, f);
-        }
+        var f = new h2d.Flow(this.wrapperItem);
+        var isLocked = this.isEntryLocked(i);
+        var bmp = isLocked ? this.getLockSprite(f, i) : this.getIconBmp(i, f);
         var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = { f: f, i: i, cx: cx, cy: cy, isLocked: isLocked, sectionIdx: sectionIdx };
         this.entries.push(entry);
         f.onBeforeReflow = () -> __anon_37848(__ClosureCtx_24652.Ctx(bmp, this));

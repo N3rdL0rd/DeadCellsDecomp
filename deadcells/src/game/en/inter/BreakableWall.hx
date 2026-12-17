@@ -408,12 +408,10 @@ class BreakableWall extends en.Interactive {
     }
 
     public function failBreak(source: Entity): Void {
-        var dirTo: Int;
-        if (source == null) {
-            dirTo = this.dir;
-        } else {
-            dirTo = ((source.cx + source.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var dirTo = if (source == null) this.dir else {
+            var x = (this.cx + this.xr) * 24.0;
+            (source.cx + source.xr) * 24.0 < x ? -1 : 1;
+        };
         this.shake = 1.5;
         this._level.fx.hitLines((this.cx + this.xr) * 24.0 + 24.0 * (this.cwid * 0.5) * dirTo, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dirTo, 16777215, null);
     }

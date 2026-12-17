@@ -340,16 +340,9 @@ class FreeWeaponSelector extends TieredItemSelector {
     }
 
     public override function onValidate(): Void {
-        var var14: Int;
         if (!super.getEntryAt(this.curX, this.curY).isLocked && this.weaponSpawner != null) {
             this.weaponSpawner.set_weaponLevel(this.level - 1);
-            var weaponSpawner2: en.inter.TrainingWeaponSpawner = this.weaponSpawner;
-            if (this.isLegendary()) {
-                var14 = 0;
-            } else {
-                var14 = this.quality;
-            }
-            weaponSpawner2.set_weaponQuality(var14);
+            this.weaponSpawner.set_weaponQuality(this.isLegendary() ? 0 : this.quality);
             this.weaponSpawner.set_weaponColorless(this.colorless);
             this.weaponSpawner.set_weaponLegendary(this.isLegendary());
         }

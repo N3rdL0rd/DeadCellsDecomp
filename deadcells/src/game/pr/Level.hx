@@ -3275,7 +3275,7 @@ import ui.hud.MiniMap;
         var var72: Float;
         var var75: Float = 0.0;
         var var76: Float = 0.0;
-        var points: Array<Dynamic>;
+        var points: Array<h2d.col.Point>;
         var voronoi: h2d.col.Voronoi;
         var diag: h2d.col.Voronoi.Diagram = cast null;
         var relax2: h2d.col.Voronoi.Diagram = cast null;
@@ -3494,7 +3494,7 @@ import ui.hud.MiniMap;
                     points = tool.VoronoiExt.genPoints(rng, var70, var72, var73, var74, var75, nsigns);
                     voronoi = new h2d.col.Voronoi(Const.VORONOI_EPSILON);
                     try {
-                        diag = voronoi.compute(cast points, bounds);
+                        diag = voronoi.compute(points, bounds);
                         diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
                         diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
                         diag = tool.VoronoiExt.relax(voronoi, diag, bounds);

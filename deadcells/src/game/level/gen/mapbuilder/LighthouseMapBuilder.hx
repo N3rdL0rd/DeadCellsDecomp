@@ -14,15 +14,15 @@ class LighthouseMapBuilder extends MapBuilder {
         super(user, infos, seed, genMapData, rnd);
     }
 
-    public override function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Dynamic>, inRoomCells: Array<Dynamic>, hasError: Bool): Void {
+    public override function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Room>, inRoomCells: Array<Bool>, hasError: Bool): Void {
         var width: Int;
         var height: Int;
         var baseCy: Int;
         var baseCx: Int;
         var var24: Int;
-        super.removeCollisionOutOfRooms(dat, cast drooms, cast inRoomCells, hasError);
+        super.removeCollisionOutOfRooms(dat, drooms, inRoomCells, hasError);
         var var6: Array<Room> = ([] : Array<Room>);
-        for (var13 in (cast drooms : Array<Room>)) {
+        for (var13 in drooms) {
             if (var13.name == "start") {
                 var6.push(var13);
             }
@@ -49,18 +49,16 @@ class LighthouseMapBuilder extends MapBuilder {
         }
     }
 
-    public override function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Dynamic>): Void {
-        var markerWidth: Int;
+    public override function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Bool>): Void {
         var cx: Int;
         var cyBottom: Int;
         var cyTop: Int;
         var cyIncrement: Int;
         var securityIncr: Int;
-        super.fillRoomCollisions(rn, dat, cast inRoomCells);
+        super.fillRoomCollisions(rn, dat, inRoomCells);
         for (marker in rn.template.markers) {
             if (marker.kind == "BreakableTile") {
-                markerWidth = marker.width;
-                for (tx in 0...markerWidth) {
+                for (tx in 0...marker.width) {
                     cx = rn.x + marker.cx + tx;
                     cyBottom = rn.y + marker.cy + marker.height;
                     cyTop = rn.y + marker.cy;

@@ -107,9 +107,7 @@ class ElbowBlades extends tool.Cooldown.Weapon {
             if (super.get_cycle() == 0) {
                 this.firstHitSuccess = true;
             }
-            var ownerDir: Int = this.owner.dir;
-            var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            e.bump(ownerDir * propsBump * 0.5, 0.0, null);
+            e.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * 0.5, 0.0, null);
         } else {
             if (super.get_cycle() == 0) {
                 super.stopCritFeedback();

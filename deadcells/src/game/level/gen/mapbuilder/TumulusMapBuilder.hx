@@ -145,7 +145,7 @@ class TumulusMapBuilder extends MapBuilder {
         }
     }
 
-    public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Dynamic>, drooms: Array<Dynamic>): Void {
+    public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
         var var170: Int;
         var var172: Int;
         var var39: ColType = cast null;
@@ -219,7 +219,7 @@ class TumulusMapBuilder extends MapBuilder {
             }
             n = n.parent;
         }
-        super.fillRoomCollisions(rn, dat, cast inRoomCells);
+        super.fillRoomCollisions(rn, dat, inRoomCells);
         var m: Marker = null;
         for (m_it in rn.template.markers) {
             m = m_it;
@@ -444,11 +444,11 @@ class TumulusMapBuilder extends MapBuilder {
             }
         }
         var var164: Int = dat.wid * dat.hei;
-        var var168: Array<Dynamic> = [];
+        var var168: Array<Bool> = [];
         if (var164 > 0) {
             var168[var164 - 1] = cast(null, Bool);
         }
-        var inRoomCells: Array<Dynamic> = var168;
+        var inRoomCells: Array<Bool> = var168;
         var inRoomCellsLength: Int = inRoomCells.length;
         for (i in 0...inRoomCellsLength) {
             inRoomCells[i] = false;
@@ -504,7 +504,7 @@ class TumulusMapBuilder extends MapBuilder {
             }
         }
         if (!this.isSubLevel(dat)) {
-            super.removeCollisionOutOfRooms(dat, drooms, cast inRoomCells, hasError);
+            super.removeCollisionOutOfRooms(dat, drooms, inRoomCells, hasError);
         }
         if (!hasError) {
             dat.viewportRect = { xMin: 0, yMin: 0, xMax: dat.wid, yMax: dat.hei };

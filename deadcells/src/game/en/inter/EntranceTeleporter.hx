@@ -31,7 +31,7 @@ class EntranceTeleporter extends en.Interactive {
         super.initSprite(Assets.gameElements, "stoneOut", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         var var18: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var18[0] = cast { inner: 16773277, outer: 16749312 };
+        var18[0] = { inner: 16773277, outer: (16749312 : Null<Int>) };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var18);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.spr.addShader(glowShader) : GlowKey);

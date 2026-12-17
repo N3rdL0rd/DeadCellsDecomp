@@ -660,24 +660,11 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var6: Float;
-        var var20: Float;
         super.postUpdate();
         if (this.ceilingHitCy == this.cy) {
             this.delayedTouchCeil();
         }
-        var fx2: Fx = this._level.fx;
-        if (this.spr != null) {
-            var6 = this.spr.x;
-        } else {
-            var6 = (this.cx + this.xr) * 24.0;
-        }
-        if (this.spr != null) {
-            var20 = this.spr.y;
-        } else {
-            var20 = (this.cy + this.yr) * 24.0;
-        }
-        fx2.tailBall(this, var6, var20, 16777215, false, 1.5, null);
+        this._level.fx.tailBall(this, (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), 16777215, false, 1.5, null);
     }
 
     public function checkTouchParent(): Void {

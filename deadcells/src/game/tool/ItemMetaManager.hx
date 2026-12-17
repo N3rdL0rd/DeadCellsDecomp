@@ -896,13 +896,9 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function getAllMetaKeys(): Array<String> {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var out: Array<String> = ([] : Array<String>);
+        var out: Array<String> = [];
         for (i in this.permanentItems) {
-            dataItem = Data.item;
-            byId2 = dataItem.byId;
-            if (Cdb.itemHasTag(dataItem.byId.get(i), Cdb.META_KEY)) {
+            if (Cdb.itemHasTag(Data.item.byId.get(i), Cdb.META_KEY)) {
                 out.push(i);
             }
         }
@@ -1050,10 +1046,9 @@ class ItemMetaManager implements hxbit.Serializable {
             if (!e.unlocked) {
                 e.unlocked = true;
             }
-        } else {
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
 
     public function listSkinAvailable(): Array<String> {
@@ -1173,13 +1168,16 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function f_canInvestOn(upLevel: Int): Bool {
-        if (upLevel >= 1 && this.f_getMaxUpgradeLevel() >= upLevel) {
-            if (upLevel > 1 && !this.f_isBarComplete(upLevel - 1)) {
-                return false;
-            }
-            return !this.f_isBarComplete(upLevel) && !(this.f_getRawInvestedRatio(upLevel) >= this.f_getMaxLootRatio(upLevel));
+        if (upLevel < 1 || this.f_getMaxUpgradeLevel() < upLevel) {
+            return false;
         }
-        return false;
+        if (upLevel > 1 && !this.f_isBarComplete(upLevel - 1)) {
+            return false;
+        }
+        if (this.f_isBarComplete(upLevel) || this.f_getRawInvestedRatio(upLevel) >= this.f_getMaxLootRatio(upLevel)) {
+            return false;
+        }
+        return true;
     }
 
     public function f_investOn(upLevel: Int): Bool {

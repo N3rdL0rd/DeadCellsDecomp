@@ -42,7 +42,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public function decrementNbOfDefenders(): Void {
-        this.currentNumberOfDefenders--;
+        this.currentNumberOfDefenders = --this.currentNumberOfDefenders;
         this.checkChallengeCondition();
     }
 
@@ -349,21 +349,13 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public function open(delayMs: Null<Float> = 2000.0): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
         this.lockFactor = 0.0;
-        var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = () -> this.fxLockFactor;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
-        var9 = var8;
-        var _tween: Tween = tw2.create_(var7, var9, null, this.lockFactor, TType.TLinear, delayMs);
-        var openTw: Tween = _tween;
-        _tween.onEnd = () -> this.state = 1;
+        var tween = this.tw.create_(
+            function(): Dynamic { return this.fxLockFactor; },
+            function(value: Dynamic): Void { this.fxLockFactor = cast(value, Float); },
+            null, this.lockFactor, TType.TLinear, delayMs
+        );
+        tween.onEnd = function(): Void { this.state = 1; };
         if (cast(delayMs, Float) > 0.0) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();

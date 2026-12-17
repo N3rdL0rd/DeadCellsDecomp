@@ -10,21 +10,13 @@ class Path implements hxbit.Serializable {
     public var __uid: Int;
 
     public function new() {
-        var data2: Array<tool.CPoint>;
-        var cPoint: tool.CPoint;
-        var var14: Int = hxbit.Serializer.SEQ << 24;
-        var var17: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var17;
-        this.__uid = var14 | var17;
+        this.__uid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         this.length = this.offset = 0;
         var var4: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var4[1] = cast null;
         this.data = var4;
-        var dataLength: Int = this.data.length;
-        for (i in 0...dataLength) {
-            data2 = cast this.data;
-            cPoint = new tool.CPoint(0, 0);
-            data2[i] = cPoint;
+        for (i in 0...this.data.length) {
+            this.data[i] = new tool.CPoint(0, 0);
         }
     }
 

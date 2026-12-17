@@ -11,7 +11,7 @@ class BankMapBuilder extends MapBuilder {
         super(user, infos, seed, genMapData, rnd);
     }
 
-    public override function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Dynamic>): Void {
-        super.fillRoomCollisions(rn, dat, cast inRoomCells);
+    public override function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Bool>): Void {
+        super.fillRoomCollisions(rn, dat, inRoomCells);
     }
 }

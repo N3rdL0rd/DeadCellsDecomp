@@ -208,13 +208,15 @@ class HeadSelector extends GridSelector {
     }
 
     public function isEntryIncompatible(i: Int): Bool {
-        var heroSkin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = Main.ME.user.getHeroSkinInfos();
+        var heroSkin = Main.ME.user.getHeroSkinInfos();
         if (heroSkin == null) {
             return false;
         }
-        var headId: String = this.heads[i].id;
-        for (item in heroSkin.incompatibleHeads) {
-            if (item.head == headId) {
+        var headId = this.heads[i].id;
+        var incompatibleHeads = heroSkin.incompatibleHeads;
+        var index = 0;
+        while (index < incompatibleHeads.length) {
+            if (incompatibleHeads[index++].head == headId) {
                 return true;
             }
         }

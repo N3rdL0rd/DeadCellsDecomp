@@ -305,21 +305,8 @@ class Flail extends Entity {
     }
 
     public override function onDie(): Void {
-        var var4: Float;
-        var var18: Float;
         super.onDie();
-        var fx2: Fx = this._level.fx;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
-        if (this.spr != null) {
-            var18 = this.spr.y;
-        } else {
-            var18 = (this.cy + this.yr) * 24.0;
-        }
-        fx2.radiusExplosion(var4, var18, 72.0, (this._team == this._level.teamHero ? 1145548 : 15481361));
+        this._level.fx.radiusExplosion((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), 72.0, (this._team == this._level.teamHero ? 1145548 : 15481361));
     }
 
     public override function dispose(): Void {

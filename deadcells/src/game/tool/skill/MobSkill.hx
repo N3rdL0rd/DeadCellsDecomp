@@ -818,26 +818,8 @@ class MobSkill extends tool.skill.Skill {
     }
 
     public function debugAreas(): Void {
-        var var11: pr.Game;
-        var curLevel2: pr.Level;
-        var curLevelFx: Fx;
-        var aArea: tool.Area;
-        var owner2: en.Mob;
-        var aTarget2: Entity;
-        var var14: Null<Int>;
         for (a in this.areas) {
-            var11 = pr.Game.ME;
-            curLevel2 = var11.curLevel;
-            curLevelFx = var11.curLevel.fx;
-            aArea = a.area;
-            owner2 = (cast this.owner : en.Mob);
-            aTarget2 = owner2.aTarget;
-            if (a.touches(owner2.aTarget)) {
-                var14 = 65280;
-            } else {
-                var14 = 16711680;
-            }
-            curLevelFx.debugArea(aArea, var14);
+            pr.Game.ME.curLevel.fx.debugArea(a.area, a.touches((cast this.owner : en.Mob).aTarget) ? 0x00ff00 : 0xff0000);
         }
     }
 

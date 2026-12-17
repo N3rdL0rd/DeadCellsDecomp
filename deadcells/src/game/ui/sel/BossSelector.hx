@@ -107,21 +107,22 @@ class BossSelector extends GridSelector {
     }
 
     public override function initEntries(size: Int): Void {
-        var addSectionAt2: Int;
         var cx: Int = 0;
         var cy: Int = 0;
-        this.sections = ([] : Array<{ var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; }>);
-        this.entries = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }>);
-        this.sectionsCallbacks = ([] : Array<((Int) -> Void)>);
-        for (brData in (cast (cast (Data.bossRush.all)) : Array<{ var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; }>)) {
-            addSectionAt2 = super.addSectionAt(" ", cy, brData.bosses.length);
-            cy = addSectionAt2;
+        this.sections = [];
+        this.entries = [];
+        this.sectionsCallbacks = [];
+        var tiers: Array<{ var bosses: Array<Data.BossRush_bosses>; }> = cast (cast Data.bossRush.all);
+        var tierIndex = 0;
+        while (tierIndex < tiers.length) {
+            var brData = tiers[tierIndex++];
+            cy = super.addSectionAt(" ", cy, brData.bosses.length);
             this.sectionsCallbacks.push((i) -> this.pickBoss(i, null));
         }
     }
 
     public override function addEntryAt(i: Int, cx: Int, cy: Int, sectionIdx: Int = 0): { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } {
-        var bossesTierData: { var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; } = (cast (Data.bossRush.all))[this.getSectionIndex(i)];
+        var bossesTierData: { var baseLootLevel: Int; var bosses: Array<Data.BossRush_bosses>; var id: String; var longModeLength: Int; var name: String; } = (cast (Data.bossRush.all))[this.getSectionIndex(i)];
         var bossIndex: Int = i - this.sections[this.getSectionIndex(i)].firstIndex;
         this.bossEntry.set(i, bossesTierData.bosses[bossIndex]);
         var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = super.addEntryAt(i, cx, cy, sectionIdx);
@@ -775,8 +776,8 @@ class BossSelector extends GridSelector {
                 filteredPickedBoss.push(var10);
             }
         }
-        for (i in 0...filteredPickedBoss.length) {
-            return filteredPickedBoss[i].state;
+        if (filteredPickedBoss.length > 0) {
+            return filteredPickedBoss[0].state;
         }
         return null;
     }

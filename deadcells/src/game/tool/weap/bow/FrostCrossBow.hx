@@ -24,7 +24,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
         this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 22, this.get_shootY(), 20.0, r, 3127504, null);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var114: LibGroup;
         var var118: LibGroup;
@@ -160,7 +160,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 22, this.get_shootY(), 20.0, r, super.get_curSkillInf().fxProps.fxInnerColor, null);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var e: tool.Team.TeamIterator;
         var var23: LevelMap;
         var var128: tool.Area;

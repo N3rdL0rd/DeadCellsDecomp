@@ -23,7 +23,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         this.shootAnims = ["atkNoBarrelLauncherA", "atkNoBarrelLauncherA"];
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var curDelay: Float;
         var n: Int = 1;
         var delay: Float = 0.1;
@@ -36,9 +36,9 @@ class BarrelLauncher extends tool.weap.BaseBow {
             curDelay = delay * i;
             if (curDelay == 0.0) {
                 this.spawnBarrel(lessBright);
-            } else {
-                this.owner.delayer.addS(null, () -> this.spawnBarrel(lessBright), curDelay);
+                continue;
             }
+            this.owner.delayer.addS(null, () -> this.spawnBarrel(lessBright), curDelay);
         }
     }
 

@@ -21,16 +21,9 @@ class HydraSpell extends tool.Cooldown.Weapon {
     }
 
     public function get_maxCycle(): Int {
-        var var7: Float;
-        var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var prct4: Null<Float>;
         var max: Int = 0;
-        var skillsLength: Int = this.skills.length;
-        for (i in 1...skillsLength) {
-            var7 = i;
-            itemInfProps = this.itemInf.props;
-            prct4 = itemInfProps.prct;
-            if (1.0 - var7 * cast(itemInfProps.prct, Float) < this.owner.getLifeRatio()) {
+        for (i in 1...this.skills.length) {
+            if (1.0 - i * cast(this.itemInf.props.prct, Float) < this.owner.getLifeRatio()) {
                 return max;
             }
             max++;
@@ -169,8 +162,6 @@ class HydraSpell extends tool.Cooldown.Weapon {
     }
 
     public function deleteFxCircle(instant: Bool = false): Void {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
         this.lastFxCircle = this.fxCircle;
         this.lastFxCircle.blendMode = h2d.BlendMode.Add;
         if (instant) {
@@ -179,22 +170,16 @@ class HydraSpell extends tool.Cooldown.Weapon {
                 lastFxCircle2.parent.removeChild(lastFxCircle2);
             }
         } else {
-            var tw2: Tweenie = this.owner._level.tw;
-            var var11: (Void -> Dynamic) = () -> this.lastFxCircle.alpha;
-            if (var11 == null) {
-                var12 = null;
-            } else {
-                var12 = () -> cast(var11(), Float);
-            }
-            var var13: ((Dynamic) -> Void) = (_setV) -> this.lastFxCircle.alpha = cast(_setV, Float);
-            var14 = var13;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, null, 0.0, 250.0);
-            _tween.end(function() {
-        var arg0LastFxCircle: HSprite = this.lastFxCircle;
-        if (arg0LastFxCircle != null && arg0LastFxCircle.parent != null) {
-            arg0LastFxCircle.parent.removeChild(arg0LastFxCircle);
-        }
-    });
+            this.owner._level.tw.create_(function(): Dynamic {
+                return this.lastFxCircle.alpha;
+            }, function(value: Dynamic): Void {
+                this.lastFxCircle.alpha = cast(value, Float);
+            }, null, 0.0, null, 250.0).end(function() {
+                var circle = this.lastFxCircle;
+                if (circle != null && circle.parent != null) {
+                    circle.parent.removeChild(circle);
+                }
+            });
         }
     }
 

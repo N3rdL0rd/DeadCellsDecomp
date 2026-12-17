@@ -14,11 +14,8 @@ class Event {
         if (_callback == null) {
             throw "_callback is null";
         }
-        var callbacks2: Array<tool.mod.Event.EventObject> = cast this.callbacks;
-        var uniqueID2: Int = tool.mod.Event.uniqueID;
-        tool.mod.Event.uniqueID = uniqueID2 + 1;
-        callbacks2.push(new tool.mod.Event.EventObject(_callback, uniqueID2));
-        return tool.mod.Event.uniqueID - 1;
+        this.callbacks.push(new EventObject(_callback, uniqueID++));
+        return uniqueID - 1;
     }
 
     public function invoke(_parameter: Dynamic): Void {

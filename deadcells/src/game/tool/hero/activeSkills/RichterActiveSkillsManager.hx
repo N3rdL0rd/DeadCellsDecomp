@@ -12,18 +12,16 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     public var hearts: Int;
 
     public function new(h: en.Hero) {
-        var activeSkills2: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>;
-        var heroActiveSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
         this.hearts = 0;
         super(h);
         var var4: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
         var4[0] = cast null;
         this.activeSkills = var4;
-        var activeSkillsLength: Int = this.activeSkills.length;
-        for (id in 0...activeSkillsLength) {
-            activeSkills2 = cast this.activeSkills;
-            heroActiveSkill = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(id);
-            activeSkills2[id] = heroActiveSkill;
+        var id = 0;
+        var count = this.activeSkills.length;
+        while (id < count) {
+            var slot = id++;
+            this.activeSkills[slot] = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(slot);
         }
         var var25: Array<PassivePower> = ([] : Array<PassivePower>);
         var25[0] = cast null;
@@ -95,16 +93,11 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     }
 
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
-        var var8: User;
         var var18: String;
         super.useSkillItem(id, i);
         var hero2: en.Hero = this.hero;
-        if (hero2._level == null) {
-            var8 = null;
-        } else {
-            var8 = hero2._level.game.user;
-        }
-        if (var8.tutorial.complete("RichterSkill") && hero2.tutoTip != null) {
+        var game = hero2._level == null ? null : hero2._level.game;
+        if (game.user.tutorial.complete("RichterSkill") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
         if (i._itemData == null) {

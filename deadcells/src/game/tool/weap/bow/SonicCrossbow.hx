@@ -36,12 +36,12 @@ class SonicCrossbow extends tool.weap.BaseBow {
         this.shootIdx = 0;
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var33: LibGroup;
         var var107: LibGroup;
         var var38: FrameData;
-        super.shoot(cast bulletsOut);
+        super.shoot(bulletsOut);
         var var4: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var var8: Float = Math.random() * 0.01;
         var8 *= Std.random(2) * 2 - 1;

@@ -24,16 +24,14 @@ class WorldMap {
     public var currentPathContainer: h2d.Object<Dynamic>;
     public var dlcLock: h2d.Object<Dynamic>;
     public var dlcLockIcon: HSprite;
-    public var levels: Array<Dynamic>;
-    public var levelObjects: Array<Dynamic>;
+    public var levels: Array<Array<LevelCard>>;
+    public var levelObjects: Array<Array<h2d.Object<Dynamic>>>;
     public var specialLevelObjects: Array<h2d.Object<Dynamic>>;
     public var scale: Float;
     public var totalSize: { var height: Int; var width: Int; };
 
     public function new(curLevel: pr.Level) {
         var depth: Int = 0;
-        var levels2: Array<Dynamic>;
-        var arrayObj: Array<Dynamic>;
         this.scale = 0.0;
         this.baseSelect = { column: 0, row: 0, special: -1 };
         this.curSelect = { column: 0, row: 0, special: -1 };
@@ -58,9 +56,7 @@ class WorldMap {
                 this.levels.resize(depth + 1);
             }
             if (this.levels[depth] == null) {
-                levels2 = this.levels;
-                arrayObj = new Array();
-                levels2[depth] = arrayObj;
+                this.levels[depth] = [];
             }
             this.levels[depth].push(new LevelCard(level_, Assets.levelLogos.getLevelLogo(level_.id)));
         }
@@ -192,7 +188,7 @@ class WorldMap {
         var var71: Bool;
         var selName: String = this.getSelectedLevelObject().name;
         for (levelCol in this.levels) {
-            for (level_ in (cast levelCol : Array<LevelCard>)) {
+            for (level_ in levelCol) {
                 if (level_.id == selName) {
                     dlcId = level_.level.dlc;
                     if (dlcId != null) {
@@ -651,7 +647,7 @@ class WorldMap {
                 return size;
             }
             var lastBankColumnY: Float = 0.0;
-            for (levelObject in (cast this.levelObjects[bankDepth] : Array<h2d.Object<Dynamic>>)) {
+            for (levelObject in this.levelObjects[bankDepth]) {
                 if (lastBankColumnY < levelObject.y) {
                     lastBankColumnY = levelObject.y;
                 }
@@ -937,7 +933,7 @@ class WorldMap {
             objects = new Array();
             nonSpecialLevelCount = 0;
             rowY = 0;
-            for (level_ in (cast levelCol : Array<LevelCard>)) {
+            for (level_ in levelCol) {
                 visible = this.isLevelVisible(level_.id);
                 linkedToVisible = false;
                 if (!visible) {
@@ -1133,7 +1129,7 @@ class WorldMap {
             for (col in this.levelObjects) {
                 col.splice(0, col.length);
             }
-            var levelObjects2: Array<Dynamic> = this.levelObjects;
+            var levelObjects2 = this.levelObjects;
             levelObjects2.splice(0, levelObjects2.length);
             this.container = container;
             this.scale = newscale;

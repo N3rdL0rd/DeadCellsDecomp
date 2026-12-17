@@ -211,7 +211,7 @@ class CrossBow extends tool.weap.BaseBow {
         }
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var initialDmg: Float;
         var var36: String;
         var var87: Array<Float>;

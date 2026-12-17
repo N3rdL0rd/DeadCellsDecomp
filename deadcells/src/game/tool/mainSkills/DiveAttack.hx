@@ -35,15 +35,10 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function activeFixedUpdate(): Void {
-        var var5: Int;
         this.hero._level.fx.fastFall(this.hero);
-        var hero2: en.Hero = this.hero;
-        if (this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
-            var5 = cast(this.skillInfos.props.color2, Int);
-        } else {
-            var5 = cast(this.skillInfos.props.color, Int);
-        }
-        hero2.drawTrail(var5, null, null);
+        this.hero.drawTrail(this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey")
+            ? cast(this.skillInfos.props.color2, Int)
+            : cast(this.skillInfos.props.color, Int), null, null);
     }
 
     public override function isUsingInputs(): Bool {

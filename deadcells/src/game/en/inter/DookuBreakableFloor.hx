@@ -69,20 +69,10 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     }
 
     public function target(duration: Float): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
         super.setAsNotAStablePos(true);
-        var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = () -> this.brightLerp;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> this.brightLerp = cast(_setV, Float);
-        var9 = var8;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var7, var9, cast 0, 0.8, duration * 0.9 * 1000.0);
-        this.targetTween = _tween;
+        this.targetTween = this.tw.create_(function(): Dynamic { return this.brightLerp; }, function(value: Dynamic): Void {
+            this.brightLerp = cast(value, Float);
+        }, (0 : Float), 0.8, null, duration * 0.9 * 1000.0);
     }
 
     public function killPf(overrideRespawnTime: Null<Float>, variance: Int = 2, force: Bool = false): Void {

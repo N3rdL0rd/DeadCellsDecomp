@@ -734,13 +734,9 @@ class Hook extends Power {
     }
 
     public function listOfHookableEntities(): Array<en.Mob> {
-        var var2: Array<en.Mob> = ([] : Array<en.Mob>);
-        for (var13 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            if (var13._team != (cast this.owner : en.Hero)._team) {
-                var2.push(var13);
-            }
-        }
-        return var2;
+        var self = this;
+        return [for (mob in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>))
+            if (mob._team != (cast self.owner : en.Hero)._team) mob];
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

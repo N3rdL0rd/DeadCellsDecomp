@@ -126,23 +126,13 @@ class CemeteryGraveCave extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var6: Null<Int>;
-        var var24: String;
         super.onFocus();
-        var userStory: tool.StoryManager = this._level.game.user.story;
-        if (userStory.counters.exists("cavernDoorOpened")) {
-            var6 = userStory.counters.get("cavernDoorOpened");
-        } else {
-            var6 = 0;
-        }
-        if (var6 != 1) {
-            var e: LightTip = super.createLightTip(null);
-            if (this.hasKey()) {
-                var24 = GetText.inlineL113(Lang.t, "Utiliser", null);
-            } else {
-                var24 = GetText.inlineL113(Lang.t, "Inspecter", null);
-            }
-            e.addActivate(var24, null, null);
+        var story = this._level.game.user.story;
+        var opened: Null<Int> = story.counters.exists("cavernDoorOpened") ? story.counters.get("cavernDoorOpened") : 0;
+        if (opened != 1) {
+            super.createLightTip(null).addActivate(
+                this.hasKey() ? GetText.inlineL113(Lang.t, "Utiliser", null) : GetText.inlineL113(Lang.t, "Inspecter", null),
+                null, null);
         }
     }
 

@@ -12,12 +12,12 @@ class StartBow extends tool.weap.BaseBow {
         super(o, i);
     }
 
-    public override function shoot(bulletsOut: Array<Dynamic>): Void {
+    public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         var pivot2: SpritePivot;
         var var86: LibGroup;
         var var88: LibGroup;
         var var91: FrameData;
-        super.shoot(cast bulletsOut);
+        super.shoot(bulletsOut);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
         var var54: Null<Float> = 1.2;
