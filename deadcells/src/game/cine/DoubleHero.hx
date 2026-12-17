@@ -1131,12 +1131,12 @@ class DoubleHero extends GameCinematic {
             pr.Game.ME.curLevel.fx.tailLineDots(this.king, 16711680, 1.0, 2.0, cast 1);
             var cd3: Cooldown = this.cd;
             var var308: Float = 0.06 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(843055104)) {
+            if (cd3.fastCheck.exists(#if deadcells_windows 845152256 #else 843055104 #end)) {
                 var312 = true;
             } else {
                 var20 = Math.ffloor(var308 * 1000.0);
                 var20 /= 1000.0;
-                var317 = cd3._getCdObject(843055104);
+                var317 = cd3._getCdObject(#if deadcells_windows 845152256 #else 843055104 #end);
                 if (var317 != null && var20 < var317.frames && false) {
                 } else {
                     if (var20 <= 0.0) {
@@ -1147,20 +1147,20 @@ class DoubleHero extends GameCinematic {
                             cd3.fastCheck.remove(var317.k);
                         }
                     } else {
-                        cd3.fastCheck.set(843055104, true);
+                        cd3.fastCheck.set(#if deadcells_windows 845152256 #else 843055104 #end, true);
                         if (var317 != null) {
                             var317.frames = var20;
                         } else {
-                            cd3.cdList.push(new CdInst(843055104, var20));
+                            cd3.cdList.push(new CdInst(#if deadcells_windows 845152256 #else 843055104 #end, var20));
                         }
                     }
                     if (null != null) {
                         if (var20 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
-                            var337 = cd3._getCdObject(843055104);
+                            var337 = cd3._getCdObject(#if deadcells_windows 845152256 #else 843055104 #end);
                             if (var337 == null) {
-                                throw 'cannot bind onComplete(${843055104}): cooldown ${843055104} isn\'t running';
+                                throw 'cannot bind onComplete(${#if deadcells_windows 845152256 #else 843055104 #end}): cooldown ${#if deadcells_windows 845152256 #else 843055104 #end} isn\'t running';
                             }
                             var337.cb = null;
                         }

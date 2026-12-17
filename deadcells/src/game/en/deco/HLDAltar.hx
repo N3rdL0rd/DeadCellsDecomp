@@ -139,7 +139,7 @@ class HLDAltar extends en.Deco {
                 _tween = tw3.create_(var53, var55, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
                 cd3 = this.cd;
                 var75 = Math.ffloor((this.transitionTime + this.offTime) * this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(845152256);
+                get3 = cd3.fastCheck.get(#if deadcells_windows 847249408 #else 845152256 #end);
                 if (get3 == null || !(var75 < get3.frames) || !false) {
                     if (var75 <= 0.0 && get3 != null) {
                         if (get3 != null) {
@@ -151,8 +151,8 @@ class HLDAltar extends en.Deco {
                         if (get3 != null) {
                             get3.frames = var75;
                         } else {
-                            cdInst2 = new tool.Cooldown.CdInst(845152256, var75);
-                            cd3.fastCheck.set(845152256, cdInst2);
+                            cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 847249408 #else 845152256 #end, var75);
+                            cd3.fastCheck.set(#if deadcells_windows 847249408 #else 845152256 #end, cdInst2);
                             cd3.cdList.push(cdInst2);
                         }
                     }
@@ -184,7 +184,7 @@ class HLDAltar extends en.Deco {
         this.volume = cast(volume, Float);
         var cd2: tool.Cooldown = this.cd;
         var var31: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(845152256);
+        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(#if deadcells_windows 847249408 #else 845152256 #end);
         if (get2 == null || !(var31 < get2.frames) || !false) {
             if (var31 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -196,8 +196,8 @@ class HLDAltar extends en.Deco {
                 if (get2 != null) {
                     get2.frames = var31;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(845152256, var31);
-                    cd2.fastCheck.set(845152256, cdInst);
+                    cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 847249408 #else 845152256 #end, var31);
+                    cd2.fastCheck.set(#if deadcells_windows 847249408 #else 845152256 #end, cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }

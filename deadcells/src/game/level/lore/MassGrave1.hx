@@ -420,11 +420,11 @@ class MassGrave1 extends LoreManager {
         }
         var cd3: tool.Cooldown = this.cd;
         var var94: Float = 0.03 * this.cd.baseFps;
-        if (cd3.fastCheck.exists(849346560)) {
+        if (cd3.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
             var27 = true;
         } else {
             var var102: Float = Math.ffloor(var94 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(849346560);
+            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
             if (get3 == null || !(var102 < get3.frames) || !false) {
                 if (var102 <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -436,8 +436,8 @@ class MassGrave1 extends LoreManager {
                     if (get3 != null) {
                         get3.frames = var102;
                     } else {
-                        cdInst2 = new tool.Cooldown.CdInst(849346560, var102);
-                        cd3.fastCheck.set(849346560, cdInst2);
+                        cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var102);
+                        cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst2);
                         cd3.cdList.push(cdInst2);
                     }
                 }

@@ -45,7 +45,7 @@ class GuacameleeChicken extends Entity {
             var49 = 1.0 + Math.random();
         }
         var var58: Float = Math.ffloor(var49 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(843055104);
+        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(#if deadcells_windows 845152256 #else 843055104 #end);
         if (get2 == null || !(var58 < get2.frames) || !false) {
             if (var58 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -57,8 +57,8 @@ class GuacameleeChicken extends Entity {
                 if (get2 != null) {
                     get2.frames = var58;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(843055104, var58);
-                    cd2.fastCheck.set(843055104, cdInst);
+                    cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 845152256 #else 843055104 #end, var58);
+                    cd2.fastCheck.set(#if deadcells_windows 845152256 #else 843055104 #end, cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }

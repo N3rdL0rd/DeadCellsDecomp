@@ -1749,7 +1749,7 @@ class LoreManager implements hxbit.Serializable {
                     altarCd2 = altar.cd;
                     var882 = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
                     fastCheck2 = altarCd.fastCheck;
-                    get2 = altarCd.fastCheck.get(847249408);
+                    get2 = altarCd.fastCheck.get(#if deadcells_windows 849346560 #else 847249408 #end);
                     var113 = get2;
                     if (var113 != null && var882 < var113.frames && false) {
                         continue;
@@ -1765,9 +1765,9 @@ class LoreManager implements hxbit.Serializable {
                         if (var113 != null) {
                             var113.frames = var882;
                         } else {
-                            cdInst = new tool.Cooldown.CdInst(847249408, var882);
+                            cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 849346560 #else 847249408 #end, var882);
                             fastCheck3 = altarCd.fastCheck;
-                            altarCd.fastCheck.set(847249408, cdInst);
+                            altarCd.fastCheck.set(#if deadcells_windows 849346560 #else 847249408 #end, cdInst);
                             altarCd.cdList.push(cdInst);
                         }
                     }

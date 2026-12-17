@@ -29,11 +29,11 @@ class ResearchDiary7 extends LoreManager {
         super.postUpdate(dt);
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(849346560)) {
+        if (cd2.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
             var10 = true;
         } else {
             var var27: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(849346560);
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
             if (get2 == null || !(var27 < get2.frames) || !false) {
                 if (var27 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -45,8 +45,8 @@ class ResearchDiary7 extends LoreManager {
                     if (get2 != null) {
                         get2.frames = var27;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(849346560, var27);
-                        cd2.fastCheck.set(849346560, cdInst);
+                        cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var27);
+                        cd2.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
