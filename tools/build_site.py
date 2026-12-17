@@ -27,7 +27,34 @@ from diff_opcodes import ORIGINAL_HL, RECOMPILED_HL, compare_project, game_top_l
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "deadcells" / "src" / "game"
 DONE_MARKER = "// This file has been completely decompiled."
-HISTORY_FILE = ROOT / "docs" / "progress" / "history.json"
+PROGRESS_DIR = ROOT / "docs" / "progress"
+
+# Two published sites share one generator: the Linux build (root of the Pages
+# site) and the Windows flavour (a subdirectory with its own history and
+# palette). Each links to the other.
+VARIANTS = {
+    "linux": {
+        "out": PROGRESS_DIR,
+        "title": "Dead Cells decompilation progress",
+        "lede": "Function-level match between the rebuilt <code>hlboot.dat</code> and the original Linux <code>hlboot.dat</code>.",
+        "link": '<a href="windows/">Windows build &rarr;</a>',
+        "windows": False,
+        "palette": {},
+    },
+    "windows": {
+        "out": PROGRESS_DIR / "windows",
+        "title": "Dead Cells decompilation progress &middot; Windows",
+        "lede": "Function-level match between the rebuilt Windows <code>hlboot.dat</code> (<code>build.windows.hxml</code>, <code>-D deadcells_windows</code>) and the original Windows bytecode embedded in <code>deadcells.exe</code>.",
+        "link": '<a href="../">&larr; Linux build</a>',
+        "windows": True,
+        # sand/rust palette so the two sites are easy to tell apart
+        "palette": {
+            "#f7f8f6": "#faf4ec", "#1e2421": "#2b1f18", "#5d6761": "#7b6455",
+            "#e2e5df": "#eadccb", "#cfd5cd": "#d9c4aa", "#e9ede7": "#f0e5d6",
+            "#3c8a7d": "#b9582b", "#9ac6ba": "#e6b08e", "#2d6c63": "#8e3d17",
+        },
+    },
+}
 
 
 def class_name_of(func_name: str) -> str:
@@ -48,7 +75,7 @@ def aggregate_by_class(results: dict) -> dict:
 
 def scan_decompiled_files() -> tuple[int, int]:
     """(files marked fully decompiled, total game .hx files)."""
-    files = [f for f in SRC.rglob("*.hx") if f.name != "_MatchInclude.hx"]
+    files = [f for f in SRC.rglob("*.hx") if f.name != "import.hx"]
     done = 0
     for f in files:
         try:
@@ -82,11 +109,12 @@ def record_history(
     partial_funcs: int | None = None,
     unsupported_funcs: int | None = None,
     missing_funcs: int | None = None,
+    history_file: Path = PROGRESS_DIR / "history.json",
 ) -> list:
     """Append (or update, if rerun on the same commit) a snapshot to history.json, return the full history."""
     history = []
-    if HISTORY_FILE.exists():
-        history = json.loads(HISTORY_FILE.read_text())
+    if history_file.exists():
+        history = json.loads(history_file.read_text())
 
     commit, dirty = git_commit()
     entry = {
@@ -109,8 +137,8 @@ def record_history(
     else:
         history.append(entry)
 
-    HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
-    HISTORY_FILE.write_text(json.dumps(history, indent=2))
+    history_file.parent.mkdir(parents=True, exist_ok=True)
+    history_file.write_text(json.dumps(history, indent=2))
     return history
 
 
@@ -163,7 +191,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dead Cells decompilation progress</title>
+<title>__TITLE__</title>
 <style>
   :root {
     --bg: #f7f8f6;
@@ -310,12 +338,12 @@ PAGE = """<!doctype html>
 <body>
 <a class="skip-link" href="#classes">Skip to class table</a>
 <header class="masthead">
-  <h1>Dead Cells decompilation progress</h1>
+  <h1>__TITLE__</h1>
   <div class="snapshot">
-    snapshot <strong>__COMMIT__</strong>__DIRTY__<br><time>__TIMESTAMP__</time>
+    snapshot <strong>__COMMIT__</strong>__DIRTY__<br><time>__TIMESTAMP__</time><br>__SITE_LINK__
   </div>
 </header>
-<p class="lede">Function-level match between the rebuilt <code>hlboot.match.dat</code> and original <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
+<p class="lede">__LEDE__ Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
 
 <section class="overview" aria-label="Current match overview">
   <div class="overview-top">
@@ -479,10 +507,12 @@ def build(
     strict: bool = True,
     use_equivalence: bool = True,
     jobs: int | None = None,
+    variant: str = "linux",
 ) -> None:
+    cfg = VARIANTS[variant]
     original = Bytecode.from_path(original_path)
     recompiled = Bytecode.from_path(recompiled_path)
-    game_names = game_top_level_names()
+    game_names = game_top_level_names(include_windows=cfg["windows"])
     results = compare_project(
         original,
         recompiled,
@@ -514,6 +544,7 @@ def build(
         partial_funcs=partial_funcs,
         unsupported_funcs=unsupported_funcs,
         missing_funcs=missing_funcs,
+        history_file=Path(cfg["out"]) / "history.json",
     )
     history_svg = render_history_svg(history)
 
@@ -533,9 +564,15 @@ def build(
     commit, dirty = git_commit()
     timestamp = history[-1]["timestamp"] if history else ""
     dirty_text = " (working tree dirty)" if dirty else ""
+    # The Linux site only links to the Windows site if that site was generated.
+    has_windows_site = (PROGRESS_DIR / "windows" / "index.html").exists()
+    site_link = cfg["link"] if variant != "linux" or has_windows_site else ""
     pct_of_total = lambda n: (n / total_funcs * 100) if total_funcs else 0.0
     page = PAGE
     replacements = {
+        "__TITLE__": cfg["title"],
+        "__LEDE__": cfg["lede"],
+        "__SITE_LINK__": site_link,
         "__COMMIT__": html.escape(commit),
         "__DIRTY__": html.escape(dirty_text),
         "__TIMESTAMP__": html.escape(timestamp),
@@ -560,6 +597,8 @@ def build(
     }
     for key, value in replacements.items():
         page = page.replace(key, value)
+    for old, new in cfg["palette"].items():
+        page = page.replace(old, new)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(page)
@@ -568,7 +607,8 @@ def build(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--out", default=str(ROOT / "docs" / "progress"), help="output directory")
+    parser.add_argument("--variant", choices=sorted(VARIANTS), default="linux")
+    parser.add_argument("--out", default=None, help="output directory (default depends on --variant)")
     parser.add_argument("--original", default=str(ORIGINAL_HL))
     parser.add_argument("--recompiled", default=str(RECOMPILED_HL))
     parser.add_argument("--jobs", type=int, default=None)
@@ -576,13 +616,15 @@ def main() -> None:
     parser.add_argument("--relaxed", action="store_true")
     args = parser.parse_args()
 
+    out = Path(args.out) if args.out else Path(VARIANTS[args.variant]["out"])
     build(
-        Path(args.out),
+        out,
         args.original,
         args.recompiled,
         strict=not args.relaxed,
         use_equivalence=not args.no_equivalence,
         jobs=args.jobs,
+        variant=args.variant,
     )
 
 

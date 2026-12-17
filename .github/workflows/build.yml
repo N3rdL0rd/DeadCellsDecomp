@@ -48,32 +48,33 @@ jobs:
       - name: Install patched Haxe libraries
         run: bash tools/setup_haxe405_libs.sh
 
-      - name: Build matching client
-        working-directory: deadcells
-        run: haxe build.match.hxml
-
-      - name: Upload matching client
-        uses: actions/upload-artifact@v4
-        with:
-          name: hlboot.match.dat
-          path: deadcells/bin/hlboot.match.dat
-          if-no-files-found: error
-
-      - name: Build runnable client
+      - name: Build client
         working-directory: deadcells
         run: haxe build.opengl.hxml
 
-      - name: Upload runnable client
+      - name: Upload client
         uses: actions/upload-artifact@v4
         with:
           name: hlboot.dat
           path: deadcells/bin/hlboot.dat
           if-no-files-found: error
 
+      - name: Build Windows client
+        working-directory: deadcells
+        run: haxe build.windows.hxml
+
+      - name: Upload Windows client
+        uses: actions/upload-artifact@v4
+        with:
+          name: hlboot-windows
+          path: deadcells/bin/windows/hlboot.dat
+          if-no-files-found: error
+
       - name: Fetch original bytecode
         id: fetch
         env:
           HLBOOT_DAT_URL: ${{ secrets.HLBOOT_DAT_URL }}
+          HLBOOT_WINDOWS_DAT_URL: ${{ secrets.HLBOOT_WINDOWS_DAT_URL }}
         run: |
           if [ -f hlboot.dat ]; then
             echo "have=true" >> "$GITHUB_OUTPUT"
@@ -84,10 +85,25 @@ jobs:
             echo "have=false" >> "$GITHUB_OUTPUT"
             echo "::warning::HLBOOT_DAT_URL secret is not configured; skipping the per-function diff report."
           fi
+          if [ -n "$HLBOOT_WINDOWS_DAT_URL" ]; then
+            curl -fsSL "$HLBOOT_WINDOWS_DAT_URL" -o hlboot-windows.dat
+            echo "have_windows=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have_windows=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::HLBOOT_WINDOWS_DAT_URL secret is not configured; skipping the Windows accuracy site."
+          fi
 
       - name: Generate per-function diff report
         if: steps.fetch.outputs.have == 'true'
         run: uv run tools/diff_report.py --game-only --output function-diffs.html
+
+      # The Windows site is generated first so the Linux site can link to it.
+      - name: Generate Windows progress site
+        if: steps.fetch.outputs.have_windows == 'true'
+        run: >-
+          uv run tools/build_site.py --variant windows
+          --original hlboot-windows.dat
+          --recompiled deadcells/bin/windows/hlboot.dat
 
       - name: Generate progress site
         if: steps.fetch.outputs.have == 'true'

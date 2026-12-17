@@ -2,7 +2,7 @@
 """
 Function-level bytecode matching for the decompilation.
 
-Compares every function in the matching build (deadcells/bin/hlboot.match.dat)
+Compares every function in the recompiled build (deadcells/bin/hlboot.dat)
 against the same-named function in the original game (hlboot.dat), using
 crashlink's disassembler as the source of truth for both. Functions that do
 not have identical opcodes are then checked with crashlink's behavioural
@@ -55,13 +55,12 @@ from crashlink.equivalence import Signature, signature
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINAL_HL = ROOT / "hlboot.dat"
-RECOMPILED_HL = ROOT / "deadcells" / "bin" / "hlboot.match.dat"
+RECOMPILED_HL = ROOT / "deadcells" / "bin" / "hlboot.dat"
 SRC = ROOT / "deadcells" / "src" / "game"
 
 # Generated project tooling / module glue that lives under deadcells/src/game
-# but isn't game code - never part of decompilation stats. See
-# tools/gen_match_include.py.
-TOOLING_CLASSES = {"_MatchInclude", "import"}
+# but isn't game code - never part of decompilation stats.
+TOOLING_CLASSES = {"import"}
 
 # Full-project comparisons fork workers that each allocate signature state.
 # Several concurrent comparisons can exhaust RAM, so full runs are serialised
@@ -87,7 +86,10 @@ def _project_lock():
             fcntl.flock(lock, fcntl.LOCK_UN)
 
 
-def game_top_level_names() -> set[str]:
+WINDOWS_SRC = ROOT / "deadcells" / "src" / "windows"
+
+
+def game_top_level_names(include_windows: bool = False) -> set[str]:
     """
     Top-level package/class names that are actually ours to decompile, derived
     from what's physically present under deadcells/src/game rather than a
@@ -96,18 +98,22 @@ def game_top_level_names() -> set[str]:
     via -lib (see docs/notes.md), so anything NOT in this set is either one of
     those libraries or the Haxe/HashLink/SDL standard library - present in
     both the original and recompiled bytecode "for free," not something this
-    project is decompiling.
+    project is decompiling. `include_windows` also counts the classes that only
+    exist in the Windows flavour (deadcells/src/windows, built with
+    `build.windows.hxml`).
     """
     names = set()
-    if not SRC.is_dir():
-        return names
-    for entry in SRC.iterdir():
-        if entry.name.startswith("."):
+    roots = [SRC] + ([WINDOWS_SRC] if include_windows else [])
+    for root in roots:
+        if not root.is_dir():
             continue
-        if entry.is_dir():
-            names.add(entry.name)
-        elif entry.suffix == ".hx":
-            names.add(entry.stem)
+        for entry in root.iterdir():
+            if entry.name.startswith("."):
+                continue
+            if entry.is_dir():
+                names.add(entry.name)
+            elif entry.suffix == ".hx":
+                names.add(entry.stem)
     return names - TOOLING_CLASSES
 
 

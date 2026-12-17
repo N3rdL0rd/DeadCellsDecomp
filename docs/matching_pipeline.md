@@ -5,20 +5,20 @@ This describes how bytecode matching is measured and reported in this project, a
 ## Build and comparison loop
 
 1. Install the Haxe 4.0.5 toolchain and patched libraries described in [Getting Started](gettingstarted.md).
-2. Build the matching target from `deadcells/`:
+2. Build from `deadcells/`:
 
    ```bash
-   haxe build.match.hxml
+   haxe build.opengl.hxml
    ```
 
    When several worktrees or agents compile concurrently, wrap the command with
-   `tools/haxe_guard.sh haxe build.match.hxml`. It serialises builds through a
+   `tools/haxe_guard.sh haxe build.opengl.hxml`. It serialises builds through a
    shared set of `flock` slots under `/tmp/deadcells-haxe-slots` (`HAXE_GUARD_SLOTS`,
    default 8) so parallel compiles cannot exhaust RAM.
 
-   This produces `deadcells/bin/hlboot.match.dat`. `build.match.hxml` includes `_MatchInclude.hx`, sets `-dce no`, and includes both `src/game` and `src/vendor` so every decompiled module is present in the output. It has an empty `_MatchInclude.main` and is for scoring, not for booting the game.
+   This produces `deadcells/bin/hlboot.dat`. `build.opengl.hxml` uses `-main Boot`, sets `-dce no`, and includes both `src/game` and `src/vendor` so every decompiled module is present in the output. The same file is the runnable client and the image that is scored.
 
-3. Load the original `hlboot.dat` and the recompiled `deadcells/bin/hlboot.match.dat` with `crashlink.core.Bytecode.from_path()`.
+3. Load the original `hlboot.dat` and the recompiled `deadcells/bin/hlboot.dat` with `crashlink.core.Bytecode.from_path()`.
 4. Index both images with `crashlink.core.SearchIndex.build()`. Functions pair by their full `"Class.method"` name rather than function index.
 5. Disassemble both sides with resolved operands. String, integer, float, function, and type operands resolve to their semantic values, so a diff is not affected by constant-pool ordering.
 6. Score opcode sequences with `difflib.SequenceMatcher`, and compare differing functions with crashlink's behavioural signatures (`crashlink.equivalence`).
@@ -62,16 +62,16 @@ uv run tools/score_server.py
 It loads `hlboot.dat` at startup (a few seconds), then listens on a Unix socket (`/tmp/deadcells-score.sock` by default; override with `--socket PATH` or `SCORE_SOCKET`, and `--original PATH` for a different original). Score functions from another terminal:
 
 ```bash
-uv run tools/score_fast.py --hl deadcells/bin/hlboot.match.dat '$Assets.getItem'
-uv run tools/score_fast.py --hl deadcells/bin/hlboot.match.dat --diff Power.onEnd
+uv run tools/score_fast.py --hl deadcells/bin/hlboot.dat '$Assets.getItem'
+uv run tools/score_fast.py --hl deadcells/bin/hlboot.dat --diff Power.onEnd
 ```
 
-`--hl` is the recompiled image to score against (a full `hlboot.match.dat` or a small stub-built `.hl` from `tools/stub_build.py`). Output lines match `score_one.py` exactly: `name: pct VERDICT (orig vs recomp ops)`, with `MISSING IN ORIGINAL` / `MISSING IN RECOMPILED` for absent functions. Verdicts and scores are the same computation as `score_one.py` (signature equivalence first, then exact opcode match).
+`--hl` is the recompiled image to score against (a full `hlboot.dat` or a small stub-built `.hl` from `tools/stub_build.py`). Output lines match `score_one.py` exactly: `name: pct VERDICT (orig vs recomp ops)`, with `MISSING IN ORIGINAL` / `MISSING IN RECOMPILED` for absent functions. Verdicts and scores are the same computation as `score_one.py` (signature equivalence first, then exact opcode match).
 
 Costs, on the current images:
 
 - Server startup: one `hlboot.dat` load and index build.
-- First request for a given `.hl`: one load and index build for that image. Images are cached by path, mtime and size (up to four at once), so a rebuilt file is picked up on the next request and a stub-built `.hl` loads far faster than the full `hlboot.match.dat`.
+- First request for a given `.hl`: one load and index build for that image. Images are cached by path, mtime and size (up to four at once), so a rebuilt file is picked up on the next request and a stub-built `.hl` loads far faster than the full `hlboot.dat`.
 - Repeat requests against an unchanged `.hl`: effectively instant for small functions (well under a second), versus a full reload per `score_one.py` call. After the one-off startup and first-request loads, iterating on one function is a rebuild (or stub build) plus a sub-second query.
 
 For scripts, `--stdio` mode reads newline-delimited JSON requests on stdin and writes one JSON response per line on stdout; logs go to stderr. A request is `{"hl": PATH, "names": [NAME, ...], "diff": false}` and the response is `{"results": [...]}` with `name`, `score`, `verdict`, `orig_ops` and `recomp_ops` per function (plus `diff` when requested, `missing_in` for missing functions, or a top-level `error` for a request that cannot be served, such as a missing `.hl` file; the server keeps serving after such errors). `tools/test_score_server.py` exercises this mode end to end against `score_one.py`, including missing-function and missing-`.hl` cases:
@@ -80,7 +80,7 @@ For scripts, `--stdio` mode reads newline-delimited JSON requests on stdin and w
 uv run python tools/test_score_server.py
 ```
 
-Fall back to the full build plus `diff_opcodes.py` / `diff_report.py` when the question is whole-program rather than per-function: field and method ordering, `$Data`/`$Const` index shifts, generic signature changes at call sites, functions missing from the full build, and any final progress count. A stub-built `.hl` contains only its target classes, so functions outside the stub report as missing in the recompiled image by construction; that is a property of the stub, not a match result. Use the server to iterate, then confirm on a full `build.match.hxml` build.
+Fall back to the full build plus `diff_opcodes.py` / `diff_report.py` when the question is whole-program rather than per-function: field and method ordering, `$Data`/`$Const` index shifts, generic signature changes at call sites, functions missing from the full build, and any final progress count. A stub-built `.hl` contains only its target classes, so functions outside the stub report as missing in the recompiled image by construction; that is a property of the stub, not a match result. Use the server to iterate, then confirm on a full `build.opengl.hxml` build.
 
 ### `tools/diff_report.py`
 
@@ -109,13 +109,9 @@ The page combines the per-function matching results with the `// This file has b
 
 Snapshots record the commit, dirty state, timestamp, match counts, average score, and marked-file counts. Rerunning on the same commit updates that commit's snapshot.
 
-### `tools/gen_match_include.py`
-
-Writes `deadcells/src/game/_MatchInclude.hx` and `deadcells/build.match.hxml`. Run it after adding or removing top-level game packages or classes.
-
 ## Reachability and module layout
 
-Haxe type-checks and emits code only for classes reachable from `-main` unless explicitly included. The matching build uses a minimal `_MatchInclude` main and a scoped `--macro include()` call over `src/game` and `src/vendor` so all decompiled classes are present in `hlboot.match.dat` while vendor library classpaths cannot collide with game packages. The runnable build (`build.opengl.hxml` / `build.dev.hxml`) uses `_base.hxml` → `-main Boot` and writes `deadcells/bin/hlboot.dat`.
+Haxe type-checks and emits code only for classes reachable from `-main` unless explicitly included. The build keeps `-main Boot` and adds `-dce no` plus a scoped `--macro include()` call over `src/game` and `src/vendor`, so every decompiled class is present in `hlboot.dat` (as in the original game) while vendor library classpaths cannot collide with game packages. `build.windows.hxml` does the same with `-D deadcells_windows` and `src/windows`.
 
 The decompiled game source currently uses files under `deadcells/src/vendor` for `h2d`, `h3d`, `hxd`, `hxsl`, `format`, `sdl`, and `hxbit`. `castle`, `hscript`, and `hlsteam` are linked from patched upstream clones created by `tools/setup_haxe405_libs.sh`. See [WIP Notes](notes.md) for details on library mapping.
 
@@ -128,4 +124,4 @@ The decompiled game source currently uses files under `deadcells/src/vendor` for
 
 ## Continuous integration
 
-`.github/workflows/build.yml` builds `deadcells/bin/hlboot.match.dat` with Haxe 4.0.5 and uploads it as the `hlboot.match.dat` artifact, then builds `deadcells/bin/hlboot.dat` with `build.opengl.hxml` and uploads it as the `hlboot.dat` artifact. When the repository secret `HLBOOT_DAT_URL` is configured, the workflow downloads the original bytecode, generates `function-diffs.html` with `tools/diff_report.py --game-only`, and uploads it as the `function-diffs` artifact. Without the secret, the diff report step is skipped.
+`.github/workflows/build.yml` builds `deadcells/bin/hlboot.dat` with Haxe 4.0.5 and uploads it as the `hlboot.dat` artifact, then builds `deadcells/bin/hlboot.dat` with `build.opengl.hxml` and uploads it as the `hlboot.dat` artifact. When the repository secret `HLBOOT_DAT_URL` is configured, the workflow downloads the original bytecode, generates `function-diffs.html` with `tools/diff_report.py --game-only`, and uploads it as the `function-diffs` artifact. Without the secret, the diff report step is skipped.

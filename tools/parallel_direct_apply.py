@@ -5,7 +5,7 @@ worktree, so full-project Haxe compiles never contend with each other.
 
 Why worktrees, not threads/processes against one directory: Haxe compiles the
 WHOLE project every time, and there's one shared output file
-(deadcells/bin/hlboot.match.dat). Two workers testing different candidates
+(deadcells/bin/hlboot.dat). Two workers testing different candidates
 concurrently against the same tree would each see the other's uncommitted
 edit mixed into their own compile, and both would race writing the same
 output. Locking individual source files (as tools/agent_pipeline.py does)
@@ -13,7 +13,7 @@ doesn't fix this - the compile itself needs a consistent whole-tree view.
 
 `git worktree` gives each worker a real, independent checkout while sharing
 one .git object store (cheap - not a full clone), so each gets its own
-deadcells/bin/hlboot.match.dat. The shared, globally-installed haxelib packages
+deadcells/bin/hlboot.dat. The shared, globally-installed haxelib packages
 under /tmp/haxelib are only ever READ during compilation, so concurrent
 access across worktrees is safe with no extra handling.
 
@@ -91,15 +91,15 @@ def main() -> None:
         (wt_path / "hlboot.dat").symlink_to(hlboot)
     print("Linked hlboot.dat into each worktree.")
 
-    # direct_apply.py's build_queue() loads deadcells/bin/hlboot.match.dat immediately,
+    # direct_apply.py's build_queue() loads deadcells/bin/hlboot.dat immediately,
     # before doing anything else - true in the main tree (continuously rebuilt
     # all session) but not in a brand new worktree, which has never been
     # compiled once. Bootstrap one build per worktree first, in parallel (each
     # worktree has its own independent bin/ output, so this is as safe to
     # parallelize as the shards themselves).
-    print("Bootstrapping an initial build.match.hxml in each worktree (needed before hlboot.match.dat exists)...")
+    print("Bootstrapping an initial build.opengl.hxml in each worktree (needed before hlboot.dat exists)...")
     bootstrap_procs = [
-        (i, subprocess.Popen(["haxe", "build.match.hxml"], cwd=wt_path / "deadcells",
+        (i, subprocess.Popen(["haxe", "build.opengl.hxml"], cwd=wt_path / "deadcells",
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True))
         for i, (wt_path, _branch) in enumerate(worktrees)
     ]
@@ -177,11 +177,11 @@ def main() -> None:
 
     print(f"\nMerged {merged_files} files total. Running final verification build...")
     dev = run(["haxe", "build.dev.hxml"], cwd=ROOT / "deadcells")
-    match = run(["haxe", "build.match.hxml"], cwd=ROOT / "deadcells")
+    match = run(["haxe", "build.opengl.hxml"], cwd=ROOT / "deadcells")
     dev_ok = dev.returncode == 0
     match_ok = match.returncode == 0
     print(f"build.dev.hxml: {'OK' if dev_ok else 'FAILED'}")
-    print(f"build.match.hxml: {'OK' if match_ok else 'FAILED'}")
+    print(f"build.opengl.hxml: {'OK' if match_ok else 'FAILED'}")
     if not dev_ok:
         print(dev.stderr[-2000:])
     if not match_ok:

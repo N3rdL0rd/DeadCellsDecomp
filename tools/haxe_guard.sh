@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run a command (normally `haxe build.match.hxml`) while holding one of N
+# Run a command (normally `haxe build.opengl.hxml`) while holding one of N
 # shared slots under /tmp/deadcells-haxe-slots.
 #
 # Parallel agent worktrees each compile the whole project (~1-4 GB RSS per

@@ -8,7 +8,7 @@
 2. For each target function, collect the current source, crashlink decompiler pseudocode, and either the last compiler error or a unified opcode diff from `diff_opcodes.py`.
 3. Send the context to an OpenAI-completions-compatible chat endpoint and request only the replacement method.
 4. Validate the returned method text against the target method name and balanced braces before touching the source tree. Whole-file rewrites are supported as a fallback with class/function name checks.
-5. Apply the edit, compile with `haxe build.dev.hxml`, rebuild `deadcells/bin/hlboot.match.dat` with `haxe build.match.hxml`, and score the function.
+5. Apply the edit, compile with `haxe build.dev.hxml`, rebuild `deadcells/bin/hlboot.dat` with `haxe build.opengl.hxml`, and score the function.
 6. Retry up to three attempts per function. Keep the best result; mark functions still below 80% as `deferred` for a later stronger-model pass instead of retrying them indefinitely.
 
 Edits, compilation, and scoring are serialized because workers share one source tree and one compiled output. Model requests run concurrently.

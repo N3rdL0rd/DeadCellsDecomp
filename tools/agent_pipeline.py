@@ -16,7 +16,7 @@ tools/diff_opcodes.py, and keeps the best-scoring compiling result.
 Concurrency model (read this before assuming it's fully parallel):
   - Generation (the API call) is the slow, I/O-bound part and runs across
     --workers threads freely.
-  - Applying an edit + `haxe build.dev.hxml` + rebuilding hlboot.match.dat + diffing
+  - Applying an edit + `haxe build.dev.hxml` + rebuilding hlboot.dat + diffing
     is serialized behind one global lock, because all workers share the same
     deadcells/src/game tree and there's one compiled output. This is fast in
     practice (~2s dev-check, ~2s opengl rebuild - see docs/matching_pipeline.md)
@@ -28,7 +28,7 @@ Concurrency model (read this before assuming it's fully parallel):
 
 Original bytecode (hlboot.dat) is loaded once and held in memory for the
 whole run - loading it is the single slowest operation (~19s) and it never
-changes, unlike the recompiled hlboot.match.dat which is reloaded after every
+changes, unlike the recompiled hlboot.dat which is reloaded after every
 successful compile.
 
 Functions that end a run scoring below DEFER_THRESHOLD are marked "deferred" in
@@ -75,7 +75,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEADCELLS = ROOT / "deadcells"
 SRC = DEADCELLS / "src" / "game"
 ORIGINAL_HL = ROOT / "hlboot.dat"
-RECOMPILED_HL = DEADCELLS / "bin" / "hlboot.match.dat"
+RECOMPILED_HL = DEADCELLS / "bin" / "hlboot.dat"
 LEDGER_FILE = ROOT / "tools" / "agent_runs" / "ledger.json"
 LOG_DIR = ROOT / "tools" / "agent_runs" / "logs"
 
@@ -539,21 +539,21 @@ def try_compile() -> Optional[str]:
 
 
 def rebuild_match_hl() -> Optional[str]:
-    """None if `haxe build.match.hxml` succeeds, else its stderr. build.match.hxml
+    """None if `haxe build.opengl.hxml` succeeds, else its stderr. build.opengl.hxml
     (not build.opengl.hxml) is what's used for scoring: it force-includes every
     class under deadcells/src/game regardless of whether Boot's game loop
     reaches it yet, since Haxe only type-checks/compiles what's reachable from
     -main otherwise - without this, most of the game is silently absent from
     the compiled output and permanently unscoreable. See
-    tools/gen_match_include.py and docs/matching_pipeline.md."""
+    docs/matching_pipeline.md."""
     result = subprocess.run(
-        ["haxe", "build.match.hxml"], cwd=DEADCELLS, capture_output=True, text=True, timeout=120
+        ["haxe", "build.opengl.hxml"], cwd=DEADCELLS, capture_output=True, text=True, timeout=120
     )
     return None if result.returncode == 0 else result.stderr
 
 
 def score_function(original: Bytecode, orig_func: Function, func_name: str) -> tuple[float, str]:
-    """Rebuild's SearchIndex for the just-recompiled hlboot.match.dat and score one function.
+    """Rebuild's SearchIndex for the just-recompiled hlboot.dat and score one function.
     Returns (score, unified_diff_text)."""
     recompiled = Bytecode.from_path(str(RECOMPILED_HL))
     recomp_idx = SearchIndex.build(recompiled)

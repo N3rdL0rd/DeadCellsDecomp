@@ -1,0 +1,10 @@
+# Windows flavour of the OpenGL build: enables the Windows-only code paths
+# (Razer Chroma, Discord Rich Presence, platform cooldown key order) and writes
+# bin/windows/hlboot.dat. The Linux build is unchanged when this is not used.
+_base.hxml
+-D windowSize=1280x720
+-D deadcells_windows
+-cp src/windows
+-hl bin/windows/hlboot.dat
+-dce no
+--macro include('', true, null, ['src/game', 'src/vendor', 'src/windows'])

@@ -8,7 +8,7 @@ recompiled image. Exact byte-identical functions are omitted.
 
 Usage:
     uv run tools/diff_report.py --game-only --output function-diffs.html
-    uv run tools/diff_report.py --original hlboot.dat --recompiled deadcells/bin/hlboot.match.dat
+    uv run tools/diff_report.py --original hlboot.dat --recompiled deadcells/bin/hlboot.dat
 """
 
 import argparse

@@ -4,7 +4,7 @@
 
 - v35 (`50edff4`) of Dead Cells, plus its `hlboot.dat` bytecode. The Windows version requires extraction with [alivecells](https://github.com/N3rdL0rd/alivecells); other PC platforms include the file in the game directory.
 - Python 3.13 and [uv](https://docs.astral.sh/uv/).
-- [Haxe 4.0.5](https://haxe.org/download/version/4.0.5/). The matching build and patched libraries target this compiler version.
+- [Haxe 4.0.5](https://haxe.org/download/version/4.0.5/). The build and patched libraries target this compiler version.
 - The Neko runtime (`libneko.so.2`), required by Haxe 4.0.5's `haxelib` executable when resolving `-lib` dependencies.
 - Git.
 
@@ -33,11 +33,11 @@ Build the matching target from the `deadcells` directory:
 
 ```bash
 cd deadcells
-haxe build.match.hxml
+haxe build.opengl.hxml
 cd ..
 ```
 
-This writes `deadcells/bin/hlboot.match.dat`, a scoring build whose entry point is an empty `_MatchInclude.main` (not runnable). Compare it with the original bytecode:
+This writes `deadcells/bin/hlboot.dat`. It is the runnable client and also contains every game and vendor class, so it is scored directly against the original bytecode:
 
 ```bash
 uv run tools/diff_opcodes.py --game-only
@@ -60,12 +60,6 @@ Mark a file as complete by placing this on its first line after its implementati
 // This file has been completely decompiled.
 ```
 
-Add or remove top-level packages/classes only when needed, then regenerate the match include and build file:
-
-```bash
-uv run tools/gen_match_include.py
-```
-
 ## Running the built game
 
 Build the runnable target from the `deadcells` directory:
@@ -78,4 +72,4 @@ cd ..
 
 This writes `deadcells/bin/hlboot.dat` with `Boot` as the entry point. To run it, place it in a directory next to the game's `res.pak`, language data, matching HashLink runtime libraries, and `steam.hdll` (or a compatible stub), and launch it with the HashLink VM. The original game files and platform libraries are not included in this repository.
 
-CI publishes two artifacts: `hlboot.dat` (the runnable OpenGL build) and `hlboot.match.dat` (the matching/scoring build).
+CI publishes two artifacts: `hlboot.dat` (Linux) and `hlboot-windows` (a `hlboot.dat` built with `build.windows.hxml`).

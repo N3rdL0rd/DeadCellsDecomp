@@ -33,7 +33,7 @@ Dead Cells uses several open-source Haxe libraries, mostly from the Motion Twin 
 
 ### Compile-time layout
 
-The matching build targets Haxe 4.0.5.
+The build targets Haxe 4.0.5.
 
 - `castle` (`cdb`), `hscript`, and `hlsteam` are linked with `-lib` from patched upstream clones. Their patches are in `patches/castle-haxe405.patch`, `patches/hscript-haxe405.patch`, and `patches/hlsteam-haxe405.patch`. `tools/setup_haxe405_libs.sh` pins the matching commits and applies those patches.
 - `h2d`, `h3d`, `hxd`, `hxsl`, `format`, `sdl`, and `hxbit` currently come from decompiled source copies under `deadcells/src/vendor`. The upstream versions of these packages use macros or inlining that cause excessive compiler memory use during HashLink code generation on this codebase. Replacing the vendored copies with patched upstream libraries is planned for later.

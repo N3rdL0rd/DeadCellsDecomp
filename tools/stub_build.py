@@ -1012,7 +1012,7 @@ def main() -> int:
         initial_deps.update(referenced_types(index.text_of_rel(rel), own_fqns, index))
     builder.stub_closure(sorted(initial_deps), own_fqns)
     # Haxe only types classes reachable from -main, and `-dce no` alone does
-    # not pull in unreferenced classes (see tools/gen_match_include.py), so
+    # not pull in unreferenced classes, so
     # the shim holds a static var of each target type to force typing.
     keep_vars = "".join(
         f"    static var __keep{i}: {fqn};\n" for i, fqn in enumerate(target_fqns)

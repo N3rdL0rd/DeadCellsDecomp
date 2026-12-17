@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fast client for tools/score_server.py.
 
-Usage: uv run tools/score_fast.py --hl deadcells/bin/hlboot.match.dat [--diff] NAME...
+Usage: uv run tools/score_fast.py --hl deadcells/bin/hlboot.dat [--diff] NAME...
 Output lines match /tmp/score_one.py exactly.
 Start the server first: uv run tools/score_server.py
 """
