@@ -124,4 +124,9 @@ The decompiled game source currently uses files under `deadcells/src/vendor` for
 
 ## Continuous integration
 
-`.github/workflows/build.yml` builds `deadcells/bin/hlboot.dat` with Haxe 4.0.5 and uploads it as the `hlboot.dat` artifact, then builds `deadcells/bin/hlboot.dat` with `build.opengl.hxml` and uploads it as the `hlboot.dat` artifact. When the repository secret `HLBOOT_DAT_URL` is configured, the workflow downloads the original bytecode, generates `function-diffs.html` with `tools/diff_report.py --game-only`, and uploads it as the `function-diffs` artifact. Without the secret, the diff report step is skipped.
+`.github/workflows/build.yml` builds with Haxe 4.0.5 and uploads two artifacts: `hlboot.dat` (`build.opengl.hxml`, Linux) and `hlboot-windows` (`build.windows.hxml`, a `hlboot.dat` built with `-D deadcells_windows`). The same files are what get scored; there is no separate scoring image.
+
+Secrets (both optional; each step is skipped when its secret is unset):
+
+- `HLBOOT_DAT_URL` - URL of the original Linux `hlboot.dat`. Enables `function-diffs.html` (`tools/diff_report.py --game-only`) and the Linux progress site at the Pages root.
+- `HLBOOT_WINDOWS_DAT_URL` - URL of the original Windows bytecode (the `HLB` image embedded in the Windows `deadcells_gl.exe`, extracted to a standalone file; crashlink also loads the `.exe` directly). Enables the Windows progress site at `/windows/`, which scores `deadcells/bin/windows/hlboot.dat` against it using `tools/build_site.py --variant windows` and uses its own sand/rust colour scheme. The Linux site links to it only when it was generated.

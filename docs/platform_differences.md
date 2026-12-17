@@ -57,3 +57,19 @@ steamcmd +@sSteamCmdForcePlatformType windows +force_install_dir /tmp/deadcells-
 uv run tools/compare_platforms.py --a /tmp/deadcells-win/deadcells.exe \
   --b /tmp/deadcells-win/deadcells_gl.exe --json /tmp/platform-diff.json
 ```
+
+## Building and using the Windows flavour
+
+```bash
+cd deadcells && haxe build.windows.hxml     # -D deadcells_windows, writes bin/windows/hlboot.dat
+```
+
+`-D deadcells_windows` enables the Windows-only code (Razer Chroma, Discord Rich
+Presence, and the Windows cooldown key order), with Windows-only classes under
+`deadcells/src/windows`. The default build never sees these. The OpenGL build
+targets the SDL/OpenGL stack, so it corresponds to `deadcells_gl.exe`, not the
+DirectX `deadcells.exe`.
+
+To try it, copy `hlboot.dat` into a Windows game folder; HashLink loads an
+`hlboot.dat` next to the executable ahead of any embedded bytecode
+(not verified on Windows from this repository).
