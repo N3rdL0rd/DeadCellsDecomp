@@ -477,7 +477,9 @@ class Fountain extends en.Interactive {
         var var6: Bool;
         var var31: Bool;
         super.onFocus();
-        if (!this.used && !this.broken) {
+        if (!(!this.used && !this.broken)) {
+            var31 = false;
+        } else {
             if (!this._level.game.hero.canUseInteractive(this)) {
                 gameHero = this._level.game.hero;
                 var6 = gameHero.life < gameHero.maxLife;
@@ -485,8 +487,6 @@ class Fountain extends en.Interactive {
                 var6 = true;
             }
             var31 = var6 || this._level.game.hero._level.game.data.heroInfection > 0.0;
-        } else {
-            var31 = false;
         }
         if (var31) {
             var e: LightTip = super.createLightTip(null);

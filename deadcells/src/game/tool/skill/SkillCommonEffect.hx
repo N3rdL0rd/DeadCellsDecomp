@@ -75,9 +75,7 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         if (e.life > 0 && !e.destroyed) {
             var var27: Int = (var24 > 0.0 ? 1 : -1);
             var var34: Float = 0.5 + (e.dx + e.bdx + (var24 < 0.0 ? -var24 : var24)) * 5.0;
-            if (e.get_pf() == null) {
-                var36 = 0.0;
-            } else {
+            if (!(e.get_pf() == null)) {
                 var40 = e.cx + e.xr;
                 if (var27 == -1) {
                     var42 = e.get_pf().left;
@@ -87,6 +85,8 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
                 }
                 var49 = var40 - var42;
                 var36 = (var49 < 0.0 ? -var49 : var49);
+            } else {
+                var36 = 0.0;
             }
             if (var34 < var36) {
                 e.bump(var24, cautiousBumpY2, true);

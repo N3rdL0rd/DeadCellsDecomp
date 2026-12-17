@@ -250,14 +250,14 @@ class S_Worm extends en.Mob {
     public override function onDamage(a: tool.atk.AttackData): Void {
         var var13: Bool;
         super.onDamage(a);
-        if (a.source != null && Std.is(a.source, en.Hero) || a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-            var13 = false;
-        } else {
+        if (!(a.source != null && Std.is(a.source, en.Hero) || a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var random2: Int = Std.random(100);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
             var13 = random2 < cast(this._infos.props.directHitStunChance, Float) * 100.0;
+        } else {
+            var13 = false;
         }
         if (var13 && a.dmgType == DamageType.Physical) {
             super.setAffectS(8, 0.2 + Math.random() * 0.3);

@@ -294,8 +294,8 @@ class Throne extends en.Interactive {
         super.setGlitch(false);
         super.removeAllAffects(28);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            var var77: Int = e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
-            e.bump(var77 * 0.9, -0.1, null);
+            
+            e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * 0.9, -0.1, null);
             e.setAffectS(8, 1.0);
             e.spr.get_anim().stopWithStateAnims();
         }

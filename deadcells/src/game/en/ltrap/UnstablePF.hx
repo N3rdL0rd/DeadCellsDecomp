@@ -75,8 +75,8 @@ class UnstablePF extends en.LevelTrap {
             this.tDown = "unstablePlatformALDown";
             this.tUp = "unstablePlatformALUp";
         }
-        var var7: Int = Type.enumIndex(this.mode);
-        switch (var7) {
+        
+        switch (Type.enumIndex(this.mode)) {
             case 0:
                 super.initSprite(Assets.gameElements, this.tIdle, 0.5, cast 0, Const.DP_ROOM_MAIN, null, null, null);
             case 1:

@@ -18,7 +18,11 @@ class BR_HUB extends level.LevelStruct {
         if (game == null || !game.isBossRush()) {
             return start;
         }
-        if (!game.bossRush.isOver()) {
+        if (!(!game.bossRush.isOver())) {
+            node = super.createNode("Blacksmith", null, null, null).addAfter(start, null);
+            node = super.createNode("Collector", null, null, null).addAfter(node, null);
+            node = this.addTreasureAfter(node);
+        } else {
             var var12: RoomNode = super.createNode(null, "BossRushUpChoice", null, null);
             var12 = var12.addAfter(start, null);
             node = var12;
@@ -43,10 +47,6 @@ class BR_HUB extends level.LevelStruct {
                 var121 = var12;
             }
             node = this.addBossDoorsAfter(var121);
-        } else {
-            node = super.createNode("Blacksmith", null, null, null).addAfter(start, null);
-            node = super.createNode("Collector", null, null, null).addAfter(node, null);
-            node = this.addTreasureAfter(node);
         }
         game.bossRush.onLevelStructEnd(this.shouldHaveInterBoss());
         return start;

@@ -84,10 +84,10 @@ class TierBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
 
     public override function getBoundsRec(relativeTo: h2d.Object<Dynamic>, out: h2d.col.Bounds, forSize: Bool): Void {
         super.syncPos();
-        var var31: Int = Std.int(Math.round(this.widAsk * this.get_pixelScale()) * 3 + Std.int(2.0 * this.get_pixelScale()) * 2);
-        var var35: Int = Std.int(this.heiAsk * this.get_pixelScale());
-        var var39: Int = Std.int(0.0 * this.get_pixelScale()) * 2;
-        super.addBounds(relativeTo, out, 0.0, 0.0, var31, Std.int(var35 + var39));
+        
+        
+        
+        super.addBounds(relativeTo, out, 0.0, 0.0, (Std.int(Math.round(this.widAsk * this.get_pixelScale()) * 3 + Std.int(2.0 * this.get_pixelScale()) * 2)), Std.int((Std.int(this.heiAsk * this.get_pixelScale())) + (Std.int(0.0 * this.get_pixelScale()) * 2)));
     }
 }
 

@@ -209,8 +209,8 @@ class TextInput extends Process {
         var audio: Audio = Audio.ME;
         audio.playUIEvent(this.validSfx, null);
         var onValidate2 = this.onValidate;
-        var var13: String = this.textInput.text.length > 0 ? this.textInput.text : null;
-        onValidate2(var13);
+        
+        onValidate2((this.textInput.text.length > 0 ? this.textInput.text : null));
         this.close();
     }
 

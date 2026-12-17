@@ -1313,9 +1313,7 @@ class Samurai extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     var34 = (var30 > 0.0 ? 1 : -1);
                     var42 = 0.5 + (this.dx + this.bdx + (var30 < 0.0 ? -var30 : var30)) * 5.0;
-                    if (super.get_pf() == null) {
-                        var44 = 0.0;
-                    } else {
+                    if (!(super.get_pf() == null)) {
                         var48 = this.cx + this.xr;
                         if (var34 == -1) {
                             var50 = super.get_pf().left;
@@ -1325,6 +1323,8 @@ class Samurai extends en.Mob {
                         }
                         var57 = var48 - var50;
                         var44 = (var57 < 0.0 ? -var57 : var57);
+                    } else {
+                        var44 = 0.0;
                     }
                     if (var42 < var44) {
                         super.bump(var30, 0.0, true);

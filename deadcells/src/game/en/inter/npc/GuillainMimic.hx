@@ -55,21 +55,7 @@ class GuillainMimic extends en.inter.Npc {
         var get3: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
-        if (this._level.map.id == "Bank") {
-            var speechId2: Int = this.speechId;
-            switch (speechId2) {
-                case 0:
-                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_1", null), null, null, null);
-                case 1:
-                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_2", null), null, null, null);
-                case 2:
-                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_3", null), null, null, null);
-                case 3:
-                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_4", null), null, null, null);
-                default:
-                    super.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
-            }
-        } else {
+        if (!(this._level.map.id == "Bank")) {
             var speechId3: Int = this.speechId;
             switch (speechId3) {
                 case 0:
@@ -122,6 +108,20 @@ class GuillainMimic extends en.inter.Npc {
                             this.lastSay.tf.set_textColor(16777215);
                         }
                     }
+            }
+        } else {
+            var speechId2: Int = this.speechId;
+            switch (speechId2) {
+                case 0:
+                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_1", null), null, null, null);
+                case 1:
+                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_2", null), null, null, null);
+                case 2:
+                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_3", null), null, null, null);
+                case 3:
+                    super.say(GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_DIALOG_4", null), null, null, null);
+                default:
+                    super.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
             }
         }
         this.speechId++;
