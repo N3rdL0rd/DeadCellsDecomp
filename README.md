@@ -1,6 +1,6 @@
 # Dead Cells Decompilation Project
 
-A work-in-progress decompilation of v35 (`50edff4`) of the PC version of Dead Cells back to Haxe source.
+A work-in-progress decompilation of v35 (`8b5231c`) of the PC version of Dead Cells back to Haxe source.
 
 ## Status
 
