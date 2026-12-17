@@ -502,6 +502,9 @@ class Options extends OptionsBase {
         super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "VIDÉO", null));
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Plein écran", null), null, () -> Main.ME.options.displayMode = 1, Main.ME.options.displayMode == 1, this.scrollerFlow);
+#if deadcells_windows
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Plein écran fenêtré", null), null, () -> { Main.ME.options.displayMode = 2; }, Main.ME.options.displayMode == 2, this.scrollerFlow);
+#end
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Fenêtré", null), null, () -> Main.ME.options.displayMode = 0, Main.ME.options.displayMode == 0, this.scrollerFlow);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer VSync", null), null, __anon_37183, Main.ME.options.vsync, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_VIDEO_SEPARATOR_INTERFACE", null), this.scrollerFlow);

@@ -1312,7 +1312,11 @@ class Options {
         var var10: Int = this.displayMode;
         switch (var10) {
             case 0, 2:
+#if deadcells_windows
+                var10 = 2;
+#else
                 var10 = 1;
+#end
             case 1:
                 var10 = 1;
             case 3:

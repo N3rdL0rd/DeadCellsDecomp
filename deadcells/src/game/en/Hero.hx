@@ -1885,6 +1885,9 @@ class Hero extends Entity {
             var20 = this._level.game.user;
         }
         var20.userStats.checkGreaterQuantityCell();
+#if deadcells_windows
+        pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.cellCollectEffect);
+#end
     }
 
     public function substractCells(v: Int, noStats: Bool = false): Void {
@@ -6090,6 +6093,9 @@ this.applyHudLockFade();
         var var16: Float;
         var var58: Float;
         var typeSnd: hxd.res.Sound;
+#if deadcells_windows
+        pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.hitEffect);
+#end
         if (a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.BleedExplosion && a.dmgType != DamageType.Poison && a.dmgType != DamageType.DarkMatter && a.dmgType != DamageType.ElectricityOverflow) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             if (controller2.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && controller2.parent.gc != null) {

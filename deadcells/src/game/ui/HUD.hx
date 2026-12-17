@@ -1109,6 +1109,10 @@ class HUD extends Process {
     }
 
     public function updateRichPresence(): Void {
+#if deadcells_windows
+        var tiers: String = 'B: ${this.game.hero.brutalityTier} T: ${this.game.hero.tacticTier} S: ${this.game.hero.survivalTier}';
+        WindowsNative.discordUpdateState((@:privateAccess tiers.toUtf8()), true);
+#end
     }
 
     public function setHealings(cur: Int, max: Int): Void {

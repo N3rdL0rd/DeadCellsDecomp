@@ -159,6 +159,9 @@ class Heal extends tool.Cooldown.HeroMainSkill {
             get4.frames = 0.0;
             heroCd.fastCheck.remove(get4.k);
         }
+#if deadcells_windows
+        pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.healEffect);
+#end
     }
 
     public override function isUsingInputs(): Bool {

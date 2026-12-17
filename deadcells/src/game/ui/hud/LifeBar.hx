@@ -1090,6 +1090,39 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             label6.y = var614;
         }
         this.fInfection.reflow();
+#if deadcells_windows
+        if (chroma.effects.ChromaEffectList.mainKeyboardEffect != null) {
+            var keyCount: Int = 13;
+            var oldStateLife8: Float = this.oldState.life;
+            var oldStateMaxLife6: Float = this.oldState.maxLife;
+            var remainingHealth: Int = Math.round(((this.curState.life - oldStateLife8) * this.stateFade + oldStateLife8) / ((this.curState.maxLife - oldStateMaxLife6) * this.stateFade + oldStateMaxLife6) * keyCount);
+            var oldStateLife9: Float;
+            var hasLife: Bool;
+            if (remainingHealth == 0) {
+                oldStateLife9 = this.oldState.life;
+                hasLife = (this.curState.life - oldStateLife9) * this.stateFade + oldStateLife9 > 0.0;
+            } else {
+                hasLife = false;
+            }
+            if (hasLife) {
+                remainingHealth = 1;
+            }
+            var keyIndex: Int = 1;
+            var i: Int = 0;
+            while (i < remainingHealth) {
+                i++;
+                var mainKeyboardEffect: chroma.Api.KeyboardCustomKeyEffect = chroma.effects.ChromaEffectList.mainKeyboardEffect;
+                var key: Int = keyIndex;
+                keyIndex++;
+                mainKeyboardEffect.setPermaColor(1, key, 65280);
+            }
+            var lastKey: Int = keyCount + 1;
+            for (keyIndex in keyIndex...lastKey) {
+                (chroma.effects.ChromaEffectList.mainKeyboardEffect : chroma.Api.KeyboardCustomKeyEffect).setPermaColor(1, keyIndex, 0);
+            }
+            WindowsNative.setKeyboardKeysEffect(chroma.effects.ChromaEffectList.mainKeyboardEffect);
+        }
+#end
     }
 
     public function postUpdate(): Void {

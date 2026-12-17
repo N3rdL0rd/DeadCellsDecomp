@@ -75,6 +75,10 @@ class Main extends Process {
         Boot.ME.engine.backgroundColor = null;
         Process.resizeAll();
         this.initChroma();
+#if deadcells_windows
+        tool.log.LogUtils.logInformation("discord.Init", cast { fileName: "src/Main.hx", lineNumber: 93, className: "Main", methodName: "new" });
+        discord.Api.init("434291866003963904", "588650");
+#end
     }
 
     public static function canOpenURL(): Bool {
@@ -114,6 +118,14 @@ class Main extends Process {
     }
 
     public function initChroma(): Void {
+#if deadcells_windows
+        tool.log.LogUtils.logInformation("chroma.Init", cast { fileName: "src/Main.hx", lineNumber: 130, className: "Main", methodName: "initChroma" });
+        if (this.options.enableChroma) {
+            WindowsNative.chromaInit();
+        }
+        chroma.effects.ChromaEffectList.createAllEffects();
+        new pr.ChromaEffectPlayer();
+#end
     }
 
     public function onSecondFrame(): Void {
@@ -158,6 +170,10 @@ class Main extends Process {
 
     public override function onDispose(): Void {
         super.onDispose();
+#if deadcells_windows
+        tool.log.LogUtils.logInformation("chroma.release", cast { fileName: "src/Main.hx", lineNumber: 254, className: "Main", methodName: "onDispose" });
+        WindowsNative.chromaRelease();
+#end
         if (Main.ME == this) {
             Main.ME = null;
         }

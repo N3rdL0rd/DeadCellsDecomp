@@ -10615,6 +10615,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (var128) {
             super.popText(GetText.inlineL113(Lang.t, "Parade !", null), 65535);
+#if deadcells_windows
+            pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.cellCollectEffect);
+#end
             var setHeroStun: ((Float) -> Void) = (duration) -> this._level.game.hero.setAffectS(8, duration);
             var setStunFn: ((Float) -> Void) = setHeroStun;
             var onJumpEnd: (Void -> Void) = function() {

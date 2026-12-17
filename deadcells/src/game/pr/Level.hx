@@ -2088,10 +2088,29 @@ import ui.hud.MiniMap;
         this.lAudio.resume();
         this.loadMinimap();
         this.loadReverb();
+#if deadcells_windows
+        chroma.effects.ChromaEffectList.setAllLevelEffects(cast(this.map.infos.props.chromaColor, Int));
+#end
         Boot.tryRender();
         this.root.set_visible(true);
         Boot.ME.frameProfiler.reset();
         hxd.Timer.reset();
+#if deadcells_windows
+        var tiers: String = 'B: ${this.game.hero.brutalityTier} T: ${this.game.hero.tacticTier} S: ${this.game.hero.survivalTier}';
+        WindowsNative.discordUpdateState((@:privateAccess tiers.toUtf8()), false);
+        WindowsNative.discordUpdateLargeImageKey((@:privateAccess this.map.infos.id.toLowerCase().toUtf8()), false);
+        if (this.map.infos.name != null && this.map.infos.name != "") {
+            WindowsNative.discordUpdateLargeImageText((@:privateAccess Lang.t.get(this.map.infos.name, null).toUtf8()), false);
+        }
+        var difficulty: Int = this.game.user.br_getDifficulty();
+        if (difficulty > 0) {
+            WindowsNative.discordUpdateSmallImageKey((@:privateAccess ("difficulty" + this.game.user.br_getDifficulty()).toUtf8()), false);
+            WindowsNative.discordUpdateSmallImageText((@:privateAccess Lang.getDifficultyName(this.game.user.br_getDifficulty()).toUtf8()), true);
+        } else {
+            WindowsNative.discordUpdateSmallImageKey((@:privateAccess "".toUtf8()), false);
+            WindowsNative.discordUpdateSmallImageText((@:privateAccess "".toUtf8()), true);
+        }
+#end
     }
 
     public function onActivation(): Void {
