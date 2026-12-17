@@ -394,7 +394,7 @@ class Mimic extends en.Mob {
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
         this.teleJump.setTeleJumpData(this.jumpData);
-        this.teleJump.listAlikes = function(): Array<Dynamic> {
+        this.teleJump.listAlikes = function(): Array<Entity> {
         var var1: Array<Entity> = ([] : Array<Entity>);
         for (var8 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 16616) : Array<en.mob.Mimic>)) {
             var1.push(var8);

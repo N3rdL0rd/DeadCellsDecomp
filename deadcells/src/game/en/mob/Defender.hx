@@ -10,18 +10,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
-enum __ClosureCtx_12814 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Defender);
-}
-
-enum __ClosureCtx_12816 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.Defender);
-}
-
-enum __ClosureCtx_12818 {
-    Ctx(arg0: en.mob.Defender, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: OldSkill);
-}
-
 class Defender extends en.Mob {
     public static var __eclids: Array<Int> = [8471, 32068, 38538];
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Defender);
@@ -255,18 +243,56 @@ class Defender extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         this.shieldInfos = super.getOldSkillInfos("shield");
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.fastCheck.exists(199229440) && this.protege == null;
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
-        atk.dynOnChargeStart = function(): Void { __anon_27786(__ClosureCtx_12814.Ctx(inf, atk, this)); };
-        atk.dynOnAttackAnim = function(): Void { __anon_27787(__ClosureCtx_12814.Ctx(inf, atk, this)); };
-        atk.dynOnTouchEntity = function(__lam0: Entity): Void { __anon_27788(__ClosureCtx_12816.Ctx(inf, this), __lam0); };
-        inf = super.getOldSkillInfos("run");
-        var s: OldSkill = super.createOldSkill(inf.id, null);
-        s.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
-        s.useSoundsFromMob(inf);
-        s.dynOnExecute = function(__lam0: Float): Void { __anon_27789(__ClosureCtx_12818.Ctx(this, inf, s), __lam0); };
+        atk.dynOnChargeStart = function(): Void {
+            var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+            if (!loop2.destroyed && loop2.stack.length > 0) {
+                loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+            }
+            atk.playChargeSfx(null, null, false, 0.0, null);
+        };
+        atk.dynOnAttackAnim = function(): Void {
+            var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+            }
+            atk.playReleaseSfx(null, null, false, 0.0, null);
+        };
+        atk.dynOnTouchEntity = function(target: Entity): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, target);
+        };
+        var run = super.getOldSkillInfos("run");
+        var s: OldSkill = super.createOldSkill(run.id, null);
+        s.setTimers(run.charge, run.coolDown, run.lockAiAfter);
+        s.useSoundsFromMob(run);
+        s.dynOnExecute = function(ratio: Float): Void {
+            var cdInst: tool.Cooldown.CdInst;
+            var cd2: tool.Cooldown = this.cd;
+            var var30: Float = Math.ffloor(cast(run.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(199229440);
+            if (get2 == null || !(var30 < get2.frames) || !false) {
+                if (var30 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        cd2.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        cd2.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var30;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(199229440, var30);
+                        cd2.fastCheck.set(199229440, cdInst);
+                        cd2.cdList.push(cdInst);
+                    }
+                }
+            }
+            s.playReleaseSfx(null, null, false, 0.0, null);
+            this.disableRepellingForS(0.1, true);
+        };
     }
 
     public override function getMoveSpeedMul(): Float {
@@ -3194,51 +3220,5 @@ class Defender extends en.Mob {
             __ctx.inPos += 4;
         }
         this.lastTCx = var13;
-    }
-
-    public static function __anon_27786(inf: __ClosureCtx_12814): Void {
-        var loop2: AnimManager = (switch (inf) { case __ClosureCtx_12814.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_12814.Ctx(__param, _, _): __param; }).chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_12814.Ctx(__param, _, _): __param; }).chargeAnimSpd, Float);
-        }
-        (switch (inf) { case __ClosureCtx_12814.Ctx(_, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
-    }
-
-    public static function __anon_27787(inf: __ClosureCtx_12814): Void {
-        var play2: AnimManager = (switch (inf) { case __ClosureCtx_12814.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_12814.Ctx(__param, _, _): __param; }).execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_12814.Ctx(__param, _, _): __param; }).execAnimSpd, Float);
-        }
-        (switch (inf) { case __ClosureCtx_12814.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
-    }
-
-    public static function __anon_27788(inf: __ClosureCtx_12816, this_: Entity): Void {
-        tool.atk.AttackUtils.createFromMobAndHit((switch (inf) { case __ClosureCtx_12816.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12816.Ctx(__param, _): __param; }).power, null, this_);
-    }
-
-    public static function __anon_27789(arg0: __ClosureCtx_12818, inf: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12818.Ctx(__param, _, _): __param; }).cd;
-        var var30: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_12818.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_12818.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(199229440);
-        if (get2 == null || !(var30 < get2.frames) || !false) {
-            if (var30 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var30;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(199229440, var30);
-                    cd2.fastCheck.set(199229440, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
-        (switch (arg0) { case __ClosureCtx_12818.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
-        (switch (arg0) { case __ClosureCtx_12818.Ctx(__param, _, _): __param; }).disableRepellingForS(0.1, true);
     }
 }

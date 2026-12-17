@@ -79,17 +79,11 @@ class Skill extends Process {
     }
 
     public function useMobSkillInfos(inf: { var area: Array<Dynamic>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Dynamic>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Dynamic>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Dynamic>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<Dynamic>; var triggerFlags: Int; }): Void {
-        var var11: Dynamic;
         if (inf == null) {
             return;
         }
         this.id = inf.id;
-        if (inf.power == null) {
-            var11 = 0.0;
-        } else {
-            var11 = inf.power;
-        }
-        this.damage = var11;
+        this.damage = inf.power == null ? 0.0 : inf.power;
         this.setTimers(inf.charge, inf.cooldown, inf.lockAiAfter);
         this.hitFrame = inf.hitFrame * 2;
         this.useAnimsFromMob(inf);
@@ -577,11 +571,7 @@ class Skill extends Process {
     }
 
     public function useAnimsFromMob(inf: { var area: Array<Dynamic>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Dynamic>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Dynamic>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Dynamic>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<Dynamic>; var triggerFlags: Int; }): Void {
-        var chargeAnimName: String = inf.chargeAnim.name;
-        var chargeAnimSpeed: Null<Float> = inf.chargeAnim.speed;
-        var chargeAnimDuration: Null<Float> = inf.chargeAnim.duration;
-        var chargeAnimLoop: Bool = inf.chargeAnim.loop;
-        this.chargeAnim = new tool.skill.SkillAnim(this, chargeAnimName, chargeAnimSpeed, chargeAnimDuration, chargeAnimLoop);
+        this.chargeAnim = new tool.skill.SkillAnim(this, inf.chargeAnim.name, inf.chargeAnim.speed, inf.chargeAnim.duration, inf.chargeAnim.loop);
         this.executeAnim = new tool.skill.SkillAnim(this, inf.execAnim.name, inf.execAnim.speed, inf.execAnim.duration, inf.execAnim.loop);
     }
 

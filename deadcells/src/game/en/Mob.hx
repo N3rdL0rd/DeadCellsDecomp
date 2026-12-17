@@ -1933,10 +1933,11 @@ class Mob extends Entity {
         var var17: Bool;
         if (this.life > 0 && !this.destroyed && !this.isUnconscious()) {
             if (this.affects[28].length <= 0 && !this.hasSkillCharging()) {
+                var unavailableSkill: tool.skill.OldMobSkill = null;
                 if (this.queuedOldSkill == null) {
                     var17 = false;
                 } else {
-                    var17 = null == null || this.queuedOldSkill.a == null;
+                    var17 = unavailableSkill == null || this.queuedOldSkill.a == unavailableSkill;
                 }
                 return !var17;
             }
@@ -11839,9 +11840,10 @@ class Mob extends Entity {
     public function onHorizontalStep(): Void {
         var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var20: Float = Math.ffloor(this.moveWalkPause * this.getMovePauseMul() * this.cd.baseFps * 1000.0) / 1000.0;
+        var cooldown = this.cd;
+        var var20: Float = Math.ffloor(this.moveWalkPause * this.getMovePauseMul() * cooldown.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1686110208);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
+        if (get2 != null && var20 < get2.frames && false) {} else {
             if (var20 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -13176,8 +13178,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var s: Int = 2;
-        if (this._infos.genTags & (1 << s) == 0) {
+        if (this._infos.genTags & (1 << 2) == 0) {
             if (!this.elite && this.affects[104].length > 0) {
                 return 0.33 * super.getBumpResistanceFactor();
             }

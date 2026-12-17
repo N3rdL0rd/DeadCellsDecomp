@@ -583,7 +583,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.bdx /= 2.5;
         this.bdy /= 2.5;
     };
-        this.teleJump.listAlikes = function(): Array<Dynamic> {
+        this.teleJump.listAlikes = function(): Array<Entity> {
         var var1: Array<Entity> = ([] : Array<Entity>);
         for (var8 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)) {
             var1.push(var8);

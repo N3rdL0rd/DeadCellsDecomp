@@ -20,12 +20,12 @@ class Melee extends tool.skill.OldMobSkill {
         tool.atk.AttackUtils.createFromMobAndHit(this.owner, this.infos.power, null, e);
     }
 
-    public override dynamic function dynOnChargeComplete(): Void {
-        if (this.fxAnim != null) {
-            var owner2: Entity = this.owner;
-            var owner3: Entity = this.owner;
-            pr.Game.ME.curLevel.fx.playEnmAnim(this.fxAnim, (owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, this.owner.dir, null, null, null);
+    public override dynamic function dynOnChargeStart(): Void {
+        var loop2: AnimManager = this.owner.spr.get_anim().play(this.infos.chargeAnim, null, null).loop(null);
+        if (!loop2.destroyed && loop2.stack.length > 0) {
+            loop2.stack[loop2.stack.length - 1].speed = cast(this.infos.chargeAnimSpd, Float);
         }
+        super.playChargeSfx(null, null);
     }
 
     public override dynamic function dynOnAttackAnim(): Void {
@@ -36,11 +36,11 @@ class Melee extends tool.skill.OldMobSkill {
         super.playReleaseSfx(null, null);
     }
 
-    public override dynamic function dynOnChargeStart(): Void {
-        var loop2: AnimManager = this.owner.spr.get_anim().play(this.infos.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(this.infos.chargeAnimSpd, Float);
+    public override dynamic function dynOnChargeComplete(): Void {
+        if (this.fxAnim != null) {
+            var owner2: Entity = this.owner;
+            var owner3: Entity = this.owner;
+            pr.Game.ME.curLevel.fx.playEnmAnim(this.fxAnim, (owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, this.owner.dir, null, null, null);
         }
-        super.playChargeSfx(null, null);
     }
 }

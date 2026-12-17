@@ -1024,11 +1024,11 @@ class LevelStruct {
         }
     }
 
-    public function tryAddLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }): Void {
-        var var24: String = null;
+    public function tryAddLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<{ var level: String; }>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }): Void {
+        var structure = this;
         var var4: Array<{ var level: String; }> = ([] : Array<{ var level: String; }>);
         for (var11 in lore.levels) {
-            if (var11.level == this.lInfos.id) {
+            if (var11.level == structure.lInfos.id) {
                 var4.push(var11);
             }
         }
@@ -1036,11 +1036,7 @@ class LevelStruct {
             try {
                 this.addLoreRoom(lore, null);
             } catch (var12:Dynamic) {
-                if (var12 == null) {
-                    var24 = null;
-                } else {
-                    var24 = Std.string(var12);
-                }
+                var var24 = var12 == null ? null : Std.string(var12);
                 tool.log.LogUtils.logError(var24, cast { fileName: "src/level/LevelStruct.hx", lineNumber: 776, className: "level.LevelStruct", methodName: "tryAddLoreRoom" });
             }
         }

@@ -3287,7 +3287,7 @@ class Sewer extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var var5: Int = cx + cy * lmap2.wid;
         var decoGrid2: Array<Int> = lmap2.decoGrid;
-        decoGrid2[var5] |= 262144;
+        decoGrid2[var5] = decoGrid2[var5] | 262144;
         return pipe;
     }
 

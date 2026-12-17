@@ -118,22 +118,13 @@ class DookuManager extends Entity {
     }
 
     public override function postDeserialize(): Void {
-        var var11: (Void -> Float);
-        var var13: ((Float) -> Void);
         super.postDeserialize();
         if (this.phase == 1) {
             this.hero.lockMap = true;
             var viewport2: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport2.tw;
-            var var10: (Void -> Dynamic) = () -> viewport2.zoom;
-            if (var10 == null) {
-                var11 = null;
-            } else {
-                var11 = () -> cast(var10(), Float);
-            }
-            var var12: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var13 = var12;
-            tw2.create_(var11, var13, null, 0.76, null, 150.0).update(viewport2.updateSizes);
+            var getter = function(): Dynamic { return viewport2.zoom; };
+            var setter = function(value: Dynamic): Void { viewport2.set_zoom(cast(value, Float)); };
+            viewport2.tw.create_(getter, setter, null, 0.76, null, 150.0, false).update(viewport2.updateSizes);
             this.startBeastPhase(this.dookuBeast, true);
         } else {
             this._level.fx.gravityFactor = 1.0;

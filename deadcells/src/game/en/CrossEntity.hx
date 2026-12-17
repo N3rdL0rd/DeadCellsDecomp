@@ -325,7 +325,9 @@ class CrossEntity extends Entity {
     }
 
     public function inAccelerationRegion(): Bool {
-        return (this.targetX - cast(this.infos.props.distance, Float) * this.initDir) * this.initDir < (this.cx + this.xr) * this.initDir && (this.cx + this.xr) * this.initDir < this.targetX * this.initDir;
+        var x = (this.cx + this.xr) * this.initDir;
+        return (this.targetX - cast(this.infos.props.distance, Float) * this.initDir) * this.initDir < x
+            && (this.cx + this.xr) * this.initDir < this.targetX * this.initDir;
     }
 
     public function accelerate(): Void {

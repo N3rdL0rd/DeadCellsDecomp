@@ -364,7 +364,7 @@ class QueenArena extends BiomeDisp {
         var nrmTex: h3d.mat.Texture;
         var nrmShader: NormalMap;
         if (inf.props.rotation != null && p != null) {
-            this.parallaxToRotate.push(cast { p: p, speed: inf.props.rotation });
+            this.parallaxToRotate.push({ p: p, speed: inf.props.rotation });
         } else {
             if (inf.name == "QA_rempart1") {
                 nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/queenArena_n.png", hxd.res.Image) : hxd.res.Image));

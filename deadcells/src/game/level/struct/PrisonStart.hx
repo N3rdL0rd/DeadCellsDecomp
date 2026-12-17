@@ -241,10 +241,11 @@ class PrisonStart extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
+        var structure = this;
         super.addTeleports();
         var var3: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
-            if (var10.parent != null && !var10.isInZBranch() && !var10.isParentOf(super.getId("start"), true)) {
+            if (var10.parent != null && !var10.isInZBranch() && !var10.isParentOf(structure.getId("start"), true)) {
                 var3.push(var10);
             }
         }

@@ -163,14 +163,15 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
     }
 
     public override function getDookuDir(): Int {
-        if (this.mob != null && this.mob.life > 0) {
-            var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            var mob2: en.Mob = this.mob;
-            if (mob2 == null) {
-                return parent2.dir;
-            }
-            return ((mob2.cx + mob2.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1);
+        if (this.mob == null || this.mob.life <= 0) {
+            return super.getDookuDir();
         }
-        return super.getDookuDir();
+        var parent2: en.dookuInteractions.DookuInteractionsManager = this.parent;
+        var mob2: en.Mob = this.mob;
+        if (mob2 == null) {
+            return parent2.dir;
+        }
+        var dookuX = (parent2.cx + parent2.xr) * 24.0;
+        return (mob2.cx + mob2.xr) * 24.0 < dookuX ? -1 : 1;
     }
 }

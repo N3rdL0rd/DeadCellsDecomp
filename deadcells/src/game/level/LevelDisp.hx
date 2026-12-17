@@ -1655,7 +1655,7 @@ class LevelDisp extends Process {
             offset = "";
         }
         if (rotationAngle == null) {
-            0.0;
+            rotationAngle = 0.0;
         }
         if (overBgFilter == null) {
             overBgFilter = false;

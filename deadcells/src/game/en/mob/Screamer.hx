@@ -58,16 +58,18 @@ class Screamer extends en.Mob {
     }
 
     public override function addToLoot(lt: LootType, flawless: Bool = false): Void {
-        var upgradeShrine: en.inter.UpgradeShrine;
         super.addToLoot(lt);
-        if (this._level.map.id == "Castle" && Type.enumIndex(lt) == 5) {
-            var ii: tool.InventItem = (Type.enumParameters(lt)[0] : tool.InventItem);
-            if (ii.hasTag("TierUpgrade")) {
-                upgradeShrine = new en.inter.UpgradeShrine(this._level, this.cx, this.cy, ii);
-                upgradeShrine.init();
-                this.us = upgradeShrine;
-                this.us.breakIt();
-                return;
+        if (this._level.map.id == "Castle") {
+            switch (lt) {
+                case InvItem(ii):
+                    if (ii.hasTag("TierUpgrade")) {
+                        var upgradeShrine = new en.inter.UpgradeShrine(this._level, this.cx, this.cy, ii);
+                        upgradeShrine.init();
+                        this.us = upgradeShrine;
+                        this.us.breakIt();
+                        return;
+                    }
+                default:
             }
         }
     }

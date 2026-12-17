@@ -109,6 +109,7 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
         if (food2 == null) {
             return parent2.dir;
         }
-        return ((food2.cx + food2.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1);
+        var dookuX = (parent2.cx + parent2.xr) * 24.0;
+        return (food2.cx + food2.xr) * 24.0 < dookuX ? -1 : 1;
     }
 }

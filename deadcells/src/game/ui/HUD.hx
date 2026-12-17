@@ -623,7 +623,7 @@ class HUD extends Process {
                 }
                 timeFlowP.set_minWidth(Std.int(var322 * 0.09));
             }
-            this.speedrunLastTime = new Text(timeFlowP, true, null, null, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+            this.speedrunLastTime = new Text(timeFlowP, true, null, 1.0, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
             this.speedrunLastTime.set_textAlign(h2d.Align.Right);
             this.speedrunLastTime.set_textColor(Cdb.getGUIColor("shp_timeTextColor"));
         }

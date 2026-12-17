@@ -1153,18 +1153,14 @@ class Fugitive extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var2: Null<Float>;
-        var moveSpeedMul: Float = super.getMoveSpeedMul();
-        if (this.cd != null && this.cd.fastCheck.exists(134217728)) {
-            if (this.chargeInfo != null) {
-                var2 = this.chargeInfo.props.speed;
-            } else {
-                var2 = cast 1;
-            }
+        var moveSpeedMul = super.getMoveSpeedMul();
+        var multiplier: Null<Float> = if (this.cd != null && this.cd.fastCheck.exists(134217728)) {
+            this.chargeInfo != null ? this.chargeInfo.props.speed : (cast 1 : Null<Float>);
         } else {
-            var2 = (this.aTarget != null ? 1.8 : 1.0);
-        }
-        return moveSpeedMul * cast(var2, Float);
+            var speed: Float = this.aTarget != null ? 1.8 : 1.0;
+            speed;
+        };
+        return moveSpeedMul * cast(multiplier, Float);
     }
 
     public override function inDetectArea(e: Entity): Bool {

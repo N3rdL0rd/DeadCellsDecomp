@@ -64,17 +64,17 @@ class Text extends h2d.HtmlText {
         if (Text.COLORS == null) {
             Text.onCdbReload();
         }
-        var var4: haxe.Constraints.IMap<Dynamic, Dynamic> = Text.COLORS;
-        var var5: String = tier;
+        var colors: haxe.Constraints.IMap<String, Int> = Text.COLORS;
+        var key = tier;
         switch (tier) {
             case "Brutality":
-                var5 = "BR";
+                key = "BR";
             case "Survival":
-                var5 = "SU";
+                key = "SU";
             case "Tactic":
-                var5 = "TA";
+                key = "TA";
         }
-        return cast((cast var4 : haxe.ds.StringMap<Dynamic>).get(var5), Int);
+        return (cast colors : haxe.ds.StringMap<Int>).get(key);
     }
     public static var REG_TAG: EReg = new EReg("\\{(.*?)@([A-Z]{2}|img)\\}", "g");
     public static var REG_IMG: EReg = new EReg("^[A-Za-z0-9_-]+$", "");
@@ -96,7 +96,7 @@ class Text extends h2d.HtmlText {
     public var background: HSprite;
     public var canHaveBackground: Bool;
 
-    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, ?customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
+    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Null<Float> = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
         this.canHaveBackground = true;
         this.highResFont = false;
         super(null, p);

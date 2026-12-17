@@ -17,24 +17,16 @@ class SummaryBossRuneEffect extends h2d.Layers {
     public var previousPS: Float;
 
     public function new(p: Pkg_libs_Process, maxWid: Null<Int>, isInUI: Null<Bool> = false) {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
         super(null);
         this.isInUI = cast(isInUI, Bool);
         this.maxWid = maxWid;
         this.parentProcess = p;
         this.previousPS = -1.0;
         this.onResize();
-        var parentProcessTw: Tweenie = this.parentProcess.tw;
-        var var11: (Void -> Dynamic) = () -> this.alpha;
-        if (var11 == null) {
-            var12 = null;
-        } else {
-            var12 = () -> cast(var11(), Float);
-        }
-        var var13: ((Dynamic) -> Void) = (_setV) -> this.alpha = cast(_setV, Float);
-        var14 = var13;
-        var _tween: Tween = parentProcessTw.create_(var12, var14, cast 0, 1.0, null, 200.0);
+        this.parentProcess.tw.create_(
+            (() -> this.alpha : Void -> Dynamic),
+            function(value: Dynamic): Void { this.alpha = cast(value, Float); },
+            cast 0, 1.0, null, 200.0);
     }
 
     public function get_pixelScale(): Float {

@@ -1133,15 +1133,8 @@ class Medusa extends en.mob.Boss {
     }
 
     public function tryStopFrenzyAttack(): Void {
-        var var6: Int;
-        var gameHero: en.Hero = this._level.game.hero;
-        var frenzyDirToHero2: Int = this.frenzyDirToHero;
-        if (gameHero == null) {
-            var6 = this.dir;
-        } else {
-            var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        if (frenzyDirToHero2 != var6) {
+        var gameHero = this._level.game.hero;
+        if (this.frenzyDirToHero != (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1))) {
             super.queueAttack(this.frenzyFollowUpAtk, false, null);
             return;
         }

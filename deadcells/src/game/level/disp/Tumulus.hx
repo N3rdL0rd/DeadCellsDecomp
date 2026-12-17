@@ -320,6 +320,7 @@ class Tumulus extends BiomeDisp {
         var levelFx: Fx = this.level.fx;
         var infosScrollX: Null<Float> = infos.scrollX;
         var infosScrollY: Null<Float> = infos.scrollY;
+        var tick: Null<Float> = null;
         var e: ParallaxEmitter = new ParallaxEmitter("Sun", 60, levelFx.level.viewport, levelFx.level.map.bounds);
         if (infosScrollX != null) {
             e.scrollX = cast(infosScrollX, Float);
@@ -327,8 +328,8 @@ class Tumulus extends BiomeDisp {
         if (infosScrollY != null) {
             e.scrollY = cast(infosScrollY, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (tick != null) {
+            e.tickS = cast(tick, Float);
         }
         levelFx.emitters.push(e);
         e.absX = x;

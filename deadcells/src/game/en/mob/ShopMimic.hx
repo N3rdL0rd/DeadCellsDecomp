@@ -112,7 +112,7 @@ class ShopMimic extends en.Mob {
         if (this.itemToEat != null) {
             super.lookAt(this.aTarget);
             super.lockAiS(0.1);
-            this.delayer.addF(null, () -> this.midRange.prepare(null), 1.0);
+            this.delayer.addF(null, function(): Void { this.midRange.prepare(null); }, 1.0);
             this.delayer.addF(null, this.destroyItem, 3.0);
         }
         this.rseed = new Rand(this._level.map.seed);
@@ -1363,7 +1363,7 @@ class ShopMimic extends en.Mob {
         this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
         this.teleJump.setTeleJumpData(jumpData);
         this.teleJumpInf = super.getOldSkillInfos("teleportJump");
-        this.teleJump.listAlikes = function(): Array<Dynamic> {
+        this.teleJump.listAlikes = function(): Array<Entity> {
         var var1: Array<Entity> = ([] : Array<Entity>);
         for (var8 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8914) : Array<en.mob.ShopMimic>)) {
             var1.push(var8);

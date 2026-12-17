@@ -287,6 +287,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
         if (curMerchant2 == null) {
             return parent2.dir;
         }
-        return ((curMerchant2.cx + curMerchant2.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1);
+        var dookuX = (parent2.cx + parent2.xr) * 24.0;
+        return (curMerchant2.cx + curMerchant2.xr) * 24.0 < dookuX ? -1 : 1;
     }
 }

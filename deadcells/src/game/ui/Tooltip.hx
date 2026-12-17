@@ -65,13 +65,12 @@ class Tooltip extends Window {
     }
 
     public function trackEntity(viewport: Viewport, e: Entity, pos: Position, off: Null<Float> = 0.0): Void {
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
         this.trackedEnt = e;
         this.pos = pos;
         this.offset = Std.int(cast(off, Float));
         if (this.offset != 0) {
-            var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.offset, (_setV) -> this.offset = cast(_setV, Int), (this.offset + 8 : Float), this.offset, cast 250);
+            var getter: Void -> Dynamic = () -> this.offset;
+            Tweenie.inlineL357(this.tw, getter, (_setV) -> this.offset = cast(_setV, Int), (this.offset + 8 : Float), this.offset, cast 250);
         }
         this.x = this.getTrackedX();
         this.y = this.getTrackedY();

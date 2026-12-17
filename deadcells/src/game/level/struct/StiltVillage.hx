@@ -110,9 +110,10 @@ class StiltVillage extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
+        var structure = this;
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var11 in this.all) {
-            if (!var11.isInZBranch() && var11.parent != null && (var11.group == 28 || var11.group == 27 || var11 == super.getId("end"))) {
+            if (!var11.isInZBranch() && var11.parent != null && (var11.group == 28 || var11.group == 27 || var11 == structure.getId("end"))) {
                 targets.push(var11);
             }
         }
@@ -172,11 +173,12 @@ class StiltVillage extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
+        var structure = this;
         super.createNode(null, "SVTeleportSkyBridge", null, null).addBefore(super.getId("mid"), null);
         var exit: RoomNode = super.getId("end");
         var var9: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var26 in this.all) {
-            if (!var26.isInZBranch() && var26.parent != super.getId("start") && (var26.group == 27 && var26.rType == "Combat" || var26.group == 28 || var26.rType == "Exit")) {
+            if (!var26.isInZBranch() && var26.parent != structure.getId("start") && (var26.group == 27 && var26.rType == "Combat" || var26.group == 28 || var26.rType == "Exit")) {
                 var9.push(var26);
             }
         }

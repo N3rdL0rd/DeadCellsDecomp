@@ -1269,8 +1269,6 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         return;
                     }
                     stopDashAndNextAtkIfAlone();
-                    super.setAffectS(x, sec, val, ignoreResist);
-                    return;
                 case 15:
                     super.popText(GetText.inlineL113(Lang.t, "Résiste", null), 2651298);
                     return;
@@ -1280,11 +1278,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     }
                     this.stoppedDashFromFrost = true;
                     stopDashAndNextAtkIfAlone();
-                    super.setAffectS(x, sec, val, ignoreResist);
-                    return;
                 default:
-                    super.setAffectS(x, sec, val, ignoreResist);
-                    return;
             }
         }
         super.setAffectS(x, sec, val, ignoreResist);
