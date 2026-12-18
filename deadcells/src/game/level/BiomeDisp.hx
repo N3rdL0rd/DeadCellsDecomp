@@ -159,26 +159,20 @@ class BiomeDisp extends LevelDisp {
         stringMap.set("wallJunk/", ([this.wallJunkDeck] : Array<RandDeck>));
         var types: haxe.ds.StringMap<Array<RandDeck>> = stringMap;
         var group: { function hasNext(): Bool; function next(): String; } = groups.keys();
-        while (true) {
-            var var18: Bool = group.hasNext();
-            if (!var18) {
-                break;
-            }
+        while (group.hasNext()) {
             var group1: String = group.next();
             var frames: Array<FrameData> = cast (groups.get(group1) : LibGroup).frames;
             var addToJunkDeck: ((Array<Dynamic>, String, ?Null<Bool>) -> Bool) = (function(__a0: Array<Dynamic>, __a1: String, ?__a2: Bool): Bool { return __anon_31577(group1, frames, this, __a0, __a1, __a2); });
             var mapKeyValueIterator: { function hasNext(): Bool; function next(): { var key: String; var value: Array<Dynamic>; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(types);
-            do {
-                var18 = mapKeyValueIterator.hasNext();
-                if (!var18) {
-                    break;
-                }
+            while (mapKeyValueIterator.hasNext()) {
                 var next2: { var key: String; var value: Array<Dynamic>; } = mapKeyValueIterator.next();
                 type = next2.key;
                 decks = next2.value;
-                var18 = type.indexOf("Once", null) >= 0;
-                var32 = new hl.Ref(var18);
-            } while (!addToJunkDeck(decks, type, var18));
+                var once: Bool = type.indexOf("Once", null) >= 0;
+                if (addToJunkDeck(decks, type, once)) {
+                    break;
+                }
+            }
         }
         this.outsideJunkDeck.shuffle();
         this.floorJunkDeck.shuffle();
@@ -1088,7 +1082,7 @@ class BiomeDisp extends LevelDisp {
 
     public function createDirtTileFromBoundaries(): Void {
         for (tileBoundary in this.dirtTileBoundaries) {
-            var dirtTile = this.groupFrontWalls.getTile("dirt", 0, cast 0, cast(null, Float), null);
+            var dirtTile = this.groupFrontWalls.getTile("dirt", 0, 0.0, 0.0, null);
             var tilePosX = tileBoundary.left * 24;
             var tilePosY = tileBoundary.top * 24;
             var width = (tileBoundary.right - tileBoundary.left) * 24;

@@ -356,7 +356,8 @@ class SlayTheSpireNeow extends en.inter.Npc {
         this._level.game.user.itemMeta.unlockItem("DiverseDeckJuggernaut");
         var i: tool.InventItem = tool.InventItem.fromItem("DiverseDeckJuggernaut", this._level.map.lootLevel);
         var lootGen: level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
-        lootGen.finalizeItem(i, null, false, null, null);
+        var nb: Null<Bool> = null;
+        lootGen.finalizeItem(i, null, nb, null, null);
         var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, Std.int(this.get_interactX() / 24.0), Std.int(this.get_interactY() / 24.0) - 1, i, true, false);
         e.init();
         e.onDropAsLoot();

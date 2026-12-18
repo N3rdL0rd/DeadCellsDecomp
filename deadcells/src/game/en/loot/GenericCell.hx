@@ -30,7 +30,7 @@ class GenericCell extends en.Loot {
         this.scale = 1.0;
         this.stuckToHead = false;
         super(lvl, x, y);
-        if (hasLight && (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Dynamic>).length > 3) {
+        if (hasLight && (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Entity>).length > 3) {
             hasLight = false;
         }
         this.colorOverride = colorOverride;

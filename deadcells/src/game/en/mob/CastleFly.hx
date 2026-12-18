@@ -38,7 +38,8 @@ class CastleFly extends en.mob.Fly {
             } else {
                 var25 = Math.ffloor(var21 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(643825664);
-                if (get2 == null || !(var25 < get2.frames) || !false) {
+                if (get2 != null && var25 < get2.frames && false) {
+                } else {
                     if (var25 <= 0.0 && get2 != null) {
                         if (get2 != null) {
                             cd2.cdList.remove(get2);

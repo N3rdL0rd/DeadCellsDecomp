@@ -23,7 +23,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                 }
             }
         }
-        if (atk.dmgType == DamageType.Electricity && (this.parent.cd.fastCheck.exists(10485760) || this.parent.affects[137].length > 0)) {
+        if ((this.parent.cd.fastCheck.exists(10485760) || this.parent.affects[137].length > 0) && atk.dmgType == DamageType.Electricity) {
             atk.addTag(2);
         }
     }

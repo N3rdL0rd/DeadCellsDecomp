@@ -18,7 +18,7 @@ class FirePillarHorizontal extends en.FirePillar {
 
     public override function playCreationFx(): Void {
         var viewport2: Viewport = this._level.viewport;
-        this.leftLoadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, "verticalflame2Load", viewport2.realX - viewport2.wid * 0.5, this.cy * 24, 1, false, 90, null, null);
+        this.leftLoadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, "verticalflame2Load", viewport2.realX - viewport2.wid * 0.5, this.cy * 24, 1);
         this.leftLoadFx.rotation = Math.PI / 2.0;
         this.leftLoadFx.onUpdate = function(_arg: HParticle) {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -27,7 +27,7 @@ class FirePillarHorizontal extends en.FirePillar {
         var viewport3: Viewport = this._level.viewport;
         this._level.fx.attackAnnounceOutOfScreen(null, viewport3.realX - viewport3.wid * 0.5 - 120.0, (this.cy + this.yr) * 24.0, this._level.viewport);
         var viewport5: Viewport = this._level.viewport;
-        this.rightLoadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, "verticalflame2Load", viewport5.realX + viewport5.wid * 0.5, this.cy * 24, 1, false, 90, null, null);
+        this.rightLoadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, "verticalflame2Load", viewport5.realX + viewport5.wid * 0.5, this.cy * 24, 1);
         this.rightLoadFx.rotation = -Math.PI / 2.0;
         this.rightLoadFx.onUpdate = function(_arg: HParticle) {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -39,14 +39,14 @@ class FirePillarHorizontal extends en.FirePillar {
 
     public override function playPillarFx(id: String): Void {
         var viewport2: Viewport = this._level.viewport;
-        this.leftPillarFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFx, id, viewport2.realX - viewport2.wid * 0.5, this.cy * 24, 1, false, 90, null, null);
+        this.leftPillarFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFx, id, viewport2.realX - viewport2.wid * 0.5, this.cy * 24, 1);
         this.leftPillarFx.rotation = Math.PI / 2.0;
         this.leftPillarFx.onUpdate = function(_arg: HParticle) {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         this.leftPillarFx.x = curLevelViewport.realX - curLevelViewport.wid * 0.5 + 192.0;
     };
         var viewport3: Viewport = this._level.viewport;
-        this.rightPillarFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFx, id, viewport3.realX + viewport3.wid * 0.5, this.cy * 24, 1, false, 90, null, null);
+        this.rightPillarFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFx, id, viewport3.realX + viewport3.wid * 0.5, this.cy * 24, 1);
         this.rightPillarFx.rotation = -Math.PI / 2.0;
         this.rightPillarFx.onUpdate = function(_arg: HParticle) {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

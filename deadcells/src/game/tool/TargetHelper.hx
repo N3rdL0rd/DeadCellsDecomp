@@ -403,14 +403,13 @@ class TargetHelper {
     }
 
     public function flyingMob(pow_: Float): Void {
-        var tE: en.Mob;
         for (t in this.currents) {
             if (!t.out && Std.is(t.e, en.Mob)) {
-                tE = (cast t.e : en.Mob);
+                var tE: en.Mob = (cast t.e : en.Mob);
                 if (tE._infos == null) {
                     tE._infos = Data.mob.byId.get(tE.type);
                 }
-                if (tE._infos.genTags & 1 << 1 != 0) {
+                if (tE._infos.genTags & (cast 1 : Int) << 1 != 0) {
                     t.score += pow_;
                 }
             }

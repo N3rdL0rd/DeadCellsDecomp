@@ -403,10 +403,6 @@ class SewerTtcl extends en.Mob {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var strokeAtk2: tool.skill.OldMobSkill;
-        var var31: Float;
-        var bLevel2: Int;
-        var var38: Float;
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "endStroke":
@@ -416,20 +412,20 @@ class SewerTtcl extends en.Mob {
                     this.isStrokeAttk = false;
                     super.unlockAi();
                     this.strokeAtk.startCooldown(null);
-                    strokeAtk2 = this.strokeAtk;
-                    var31 = 1.0 + Math.random();
-                    bLevel2 = this.bLevel;
-                    switch (bLevel2) {
+                    var strokeAtk2: tool.skill.OldMobSkill = this.strokeAtk;
+                    var coolDownF: Float = 1.0 + Math.random();
+                    var mult: Float;
+                    switch (this.bLevel) {
                         case 1:
-                            var38 = 1.0;
+                            mult = 1.0;
                         case 2:
-                            var38 = 0.5;
+                            mult = 0.5;
                         case 3:
-                            var38 = 0.0;
+                            mult = 0.0;
                         default:
                             throw "this bLevel " + this.bLevel + " is not handled";
                     }
-                    strokeAtk2.coolDownF *= var31 * var38;
+                    strokeAtk2.coolDownF *= coolDownF * mult;
                 }
             case "endSweeping":
                 if (this.isSweepingAttk) {

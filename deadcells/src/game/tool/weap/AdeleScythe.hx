@@ -29,7 +29,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
             if (mob._infos == null) {
                 mob._infos = Data.mob.byId.get(mob.type);
             }
-            var8 = mob._infos.genTags & 1 << 2 != 0;
+            var8 = mob._infos.genTags & (cast 1 : Int) << 2 != 0;
         } else {
             var8 = true;
         }

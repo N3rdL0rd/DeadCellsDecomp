@@ -583,7 +583,7 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var oldSkill2: OldSkill;
+        var oldSkill: OldSkill;
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "prepareTeleJump":
@@ -595,7 +595,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     this.tpAwayFromHeroBool = true;
                 }
                 this.unlockAi();
-                var oldSkill: OldSkill = super.getOldSkill("teleport");
+                oldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
                 }
@@ -604,11 +604,11 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (!this.cd.fastCheck.exists(1048576000) && !super.insideRoom()) {
                     this.teleJump.interrupt();
                     this.unlockAi();
-                    oldSkill2 = super.getOldSkill("teleport");
-                    if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
+                    oldSkill = super.getOldSkill("teleport");
+                    if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "teleport";
                     }
-                    Std.downcast(oldSkill2, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+                    Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                 }
         }
     }

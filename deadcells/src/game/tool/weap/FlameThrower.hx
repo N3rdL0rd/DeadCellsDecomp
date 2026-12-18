@@ -9,10 +9,9 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class FlameThrower extends tool.Cooldown.Weapon {
     public var l: PointLight;
-    public var firing: Bool;
+    public var firing: Bool = false;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        this.firing = false;
         super(o, i);
         this.l = new PointLight(null);
         this.owner._level.scroller.addChildAt(this.l, Const.DP_ROOM_MAIN_FX);

@@ -203,7 +203,7 @@ class Rat extends en.Mob {
         anim = this.spr.get_anim();
         anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         anim = this.spr.get_anim();
-        var var108_src = ["idle", "run"];
+        var var108_src: Array<String> = ["idle", "run"];
         var var36: Array<String> = ["loadAtk"];
         for (var108 in var108_src) {
             for (var112 in var36) {

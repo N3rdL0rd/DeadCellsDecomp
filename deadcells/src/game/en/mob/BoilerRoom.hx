@@ -173,7 +173,14 @@ class BoilerRoom extends en.Mob {
         }
         super.setAffectS(64, 99999.0);
         this.updateIsInCeilingState();
-        this.moveSounds = [(cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound) : hxd.res.Sound)];
+        var snd1: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd3: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd4: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd5: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd6: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd7: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.moveSounds = [snd1, snd2, snd3, snd4, snd5, snd6, snd7];
     }
 
     public function updateIsInCeilingState(): Void {

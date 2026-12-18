@@ -299,7 +299,8 @@ class DookuInteractionsManager extends Entity {
             } else {
                 var25 = sprLib.groups.get(group2);
             }
-            play2.stack[play2.stack.length - 1].speed = var25.anim.length * (1.0 / var58 / 30.0);
+            var spd: Float = var25.anim.length * (1.0 / var58 / 30.0);
+            play2.stack[play2.stack.length - 1].speed = spd;
         }
         play2.stopOnLastFrame().onEnd(function() {
         this.set_sprAlpha(0.0);

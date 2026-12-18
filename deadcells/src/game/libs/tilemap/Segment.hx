@@ -244,7 +244,6 @@ class Segment {
         while (valid) {
             xmax = v.vert.x;
             if (v.down != null) {
-                var vDown: Neighbors = v.down;
                 v = v.down;
                 break;
             }
@@ -257,7 +256,6 @@ class Segment {
         while (valid) {
             ymax = v.vert.y;
             if (v.left != null) {
-                var vLeft: Neighbors = v.left;
                 v = v.left;
                 break;
             }
@@ -269,7 +267,6 @@ class Segment {
         }
         while (valid) {
             if (v.up != null) {
-                var vUp: Neighbors = v.up;
                 v = v.up;
                 break;
             }

@@ -617,11 +617,11 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var14 = new h2d.col.IPoint();
-            if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
+            if (this.pivot.isUsingCoord()) {
                 var14.x = -Std.int(this.pivot.coordX + realX2);
                 var14.y = -Std.int(this.pivot.coordY + realY2);
             } else {
-                if (!this.pivot.isUndefined && this.pivot.usingFactor) {
+                if (this.pivot.isUsingFactor()) {
                     var14.x = -Std.int(realWid2 * this.pivot.centerFactorX + realX2);
                     var14.y = -Std.int(realHei2 * this.pivot.centerFactorY + realY2);
                 }
@@ -630,11 +630,11 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
             var rawTileWidth: Float = this.rawTile.width;
             var rawTileHeight: Float = this.rawTile.height;
             var14 = new h2d.col.IPoint();
-            if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
+            if (this.pivot.isUsingCoord()) {
                 var14.x = -Std.int(this.pivot.coordX);
                 var14.y = -Std.int(this.pivot.coordY);
             } else {
-                if (!this.pivot.isUndefined && this.pivot.usingFactor) {
+                if (this.pivot.isUsingFactor()) {
                     var14.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
                     var14.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
                 }

@@ -1150,13 +1150,14 @@ class Distillery extends BiomeDisp {
         var var51: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var51;
         var var59: Float = ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0;
+        var flip: Bool = var59 >= 0.5;
         if (bottle == null) {
             var22 = "chainBot";
         }
         if (chain == null) {
             var21 = "chainTile";
         }
-        (new en.deco.SuspendedCage(level2, var46, ymax, var21, var22, var59 >= 0.5, null)).init();
+        (new en.deco.SuspendedCage(level2, var46, ymax, var21, var22, flip, null)).init();
         var lmap2: LevelMap = this.lmap;
         var var66: Int = Math.floor(px / 24.0);
         var var70: Int = Math.floor(ymax / 24.0);

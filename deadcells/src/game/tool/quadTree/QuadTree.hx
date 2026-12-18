@@ -192,8 +192,8 @@ class QuadTree {
             return false;
         }
         this.nbEntities++;
-        if (this.entities.length >= this.capacity && !(this.minimumSquareSize >= this.boundary.w / 2.0) && !(this.minimumSquareSize >= this.boundary.h / 2.0) || this.divided != false) {
-            if (!this.divided && this.minimumSquareSize < this.boundary.w / 2.0 && this.minimumSquareSize < this.boundary.h / 2.0) {
+        if (this.divided || this.entities.length >= this.capacity && this.minimumSquareSize < this.boundary.w / 2.0 && this.minimumSquareSize < this.boundary.h / 2.0) {
+            if (!this.divided) {
                 this.subdivide();
             }
         } else {

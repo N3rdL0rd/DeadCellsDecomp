@@ -333,7 +333,6 @@ class MapGenerator {
         var r: RoomRect;
         var next2: Dynamic;
         var datId: String;
-        var var33: Int;
         var var23: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
         for (c in parentRoom.children) {
             if (this.placedRooms.remove(c)) {
@@ -349,8 +348,7 @@ class MapGenerator {
                 }
                 if (c.template != null) {
                     datId = c.template.dat.id;
-                    var33 = (cast(this.tplUseCounts.get(datId), Int) : Int) - 1;
-                    this.tplUseCounts.set(datId, var33);
+                    this.tplUseCounts.set(datId, (cast(this.tplUseCounts.get(datId), Int) : Int) - 1);
                 }
             }
             c.template = null;
@@ -378,11 +376,9 @@ class MapGenerator {
         context.childRoom.y = chosenTemplate.cy;
         context.childRoom.template = chosenTemplate.tpl;
         context.childRoom.parentLink = chosenTemplate.lnk;
-        var parentRoomChildrenLinks: Array<Dynamic> = context.parentRoom.childrenLinks;
-        parentRoomChildrenLinks[context.indexChild] = context.parentLink;
+        context.parentRoom.childrenLinks[context.indexChild] = context.parentLink;
         var datId: String = chosenTemplate.tpl.dat.id;
-        var var35: Int = cast(this.tplUseCounts.get(datId), Int) + 1;
-        this.tplUseCounts.set(datId, var35);
+        this.tplUseCounts.set(datId, cast(this.tplUseCounts.get(datId), Int) + 1);
         if (context.childRoom.x < this.xMin) {
             this.xMin = context.childRoom.x;
         }

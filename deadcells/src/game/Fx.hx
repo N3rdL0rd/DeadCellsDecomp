@@ -9970,7 +9970,7 @@ class Fx extends Process {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var self = this;
-        var p: HParticle = self.pool.alloc(x, fxBubble, spriteBatchNormal + rnd(0.0, wid), hei + rnd(0.0, y), false, null, null);
+        var p: HParticle = self.pool.alloc(x, fxBubble, spriteBatchNormal + rnd(0.0, wid), hei + rnd(0.0, y), (null : Null<Bool>), null, null, (null : Null<Bool>), (null : Null<Float>));
         p.setFadeS(rnd(0.06, 0.12), 0.6, rnd(1.0, 1.8));
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.dx = 0.0;

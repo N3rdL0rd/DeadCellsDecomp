@@ -865,11 +865,8 @@ class Castle extends BiomeDisp {
         height -= t.height;
         py -= t.height;
         var currentSize: Int = 3;
-        while (true) {
+        while (height > 0) {
             var var40: Int = 0;
-            if (var40 >= height) {
-                break;
-            }
             while (height >= currentSize) {
                 var frame: Int = 0;
                 if (currentSize == 3) {
@@ -887,11 +884,7 @@ class Castle extends BiomeDisp {
                     frame = var40;
                 }
                 var levelSlib: SpriteLib = this.level.slib;
-                var40 = currentSize;
-                var var90: hl.Ref<Int> = new hl.Ref(var40);
-                var var42: hl.Bytes = Native.n6267_itos(var40, var90);
-                var var91: String = "columnTile" + (@:privateAccess String.__alloc__(var42, var40));
-                var40 = frame;
+                var var91: String = "columnTile" + currentSize;
                 var tile: h2d.Tile = levelSlib.getTile(var91, frame, pivotX, 1.0, null);
                 t = tile;
                 var var97: Float = px;

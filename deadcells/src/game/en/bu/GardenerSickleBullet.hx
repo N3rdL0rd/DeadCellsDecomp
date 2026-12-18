@@ -249,12 +249,12 @@ class GardenerSickleBullet extends en.Bullet {
         var propsColor: Int = cast(this.itemInf.props.color, Int);
         var propsColor2: Int = cast(this.itemInf.props.color2, Int);
         var hitRatio: Float = this.getHitRatio();
-        var var29: Float = (propsColor >>> 16 & 255) / (cast 255);
-        var var36: Float = (propsColor >>> 8 & 255) / (cast 255);
-        var var41: Float = (propsColor & 255) / (cast 255);
-        var var48: Float = (propsColor2 >>> 16 & 255) / (cast 255);
-        var var55: Float = (propsColor2 >>> 8 & 255) / (cast 255);
-        var var60: Float = (propsColor2 & 255) / (cast 255);
+        var var29: Float = ((propsColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var var36: Float = ((propsColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var var41: Float = ((propsColor & 255) : UInt) / (255 : UInt);
+        var var48: Float = ((propsColor2 >>> 16 & 255) : UInt) / (255 : UInt);
+        var var55: Float = ((propsColor2 >>> 8 & 255) : UInt) / (255 : UInt);
+        var var60: Float = ((propsColor2 & 255) : UInt) / (255 : UInt);
         var max2: Float = Math.max(0.0, hitRatio);
         var min2: Float = Math.min(1.0, max2);
         return Std.int((var29 + (var48 - var29) * min2) * 255.0) << 16 | Std.int((var36 + (var55 - var36) * min2) * 255.0) << 8 | Std.int((var41 + (var60 - var41) * min2) * 255.0);

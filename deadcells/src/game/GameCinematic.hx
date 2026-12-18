@@ -175,24 +175,27 @@ class GameCinematic extends Process {
     }
 
     public function hideBars(cb: (Void -> Void)): Void {
+        var var10: (Void -> Dynamic);
         var var11: (Void -> Float);
+        var var12: ((Dynamic) -> Void);
         var var13: ((Float) -> Void);
+        var tw: Tween;
+        var t: Tween;
         if (this.bars <= 0.0 && cb != null) {
             cb();
             return;
         }
         if (this.bars > 0.0) {
-            var tw2: Tweenie = Main.ME.tw;
-            var var10: (Void -> Dynamic) = () -> this.bars;
+            var10 = function(): Dynamic { return this.bars; };
             if (var10 == null) {
                 var11 = null;
             } else {
-                var11 = () -> cast(var10(), Float);
+                var11 = function(): Float { return cast(var10(), Float); };
             }
-            var var12: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
+            var12 = function(_setV): Void { this.bars = cast(_setV, Float); };
             var13 = var12;
-            var _tween: Tween = tw2.create_(var11, var13, null, 0.0, TType.TEaseIn, 600.0);
-            var t: Tween = _tween.update(this.updateBars);
+            tw = Main.ME.tw.create_(var11, var13, null, 0.0, TType.TEaseIn, 600.0);
+            t = tw.update(this.updateBars);
             if (cb != null) {
                 t.end(cb);
             }

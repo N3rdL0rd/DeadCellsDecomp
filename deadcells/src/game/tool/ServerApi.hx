@@ -15,88 +15,24 @@ enum __ClosureCtx_21489 {
 
 class ServerApi {
     public static var HOST: String = "https://dead-cells.com";
+
     public static var SECRET: String = "5V8u6eLUxWBgaljwVZ9rWNmCZ05X8wXh";
+
+    public static function getPlatform(): tool.UserPlatform {
+        return tool.UserPlatform.Steam;
+    }
+
     public static var pfId: String = null;
+
     public static var pfName: String = null;
-    public static var SUPPORTED_STREAM_SERVICES: String = ["twitch"].join(",");
 
-    public static function sendStats(u: User, runStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<Dynamic>; var runNum: Int; }): Void {
-        var stringMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-        for (m in u.userStats.monsters) {
-            stringMap.set(m.id, { killed: m.killed, killedBy: m.killedBy, elites: m.elites });
+    public static function getPfUser(onResult: ((String, String) -> Void)): Void {
+        if (tool.ServerApi.pfId != null) {
+            onResult(tool.ServerApi.pfId, tool.ServerApi.pfName);
+            return;
         }
-        var stringMap2: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-        for (b in u.userStats.biomes) {
-            stringMap2.set(b.id, { reached: b.reached });
-        }
-        var stats: { var biomes: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var monsters: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; } = { monsters: stringMap, biomes: stringMap2 };
-        for (f in Reflect.fields(u.userStats)) {
-            if (f != "" && f.charCodeAt(0) != 95 && !Reflect.hasField(stats, f)) {
-                Reflect.setField(stats, f, Reflect.field(u.userStats, f));
-            }
-        }
-        var uUserId: Int = u.userId;
-        var stringMap3: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-        for (e in u.itemMeta.itemProgress) {
-            stringMap3.set(e.itemId, { unlocked: e.unlocked, lvl: 0 });
-        }
-        var obj: { var meta: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var stats: { var biomes: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var monsters: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; }; var userId: Int; var version: { var date: String; var git: String; }; } = { userId: uUserId, version: { git: GitVersion.HASH, date: GitVersion.BUILD_DATE }, stats: stats, meta: stringMap3 };
-        var json: String = haxe.format.JsonPrinter.print(obj, null, null);
-        var params: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
-        params.set("data", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(json, null)));
-        if (runStats != null) {
-            Sys.println(haxe.format.JsonPrinter.print(runStats, null, "\t"));
-            params.set("runStats", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(haxe.format.JsonPrinter.print(runStats, null, null), null)));
-        }
-        tool.ServerApi.request("/stats/collect", params, false, __anon_35075);
-    }
-
-    public static function getStreamStatus(onData: ((tool.Result) -> Void)): Void {
-        tool.ServerApi.request("/streamer/status?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
-    }
-
-    public static function getStreamToken(onData: ((tool.Result) -> Void)): Void {
-        tool.ServerApi.request("/streamer/token?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
-    }
-
-    public static function getLeaderboard(rewindDays: Int, onData: ((tool.Result) -> Void)): Void {
-        var stringMap: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
-        stringMap.set("rewindDays", Std.string(rewindDays));
-        tool.ServerApi.request("/daily/leaderboard", stringMap, null, onData);
-    }
-
-    public static function saveScore(daily: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; }, score: Int, hasBug: Bool, time_s: Int, state: Int, onData: ((tool.Result) -> Void)): Void {
-        var cdbHash: String = Cdb.getCdbHashAtRuntime();
-        if (hasBug) {
-            state = state | 16;
-        }
-        var payload: String = GitVersion.HASH + ":" + cdbHash + ":" + tool.ServerApi.SECRET + ":" + score + ":" + time_s + ":" + state;
-        var stringMap: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
-        stringMap.set("seed", Std.string(daily.seed));
-        stringMap.set("date", daily.date);
-        stringMap.set("runId", daily.runId);
-        stringMap.set("time", Std.string(time_s));
-        stringMap.set("state", Std.string(state));
-        stringMap.set("score", Std.string(score));
-        stringMap.set("key_payload", payload);
-        tool.ServerApi.request("/daily/save", stringMap, true, onData);
-    }
-
-    public static function getNews(onData: ((tool.Result) -> Void)): Void {
-        tool.ServerApi.request("/lastNews", null, false, onData);
-    }
-
-    public static function getDailySeed(onData: ((tool.Result) -> Void)): Void {
-        var userRequired: Bool = tool.ServerApi.canSaveScore();
-        tool.ServerApi.request("/daily/seed", null, userRequired, onData);
-    }
-
-    public static function getPlatformName(): String {
-        return "Steam";
-    }
-
-    public static function canSaveScore(): Bool {
-        return true;
+        var ticket: Array<{ var toHex(default, never): (Void -> String); }> = [null];
+        ticket[0] = Api.getAuthTicket((__lam0: Bool) -> __anon_35069(__ClosureCtx_21484.Ctx(onResult, ticket), __lam0));
     }
 
     public static function request(url: String, params: haxe.ds.StringMap<String>, userRequired: Null<Bool>, onData: ((tool.Result) -> Void)): Void {
@@ -155,18 +91,85 @@ class ServerApi {
         }
     }
 
-    public static function getPfUser(onResult: ((String, String) -> Void)): Void {
-        if (tool.ServerApi.pfId != null) {
-            onResult(tool.ServerApi.pfId, tool.ServerApi.pfName);
-            return;
-        }
-        var ticket: Array<{ var toHex(default, never): (Void -> String); }> = [null];
-        var authTicket: { var toHex(default, never): (Void -> String); } = Api.getAuthTicket((__lam0: Bool) -> __anon_35069(__ClosureCtx_21484.Ctx(onResult, ticket), __lam0));
-        ticket[0] = authTicket;
+    public static function canSaveScore(): Bool {
+        return true;
     }
 
-    public static function getPlatform(): tool.UserPlatform {
-        return tool.UserPlatform.Steam;
+    public static function getPlatformName(): String {
+        return "Steam";
+    }
+
+    public static function getDailySeed(onData: ((tool.Result) -> Void)): Void {
+        var userRequired: Bool = tool.ServerApi.canSaveScore();
+        tool.ServerApi.request("/daily/seed", null, userRequired, onData);
+    }
+
+    public static function getNews(onData: ((tool.Result) -> Void)): Void {
+        tool.ServerApi.request("/lastNews", null, false, onData);
+    }
+
+    public static function saveScore(daily: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; }, score: Int, hasBug: Bool, time_s: Int, state: Int, onData: ((tool.Result) -> Void)): Void {
+        var cdbHash: String = Cdb.getCdbHashAtRuntime();
+        if (hasBug) {
+            state = state | 16;
+        }
+        var payload: String = GitVersion.HASH + ":" + cdbHash + ":" + tool.ServerApi.SECRET + ":" + score + ":" + time_s + ":" + state;
+        var stringMap: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
+        stringMap.set("seed", Std.string(daily.seed));
+        stringMap.set("date", daily.date);
+        stringMap.set("runId", daily.runId);
+        stringMap.set("time", Std.string(time_s));
+        stringMap.set("state", Std.string(state));
+        stringMap.set("score", Std.string(score));
+        stringMap.set("key_payload", payload);
+        tool.ServerApi.request("/daily/save", stringMap, true, onData);
+    }
+
+    public static function getLeaderboard(rewindDays: Int, onData: ((tool.Result) -> Void)): Void {
+        var stringMap: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
+        stringMap.set("rewindDays", Std.string(rewindDays));
+        tool.ServerApi.request("/daily/leaderboard", stringMap, null, onData);
+    }
+
+    public static var SUPPORTED_STREAM_SERVICES: String = ["twitch"].join(",");
+
+    public static function getStreamToken(onData: ((tool.Result) -> Void)): Void {
+        tool.ServerApi.request("/streamer/token?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
+    }
+
+    public static function getStreamStatus(onData: ((tool.Result) -> Void)): Void {
+        tool.ServerApi.request("/streamer/status?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
+    }
+
+    public static function sendStats(u: User, runStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<Dynamic>; var runNum: Int; }): Void {
+        var stringMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+        for (m in u.userStats.monsters) {
+            stringMap.set(m.id, { killed: m.killed, killedBy: m.killedBy, elites: m.elites });
+        }
+        var stringMap2: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+        for (b in u.userStats.biomes) {
+            stringMap2.set(b.id, { reached: b.reached });
+        }
+        var stats: { var biomes: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var monsters: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; } = { monsters: stringMap, biomes: stringMap2 };
+        for (f in Reflect.fields(u.userStats)) {
+            if (f != "" && f.charCodeAt(0) != 95 && !Reflect.hasField(stats, f)) {
+                Reflect.setField(stats, f, Reflect.field(u.userStats, f));
+            }
+        }
+        var uUserId: Int = u.userId;
+        var stringMap3: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+        for (e in u.itemMeta.itemProgress) {
+            stringMap3.set(e.itemId, { unlocked: e.unlocked, lvl: 0 });
+        }
+        var obj: { var meta: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var stats: { var biomes: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var monsters: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; }; var userId: Int; var version: { var date: String; var git: String; }; } = { userId: uUserId, version: { git: GitVersion.HASH, date: GitVersion.BUILD_DATE }, stats: stats, meta: stringMap3 };
+        var json: String = haxe.format.JsonPrinter.print(obj, null, null);
+        var params: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
+        params.set("data", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(json, null)));
+        if (runStats != null) {
+            Sys.println(haxe.format.JsonPrinter.print(runStats, null, "\t"));
+            params.set("runStats", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(haxe.format.JsonPrinter.print(runStats, null, null), null)));
+        }
+        tool.ServerApi.request("/stats/collect", params, false, __anon_35075);
     }
 
     public static function __anon_35069(onResult: __ClosureCtx_21484, ticket: Bool): Void {
@@ -206,3 +209,4 @@ class ServerApi {
     public static function __anon_35075(d: tool.Result): Void {
     }
 }
+

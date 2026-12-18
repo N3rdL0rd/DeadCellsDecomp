@@ -282,7 +282,8 @@ class Katana extends tool.Cooldown.Weapon {
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
         this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
-        pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, 1.2 + Math.random() * 0.19999999999999996, null);
+        var levelAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
+        levelAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, 1.2 + Math.random() * 0.19999999999999996, null);
     }
 
     public function tryTeleport(): Void {

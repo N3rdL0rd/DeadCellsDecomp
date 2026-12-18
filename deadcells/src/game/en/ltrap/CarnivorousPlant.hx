@@ -1964,7 +1964,8 @@ class CarnivorousPlant extends en.LevelTrap {
             var eCd: tool.Cooldown = e.cd;
             var var51: Float = Math.ffloor(0.35 * e.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(1235222528);
-            if (get2 == null || !(var51 < get2.frames) || !false) {
+            if (get2 != null && var51 < get2.frames && false) {
+            } else {
                 if (var51 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         eCd.cdList.remove(get2);

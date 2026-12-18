@@ -22,36 +22,14 @@ class KillQueenCinem extends KeyframesCinematic {
     public var music: hxd.snd.Channel;
 
     public function new() {
-        var var17: (Void -> Float);
-        var var19: ((Float) -> Void);
         super("cinematics/queen_end/", ["scene1-queenending", "scene2-queenending", "scene3-queenending", "scene4-a_queenending", "scene4-b_queenending", "scene5_queenending", "scene6-queenending"]);
         this.endMask = new h2d.Graphics(null);
         this.root.addChildAt(this.endMask, 999);
         Audio.ME.keyFrameCineMute = true;
         this.onResize();
-        var tw2: Tweenie = this.tw;
-        var var16: (Void -> Dynamic) = () -> this.endMask.alpha;
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var19 = var18;
-        var _tween: Tween = tw2.create_(var17, var19, cast 0, 1.0, null, 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.endMask.alpha, (_setV) -> this.endMask.alpha = _setV, cast 0, 1.0, 1000.0);
         _tween.end(function() {
-        var var4: (Void -> Float);
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.endMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, 500.0);
+        Tweenie.inlineL357(this.tw, () -> this.endMask.alpha, (_setV) -> this.endMask.alpha = _setV, cast 1, 0.0, 500.0);
         this.music = Audio.ME.playUIEvent(tool.MusicManager.get("toplighthouse_cutscene", null), null);
         this.next();
     });

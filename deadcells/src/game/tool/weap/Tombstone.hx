@@ -432,7 +432,7 @@ class Tombstone extends tool.Cooldown.Weapon {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + this.modelNum, null, null).stopOnLastFrame();
             if (cinf.animSpd != null) {
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var17 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                var17 = Math.abs(cinfAnimSpd);
             } else {
                 var17 = 1.0;
             }

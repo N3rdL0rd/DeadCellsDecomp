@@ -46,7 +46,7 @@ class LowHealth extends tool.Cooldown.Weapon {
         }
         var prct: Null<Float> = item2._itemData.props.prct;
         var lifeRatio: Float = this.owner.getLifeRatio();
-        return cast(prct, Float) >= lifeRatio || this.owner._level.game.data.heroInfection / this.owner.getInfectionMax() >= cast(prct, Float);
+        return cast(prct, Float) >= lifeRatio || this.owner._level.game.data.heroInfection / this.owner.getInfectionMax() >= prct;
     }
 
     public override function onExecute(): Bool {

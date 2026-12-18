@@ -4287,12 +4287,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllLevelUpSteps();
         super.initLife(this.maxLife * 0.85 * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);
         this.bossLevel = 1;
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.9, cond: null });
-        this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.7, cond: null });
-        this.levelUpSteps.push(cast { curLB: 3, lifeStep: 0.5, cond: null });
-        this.levelUpSteps.push(cast { curLB: 4, lifeStep: 0.4, cond: null });
-        this.levelUpSteps.push(cast { curLB: 5, lifeStep: 0.3, cond: null });
-        this.levelUpSteps.push(cast { curLB: 6, lifeStep: 0.15, cond: null });
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.9, cond: null });
+        this.levelUpSteps.push({ curLB: 2, lifeStep: 0.7, cond: null });
+        this.levelUpSteps.push({ curLB: 3, lifeStep: 0.5, cond: null });
+        this.levelUpSteps.push({ curLB: 4, lifeStep: 0.4, cond: null });
+        this.levelUpSteps.push({ curLB: 5, lifeStep: 0.3, cond: null });
+        this.levelUpSteps.push({ curLB: 6, lifeStep: 0.15, cond: null });
     }
 
     public override function getCLID(): Int {

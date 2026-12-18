@@ -4550,16 +4550,11 @@ class TwitchVote implements hxbit.Serializable {
             if (v.aliasOf != null) {
                 continue;
             }
-            if (bests.length != 0) {
-                if (bests[0].count >= v.count) {
-                    if (v.count == bests[0].count) {
-                        bests.push(v);
-                        continue;
-                    }
-                    continue;
-                }
+            if (bests.length == 0 || bests[0].count < v.count) {
+                bests = [v];
+            } else if (v.count == bests[0].count) {
+                bests.push(v);
             }
-            bests = [v];
         }
         return bests;
     }
@@ -9806,7 +9801,8 @@ class Weapon {
                 cinfAnimSpd = cast(cinf.animSpd, Float);
                 var13 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
-                var13 = 1.0;
+                cinfAnimSpd = 1.0;
+                var13 = cinfAnimSpd;
             }
             var var31: Float = var13 * this.get_curSkill().getCastSpeed();
             if (!a.destroyed && a.stack.length > 0) {

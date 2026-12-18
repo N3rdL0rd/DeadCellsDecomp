@@ -13,6 +13,14 @@ class SpritePivot {
         this.isUndefined = true;
     }
 
+    public inline function isUsingFactor(): Bool {
+        return !isUndefined && usingFactor;
+    }
+
+    public inline function isUsingCoord(): Bool {
+        return !isUndefined && !usingFactor;
+    }
+
     public function copyFrom(from: libs.heaps.slib.SpritePivot): Void {
         if (!from.isUndefined && !from.usingFactor) {
             this.coordX = from.coordX;
