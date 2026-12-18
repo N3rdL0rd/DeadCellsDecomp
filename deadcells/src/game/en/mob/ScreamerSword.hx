@@ -43,7 +43,7 @@ class ScreamerSword extends Entity {
             this.sprScaleY = cast(_setV, Float);
         }, null, 1.0, cast(this.inf.props.duration, Float) * 1000.0);
         var t: Tween = _tween;
-        _tween.onUpdate = () -> this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0;
+        _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
         var cd2: tool.Cooldown = this.cd;
         var var54: Float = Math.ffloor((cast(this.inf.props.duration, Float) + cast(this.inf.props.stayDuration, Float)) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(652214272);
@@ -86,7 +86,7 @@ class ScreamerSword extends Entity {
                 this.sprScaleY = cast(_setV, Float);
             }, null, 0.0, cast(this.inf.props.duration, Float) * 1000.0);
             var t: Tween = _tween;
-            _tween.onUpdate = () -> this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0;
+            _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
             var cd2: tool.Cooldown = this.cd;
             var var44: Float = Math.ffloor((cast(this.inf.props.duration, Float) + 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(658505728);

@@ -45,7 +45,7 @@ class IceShield extends tool.weap.BaseShield {
         if (owner2 == null) {
             var32 = source.dir;
         } else {
-            var32 = ((owner2.cx + owner2.xr) * 24.0 < (source.cx + source.xr) * 24.0 ? -1 : 1);
+            var32 = ((source.cx + source.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? 1 : -1);
         }
         owner3.recoil(var32 * 7);
         this.onShieldBlock(null, true);

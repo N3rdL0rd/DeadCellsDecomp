@@ -336,7 +336,8 @@ class Flail extends Entity {
             }
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            if (cx2 < 0 || cx2 >= var13.wid || cy2 < 0 || cy2 >= var13.hei || var13.collisions[cx2 + cy2 * var13.wid] & 1 != 0) {
+            var hitWall: Bool = cx2 < 0 || cx2 >= var13.wid || cy2 < 0 || cy2 >= var13.hei || var13.collisions[cx2 + cy2 * var13.wid] & 1 != 0;
+            if (hitWall) {
                 super.kill();
             }
         }

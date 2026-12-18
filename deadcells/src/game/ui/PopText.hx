@@ -100,8 +100,12 @@ class PopText extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var root = this.root;
-        root.x = this.tracked._level.toGlobalX(this.isTracked ? this.tracked.get_headX() : this.startIGX);
-        root.y = this.tracked._level.toGlobalY(this.isTracked ? this.tracked.get_headY() : this.startIGY);
+        var root2: h2d.Layers = this.root;
+        var toGlobalX2: Float = this.tracked._level.toGlobalX(this.isTracked ? this.tracked.get_headX() : this.startIGX);
+        var toGlobalY2: Float = this.tracked._level.toGlobalY(this.isTracked ? this.tracked.get_headY() : this.startIGY);
+        root2.posChanged = true;
+        root2.x = toGlobalX2;
+        root2.posChanged = true;
+        root2.y = toGlobalY2;
     }
 }

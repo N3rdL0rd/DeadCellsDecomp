@@ -82,7 +82,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.spinning = false;
         this.tpAwayFromHeroBool = false;
         super(lvl, x, y, k, dmgTier, lifeTier);
-        this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 26020) : Array<Dynamic>)[0];
+        this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
         this.lootDropDelay = 1.0;
         this.bossRushModifiers = { enabled: false, modifiersEnabled: true };
     }

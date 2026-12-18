@@ -94,8 +94,7 @@ class PostProcessing extends h3d.shader.ScreenShader {
         caGdir__2.z = 0.0;
         caGdir__2.w = 1.0;
         var caBdir__2: h3d.Vector = this.caBdir__;
-        var v45X: Float = v45.x;
-        caBdir__2.x = -v45X;
+        caBdir__2.x = -v45.x;
         caBdir__2.y = v45.y;
         caBdir__2.z = 0.0;
         caBdir__2.w = 1.0;

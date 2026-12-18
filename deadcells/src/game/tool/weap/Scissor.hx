@@ -52,13 +52,13 @@ class Scissor extends tool.Cooldown.Weapon {
             var var66: tool.Team = owner4._team;
             e = var66.opponentsIterator.reset(var66);
         }
-        while (e.hasNext()) {
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
-                anyHit = true;
+            while (e.hasNext()) {
+                e1 = e.next();
+                if (super.canHit(e1, null)) {
+                    this.hitFromWeapon(e1);
+                    anyHit = true;
+                }
             }
-        }
         if (this.mobDead) {
             var hitEnm: Int = 0;
             var owner5: en.Hero = this.owner;
@@ -78,10 +78,8 @@ class Scissor extends tool.Cooldown.Weapon {
                     delayer2 = this.delayer;
                     var30 = () -> __anon_36253(__ClosureCtx_23091.Ctx(e1, eMob, this));
                     itemInfProps = this.itemInf.props;
-                    duration4 = itemInfProps.duration;
                     duration5 = cast(itemInfProps.duration, Float);
-                    var86 = hitEnm;
-                    delayer2.addS(null, var30, duration5 * var86);
+                    delayer2.addS(null, var30, duration5 * hitEnm);
                     hitEnm++;
                 }
             }

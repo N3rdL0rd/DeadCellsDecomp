@@ -367,7 +367,7 @@ class JsonChild implements spine.support.utils.JsonValue {
         if (keys.length == 0) {
             return null;
         }
-        return new spine.support.utils.JsonValue.JsonChild(values, 0, keys);
+        return new spine.support.utils.JsonValue.JsonChild(cast values, 0, keys);
     }
 
     public function asFloatArray(): std.Array<Float> {

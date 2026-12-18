@@ -80,20 +80,19 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
         } else {
             var69 = false;
         }
-        if (var69) {
-            var parentHero2: en.Hero = this.parent.hero;
-            if (parentHero2._level == null) {
-                var73 = null;
-            } else {
-                if (parentHero2._level == null) {
-                    var75 = null;
-                } else {
-                    var75 = parentHero2._level.map;
-                }
-                var73 = var75.getRoomAt(parentHero2.cx, parentHero2.cy);
-            }
-        } else {
+        if (!var69) {
             return false;
+        }
+        var parentHero2: en.Hero = this.parent.hero;
+        if (parentHero2._level == null) {
+            var73 = null;
+        } else {
+            if (parentHero2._level == null) {
+                var75 = null;
+            } else {
+                var75 = parentHero2._level.map;
+            }
+            var73 = var75.getRoomAt(parentHero2.cx, parentHero2.cy);
         }
         return var73.rType == "Combat";
     }

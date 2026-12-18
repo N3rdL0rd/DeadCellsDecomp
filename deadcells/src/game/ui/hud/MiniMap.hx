@@ -349,8 +349,9 @@ class MiniMap extends Process {
                 this.title.set_text(GetText.inlineL113(Lang.t, "WORLD MAP || World map title", null));
             } else {
                 if (this.level.map.infos.name != null && this.level.map.infos.name.length > 0) {
+                    var titleText: Text = this.title;
                     var upper: String = Lang.t.get(this.level.map.infos.name, null).toUpperCase();
-                    this.title.set_text(upper);
+                    titleText.set_text(upper);
                 } else {
                     this.title.set_text(Lang.t.untranslated(""));
                 }

@@ -3192,21 +3192,20 @@ class DefaultPause extends Pause {
     }
 
     public function getPerkPagesCount(): Int {
-        var var27: Int;
-        var var31: Int;
         var var22: Float = (pr.Game.ME.hero.inventory.getItemGroup(12).length + pr.Game.ME.hero.inventory.getItemGroup(15).length) / this.getMaxPerksPerPage();
+        var var27: Int;
         if (var22 > 0.0) {
             var var25: Int = Std.int(var22 + 0.5);
             var27 = (var25 < var22 ? var25 + 1 : var25);
         } else {
             if (var22 < 0.0) {
-                var31 = Std.int(var22 - 0.5);
+                var var31: Int = Std.int(var22 - 0.5);
                 var27 = (var31 < var22 ? var31 + 1 : var31);
             } else {
                 var27 = 0;
             }
         }
-        return Const.getIdealMobTier(var27);
+        return var27 < 1 ? 1 : var27;
     }
 
     public function getMaxPerksPerPage(): Int {
