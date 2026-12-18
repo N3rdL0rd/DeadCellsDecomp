@@ -152,7 +152,7 @@
 <header class="masthead">
   <h1>Dead Cells decompilation progress</h1>
   <div class="snapshot">
-    snapshot <strong>3987df1</strong> (working tree dirty)<br><time>2026-12-18T04:04:16Z</time><br><a href="windows/">Windows build &rarr;</a>
+    snapshot <strong>3678625</strong> (working tree dirty)<br><time>2026-12-18T05:15:22Z</time><br><a href="windows/">Windows build &rarr;</a>
   </div>
 </header>
 <p class="lede">Function-level match between the rebuilt <code>hlboot.dat</code> and the original Linux <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
@@ -161,22 +161,22 @@
   <div class="overview-top">
     <div class="match-summary">
       <p class="label">Matched functions</p>
-      <div class="match-number">76.2% <small>15,547 of 20,404</small></div>
+      <div class="match-number">76.3% <small>15,568 of 20,404</small></div>
     </div>
     <div class="overview-side">
-      <div class="metric"><span class="metric-value">82.2%</span><span class="metric-label">average opcode score</span></div>
+      <div class="metric"><span class="metric-value">82.3%</span><span class="metric-label">average opcode score</span></div>
       <div class="metric"><span class="metric-value">1,768/1,768</span><span class="metric-label">files marked complete</span></div>
-      <div class="metric"><span class="metric-value">4,857</span><span class="metric-label">functions partial</span></div>
+      <div class="metric"><span class="metric-value">4,836</span><span class="metric-label">functions partial</span></div>
       <div class="metric"><span class="metric-value">0</span><span class="metric-label">functions missing</span></div>
     </div>
   </div>
-  <div class="seg-bar" role="img" aria-label="11,447 byte-identical, 4,100 proven equivalent, 4,857 partial, 0 missing">
-    <span class="seg seg-exact" style="width:56.10%" title="Byte-identical: 11,447"></span><span class="seg seg-equiv" style="width:20.09%" title="Proven equivalent: 4,100"></span><span class="seg seg-partial" style="width:23.80%" title="Partial: 4,857"></span><span class="seg seg-missing" style="width:0.00%" title="Missing: 0"></span>
+  <div class="seg-bar" role="img" aria-label="11,466 byte-identical, 4,102 proven equivalent, 4,836 partial, 0 missing">
+    <span class="seg seg-exact" style="width:56.19%" title="Byte-identical: 11,466"></span><span class="seg seg-equiv" style="width:20.10%" title="Proven equivalent: 4,102"></span><span class="seg seg-partial" style="width:23.70%" title="Partial: 4,836"></span><span class="seg seg-missing" style="width:0.00%" title="Missing: 0"></span>
   </div>
   <ul class="legend">
-    <li><span class="swatch swatch-exact"></span><strong>11,447</strong> byte-identical</li>
-    <li><span class="swatch swatch-equiv"></span><strong>4,100</strong> proven equivalent</li>
-    <li><span class="swatch swatch-partial"></span><strong>4,857</strong> partial</li>
+    <li><span class="swatch swatch-exact"></span><strong>11,466</strong> byte-identical</li>
+    <li><span class="swatch swatch-equiv"></span><strong>4,102</strong> proven equivalent</li>
+    <li><span class="swatch swatch-partial"></span><strong>4,836</strong> partial</li>
     <li><span class="swatch swatch-missing"></span><strong>0</strong> missing</li>
   </ul>
   <details class="method">
@@ -190,11 +190,11 @@
     <h2 id="history-heading">Match score over time</h2>
   </div>
   <div class="chart-wrap">
-<svg viewBox="0 0 900 220" role="img" aria-label="Average opcode match score over time, ending at 82.2%">
+<svg viewBox="0 0 900 220" role="img" aria-label="Average opcode match score over time, ending at 82.3%">
   <line x1="46" y1="190.0" x2="882" y2="190.0" class="chart-grid"/><text x="36" y="194.0" text-anchor="end" class="chart-axis">0%</text><line x1="46" y1="147.0" x2="882" y2="147.0" class="chart-grid"/><text x="36" y="151.0" text-anchor="end" class="chart-axis">25%</text><line x1="46" y1="104.0" x2="882" y2="104.0" class="chart-grid"/><text x="36" y="108.0" text-anchor="end" class="chart-axis">50%</text><line x1="46" y1="61.0" x2="882" y2="61.0" class="chart-grid"/><text x="36" y="65.0" text-anchor="end" class="chart-axis">75%</text><line x1="46" y1="18.0" x2="882" y2="18.0" class="chart-grid"/><text x="36" y="22.0" text-anchor="end" class="chart-axis">100%</text>
-  <polyline points="46.0,185.4 84.0,175.4 122.0,174.0 160.0,173.1 198.0,170.0 236.0,169.4 274.0,162.9 312.0,63.8 350.0,62.0 388.0,60.9 426.0,60.8 464.0,56.6 502.0,55.9 540.0,54.1 578.0,51.3 616.0,51.0 654.0,49.6 692.0,49.5 730.0,49.4 768.0,49.3 806.0,49.3 844.0,48.4 882.0,48.5" class="chart-line"/>
-  <circle cx="46.0" cy="185.4" r="3.5" class="chart-dot"><title>8ce979d: 2.7%</title></circle><circle cx="84.0" cy="175.4" r="3.5" class="chart-dot"><title>c5da53c: 8.5%</title></circle><circle cx="122.0" cy="174.0" r="3.5" class="chart-dot"><title>3d91275: 9.3%</title></circle><circle cx="160.0" cy="173.1" r="3.5" class="chart-dot"><title>09ba533: 9.8%</title></circle><circle cx="198.0" cy="170.0" r="3.5" class="chart-dot"><title>87a748c: 11.6%</title></circle><circle cx="236.0" cy="169.4" r="3.5" class="chart-dot"><title>6414c8f: 12.0%</title></circle><circle cx="274.0" cy="162.9" r="3.5" class="chart-dot"><title>1d05f20: 15.8%</title></circle><circle cx="312.0" cy="63.8" r="3.5" class="chart-dot"><title>5e61b87: 73.3%</title></circle><circle cx="350.0" cy="62.0" r="3.5" class="chart-dot"><title>eb1974d: 74.4%</title></circle><circle cx="388.0" cy="60.9" r="3.5" class="chart-dot"><title>963f057: 75.1%</title></circle><circle cx="426.0" cy="60.8" r="3.5" class="chart-dot"><title>bb21a5c: 75.1%</title></circle><circle cx="464.0" cy="56.6" r="3.5" class="chart-dot"><title>1669d2c: 77.5%</title></circle><circle cx="502.0" cy="55.9" r="3.5" class="chart-dot"><title>275592f: 78.0%</title></circle><circle cx="540.0" cy="54.1" r="3.5" class="chart-dot"><title>5374ba2: 79.0%</title></circle><circle cx="578.0" cy="51.3" r="3.5" class="chart-dot"><title>5f9a3bd: 80.7%</title></circle><circle cx="616.0" cy="51.0" r="3.5" class="chart-dot"><title>f5b46b9: 80.8%</title></circle><circle cx="654.0" cy="49.6" r="3.5" class="chart-dot"><title>5034f9e: 81.6%</title></circle><circle cx="692.0" cy="49.5" r="3.5" class="chart-dot"><title>c99d103: 81.7%</title></circle><circle cx="730.0" cy="49.4" r="3.5" class="chart-dot"><title>90bdd86: 81.7%</title></circle><circle cx="768.0" cy="49.3" r="3.5" class="chart-dot"><title>bd27b6b: 81.8%</title></circle><circle cx="806.0" cy="49.3" r="3.5" class="chart-dot"><title>069a7eb: 81.8%</title></circle><circle cx="844.0" cy="48.4" r="3.5" class="chart-dot"><title>09de32f: 82.3%</title></circle><circle cx="882.0" cy="48.5" r="5" class="chart-dot chart-dot-last"><title>3987df1: 82.2%</title></circle>
-  <text x="874.0" y="38.5" text-anchor="end" class="chart-current">82.2%</text>
+  <polyline points="46.0,185.4 82.3,175.4 118.7,174.0 155.0,173.1 191.4,170.0 227.7,169.4 264.1,162.9 300.4,63.8 336.8,62.0 373.1,60.9 409.5,60.8 445.8,56.6 482.2,55.9 518.5,54.1 554.9,51.3 591.2,51.0 627.6,49.6 663.9,49.5 700.3,49.4 736.6,49.3 773.0,49.3 809.3,48.4 845.7,48.5 882.0,48.5" class="chart-line"/>
+  <circle cx="46.0" cy="185.4" r="3.5" class="chart-dot"><title>8ce979d: 2.7%</title></circle><circle cx="82.3" cy="175.4" r="3.5" class="chart-dot"><title>c5da53c: 8.5%</title></circle><circle cx="118.7" cy="174.0" r="3.5" class="chart-dot"><title>3d91275: 9.3%</title></circle><circle cx="155.0" cy="173.1" r="3.5" class="chart-dot"><title>09ba533: 9.8%</title></circle><circle cx="191.4" cy="170.0" r="3.5" class="chart-dot"><title>87a748c: 11.6%</title></circle><circle cx="227.7" cy="169.4" r="3.5" class="chart-dot"><title>6414c8f: 12.0%</title></circle><circle cx="264.1" cy="162.9" r="3.5" class="chart-dot"><title>1d05f20: 15.8%</title></circle><circle cx="300.4" cy="63.8" r="3.5" class="chart-dot"><title>5e61b87: 73.3%</title></circle><circle cx="336.8" cy="62.0" r="3.5" class="chart-dot"><title>eb1974d: 74.4%</title></circle><circle cx="373.1" cy="60.9" r="3.5" class="chart-dot"><title>963f057: 75.1%</title></circle><circle cx="409.5" cy="60.8" r="3.5" class="chart-dot"><title>bb21a5c: 75.1%</title></circle><circle cx="445.8" cy="56.6" r="3.5" class="chart-dot"><title>1669d2c: 77.5%</title></circle><circle cx="482.2" cy="55.9" r="3.5" class="chart-dot"><title>275592f: 78.0%</title></circle><circle cx="518.5" cy="54.1" r="3.5" class="chart-dot"><title>5374ba2: 79.0%</title></circle><circle cx="554.9" cy="51.3" r="3.5" class="chart-dot"><title>5f9a3bd: 80.7%</title></circle><circle cx="591.2" cy="51.0" r="3.5" class="chart-dot"><title>f5b46b9: 80.8%</title></circle><circle cx="627.6" cy="49.6" r="3.5" class="chart-dot"><title>5034f9e: 81.6%</title></circle><circle cx="663.9" cy="49.5" r="3.5" class="chart-dot"><title>c99d103: 81.7%</title></circle><circle cx="700.3" cy="49.4" r="3.5" class="chart-dot"><title>90bdd86: 81.7%</title></circle><circle cx="736.6" cy="49.3" r="3.5" class="chart-dot"><title>bd27b6b: 81.8%</title></circle><circle cx="773.0" cy="49.3" r="3.5" class="chart-dot"><title>069a7eb: 81.8%</title></circle><circle cx="809.3" cy="48.4" r="3.5" class="chart-dot"><title>09de32f: 82.3%</title></circle><circle cx="845.7" cy="48.5" r="3.5" class="chart-dot"><title>3987df1: 82.2%</title></circle><circle cx="882.0" cy="48.5" r="5" class="chart-dot chart-dot-last"><title>3678625: 82.3%</title></circle>
+  <text x="874.0" y="38.5" text-anchor="end" class="chart-current">82.3%</text>
   <text x="46" y="214" class="chart-axis">2026-07-23</text>
   <text x="882" y="214" text-anchor="end" class="chart-axis">2026-12-18</text>
 </svg>
@@ -1895,11 +1895,6 @@
           <td class="methods">2</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:49.8%"></span></span><span class="score-text">49.8%</span></div></td>
         </tr>
-        <tr data-name="level.gen.mapgenerator" data-methods="16" data-score="0.4978">
-          <td class="cls">level.gen.MapGenerator</td>
-          <td class="methods">16</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:49.8%"></span></span><span class="score-text">49.8%</span></div></td>
-        </tr>
         <tr data-name="ui.$customgame" data-methods="1" data-score="0.4993">
           <td class="cls">ui.$CustomGame</td>
           <td class="methods">1</td>
@@ -1990,6 +1985,11 @@
           <td class="methods">2</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:51.6%"></span></span><span class="score-text">51.6%</span></div></td>
         </tr>
+        <tr data-name="level.gen.mapgenerator" data-methods="16" data-score="0.5158">
+          <td class="cls">level.gen.MapGenerator</td>
+          <td class="methods">16</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:51.6%"></span></span><span class="score-text">51.6%</span></div></td>
+        </tr>
         <tr data-name="ui.levelcard" data-methods="3" data-score="0.5170">
           <td class="cls">ui.LevelCard</td>
           <td class="methods">3</td>
@@ -2015,14 +2015,14 @@
           <td class="methods">1</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:52.1%"></span></span><span class="score-text">52.1%</span></div></td>
         </tr>
-        <tr data-name="tool.weap.tombstone" data-methods="8" data-score="0.5211">
-          <td class="cls">tool.weap.Tombstone</td>
-          <td class="methods">8</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:52.1%"></span></span><span class="score-text">52.1%</span></div></td>
-        </tr>
         <tr data-name="en.ltrap.$lava" data-methods="3" data-score="0.5217">
           <td class="cls">en.ltrap.$Lava</td>
           <td class="methods">3</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:52.2%"></span></span><span class="score-text">52.2%</span></div></td>
+        </tr>
+        <tr data-name="tool.weap.tombstone" data-methods="8" data-score="0.5220">
+          <td class="cls">tool.weap.Tombstone</td>
+          <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:52.2%"></span></span><span class="score-text">52.2%</span></div></td>
         </tr>
         <tr data-name="cine.$tieritemfoundscoring" data-methods="1" data-score="0.5221">
@@ -2240,10 +2240,10 @@
           <td class="methods">4</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:56.3%"></span></span><span class="score-text">56.3%</span></div></td>
         </tr>
-        <tr data-name="level.disp.distillery" data-methods="22" data-score="0.5648">
+        <tr data-name="level.disp.distillery" data-methods="22" data-score="0.5638">
           <td class="cls">level.disp.Distillery</td>
           <td class="methods">22</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:56.5%"></span></span><span class="score-text">56.5%</span></div></td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:56.4%"></span></span><span class="score-text">56.4%</span></div></td>
         </tr>
         <tr data-name="ui.confirmation" data-methods="4" data-score="0.5653">
           <td class="cls">ui.Confirmation</td>
@@ -2260,7 +2260,7 @@
           <td class="methods">3</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:56.9%"></span></span><span class="score-text">56.9%</span></div></td>
         </tr>
-        <tr data-name="en.ltrap.carnivorousplant" data-methods="21" data-score="0.5696">
+        <tr data-name="en.ltrap.carnivorousplant" data-methods="21" data-score="0.5703">
           <td class="cls">en.ltrap.CarnivorousPlant</td>
           <td class="methods">21</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:57.0%"></span></span><span class="score-text">57.0%</span></div></td>
@@ -2290,7 +2290,7 @@
           <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:57.6%"></span></span><span class="score-text">57.6%</span></div></td>
         </tr>
-        <tr data-name="fx" data-methods="748" data-score="0.5757">
+        <tr data-name="fx" data-methods="748" data-score="0.5758">
           <td class="cls">Fx</td>
           <td class="methods">748</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:57.6%"></span></span><span class="score-text">57.6%</span></div></td>
@@ -2655,11 +2655,6 @@
           <td class="methods">11</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:63.3%"></span></span><span class="score-text">63.3%</span></div></td>
         </tr>
-        <tr data-name="level.biomedisp" data-methods="76" data-score="0.6335">
-          <td class="cls">level.BiomeDisp</td>
-          <td class="methods">76</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:63.3%"></span></span><span class="score-text">63.3%</span></div></td>
-        </tr>
         <tr data-name="tool.weap.clubbroken" data-methods="7" data-score="0.6336">
           <td class="cls">tool.weap.ClubBroken</td>
           <td class="methods">7</td>
@@ -2683,6 +2678,11 @@
         <tr data-name="ui.$popdamage" data-methods="2" data-score="0.6359">
           <td class="cls">ui.$PopDamage</td>
           <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:63.6%"></span></span><span class="score-text">63.6%</span></div></td>
+        </tr>
+        <tr data-name="level.biomedisp" data-methods="76" data-score="0.6360">
+          <td class="cls">level.BiomeDisp</td>
+          <td class="methods">76</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:63.6%"></span></span><span class="score-text">63.6%</span></div></td>
         </tr>
         <tr data-name="ui.hud.$minimap" data-methods="1" data-score="0.6376">
@@ -2960,14 +2960,14 @@
           <td class="methods">14</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:67.0%"></span></span><span class="score-text">67.0%</span></div></td>
         </tr>
-        <tr data-name="tool.atk.atktargets.mobattacktarget" data-methods="9" data-score="0.6704">
-          <td class="cls">tool.atk.atkTargets.MobAttackTarget</td>
-          <td class="methods">9</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:67.0%"></span></span><span class="score-text">67.0%</span></div></td>
-        </tr>
         <tr data-name="ui.$pointer" data-methods="2" data-score="0.6708">
           <td class="cls">ui.$Pointer</td>
           <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:67.1%"></span></span><span class="score-text">67.1%</span></div></td>
+        </tr>
+        <tr data-name="tool.atk.atktargets.mobattacktarget" data-methods="9" data-score="0.6712">
+          <td class="cls">tool.atk.atkTargets.MobAttackTarget</td>
+          <td class="methods">9</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:67.1%"></span></span><span class="score-text">67.1%</span></div></td>
         </tr>
         <tr data-name="tool.vote.$choosenextgameplay" data-methods="1" data-score="0.6715">
@@ -3135,11 +3135,6 @@
           <td class="methods">9</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:68.7%"></span></span><span class="score-text">68.7%</span></div></td>
         </tr>
-        <tr data-name="tool.weap.$adelescythe" data-methods="3" data-score="0.6873">
-          <td class="cls">tool.weap.$AdeleScythe</td>
-          <td class="methods">3</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:68.7%"></span></span><span class="score-text">68.7%</span></div></td>
-        </tr>
         <tr data-name="en.inter.hiddenblock" data-methods="19" data-score="0.6876">
           <td class="cls">en.inter.HiddenBlock</td>
           <td class="methods">19</td>
@@ -3255,15 +3250,15 @@
           <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:69.5%"></span></span><span class="score-text">69.5%</span></div></td>
         </tr>
-        <tr data-name="en.mob.boss.collector" data-methods="59" data-score="0.6959">
-          <td class="cls">en.mob.boss.Collector</td>
-          <td class="methods">59</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:69.6%"></span></span><span class="score-text">69.6%</span></div></td>
-        </tr>
         <tr data-name="en.inter.npc.alucardnpc" data-methods="23" data-score="0.6960">
           <td class="cls">en.inter.npc.AlucardNpc</td>
           <td class="methods">23</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:69.6%"></span></span><span class="score-text">69.6%</span></div></td>
+        </tr>
+        <tr data-name="en.mob.boss.collector" data-methods="59" data-score="0.6975">
+          <td class="cls">en.mob.boss.Collector</td>
+          <td class="methods">59</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:69.7%"></span></span><span class="score-text">69.7%</span></div></td>
         </tr>
         <tr data-name="level.struct.sewerdepths" data-methods="5" data-score="0.6978">
           <td class="cls">level.struct.SewerDepths</td>
@@ -3595,11 +3590,6 @@
           <td class="methods">15</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:72.9%"></span></span><span class="score-text">72.9%</span></div></td>
         </tr>
-        <tr data-name="tool.weap.katana" data-methods="16" data-score="0.7293">
-          <td class="cls">tool.weap.Katana</td>
-          <td class="methods">16</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:72.9%"></span></span><span class="score-text">72.9%</span></div></td>
-        </tr>
         <tr data-name="tool.weap.nunchuckpan" data-methods="8" data-score="0.7302">
           <td class="cls">tool.weap.NunchuckPan</td>
           <td class="methods">8</td>
@@ -3660,6 +3650,11 @@
           <td class="methods">12</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:73.3%"></span></span><span class="score-text">73.3%</span></div></td>
         </tr>
+        <tr data-name="tool.weap.katana" data-methods="16" data-score="0.7329">
+          <td class="cls">tool.weap.Katana</td>
+          <td class="methods">16</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:73.3%"></span></span><span class="score-text">73.3%</span></div></td>
+        </tr>
         <tr data-name="tool.mainskills.jump" data-methods="8" data-score="0.7332">
           <td class="cls">tool.mainSkills.Jump</td>
           <td class="methods">8</td>
@@ -3678,11 +3673,6 @@
         <tr data-name="ui.pause.richterpause" data-methods="7" data-score="0.7343">
           <td class="cls">ui.pause.RichterPause</td>
           <td class="methods">7</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:73.4%"></span></span><span class="score-text">73.4%</span></div></td>
-        </tr>
-        <tr data-name="en.mob.sewerttcl" data-methods="25" data-score="0.7344">
-          <td class="cls">en.mob.SewerTtcl</td>
-          <td class="methods">25</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:73.4%"></span></span><span class="score-text">73.4%</span></div></td>
         </tr>
         <tr data-name="tool.weap.rapier" data-methods="5" data-score="0.7357">
@@ -3800,11 +3790,6 @@
           <td class="methods">15</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:74.6%"></span></span><span class="score-text">74.6%</span></div></td>
         </tr>
-        <tr data-name="cine.queen.$killqueencinem" data-methods="1" data-score="0.7465">
-          <td class="cls">cine.queen.$KillQueenCinem</td>
-          <td class="methods">1</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:74.6%"></span></span><span class="score-text">74.6%</span></div></td>
-        </tr>
         <tr data-name="en.tombstoneentity" data-methods="22" data-score="0.7468">
           <td class="cls">en.TombstoneEntity</td>
           <td class="methods">22</td>
@@ -3833,11 +3818,6 @@
         <tr data-name="tool.mainskills.jumpbeheaded" data-methods="7" data-score="0.7481">
           <td class="cls">tool.mainSkills.JumpBeheaded</td>
           <td class="methods">7</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:74.8%"></span></span><span class="score-text">74.8%</span></div></td>
-        </tr>
-        <tr data-name="en.mob.boss.beholder" data-methods="50" data-score="0.7481">
-          <td class="cls">en.mob.boss.Beholder</td>
-          <td class="methods">50</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:74.8%"></span></span><span class="score-text">74.8%</span></div></td>
         </tr>
         <tr data-name="tool.labyrinth" data-methods="2" data-score="0.7483">
@@ -3890,6 +3870,11 @@
           <td class="methods">10</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.1%"></span></span><span class="score-text">75.1%</span></div></td>
         </tr>
+        <tr data-name="en.mob.sewerttcl" data-methods="25" data-score="0.7508">
+          <td class="cls">en.mob.SewerTtcl</td>
+          <td class="methods">25</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.1%"></span></span><span class="score-text">75.1%</span></div></td>
+        </tr>
         <tr data-name="ui.savechoice" data-methods="13" data-score="0.7509">
           <td class="cls">ui.SaveChoice</td>
           <td class="methods">13</td>
@@ -3898,6 +3883,11 @@
         <tr data-name="level.disp.bridge" data-methods="15" data-score="0.7512">
           <td class="cls">level.disp.Bridge</td>
           <td class="methods">15</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.1%"></span></span><span class="score-text">75.1%</span></div></td>
+        </tr>
+        <tr data-name="en.mob.boss.beholder" data-methods="50" data-score="0.7514">
+          <td class="cls">en.mob.boss.Beholder</td>
+          <td class="methods">50</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.1%"></span></span><span class="score-text">75.1%</span></div></td>
         </tr>
         <tr data-name="tool.weap.bleeder" data-methods="2" data-score="0.7522">
@@ -3950,6 +3940,11 @@
           <td class="methods">4</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.4%"></span></span><span class="score-text">75.4%</span></div></td>
         </tr>
+        <tr data-name="cine.queen.$killqueencinem" data-methods="1" data-score="0.7538">
+          <td class="cls">cine.queen.$KillQueenCinem</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.4%"></span></span><span class="score-text">75.4%</span></div></td>
+        </tr>
         <tr data-name="ui.gameover" data-methods="3" data-score="0.7539">
           <td class="cls">ui.GameOver</td>
           <td class="methods">3</td>
@@ -3980,11 +3975,6 @@
           <td class="methods">2</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.6%"></span></span><span class="score-text">75.6%</span></div></td>
         </tr>
-        <tr data-name="en.dookuinteractions.dookuinteractionsmanager" data-methods="16" data-score="0.7559">
-          <td class="cls">en.dookuInteractions.DookuInteractionsManager</td>
-          <td class="methods">16</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.6%"></span></span><span class="score-text">75.6%</span></div></td>
-        </tr>
         <tr data-name="en.inter.npc.challengeguy" data-methods="10" data-score="0.7563">
           <td class="cls">en.inter.npc.ChallengeGuy</td>
           <td class="methods">10</td>
@@ -3999,11 +3989,6 @@
           <td class="cls">level.ItemGen</td>
           <td class="methods">7</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.6%"></span></span><span class="score-text">75.6%</span></div></td>
-        </tr>
-        <tr data-name="gamecinematic" data-methods="19" data-score="0.7567">
-          <td class="cls">GameCinematic</td>
-          <td class="methods">19</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:75.7%"></span></span><span class="score-text">75.7%</span></div></td>
         </tr>
         <tr data-name="uicore.uimanager" data-methods="4" data-score="0.7583">
           <td class="cls">uicore.UIManager</td>
@@ -4135,11 +4120,6 @@
           <td class="methods">60</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76.7%"></span></span><span class="score-text">76.7%</span></div></td>
         </tr>
-        <tr data-name="en.mob.hauntedarmor" data-methods="21" data-score="0.7675">
-          <td class="cls">en.mob.HauntedArmor</td>
-          <td class="methods">21</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76.8%"></span></span><span class="score-text">76.8%</span></div></td>
-        </tr>
         <tr data-name="pow.bouncingstone" data-methods="4" data-score="0.7676">
           <td class="cls">pow.BouncingStone</td>
           <td class="methods">4</td>
@@ -4190,9 +4170,19 @@
           <td class="methods">11</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.0%"></span></span><span class="score-text">77.0%</span></div></td>
         </tr>
-        <tr data-name="en.mob.boilerroom" data-methods="44" data-score="0.7706">
+        <tr data-name="tool.weap.$adelescythe" data-methods="3" data-score="0.7706">
+          <td class="cls">tool.weap.$AdeleScythe</td>
+          <td class="methods">3</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.1%"></span></span><span class="score-text">77.1%</span></div></td>
+        </tr>
+        <tr data-name="en.mob.boilerroom" data-methods="44" data-score="0.7710">
           <td class="cls">en.mob.BoilerRoom</td>
           <td class="methods">44</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.1%"></span></span><span class="score-text">77.1%</span></div></td>
+        </tr>
+        <tr data-name="en.dookuinteractions.dookuinteractionsmanager" data-methods="16" data-score="0.7714">
+          <td class="cls">en.dookuInteractions.DookuInteractionsManager</td>
+          <td class="methods">16</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.1%"></span></span><span class="score-text">77.1%</span></div></td>
         </tr>
         <tr data-name="level.struct.stiltvillage" data-methods="11" data-score="0.7723">
@@ -4275,11 +4265,6 @@
           <td class="methods">13</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.6%"></span></span><span class="score-text">77.6%</span></div></td>
         </tr>
-        <tr data-name="en.mob.bootlegbowman" data-methods="17" data-score="0.7765">
-          <td class="cls">en.mob.BootlegBowman</td>
-          <td class="methods">17</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.6%"></span></span><span class="score-text">77.6%</span></div></td>
-        </tr>
         <tr data-name="en.loot.genericcell" data-methods="14" data-score="0.7766">
           <td class="cls">en.loot.GenericCell</td>
           <td class="methods">14</td>
@@ -4304,6 +4289,11 @@
           <td class="cls">en.Mob</td>
           <td class="methods">182</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.8%"></span></span><span class="score-text">77.8%</span></div></td>
+        </tr>
+        <tr data-name="gamecinematic" data-methods="19" data-score="0.7787">
+          <td class="cls">GameCinematic</td>
+          <td class="methods">19</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:77.9%"></span></span><span class="score-text">77.9%</span></div></td>
         </tr>
         <tr data-name="pr.game" data-methods="70" data-score="0.7789">
           <td class="cls">pr.Game</td>
@@ -4333,11 +4323,6 @@
         <tr data-name="level.struct.clocktower" data-methods="8" data-score="0.7799">
           <td class="cls">level.struct.ClockTower</td>
           <td class="methods">8</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.0%"></span></span><span class="score-text">78.0%</span></div></td>
-        </tr>
-        <tr data-name="en.inter.randomweaponspawner" data-methods="15" data-score="0.7800">
-          <td class="cls">en.inter.RandomWeaponSpawner</td>
-          <td class="methods">15</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.0%"></span></span><span class="score-text">78.0%</span></div></td>
         </tr>
         <tr data-name="en.gr.firebomb" data-methods="8" data-score="0.7801">
@@ -4370,6 +4355,11 @@
           <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.0%"></span></span><span class="score-text">78.0%</span></div></td>
         </tr>
+        <tr data-name="en.inter.randomweaponspawner" data-methods="15" data-score="0.7805">
+          <td class="cls">en.inter.RandomWeaponSpawner</td>
+          <td class="methods">15</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.1%"></span></span><span class="score-text">78.1%</span></div></td>
+        </tr>
         <tr data-name="tool.weap.moneyshooter" data-methods="7" data-score="0.7809">
           <td class="cls">tool.weap.MoneyShooter</td>
           <td class="methods">7</td>
@@ -4385,11 +4375,6 @@
           <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.1%"></span></span><span class="score-text">78.1%</span></div></td>
         </tr>
-        <tr data-name="en.loot.$genericcell" data-methods="2" data-score="0.7815">
-          <td class="cls">en.loot.$GenericCell</td>
-          <td class="methods">2</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.1%"></span></span><span class="score-text">78.1%</span></div></td>
-        </tr>
         <tr data-name="en.deco.greenhousefountainbig" data-methods="8" data-score="0.7815">
           <td class="cls">en.deco.GreenhouseFountainBig</td>
           <td class="methods">8</td>
@@ -4403,6 +4388,11 @@
         <tr data-name="tool.weap.quicksword" data-methods="4" data-score="0.7822">
           <td class="cls">tool.weap.QuickSword</td>
           <td class="methods">4</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.2%"></span></span><span class="score-text">78.2%</span></div></td>
+        </tr>
+        <tr data-name="en.mob.bootlegbowman" data-methods="17" data-score="0.7823">
+          <td class="cls">en.mob.BootlegBowman</td>
+          <td class="methods">17</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.2%"></span></span><span class="score-text">78.2%</span></div></td>
         </tr>
         <tr data-name="en.deco.homunculusflush" data-methods="7" data-score="0.7826">
@@ -4505,14 +4495,14 @@
           <td class="methods">15</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.8%"></span></span><span class="score-text">78.8%</span></div></td>
         </tr>
-        <tr data-name="en.inter.npc.cryptdemon" data-methods="11" data-score="0.7885">
+        <tr data-name="en.mob.hauntedarmor" data-methods="21" data-score="0.7880">
+          <td class="cls">en.mob.HauntedArmor</td>
+          <td class="methods">21</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.8%"></span></span><span class="score-text">78.8%</span></div></td>
+        </tr>
+        <tr data-name="en.inter.npc.cryptdemon" data-methods="11" data-score="0.7889">
           <td class="cls">en.inter.npc.CryptDemon</td>
           <td class="methods">11</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.9%"></span></span><span class="score-text">78.9%</span></div></td>
-        </tr>
-        <tr data-name="en.mob.amazontactic" data-methods="46" data-score="0.7887">
-          <td class="cls">en.mob.AmazonTactic</td>
-          <td class="methods">46</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:78.9%"></span></span><span class="score-text">78.9%</span></div></td>
         </tr>
         <tr data-name="en.firedeco" data-methods="5" data-score="0.7891">
@@ -4600,6 +4590,11 @@
           <td class="methods">40</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:79.4%"></span></span><span class="score-text">79.4%</span></div></td>
         </tr>
+        <tr data-name="en.mob.amazontactic" data-methods="46" data-score="0.7942">
+          <td class="cls">en.mob.AmazonTactic</td>
+          <td class="methods">46</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:79.4%"></span></span><span class="score-text">79.4%</span></div></td>
+        </tr>
         <tr data-name="tool.weap.heavyaxe" data-methods="6" data-score="0.7944">
           <td class="cls">tool.weap.HeavyAxe</td>
           <td class="methods">6</td>
@@ -4670,11 +4665,6 @@
           <td class="methods">11</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:79.8%"></span></span><span class="score-text">79.8%</span></div></td>
         </tr>
-        <tr data-name="libs.heaps.slib.hsprite" data-methods="13" data-score="0.7988">
-          <td class="cls">libs.heaps.slib.HSprite</td>
-          <td class="methods">13</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:79.9%"></span></span><span class="score-text">79.9%</span></div></td>
-        </tr>
         <tr data-name="en.speakingflyingsword" data-methods="10" data-score="0.7990">
           <td class="cls">en.SpeakingFlyingSword</td>
           <td class="methods">10</td>
@@ -4715,11 +4705,6 @@
           <td class="methods">4</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:80.1%"></span></span><span class="score-text">80.1%</span></div></td>
         </tr>
-        <tr data-name="en.mob.screamer" data-methods="19" data-score="0.8015">
-          <td class="cls">en.mob.Screamer</td>
-          <td class="methods">19</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:80.1%"></span></span><span class="score-text">80.1%</span></div></td>
-        </tr>
         <tr data-name="en.mob.boss.timekeeper" data-methods="44" data-score="0.8021">
           <td class="cls">en.mob.boss.TimeKeeper</td>
           <td class="methods">44</td>
@@ -4734,6 +4719,16 @@
           <td class="cls">tool.mainSkills.Dodge</td>
           <td class="methods">14</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:80.3%"></span></span><span class="score-text">80.3%</span></div></td>
+        </tr>
+        <tr data-name="en.loot.$genericcell" data-methods="2" data-score="0.8037">
+          <td class="cls">en.loot.$GenericCell</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:80.4%"></span></span><span class="score-text">80.4%</span></div></td>
+        </tr>
+        <tr data-name="en.mob.screamer" data-methods="19" data-score="0.8038">
+          <td class="cls">en.mob.Screamer</td>
+          <td class="methods">19</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:80.4%"></span></span><span class="score-text">80.4%</span></div></td>
         </tr>
         <tr data-name="level.struct.challenge" data-methods="2" data-score="0.8043">
           <td class="cls">level.struct.Challenge</td>
@@ -5100,11 +5095,6 @@
           <td class="methods">14</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:82.4%"></span></span><span class="score-text">82.4%</span></div></td>
         </tr>
-        <tr data-name="tool.weap.$flamethrower" data-methods="1" data-score="0.8243">
-          <td class="cls">tool.weap.$FlameThrower</td>
-          <td class="methods">1</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:82.4%"></span></span><span class="score-text">82.4%</span></div></td>
-        </tr>
         <tr data-name="en.inter.npc.maria" data-methods="12" data-score="0.8244">
           <td class="cls">en.inter.npc.Maria</td>
           <td class="methods">12</td>
@@ -5300,6 +5290,11 @@
           <td class="methods">23</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:83.2%"></span></span><span class="score-text">83.2%</span></div></td>
         </tr>
+        <tr data-name="libs.heaps.slib.hsprite" data-methods="13" data-score="0.8324">
+          <td class="cls">libs.heaps.slib.HSprite</td>
+          <td class="methods">13</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:83.2%"></span></span><span class="score-text">83.2%</span></div></td>
+        </tr>
         <tr data-name="en.deco.trainingpuppet" data-methods="5" data-score="0.8325">
           <td class="cls">en.deco.TrainingPuppet</td>
           <td class="methods">5</td>
@@ -5369,11 +5364,6 @@
           <td class="cls">User</td>
           <td class="methods">53</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:83.6%"></span></span><span class="score-text">83.6%</span></div></td>
-        </tr>
-        <tr data-name="en.firepillarhorizontal" data-methods="4" data-score="0.8369">
-          <td class="cls">en.FirePillarHorizontal</td>
-          <td class="methods">4</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:83.7%"></span></span><span class="score-text">83.7%</span></div></td>
         </tr>
         <tr data-name="level.platform" data-methods="7" data-score="0.8372">
           <td class="cls">level.Platform</td>
@@ -5750,11 +5740,6 @@
           <td class="methods">13</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:85.5%"></span></span><span class="score-text">85.5%</span></div></td>
         </tr>
-        <tr data-name="en.inter.exit.rockdoor" data-methods="18" data-score="0.8553">
-          <td class="cls">en.inter.exit.RockDoor</td>
-          <td class="methods">18</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:85.5%"></span></span><span class="score-text">85.5%</span></div></td>
-        </tr>
         <tr data-name="en.inter.npc.knight" data-methods="13" data-score="0.8557">
           <td class="cls">en.inter.npc.Knight</td>
           <td class="methods">13</td>
@@ -5788,11 +5773,6 @@
         <tr data-name="level.struct.ancienttemple" data-methods="7" data-score="0.8577">
           <td class="cls">level.struct.AncientTemple</td>
           <td class="methods">7</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:85.8%"></span></span><span class="score-text">85.8%</span></div></td>
-        </tr>
-        <tr data-name="tool.targethelper" data-methods="32" data-score="0.8578">
-          <td class="cls">tool.TargetHelper</td>
-          <td class="methods">32</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:85.8%"></span></span><span class="score-text">85.8%</span></div></td>
         </tr>
         <tr data-name="userstats" data-methods="30" data-score="0.8580">
@@ -5838,6 +5818,11 @@
         <tr data-name="en.inter.npc.collectorintern" data-methods="12" data-score="0.8597">
           <td class="cls">en.inter.npc.CollectorIntern</td>
           <td class="methods">12</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.0%"></span></span><span class="score-text">86.0%</span></div></td>
+        </tr>
+        <tr data-name="en.inter.exit.rockdoor" data-methods="18" data-score="0.8598">
+          <td class="cls">en.inter.exit.RockDoor</td>
+          <td class="methods">18</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.0%"></span></span><span class="score-text">86.0%</span></div></td>
         </tr>
         <tr data-name="tool.weap.dual.snakeswordswap" data-methods="11" data-score="0.8601">
@@ -5890,11 +5875,6 @@
           <td class="methods">4</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.2%"></span></span><span class="score-text">86.2%</span></div></td>
         </tr>
-        <tr data-name="level.disp.castle" data-methods="22" data-score="0.8624">
-          <td class="cls">level.disp.Castle</td>
-          <td class="methods">22</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.2%"></span></span><span class="score-text">86.2%</span></div></td>
-        </tr>
         <tr data-name="en.bu.mobthrowingaxe" data-methods="15" data-score="0.8625">
           <td class="cls">en.bu.MobThrowingAxe</td>
           <td class="methods">15</td>
@@ -5910,24 +5890,19 @@
           <td class="methods">13</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.3%"></span></span><span class="score-text">86.3%</span></div></td>
         </tr>
+        <tr data-name="level.disp.castle" data-methods="22" data-score="0.8636">
+          <td class="cls">level.disp.Castle</td>
+          <td class="methods">22</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.4%"></span></span><span class="score-text">86.4%</span></div></td>
+        </tr>
         <tr data-name="en.inter.npc.internmerchant" data-methods="9" data-score="0.8636">
           <td class="cls">en.inter.npc.InternMerchant</td>
           <td class="methods">9</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.4%"></span></span><span class="score-text">86.4%</span></div></td>
         </tr>
-        <tr data-name="libs.tilemap.$segment" data-methods="8" data-score="0.8639">
-          <td class="cls">libs.tilemap.$Segment</td>
-          <td class="methods">8</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.4%"></span></span><span class="score-text">86.4%</span></div></td>
-        </tr>
         <tr data-name="tool.weap.throwingcards" data-methods="8" data-score="0.8642">
           <td class="cls">tool.weap.ThrowingCards</td>
           <td class="methods">8</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.4%"></span></span><span class="score-text">86.4%</span></div></td>
-        </tr>
-        <tr data-name="tool.itemmetamanager" data-methods="51" data-score="0.8643">
-          <td class="cls">tool.ItemMetaManager</td>
-          <td class="methods">51</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.4%"></span></span><span class="score-text">86.4%</span></div></td>
         </tr>
         <tr data-name="en.deco.pendulum" data-methods="13" data-score="0.8645">
@@ -6015,6 +5990,11 @@
           <td class="methods">18</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.7%"></span></span><span class="score-text">86.7%</span></div></td>
         </tr>
+        <tr data-name="tool.targethelper" data-methods="32" data-score="0.8669">
+          <td class="cls">tool.TargetHelper</td>
+          <td class="methods">32</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.7%"></span></span><span class="score-text">86.7%</span></div></td>
+        </tr>
         <tr data-name="en.inter.giftsub" data-methods="7" data-score="0.8670">
           <td class="cls">en.inter.GiftSub</td>
           <td class="methods">7</td>
@@ -6044,11 +6024,6 @@
           <td class="cls">en.mob.Curser</td>
           <td class="methods">7</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.8%"></span></span><span class="score-text">86.8%</span></div></td>
-        </tr>
-        <tr data-name="tool.quadtree.quadtree" data-methods="9" data-score="0.8688">
-          <td class="cls">tool.quadTree.QuadTree</td>
-          <td class="methods">9</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:86.9%"></span></span><span class="score-text">86.9%</span></div></td>
         </tr>
         <tr data-name="cine.keyframescinematic" data-methods="7" data-score="0.8690">
           <td class="cls">cine.KeyframesCinematic</td>
@@ -6255,11 +6230,6 @@
           <td class="methods">28</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.0%"></span></span><span class="score-text">88.0%</span></div></td>
         </tr>
-        <tr data-name="en.bu.gardenersicklebullet" data-methods="26" data-score="0.8809">
-          <td class="cls">en.bu.GardenerSickleBullet</td>
-          <td class="methods">26</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.1%"></span></span><span class="score-text">88.1%</span></div></td>
-        </tr>
         <tr data-name="en.mob.comboter" data-methods="10" data-score="0.8812">
           <td class="cls">en.mob.Comboter</td>
           <td class="methods">10</td>
@@ -6278,6 +6248,11 @@
         <tr data-name="en.mob.s_heroworm" data-methods="19" data-score="0.8821">
           <td class="cls">en.mob.S_HeroWorm</td>
           <td class="methods">19</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.2%"></span></span><span class="score-text">88.2%</span></div></td>
+        </tr>
+        <tr data-name="tool.itemmetamanager" data-methods="51" data-score="0.8823">
+          <td class="cls">tool.ItemMetaManager</td>
+          <td class="methods">51</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.2%"></span></span><span class="score-text">88.2%</span></div></td>
         </tr>
         <tr data-name="tool.weap.trident" data-methods="14" data-score="0.8823">
@@ -6355,11 +6330,6 @@
           <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.5%"></span></span><span class="score-text">88.5%</span></div></td>
         </tr>
-        <tr data-name="en.mob.boss.dooku.dookuhead" data-methods="23" data-score="0.8851">
-          <td class="cls">en.mob.boss.dooku.DookuHead</td>
-          <td class="methods">23</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.5%"></span></span><span class="score-text">88.5%</span></div></td>
-        </tr>
         <tr data-name="en.mob.imp" data-methods="23" data-score="0.8851">
           <td class="cls">en.mob.Imp</td>
           <td class="methods">23</td>
@@ -6373,6 +6343,11 @@
         <tr data-name="tool.atk.$attackutils" data-methods="22" data-score="0.8861">
           <td class="cls">tool.atk.$AttackUtils</td>
           <td class="methods">22</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.6%"></span></span><span class="score-text">88.6%</span></div></td>
+        </tr>
+        <tr data-name="en.bu.gardenersicklebullet" data-methods="26" data-score="0.8862">
+          <td class="cls">en.bu.GardenerSickleBullet</td>
+          <td class="methods">26</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.6%"></span></span><span class="score-text">88.6%</span></div></td>
         </tr>
         <tr data-name="en.mob.boss.gardener.gardenerseed" data-methods="14" data-score="0.8863">
@@ -6390,9 +6365,19 @@
           <td class="methods">12</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.7%"></span></span><span class="score-text">88.7%</span></div></td>
         </tr>
+        <tr data-name="en.mob.boss.dooku.dookuhead" data-methods="23" data-score="0.8868">
+          <td class="cls">en.mob.boss.dooku.DookuHead</td>
+          <td class="methods">23</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.7%"></span></span><span class="score-text">88.7%</span></div></td>
+        </tr>
         <tr data-name="tool.skill.mobskill" data-methods="20" data-score="0.8870">
           <td class="cls">tool.skill.MobSkill</td>
           <td class="methods">20</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.7%"></span></span><span class="score-text">88.7%</span></div></td>
+        </tr>
+        <tr data-name="tool.quadtree.quadtree" data-methods="9" data-score="0.8872">
+          <td class="cls">tool.quadTree.QuadTree</td>
+          <td class="methods">9</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:88.7%"></span></span><span class="score-text">88.7%</span></div></td>
         </tr>
         <tr data-name="en.ltrap.autoretractablespikes" data-methods="7" data-score="0.8873">
@@ -6560,11 +6545,6 @@
           <td class="methods">18</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:89.6%"></span></span><span class="score-text">89.6%</span></div></td>
         </tr>
-        <tr data-name="en.inter.exit.bgdoor" data-methods="21" data-score="0.8961">
-          <td class="cls">en.inter.exit.BgDoor</td>
-          <td class="methods">21</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:89.6%"></span></span><span class="score-text">89.6%</span></div></td>
-        </tr>
         <tr data-name="en.caltropbase" data-methods="8" data-score="0.8964">
           <td class="cls">en.CaltropBase</td>
           <td class="methods">8</td>
@@ -6593,6 +6573,11 @@
         <tr data-name="en.inter.door.bankmoneycheckdoor" data-methods="14" data-score="0.8968">
           <td class="cls">en.inter.door.BankMoneyCheckDoor</td>
           <td class="methods">14</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:89.7%"></span></span><span class="score-text">89.7%</span></div></td>
+        </tr>
+        <tr data-name="libs.tilemap.$segment" data-methods="8" data-score="0.8968">
+          <td class="cls">libs.tilemap.$Segment</td>
+          <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:89.7%"></span></span><span class="score-text">89.7%</span></div></td>
         </tr>
         <tr data-name="pow.bulletkiller" data-methods="7" data-score="0.8972">
@@ -6653,6 +6638,11 @@
         <tr data-name="en.inter.mobstatue" data-methods="8" data-score="0.8998">
           <td class="cls">en.inter.MobStatue</td>
           <td class="methods">8</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:90.0%"></span></span><span class="score-text">90.0%</span></div></td>
+        </tr>
+        <tr data-name="en.inter.exit.bgdoor" data-methods="21" data-score="0.8999">
+          <td class="cls">en.inter.exit.BgDoor</td>
+          <td class="methods">21</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:90.0%"></span></span><span class="score-text">90.0%</span></div></td>
         </tr>
         <tr data-name="en.loot.$preciousitem" data-methods="2" data-score="0.9000">
@@ -6835,11 +6825,6 @@
           <td class="methods">16</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:90.9%"></span></span><span class="score-text">90.9%</span></div></td>
         </tr>
-        <tr data-name="tool.twitchvote" data-methods="48" data-score="0.9089">
-          <td class="cls">tool.TwitchVote</td>
-          <td class="methods">48</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:90.9%"></span></span><span class="score-text">90.9%</span></div></td>
-        </tr>
         <tr data-name="tool.hero.heroweaponsmanager" data-methods="58" data-score="0.9090">
           <td class="cls">tool.hero.HeroWeaponsManager</td>
           <td class="methods">58</td>
@@ -6895,6 +6880,11 @@
           <td class="methods">11</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.2%"></span></span><span class="score-text">91.2%</span></div></td>
         </tr>
+        <tr data-name="tool.twitchvote" data-methods="48" data-score="0.9128">
+          <td class="cls">tool.TwitchVote</td>
+          <td class="methods">48</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.3%"></span></span><span class="score-text">91.3%</span></div></td>
+        </tr>
         <tr data-name="tool.chain" data-methods="19" data-score="0.9134">
           <td class="cls">tool.Chain</td>
           <td class="methods">19</td>
@@ -6940,11 +6930,6 @@
           <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.5%"></span></span><span class="score-text">91.5%</span></div></td>
         </tr>
-        <tr data-name="tool.weap.throwingtorch" data-methods="2" data-score="0.9158">
-          <td class="cls">tool.weap.ThrowingTorch</td>
-          <td class="methods">2</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.6%"></span></span><span class="score-text">91.6%</span></div></td>
-        </tr>
         <tr data-name="en.loot.$ammo" data-methods="4" data-score="0.9167">
           <td class="cls">en.loot.$Ammo</td>
           <td class="methods">4</td>
@@ -6962,16 +6947,6 @@
         </tr>
         <tr data-name="tool.weap.bow.crossbowoffhand" data-methods="2" data-score="0.9179">
           <td class="cls">tool.weap.bow.CrossBowOffHand</td>
-          <td class="methods">2</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.8%"></span></span><span class="score-text">91.8%</span></div></td>
-        </tr>
-        <tr data-name="tool.$serverapi" data-methods="12" data-score="0.9180">
-          <td class="cls">tool.$ServerApi</td>
-          <td class="methods">12</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.8%"></span></span><span class="score-text">91.8%</span></div></td>
-        </tr>
-        <tr data-name="tool.utils.$gameutils" data-methods="2" data-score="0.9183">
-          <td class="cls">tool.utils.$GameUtils</td>
           <td class="methods">2</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:91.8%"></span></span><span class="score-text">91.8%</span></div></td>
         </tr>
@@ -7028,6 +7003,11 @@
         <tr data-name="en.inter.exittodookutrigger" data-methods="12" data-score="0.9202">
           <td class="cls">en.inter.ExitToDookuTrigger</td>
           <td class="methods">12</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:92.0%"></span></span><span class="score-text">92.0%</span></div></td>
+        </tr>
+        <tr data-name="tool.weap.throwingtorch" data-methods="2" data-score="0.9202">
+          <td class="cls">tool.weap.ThrowingTorch</td>
+          <td class="methods">2</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:92.0%"></span></span><span class="score-text">92.0%</span></div></td>
         </tr>
         <tr data-name="en.inter.exittodeathtrigger" data-methods="12" data-score="0.9205">
@@ -7150,6 +7130,11 @@
           <td class="methods">11</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:92.9%"></span></span><span class="score-text">92.9%</span></div></td>
         </tr>
+        <tr data-name="tool.$serverapi" data-methods="12" data-score="0.9288">
+          <td class="cls">tool.$ServerApi</td>
+          <td class="methods">12</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:92.9%"></span></span><span class="score-text">92.9%</span></div></td>
+        </tr>
         <tr data-name="en.bu.bonethrowerbullet" data-methods="11" data-score="0.9289">
           <td class="cls">en.bu.BoneThrowerBullet</td>
           <td class="methods">11</td>
@@ -7265,6 +7250,11 @@
           <td class="methods">13</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:93.4%"></span></span><span class="score-text">93.4%</span></div></td>
         </tr>
+        <tr data-name="tool.utils.$gameutils" data-methods="2" data-score="0.9342">
+          <td class="cls">tool.utils.$GameUtils</td>
+          <td class="methods">2</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:93.4%"></span></span><span class="score-text">93.4%</span></div></td>
+        </tr>
         <tr data-name="en.mob.boss.collector.collectorspikeball" data-methods="12" data-score="0.9352">
           <td class="cls">en.mob.boss.collector.CollectorSpikeBall</td>
           <td class="methods">12</td>
@@ -7328,11 +7318,6 @@
         <tr data-name="en.mob.hauntedarmoraxe" data-methods="10" data-score="0.9377">
           <td class="cls">en.mob.HauntedArmorAxe</td>
           <td class="methods">10</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:93.8%"></span></span><span class="score-text">93.8%</span></div></td>
-        </tr>
-        <tr data-name="en.inter.exit.lighthouseexitdoor" data-methods="7" data-score="0.9379">
-          <td class="cls">en.inter.exit.LighthouseExitDoor</td>
-          <td class="methods">7</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:93.8%"></span></span><span class="score-text">93.8%</span></div></td>
         </tr>
         <tr data-name="en.inter.shovelcampfire" data-methods="16" data-score="0.9387">
@@ -7410,10 +7395,10 @@
           <td class="methods">14</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.4%"></span></span><span class="score-text">94.4%</span></div></td>
         </tr>
-        <tr data-name="en.inter.npc.slaythespireneow" data-methods="20" data-score="0.9437">
-          <td class="cls">en.inter.npc.SlayTheSpireNeow</td>
-          <td class="methods">20</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.4%"></span></span><span class="score-text">94.4%</span></div></td>
+        <tr data-name="en.inter.exit.lighthouseexitdoor" data-methods="7" data-score="0.9451">
+          <td class="cls">en.inter.exit.LighthouseExitDoor</td>
+          <td class="methods">7</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.5%"></span></span><span class="score-text">94.5%</span></div></td>
         </tr>
         <tr data-name="en.mob.bull" data-methods="10" data-score="0.9456">
           <td class="cls">en.mob.Bull</td>
@@ -7430,11 +7415,6 @@
           <td class="methods">9</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.6%"></span></span><span class="score-text">94.6%</span></div></td>
         </tr>
-        <tr data-name="en.mob.castlefly" data-methods="8" data-score="0.9466">
-          <td class="cls">en.mob.CastleFly</td>
-          <td class="methods">8</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.7%"></span></span><span class="score-text">94.7%</span></div></td>
-        </tr>
         <tr data-name="en.mob.boss.death.soulorb" data-methods="12" data-score="0.9470">
           <td class="cls">en.mob.boss.death.SoulOrb</td>
           <td class="methods">12</td>
@@ -7443,6 +7423,11 @@
         <tr data-name="en.active.heavyturret" data-methods="19" data-score="0.9488">
           <td class="cls">en.active.HeavyTurret</td>
           <td class="methods">19</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.9%"></span></span><span class="score-text">94.9%</span></div></td>
+        </tr>
+        <tr data-name="en.mob.castlefly" data-methods="8" data-score="0.9489">
+          <td class="cls">en.mob.CastleFly</td>
+          <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:94.9%"></span></span><span class="score-text">94.9%</span></div></td>
         </tr>
         <tr data-name="tool.twitchirc" data-methods="17" data-score="0.9491">
@@ -7510,6 +7495,11 @@
           <td class="methods">10</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:95.6%"></span></span><span class="score-text">95.6%</span></div></td>
         </tr>
+        <tr data-name="en.inter.npc.slaythespireneow" data-methods="20" data-score="0.9568">
+          <td class="cls">en.inter.npc.SlayTheSpireNeow</td>
+          <td class="methods">20</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:95.7%"></span></span><span class="score-text">95.7%</span></div></td>
+        </tr>
         <tr data-name="en.mob.boss.giant.secondaryhand" data-methods="16" data-score="0.9576">
           <td class="cls">en.mob.boss.giant.SecondaryHand</td>
           <td class="methods">16</td>
@@ -7540,11 +7530,6 @@
           <td class="methods">10</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:95.9%"></span></span><span class="score-text">95.9%</span></div></td>
         </tr>
-        <tr data-name="cine.staphyroomcine" data-methods="4" data-score="0.9597">
-          <td class="cls">cine.StaphyRoomCine</td>
-          <td class="methods">4</td>
-          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:96.0%"></span></span><span class="score-text">96.0%</span></div></td>
-        </tr>
         <tr data-name="en.bu.shark" data-methods="18" data-score="0.9599">
           <td class="cls">en.bu.Shark</td>
           <td class="methods">18</td>
@@ -7554,6 +7539,11 @@
           <td class="cls">en.ltrap.RetractableSpikes</td>
           <td class="methods">8</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:96.0%"></span></span><span class="score-text">96.0%</span></div></td>
+        </tr>
+        <tr data-name="cine.staphyroomcine" data-methods="4" data-score="0.9610">
+          <td class="cls">cine.StaphyRoomCine</td>
+          <td class="methods">4</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:96.1%"></span></span><span class="score-text">96.1%</span></div></td>
         </tr>
         <tr data-name="tool.weap.throwingaxeweapon" data-methods="5" data-score="0.9611">
           <td class="cls">tool.weap.ThrowingAxeWeapon</td>
@@ -8733,6 +8723,11 @@
         <tr data-name="en.dookubatmanager" data-methods="17" data-score="1.0000">
           <td class="cls">en.DookuBatManager</td>
           <td class="methods">17</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="en.firepillarhorizontal" data-methods="4" data-score="1.0000">
+          <td class="cls">en.FirePillarHorizontal</td>
+          <td class="methods">4</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
         </tr>
         <tr data-name="en.focusentity" data-methods="5" data-score="1.0000">
@@ -16127,6 +16122,11 @@
         </tr>
         <tr data-name="tool.weap.$fireball" data-methods="1" data-score="1.0000">
           <td class="cls">tool.weap.$FireBall</td>
+          <td class="methods">1</td>
+          <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
+        </tr>
+        <tr data-name="tool.weap.$flamethrower" data-methods="1" data-score="1.0000">
+          <td class="cls">tool.weap.$FlameThrower</td>
           <td class="methods">1</td>
           <td class="score"><div class="score-cell"><span class="bar" aria-hidden="true"><span class="bar-fill" style="width:100.0%"></span></span><span class="score-text">100.0%</span></div></td>
         </tr>
