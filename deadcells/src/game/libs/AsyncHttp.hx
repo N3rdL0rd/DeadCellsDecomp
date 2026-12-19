@@ -1402,7 +1402,7 @@ class AsyncHttpWorker {
             }
         }
         if (this.waitRead.length > 0 || this.waitWrite.length > 0) {
-            var res: { var others: Array<DynElem>; var read: Array<DynElem>; var write: Array<DynElem>; } = (cast sys.net.Socket.select(cast this.waitRead, cast this.waitWrite, ([] : Array<sys.net.Socket>), cast 0));
+            var res: { var others: Array<DynElem>; var read: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; var write: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; } = (cast sys.net.Socket.select(cast this.waitRead, cast this.waitWrite, ([] : Array<sys.net.Socket>), cast 0));
             if (res.read != null) {
                 for (s in res.read) {
                     try {

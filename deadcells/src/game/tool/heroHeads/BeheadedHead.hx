@@ -136,7 +136,7 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function mainFireFx(color1: Int, color0: Int): Void {
-        var var9: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<DynElem>; var properties: Array<DynElem>; };
+        var var9: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var9 = null;
         } else {
@@ -151,7 +151,7 @@ class BeheadedHead extends tool.HeroHead {
         }
         var var11: Bool;
         if (var9 != null) {
-            var var10: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<DynElem>; var properties: Array<DynElem>; };
+            var var10: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var10 = null;
             } else {

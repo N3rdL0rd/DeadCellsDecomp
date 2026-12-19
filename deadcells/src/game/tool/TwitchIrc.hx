@@ -181,7 +181,7 @@ class TwitchIrc {
         } else {
             var10 = null;
         }
-        var res: { var others: Array<DynElem>; var read: Array<DynElem>; var write: Array<DynElem>; } = (cast sys.net.Socket.select(var9, var10, null, cast 0));
+        var res: { var others: Array<DynElem>; var read: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; var write: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; } = (cast sys.net.Socket.select(var9, var10, null, cast 0));
         if (res.read != null && res.read.length > 0) {
             try {
                 if (this.handshaking) {

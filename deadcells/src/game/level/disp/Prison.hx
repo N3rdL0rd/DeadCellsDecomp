@@ -1001,7 +1001,7 @@ class Prison extends BiomeDisp {
         var var12: Bool;
         if (pr.Game.ME.hero != null) {
             var heroHeroHead: tool.HeroHead = pr.Game.ME.hero.heroHead;
-            var var11: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<DynElem>; var properties: Array<DynElem>; };
+            var var11: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
             if (Main.ME.user.heroHeadSkin == null && heroHeroHead.forcedCustomHead == null) {
                 var11 = null;
             } else {

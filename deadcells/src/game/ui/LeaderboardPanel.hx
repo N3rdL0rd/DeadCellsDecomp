@@ -34,7 +34,7 @@ class LeaderboardPanel extends Process {
     public var loading: Bool;
     public var loadingFadePos: Float;
     public var loadingFadeTgt: Float;
-    public var data: { var date: String; var index: Int; var scores: Array<DynElem>; var seed: Int; };
+    public var data: { var date: String; var index: Int; var scores: Array<{ var date: Float; var isFriend: Bool; var isMine: Bool; var name: String; var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }>; var seed: Int; };
     public var loadingLabel: Text;
     public var isLocked: Bool;
     public var afterDispose: (Void -> Void);
@@ -221,7 +221,7 @@ class LeaderboardPanel extends Process {
 
     public function endLoading(res: tool.Result): Void {
         if (!this.destroyed) {
-            var d: { var date: String; var index: Int; var scores: Array<DynElem>; var seed: Int; };
+            var d: { var date: String; var index: Int; var scores: Array<{ var date: Float; var isFriend: Bool; var isMine: Bool; var name: String; var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }>; var seed: Int; };
             switch (res) {
                 case Error(s):
                 case Data(enumParam13):
