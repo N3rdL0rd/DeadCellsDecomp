@@ -11,10 +11,10 @@ import argparse, json, socket, sys
 SOCK = '/tmp/deadcells-score.sock'
 
 
-def request(req: dict) -> dict:
+def request(req: dict, sock: str = SOCK) -> dict:
     s = socket.socket(socket.AF_UNIX)
     s.settimeout(600)
-    s.connect(SOCK)
+    s.connect(sock)
     s.sendall((json.dumps(req) + '\n').encode())
     buf = b''
     while not buf.endswith(b'\n'):
@@ -34,9 +34,10 @@ def main() -> None:
     ap.add_argument('hl')
     ap.add_argument('--baseline', default='/tmp/diff-wave18.json')
     ap.add_argument('--out')
+    ap.add_argument('--socket', default=SOCK)
     a = ap.parse_args()
     base = json.load(open(a.baseline))
-    res = request({'op': 'compare', 'hl': a.hl})
+    res = request({'op': 'compare', 'hl': a.hl}, a.socket)
     if 'error' in res:
         sys.exit(res['error'])
     got = {n: res['results'][n] for n in base if n in res['results']}
